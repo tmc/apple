@@ -54,8 +54,6 @@ func (ec ETTaskDefinitionClass) Alloc() ETTaskDefinition {
 //   - [ETTaskDefinition.GetParameterOfTypeForLayerNamedError]
 //   - [ETTaskDefinition.GetTensorNamed]
 //   - [ETTaskDefinition.GetTensorNamedDirectBind]
-//   - [ETTaskDefinition.InferenceGraphNetPtr]
-//   - [ETTaskDefinition.SetInferenceGraphNetPtr]
 //   - [ETTaskDefinition.InferenceModel]
 //   - [ETTaskDefinition.SetInferenceModel]
 //   - [ETTaskDefinition.Optimizer]
@@ -75,8 +73,6 @@ func (ec ETTaskDefinitionClass) Alloc() ETTaskDefinition {
 //   - [ETTaskDefinition.ShareWeights]
 //   - [ETTaskDefinition.TaskState]
 //   - [ETTaskDefinition.SetTaskState]
-//   - [ETTaskDefinition.TrainingGraphNetPtr]
-//   - [ETTaskDefinition.SetTrainingGraphNetPtr]
 //   - [ETTaskDefinition.InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError]
 //   - [ETTaskDefinition.InitWithTrainingModelDefinitionForPlatformError]
 type ETTaskDefinition struct {
@@ -102,8 +98,6 @@ var _ IETTaskDefinition = ETTaskDefinition{}
 //   - [IETTaskDefinition.GetParameterOfTypeForLayerNamedError]
 //   - [IETTaskDefinition.GetTensorNamed]
 //   - [IETTaskDefinition.GetTensorNamedDirectBind]
-//   - [IETTaskDefinition.InferenceGraphNetPtr]
-//   - [IETTaskDefinition.SetInferenceGraphNetPtr]
 //   - [IETTaskDefinition.InferenceModel]
 //   - [IETTaskDefinition.SetInferenceModel]
 //   - [IETTaskDefinition.Optimizer]
@@ -123,8 +117,6 @@ var _ IETTaskDefinition = ETTaskDefinition{}
 //   - [IETTaskDefinition.ShareWeights]
 //   - [IETTaskDefinition.TaskState]
 //   - [IETTaskDefinition.SetTaskState]
-//   - [IETTaskDefinition.TrainingGraphNetPtr]
-//   - [IETTaskDefinition.SetTrainingGraphNetPtr]
 //   - [IETTaskDefinition.InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError]
 //   - [IETTaskDefinition.InitWithTrainingModelDefinitionForPlatformError]
 type IETTaskDefinition interface {
@@ -139,8 +131,6 @@ type IETTaskDefinition interface {
 	GetParameterOfTypeForLayerNamedError(type_ uint64, named objectivec.IObject) (objectivec.IObject, error)
 	GetTensorNamed(named objectivec.IObject) objectivec.IObject
 	GetTensorNamedDirectBind(named objectivec.IObject, bind bool) objectivec.IObject
-	InferenceGraphNetPtr() unsafe.Pointer
-	SetInferenceGraphNetPtr(value unsafe.Pointer)
 	InferenceModel() IETModelDefinition
 	SetInferenceModel(value IETModelDefinition)
 	Optimizer() IETOptimizerDefinition
@@ -160,8 +150,6 @@ type IETTaskDefinition interface {
 	ShareWeights()
 	TaskState() IETTaskState
 	SetTaskState(value IETTaskState)
-	TrainingGraphNetPtr() unsafe.Pointer
-	SetTrainingGraphNetPtr(value unsafe.Pointer)
 	InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError(definition objectivec.IObject, definition2 objectivec.IObject, definition3 objectivec.IObject, definition4 objectivec.IObject, platform uint64) (ETTaskDefinition, error)
 	InitWithTrainingModelDefinitionForPlatformError(definition objectivec.IObject, platform uint64) (ETTaskDefinition, error)
 }
@@ -396,12 +384,6 @@ func (e ETTaskDefinition) InitWithTrainingModelDefinitionForPlatformError(defini
 
 }
 
-func (e ETTaskDefinition) InferenceGraphNetPtr() unsafe.Pointer {
-	panic("espresso: InferenceGraphNetPtr (inferenceGraphNetPtr) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETTaskDefinition) SetInferenceGraphNetPtr(value unsafe.Pointer) {
-	panic("espresso: SetInferenceGraphNetPtr (setInferenceGraphNetPtr:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
 func (e ETTaskDefinition) InferenceModel() IETModelDefinition {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("inferenceModel"))
 	return ETModelDefinitionFromID(objc.ID(rv))
@@ -429,10 +411,4 @@ func (e ETTaskDefinition) TaskState() IETTaskState {
 }
 func (e ETTaskDefinition) SetTaskState(value IETTaskState) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setTaskState:"), value)
-}
-func (e ETTaskDefinition) TrainingGraphNetPtr() unsafe.Pointer {
-	panic("espresso: TrainingGraphNetPtr (trainingGraphNetPtr) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETTaskDefinition) SetTrainingGraphNetPtr(value unsafe.Pointer) {
-	panic("espresso: SetTrainingGraphNetPtr (setTrainingGraphNetPtr:) uses C++ std::shared_ptr by value; unsupported ABI")
 }

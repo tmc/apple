@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/foundation"
@@ -92,18 +91,18 @@ type IEspressoDataFrameStorageExecutorMatchingBufferSet interface {
 
 	// Topic: Methods
 
-	Computed_buffer() unsafe.Pointer
-	SetComputed_buffer(value unsafe.Pointer)
+	Computed_buffer() EspressoBuffer
+	SetComputed_buffer(value EspressoBuffer)
 	Computed_pb() corevideo.CVImageBufferRef
 	SetComputed_pb(value corevideo.CVImageBufferRef)
-	Groundtruth_buffer() unsafe.Pointer
-	SetGroundtruth_buffer(value unsafe.Pointer)
+	Groundtruth_buffer() EspressoBuffer
+	SetGroundtruth_buffer(value EspressoBuffer)
 	Index() uint64
 	SetIndex(value uint64)
 	Name() string
 	SetName(value string)
-	Reference_buffer() unsafe.Pointer
-	SetReference_buffer(value unsafe.Pointer)
+	Reference_buffer() EspressoBuffer
+	SetReference_buffer(value EspressoBuffer)
 }
 
 // Init initializes the instance.
@@ -125,11 +124,12 @@ func NewEspressoDataFrameStorageExecutorMatchingBufferSet() EspressoDataFrameSto
 	return rv
 }
 
-func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Computed_buffer() unsafe.Pointer {
-	panic("espresso: Computed_buffer (computed_buffer) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Computed_buffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("computed_buffer"))
+	return EspressoBuffer(rv)
 }
-func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetComputed_buffer(value unsafe.Pointer) {
-	panic("espresso: SetComputed_buffer (setComputed_buffer:) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetComputed_buffer(value EspressoBuffer) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setComputed_buffer:"), value)
 }
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Computed_pb() corevideo.CVImageBufferRef {
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](e.ID, objc.Sel("computed_pb"))
@@ -138,11 +138,12 @@ func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Computed_pb() corevid
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetComputed_pb(value corevideo.CVImageBufferRef) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setComputed_pb:"), value)
 }
-func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Groundtruth_buffer() unsafe.Pointer {
-	panic("espresso: Groundtruth_buffer (groundtruth_buffer) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Groundtruth_buffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("groundtruth_buffer"))
+	return EspressoBuffer(rv)
 }
-func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetGroundtruth_buffer(value unsafe.Pointer) {
-	panic("espresso: SetGroundtruth_buffer (setGroundtruth_buffer:) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetGroundtruth_buffer(value EspressoBuffer) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setGroundtruth_buffer:"), value)
 }
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Index() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("index"))
@@ -158,9 +159,10 @@ func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Name() string {
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetName(value string) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setName:"), objc.String(value))
 }
-func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Reference_buffer() unsafe.Pointer {
-	panic("espresso: Reference_buffer (reference_buffer) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Reference_buffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("reference_buffer"))
+	return EspressoBuffer(rv)
 }
-func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetReference_buffer(value unsafe.Pointer) {
-	panic("espresso: SetReference_buffer (setReference_buffer:) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetReference_buffer(value EspressoBuffer) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setReference_buffer:"), value)
 }

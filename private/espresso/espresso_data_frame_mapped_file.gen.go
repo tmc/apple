@@ -77,8 +77,8 @@ type IEspressoDataFrameMappedFile interface {
 
 	// Topic: Methods
 
-	BasePtr() string
-	SetBasePtr(value string)
+	BasePtr() unsafe.Pointer
+	SetBasePtr(value unsafe.Pointer)
 	Path() string
 	SetPath(value string)
 	InitWithPath(path objectivec.IObject) EspressoDataFrameMappedFile
@@ -114,12 +114,12 @@ func (e EspressoDataFrameMappedFile) InitWithPath(path objectivec.IObject) Espre
 	return rv
 }
 
-func (e EspressoDataFrameMappedFile) BasePtr() string {
-	rv := objc.SendIfResponds[*byte](e.ID, objc.Sel("basePtr"))
-	return objc.GoString(rv)
+func (e EspressoDataFrameMappedFile) BasePtr() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("basePtr"))
+	return rv
 }
-func (e EspressoDataFrameMappedFile) SetBasePtr(value string) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBasePtr:"), unsafe.Pointer(unsafe.StringData(value+"\x00")))
+func (e EspressoDataFrameMappedFile) SetBasePtr(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBasePtr:"), value)
 }
 func (e EspressoDataFrameMappedFile) Path() string {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("path"))

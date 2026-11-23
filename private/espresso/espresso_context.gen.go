@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,7 +44,6 @@ func (ec EspressoContextClass) Alloc() EspressoContext {
 
 // # Methods
 //
-//   - [EspressoContext.Ctx]
 //   - [EspressoContext.Platform]
 //   - [EspressoContext.Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority]
 //   - [EspressoContext.InitWithDeviceAndWisdomParams]
@@ -67,7 +65,6 @@ var _ IEspressoContext = EspressoContext{}
 //
 // # Methods
 //
-//   - [IEspressoContext.Ctx]
 //   - [IEspressoContext.Platform]
 //   - [IEspressoContext.Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority]
 //   - [IEspressoContext.InitWithDeviceAndWisdomParams]
@@ -78,7 +75,6 @@ type IEspressoContext interface {
 
 	// Topic: Methods
 
-	Ctx() unsafe.Pointer
 	Platform() int32
 	Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority(set_priority bool, low_priority_max_ms_per_command_buffer float32, gpu_priority uint32)
 	InitWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext
@@ -103,10 +99,6 @@ func NewEspressoContext() EspressoContext {
 	class := getEspressoContextClass()
 	rv := objc.SendIfResponds[EspressoContext](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewEspressoContextWithContext(context unsafe.Pointer) EspressoContext {
-	panic("espresso: NewEspressoContextWithContext (initWithContext:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 
 func NewEspressoContextWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext {
@@ -143,9 +135,6 @@ func (e EspressoContext) InitWithPlatform(platform int32) EspressoContext {
 	return rv
 }
 
-func (e EspressoContext) Ctx() unsafe.Pointer {
-	panic("espresso: Ctx (ctx) uses C++ std::shared_ptr by value; unsupported ABI")
-}
 func (e EspressoContext) Platform() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("platform"))
 	return rv

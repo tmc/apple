@@ -221,7 +221,7 @@ func (e EspressoImage2Image) EncodeToCommandBufferSourceTextureDestinationTextur
 }
 func (e EspressoImage2Image) GetEspressoNetwork() EspressoNetworkCStruct {
 	rv := objc.SendIfResponds[EspressoNetworkCStruct](e.ID, objc.Sel("getEspressoNetwork"))
-	return rv
+	return EspressoNetworkCStruct(rv)
 }
 func (e EspressoImage2Image) GetInternalDataForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("getInternalDataForKey:"), key)
@@ -266,7 +266,8 @@ func (e EspressoImage2Image) ReshapeToWidthAndHeight(width int32, height int32) 
 	return rv
 }
 func (e EspressoImage2Image) ResolutionForPreset(preset int64) unsafe.Pointer {
-	panic("espresso: ResolutionForPreset (resolutionForPreset:) uses C++ std::pair<int,int> by value (not a pointer); unsupported ABI")
+	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("resolutionForPreset:"), preset)
+	return rv
 }
 func (e EspressoImage2Image) SetupWithQueue(queue objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setupWithQueue:"), queue)

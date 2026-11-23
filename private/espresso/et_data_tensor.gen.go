@@ -48,10 +48,6 @@ func (ec ETDataTensorClass) Alloc() ETDataTensor {
 
 // # Methods
 //
-//   - [ETDataTensor.AllocatedImageData]
-//   - [ETDataTensor.SetAllocatedImageData]
-//   - [ETDataTensor.Blob]
-//   - [ETDataTensor.SetBlob]
 //   - [ETDataTensor.DataArray]
 //   - [ETDataTensor.SetDataArray]
 //   - [ETDataTensor.DataPointer]
@@ -86,10 +82,6 @@ var _ IETDataTensor = ETDataTensor{}
 //
 // # Methods
 //
-//   - [IETDataTensor.AllocatedImageData]
-//   - [IETDataTensor.SetAllocatedImageData]
-//   - [IETDataTensor.Blob]
-//   - [IETDataTensor.SetBlob]
 //   - [IETDataTensor.DataArray]
 //   - [IETDataTensor.SetDataArray]
 //   - [IETDataTensor.DataPointer]
@@ -113,10 +105,6 @@ type IETDataTensor interface {
 
 	// Topic: Methods
 
-	AllocatedImageData() unsafe.Pointer
-	SetAllocatedImageData(value unsafe.Pointer)
-	Blob() unsafe.Pointer
-	SetBlob(value unsafe.Pointer)
 	DataArray() foundation.INSArray
 	SetDataArray(value foundation.INSArray)
 	DataPointer() unsafe.Pointer
@@ -156,14 +144,6 @@ func NewETDataTensor() ETDataTensor {
 	return rv
 }
 
-func NewETDataTensorWithBlobContainer(container unsafe.Pointer) ETDataTensor {
-	panic("espresso: NewETDataTensorWithBlobContainer (initWithBlobContainer:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-
-func NewETDataTensorWithBlobContainerDirectBind(container unsafe.Pointer, bind bool) ETDataTensor {
-	panic("espresso: NewETDataTensorWithBlobContainerDirectBind (initWithBlobContainer:directBind:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-
 func NewETDataTensorWithCVPixelBufferImageParametersError(buffer corevideo.CVImageBufferRef, parameters objectivec.IObject) (ETDataTensor, error) {
 	var errorPtr objc.ID
 	instance := getETDataTensorClass().Alloc()
@@ -199,18 +179,6 @@ func (e ETDataTensor) InitWithDataTypeShapeStrides(data unsafe.Pointer, type_ ui
 	return rv
 }
 
-func (e ETDataTensor) AllocatedImageData() unsafe.Pointer {
-	panic("espresso: AllocatedImageData (allocatedImageData) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETDataTensor) SetAllocatedImageData(value unsafe.Pointer) {
-	panic("espresso: SetAllocatedImageData (setAllocatedImageData:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETDataTensor) Blob() unsafe.Pointer {
-	panic("espresso: Blob (blob) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETDataTensor) SetBlob(value unsafe.Pointer) {
-	panic("espresso: SetBlob (setBlob:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
 func (e ETDataTensor) DataArray() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataArray"))
 	return foundation.NSArrayFromID(objc.ID(rv))

@@ -56,11 +56,13 @@ func (e EspressoErrorInfo) DescriptionString() string {
 	return objc.GoString(e.Description)
 }
 
-// Live Espresso::platform values accepted by [EspressoCreateContext] and
-// [NewEspressoContextWithPlatform] on macOS arm64.
-// Note: 50000 is the historical MPS constant; on macOS arm64, espresso_create_context
-// creates a GPU/MPS context for 50002 (and 50005/50008), while 0 (CPU) and 10007 (ANE)
-// succeed directly.
+// Espresso::platform values defined by Espresso.framework on macOS arm64.
+// On macOS 26.6.2 arm64, [EspressoCreateContext] returns a non-NULL context for
+// [EspressoPlatformCPU] (0), [EspressoPlatformANE] (10007), and
+// [EspressoPlatformGPU] / [EspressoPlatformMPSGraph] (50002), while
+// [EspressoPlatformBNNS] (100), [EspressoPlatformMPS] (50000), and
+// [EspressoPlatformE5RT] (90000) return a NULL context.
+// [NewEspressoContextWithPlatform] additionally accepts 50000 on macOS 26.6.2.
 const (
 	EspressoPlatformCPU      int32 = 0
 	EspressoPlatformBNNS     int32 = 100

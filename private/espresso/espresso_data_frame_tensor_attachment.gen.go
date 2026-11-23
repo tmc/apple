@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/objc"
@@ -68,7 +67,7 @@ type IEspressoDataFrameTensorAttachment interface {
 
 	// Topic: Methods
 
-	CopyAsEspressoBuffer() unsafe.Pointer
+	CopyAsEspressoBuffer() EspressoBuffer
 }
 
 // Init initializes the instance.
@@ -90,10 +89,12 @@ func NewEspressoDataFrameTensorAttachment() EspressoDataFrameTensorAttachment {
 	return rv
 }
 
-func (e EspressoDataFrameTensorAttachment) CopyAsEspressoBuffer() unsafe.Pointer {
-	panic("espresso: CopyAsEspressoBuffer (copyAsEspressoBuffer) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (e EspressoDataFrameTensorAttachment) CopyAsEspressoBuffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("copyAsEspressoBuffer"))
+	return EspressoBuffer(rv)
 }
 
-func (_EspressoDataFrameTensorAttachmentClass EspressoDataFrameTensorAttachmentClass) CopyFromCVPixelBuffer(buffer corevideo.CVImageBufferRef) unsafe.Pointer {
-	panic("espresso: CopyFromCVPixelBuffer (copyFromCVPixelBuffer:) uses 168-byte espresso_buffer_t by value (arm64 x8 sret); unsupported ABI")
+func (_EspressoDataFrameTensorAttachmentClass EspressoDataFrameTensorAttachmentClass) CopyFromCVPixelBuffer(buffer corevideo.CVImageBufferRef) EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](objc.ID(_EspressoDataFrameTensorAttachmentClass.class), objc.Sel("copyFromCVPixelBuffer:"), buffer)
+	return EspressoBuffer(rv)
 }

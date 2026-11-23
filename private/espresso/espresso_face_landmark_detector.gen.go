@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
@@ -101,10 +100,6 @@ func NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextObjCPlatformComputeP
 	instance := getEspressoFaceLandmarkDetectorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetworkAtPath:contextObjC:platform:computePath:"), path, c, platform, path2)
 	return EspressoFaceLandmarkDetectorFromID(rv)
-}
-
-func NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextPlatformComputePath(path objectivec.IObject, context unsafe.Pointer, platform int32, path2 int32) EspressoFaceLandmarkDetector {
-	panic("espresso: NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextPlatformComputePath (initWithNetworkAtPath:context:platform:computePath:) uses C++ std::shared_ptr by value; unsupported ABI")
 }
 
 func (e EspressoFaceLandmarkDetector) InitWithNetworkAtPathContextObjCPlatformComputePath(path objectivec.IObject, c objectivec.IObject, platform int32, path2 int32) EspressoFaceLandmarkDetector {

@@ -4274,7 +4274,7 @@ func tryEspressoBufferGetSize(buf *EspressoBuffer, out *uint64) (int32, error) {
 	return _espressoBufferGetSize(buf, out), nil
 }
 
-// EspressoBufferGetSize returns the byte size of buf in *out.
+// EspressoBufferGetSize signature constrained, not determined, by disassembly and runtime verification on macOS 26.6.2 arm64: takes (espresso_buffer_t *buf, uint64_t *out), writes the byte size of buf into *out, and returns int32 status (0 on success, -1 on error).
 func EspressoBufferGetSize(buf *EspressoBuffer, out *uint64) (int32, error) {
 	return tryEspressoBufferGetSize(buf, out)
 }

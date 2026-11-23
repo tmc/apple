@@ -3,12 +3,14 @@
 package signaturegate
 
 import (
+	"bufio"
 	"bytes"
 	"fmt"
 	"go/ast"
 	"go/parser"
 	"go/printer"
 	"go/token"
+	"io"
 	"os"
 	"os/exec"
 	"sort"
@@ -155,7 +157,7 @@ var knownFindings = map[string]string{
 	"private/diskimages2/disk_images2.gen.go: DiskImages2Class.ManagedAttachWithParamsHandleError(param 1): IDIDeviceHandle -> *DIDeviceHandle (named type lost its identity)": "correction, not degradation: same out-parameter as AttachWithParamsHandleError",
 	"private/texttospeech/tts_speech_manager.gen.go: TTSSpeechManager.AudioSession(result 0): objectivec.IObject -> objc.ID (named type lost its identity)":                    "AVAudioSession has no binding; both spellings are untyped",
 	"private/texttospeech/tts_speech_manager.gen.go: TTSSpeechManager.SetAudioSession(param 0): objectivec.IObject -> objc.ID (named type lost its identity)":                  "AVAudioSession has no binding; both spellings are untyped",
-	"private/espresso/functions.gen.go: EspressoBufferGetSize(arity): 1 params, 2 results -> 2 params, 2 results (signature arity changed)":                                    "correction, not degradation: espresso_buffer_get_size(const espresso_buffer_t *buf, size_t *out_size) writes the byte size through x1 and returns int32 status; the old 1-parameter form left x1 NULL and SIGSEGVed on dereference (verified live in private/espresso/runtime_conformance_test.go)",
+	"private/espresso/functions.gen.go: EspressoBufferGetSize(arity): 1 params, 2 results -> 2 params, 2 results (signature arity changed)":                                    "correction, not degradation: espresso_buffer_get_size(const espresso_buffer_t *buf, size_t *out_size) writes the byte size through x1 and returns int32 status; the old 1-parameter form left x1 holding garbage and SIGSEGVed on dereference (verified live in private/espresso/runtime_conformance_test.go)",
 	"private/espresso/functions.gen.go: tryEspressoBufferGetSize(arity): 1 params, 2 results -> 2 params, 2 results (signature arity changed)":                                 "the unexported binder for EspressoBufferGetSize; same correction",
 }
 
@@ -209,10 +211,11 @@ func TestNoTypeDegradationAgainstBaseline(t *testing.T) {
 		unparsed int
 		findings []string
 	)
+	blobs := openBlobs(t, root)
 	for _, path := range files {
 		name := rel(root, path)
-		oldSrc, err := git(root, "show", base+":"+name)
-		if err != nil {
+		oldSrc, ok := blobs.read(t, base, name)
+		if !ok {
 			added++
 			continue
 		}
@@ -321,10 +324,11 @@ func TestNoUncommittedTypeDegradation(t *testing.T) {
 
 	var compared, added int
 	var findings []string
+	blobs := openBlobs(t, root)
 	for _, path := range files {
 		name := rel(root, path)
-		oldSrc, err := git(root, "show", "HEAD:"+name)
-		if err != nil {
+		oldSrc, ok := blobs.read(t, "HEAD", name)
+		if !ok {
 			continue // not tracked at HEAD; a new file degrades nothing
 		}
 		newSrc, err := os.ReadFile(path)
@@ -709,6 +713,102 @@ func git(dir string, args ...string) ([]byte, error) {
 		return nil, fmt.Errorf("git %s: %v: %s", strings.Join(args, " "), err, stderr.String())
 	}
 	return stdout.Bytes(), nil
+}
+
+// blobReader reads file contents at a revision through a single
+// git cat-file --batch process. The gates read every generated file, and
+// one git process per file costs minutes on an idle machine and over an
+// hour on a loaded one.
+type blobReader struct {
+	in  io.Writer
+	out *bufio.Reader
+}
+
+// openBlobs starts git cat-file --batch in dir. The process exits when
+// the test ends.
+func openBlobs(t *testing.T, dir string) *blobReader {
+	t.Helper()
+	cmd := exec.Command("git", "cat-file", "--batch")
+	cmd.Dir = dir
+	in, err := cmd.StdinPipe()
+	if err != nil {
+		t.Fatalf("git cat-file: %v", err)
+	}
+	out, err := cmd.StdoutPipe()
+	if err != nil {
+		t.Fatalf("git cat-file: %v", err)
+	}
+	if err := cmd.Start(); err != nil {
+		t.Fatalf("git cat-file: %v", err)
+	}
+	b := &blobReader{in: in, out: bufio.NewReader(out)}
+	t.Cleanup(func() {
+		// After a failed read git may still be writing a response; drain
+		// it so git sees end of input and exits instead of blocking.
+		in.Close()
+		io.Copy(io.Discard, b.out)
+		cmd.Wait()
+	})
+	return b
+}
+
+// read returns the contents of name at rev, and false if rev has no such
+// path. Any other failure is fatal: a gate that cannot read the baseline
+// must not count the file as added.
+func (b *blobReader) read(t *testing.T, rev, name string) ([]byte, bool) {
+	t.Helper()
+	if strings.ContainsAny(name, "\n") {
+		t.Fatalf("cat-file: path %q contains a newline", name)
+	}
+	if _, err := fmt.Fprintf(b.in, "%s:%s\n", rev, name); err != nil {
+		t.Fatalf("cat-file %s:%s: %v", rev, name, err)
+	}
+	header, err := b.out.ReadString('\n')
+	if err != nil {
+		t.Fatalf("cat-file %s:%s: %v", rev, name, err)
+	}
+	// "<oid> <type> <size>" or "<object> missing".
+	fields := strings.Fields(header)
+	if len(fields) == 2 && fields[1] == "missing" {
+		return nil, false
+	}
+	var size int
+	if len(fields) != 3 || fields[1] != "blob" {
+		t.Fatalf("cat-file %s:%s: unexpected header %q", rev, name, header)
+	}
+	if _, err := fmt.Sscan(fields[2], &size); err != nil {
+		t.Fatalf("cat-file %s:%s: bad size in %q", rev, name, header)
+	}
+	buf := make([]byte, size+1) // contents plus trailing newline
+	if _, err := io.ReadFull(b.out, buf); err != nil {
+		t.Fatalf("cat-file %s:%s: %v", rev, name, err)
+	}
+	return buf[:size], true
+}
+
+func TestBlobReaderMatchesGitShow(t *testing.T) {
+	root := repoRoot(t)
+	files := generatedFiles(t, root)
+	if len(files) == 0 {
+		t.Fatal("no generated files found")
+	}
+	b := openBlobs(t, root)
+	// A sample spread across the tree, plus a path HEAD does not have.
+	var names []string
+	for i := 0; i < len(files); i += max(1, len(files)/10) {
+		names = append(names, rel(root, files[i]))
+	}
+	names = append(names, "internal/signaturegate/no_such_file.gen.go")
+	for _, name := range names {
+		want, werr := git(root, "show", "HEAD:"+name)
+		got, ok := b.read(t, "HEAD", name)
+		if ok != (werr == nil) {
+			t.Fatalf("%s: cat-file found=%v, git show err=%v", name, ok, werr)
+		}
+		if !bytes.Equal(got, want) {
+			t.Fatalf("%s: cat-file returned %d bytes, git show %d", name, len(got), len(want))
+		}
+	}
 }
 
 func TestRemovalsDetectsDroppedExports(t *testing.T) {

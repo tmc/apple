@@ -49,16 +49,10 @@ func (ec ETModelDefClass) Alloc() ETModelDef {
 //   - [ETModelDef.All_variables]
 //   - [ETModelDef.SetAll_variables]
 //   - [ETModelDef.ConfigureLayersToTrainReinitializeVariables]
-//   - [ETModelDef.Gb]
-//   - [ETModelDef.SetGb]
 //   - [ETModelDef.LayerForName]
 //   - [ETModelDef.LayerNames]
-//   - [ETModelDef.Network]
-//   - [ETModelDef.SetNetwork]
 //   - [ETModelDef.RandomizeWeightsForLayerWithSeed]
 //   - [ETModelDef.SetupVariablesDef]
-//   - [ETModelDef.UpdateLayerWithBiasesLength]
-//   - [ETModelDef.UpdateLayerWithWeightsLength]
 //   - [ETModelDef.VariableForLayerKind]
 //   - [ETModelDef.VariableNameForLayerKind]
 //   - [ETModelDef.Variables]
@@ -82,16 +76,10 @@ var _ IETModelDef = ETModelDef{}
 //   - [IETModelDef.All_variables]
 //   - [IETModelDef.SetAll_variables]
 //   - [IETModelDef.ConfigureLayersToTrainReinitializeVariables]
-//   - [IETModelDef.Gb]
-//   - [IETModelDef.SetGb]
 //   - [IETModelDef.LayerForName]
 //   - [IETModelDef.LayerNames]
-//   - [IETModelDef.Network]
-//   - [IETModelDef.SetNetwork]
 //   - [IETModelDef.RandomizeWeightsForLayerWithSeed]
 //   - [IETModelDef.SetupVariablesDef]
-//   - [IETModelDef.UpdateLayerWithBiasesLength]
-//   - [IETModelDef.UpdateLayerWithWeightsLength]
 //   - [IETModelDef.VariableForLayerKind]
 //   - [IETModelDef.VariableNameForLayerKind]
 //   - [IETModelDef.Variables]
@@ -104,16 +92,10 @@ type IETModelDef interface {
 	All_variables() foundation.INSArray
 	SetAll_variables(value foundation.INSArray)
 	ConfigureLayersToTrainReinitializeVariables(train objectivec.IObject, variables bool) int32
-	Gb() unsafe.Pointer
-	SetGb(value unsafe.Pointer)
 	LayerForName(name objectivec.IObject) unsafe.Pointer
 	LayerNames() objectivec.IObject
-	Network() unsafe.Pointer
-	SetNetwork(value unsafe.Pointer)
 	RandomizeWeightsForLayerWithSeed(layer objectivec.IObject, seed float32)
 	SetupVariablesDef()
-	UpdateLayerWithBiasesLength(layer objectivec.IObject, biases unsafe.Pointer, length uint64)
-	UpdateLayerWithWeightsLength(layer objectivec.IObject, weights unsafe.Pointer, length uint64)
 	VariableForLayerKind(layer objectivec.IObject, kind uint64) objectivec.IObject
 	VariableNameForLayerKind(layer objectivec.IObject, kind uint64) objectivec.IObject
 	Variables() objectivec.IObject
@@ -163,12 +145,6 @@ func (e ETModelDef) RandomizeWeightsForLayerWithSeed(layer objectivec.IObject, s
 func (e ETModelDef) SetupVariablesDef() {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupVariablesDef"))
 }
-func (e ETModelDef) UpdateLayerWithBiasesLength(layer objectivec.IObject, biases unsafe.Pointer, length uint64) {
-	panic("espresso: UpdateLayerWithBiasesLength (updateLayer:withBiases:length:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETModelDef) UpdateLayerWithWeightsLength(layer objectivec.IObject, weights unsafe.Pointer, length uint64) {
-	panic("espresso: UpdateLayerWithWeightsLength (updateLayer:withWeights:length:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
 func (e ETModelDef) VariableForLayerKind(layer objectivec.IObject, kind uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("variableForLayer:kind:"), layer, kind)
 	return objectivec.Object{ID: rv}
@@ -192,16 +168,4 @@ func (e ETModelDef) All_variables() foundation.INSArray {
 }
 func (e ETModelDef) SetAll_variables(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setAll_variables:"), value)
-}
-func (e ETModelDef) Gb() unsafe.Pointer {
-	panic("espresso: Gb (gb) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETModelDef) SetGb(value unsafe.Pointer) {
-	panic("espresso: SetGb (setGb:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETModelDef) Network() unsafe.Pointer {
-	panic("espresso: Network (network) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETModelDef) SetNetwork(value unsafe.Pointer) {
-	panic("espresso: SetNetwork (setNetwork:) uses C++ std::shared_ptr by value; unsupported ABI")
 }

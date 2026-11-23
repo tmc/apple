@@ -49,10 +49,6 @@ func (ec ETDataPointDictionaryClass) Alloc() ETDataPointDictionary {
 //
 //   - [ETDataPointDictionary.DataArrayForKeyError]
 //   - [ETDataPointDictionary.DataForKeyError]
-//   - [ETDataPointDictionary.Float_buffers]
-//   - [ETDataPointDictionary.SetFloat_buffers]
-//   - [ETDataPointDictionary.Image_buffers]
-//   - [ETDataPointDictionary.SetImage_buffers]
 //   - [ETDataPointDictionary.SetDataSizeForKeyFreeWhenDone]
 //   - [ETDataPointDictionary.SetImageForKey]
 type ETDataPointDictionary struct {
@@ -73,10 +69,6 @@ var _ IETDataPointDictionary = ETDataPointDictionary{}
 //
 //   - [IETDataPointDictionary.DataArrayForKeyError]
 //   - [IETDataPointDictionary.DataForKeyError]
-//   - [IETDataPointDictionary.Float_buffers]
-//   - [IETDataPointDictionary.SetFloat_buffers]
-//   - [IETDataPointDictionary.Image_buffers]
-//   - [IETDataPointDictionary.SetImage_buffers]
 //   - [IETDataPointDictionary.SetDataSizeForKeyFreeWhenDone]
 //   - [IETDataPointDictionary.SetImageForKey]
 type IETDataPointDictionary interface {
@@ -86,10 +78,6 @@ type IETDataPointDictionary interface {
 
 	DataArrayForKeyError(key objectivec.IObject) (objectivec.IObject, error)
 	DataForKeyError(key objectivec.IObject) (unsafe.Pointer, error)
-	Float_buffers() unsafe.Pointer
-	SetFloat_buffers(value unsafe.Pointer)
-	Image_buffers() unsafe.Pointer
-	SetImage_buffers(value unsafe.Pointer)
 	SetDataSizeForKeyFreeWhenDone(size uint64, key objectivec.IObject, done bool) (float32, bool)
 	SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) bool
 }
@@ -141,17 +129,4 @@ func (e ETDataPointDictionary) SetDataSizeForKeyFreeWhenDone(size uint64, key ob
 func (e ETDataPointDictionary) SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("setImage:forKey:"), image, key)
 	return rv
-}
-
-func (e ETDataPointDictionary) Float_buffers() unsafe.Pointer {
-	panic("espresso: Float_buffers (float_buffers) uses C++ std::map by value; unsupported ABI")
-}
-func (e ETDataPointDictionary) SetFloat_buffers(value unsafe.Pointer) {
-	panic("espresso: SetFloat_buffers (setFloat_buffers:) uses C++ std::map by value; unsupported ABI")
-}
-func (e ETDataPointDictionary) Image_buffers() unsafe.Pointer {
-	panic("espresso: Image_buffers (image_buffers) uses C++ std::map by value; unsupported ABI")
-}
-func (e ETDataPointDictionary) SetImage_buffers(value unsafe.Pointer) {
-	panic("espresso: SetImage_buffers (setImage_buffers:) uses C++ std::map by value; unsupported ABI")
 }

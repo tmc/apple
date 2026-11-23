@@ -6,6 +6,7 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"os"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -268,16 +269,19 @@ func TestLiveObjCClassesSelectorsEncodings(t *testing.T) {
 					t.Errorf("%s.%s (%s:%d): void selector %q uses Send[%s], want struct{}", clsName, fn.Name.Name, base, fset.Position(call.Pos()).Line, selStr, retGo)
 				}
 				if strings.Contains(rt, "shared_ptr") || strings.Contains(rt, "vector<") ||
-					strings.Contains(rt, "map<") || strings.Contains(rt, "[4Q][4Q]QQQQQQQQQQi") {
-					t.Errorf("%s.%s (%s:%d): unguarded unsafe struct return %s", clsName, fn.Name.Name, base, fset.Position(call.Pos()).Line, rt)
+					strings.Contains(rt, "map<") {
+					t.Errorf("%s.%s (%s:%d): unguarded non-trivial C++ struct return %s", clsName, fn.Name.Name, base, fset.Position(call.Pos()).Line, rt)
+				}
+				if strings.Contains(rt, "[4Q][4Q]QQQQQQQQQQi") && retGo != "EspressoBuffer" {
+					t.Errorf("%s.%s (%s:%d): espresso_buffer_t return uses Send[%s], want EspressoBuffer", clsName, fn.Name.Name, base, fset.Position(call.Pos()).Line, retGo)
 				}
 				for i := uint32(2); i < nArgs; i++ {
 					ap := api.methodCopyArgType(m, i)
 					ae := objc.GoString(ap)
 					api.freePtr(ap)
 					if strings.Contains(ae, "shared_ptr") || strings.Contains(ae, "vector<") ||
-						strings.Contains(ae, "map<") || strings.Contains(ae, "[4Q][4Q]QQQQQQQQQQi") {
-						t.Errorf("%s.%s (%s:%d): unguarded unsafe struct arg[%d] %s", clsName, fn.Name.Name, base, fset.Position(call.Pos()).Line, i-2, ae)
+						strings.Contains(ae, "map<") {
+						t.Errorf("%s.%s (%s:%d): unguarded non-trivial C++ struct arg[%d] %s", clsName, fn.Name.Name, base, fset.Position(call.Pos()).Line, i-2, ae)
 					}
 				}
 				return true
@@ -329,41 +333,83 @@ func TestANEServicesLogAbsentSafe(t *testing.T) {
 	_ = cls.Verbose()
 }
 
-func TestGuardedUnsupportedABIMethodsPanic(t *testing.T) {
-	cases := []struct {
-		name string
-		fn   func()
-	}{
-		{"EspressoDataFrameTensorAttachment.CopyAsEspressoBuffer", func() {
-			var a EspressoDataFrameTensorAttachment
-			_ = a.CopyAsEspressoBuffer()
-		}},
-		{"EspressoDataFrameTensorAttachment.CopyFromCVPixelBuffer", func() {
-			_ = GetEspressoDataFrameTensorAttachmentClass().CopyFromCVPixelBuffer(0)
-		}},
-		{"EspressoContext.Ctx", func() {
-			var c EspressoContext
-			_ = c.Ctx()
-		}},
-		{"EspressoNetwork.Net", func() {
-			var n EspressoNetwork
-			_ = n.Net()
-		}},
+func TestMappedFileBasePtrType(t *testing.T) {
+	// Compile-time assertions that BasePtr/SetBasePtr use unsafe.Pointer (raw
+	// mmap base address), NOT string/C-string (which would store a dangling Go
+	// pointer that dealloc later munmaps).
+	var _ func(EspressoDataFrameMappedFile) unsafe.Pointer = EspressoDataFrameMappedFile.BasePtr
+	var _ func(EspressoDataFrameMappedFile, unsafe.Pointer) = EspressoDataFrameMappedFile.SetBasePtr
+}
+
+func TestLiveQueryBlobDimensions(t *testing.T) {
+	dir := t.TempDir()
+	netPath := filepath.Join(dir, "model.espresso.net")
+	shapePath := filepath.Join(dir, "model.espresso.shape")
+	weightsPath := filepath.Join(dir, "model.espresso.weights")
+
+	const netJSON = `{
+  "storage": "model.espresso.weights",
+  "format_version": 200,
+  "layers": [
+    {
+      "name": "relu0",
+      "type": "activation",
+      "mode": 0,
+      "bottom": "x",
+      "top": "y",
+      "weights": {}
+    }
+  ]
+}
+`
+	const shapeJSON = `{
+  "layer_shapes": {
+    "x": { "k": 1, "w": 4, "n": 1, "h": 1, "_rank": 4 },
+    "y": { "k": 1, "w": 4, "n": 1, "h": 1, "_rank": 4 }
+  }
+}
+`
+	if err := os.WriteFile(netPath, []byte(netJSON), 0o600); err != nil {
+		t.Fatalf("write net: %v", err)
 	}
-	for _, tc := range cases {
-		t.Run(tc.name, func(t *testing.T) {
-			defer func() {
-				r := recover()
-				if r == nil {
-					t.Fatalf("%s did not panic", tc.name)
-				}
-				msg, ok := r.(string)
-				if !ok || !strings.Contains(msg, "unsupported ABI") {
-					t.Fatalf("%s panicked with %v, want message containing \"unsupported ABI\"", tc.name, r)
-				}
-			}()
-			tc.fn()
-		})
+	if err := os.WriteFile(shapePath, []byte(shapeJSON), 0o600); err != nil {
+		t.Fatalf("write shape: %v", err)
+	}
+	if err := os.WriteFile(weightsPath, make([]byte, 16), 0o600); err != nil {
+		t.Fatalf("write weights: %v", err)
+	}
+
+	ctx, err := EspressoCreateContext(EspressoPlatformCPU, -1)
+	if err != nil || ctx == 0 {
+		t.Fatalf("EspressoCreateContext(CPU) = (%#x, %v)", ctx, err)
+	}
+	defer EspressoContextDestroy(ctx)
+
+	plan, err := EspressoCreatePlan(ctx, 0)
+	if err != nil || plan == 0 {
+		t.Fatalf("EspressoCreatePlan = (%#x, %v)", plan, err)
+	}
+	defer EspressoPlanDestroy(plan)
+
+	pathBytes := append([]byte(netPath), 0)
+	var net EspressoNetworkCStruct
+	rc, err := EspressoPlanAddNetwork(uintptr(plan), &pathBytes[0], uint64(EspressoStorageFP32), &net)
+	if err != nil || rc != 0 {
+		t.Fatalf("EspressoPlanAddNetwork = (%d, %v)", rc, err)
+	}
+	if rc, err := EspressoPlanBuild(plan); err != nil || rc != 0 {
+		t.Fatalf("EspressoPlanBuild = (%d, %v)", rc, err)
+	}
+
+	blobX := append([]byte("x"), 0)
+	var dims [4]uint64
+	rc, err = EspressoNetworkQueryBlobDimensions(uintptr(net.Field0), uintptr(net.Field1), uintptr(unsafe.Pointer(&blobX[0])), &dims)
+	if err != nil || rc != 0 {
+		t.Fatalf("EspressoNetworkQueryBlobDimensions(x) = (%d, %v)", rc, err)
+	}
+	want := [4]uint64{4, 1, 1, 1}
+	if dims != want {
+		t.Errorf("EspressoNetworkQueryBlobDimensions(x) = %v, want %v", dims, want)
 	}
 }
 

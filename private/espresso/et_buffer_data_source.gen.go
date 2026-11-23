@@ -48,14 +48,8 @@ func (ec ETBufferDataSourceClass) Alloc() ETBufferDataSource {
 //
 //   - [ETBufferDataSource.BatchSize]
 //   - [ETBufferDataSource.SetBatchSize]
-//   - [ETBufferDataSource.BlobShapes]
-//   - [ETBufferDataSource.SetBlobShapes]
 //   - [ETBufferDataSource.DataAtIndexKey]
 //   - [ETBufferDataSource.DataPointAtIndexError]
-//   - [ETBufferDataSource.DataStorage]
-//   - [ETBufferDataSource.SetDataStorage]
-//   - [ETBufferDataSource.NonBatchBlobNames]
-//   - [ETBufferDataSource.SetNonBatchBlobNames]
 //   - [ETBufferDataSource.NumberOfDataPoints]
 //   - [ETBufferDataSource.Number_of_data_points]
 //   - [ETBufferDataSource.SetNumber_of_data_points]
@@ -82,14 +76,8 @@ var _ IETBufferDataSource = ETBufferDataSource{}
 //
 //   - [IETBufferDataSource.BatchSize]
 //   - [IETBufferDataSource.SetBatchSize]
-//   - [IETBufferDataSource.BlobShapes]
-//   - [IETBufferDataSource.SetBlobShapes]
 //   - [IETBufferDataSource.DataAtIndexKey]
 //   - [IETBufferDataSource.DataPointAtIndexError]
-//   - [IETBufferDataSource.DataStorage]
-//   - [IETBufferDataSource.SetDataStorage]
-//   - [IETBufferDataSource.NonBatchBlobNames]
-//   - [IETBufferDataSource.SetNonBatchBlobNames]
 //   - [IETBufferDataSource.NumberOfDataPoints]
 //   - [IETBufferDataSource.Number_of_data_points]
 //   - [IETBufferDataSource.SetNumber_of_data_points]
@@ -105,14 +93,8 @@ type IETBufferDataSource interface {
 
 	BatchSize() uint64
 	SetBatchSize(value uint64)
-	BlobShapes() unsafe.Pointer
-	SetBlobShapes(value unsafe.Pointer)
 	DataAtIndexKey(index uint64, key unsafe.Pointer) unsafe.Pointer
 	DataPointAtIndexError(index uint64) (objectivec.IObject, error)
-	DataStorage() unsafe.Pointer
-	SetDataStorage(value unsafe.Pointer)
-	NonBatchBlobNames() unsafe.Pointer
-	SetNonBatchBlobNames(value unsafe.Pointer)
 	NumberOfDataPoints() uint64
 	Number_of_data_points() uint64
 	SetNumber_of_data_points(value uint64)
@@ -192,18 +174,6 @@ func (e ETBufferDataSource) BatchSize() uint64 {
 func (e ETBufferDataSource) SetBatchSize(value uint64) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBatchSize:"), value)
 }
-func (e ETBufferDataSource) BlobShapes() unsafe.Pointer {
-	panic("espresso: BlobShapes (blobShapes) uses C++ std::unordered_map by value; unsupported ABI")
-}
-func (e ETBufferDataSource) SetBlobShapes(value unsafe.Pointer) {
-	panic("espresso: SetBlobShapes (setBlobShapes:) uses C++ std::unordered_map by value; unsupported ABI")
-}
-func (e ETBufferDataSource) DataStorage() unsafe.Pointer {
-	panic("espresso: DataStorage (dataStorage) uses C++ std::shared_ptr by value; unsupported ABI")
-}
-func (e ETBufferDataSource) SetDataStorage(value unsafe.Pointer) {
-	panic("espresso: SetDataStorage (setDataStorage:) uses C++ std::shared_ptr by value; unsupported ABI")
-}
 func (e ETBufferDataSource) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
@@ -215,12 +185,6 @@ func (e ETBufferDataSource) Description() string {
 func (e ETBufferDataSource) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("hash"))
 	return rv
-}
-func (e ETBufferDataSource) NonBatchBlobNames() unsafe.Pointer {
-	panic("espresso: NonBatchBlobNames (nonBatchBlobNames) uses C++ std::vector by value; unsupported ABI")
-}
-func (e ETBufferDataSource) SetNonBatchBlobNames(value unsafe.Pointer) {
-	panic("espresso: SetNonBatchBlobNames (setNonBatchBlobNames:) uses C++ std::vector by value; unsupported ABI")
 }
 func (e ETBufferDataSource) Number_of_data_points() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("number_of_data_points"))
