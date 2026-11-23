@@ -44,13 +44,17 @@ type PlanNetwork struct {
 }
 
 // Buffer wraps a bound Espresso C-API tensor buffer (espresso_buffer_t).
+// It retains a reference to its owning [Plan] so the plan is not finalized
+// while the buffer is live; once the plan is closed, Float32 and Bytes return nil.
 type Buffer struct {
+	plan  *Plan
 	raw   pe.EspressoBuffer
 	count int
 }
 
 // OpenPlan creates a new Espresso C-API execution plan for the selected
-// platform. If no [WithPlatform] option is provided, [PlatformAuto] is used.
+// platform. If no [WithPlatform] option is provided, [PlatformAuto] is used,
+// which prefers ANE first, then GPU, then CPU.
 func OpenPlan(opts ...ContextOption) (*Plan, error) {
 	var cfg contextConfig
 	for _, o := range opts {
@@ -76,6 +80,21 @@ func OpenPlan(opts ...ContextOption) (*Plan, error) {
 		return nil, fmt.Errorf("%w: failed to create C context for platform %s", ErrFramework, cfg.platform)
 	}
 
+	return newPlanFromContext(ctx, plat)
+}
+
+func openPlanForPlatform(plat int32) (*Plan, error) {
+	ctx, err := pe.EspressoCreateContext(plat, -1)
+	if err != nil {
+		return nil, fmt.Errorf("%w: create C context: %v", ErrFramework, err)
+	}
+	if ctx == 0 {
+		return nil, fmt.Errorf("%w: failed to create C context for platform %d", ErrFramework, plat)
+	}
+	return newPlanFromContext(ctx, plat)
+}
+
+func newPlanFromContext(ctx pe.EspressoContextRef, plat int32) (*Plan, error) {
 	plan, err := pe.EspressoCreatePlan(ctx, 0)
 	if err != nil || plan == 0 {
 		_ = pe.EspressoContextDestroy(ctx)
@@ -92,6 +111,15 @@ func OpenPlan(opts ...ContextOption) (*Plan, error) {
 	}
 	runtime.SetFinalizer(p, (*Plan).Close)
 	return p, nil
+}
+
+func (p *Plan) isClosed() bool {
+	if p == nil {
+		return true
+	}
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.closed
 }
 
 // Platform returns the resolved macOS Espresso::platform code used by the plan.
@@ -301,7 +329,7 @@ func (n *PlanNetwork) bindBuffer(name string, modeFlags uintptr, sentinel error)
 	}
 
 	cName := append([]byte(name), 0)
-	buf := &Buffer{}
+	buf := &Buffer{plan: n.plan}
 	rc, err := pe.EspressoNetworkBindBuffer(
 		n.cnet.Field0,
 		uintptr(uint32(n.cnet.Field1)),
@@ -365,18 +393,26 @@ func (b *Buffer) Count() int {
 }
 
 // Float32 returns a float32 slice backed by the Espresso buffer's memory,
-// or nil if the buffer has no data pointer or zero elements.
+// or nil if the buffer has no data pointer, zero elements, or its owning
+// [Plan] has been closed.
 func (b *Buffer) Float32() []float32 {
-	if b.raw.Data == nil || b.count <= 0 {
+	if b == nil || b.raw.Data == nil || b.count <= 0 {
+		return nil
+	}
+	if b.plan != nil && b.plan.isClosed() {
 		return nil
 	}
 	return unsafe.Slice((*float32)(b.raw.Data), b.count)
 }
 
 // Bytes returns a byte slice backed by the Espresso buffer's memory,
-// or nil if the buffer has no data pointer or zero size.
+// or nil if the buffer has no data pointer, zero size, or its owning
+// [Plan] has been closed.
 func (b *Buffer) Bytes() []byte {
-	if b.raw.Data == nil || b.count <= 0 {
+	if b == nil || b.raw.Data == nil || b.count <= 0 {
+		return nil
+	}
+	if b.plan != nil && b.plan.isClosed() {
 		return nil
 	}
 	var sz uint64

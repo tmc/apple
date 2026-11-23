@@ -15,7 +15,8 @@ import (
 
 // Context manages execution state for Espresso networks.
 type Context struct {
-	ctx espresso.EspressoContext
+	ctx              espresso.EspressoContext
+	resolvedPlatform int32
 
 	mu     sync.Mutex
 	closed bool
@@ -32,6 +33,7 @@ type contextConfig struct {
 type ContextOption func(*contextConfig)
 
 // WithPlatform selects the execution backend.
+// [PlatformAuto] (the default) tries backends in order: ANE first, then GPU, then CPU.
 func WithPlatform(p Platform) ContextOption {
 	return func(c *contextConfig) {
 		c.platform = p
@@ -98,13 +100,18 @@ func contextInitialized(ctx espresso.EspressoContext) bool {
 }
 
 // Open creates a new Espresso execution context.
+// If no [WithPlatform] option is provided, [PlatformAuto] is used, which
+// prefers ANE first, then GPU, then CPU.
 func Open(opts ...ContextOption) (*Context, error) {
 	var cfg contextConfig
 	for _, o := range opts {
 		o(&cfg)
 	}
 
-	var ctx espresso.EspressoContext
+	var (
+		ctx          espresso.EspressoContext
+		resolvedPlat int32
+	)
 	for _, plat := range espressoPlatformCandidates(cfg.platform) {
 		cand := espresso.NewEspressoContextWithPlatform(plat)
 		if cand.GetID() == 0 {
@@ -112,6 +119,7 @@ func Open(opts ...ContextOption) (*Context, error) {
 		}
 		if contextInitialized(cand) {
 			ctx = cand
+			resolvedPlat = plat
 			break
 		}
 		objc.Send[struct{}](cand.GetID(), objc.Sel("release"))
@@ -129,7 +137,10 @@ func Open(opts ...ContextOption) (*Context, error) {
 		)
 	}
 
-	c := &Context{ctx: ctx}
+	c := &Context{
+		ctx:              ctx,
+		resolvedPlatform: resolvedPlat,
+	}
 	runtime.SetFinalizer(c, (*Context).Close)
 	return c, nil
 }

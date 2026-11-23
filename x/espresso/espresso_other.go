@@ -4,7 +4,10 @@ package espresso
 
 import (
 	"errors"
+	"fmt"
 	"time"
+
+	"github.com/tmc/apple/x/ane"
 )
 
 // ErrUnsupported is returned on platforms that do not support Espresso.
@@ -95,6 +98,9 @@ func (f *Frame) SetInputBytes(_ string, _ []byte) error { return ErrUnsupported 
 // SetInputIOSurface attaches a named input backed by an IOSurface.
 func (f *Frame) SetInputIOSurface(_ string, _ uintptr) error { return ErrUnsupported }
 
+// SetInputANESurface attaches a named input from an Espresso ANE surface frame.
+func (f *Frame) SetInputANESurface(_ string, _ *ANESurface, _ uint64) error { return ErrUnsupported }
+
 // SetInputCVPixelBuffer attaches a named input from a CVPixelBuffer.
 func (f *Frame) SetInputCVPixelBuffer(_ string, _ uintptr) error { return ErrUnsupported }
 
@@ -103,6 +109,12 @@ func (f *Frame) SetInputImage(_ string, _ []byte, _ int) error { return ErrUnsup
 
 // SetGroundTruth attaches a named ground truth tensor.
 func (f *Frame) SetGroundTruth(_ string, _ []float32, _ Shape) error { return ErrUnsupported }
+
+// SetOutputIOSurface attaches a named output backed by an IOSurface.
+func (f *Frame) SetOutputIOSurface(_ string, _ uintptr) error { return ErrUnsupported }
+
+// SetOutputANESurface attaches a named output from an Espresso ANE surface frame.
+func (f *Frame) SetOutputANESurface(_ string, _ *ANESurface, _ uint64) error { return ErrUnsupported }
 
 // Output returns the named output tensor data.
 func (f *Frame) Output(_ string) ([]float32, error) { return nil, ErrUnsupported }
@@ -174,6 +186,9 @@ func OpenMetal() (*MetalDevice, error) { return nil, ErrUnsupported }
 // Close releases the Metal device.
 func (d *MetalDevice) Close() error { return nil }
 
+// Device returns the underlying Metal device (nil on non-darwin).
+func (d *MetalDevice) Device() any { return nil }
+
 // IsMemoryTight returns whether Espresso's shared Metal singleton reports memory pressure.
 func IsMemoryTight() bool { return false }
 
@@ -198,6 +213,9 @@ type SurfaceLayout struct {
 
 // NewANESurfaceFromLayout creates an ANE IOSurface with explicit model-driven dimensions.
 func NewANESurfaceFromLayout(_ SurfaceLayout) *ANESurface { return nil }
+
+// MetalBuffer returns a Metal buffer backed by the ANE IOSurface.
+func (a *ANESurface) MetalBuffer(_ *MetalDevice, _ uint64) (any, error) { return nil, ErrUnsupported }
 
 // NFrames returns the number of allocated multi-buffer frames.
 func (a *ANESurface) NFrames() uint64 { return 0 }
@@ -303,6 +321,9 @@ func (p *Profile) IsFullyANEResident() bool { return false }
 // CPUFallbackLayers returns supported layers that fell back to CPU instead of ANE.
 func (p *Profile) CPUFallbackLayers() []LayerProfile { return nil }
 
+// ReadProfile extracts profiling data from an EspressoProfilingNetworkInfo.
+func ReadProfile(_ any) *Profile { return nil }
+
 // ProfileNetwork attempts to extract profiling data directly from a loaded
 // network. This is not possible because EspressoNetwork does not expose
 // profiling selectors. Use ReadProfile with an externally obtained
@@ -339,6 +360,9 @@ func (p *Plan) ErrorInfo() (int32, int32, string) { return 0, 0, "" }
 // Close destroys the Espresso plan and its backing C context.
 func (p *Plan) Close() error { return nil }
 
+// RawStruct returns the underlying espresso_network_t handle (nil on non-darwin).
+func (n *PlanNetwork) RawStruct() any { return nil }
+
 // QueryBlobDimensions returns the 4D dimensions of the named tensor blob.
 func (n *PlanNetwork) QueryBlobDimensions(_ string) ([4]uint64, error) {
 	return [4]uint64{}, ErrUnsupported
@@ -364,3 +388,211 @@ func (b *Buffer) Float32() []float32 { return nil }
 
 // Bytes returns a byte slice backed by the buffer's memory.
 func (b *Buffer) Bytes() []byte { return nil }
+
+// CompiledPackage owns the ANE client and loaded package-backed model returned
+// by CompileAndLoadPackage.
+type CompiledPackage struct {
+	Client *ane.Client
+	Model  *ane.Model
+}
+
+// CompileAndLoadPackage compiles and loads an ANE package model.
+func CompileAndLoadPackage(_ string, _ ane.CompileOptions) (*CompiledPackage, error) {
+	return nil, ErrUnsupported
+}
+
+// Close releases the model and its client.
+func (p *CompiledPackage) Close() error { return nil }
+
+// DataSource wraps an Espresso data source for training or inference.
+type DataSource struct{}
+
+// NewBufferDataSource creates an in-memory data source.
+func NewBufferDataSource() *DataSource { return &DataSource{} }
+
+// FromFolder creates a data source from a directory of images.
+func FromFolder(_ string, _ bool) *DataSource { return &DataSource{} }
+
+// WithCache wraps a data source with caching.
+func (d *DataSource) WithCache() *DataSource { return &DataSource{} }
+
+// Count returns the number of data points.
+func (d *DataSource) Count() int { return 0 }
+
+// NumClasses returns the number of classes.
+func (d *DataSource) NumClasses() int { return 0 }
+
+// ClassNames returns the class label names.
+func (d *DataSource) ClassNames() []string { return nil }
+
+// ObjcID returns the underlying ObjC object pointer.
+func (d *DataSource) ObjcID() uintptr { return 0 }
+
+// LossType identifies the loss function.
+type LossType int
+
+const (
+	LossCrossEntropy LossType = iota
+	LossL2
+)
+
+// LossDef wraps an Espresso loss definition for training.
+type LossDef struct{}
+
+// LossConfig specifies loss function parameters.
+type LossConfig struct {
+	Type           LossType
+	InputName      string
+	TargetName     string
+	LossOutputName string
+}
+
+// NewLoss creates a loss definition from the given config.
+func NewLoss(_ LossConfig) *LossDef { return &LossDef{} }
+
+// CrossEntropyLoss creates a cross-entropy loss function.
+func CrossEntropyLoss(_, _, _ string) *LossDef { return &LossDef{} }
+
+// L2Loss creates an L2 loss function.
+func L2Loss(_, _, _ string) *LossDef { return &LossDef{} }
+
+// InputName returns the network output tensor name.
+func (l *LossDef) InputName() string { return "" }
+
+// TargetName returns the ground truth tensor name.
+func (l *LossDef) TargetName() string { return "" }
+
+// LossOutputName returns the loss output tensor name.
+func (l *LossDef) LossOutputName() string { return "" }
+
+// Close releases the loss definition resources.
+func (l *LossDef) Close() error { return nil }
+
+// ModelDef describes a network topology for training or inference.
+type ModelDef struct{}
+
+// FromNetworkPath creates a ModelDef from an Espresso network file path.
+func FromNetworkPath(_ string) (*ModelDef, error) { return nil, ErrUnsupported }
+
+// FromNetworkPathWithIO creates a ModelDef with explicit input/output names.
+func FromNetworkPathWithIO(_ string, _, _ []string) (*ModelDef, error) { return nil, ErrUnsupported }
+
+// MLPConfig describes a multi-layer perceptron architecture.
+type MLPConfig struct {
+	InputSize  int
+	HiddenSize int
+	OutputSize int
+}
+
+// NewMLP creates a predefined MLP model.
+func NewMLP(_ MLPConfig) (*ModelDef, error) { return nil, ErrUnsupported }
+
+// Inputs returns the inference input tensor names.
+func (m *ModelDef) Inputs() []string { return nil }
+
+// Outputs returns the inference output tensor names.
+func (m *ModelDef) Outputs() []string { return nil }
+
+// LayerNames returns the layer names in the network.
+func (m *ModelDef) LayerNames() []string { return nil }
+
+// OptimizerDef wraps an Espresso optimizer definition for training.
+type OptimizerDef struct{}
+
+// SGDConfig configures a stochastic gradient descent optimizer.
+type SGDConfig struct {
+	LearningRate float32
+	Momentum     float32
+	WeightDecay  float32
+	LRDecayEpoch float32
+}
+
+// NewSGD creates an SGD optimizer with the given configuration.
+func NewSGD(_ SGDConfig) *OptimizerDef { return &OptimizerDef{} }
+
+// LearningRate returns the current learning rate.
+func (o *OptimizerDef) LearningRate() float32 { return 0 }
+
+// Momentum returns the momentum factor.
+func (o *OptimizerDef) Momentum() float32 { return 0 }
+
+// WeightDecay returns the L2 regularization strength.
+func (o *OptimizerDef) WeightDecay() float32 { return 0 }
+
+// SetLearningRate updates the learning rate.
+func (o *OptimizerDef) SetLearningRate(_ float32) {}
+
+var (
+	ErrTrainerInit = fmt.Errorf("espresso: trainer initialization failed")
+	ErrTrainerFit  = fmt.Errorf("espresso: training fit failed")
+	ErrInference   = fmt.Errorf("espresso: inference failed")
+)
+
+// Trainer wraps ETTask for Espresso on-device training.
+type Trainer struct{}
+
+// TrainerConfig configures trainer creation.
+type TrainerConfig struct {
+	Model     *ModelDef
+	Optimizer *OptimizerDef
+	Loss      *LossDef
+}
+
+// NewTrainer creates a training task from the given configuration.
+func NewTrainer(_ TrainerConfig) (*Trainer, error) { return nil, ErrUnsupported }
+
+// Fit trains the model for the given number of epochs.
+func (t *Trainer) Fit(_ int, _ *DataSource, _ func()) error { return ErrUnsupported }
+
+// FitBatches trains for the given number of batches.
+func (t *Trainer) FitBatches(_ uint32, _ *DataSource, _ func()) error { return ErrUnsupported }
+
+// Predict runs inference on the data source.
+func (t *Trainer) Predict(_ *DataSource, _ func()) error { return ErrUnsupported }
+
+// MoveToGPU transfers the model to GPU memory.
+func (t *Trainer) MoveToGPU(_ int) error { return ErrUnsupported }
+
+// SaveWeights saves the current model weights to the given path.
+func (t *Trainer) SaveWeights(_ string) {}
+
+// SaveWeightsInferenceMode saves the weights and reverts to inference mode.
+func (t *Trainer) SaveWeightsInferenceMode(_ string) {}
+
+// SetDumpData enables or disables data dumping for debugging.
+func (t *Trainer) SetDumpData(_ bool) {}
+
+// Close releases the trainer resources.
+func (t *Trainer) Close() error { return nil }
+
+type stubPass string
+
+func (p stubPass) Name() string        { return string(p) }
+func (p stubPass) Run(_ *Network) bool { return false }
+
+func FuseConvBatchNorm() Pass              { return stubPass("fuse_conv_batchnorm") }
+func FuseAddReLU() Pass                    { return stubPass("fuse_add_and_relu") }
+func FuseGELU() Pass                       { return stubPass("fuse_gelu_with_erf") }
+func FuseFastGELU() Pass                   { return stubPass("fuse_fast_gelu") }
+func FusePad() Pass                        { return stubPass("fuse_pad") }
+func FuseAffineScale() Pass                { return stubPass("fuse_affine_scale") }
+func FuseGRUActivation() Pass              { return stubPass("fuse_gru_activation") }
+func ReduceBatchMatMulToInnerProduct() Pass { return stubPass("strength_reduction_batch_matmul_to_inner_product") }
+func ReduceGatherToSlice() Pass            { return stubPass("strength_reduction_gather_to_slice") }
+func ReduceGatherToLookup() Pass           { return stubPass("strength_reduction_gather_to_lookup") }
+func RemoveIdentityTransposes() Pass       { return stubPass("strength_reduction_remove_identity_transposes") }
+func RemoveReshapeChain() Pass             { return stubPass("remove_reshape_chain") }
+func ReduceReshapeToFlatten() Pass         { return stubPass("strength_reduction_reshape_to_flatten") }
+func QuantizeGathers() Pass                { return stubPass("quantize_gathers") }
+func TransformQuantizeKernel() Pass        { return stubPass("transform_quantize_kernel") }
+func TransformStaticQuantizeKernel() Pass  { return stubPass("transform_static_quantize_kernel") }
+func MergePyTorchLayerNorm() Pass          { return stubPass("merge_pytorch_layernorm") }
+func MergeTFLayerNorm() Pass               { return stubPass("merge_tf_layernorm") }
+func MergeChannelNorm() Pass               { return stubPass("merge_channel_norm") }
+func MergeTFNormalization() Pass           { return stubPass("merge_tf_normalization") }
+func RemoveNHWCNCHWTransposes() Pass       { return stubPass("remove_nhwc_nchw_transposes") }
+func RemoveSeqWWSeqTransposes() Pass       { return stubPass("remove_seqw_wseq_transposes") }
+func FoldConstants() Pass                  { return stubPass("fold_constants") }
+func FindSharedWeights() Pass              { return stubPass("find_shared_weights") }
+func CompressSegments() Pass               { return stubPass("compress_segments") }
+func TransposeInnerProductWeights() Pass   { return stubPass("transpose_inner_product_weights") }

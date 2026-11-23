@@ -7,8 +7,14 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
+	"unsafe"
+
+	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
+	pe "github.com/tmc/apple/private/espresso"
 )
 
 // writeMinimalReluNet writes a minimal valid Espresso network (single ReLU
@@ -71,11 +77,12 @@ func TestOpenPlatforms(t *testing.T) {
 	for _, tc := range []struct {
 		name     string
 		platform Platform
+		wantAny  []int
 	}{
-		{"Auto", PlatformAuto},
-		{"CPU", PlatformCPU},
-		{"GPU", PlatformGPU},
-		{"ANE", PlatformANE},
+		{"Auto", PlatformAuto, []int{int(pe.EspressoPlatformANE), int(pe.EspressoPlatformGPU), int(pe.EspressoPlatformCPU)}},
+		{"CPU", PlatformCPU, []int{int(pe.EspressoPlatformCPU)}},
+		{"GPU", PlatformGPU, []int{int(pe.EspressoPlatformGPU), int(pe.EspressoPlatformMPS)}},
+		{"ANE", PlatformANE, []int{int(pe.EspressoPlatformANE)}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ctx, err := Open(WithPlatform(tc.platform))
@@ -84,11 +91,14 @@ func TestOpenPlatforms(t *testing.T) {
 			}
 			// Calling Platform() on a NULL-backed _ctx.__ptr_ SIGSEGVs.
 			got := ctx.Platform()
-			if got < 0 {
-				t.Errorf("Open(%s).Platform() = %d, want >= 0", tc.name, got)
+			if !slices.Contains(tc.wantAny, got) {
+				t.Errorf("Open(%s).Platform() = %d, want one of %v", tc.name, got, tc.wantAny)
 			}
 			if err := ctx.Close(); err != nil {
 				t.Fatalf("Close(%s): %v", tc.name, err)
+			}
+			if gotAfter := ctx.Platform(); gotAfter != 0 {
+				t.Errorf("Platform() after Close = %d, want 0", gotAfter)
 			}
 			if err := ctx.Close(); err != nil {
 				t.Fatalf("second Close(%s): %v", tc.name, err)
@@ -212,6 +222,157 @@ func TestPlanErrorInfo(t *testing.T) {
 	}
 }
 
+func TestBufferAfterPlanClose(t *testing.T) {
+	netPath := writeMinimalReluNet(t)
+	plan, err := OpenPlan(WithPlatform(PlatformCPU))
+	if err != nil {
+		t.Fatalf("OpenPlan: %v", err)
+	}
+	net, err := plan.AddNetwork(netPath, StorageFP32)
+	if err != nil {
+		_ = plan.Close()
+		t.Fatalf("AddNetwork: %v", err)
+	}
+	if err := plan.Build(); err != nil {
+		_ = plan.Close()
+		t.Fatalf("Build: %v", err)
+	}
+	inBuf, err := net.BindBuffer("x")
+	if err != nil {
+		_ = plan.Close()
+		t.Fatalf("BindBuffer(x): %v", err)
+	}
+	outBuf, err := net.BindBuffer("y")
+	if err != nil {
+		_ = plan.Close()
+		t.Fatalf("BindBuffer(y): %v", err)
+	}
+	if inBuf.Float32() == nil || inBuf.Bytes() == nil {
+		_ = plan.Close()
+		t.Fatal("inBuf slices nil before Plan.Close")
+	}
+
+	if err := plan.Close(); err != nil {
+		t.Fatalf("Plan.Close: %v", err)
+	}
+	if got := inBuf.Float32(); got != nil {
+		t.Errorf("inBuf.Float32() after Plan.Close = len %d, want nil", len(got))
+	}
+	if got := inBuf.Bytes(); got != nil {
+		t.Errorf("inBuf.Bytes() after Plan.Close = len %d, want nil", len(got))
+	}
+	if got := outBuf.Float32(); got != nil {
+		t.Errorf("outBuf.Float32() after Plan.Close = len %d, want nil", len(got))
+	}
+	if got := outBuf.Bytes(); got != nil {
+		t.Errorf("outBuf.Bytes() after Plan.Close = len %d, want nil", len(got))
+	}
+}
+
+func TestNetworkEval(t *testing.T) {
+	netPath := writeMinimalReluNet(t)
+
+	for _, tc := range []struct {
+		name     string
+		platform Platform
+	}{
+		{"CPU", PlatformCPU},
+		{"GPU", PlatformGPU},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx, err := Open(WithPlatform(tc.platform))
+			if err != nil {
+				t.Fatalf("Open(%s): %v", tc.name, err)
+			}
+			defer ctx.Close()
+
+			net, err := ctx.LoadNetworkFromFile(netPath)
+			if err != nil {
+				t.Fatalf("LoadNetworkFromFile: %v", err)
+			}
+			defer net.Close()
+
+			if got := net.LayerCount(); got != 1 {
+				t.Errorf("LayerCount() = %d, want 1", got)
+			}
+			if !net.HasLayer("relu0") {
+				t.Errorf("HasLayer(relu0) = false, want true (layers=%v)", net.LayerNames())
+			}
+
+			shape := Shape{Batch: 1, Channels: 1, Height: 1, Width: 4}
+			input := []float32{-2.5, -0.25, 0.0, 3.75}
+			want := []float32{0.0, 0.0, 0.0, 3.75}
+
+			f := NewFrame()
+			if err := f.SetInput("x", input, shape); err != nil {
+				t.Fatalf("SetInput: %v", err)
+			}
+			if err := net.Eval(f); err != nil {
+				t.Fatalf("Eval: %v", err)
+			}
+			out, err := f.Output("y")
+			if err != nil {
+				t.Fatalf("Output(y): %v", err)
+			}
+			if len(out) < len(want) {
+				t.Fatalf("len(Output(y)) = %d, want >= %d", len(out), len(want))
+			}
+			for i, w := range want {
+				if math.Abs(float64(out[i]-w)) > 1e-4 {
+					t.Errorf("Eval out[%d] = %v, want %v (full=%v)", i, out[i], w, out[:4])
+				}
+			}
+
+			// Verify EvalAsync as well.
+			f2 := NewFrame()
+			if err := f2.SetInput("x", []float32{-1.0, 2.0, -3.0, 4.5}, shape); err != nil {
+				t.Fatalf("SetInput(f2): %v", err)
+			}
+			if err := <-net.EvalAsync(f2); err != nil {
+				t.Fatalf("EvalAsync: %v", err)
+			}
+			out2, err := f2.Output("y")
+			if err != nil {
+				t.Fatalf("Output(y) after EvalAsync: %v", err)
+			}
+			want2 := []float32{0.0, 2.0, 0.0, 4.5}
+			for i, w := range want2 {
+				if math.Abs(float64(out2[i]-w)) > 1e-4 {
+					t.Errorf("EvalAsync out[%d] = %v, want %v", i, out2[i], w)
+				}
+			}
+
+			// Verify EvalWithStorage.
+			f3 := NewFrame()
+			if err := f3.SetInput("x", []float32{1.25, -4.0, 0.5, -0.1}, shape); err != nil {
+				t.Fatalf("SetInput(f3): %v", err)
+			}
+			fs := NewFrameStorage(f3)
+			if err := net.EvalWithStorage(fs, EvalOptions{}); err != nil {
+				t.Fatalf("EvalWithStorage: %v", err)
+			}
+			out3, err := f3.Output("y")
+			if err != nil {
+				t.Fatalf("Output(y) after EvalWithStorage: %v", err)
+			}
+			want3 := []float32{1.25, 0.0, 0.5, 0.0}
+			for i, w := range want3 {
+				if math.Abs(float64(out3[i]-w)) > 1e-4 {
+					t.Errorf("EvalWithStorage out[%d] = %v, want %v", i, out3[i], w)
+				}
+			}
+
+			// Closed network must return ErrClosed.
+			if err := net.Close(); err != nil {
+				t.Fatalf("Close: %v", err)
+			}
+			if err := net.Eval(f); !errors.Is(err, ErrClosed) {
+				t.Errorf("Eval after Close = %v, want ErrClosed", err)
+			}
+		})
+	}
+}
+
 func TestFrameSetGroundTruthAndNilCVPixelBuffer(t *testing.T) {
 	f := NewFrame()
 	gt := []float32{1, 2, 3, 4}
@@ -221,6 +382,31 @@ func TestFrameSetGroundTruthAndNilCVPixelBuffer(t *testing.T) {
 	if len(f.groundTruth["target"]) != 16 {
 		t.Errorf("groundTruth pin len = %d, want 16", len(f.groundTruth["target"]))
 	}
+
+	// Verify the ObjC EspressoDataFrame actually stored the ground truth attachment.
+	names := nsArrayToStrings(f.df.GroundTruthAttachmentNames())
+	if !slices.Contains(names, "target") {
+		t.Errorf("GroundTruthAttachmentNames() = %v, want to contain %q", names, "target")
+	}
+	att := f.df.GetGroundTruthAttachment(objectivec.Object{ID: objc.String("target")})
+	if att == nil || att.GetID() == 0 {
+		t.Fatal("GetGroundTruthAttachment(target) returned nil")
+	}
+	dfa := pe.EspressoDataFrameAttachmentFromID(att.GetID())
+	if got := dfa.Size(); got != 16 {
+		t.Errorf("ground truth attachment Size() = %d, want 16", got)
+	}
+	ptr := dfa.RawPointer()
+	if ptr == nil {
+		t.Fatal("ground truth attachment RawPointer() is nil")
+	}
+	gotVals := unsafe.Slice((*float32)(ptr), 4)
+	for i, w := range gt {
+		if gotVals[i] != w {
+			t.Errorf("ground truth[%d] = %v, want %v", i, gotVals[i], w)
+		}
+	}
+
 	if err := f.SetGroundTruth("short", []float32{1}, Shape{Batch: 1, Channels: 1, Height: 1, Width: 4}); err == nil {
 		t.Error("SetGroundTruth with short slice succeeded, want error")
 	}

@@ -9,7 +9,7 @@ import (
 type Platform int
 
 const (
-	PlatformAuto Platform = iota // Espresso selects per-layer
+	PlatformAuto Platform = iota // tries ANE first, then GPU, then CPU
 	PlatformCPU
 	PlatformGPU
 	PlatformANE

@@ -6,15 +6,18 @@ import (
 	"context"
 	"fmt"
 	"time"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
+	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/private/espresso"
 )
 
 // FrameStorage holds reusable multi-frame storage for batch or repeated evaluation.
 type FrameStorage struct {
 	storage espresso.EspressoDataFrameStorage
+	frames  []*Frame
 }
 
 // NewFrameStorage creates reusable storage from the given frames.
@@ -25,7 +28,9 @@ func NewFrameStorage(frames ...*Frame) *FrameStorage {
 		arr.AddObject(f.df)
 	}
 	storage.SetDataFrames(arr)
-	return &FrameStorage{storage: storage}
+	copied := make([]*Frame, len(frames))
+	copy(copied, frames)
+	return &FrameStorage{storage: storage, frames: copied}
 }
 
 // Eval executes the network on the given frame synchronously.
@@ -72,6 +77,18 @@ func (n *Network) EvalWithStorage(fs *FrameStorage, opts EvalOptions) error {
 
 	if n.closed {
 		return ErrClosed
+	}
+
+	if n.plan != nil && n.pnet != nil {
+		for i, f := range fs.frames {
+			if f == nil {
+				continue
+			}
+			if err := n.evalFramePlanLocked(f); err != nil {
+				return fmt.Errorf("frame %d: %w", i, err)
+			}
+		}
+		return nil
 	}
 
 	if opts.UseCVPixelBuffers {
@@ -133,6 +150,10 @@ func (n *Network) EvalWithOptions(f *Frame, opts EvalOptions) error {
 		return ErrClosed
 	}
 
+	if n.plan != nil && n.pnet != nil {
+		return n.evalFramePlanLocked(f)
+	}
+
 	if opts.UseCVPixelBuffers {
 		n.binder.SetUse_cvpixelbuffer(1)
 	}
@@ -150,8 +171,9 @@ func (n *Network) EvalWithOptions(f *Frame, opts EvalOptions) error {
 	// Create a single-frame storage for the storage executor.
 	storage := espresso.NewEspressoDataFrameStorage()
 	defer objc.Send[struct{}](storage.GetID(), objc.Sel("release"))
+	// NewArrayWithObject wraps +[NSArray arrayWithObject:], which returns an
+	// autoreleased (+0) array; do not release it.
 	frames := foundation.NewArrayWithObject(f.df)
-	defer objc.Send[struct{}](frames.GetID(), objc.Sel("release"))
 	storage.SetDataFrames(frames)
 
 	// Execute with timeout.
@@ -173,5 +195,99 @@ func (n *Network) EvalWithOptions(f *Frame, opts EvalOptions) error {
 		return fmt.Errorf("%w: bind returned %d", ErrBindOutput, rc)
 	}
 
+	return nil
+}
+
+// evalFramePlanLocked executes f against n.plan / n.pnet using the Espresso C
+// buffer binding API, copying input attachments into bound input buffers,
+// running Plan.ExecuteSync, and populating output attachments on f.
+func (n *Network) evalFramePlanLocked(f *Frame) error {
+	if f == nil {
+		return fmt.Errorf("%w: nil frame", ErrEval)
+	}
+
+	// Bind and copy inputs from frame.
+	for _, name := range f.InputNames() {
+		key := objectivec.Object{ID: objc.String(name)}
+		att := f.df.GetInputAttachment(key)
+		if att == nil || att.GetID() == 0 {
+			continue
+		}
+		dfa := espresso.EspressoDataFrameAttachmentFromID(att.GetID())
+		ptr := dfa.RawPointer()
+		size := int(dfa.Size())
+		if ptr == nil || size <= 0 {
+			return fmt.Errorf("%w: input %q has no data", ErrBindInput, name)
+		}
+
+		inBuf, err := n.pnet.BindInputBuffer(name)
+		if err != nil {
+			return err
+		}
+		dst := inBuf.Bytes()
+		if len(dst) < size {
+			return fmt.Errorf("%w: input %q size %d exceeds buffer size %d", ErrBindInput, name, size, len(dst))
+		}
+		copy(dst, unsafe.Slice((*byte)(ptr), size))
+	}
+
+	// Bind outputs: honor any pre-attached outputs on the frame first, then
+	// bind terminal outputs discovered from the network IR.
+	type boundOutput struct {
+		name        string
+		buf         *Buffer
+		preAttached bool
+	}
+	seen := make(map[string]bool)
+	var outputs []boundOutput
+
+	for _, name := range f.OutputNames() {
+		if seen[name] {
+			continue
+		}
+		outBuf, err := n.pnet.BindOutputBuffer(name)
+		if err != nil {
+			return err
+		}
+		seen[name] = true
+		outputs = append(outputs, boundOutput{name: name, buf: outBuf, preAttached: true})
+	}
+	for _, name := range n.outputNames() {
+		if seen[name] {
+			continue
+		}
+		outBuf, err := n.pnet.BindOutputBuffer(name)
+		if err != nil {
+			continue
+		}
+		seen[name] = true
+		outputs = append(outputs, boundOutput{name: name, buf: outBuf})
+	}
+
+	if err := n.plan.ExecuteSync(); err != nil {
+		return err
+	}
+
+	// Copy results back into the frame's output attachments.
+	for _, o := range outputs {
+		src := o.buf.Bytes()
+		if len(src) == 0 {
+			continue
+		}
+		if o.preAttached {
+			key := objectivec.Object{ID: objc.String(o.name)}
+			att := f.df.GetOutputAttachment(key)
+			if att != nil && att.GetID() != 0 {
+				dfa := espresso.EspressoDataFrameAttachmentFromID(att.GetID())
+				if ptr := dfa.RawPointer(); ptr != nil && int(dfa.Size()) >= len(src) {
+					copy(unsafe.Slice((*byte)(ptr), len(src)), src)
+					continue
+				}
+			}
+		}
+		copied := make([]byte, len(src))
+		copy(copied, src)
+		f.setOutputBytes(o.name, copied)
+	}
 	return nil
 }

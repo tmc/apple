@@ -19,8 +19,9 @@ import (
 type Frame struct {
 	df espresso.EspressoDataFrame
 
-	// inputs and groundTruth track pinned Go slices so they aren't GC'd during execution.
+	// inputs, outputs, and groundTruth track pinned Go slices so they aren't GC'd during execution.
 	inputs      map[string][]byte
+	outputs     map[string][]byte
 	groundTruth map[string][]byte
 }
 
@@ -29,8 +30,25 @@ func NewFrame() *Frame {
 	return &Frame{
 		df:          espresso.NewEspressoDataFrame(),
 		inputs:      make(map[string][]byte),
+		outputs:     make(map[string][]byte),
 		groundTruth: make(map[string][]byte),
 	}
+}
+
+// setOutputBytes pins data on the frame and attaches it as a named output tensor.
+func (f *Frame) setOutputBytes(name string, data []byte) {
+	if f.outputs == nil {
+		f.outputs = make(map[string][]byte)
+	}
+	f.outputs[name] = data
+
+	att := espresso.NewEspressoDataFrameTensorAttachment()
+	att.SetRawPointer(unsafe.Pointer(unsafe.SliceData(data)))
+	att.SetSize(uint64(len(data)))
+
+	dict := f.outputDict()
+	dict.SetObjectForKey(att, foundation.NSStringFromID(objc.String(name)))
+	f.df.SetOutputAttachments(dict)
 }
 
 // SetInput attaches a named float32 input tensor.

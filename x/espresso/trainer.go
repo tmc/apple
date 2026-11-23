@@ -53,6 +53,11 @@ func NewTrainer(cfg TrainerConfig) (*Trainer, error) {
 				return nil, fmt.Errorf("%w: failed to initialize ETModelDef for %s", ErrTrainerInit, cfg.Model.path)
 			}
 			defer objc.Send[struct{}](ownedModelDef.GetID(), objc.Sel("release"))
+			if cfg.Loss != nil {
+				if names := ownedModelDef.LayerNames(); names != nil && names.GetID() != 0 {
+					ownedModelDef.ConfigureLayersToTrainReinitializeVariables(names, false)
+				}
+			}
 			modelObj = objectivec.Object{ID: ownedModelDef.GetID()}
 		default:
 			return nil, fmt.Errorf("%w: model does not provide an ETModelDef", ErrTrainerInit)

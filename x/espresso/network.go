@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"path/filepath"
 	"runtime"
 	"slices"
 	"sort"
@@ -22,6 +21,8 @@ import (
 // Network is a loaded Espresso neural network ready for execution.
 type Network struct {
 	net      espresso.EspressoNetwork
+	plan     *Plan
+	pnet     *PlanNetwork
 	cnet     espresso.EspressoNetworkCStruct
 	ctx      *Context
 	binder   espresso.EspressoDataFrameExecutor
@@ -115,69 +116,130 @@ func (c *Context) LoadNetwork(ir []byte, opts ...NetworkOption) (*Network, error
 	return n, nil
 }
 
-// LoadNetworkFromFile loads a network from an Espresso net.json file.
-// If no WithBinSerializerID option is given, it searches for sidecar weight files.
+// LoadNetworkFromFile loads an Espresso network from a .espresso.net file
+// using a C-API execution plan on the context's platform.
 func (c *Context) LoadNetworkFromFile(path string, opts ...NetworkOption) (*Network, error) {
+	if c.isClosed() {
+		return nil, ErrClosed
+	}
+
 	ir, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("espresso load: %w", err)
 	}
 
-	// Auto-resolve weight file if no explicit bin serializer ID.
-	var hasBinSerializer bool
-	for _, o := range opts {
-		var cfg networkConfig
-		o(&cfg)
-		if cfg.binSerializerID != nil {
-			hasBinSerializer = true
-			break
+	plan, err := openPlanForPlatform(c.resolvedPlatform)
+	if err != nil {
+		return nil, err
+	}
+	pnet, err := plan.AddNetwork(path, StorageFP32)
+	if err != nil {
+		_ = plan.Close()
+		return nil, err
+	}
+	if err := plan.Build(); err != nil {
+		_ = plan.Close()
+		return nil, err
+	}
+
+	binder := espresso.NewEspressoDataFrameExecutor()
+	storExec := espresso.NewEspressoDataFrameStorageExecutor()
+
+	n := &Network{
+		plan:     plan,
+		pnet:     pnet,
+		cnet:     pnet.cnet,
+		ctx:      c,
+		binder:   binder,
+		storExec: storExec,
+		irJSON:   ir,
+	}
+	runtime.SetFinalizer(n, (*Network).Close)
+	return n, nil
+}
+
+// outputNames returns the terminal output blob names declared in n.irJSON
+// (top blobs not consumed as bottom by any layer, falling back to all top blobs).
+func (n *Network) outputNames() []string {
+	if len(n.irJSON) == 0 {
+		return nil
+	}
+	var ir struct {
+		Layers json.RawMessage `json:"layers"`
+	}
+	if err := json.Unmarshal(n.irJSON, &ir); err != nil || len(ir.Layers) == 0 {
+		return nil
+	}
+
+	type rawLayer struct {
+		Bottom json.RawMessage `json:"bottom"`
+		Top    json.RawMessage `json:"top"`
+	}
+	var layers []rawLayer
+	if err := json.Unmarshal(ir.Layers, &layers); err != nil {
+		var layerMap map[string]rawLayer
+		if err := json.Unmarshal(ir.Layers, &layerMap); err != nil {
+			return nil
+		}
+		for _, l := range layerMap {
+			layers = append(layers, l)
 		}
 	}
-	if !hasBinSerializer {
-		if wf := resolveWeightFile(path); wf != "" {
-			weights, err := os.ReadFile(wf)
-			if err == nil {
-				opts = append(opts, WithBinSerializerID(weights))
+
+	parseBlobs := func(raw json.RawMessage) []string {
+		if len(raw) == 0 {
+			return nil
+		}
+		var s string
+		if err := json.Unmarshal(raw, &s); err == nil {
+			var out []string
+			for _, part := range strings.Split(s, ",") {
+				if part = strings.TrimSpace(part); part != "" {
+					out = append(out, part)
+				}
+			}
+			return out
+		}
+		var ss []string
+		if err := json.Unmarshal(raw, &ss); err == nil {
+			return ss
+		}
+		return nil
+	}
+
+	consumed := make(map[string]bool)
+	var allTops []string
+	seenTop := make(map[string]bool)
+	for _, l := range layers {
+		for _, b := range parseBlobs(l.Bottom) {
+			consumed[b] = true
+		}
+		for _, top := range parseBlobs(l.Top) {
+			if !seenTop[top] {
+				seenTop[top] = true
+				allTops = append(allTops, top)
 			}
 		}
 	}
 
-	return c.LoadNetwork(ir, opts...)
-}
-
-// resolveWeightFile searches for sidecar .bin files next to a net.json file.
-// Search order: stem.weights.bin, weights.bin, stem.bin, first .bin in directory.
-func resolveWeightFile(jsonPath string) string {
-	dir := filepath.Dir(jsonPath)
-	stem := strings.TrimSuffix(filepath.Base(jsonPath), filepath.Ext(jsonPath))
-
-	candidates := []string{
-		filepath.Join(dir, stem+".weights.bin"),
-		filepath.Join(dir, "weights.bin"),
-		filepath.Join(dir, stem+".bin"),
-	}
-	for _, c := range candidates {
-		if _, err := os.Stat(c); err == nil {
-			return c
+	var terminal []string
+	for _, top := range allTops {
+		if !consumed[top] {
+			terminal = append(terminal, top)
 		}
 	}
-
-	// Fallback: first .bin in same directory.
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		return ""
+	if len(terminal) > 0 {
+		return terminal
 	}
-	for _, e := range entries {
-		if !e.IsDir() && strings.HasSuffix(e.Name(), ".bin") {
-			return filepath.Join(dir, e.Name())
-		}
-	}
-	return ""
+	return allTops
 }
 
 // LayerCount returns the number of layers in the network.
 func (n *Network) LayerCount() int {
-	return int(n.net.Layers_size())
+	if n.net.GetID() != 0 {
+		return int(n.net.Layers_size())
+	}
+	return len(n.LayerNames())
 }
 
 // Close releases network resources.
@@ -202,25 +264,45 @@ func (n *Network) Close() error {
 		objc.Send[struct{}](n.net.GetID(), objc.Sel("release"))
 		n.net = espresso.EspressoNetwork{}
 	}
+	var planErr error
+	if n.plan != nil {
+		planErr = n.plan.Close()
+		n.plan = nil
+		n.pnet = nil
+	}
 	n.cnet = espresso.EspressoNetworkCStruct{}
 	runtime.SetFinalizer(n, nil)
-	return nil
+	return planErr
 }
 
-// LayerNames returns the names of all layers in topological order.
-// Falls back to sorted keys from the IR JSON if available.
+// LayerNames returns the names of all layers in topological order when
+// represented as a JSON array, or sorted keys when represented as a map.
 func (n *Network) LayerNames() []string {
 	if len(n.irJSON) == 0 {
 		return nil
 	}
-	var ir struct {
+	var arrIR struct {
+		Layers []struct {
+			Name string `json:"name"`
+		} `json:"layers"`
+	}
+	if err := json.Unmarshal(n.irJSON, &arrIR); err == nil && len(arrIR.Layers) > 0 {
+		names := make([]string, 0, len(arrIR.Layers))
+		for _, l := range arrIR.Layers {
+			if l.Name != "" {
+				names = append(names, l.Name)
+			}
+		}
+		return names
+	}
+	var mapIR struct {
 		Layers map[string]json.RawMessage `json:"layers"`
 	}
-	if err := json.Unmarshal(n.irJSON, &ir); err != nil {
+	if err := json.Unmarshal(n.irJSON, &mapIR); err != nil {
 		return nil
 	}
-	names := make([]string, 0, len(ir.Layers))
-	for k := range ir.Layers {
+	names := make([]string, 0, len(mapIR.Layers))
+	for k := range mapIR.Layers {
 		names = append(names, k)
 	}
 	sort.Strings(names)

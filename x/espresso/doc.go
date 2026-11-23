@@ -11,7 +11,7 @@
 //	}
 //	defer ctx.Close()
 //
-//	net, err := ctx.LoadNetwork(irJSON)
+//	net, err := ctx.LoadNetworkFromFile("model.espresso.net")
 //	if err != nil {
 //		log.Fatal(err)
 //	}
