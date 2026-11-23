@@ -25,3 +25,20 @@ func ExampleGetEspressoNetworkClass() {
 	// Output:
 	// class name: EspressoNetwork
 }
+
+func ExampleEspressoCreateContext() {
+	ctx, err := espresso.EspressoCreateContext(espresso.EspressoPlatformCPU, 0)
+	if err != nil {
+		fmt.Println("create error:", err)
+		return
+	}
+	fmt.Println("context created:", ctx != 0)
+	if err := espresso.EspressoContextDestroy(ctx); err != nil {
+		fmt.Println("destroy error:", err)
+		return
+	}
+	fmt.Println("context destroyed")
+	// Output:
+	// context created: true
+	// context destroyed
+}
