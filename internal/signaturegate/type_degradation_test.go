@@ -157,8 +157,6 @@ var knownFindings = map[string]string{
 	"private/diskimages2/disk_images2.gen.go: DiskImages2Class.ManagedAttachWithParamsHandleError(param 1): IDIDeviceHandle -> *DIDeviceHandle (named type lost its identity)": "correction, not degradation: same out-parameter as AttachWithParamsHandleError",
 	"private/texttospeech/tts_speech_manager.gen.go: TTSSpeechManager.AudioSession(result 0): objectivec.IObject -> objc.ID (named type lost its identity)":                    "AVAudioSession has no binding; both spellings are untyped",
 	"private/texttospeech/tts_speech_manager.gen.go: TTSSpeechManager.SetAudioSession(param 0): objectivec.IObject -> objc.ID (named type lost its identity)":                  "AVAudioSession has no binding; both spellings are untyped",
-	"private/espresso/functions.gen.go: EspressoBufferGetSize(arity): 1 params, 2 results -> 2 params, 2 results (signature arity changed)":                                    "correction, not degradation: espresso_buffer_get_size(const espresso_buffer_t *buf, size_t *out_size) writes the byte size through x1 and returns int32 status; the old 1-parameter form left x1 holding garbage and SIGSEGVed on dereference (verified live in private/espresso/runtime_conformance_test.go)",
-	"private/espresso/functions.gen.go: tryEspressoBufferGetSize(arity): 1 params, 2 results -> 2 params, 2 results (signature arity changed)":                                 "the unexported binder for EspressoBufferGetSize; same correction",
 }
 
 func TestNoTypeDegradationAgainstBaseline(t *testing.T) {
