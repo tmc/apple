@@ -5,11 +5,15 @@ package appleneuralengine
 import (
 	"unsafe"
 
-	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
 // C struct types
+
+// ANEAuditToken
+type ANEAuditToken struct {
+	Val [8]uint32
+}
 
 // ANEBufferStruct
 type ANEBufferStruct struct {
@@ -44,7 +48,7 @@ type ANENotificationMessageStruct struct {
 	Field1 int32
 	Field2 int32
 	Field3 unsafe.Pointer
-	Field4 *objc.ID
+	Field4 [4]unsafe.Pointer
 	Field5 [4]uint32
 }
 

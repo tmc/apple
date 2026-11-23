@@ -141,6 +141,36 @@ func ANEGetValidateNetworkSupportedVersion() (uint32, error) {
 	return tryANEGetValidateNetworkSupportedVersion()
 }
 
+var _aNEValidateMILNetworkOnHost func(arg0 uint64, arg1 corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
+var _aNEValidateMILNetworkOnHostErr error
+
+func tryANEValidateMILNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	if _aNEValidateMILNetworkOnHost == nil {
+		return *new(corefoundation.CFDictionaryRef), symbolCallError("ANEValidateMILNetworkOnHost", "", _aNEValidateMILNetworkOnHostErr)
+	}
+	return _aNEValidateMILNetworkOnHost(arg0, arg1), nil
+}
+
+// ANEValidateMILNetworkOnHost signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: x0 forwarded as uint64 first arg to -[_ANEVirtualClient validateNetworkCreate:uuid:function:directoryPath:scratchPadPath:milTextData:], x1 passed to CFDictionaryGetValue, returns the CFDictionaryRef from validateNetworkCreate:.
+func ANEValidateMILNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	return tryANEValidateMILNetworkOnHost(arg0, arg1)
+}
+
+var _aNEValidateMLIRNetworkOnHost func(arg0 uint64, arg1 corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
+var _aNEValidateMLIRNetworkOnHostErr error
+
+func tryANEValidateMLIRNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	if _aNEValidateMLIRNetworkOnHost == nil {
+		return *new(corefoundation.CFDictionaryRef), symbolCallError("ANEValidateMLIRNetworkOnHost", "", _aNEValidateMLIRNetworkOnHostErr)
+	}
+	return _aNEValidateMLIRNetworkOnHost(arg0, arg1), nil
+}
+
+// ANEValidateMLIRNetworkOnHost signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: forwards (x0, x1) directly to -[_ANEVirtualClient validateNetworkCreateMLIR:validation_params:] and returns its CFDictionaryRef result.
+func ANEValidateMLIRNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
+	return tryANEValidateMLIRNetworkOnHost(arg0, arg1)
+}
+
 var _aNEValidateNetworkCreate func(arg0 objectivec.Object, arg1 objectivec.Object) int32
 var _aNEValidateNetworkCreateErr error
 
@@ -156,6 +186,21 @@ func ANEValidateNetworkCreate(arg0 objectivec.Object, arg1 objectivec.Object) (i
 	return tryANEValidateNetworkCreate(arg0, arg1)
 }
 
+var _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier func(arg0 objectivec.Object) corefoundation.CFDictionaryRef
+var _aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr error
+
+func tryANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0 objectivec.Object) (corefoundation.CFDictionaryRef, error) {
+	if _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier == nil {
+		return *new(corefoundation.CFDictionaryRef), symbolCallError("ANEValidateNetworkCreateGenerateFailedGlobalIdentifier", "", _aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr)
+	}
+	return _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0), nil
+}
+
+// ANEValidateNetworkCreateGenerateFailedGlobalIdentifier signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: takes 1 ObjC object in x0 (retained via objc_retain and inserted via setValue:forKey:), returns a +1 CFMutableDictionaryRef created by CFDictionaryCreateMutable; caller owns the returned reference and must release it with CFRelease.
+func ANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0 objectivec.Object) (corefoundation.CFDictionaryRef, error) {
+	return tryANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0)
+}
+
 var _aNEValidateNetworkCreateVMHost func(arg0 objectivec.Object, arg1 objectivec.Object, arg2 objectivec.Object, arg3 objectivec.Object, arg4 uintptr) int32
 var _aNEValidateNetworkCreateVMHostErr error
 
@@ -169,51 +214,6 @@ func tryANEValidateNetworkCreateVMHost(arg0 objectivec.Object, arg1 objectivec.O
 // ANEValidateNetworkCreateVMHost signature evidence: disassembly, macOS 26.6 arm64e, binary extracted from the dyld shared cache with ipsw: arity from the prologue; four parameters classified by objc_msgSend receiver use and objc_retain; arg4 shown to be a pointer by an authenticated load, kind unmeasured.
 func ANEValidateNetworkCreateVMHost(arg0 objectivec.Object, arg1 objectivec.Object, arg2 objectivec.Object, arg3 objectivec.Object, arg4 uintptr) (int32, error) {
 	return tryANEValidateNetworkCreateVMHost(arg0, arg1, arg2, arg3, arg4)
-}
-
-var _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier func(arg0 objectivec.Object) corefoundation.CFDictionaryRef
-var _aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr error
-
-func tryANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0 objectivec.Object) (corefoundation.CFDictionaryRef, error) {
-	if _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier == nil {
-		return 0, symbolCallError("ANEValidateNetworkCreateGenerateFailedGlobalIdentifier", "", _aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr)
-	}
-	return _aNEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0), nil
-}
-
-// ANEValidateNetworkCreateGenerateFailedGlobalIdentifier signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: takes 1 ObjC object in x0 (retained via objc_retain and inserted via setValue:forKey:), returns CFMutableDictionaryRef created by CFDictionaryCreateMutable.
-func ANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0 objectivec.Object) (corefoundation.CFDictionaryRef, error) {
-	return tryANEValidateNetworkCreateGenerateFailedGlobalIdentifier(arg0)
-}
-
-var _aNEValidateMILNetworkOnHost func(arg0 uint64, arg1 corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
-var _aNEValidateMILNetworkOnHostErr error
-
-func tryANEValidateMILNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
-	if _aNEValidateMILNetworkOnHost == nil {
-		return 0, symbolCallError("ANEValidateMILNetworkOnHost", "", _aNEValidateMILNetworkOnHostErr)
-	}
-	return _aNEValidateMILNetworkOnHost(arg0, arg1), nil
-}
-
-// ANEValidateMILNetworkOnHost signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: x0 forwarded as uint64 first arg to -[_ANEVirtualClient validateNetworkCreate:uuid:function:directoryPath:scratchPadPath:milTextData:], x1 passed to CFDictionaryGetValue, returns the CFDictionaryRef from validateNetworkCreate:...
-func ANEValidateMILNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
-	return tryANEValidateMILNetworkOnHost(arg0, arg1)
-}
-
-var _aNEValidateMLIRNetworkOnHost func(arg0 uint64, arg1 corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef
-var _aNEValidateMLIRNetworkOnHostErr error
-
-func tryANEValidateMLIRNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
-	if _aNEValidateMLIRNetworkOnHost == nil {
-		return 0, symbolCallError("ANEValidateMLIRNetworkOnHost", "", _aNEValidateMLIRNetworkOnHostErr)
-	}
-	return _aNEValidateMLIRNetworkOnHost(arg0, arg1), nil
-}
-
-// ANEValidateMLIRNetworkOnHost signature evidence: disassembly, macOS 26.6.2 arm64e, binary extracted from the dyld shared cache with ipsw: forwards (x0, x1) directly to -[_ANEVirtualClient validateNetworkCreateMLIR:validation_params:] and returns its CFDictionaryRef result.
-func ANEValidateMLIRNetworkOnHost(arg0 uint64, arg1 corefoundation.CFDictionaryRef) (corefoundation.CFDictionaryRef, error) {
-	return tryANEValidateMLIRNetworkOnHost(arg0, arg1)
 }
 
 var _aNEDaemonInterface func() objectivec.Object
@@ -251,11 +251,11 @@ func init() {
 		return
 	}
 	registerFunc(&_aNEGetValidateNetworkSupportedVersion, &_aNEGetValidateNetworkSupportedVersionErr, frameworkHandle, "ANEGetValidateNetworkSupportedVersion", "")
-	registerFunc(&_aNEValidateNetworkCreate, &_aNEValidateNetworkCreateErr, frameworkHandle, "ANEValidateNetworkCreate", "")
-	registerFunc(&_aNEValidateNetworkCreateVMHost, &_aNEValidateNetworkCreateVMHostErr, frameworkHandle, "ANEValidateNetworkCreateVMHost", "")
-	registerFunc(&_aNEValidateNetworkCreateGenerateFailedGlobalIdentifier, &_aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr, frameworkHandle, "ANEValidateNetworkCreateGenerateFailedGlobalIdentifier", "")
 	registerFunc(&_aNEValidateMILNetworkOnHost, &_aNEValidateMILNetworkOnHostErr, frameworkHandle, "ANEValidateMILNetworkOnHost", "")
 	registerFunc(&_aNEValidateMLIRNetworkOnHost, &_aNEValidateMLIRNetworkOnHostErr, frameworkHandle, "ANEValidateMLIRNetworkOnHost", "")
+	registerFunc(&_aNEValidateNetworkCreate, &_aNEValidateNetworkCreateErr, frameworkHandle, "ANEValidateNetworkCreate", "")
+	registerFunc(&_aNEValidateNetworkCreateGenerateFailedGlobalIdentifier, &_aNEValidateNetworkCreateGenerateFailedGlobalIdentifierErr, frameworkHandle, "ANEValidateNetworkCreateGenerateFailedGlobalIdentifier", "")
+	registerFunc(&_aNEValidateNetworkCreateVMHost, &_aNEValidateNetworkCreateVMHostErr, frameworkHandle, "ANEValidateNetworkCreateVMHost", "")
 	registerFunc(&_aNEDaemonInterface, &_aNEDaemonInterfaceErr, frameworkHandle, "_ANEDaemonInterface", "")
 	registerFunc(&_aNEDaemonInterfacePrivate, &_aNEDaemonInterfacePrivateErr, frameworkHandle, "_ANEDaemonInterfacePrivate", "")
 }

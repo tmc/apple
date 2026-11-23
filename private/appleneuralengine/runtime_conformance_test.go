@@ -63,6 +63,21 @@ func TestRuntimeStructABI(t *testing.T) {
 	if got, want := unsafe.Sizeof(DeviceExtendedInfo{}), uintptr(88); got != want {
 		t.Errorf("unsafe.Sizeof(DeviceExtendedInfo{}) = %d, want %d", got, want)
 	}
+	if got, want := unsafe.Sizeof(ANEAuditToken{}), uintptr(32); got != want {
+		t.Errorf("unsafe.Sizeof(ANEAuditToken{}) = %d, want %d", got, want)
+	}
+	if got, want := unsafe.Sizeof(VirtANEModel{}), uintptr(2640); got != want {
+		t.Errorf("unsafe.Sizeof(VirtANEModel{}) = %d, want %d", got, want)
+	}
+	if got, want := unsafe.Offsetof(VirtANEModel{}.Field19), uintptr(857); got != want {
+		t.Errorf("unsafe.Offsetof(VirtANEModel.Field19) = %d, want %d", got, want)
+	}
+	if got, want := unsafe.Offsetof(VirtANEModel{}.Field20), uintptr(860); got != want {
+		t.Errorf("unsafe.Offsetof(VirtANEModel.Field20) = %d, want %d", got, want)
+	}
+	if got, want := unsafe.Offsetof(VirtANEModel{}.Field62), uintptr(2632); got != want {
+		t.Errorf("unsafe.Offsetof(VirtANEModel.Field62) = %d, want %d", got, want)
+	}
 }
 
 // TestRuntimeGlobalVars verifies that every bound global string variable
@@ -206,36 +221,46 @@ func TestRuntimeCSymbols(t *testing.T) {
 // TestRuntimeSafetyFixes exercises S0/S1 runtime safety fixes directly.
 func TestRuntimeSafetyFixes(t *testing.T) {
 	// ModelWithMILTextWeightsOptionsPlistIsMILModel must not crash with
-	// NSInvalidArgumentException when the class selector is absent on macOS 26.6.2.
-	_ = GetANEInMemoryModelDescriptorClass().ModelWithMILTextWeightsOptionsPlistIsMILModel(
+	// NSInvalidArgumentException when the class selector is absent on macOS 26.6.2,
+	// and with nil inputs returns a zero object.
+	desc := GetANEInMemoryModelDescriptorClass().ModelWithMILTextWeightsOptionsPlistIsMILModel(
 		objectivec.Object{},
 		objectivec.Object{},
 		objectivec.Object{},
 		true,
 	)
+	if desc.GetID() != 0 {
+		t.Errorf("ModelWithMILTextWeightsOptionsPlistIsMILModel(nil, ...) = %#x, want 0", desc.GetID())
+	}
 
-	// ANEModelToken audit_token_t methods must safely reject nil *[8]uint32
-	// instead of dereferencing NULL in ldp q0, q1, [x2].
+	// ANEModelToken audit_token_t methods pass the 32-byte ANEAuditToken struct
+	// by value (AAPCS64 indirect pointer / amd64 stack), so zero-value tokens
+	// cannot dereference NULL.
+	var zeroTok ANEAuditToken
 	tokClass := GetANEModelTokenClass()
-	if obj := tokClass.CodeSigningIDForProcessIdentifier(nil, 0); obj.GetID() != 0 {
-		t.Errorf("CodeSigningIDForProcessIdentifier(nil, 0) = %#x, want 0", obj.GetID())
-	}
-	if obj := tokClass.ProcessNameForIdentifier(nil, 0); obj.GetID() != 0 {
-		t.Errorf("ProcessNameForIdentifier(nil, 0) = %#x, want 0", obj.GetID())
-	}
-	if obj := tokClass.TeamIDForProcessIdentifier(nil, 0); obj.GetID() != 0 {
-		t.Errorf("TeamIDForProcessIdentifier(nil, 0) = %#x, want 0", obj.GetID())
-	}
-	if obj := tokClass.TokenWithAuditTokenModelIdentifierProcessIdentifier(nil, objectivec.Object{}, 0); obj.GetID() != 0 {
-		t.Errorf("TokenWithAuditTokenModelIdentifierProcessIdentifier(nil, ...) = %#x, want 0", obj.GetID())
-	}
-	if tok := NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(nil, objectivec.Object{}, 0); tok.ID != 0 {
-		t.Errorf("NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(nil, ...) = %#x, want 0", tok.ID)
-	}
+	_ = tokClass.CodeSigningIDForProcessIdentifier(zeroTok, 0)
+	_ = tokClass.ProcessNameForIdentifier(zeroTok, 0)
+	_ = tokClass.TeamIDForProcessIdentifier(zeroTok, 0)
+	_ = tokClass.TokenWithAuditTokenModelIdentifierProcessIdentifier(zeroTok, objectivec.Object{}, 0)
+	_ = NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(zeroTok, objectivec.Object{}, 0)
 
 	// TrimmedModelPathTrimmedPath takes an NSURL* and an NSString** (^@) out-parameter.
+	// Passing nil must be rejected safely without crashing.
+	testURL := foundation.NewURLFileURLWithPath("/tmp/test/model.mil")
+	if ok := GetANEStringsClass().TrimmedModelPathTrimmedPath(testURL, nil); ok {
+		t.Errorf("TrimmedModelPathTrimmedPath(url, nil) = true, want false")
+	}
 	var trimmed objc.ID
-	_ = GetANEStringsClass().TrimmedModelPathTrimmedPath(foundation.NewURLFileURLWithPath("/tmp/test/model.mil"), &trimmed)
+	ok := GetANEStringsClass().TrimmedModelPathTrimmedPath(testURL, &trimmed)
+	if ok && trimmed == 0 {
+		t.Errorf("TrimmedModelPathTrimmedPath returned true with trimmed == 0")
+	}
+	if trimmed != 0 {
+		gotStr := foundation.NSStringFromID(trimmed).String()
+		if gotStr == "" {
+			t.Errorf("TrimmedModelPathTrimmedPath populated empty NSString")
+		}
+	}
 }
 
 type boundSendCall struct {
@@ -697,23 +722,27 @@ func checkGoTypeMatchesEncoding(goType string, rt objcinspect.Type, isReturn boo
 		return nil
 
 	case objcinspect.KindPointer:
-		// Pointer encodings (^@, ^v, ^{__IOSurface}, ^{VMData=...}, etc.)
-		if goType == "unsafe.Pointer" || goType == "uintptr" || strings.HasPrefix(goType, "*") ||
-			strings.HasSuffix(goType, "Ref") || goType == "objc.ID" || strings.HasPrefix(goType, "[]") ||
-			goType == "string" {
+		// Pointer encodings (^@, ^v, ^{__IOSurface}, ^{VMData=...}, etc.).
+		// Reject bare objc.ID and uintptr so pointer-vs-object or pointer-vs-int
+		// mutations fail loudly.
+		if goType == "objc.ID" || goType == "uintptr" {
+			return fmt.Errorf("Go type %q does not match pointer encoding %q", goType, rt.Encoding)
+		}
+		if goType == "unsafe.Pointer" || strings.HasPrefix(goType, "*") ||
+			strings.HasSuffix(goType, "Ref") || strings.HasPrefix(goType, "[]") {
 			return nil
 		}
 		return fmt.Errorf("Go type %q does not match pointer encoding %q", goType, rt.Encoding)
 
 	case objcinspect.KindStruct:
-		// On arm64 AAPCS64, structs > 16B (like 32B audit_token_t `{?=[8I]}`)
-		// are passed by indirect pointer in xN, so unsafe.Pointer or *[8]uint32
-		// is valid as an argument, while return types must be the Go struct.
-		if !isReturn && (goType == "unsafe.Pointer" || strings.HasPrefix(goType, "*")) {
-			return nil
-		}
-		if goType == "struct{}" || goType == "objc.ID" || goType == "bool" ||
-			goType == "int32" || goType == "uint32" || goType == "int64" || goType == "uint64" {
+		// By-value struct arguments and returns must use a Go struct type,
+		// never uintptr, unsafe.Pointer, a pointer, objc.ID, or a scalar.
+		if goType == "struct{}" || goType == "objc.ID" || goType == "uintptr" ||
+			goType == "unsafe.Pointer" || strings.HasPrefix(goType, "*") ||
+			goType == "bool" || goType == "float32" || goType == "float64" ||
+			goType == "int" || goType == "uint" || goType == "int8" || goType == "uint8" ||
+			goType == "int16" || goType == "uint16" || goType == "int32" || goType == "uint32" ||
+			goType == "int64" || goType == "uint64" || goType == "string" {
 			return fmt.Errorf("Go type %q does not match struct encoding %q", goType, rt.Encoding)
 		}
 		return nil

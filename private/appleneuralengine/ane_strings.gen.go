@@ -392,6 +392,9 @@ func (_ANEStringsClass ANEStringsClass) Testing_zeroModelName() objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (_ANEStringsClass ANEStringsClass) TrimmedModelPathTrimmedPath(path objectivec.IObject, path2 *objc.ID) bool {
+	if path2 == nil {
+		return false
+	}
 	rv := objc.SendIfResponds[bool](objc.ID(_ANEStringsClass.class), objc.Sel("trimmedModelPath:trimmedPath:"), path, unsafe.Pointer(path2))
 	return rv
 }
