@@ -1,6 +1,6 @@
 // Command predict loads a CoreML model and prints its description as JSON.
 //
-// It accepts both compiled (.mlmodelc) and uncompiled (.mlmodel) model files.
+// It accepts both compiled (.mlmodelc) and uncompiled (.mlmodel, .mlpackage) model files.
 // Uncompiled models are compiled on the fly before loading.
 //
 // Usage:
@@ -68,8 +68,8 @@ func run(modelPath string) error {
 
 	url := foundation.NewURLFileURLWithPath(absPath)
 
-	// If the model is uncompiled (.mlmodel), compile it first.
-	if strings.HasSuffix(absPath, ".mlmodel") {
+	// If the model is uncompiled (.mlmodel or .mlpackage), compile it first.
+	if strings.HasSuffix(absPath, ".mlmodel") || strings.HasSuffix(absPath, ".mlpackage") {
 		compiledURL, err := coreml.GetMLModelClass().CompileModelAtURL(context.Background(), url)
 		if err != nil {
 			return fmt.Errorf("compile model: %w", err)
@@ -77,12 +77,15 @@ func run(modelPath string) error {
 		url = *compiledURL
 	}
 
-	model, err := coreml.NewModelWithContentsOfURLError(url)
+	model, err := coreml.NewMLModelWithContentsOfURLError(url)
 	if err != nil {
 		return fmt.Errorf("load model: %w", err)
 	}
 
-	desc := model.ModelDescription().(coreml.MLModelDescription)
+	desc, ok := model.ModelDescription().(coreml.MLModelDescription)
+	if !ok || desc.ID == 0 {
+		return fmt.Errorf("unexpected model description type %T", model.ModelDescription())
+	}
 
 	info := modelInfo{
 		Path:                   absPath,
@@ -91,16 +94,38 @@ func run(modelPath string) error {
 		IsUpdatable:            desc.IsUpdatable(),
 	}
 
-	info.Inputs = describeFeatures(desc.InputDescriptionsByName().(foundation.NSDictionary))
-	info.Outputs = describeFeatures(desc.OutputDescriptionsByName().(foundation.NSDictionary))
-	info.Metadata = extractMetadata(desc.Metadata().(foundation.NSDictionary))
+	inputDict, ok := desc.InputDescriptionsByName().(foundation.NSDictionary)
+	if !ok {
+		return fmt.Errorf("unexpected input descriptions type %T", desc.InputDescriptionsByName())
+	}
+	outputDict, ok := desc.OutputDescriptionsByName().(foundation.NSDictionary)
+	if !ok {
+		return fmt.Errorf("unexpected output descriptions type %T", desc.OutputDescriptionsByName())
+	}
+	metaDict, ok := desc.Metadata().(foundation.NSDictionary)
+	if !ok {
+		return fmt.Errorf("unexpected metadata type %T", desc.Metadata())
+	}
+
+	info.Inputs, err = describeFeatures(inputDict)
+	if err != nil {
+		return fmt.Errorf("describe inputs: %w", err)
+	}
+	info.Outputs, err = describeFeatures(outputDict)
+	if err != nil {
+		return fmt.Errorf("describe outputs: %w", err)
+	}
+	info.Metadata = extractMetadata(metaDict)
 
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	return enc.Encode(info)
 }
 
-func describeFeatures(dict foundation.NSDictionary) []featureInfo {
+func describeFeatures(dict foundation.NSDictionary) ([]featureInfo, error) {
+	if dict.ID == 0 {
+		return nil, nil
+	}
 	keys := dict.AllKeys()
 	features := make([]featureInfo, 0, len(keys))
 	for _, k := range keys {
@@ -116,7 +141,10 @@ func describeFeatures(dict foundation.NSDictionary) []featureInfo {
 
 		switch fd.Type() {
 		case coreml.MLFeatureTypeMultiArray:
-			c := fd.MultiArrayConstraint().(coreml.MLMultiArrayConstraint)
+			c, ok := fd.MultiArrayConstraint().(coreml.MLMultiArrayConstraint)
+			if !ok {
+				return nil, fmt.Errorf("feature %q: unexpected multi-array constraint type %T", name, fd.MultiArrayConstraint())
+			}
 			if c.ID != 0 {
 				for _, n := range c.Shape() {
 					fi.Shape = append(fi.Shape, int(n.IntValue()))
@@ -124,7 +152,10 @@ func describeFeatures(dict foundation.NSDictionary) []featureInfo {
 				fi.DataType = c.DataType().String()
 			}
 		case coreml.MLFeatureTypeImage:
-			c := fd.ImageConstraint().(coreml.MLImageConstraint)
+			c, ok := fd.ImageConstraint().(coreml.MLImageConstraint)
+			if !ok {
+				return nil, fmt.Errorf("feature %q: unexpected image constraint type %T", name, fd.ImageConstraint())
+			}
 			if c.ID != 0 {
 				fi.PixelsWide = c.PixelsWide()
 				fi.PixelsHigh = c.PixelsHigh()
@@ -134,11 +165,11 @@ func describeFeatures(dict foundation.NSDictionary) []featureInfo {
 
 		features = append(features, fi)
 	}
-	return features
+	return features, nil
 }
 
 func extractMetadata(dict foundation.NSDictionary) map[string]string {
-	if dict.Count() == 0 {
+	if dict.ID == 0 || dict.Count() == 0 {
 		return nil
 	}
 	m := make(map[string]string)
