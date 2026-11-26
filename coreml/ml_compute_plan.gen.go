@@ -196,7 +196,7 @@ func (c MLComputePlan) EstimatedCostOfMLProgramOperation(operation IMLModelStruc
 // See: https://developer.apple.com/documentation/CoreML/MLComputePlan-85vdw/loadContentsOfURL:configuration:completionHandler:
 func (_MLComputePlanClass MLComputePlanClass) LoadContentsOfURLConfigurationCompletionHandler(url foundation.NSURL, configuration IMLModelConfiguration, handler MLComputePlanErrorHandler) {
 	_block2, _ := NewMLComputePlanErrorBlock(handler)
-	objc.Send[objc.ID](objc.ID(_MLComputePlanClass.class), objc.Sel("loadContentsOfURL:configuration:completionHandler:"), url, configuration, _block2)
+	objc.Send[struct{}](objc.ID(_MLComputePlanClass.class), objc.Sel("loadContentsOfURL:configuration:completionHandler:"), url, configuration, _block2)
 }
 
 // Construct the compute plan of a model asynchronously given the model asset.
@@ -212,7 +212,7 @@ func (_MLComputePlanClass MLComputePlanClass) LoadContentsOfURLConfigurationComp
 // See: https://developer.apple.com/documentation/CoreML/MLComputePlan-85vdw/loadModelAsset:configuration:completionHandler:
 func (_MLComputePlanClass MLComputePlanClass) LoadModelAssetConfigurationCompletionHandler(asset IMLModelAsset, configuration IMLModelConfiguration, handler MLComputePlanErrorHandler) {
 	_block2, _ := NewMLComputePlanErrorBlock(handler)
-	objc.Send[objc.ID](objc.ID(_MLComputePlanClass.class), objc.Sel("loadModelAsset:configuration:completionHandler:"), asset, configuration, _block2)
+	objc.Send[struct{}](objc.ID(_MLComputePlanClass.class), objc.Sel("loadModelAsset:configuration:completionHandler:"), asset, configuration, _block2)
 }
 
 // The model structure.

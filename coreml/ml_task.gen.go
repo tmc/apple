@@ -148,14 +148,14 @@ func NewMLTask() MLTask {
 //
 // See: https://developer.apple.com/documentation/CoreML/MLTask/resume()
 func (t MLTask) Resume() {
-	objc.Send[objc.ID](t.ID, objc.Sel("resume"))
+	objc.Send[struct{}](t.ID, objc.Sel("resume"))
 }
 
 // Cancels a machine learning task before it completes.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLTask/cancel()
 func (t MLTask) Cancel() {
-	objc.Send[objc.ID](t.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](t.ID, objc.Sel("cancel"))
 }
 
 // A unique name of the task to distinguish it from all other tasks at

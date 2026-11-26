@@ -103,7 +103,7 @@ func NewMLDictionaryConstraint() MLDictionaryConstraint {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLDictionaryConstraint/init(coder:)
-func NewDictionaryConstraintWithCoder(coder foundation.INSCoder) MLDictionaryConstraint {
+func NewMLDictionaryConstraintWithCoder(coder foundation.INSCoder) MLDictionaryConstraint {
 	instance := getMLDictionaryConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLDictionaryConstraintFromID(rv)
@@ -115,7 +115,7 @@ func (d MLDictionaryConstraint) InitWithCoder(coder foundation.INSCoder) MLDicti
 	return rv
 }
 func (d MLDictionaryConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The key type for the dictionary.

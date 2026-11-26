@@ -111,7 +111,7 @@ func NewMLMultiArrayConstraint() MLMultiArrayConstraint {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArrayConstraint/init(coder:)
-func NewMultiArrayConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayConstraint {
+func NewMLMultiArrayConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayConstraint {
 	instance := getMLMultiArrayConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMultiArrayConstraintFromID(rv)
@@ -123,7 +123,7 @@ func (m MLMultiArrayConstraint) InitWithCoder(coder foundation.INSCoder) MLMulti
 	return rv
 }
 func (m MLMultiArrayConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The shape of the multi array.

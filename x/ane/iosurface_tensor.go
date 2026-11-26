@@ -118,7 +118,7 @@ func (t *IOSurfaceTensor) MLMultiArray() (coreml.MLMultiArray, error) {
 		nsShape[i] = foundation.GetNSNumberClass().NumberWithInteger(d)
 	}
 
-	arr := coreml.NewMultiArrayWithPixelBufferShape(
+	arr := coreml.NewMLMultiArrayWithPixelBufferShape(
 		corevideo.CVImageBufferRef(t.pixelBuf),
 		nsShape,
 	)
@@ -254,9 +254,9 @@ func (t *IOSurfaceTensor) MLFeatureValue() (coreml.MLFeatureValue, error) {
 	if err != nil {
 		return coreml.MLFeatureValue{}, err
 	}
-	fv := coreml.NewFeatureValueWithMultiArray(arr)
+	fv := coreml.NewMLFeatureValueWithMultiArray(arr)
 	if fv.ID == 0 {
-		return coreml.MLFeatureValue{}, fmt.Errorf("ane: NewFeatureValueWithMultiArray returned nil")
+		return coreml.MLFeatureValue{}, fmt.Errorf("ane: NewMLFeatureValueWithMultiArray returned nil")
 	}
 	return fv, nil
 }

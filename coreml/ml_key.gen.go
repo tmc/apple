@@ -112,7 +112,7 @@ func NewMLKey() MLKey {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLKey/init(coder:)
-func NewKeyWithCoder(coder foundation.INSCoder) MLKey {
+func NewMLKeyWithCoder(coder foundation.INSCoder) MLKey {
 	instance := getMLKeyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLKeyFromID(rv)
@@ -124,7 +124,7 @@ func (k MLKey) InitWithCoder(coder foundation.INSCoder) MLKey {
 	return rv
 }
 func (k MLKey) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](k.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](k.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of the machine learning key.

@@ -177,7 +177,7 @@ func NewMLFeatureDescription() MLFeatureDescription {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureDescription/init(coder:)
-func NewFeatureDescriptionWithCoder(coder foundation.INSCoder) MLFeatureDescription {
+func NewMLFeatureDescriptionWithCoder(coder foundation.INSCoder) MLFeatureDescription {
 	instance := getMLFeatureDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLFeatureDescriptionFromID(rv)
@@ -205,7 +205,7 @@ func (f MLFeatureDescription) InitWithCoder(coder foundation.INSCoder) MLFeature
 	return rv
 }
 func (f MLFeatureDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of this feature.

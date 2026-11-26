@@ -35,7 +35,7 @@ var (
 
 var (
 	// See: https://developer.apple.com/documentation/coreml/mlmodelcollection/didchangenotification
-	MLModelCollectionDidChangeNotification foundation.NSNotification
+	MLModelCollectionDidChangeNotification foundation.NSNotificationName
 )
 
 var (
@@ -81,7 +81,13 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "MLModelCollectionDidChangeNotification"); err == nil && ptr != 0 {
-		MLModelCollectionDidChangeNotification = objc.ValueAt[foundation.NSNotification](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				MLModelCollectionDidChangeNotification = foundation.NSNotificationName(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "MLModelCreatorDefinedKey"); err == nil && ptr != 0 {

@@ -194,7 +194,7 @@ func NewMLModelConfiguration() MLModelConfiguration {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLModelConfiguration/init(coder:)
-func NewModelConfigurationWithCoder(coder foundation.INSCoder) MLModelConfiguration {
+func NewMLModelConfigurationWithCoder(coder foundation.INSCoder) MLModelConfiguration {
 	instance := getMLModelConfigurationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLModelConfigurationFromID(rv)
@@ -206,7 +206,7 @@ func (m MLModelConfiguration) InitWithCoder(coder foundation.INSCoder) MLModelCo
 	return rv
 }
 func (m MLModelConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Function name that [MLModel] will use.

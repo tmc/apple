@@ -122,7 +122,7 @@ func NewMLParameterDescription() MLParameterDescription {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLParameterDescription/init(coder:)
-func NewParameterDescriptionWithCoder(coder foundation.INSCoder) MLParameterDescription {
+func NewMLParameterDescriptionWithCoder(coder foundation.INSCoder) MLParameterDescription {
 	instance := getMLParameterDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLParameterDescriptionFromID(rv)
@@ -134,7 +134,7 @@ func (p MLParameterDescription) InitWithCoder(coder foundation.INSCoder) MLParam
 	return rv
 }
 func (p MLParameterDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The default value for the parameter.

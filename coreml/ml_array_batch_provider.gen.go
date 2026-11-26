@@ -140,7 +140,7 @@ func NewMLArrayBatchProvider() MLArrayBatchProvider {
 // arrays.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLArrayBatchProvider/init(dictionary:)
-func NewArrayBatchProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLArrayBatchProvider, error) {
+func NewMLArrayBatchProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLArrayBatchProvider, error) {
 	var errorPtr objc.ID
 	instance := getMLArrayBatchProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
@@ -159,7 +159,7 @@ func NewArrayBatchProviderWithDictionaryError(dictionary foundation.INSDictionar
 // array: The array of feature providers for the batch.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLArrayBatchProvider/init(array:)
-func NewArrayBatchProviderWithFeatureProviderArray(array []objectivec.IObject) MLArrayBatchProvider {
+func NewMLArrayBatchProviderWithFeatureProviderArray(array []objectivec.IObject) MLArrayBatchProvider {
 	instance := getMLArrayBatchProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFeatureProviderArray:"), objectivec.IObjectSliceToNSArray(array))
 	return MLArrayBatchProviderFromID(rv)

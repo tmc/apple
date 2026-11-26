@@ -117,7 +117,7 @@ func NewMLUpdateTask() MLUpdateTask {
 // progressHandlers: The closures the task calls during the update process.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLUpdateTask/init(forModelAt:trainingData:configuration:progressHandlers:)
-func NewUpdateTaskForModelAtURLTrainingDataConfigurationProgressHandlersError(modelURL foundation.NSURL, trainingData MLBatchProvider, configuration IMLModelConfiguration, progressHandlers IMLUpdateProgressHandlers) (MLUpdateTask, error) {
+func NewMLUpdateTaskForModelAtURLTrainingDataConfigurationProgressHandlersError(modelURL foundation.NSURL, trainingData MLBatchProvider, configuration IMLModelConfiguration, progressHandlers IMLUpdateProgressHandlers) (MLUpdateTask, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLUpdateTaskClass().class), objc.Sel("updateTaskForModelAtURL:trainingData:configuration:progressHandlers:error:"), modelURL, trainingData, configuration, progressHandlers, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -141,7 +141,7 @@ func NewUpdateTaskForModelAtURLTrainingDataConfigurationProgressHandlersError(mo
 // progressHandlers: The closures the task calls during the update process.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLUpdateTask/init(forModelAt:trainingData:progressHandlers:)
-func NewUpdateTaskForModelAtURLTrainingDataProgressHandlersError(modelURL foundation.NSURL, trainingData MLBatchProvider, progressHandlers IMLUpdateProgressHandlers) (MLUpdateTask, error) {
+func NewMLUpdateTaskForModelAtURLTrainingDataProgressHandlersError(modelURL foundation.NSURL, trainingData MLBatchProvider, progressHandlers IMLUpdateProgressHandlers) (MLUpdateTask, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLUpdateTaskClass().class), objc.Sel("updateTaskForModelAtURL:trainingData:progressHandlers:error:"), modelURL, trainingData, progressHandlers, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -167,7 +167,7 @@ func NewUpdateTaskForModelAtURLTrainingDataProgressHandlersError(modelURL founda
 //
 // See: https://developer.apple.com/documentation/CoreML/MLUpdateTask/resume(withParameters:)
 func (u MLUpdateTask) ResumeWithParameters(updateParameters foundation.INSDictionary) {
-	objc.Send[objc.ID](u.ID, objc.Sel("resumeWithParameters:"), updateParameters)
+	objc.Send[struct{}](u.ID, objc.Sel("resumeWithParameters:"), updateParameters)
 }
 
 // Creates a task that updates the model at the URL with the training data,

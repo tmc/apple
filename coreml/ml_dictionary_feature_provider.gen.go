@@ -132,7 +132,7 @@ func NewMLDictionaryFeatureProvider() MLDictionaryFeatureProvider {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLDictionaryFeatureProvider/init(coder:)
-func NewDictionaryFeatureProviderWithCoder(coder foundation.INSCoder) MLDictionaryFeatureProvider {
+func NewMLDictionaryFeatureProviderWithCoder(coder foundation.INSCoder) MLDictionaryFeatureProvider {
 	instance := getMLDictionaryFeatureProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLDictionaryFeatureProviderFromID(rv)
@@ -143,7 +143,7 @@ func NewDictionaryFeatureProviderWithCoder(coder foundation.INSCoder) MLDictiona
 // dictionary: The dictionary of feature names and feature values.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLDictionaryFeatureProvider/init(dictionary:)
-func NewDictionaryFeatureProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLDictionaryFeatureProvider, error) {
+func NewMLDictionaryFeatureProviderWithDictionaryError(dictionary foundation.INSDictionary) (MLDictionaryFeatureProvider, error) {
 	var errorPtr objc.ID
 	instance := getMLDictionaryFeatureProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
@@ -210,7 +210,7 @@ func (d MLDictionaryFeatureProvider) InitWithCoder(coder foundation.INSCoder) ML
 	return rv
 }
 func (d MLDictionaryFeatureProvider) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The backing dictionary.

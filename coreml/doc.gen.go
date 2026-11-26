@@ -121,7 +121,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/CoreML.framework/CoreML",
-	"/usr/lib/libCoreML.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

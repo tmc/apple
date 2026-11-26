@@ -9,9 +9,9 @@ import (
 )
 
 func ExampleMLFeatureValue() {
-	strVal := coreml.NewFeatureValueWithString("CoreML Example")
-	intVal := coreml.NewFeatureValueWithInt64(42)
-	dblVal := coreml.NewFeatureValueWithDouble(3.14159)
+	strVal := coreml.NewMLFeatureValueWithString("CoreML Example")
+	intVal := coreml.NewMLFeatureValueWithInt64(42)
+	dblVal := coreml.NewMLFeatureValueWithDouble(3.14159)
 
 	fmt.Println("String:", strVal.StringValue())
 	fmt.Println("Int64:", intVal.Int64Value())

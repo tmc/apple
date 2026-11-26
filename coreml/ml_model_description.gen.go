@@ -168,7 +168,7 @@ func NewMLModelDescription() MLModelDescription {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLModelDescription/init(coder:)
-func NewModelDescriptionWithCoder(coder foundation.INSCoder) MLModelDescription {
+func NewMLModelDescriptionWithCoder(coder foundation.INSCoder) MLModelDescription {
 	instance := getMLModelDescriptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLModelDescriptionFromID(rv)
@@ -180,7 +180,7 @@ func (m MLModelDescription) InitWithCoder(coder foundation.INSCoder) MLModelDesc
 	return rv
 }
 func (m MLModelDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Description of the state features.

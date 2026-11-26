@@ -107,7 +107,7 @@ func NewMLImageSize() MLImageSize {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLImageSize/init(coder:)
-func NewImageSizeWithCoder(coder foundation.INSCoder) MLImageSize {
+func NewMLImageSizeWithCoder(coder foundation.INSCoder) MLImageSize {
 	instance := getMLImageSizeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLImageSizeFromID(rv)
@@ -119,7 +119,7 @@ func (i MLImageSize) InitWithCoder(coder foundation.INSCoder) MLImageSize {
 	return rv
 }
 func (i MLImageSize) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The height of an image feature in pixels.

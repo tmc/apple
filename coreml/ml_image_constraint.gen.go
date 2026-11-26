@@ -147,7 +147,7 @@ func NewMLImageConstraint() MLImageConstraint {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLImageConstraint/init(coder:)
-func NewImageConstraintWithCoder(coder foundation.INSCoder) MLImageConstraint {
+func NewMLImageConstraintWithCoder(coder foundation.INSCoder) MLImageConstraint {
 	instance := getMLImageConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLImageConstraintFromID(rv)
@@ -159,7 +159,7 @@ func (i MLImageConstraint) InitWithCoder(coder foundation.INSCoder) MLImageConst
 	return rv
 }
 func (i MLImageConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The model’s default width for an image feature.

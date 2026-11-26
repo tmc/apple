@@ -107,7 +107,7 @@ func NewMLStateConstraint() MLStateConstraint {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLStateConstraint/init(coder:)
-func NewStateConstraintWithCoder(coder foundation.INSCoder) MLStateConstraint {
+func NewMLStateConstraintWithCoder(coder foundation.INSCoder) MLStateConstraint {
 	instance := getMLStateConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLStateConstraintFromID(rv)
@@ -119,7 +119,7 @@ func (s MLStateConstraint) InitWithCoder(coder foundation.INSCoder) MLStateConst
 	return rv
 }
 func (s MLStateConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The shape of the state buffer.

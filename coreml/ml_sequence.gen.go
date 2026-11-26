@@ -138,13 +138,13 @@ func NewMLSequence() MLSequence {
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(empty:)
 //
 // [MLFeatureType]: https://developer.apple.com/documentation/CoreML/MLFeatureType
-func NewSequenceEmptySequenceWithType(type_ MLFeatureType) MLSequence {
+func NewMLSequenceEmptySequenceWithType(type_ MLFeatureType) MLSequence {
 	rv := objc.Send[objc.ID](objc.ID(getMLSequenceClass().class), objc.Sel("emptySequenceWithType:"), type_)
 	return MLSequenceFromID(rv)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(coder:)
-func NewSequenceWithCoder(coder foundation.INSCoder) MLSequence {
+func NewMLSequenceWithCoder(coder foundation.INSCoder) MLSequence {
 	instance := getMLSequenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLSequenceFromID(rv)
@@ -157,7 +157,7 @@ func NewSequenceWithCoder(coder foundation.INSCoder) MLSequence {
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(int64s:)
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
-func NewSequenceWithInt64Array(int64Values []foundation.NSNumber) MLSequence {
+func NewMLSequenceWithInt64Array(int64Values []foundation.NSNumber) MLSequence {
 	rv := objc.Send[objc.ID](objc.ID(getMLSequenceClass().class), objc.Sel("sequenceWithInt64Array:"), objectivec.IObjectSliceToNSArray(int64Values))
 	return MLSequenceFromID(rv)
 }
@@ -167,7 +167,7 @@ func NewSequenceWithInt64Array(int64Values []foundation.NSNumber) MLSequence {
 // stringValues: The array of strings for the sequence.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLSequence/init(strings:)
-func NewSequenceWithStringArray(stringValues []string) MLSequence {
+func NewMLSequenceWithStringArray(stringValues []string) MLSequence {
 	rv := objc.Send[objc.ID](objc.ID(getMLSequenceClass().class), objc.Sel("sequenceWithStringArray:"), objectivec.StringSliceToNSArray(stringValues))
 	return MLSequenceFromID(rv)
 }
@@ -178,7 +178,7 @@ func (s MLSequence) InitWithCoder(coder foundation.INSCoder) MLSequence {
 	return rv
 }
 func (s MLSequence) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The underlying type of the sequence’s elements.

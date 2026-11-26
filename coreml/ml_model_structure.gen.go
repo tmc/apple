@@ -122,7 +122,7 @@ func NewMLModelStructure() MLModelStructure {
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructure-c.class/loadContentsOfURL:completionHandler:
 func (_MLModelStructureClass MLModelStructureClass) LoadContentsOfURLCompletionHandler(url foundation.NSURL, handler MLModelStructureErrorHandler) {
 	_block1, _ := NewMLModelStructureErrorBlock(handler)
-	objc.Send[objc.ID](objc.ID(_MLModelStructureClass.class), objc.Sel("loadContentsOfURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](objc.ID(_MLModelStructureClass.class), objc.Sel("loadContentsOfURL:completionHandler:"), url, _block1)
 }
 
 // Construct the model structure asynchronously given the model asset.
@@ -136,7 +136,7 @@ func (_MLModelStructureClass MLModelStructureClass) LoadContentsOfURLCompletionH
 // See: https://developer.apple.com/documentation/CoreML/MLModelStructure-c.class/loadModelAsset:completionHandler:
 func (_MLModelStructureClass MLModelStructureClass) LoadModelAssetCompletionHandler(asset IMLModelAsset, handler MLModelStructureErrorHandler) {
 	_block1, _ := NewMLModelStructureErrorBlock(handler)
-	objc.Send[objc.ID](objc.ID(_MLModelStructureClass.class), objc.Sel("loadModelAsset:completionHandler:"), asset, _block1)
+	objc.Send[struct{}](objc.ID(_MLModelStructureClass.class), objc.Sel("loadModelAsset:completionHandler:"), asset, _block1)
 }
 
 // If the model is of NeuralNetwork type then it is the structure of the

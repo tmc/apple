@@ -113,7 +113,7 @@ func NewMLMultiArrayShapeConstraint() MLMultiArrayShapeConstraint {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArrayShapeConstraint/init(coder:)
-func NewMultiArrayShapeConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayShapeConstraint {
+func NewMLMultiArrayShapeConstraintWithCoder(coder foundation.INSCoder) MLMultiArrayShapeConstraint {
 	instance := getMLMultiArrayShapeConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMultiArrayShapeConstraintFromID(rv)
@@ -125,7 +125,7 @@ func (m MLMultiArrayShapeConstraint) InitWithCoder(coder foundation.INSCoder) ML
 	return rv
 }
 func (m MLMultiArrayShapeConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Array of allowed shapes for a multiarray feature.

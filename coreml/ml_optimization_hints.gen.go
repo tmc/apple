@@ -125,7 +125,7 @@ func NewMLOptimizationHints() MLOptimizationHints {
 }
 
 func (o MLOptimizationHints) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The anticipated reshape frequency

@@ -144,7 +144,7 @@ func NewMLModelAsset() MLModelAsset {
 // dictionary must contain all the reference URLs used in the specification.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/init(specification:blobMapping:)
-func NewModelAssetWithSpecificationDataBlobMappingError(specificationData foundation.NSData, blobMapping foundation.INSDictionary) (MLModelAsset, error) {
+func NewMLModelAssetWithSpecificationDataBlobMappingError(specificationData foundation.NSData, blobMapping foundation.INSDictionary) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelAssetClass().class), objc.Sel("modelAssetWithSpecificationData:blobMapping:error:"), specificationData, blobMapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -162,7 +162,7 @@ func NewModelAssetWithSpecificationDataBlobMappingError(specificationData founda
 // specificationData: The contents of a `XCUIElementTypeMlmodel` as a data blob.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/init(specification:)
-func NewModelAssetWithSpecificationDataError(specificationData foundation.NSData) (MLModelAsset, error) {
+func NewMLModelAssetWithSpecificationDataError(specificationData foundation.NSData) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelAssetClass().class), objc.Sel("modelAssetWithSpecificationData:error:"), specificationData, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -184,7 +184,7 @@ func NewModelAssetWithSpecificationDataError(specificationData foundation.NSData
 // A model asset or nil if there is an error.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/init(url:)
-func NewModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset, error) {
+func NewMLModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLModelAssetClass().class), objc.Sel("modelAssetWithURL:error:"), compiledModelURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -210,7 +210,7 @@ func NewModelAssetWithURLError(compiledModelURL foundation.NSURL) (MLModelAsset,
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/functionNames(completionHandler:)
 func (m MLModelAsset) FunctionNamesWithCompletionHandler(handler stringArrayErrorHandler) {
 	_block0, _ := NewstringArrayErrorBlock(handler)
-	objc.Send[objc.ID](m.ID, objc.Sel("functionNamesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("functionNamesWithCompletionHandler:"), _block0)
 }
 
 // The default model descripton.
@@ -227,7 +227,7 @@ func (m MLModelAsset) FunctionNamesWithCompletionHandler(handler stringArrayErro
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/modelDescription(completionHandler:)
 func (m MLModelAsset) ModelDescriptionWithCompletionHandler(handler MLModelDescriptionErrorHandler) {
 	_block0, _ := NewMLModelDescriptionErrorBlock(handler)
-	objc.Send[objc.ID](m.ID, objc.Sel("modelDescriptionWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("modelDescriptionWithCompletionHandler:"), _block0)
 }
 
 // The model descripton for a specified function.
@@ -240,7 +240,7 @@ func (m MLModelAsset) ModelDescriptionWithCompletionHandler(handler MLModelDescr
 // See: https://developer.apple.com/documentation/CoreML/MLModelAsset/modelDescription(ofFunctionNamed:completionHandler:)
 func (m MLModelAsset) ModelDescriptionOfFunctionNamedCompletionHandler(functionName string, handler MLModelDescriptionErrorHandler) {
 	_block1, _ := NewMLModelDescriptionErrorBlock(handler)
-	objc.Send[objc.ID](m.ID, objc.Sel("modelDescriptionOfFunctionNamed:completionHandler:"), objc.String(functionName), _block1)
+	objc.Send[struct{}](m.ID, objc.Sel("modelDescriptionOfFunctionNamed:completionHandler:"), objc.String(functionName), _block1)
 }
 
 // FunctionNames is a synchronous wrapper around [MLModelAsset.FunctionNamesWithCompletionHandler].

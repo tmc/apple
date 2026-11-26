@@ -111,7 +111,7 @@ func NewMLNumericConstraint() MLNumericConstraint {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLNumericConstraint/init(coder:)
-func NewNumericConstraintWithCoder(coder foundation.INSCoder) MLNumericConstraint {
+func NewMLNumericConstraintWithCoder(coder foundation.INSCoder) MLNumericConstraint {
 	instance := getMLNumericConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLNumericConstraintFromID(rv)
@@ -123,7 +123,7 @@ func (n MLNumericConstraint) InitWithCoder(coder foundation.INSCoder) MLNumericC
 	return rv
 }
 func (n MLNumericConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The smallest numerical value allowed by this constraint.

@@ -81,7 +81,7 @@ type IMLSequenceConstraint interface {
 	// The description that all sequence elements must match.
 	ValueDescription() IMLFeatureDescription
 	// The range of values allowed for the sequence’s length.
-	CountRange() foundation.NSRange
+	CountRange() foundation.Range
 
 	InitWithCoder(coder foundation.INSCoder) MLSequenceConstraint
 	EncodeWithCoder(coder foundation.INSCoder)
@@ -107,7 +107,7 @@ func NewMLSequenceConstraint() MLSequenceConstraint {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLSequenceConstraint/init(coder:)
-func NewSequenceConstraintWithCoder(coder foundation.INSCoder) MLSequenceConstraint {
+func NewMLSequenceConstraintWithCoder(coder foundation.INSCoder) MLSequenceConstraint {
 	instance := getMLSequenceConstraintClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLSequenceConstraintFromID(rv)
@@ -119,7 +119,7 @@ func (s MLSequenceConstraint) InitWithCoder(coder foundation.INSCoder) MLSequenc
 	return rv
 }
 func (s MLSequenceConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The description that all sequence elements must match.
@@ -133,7 +133,7 @@ func (s MLSequenceConstraint) ValueDescription() IMLFeatureDescription {
 // The range of values allowed for the sequence’s length.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLSequenceConstraint/countRange
-func (s MLSequenceConstraint) CountRange() foundation.NSRange {
+func (s MLSequenceConstraint) CountRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("countRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }

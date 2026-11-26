@@ -183,7 +183,7 @@ func NewMLFeatureValue() MLFeatureValue {
 // type: The type of the undefined or missing value.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(undefined:)
-func NewFeatureValueUndefinedFeatureValueWithType(type_ MLFeatureType) MLFeatureValue {
+func NewMLFeatureValueUndefinedFeatureValueWithType(type_ MLFeatureType) MLFeatureValue {
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("undefinedFeatureValueWithType:"), type_)
 	return MLFeatureValueFromID(rv)
 }
@@ -202,7 +202,7 @@ func NewFeatureValueUndefinedFeatureValueWithType(type_ MLFeatureType) MLFeature
 //
 // [CGImage]: https://developer.apple.com/documentation/CoreGraphics/CGImage
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithCGImageConstraintOptionsError(cgImage coregraphics.CGImageRef, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithCGImageConstraintOptionsError(cgImage coregraphics.CGImageRef, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:constraint:options:error:"), cgImage, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -232,7 +232,7 @@ func NewFeatureValueWithCGImageConstraintOptionsError(cgImage coregraphics.CGIma
 // [CGImage]: https://developer.apple.com/documentation/CoreGraphics/CGImage
 // [CGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/CGImagePropertyOrientation
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithCGImageOrientationConstraintOptionsError(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithCGImageOrientationConstraintOptionsError(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:orientation:constraint:options:error:"), cgImage, orientation, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -267,7 +267,7 @@ func NewFeatureValueWithCGImageOrientationConstraintOptionsError(cgImage coregra
 // [CGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/CGImagePropertyOrientation
 // [Pixel Format Identifiers]: https://developer.apple.com/documentation/CoreVideo/pixel-format-identifiers
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(cgImage coregraphics.CGImageRef, orientation imageio.CGImagePropertyOrientation, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cgImage, orientation, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -299,7 +299,7 @@ func NewFeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOpt
 // [CGImage]: https://developer.apple.com/documentation/CoreGraphics/CGImage
 // [Pixel Format Identifiers]: https://developer.apple.com/documentation/CoreVideo/pixel-format-identifiers
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError(cgImage coregraphics.CGImageRef, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError(cgImage coregraphics.CGImageRef, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cgImage, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -313,7 +313,7 @@ func NewFeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError(c
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(coder:)
-func NewFeatureValueWithCoder(coder foundation.INSCoder) MLFeatureValue {
+func NewMLFeatureValueWithCoder(coder foundation.INSCoder) MLFeatureValue {
 	instance := getMLFeatureValueClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLFeatureValueFromID(rv)
@@ -324,7 +324,7 @@ func NewFeatureValueWithCoder(coder foundation.INSCoder) MLFeatureValue {
 // value: A dictionary of numbers.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(dictionary:)
-func NewFeatureValueWithDictionaryError(value foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithDictionaryError(value foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithDictionary:error:"), value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -342,7 +342,7 @@ func NewFeatureValueWithDictionaryError(value foundation.INSDictionary) (MLFeatu
 // value: A double precision floating point value.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(double:)
-func NewFeatureValueWithDouble(value float64) MLFeatureValue {
+func NewMLFeatureValueWithDouble(value float64) MLFeatureValue {
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithDouble:"), value)
 	return MLFeatureValueFromID(rv)
 }
@@ -362,7 +362,7 @@ func NewFeatureValueWithDouble(value float64) MLFeatureValue {
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 // [URL]: https://developer.apple.com/documentation/Foundation/URL
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithImageAtURLConstraintOptionsError(url foundation.NSURL, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithImageAtURLConstraintOptionsError(url foundation.NSURL, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:constraint:options:error:"), url, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -393,7 +393,7 @@ func NewFeatureValueWithImageAtURLConstraintOptionsError(url foundation.NSURL, c
 // [URL]: https://developer.apple.com/documentation/Foundation/URL
 // [CGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/CGImagePropertyOrientation
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithImageAtURLOrientationConstraintOptionsError(url foundation.NSURL, orientation imageio.CGImagePropertyOrientation, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithImageAtURLOrientationConstraintOptionsError(url foundation.NSURL, orientation imageio.CGImagePropertyOrientation, constraint IMLImageConstraint, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:orientation:constraint:options:error:"), url, orientation, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -429,7 +429,7 @@ func NewFeatureValueWithImageAtURLOrientationConstraintOptionsError(url foundati
 // [CGImagePropertyOrientation]: https://developer.apple.com/documentation/ImageIO/CGImagePropertyOrientation
 // [Pixel Format Identifiers]: https://developer.apple.com/documentation/CoreVideo/pixel-format-identifiers
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithImageAtURLOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(url foundation.NSURL, orientation imageio.CGImagePropertyOrientation, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithImageAtURLOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(url foundation.NSURL, orientation imageio.CGImagePropertyOrientation, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, orientation, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -462,7 +462,7 @@ func NewFeatureValueWithImageAtURLOrientationPixelsWidePixelsHighPixelFormatType
 // [URL]: https://developer.apple.com/documentation/Foundation/URL
 // [Pixel Format Identifiers]: https://developer.apple.com/documentation/CoreVideo/pixel-format-identifiers
 // [VNImageCropAndScaleOption]: https://developer.apple.com/documentation/Vision/VNImageCropAndScaleOption
-func NewFeatureValueWithImageAtURLPixelsWidePixelsHighPixelFormatTypeOptionsError(url foundation.NSURL, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
+func NewMLFeatureValueWithImageAtURLPixelsWidePixelsHighPixelFormatTypeOptionsError(url foundation.NSURL, pixelsWide int, pixelsHigh int, pixelFormatType uint32, options foundation.INSDictionary) (MLFeatureValue, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -480,7 +480,7 @@ func NewFeatureValueWithImageAtURLPixelsWidePixelsHighPixelFormatTypeOptionsErro
 // value: A 64-bit integer value.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(int64:)
-func NewFeatureValueWithInt64(value int64) MLFeatureValue {
+func NewMLFeatureValueWithInt64(value int64) MLFeatureValue {
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithInt64:"), value)
 	return MLFeatureValueFromID(rv)
 }
@@ -490,7 +490,7 @@ func NewFeatureValueWithInt64(value int64) MLFeatureValue {
 // value: An [MLMultiArray] instance.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(multiArray:)
-func NewFeatureValueWithMultiArray(value IMLMultiArray) MLFeatureValue {
+func NewMLFeatureValueWithMultiArray(value IMLMultiArray) MLFeatureValue {
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithMultiArray:"), value)
 	return MLFeatureValueFromID(rv)
 }
@@ -517,7 +517,7 @@ func NewFeatureValueWithMultiArray(value IMLMultiArray) MLFeatureValue {
 // [kCVPixelFormatType_32BGRA]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_32BGRA
 // [kCVPixelFormatType_OneComponent16Half]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_OneComponent16Half
 // [kCVPixelFormatType_OneComponent8]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_OneComponent8
-func NewFeatureValueWithPixelBuffer(value corevideo.CVImageBufferRef) MLFeatureValue {
+func NewMLFeatureValueWithPixelBuffer(value corevideo.CVImageBufferRef) MLFeatureValue {
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithPixelBuffer:"), value)
 	return MLFeatureValueFromID(rv)
 }
@@ -527,7 +527,7 @@ func NewFeatureValueWithPixelBuffer(value corevideo.CVImageBufferRef) MLFeatureV
 // sequence: An [MLSequence] instance.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(sequence:)
-func NewFeatureValueWithSequence(sequence IMLSequence) MLFeatureValue {
+func NewMLFeatureValueWithSequence(sequence IMLSequence) MLFeatureValue {
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithSequence:"), sequence)
 	return MLFeatureValueFromID(rv)
 }
@@ -537,7 +537,7 @@ func NewFeatureValueWithSequence(sequence IMLSequence) MLFeatureValue {
 // value: A string.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLFeatureValue/init(string:)
-func NewFeatureValueWithString(value string) MLFeatureValue {
+func NewMLFeatureValueWithString(value string) MLFeatureValue {
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithString:"), objc.String(value))
 	return MLFeatureValueFromID(rv)
 }
@@ -559,7 +559,7 @@ func (f MLFeatureValue) InitWithCoder(coder foundation.INSCoder) MLFeatureValue 
 	return rv
 }
 func (f MLFeatureValue) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The type of the feature value.

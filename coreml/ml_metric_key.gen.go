@@ -86,7 +86,7 @@ func NewMLMetricKey() MLMetricKey {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLKey/init(coder:)
-func NewMetricKeyWithCoder(coder foundation.INSCoder) MLMetricKey {
+func NewMLMetricKeyWithCoder(coder foundation.INSCoder) MLMetricKey {
 	instance := getMLMetricKeyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMetricKeyFromID(rv)

@@ -132,7 +132,7 @@ func NewMLParameterKey() MLParameterKey {
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLKey/init(coder:)
-func NewParameterKeyWithCoder(coder foundation.INSCoder) MLParameterKey {
+func NewMLParameterKeyWithCoder(coder foundation.INSCoder) MLParameterKey {
 	instance := getMLParameterKeyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLParameterKeyFromID(rv)

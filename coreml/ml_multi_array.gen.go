@@ -246,13 +246,13 @@ func NewMLMultiArray() MLMultiArray {
 // arrays are not compatible for concatenation.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/init(concatenating:axis:dataType:)
-func NewMultiArrayByConcatenatingMultiArraysAlongAxisDataType(multiArrays []MLMultiArray, axis int, dataType MLMultiArrayDataType) MLMultiArray {
+func NewMLMultiArrayByConcatenatingMultiArraysAlongAxisDataType(multiArrays []MLMultiArray, axis int, dataType MLMultiArrayDataType) MLMultiArray {
 	rv := objc.Send[objc.ID](objc.ID(getMLMultiArrayClass().class), objc.Sel("multiArrayByConcatenatingMultiArrays:alongAxis:dataType:"), objectivec.IObjectSliceToNSArray(multiArrays), axis, dataType)
 	return MLMultiArrayFromID(rv)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/init(coder:)
-func NewMultiArrayWithCoder(coder foundation.INSCoder) MLMultiArray {
+func NewMLMultiArrayWithCoder(coder foundation.INSCoder) MLMultiArray {
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLMultiArrayFromID(rv)
@@ -282,7 +282,7 @@ func NewMultiArrayWithCoder(coder foundation.INSCoder) MLMultiArray {
 //
 // [IOSurface]: https://developer.apple.com/documentation/IOSurface
 // [kCVPixelFormatType_OneComponent16Half]: https://developer.apple.com/documentation/CoreVideo/kCVPixelFormatType_OneComponent16Half
-func NewMultiArrayWithPixelBufferShape(pixelBuffer corevideo.CVImageBufferRef, shape []foundation.NSNumber) MLMultiArray {
+func NewMLMultiArrayWithPixelBufferShape(pixelBuffer corevideo.CVImageBufferRef, shape []foundation.NSNumber) MLMultiArray {
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPixelBuffer:shape:"), pixelBuffer, objectivec.IObjectSliceToNSArray(shape))
 	return MLMultiArrayFromID(rv)
@@ -308,7 +308,7 @@ func NewMultiArrayWithPixelBufferShape(pixelBuffer corevideo.CVImageBufferRef, s
 //
 // [MLMultiArrayDataType]: https://developer.apple.com/documentation/CoreML/MLMultiArrayDataType
 // [dealloc]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/dealloc
-func NewMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType MLMultiArrayDataType) (MLMultiArray, error) {
+func NewMLMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType MLMultiArrayDataType) (MLMultiArray, error) {
 	var errorPtr objc.ID
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:error:"), objectivec.IObjectSliceToNSArray(shape), dataType, unsafe.Pointer(&errorPtr))
@@ -336,7 +336,7 @@ func NewMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType M
 // initialize it.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/initWithShape:dataType:strides:
-func NewMultiArrayWithShapeDataTypeStrides(shape []foundation.NSNumber, dataType MLMultiArrayDataType, strides []foundation.NSNumber) MLMultiArray {
+func NewMLMultiArrayWithShapeDataTypeStrides(shape []foundation.NSNumber, dataType MLMultiArrayDataType, strides []foundation.NSNumber) MLMultiArray {
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:strides:"), objectivec.IObjectSliceToNSArray(shape), dataType, objectivec.IObjectSliceToNSArray(strides))
 	return MLMultiArrayFromID(rv)
@@ -454,7 +454,7 @@ func (m MLMultiArray) InitWithPixelBufferShape(pixelBuffer corevideo.CVImageBuff
 //
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/transfer(to:)
 func (m MLMultiArray) TransferToMultiArray(destinationMultiArray IMLMultiArray) {
-	objc.Send[objc.ID](m.ID, objc.Sel("transferToMultiArray:"), destinationMultiArray)
+	objc.Send[struct{}](m.ID, objc.Sel("transferToMultiArray:"), destinationMultiArray)
 }
 
 // Accesses the multiarray by using a linear offset.
@@ -531,7 +531,7 @@ func (m MLMultiArray) ObjectForKeyedSubscript(key []foundation.NSNumber) foundat
 func (m MLMultiArray) GetBytesWithHandler(handler UnsafePointerIntHandler) {
 	_block0, _cleanup0 := NewUnsafePointerIntBlock(handler)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("getBytesWithHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("getBytesWithHandler:"), _block0)
 }
 
 // Get the underlying buffer pointer to mutate.
@@ -554,7 +554,7 @@ func (m MLMultiArray) GetBytesWithHandler(handler UnsafePointerIntHandler) {
 func (m MLMultiArray) GetMutableBytesWithHandler(handler UnsafePointerIntNumberArrayHandler) {
 	_block0, _cleanup0 := NewUnsafePointerIntNumberArrayBlock(handler)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("getMutableBytesWithHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("getMutableBytesWithHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/CoreML/MLMultiArray/init(coder:)
@@ -594,7 +594,7 @@ func (m MLMultiArray) InitWithShapeDataTypeStrides(shape []foundation.NSNumber, 
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 func (m MLMultiArray) SetObjectAtIndexedSubscript(obj foundation.NSNumber, idx int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
 }
 
 // Assigns a number to the multiarray’s element at the location that the
@@ -617,10 +617,10 @@ func (m MLMultiArray) SetObjectAtIndexedSubscript(obj foundation.NSNumber, idx i
 //
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 func (m MLMultiArray) SetObjectForKeyedSubscript(obj foundation.NSNumber, key []foundation.NSNumber) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, objectivec.IObjectSliceToNSArray(key))
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, objectivec.IObjectSliceToNSArray(key))
 }
 func (m MLMultiArray) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The total number of elements in the multiarray.
