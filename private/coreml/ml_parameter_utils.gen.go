@@ -79,7 +79,7 @@ func NewMLParameterUtils() MLParameterUtils {
 }
 
 func (_MLParameterUtilsClass MLParameterUtilsClass) AppendParameterDescriptionsToModelDescription(descriptions objectivec.IObject, description objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLParameterUtilsClass.class), objc.Sel("appendParameterDescriptions:toModelDescription:"), descriptions, description)
+	objc.SendIfResponds[struct{}](objc.ID(_MLParameterUtilsClass.class), objc.Sel("appendParameterDescriptions:toModelDescription:"), descriptions, description)
 }
 func (_MLParameterUtilsClass MLParameterUtilsClass) DeScopeParametersByDeletingPrefixingScope(parameters objectivec.IObject, scope objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterUtilsClass.class), objc.Sel("deScopeParameters:byDeletingPrefixingScope:"), parameters, scope)

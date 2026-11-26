@@ -119,18 +119,12 @@ func NewMLNearestNeighborsLinearIndexWithCoder(coder objectivec.IObject) MLNeare
 	return MLNearestNeighborsLinearIndexFromID(rv)
 }
 
-func NewMLNearestNeighborsLinearIndexWithDatasetNumberOfDimensions(dataset unsafe.Pointer, dimensions uint64) MLNearestNeighborsLinearIndex {
-	instance := getMLNearestNeighborsLinearIndexClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataset:numberOfDimensions:"), dataset, dimensions)
-	return MLNearestNeighborsLinearIndexFromID(rv)
-}
-
 func (m MLNearestNeighborsLinearIndex) DataPointCount() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("dataPointCount"))
 	return rv
 }
 func (m MLNearestNeighborsLinearIndex) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLNearestNeighborsLinearIndex) UpdateWithDataError(data unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID

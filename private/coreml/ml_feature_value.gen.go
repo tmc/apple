@@ -59,7 +59,7 @@ func (mc MLFeatureValueClass) Alloc() MLFeatureValue {
 //   - [MLFeatureValue.SetValue]
 //   - [MLFeatureValue.InitWithUndefinedValueAndType]
 //   - [MLFeatureValue.InitWithValueType]
-//   - [MLFeatureValue.Undefined]
+//   - [MLFeatureValue.IsUndefined]
 type MLFeatureValue struct {
 	objectivec.Object
 }
@@ -87,15 +87,15 @@ var _ IMLFeatureValue = MLFeatureValue{}
 //   - [IMLFeatureValue.SetValue]
 //   - [IMLFeatureValue.InitWithUndefinedValueAndType]
 //   - [IMLFeatureValue.InitWithValueType]
-//   - [IMLFeatureValue.Undefined]
+//   - [IMLFeatureValue.IsUndefined]
 type IMLFeatureValue interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	DebugQuickLookObject() objectivec.IObject
-	GetFeatureSize(size []objectivec.IObject) objectivec.IObject
-	GetFeatureSizeNdArrayMode(size []objectivec.IObject, mode bool) objectivec.IObject
+	GetFeatureSize(size *objc.ID) objectivec.IObject
+	GetFeatureSizeNdArrayMode(size *objc.ID, mode bool) objectivec.IObject
 	InternalStateValue() objectivec.IObject
 	ObjectValue() objectivec.Object
 	SetObjectValue(value objectivec.Object)
@@ -104,7 +104,7 @@ type IMLFeatureValue interface {
 	SetValue(value objectivec.IObject)
 	InitWithUndefinedValueAndType(type_ int64) MLFeatureValue
 	InitWithValueType(value objectivec.IObject, type_ int64) MLFeatureValue
-	Undefined() bool
+	IsUndefined() bool
 }
 
 // Init initializes the instance.
@@ -142,12 +142,12 @@ func (m MLFeatureValue) DebugQuickLookObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugQuickLookObject"))
 	return objectivec.Object{ID: rv}
 }
-func (m MLFeatureValue) GetFeatureSize(size []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:"), objectivec.IObjectSliceToNSArray(size))
+func (m MLFeatureValue) GetFeatureSize(size *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:"), unsafe.Pointer(size))
 	return objectivec.Object{ID: rv}
 }
-func (m MLFeatureValue) GetFeatureSizeNdArrayMode(size []objectivec.IObject, mode bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:ndArrayMode:"), objectivec.IObjectSliceToNSArray(size), mode)
+func (m MLFeatureValue) GetFeatureSizeNdArrayMode(size *objc.ID, mode bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:ndArrayMode:"), unsafe.Pointer(size), mode)
 	return objectivec.Object{ID: rv}
 }
 func (m MLFeatureValue) InternalStateValue() objectivec.IObject {
@@ -327,8 +327,8 @@ func (m MLFeatureValue) ObjectValue() objectivec.Object {
 func (m MLFeatureValue) SetObjectValue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setObjectValue:"), value)
 }
-func (m MLFeatureValue) Undefined() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("undefined"))
+func (m MLFeatureValue) IsUndefined() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isUndefined"))
 	return rv
 }
 func (m MLFeatureValue) Value() objectivec.IObject {

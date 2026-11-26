@@ -113,21 +113,21 @@ func NewModelKeyServerAPIResultError() ModelKeyServerAPIResultError {
 }
 
 func (m ModelKeyServerAPIResultError) CopyTo(to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyTo:"), to)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyTo:"), to)
 }
 func (m ModelKeyServerAPIResultError) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
 }
 func (m ModelKeyServerAPIResultError) MergeFrom(from objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mergeFrom:"), from)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("mergeFrom:"), from)
 }
 func (m ModelKeyServerAPIResultError) ReadFrom(from objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("readFrom:"), from)
 	return rv
 }
 func (m ModelKeyServerAPIResultError) WriteTo(to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("writeTo:"), to)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("writeTo:"), to)
 }
 
 func (m ModelKeyServerAPIResultError) HasMessage() bool {

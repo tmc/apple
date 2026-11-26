@@ -47,10 +47,8 @@ func (mc MLModelStructurePathClass) Alloc() MLModelStructurePath {
 // # Methods
 //
 //   - [MLModelStructurePath.Components]
-//   - [MLModelStructurePath.CppPath]
 //   - [MLModelStructurePath.IsMLProgramOperationPath]
 //   - [MLModelStructurePath.IsNeuralNetworkLayerPath]
-//   - [MLModelStructurePath.InitWithCppPath]
 //   - [MLModelStructurePath.InitWithMLProgramOperationPathComponentsScopedModelNamesError]
 //   - [MLModelStructurePath.InitWithNeuralNetworkLayerNameScopedModelNames]
 type MLModelStructurePath struct {
@@ -70,10 +68,8 @@ var _ IMLModelStructurePath = MLModelStructurePath{}
 // # Methods
 //
 //   - [IMLModelStructurePath.Components]
-//   - [IMLModelStructurePath.CppPath]
 //   - [IMLModelStructurePath.IsMLProgramOperationPath]
 //   - [IMLModelStructurePath.IsNeuralNetworkLayerPath]
-//   - [IMLModelStructurePath.InitWithCppPath]
 //   - [IMLModelStructurePath.InitWithMLProgramOperationPathComponentsScopedModelNamesError]
 //   - [IMLModelStructurePath.InitWithNeuralNetworkLayerNameScopedModelNames]
 type IMLModelStructurePath interface {
@@ -82,10 +78,8 @@ type IMLModelStructurePath interface {
 	// Topic: Methods
 
 	Components() foundation.INSArray
-	CppPath() Path
 	IsMLProgramOperationPath() bool
 	IsNeuralNetworkLayerPath() bool
-	InitWithCppPath(path Path) MLModelStructurePath
 	InitWithMLProgramOperationPathComponentsScopedModelNamesError(components objectivec.IObject, names objectivec.IObject) (MLModelStructurePath, error)
 	InitWithNeuralNetworkLayerNameScopedModelNames(name objectivec.IObject, names objectivec.IObject) MLModelStructurePath
 }
@@ -109,12 +103,6 @@ func NewMLModelStructurePath() MLModelStructurePath {
 	return rv
 }
 
-func NewMLModelStructurePathWithCppPath(path Path) MLModelStructurePath {
-	instance := getMLModelStructurePathClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCppPath:"), path)
-	return MLModelStructurePathFromID(rv)
-}
-
 func NewMLModelStructurePathWithMLProgramOperationPathComponentsScopedModelNamesError(components objectivec.IObject, names objectivec.IObject) (MLModelStructurePath, error) {
 	var errorPtr objc.ID
 	instance := getMLModelStructurePathClass().Alloc()
@@ -135,10 +123,6 @@ func NewMLModelStructurePathWithNeuralNetworkLayerNameScopedModelNames(name obje
 	return MLModelStructurePathFromID(rv)
 }
 
-func (m MLModelStructurePath) InitWithCppPath(path Path) MLModelStructurePath {
-	rv := objc.SendIfResponds[MLModelStructurePath](m.ID, objc.Sel("initWithCppPath:"), path)
-	return rv
-}
 func (m MLModelStructurePath) InitWithMLProgramOperationPathComponentsScopedModelNamesError(components objectivec.IObject, names objectivec.IObject) (MLModelStructurePath, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithMLProgramOperationPathComponents:scopedModelNames:error:"), components, names, unsafe.Pointer(&errorPtr))
@@ -157,10 +141,6 @@ func (m MLModelStructurePath) InitWithNeuralNetworkLayerNameScopedModelNames(nam
 func (m MLModelStructurePath) Components() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("components"))
 	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (m MLModelStructurePath) CppPath() Path {
-	rv := objc.SendIfResponds[Path](m.ID, objc.Sel("cppPath"))
-	return Path(rv)
 }
 func (m MLModelStructurePath) IsMLProgramOperationPath() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isMLProgramOperationPath"))

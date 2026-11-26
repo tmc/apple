@@ -129,11 +129,11 @@ func NewMLGenericPredictionRequestForModelInputFeaturesOptions(model objectivec.
 }
 
 func (m MLGenericPredictionRequest) Cancel() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancel"))
 }
 func (m MLGenericPredictionRequest) SubmitWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("submitWithCompletionHandler:"), _block0)
 }
 func (m MLGenericPredictionRequest) InitForModelInputFeaturesOptions(model objectivec.IObject, features objectivec.IObject, options objectivec.IObject) MLGenericPredictionRequest {
 	rv := objc.SendIfResponds[MLGenericPredictionRequest](m.ID, objc.Sel("initForModel:inputFeatures:options:"), model, features, options)

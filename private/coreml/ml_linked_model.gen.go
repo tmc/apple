@@ -211,7 +211,7 @@ func (m MLLinkedModel) PredictionsFromBatchOptionsError(batch objectivec.IObject
 
 }
 func (m MLLinkedModel) UpdateParameterDescriptionsByUnarchivingSpecification(specification unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateParameterDescriptionsByUnarchivingSpecification:"), specification)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateParameterDescriptionsByUnarchivingSpecification:"), specification)
 }
 func (m MLLinkedModel) InitWithLinkedModelModelFileNameModelSearchPathConfiguration(model objectivec.IObject, name objectivec.IObject, path objectivec.IObject, configuration objectivec.IObject) MLLinkedModel {
 	rv := objc.SendIfResponds[MLLinkedModel](m.ID, objc.Sel("initWithLinkedModel:modelFileName:modelSearchPath:configuration:"), model, name, path, configuration)

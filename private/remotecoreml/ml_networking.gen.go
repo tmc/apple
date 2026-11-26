@@ -155,33 +155,33 @@ func NewMLNetworkingListener(listener objectivec.IObject) MLNetworking {
 
 func (m MLNetworking) ReceiveLoop(loop VoidHandler) {
 	_block0, _ := NewVoidBlock(loop)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("receiveLoop:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("receiveLoop:"), _block0)
 }
 func (m MLNetworking) RestartConnection() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("restartConnection"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("restartConnection"))
 }
 func (m MLNetworking) SendData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("sendData:"), data)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("sendData:"), data)
 }
 
 var _mlnetworking_setlistenerreceivedatacallback_p0_key byte
 
 func (m MLNetworking) SetListenerReceiveDataCallBack(back VoidHandler) {
 	_block0, _ := NewVoidBlock(back)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setListenerReceiveDataCallBack:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setListenerReceiveDataCallBack:"), _block0)
 }
 
 var _mlnetworking_setreceivedatacallback_p0_key byte
 
 func (m MLNetworking) SetReceiveDataCallBack(back VoidHandler) {
 	_block0, _ := NewVoidBlock(back)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setReceiveDataCallBack:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setReceiveDataCallBack:"), _block0)
 }
 func (m MLNetworking) StartConnection() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("startConnection"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("startConnection"))
 }
 func (m MLNetworking) Stop() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("stop"))
 }
 func (m MLNetworking) InitConnection(connection objectivec.IObject) MLNetworking {
 	rv := objc.SendIfResponds[MLNetworking](m.ID, objc.Sel("initConnection:"), connection)

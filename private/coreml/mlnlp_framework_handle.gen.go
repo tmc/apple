@@ -70,12 +70,11 @@ func (mc MLNLPFrameworkHandleClass) Alloc() MLNLPFrameworkHandle {
 //   - [MLNLPFrameworkHandle.InitializeGazetteerModelWithDataError]
 //   - [MLNLPFrameworkHandle.InitializeSentenceClassifierModelWithDataError]
 //   - [MLNLPFrameworkHandle.InitializeWordTaggingModelWithDataError]
-//   - [MLNLPFrameworkHandle.IsValid]
 //   - [MLNLPFrameworkHandle.PredictLabelForWordStringInputStringError]
 //   - [MLNLPFrameworkHandle.PredictLabelsForSentenceStringInputStringError]
 //   - [MLNLPFrameworkHandle.PredictTokensLabelsLocationsLengthsForStringInputStringError]
 //   - [MLNLPFrameworkHandle.PredictVectorForStringInputStringError]
-//   - [MLNLPFrameworkHandle.Valid]
+//   - [MLNLPFrameworkHandle.IsValid]
 type MLNLPFrameworkHandle struct {
 	objectivec.Object
 }
@@ -116,12 +115,11 @@ var _ IMLNLPFrameworkHandle = MLNLPFrameworkHandle{}
 //   - [IMLNLPFrameworkHandle.InitializeGazetteerModelWithDataError]
 //   - [IMLNLPFrameworkHandle.InitializeSentenceClassifierModelWithDataError]
 //   - [IMLNLPFrameworkHandle.InitializeWordTaggingModelWithDataError]
-//   - [IMLNLPFrameworkHandle.IsValid]
 //   - [IMLNLPFrameworkHandle.PredictLabelForWordStringInputStringError]
 //   - [IMLNLPFrameworkHandle.PredictLabelsForSentenceStringInputStringError]
 //   - [IMLNLPFrameworkHandle.PredictTokensLabelsLocationsLengthsForStringInputStringError]
 //   - [IMLNLPFrameworkHandle.PredictVectorForStringInputStringError]
-//   - [IMLNLPFrameworkHandle.Valid]
+//   - [IMLNLPFrameworkHandle.IsValid]
 type IMLNLPFrameworkHandle interface {
 	objectivec.IObject
 
@@ -147,16 +145,15 @@ type IMLNLPFrameworkHandle interface {
 	NLPSequenceModelGetCurrentRevisionImpl() VoidHandler
 	NLPSequenceModelGetRevisionImpl() VoidHandler
 	NLPSequenceModelIsRevisionSupportedImpl() VoidHandler
-	InitializeEmbeddingModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error)
-	InitializeGazetteerModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error)
-	InitializeSentenceClassifierModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error)
-	InitializeWordTaggingModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error)
-	IsValid() bool
+	InitializeEmbeddingModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error)
+	InitializeGazetteerModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error)
+	InitializeSentenceClassifierModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error)
+	InitializeWordTaggingModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error)
 	PredictLabelForWordStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error)
 	PredictLabelsForSentenceStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error)
 	PredictTokensLabelsLocationsLengthsForStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error)
 	PredictVectorForStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error)
-	Valid() bool
+	IsValid() bool
 }
 
 // Init initializes the instance.
@@ -178,49 +175,45 @@ func NewMLNLPFrameworkHandle() MLNLPFrameworkHandle {
 	return rv
 }
 
-func (m MLNLPFrameworkHandle) InitializeEmbeddingModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error) {
+func (m MLNLPFrameworkHandle) InitializeEmbeddingModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initializeEmbeddingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeEmbeddingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return *new(MLNLPFrameworkHandle), foundation.NSErrorFrom(errorPtr)
+		return nil, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLNLPFrameworkHandleFromID(rv), nil
+	return rv, nil
 
 }
-func (m MLNLPFrameworkHandle) InitializeGazetteerModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error) {
+func (m MLNLPFrameworkHandle) InitializeGazetteerModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initializeGazetteerModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeGazetteerModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return *new(MLNLPFrameworkHandle), foundation.NSErrorFrom(errorPtr)
+		return nil, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLNLPFrameworkHandleFromID(rv), nil
+	return rv, nil
 
 }
-func (m MLNLPFrameworkHandle) InitializeSentenceClassifierModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error) {
+func (m MLNLPFrameworkHandle) InitializeSentenceClassifierModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initializeSentenceClassifierModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeSentenceClassifierModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return *new(MLNLPFrameworkHandle), foundation.NSErrorFrom(errorPtr)
+		return nil, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLNLPFrameworkHandleFromID(rv), nil
+	return rv, nil
 
 }
-func (m MLNLPFrameworkHandle) InitializeWordTaggingModelWithDataError(data objectivec.IObject) (MLNLPFrameworkHandle, error) {
+func (m MLNLPFrameworkHandle) InitializeWordTaggingModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initializeWordTaggingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeWordTaggingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return *new(MLNLPFrameworkHandle), foundation.NSErrorFrom(errorPtr)
+		return nil, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLNLPFrameworkHandleFromID(rv), nil
+	return rv, nil
 
-}
-func (m MLNLPFrameworkHandle) IsValid() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
-	return rv
 }
 func (m MLNLPFrameworkHandle) PredictLabelForWordStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -368,7 +361,7 @@ func (m MLNLPFrameworkHandle) NLPSequenceModelIsRevisionSupportedImpl() VoidHand
 	_ = rv
 	return nil
 }
-func (m MLNLPFrameworkHandle) Valid() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("valid"))
+func (m MLNLPFrameworkHandle) IsValid() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
 	return rv
 }

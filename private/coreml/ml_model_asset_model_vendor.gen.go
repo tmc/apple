@@ -121,7 +121,7 @@ func NewMLModelAssetModelVendorWithResourceFactory(factory objectivec.IObject) M
 
 func (m MLModelAssetModelVendor) ModelWithConfigurationCompletionHandler(configuration objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelWithConfiguration:completionHandler:"), configuration, _block1)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelWithConfiguration:completionHandler:"), configuration, _block1)
 }
 func (m MLModelAssetModelVendor) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

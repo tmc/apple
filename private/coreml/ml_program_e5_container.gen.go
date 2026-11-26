@@ -162,12 +162,12 @@ func (m MLProgramE5Container) InitWithCompiledArchiveModelVersionInfoCompilerVer
 
 }
 
-func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) _getDefaultFunctionNameModelDescriptionFromModelAssetDescription(name []objectivec.IObject, description []objectivec.IObject, description2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("_getDefaultFunctionName:modelDescription:fromModelAssetDescription:"), objectivec.IObjectSliceToNSArray(name), objectivec.IObjectSliceToNSArray(description), description2)
+func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) _getDefaultFunctionNameModelDescriptionFromModelAssetDescription(name *objc.ID, description *objc.ID, description2 objectivec.IObject) {
+	objc.SendIfResponds[struct{}](objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("_getDefaultFunctionName:modelDescription:fromModelAssetDescription:"), unsafe.Pointer(name), unsafe.Pointer(description), description2)
 }
 
 // GetDefaultFunctionNameModelDescriptionFromModelAssetDescription is an exported wrapper for the private method _getDefaultFunctionNameModelDescriptionFromModelAssetDescription.
-func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) GetDefaultFunctionNameModelDescriptionFromModelAssetDescription(name []objectivec.IObject, description []objectivec.IObject, description2 objectivec.IObject) error {
+func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) GetDefaultFunctionNameModelDescriptionFromModelAssetDescription(name *objc.ID, description *objc.ID, description2 objectivec.IObject) error {
 	if !objc.RespondsToSelector(objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("_getDefaultFunctionName:modelDescription:fromModelAssetDescription:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_getDefaultFunctionName:modelDescription:fromModelAssetDescription:"}
 		return err
@@ -180,9 +180,9 @@ func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) GetDefaultFunctionNa
 func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) CanGetDefaultFunctionNameModelDescriptionFromModelAssetDescription() bool {
 	return objc.RespondsToSelector(objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("_getDefaultFunctionName:modelDescription:fromModelAssetDescription:"))
 }
-func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) DeduceFunctionNameToComputeModelDescriptionFromConfigurationModelAssetDescriptionError(compute []objectivec.IObject, description []objectivec.IObject, configuration objectivec.IObject, description2 objectivec.IObject) (bool, error) {
+func (_MLProgramE5ContainerClass MLProgramE5ContainerClass) DeduceFunctionNameToComputeModelDescriptionFromConfigurationModelAssetDescriptionError(compute *objc.ID, description *objc.ID, configuration objectivec.IObject, description2 objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("deduceFunctionNameToCompute:modelDescription:fromConfiguration:modelAssetDescription:error:"), objectivec.IObjectSliceToNSArray(compute), objectivec.IObjectSliceToNSArray(description), configuration, description2, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](objc.ID(_MLProgramE5ContainerClass.class), objc.Sel("deduceFunctionNameToCompute:modelDescription:fromConfiguration:modelAssetDescription:error:"), unsafe.Pointer(compute), unsafe.Pointer(description), configuration, description2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

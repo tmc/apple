@@ -318,7 +318,7 @@ func (m MLE5Engine) CanCleanUpAndReconfigureStreamForInputFeaturesError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_cleanUpAndReconfigureStream:forInputFeatures:error:"))
 }
 func (m MLE5Engine) _cleanUpStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_cleanUpStream:"), stream)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_cleanUpStream:"), stream)
 }
 
 // CleanUpStream is an exported wrapper for the private method _cleanUpStream.
@@ -479,7 +479,7 @@ func (m MLE5Engine) CanPostProcessingForOutputsOptionsError() bool {
 }
 func (m MLE5Engine) _predictionFromFeaturesOptionsCompletionHandler(features objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_predictionFromFeatures:options:completionHandler:"), features, options, _block2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_predictionFromFeatures:options:completionHandler:"), features, options, _block2)
 }
 
 // PredictionFromFeaturesOptionsCompletionHandler is an exported wrapper for the private method _predictionFromFeaturesOptionsCompletionHandler.

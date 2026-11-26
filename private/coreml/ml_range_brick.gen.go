@@ -146,7 +146,7 @@ func (m MLRangeBrick) ComputeDynamicOutputShape(shape objectivec.IObject) object
 	return objectivec.Object{ID: rv}
 }
 func (m MLRangeBrick) ComputeOnCPUWithInputTensorsOutputTensors(tensors objectivec.IObject, tensors2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
 }
 func (m MLRangeBrick) HasDynamicOutputShape(shape uint64) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasDynamicOutputShape:"), shape)

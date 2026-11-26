@@ -276,7 +276,7 @@ func NewMLE5ExecutionStreamOperationWithProgramLibraryFunctionNameModelDescripti
 }
 
 func (m MLE5ExecutionStreamOperation) _bindCompletionSyncPointDirectlyIfPossible(possible objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_bindCompletionSyncPointDirectlyIfPossible:"), possible)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_bindCompletionSyncPointDirectlyIfPossible:"), possible)
 }
 
 // BindCompletionSyncPointDirectlyIfPossible is an exported wrapper for the private method _bindCompletionSyncPointDirectlyIfPossible.
@@ -294,7 +294,7 @@ func (m MLE5ExecutionStreamOperation) CanBindCompletionSyncPointDirectlyIfPossib
 	return objc.RespondsToSelector(m.ID, objc.Sel("_bindCompletionSyncPointDirectlyIfPossible:"))
 }
 func (m MLE5ExecutionStreamOperation) _bindEventToWaitForCopyingInputFeaturesAfterSyncPoints(features objectivec.IObject, points objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_bindEventToWaitForCopyingInputFeatures:afterSyncPoints:"), features, points)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_bindEventToWaitForCopyingInputFeatures:afterSyncPoints:"), features, points)
 }
 
 // BindEventToWaitForCopyingInputFeaturesAfterSyncPoints is an exported wrapper for the private method _bindEventToWaitForCopyingInputFeaturesAfterSyncPoints.
@@ -339,7 +339,7 @@ func (m MLE5ExecutionStreamOperation) CanBindInputFeaturesAndWaitEventsOptionsEr
 	return objc.RespondsToSelector(m.ID, objc.Sel("_bindInputFeaturesAndWaitEvents:options:error:"))
 }
 func (m MLE5ExecutionStreamOperation) _bindNewCompletionEventsDirectlyWithCompletionSyncPoint(point objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_bindNewCompletionEventsDirectlyWithCompletionSyncPoint:"), point)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_bindNewCompletionEventsDirectlyWithCompletionSyncPoint:"), point)
 }
 
 // BindNewCompletionEventsDirectlyWithCompletionSyncPoint is an exported wrapper for the private method _bindNewCompletionEventsDirectlyWithCompletionSyncPoint.
@@ -357,7 +357,7 @@ func (m MLE5ExecutionStreamOperation) CanBindNewCompletionEventsDirectlyWithComp
 	return objc.RespondsToSelector(m.ID, objc.Sel("_bindNewCompletionEventsDirectlyWithCompletionSyncPoint:"))
 }
 func (m MLE5ExecutionStreamOperation) _bindNewWaitEventsDirectlyWithWaitSyncPoints(points objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_bindNewWaitEventsDirectlyWithWaitSyncPoints:"), points)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_bindNewWaitEventsDirectlyWithWaitSyncPoints:"), points)
 }
 
 // BindNewWaitEventsDirectlyWithWaitSyncPoints is an exported wrapper for the private method _bindNewWaitEventsDirectlyWithWaitSyncPoints.
@@ -402,7 +402,7 @@ func (m MLE5ExecutionStreamOperation) CanBindOutputPortsWithOptionsError() bool 
 	return objc.RespondsToSelector(m.ID, objc.Sel("_bindOutputPortsWithOptions:error:"))
 }
 func (m MLE5ExecutionStreamOperation) _bindWaitEventsDirectly(directly objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_bindWaitEventsDirectly:"), directly)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_bindWaitEventsDirectly:"), directly)
 }
 
 // BindWaitEventsDirectly is an exported wrapper for the private method _bindWaitEventsDirectly.
@@ -720,7 +720,7 @@ func (m MLE5ExecutionStreamOperation) CanReusableForWaitSyncPointsAllInputsUseDi
 	return objc.RespondsToSelector(m.ID, objc.Sel("_reusableForWaitSyncPoints:allInputsUseDirectBinding:"))
 }
 func (m MLE5ExecutionStreamOperation) _updateCompletionEventFutureValuesWithCompletionSyncPoint(point objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_updateCompletionEventFutureValuesWithCompletionSyncPoint:"), point)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_updateCompletionEventFutureValuesWithCompletionSyncPoint:"), point)
 }
 
 // UpdateCompletionEventFutureValuesWithCompletionSyncPoint is an exported wrapper for the private method _updateCompletionEventFutureValuesWithCompletionSyncPoint.
@@ -738,7 +738,7 @@ func (m MLE5ExecutionStreamOperation) CanUpdateCompletionEventFutureValuesWithCo
 	return objc.RespondsToSelector(m.ID, objc.Sel("_updateCompletionEventFutureValuesWithCompletionSyncPoint:"))
 }
 func (m MLE5ExecutionStreamOperation) _updateWaitEventFutureValuesWithWaitSyncPoints(points objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_updateWaitEventFutureValuesWithWaitSyncPoints:"), points)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_updateWaitEventFutureValuesWithWaitSyncPoints:"), points)
 }
 
 // UpdateWaitEventFutureValuesWithWaitSyncPoints is an exported wrapper for the private method _updateWaitEventFutureValuesWithWaitSyncPoints.
@@ -795,7 +795,7 @@ func (m MLE5ExecutionStreamOperation) PrepareForInputFeaturesOptionsError(featur
 
 }
 func (m MLE5ExecutionStreamOperation) Reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
 func (m MLE5ExecutionStreamOperation) ReusableForInputFeaturesOptions(features objectivec.IObject, options objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("reusableForInputFeatures:options:"), features, options)

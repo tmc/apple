@@ -177,7 +177,7 @@ func NewMLModelEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatur
 }
 
 func (m MLModelEngine) EnableInstrumentsTracing() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("enableInstrumentsTracing"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("enableInstrumentsTracing"))
 }
 func (m MLModelEngine) ExecutionSchedule() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("executionSchedule"))
@@ -248,11 +248,11 @@ func (m MLModelEngine) PredictionsFromBatchOptionsError(batch objectivec.IObject
 
 }
 func (m MLModelEngine) SetModelPathModelName(path objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setModelPath:modelName:"), path, name)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelPath:modelName:"), path, name)
 }
 func (m MLModelEngine) SubmitPredictionRequestCompletionHandler(request objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitPredictionRequest:completionHandler:"), request, _block1)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("submitPredictionRequest:completionHandler:"), request, _block1)
 }
 func (m MLModelEngine) VectorizeInputError(input objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

@@ -143,7 +143,7 @@ func (_MLCompilerClass MLCompilerClass) CanLoadSpecificationAtURLToError() bool 
 	return objc.RespondsToSelector(objc.ID(_MLCompilerClass.class), objc.Sel("_loadSpecificationAtURL:to:error:"))
 }
 func (_MLCompilerClass MLCompilerClass) _updateFeaturesWithFeatures(features unsafe.Pointer, features2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("_updateFeatures:withFeatures:"), features, features2)
+	objc.SendIfResponds[struct{}](objc.ID(_MLCompilerClass.class), objc.Sel("_updateFeatures:withFeatures:"), features, features2)
 }
 
 // UpdateFeaturesWithFeatures is an exported wrapper for the private method _updateFeaturesWithFeatures.
@@ -161,7 +161,7 @@ func (_MLCompilerClass MLCompilerClass) CanUpdateFeaturesWithFeatures() bool {
 	return objc.RespondsToSelector(objc.ID(_MLCompilerClass.class), objc.Sel("_updateFeatures:withFeatures:"))
 }
 func (_MLCompilerClass MLCompilerClass) _updateMetadataWithMetadata(metadata unsafe.Pointer, metadata2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("_updateMetadata:withMetadata:"), metadata, metadata2)
+	objc.SendIfResponds[struct{}](objc.ID(_MLCompilerClass.class), objc.Sel("_updateMetadata:withMetadata:"), metadata, metadata2)
 }
 
 // UpdateMetadataWithMetadata is an exported wrapper for the private method _updateMetadataWithMetadata.
@@ -179,7 +179,7 @@ func (_MLCompilerClass MLCompilerClass) CanUpdateMetadataWithMetadata() bool {
 	return objc.RespondsToSelector(objc.ID(_MLCompilerClass.class), objc.Sel("_updateMetadata:withMetadata:"))
 }
 func (_MLCompilerClass MLCompilerClass) _updateSpecificationWithModelDescription(specification unsafe.Pointer, description objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("_updateSpecification:withModelDescription:"), specification, description)
+	objc.SendIfResponds[struct{}](objc.ID(_MLCompilerClass.class), objc.Sel("_updateSpecification:withModelDescription:"), specification, description)
 }
 
 // UpdateSpecificationWithModelDescription is an exported wrapper for the private method _updateSpecificationWithModelDescription.
@@ -206,7 +206,7 @@ func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLError(ur
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLWithCompilationModeDryRunOarchiveForModelCompilationCompilerEventError(url foundation.NSURL, mode int, run bool, compilation unsafe.Pointer, event objectivec.IObject) (objectivec.IObject, error) {
+func (_MLCompilerClass MLCompilerClass) AddMLProgramToCompiledModelAtURLWithCompilationModeDryRunOarchiveForModelCompilationCompilerEventError(url foundation.NSURL, mode int32, run bool, compilation unsafe.Pointer, event objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLCompilerClass.class), objc.Sel("addMLProgramToCompiledModelAtURL:withCompilationMode:dryRun:oarchiveForModelCompilation:compilerEvent:error:"), url, mode, run, compilation, event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

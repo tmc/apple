@@ -61,15 +61,13 @@ func (mc MLVNFrameworkHandleClass) Alloc() MLVNFrameworkHandle {
 //   - [MLVNFrameworkHandle.DetectionPrintsFromPixelBuffersImpl]
 //   - [MLVNFrameworkHandle.DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [MLVNFrameworkHandle.ElementCountForScenePrintRequestRevision]
-//   - [MLVNFrameworkHandle.IsValid]
 //   - [MLVNFrameworkHandle.LengthInBytesForScenePrintRequestRevision]
 //   - [MLVNFrameworkHandle.ScenePrintElementCountImpl]
 //   - [MLVNFrameworkHandle.ScenePrintLengthImpl]
 //   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
 //   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersImpl]
 //   - [MLVNFrameworkHandle.ScenePrintsFromPixelBuffersUsesCPUOnlyImpl]
-//   - [MLVNFrameworkHandle.ValidForObjectprint]
-//   - [MLVNFrameworkHandle.ValidForSceneprint]
+//   - [MLVNFrameworkHandle.IsValid]
 type MLVNFrameworkHandle struct {
 	objectivec.Object
 }
@@ -98,15 +96,13 @@ var _ IMLVNFrameworkHandle = MLVNFrameworkHandle{}
 //   - [IMLVNFrameworkHandle.DetectionPrintsFromPixelBuffersImpl]
 //   - [IMLVNFrameworkHandle.DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl]
 //   - [IMLVNFrameworkHandle.ElementCountForScenePrintRequestRevision]
-//   - [IMLVNFrameworkHandle.IsValid]
 //   - [IMLVNFrameworkHandle.LengthInBytesForScenePrintRequestRevision]
 //   - [IMLVNFrameworkHandle.ScenePrintElementCountImpl]
 //   - [IMLVNFrameworkHandle.ScenePrintLengthImpl]
 //   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError]
 //   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersImpl]
 //   - [IMLVNFrameworkHandle.ScenePrintsFromPixelBuffersUsesCPUOnlyImpl]
-//   - [IMLVNFrameworkHandle.ValidForObjectprint]
-//   - [IMLVNFrameworkHandle.ValidForSceneprint]
+//   - [IMLVNFrameworkHandle.IsValid]
 type IMLVNFrameworkHandle interface {
 	objectivec.IObject
 
@@ -124,15 +120,13 @@ type IMLVNFrameworkHandle interface {
 	DetectionPrintsFromPixelBuffersImpl() VoidHandler
 	DetectionPrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler
 	ElementCountForScenePrintRequestRevision(revision uint64) uint64
-	IsValid() bool
 	LengthInBytesForScenePrintRequestRevision(revision uint64) uint64
 	ScenePrintElementCountImpl() VoidHandler
 	ScenePrintLengthImpl() VoidHandler
 	ScenePrintsFromPixelBuffersVersionAugmentationOptionsUseCPUOnlyError(buffers corevideo.CVImageBufferRef, version uint64, options objectivec.IObject, cPUOnly bool) (objectivec.IObject, error)
 	ScenePrintsFromPixelBuffersImpl() VoidHandler
 	ScenePrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHandler
-	ValidForObjectprint() bool
-	ValidForSceneprint() bool
+	IsValid() bool
 }
 
 // Init initializes the instance.
@@ -206,10 +200,6 @@ func (m MLVNFrameworkHandle) ElementCountForScenePrintRequestRevision(revision u
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("elementCountForScenePrintRequestRevision:"), revision)
 	return rv
 }
-func (m MLVNFrameworkHandle) IsValid() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
-	return rv
-}
 func (m MLVNFrameworkHandle) LengthInBytesForScenePrintRequestRevision(revision uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("lengthInBytesForScenePrintRequestRevision:"), revision)
 	return rv
@@ -278,11 +268,7 @@ func (m MLVNFrameworkHandle) ScenePrintsFromPixelBuffersUsesCPUOnlyImpl() VoidHa
 	_ = rv
 	return nil
 }
-func (m MLVNFrameworkHandle) ValidForObjectprint() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validForObjectprint"))
-	return rv
-}
-func (m MLVNFrameworkHandle) ValidForSceneprint() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validForSceneprint"))
+func (m MLVNFrameworkHandle) IsValid() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
 	return rv
 }

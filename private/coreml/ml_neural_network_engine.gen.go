@@ -143,8 +143,6 @@ func (mc MLNeuralNetworkEngineClass) Alloc() MLNeuralNetworkEngine {
 //   - [MLNeuralNetworkEngine.MultiArrayFeatureValueFromEbufBackingMultiArrayDescriptionOutputNameError]
 //   - [MLNeuralNetworkEngine.NdArrayInterpretation]
 //   - [MLNeuralNetworkEngine.SetNdArrayInterpretation]
-//   - [MLNeuralNetworkEngine.Network]
-//   - [MLNeuralNetworkEngine.SetNetwork]
 //   - [MLNeuralNetworkEngine.NumInputs]
 //   - [MLNeuralNetworkEngine.NumOutputs]
 //   - [MLNeuralNetworkEngine.ObtainBuffer]
@@ -305,8 +303,6 @@ var _ IMLNeuralNetworkEngine = MLNeuralNetworkEngine{}
 //   - [IMLNeuralNetworkEngine.MultiArrayFeatureValueFromEbufBackingMultiArrayDescriptionOutputNameError]
 //   - [IMLNeuralNetworkEngine.NdArrayInterpretation]
 //   - [IMLNeuralNetworkEngine.SetNdArrayInterpretation]
-//   - [IMLNeuralNetworkEngine.Network]
-//   - [IMLNeuralNetworkEngine.SetNetwork]
 //   - [IMLNeuralNetworkEngine.NumInputs]
 //   - [IMLNeuralNetworkEngine.NumOutputs]
 //   - [IMLNeuralNetworkEngine.ObtainBuffer]
@@ -368,15 +364,15 @@ type IMLNeuralNetworkEngine interface {
 	_deallocContextAndPlan()
 	_espressoDeviceForConfigurationError(configuration objectivec.IObject) (int32, error)
 	_espressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray(name objectivec.IObject, array objectivec.IObject) bool
-	_handleAddNetworkToPlanStatusError(status int) (bool, error)
+	_handleAddNetworkToPlanStatusError(status int32) (bool, error)
 	_matchEngineToOptionsError(options objectivec.IObject) (bool, error)
 	_pixelBufferFromEbufDescriptionError(ebuf unsafe.Pointer, description objectivec.IObject) (corevideo.CVImageBufferRef, error)
 	_setMultiArrayOutputBackingForOutputFeatureNameToEbufError(backing objectivec.IObject, name objectivec.IObject, ebuf unsafe.Pointer) (bool, error)
 	_setMultipleBuffersOnPlanError(plan unsafe.Pointer) (bool, error)
-	_setupContextAndPlanWithConfigurationPriorityError(configuration objectivec.IObject, priority int) (bool, error)
-	_setupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration objectivec.IObject, cpu bool, priority int) (bool, error)
-	_setupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration objectivec.IObject, cpu bool, priority int, container bool) (bool, error)
-	_setupContextAndPlanWithForceCPUPriorityError(cpu bool, priority int) (bool, error)
+	_setupContextAndPlanWithConfigurationPriorityError(configuration objectivec.IObject, priority int32) (bool, error)
+	_setupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration objectivec.IObject, cpu bool, priority int32) (bool, error)
+	_setupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration objectivec.IObject, cpu bool, priority int32, container bool) (bool, error)
+	_setupContextAndPlanWithForceCPUPriorityError(cpu bool, priority int32) (bool, error)
 	ActiveFunction() string
 	SetActiveFunction(value string)
 	AddClassifierInformationToOutputOptionsError(output objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
@@ -386,9 +382,9 @@ type IMLNeuralNetworkEngine interface {
 	BindInputFeatureNamedConvertingMultiArrayBufferIndexError(named objectivec.IObject, array objectivec.IObject, index uint64) (bool, error)
 	BindInputFeatureNamedFeatureValueBufferIndexCleanUpBlocksBoundDirectlyError(named objectivec.IObject, value objectivec.IObject, index uint64, blocks objectivec.IObject) (bool, error)
 	BindInputFeatureNamedPixelBufferCleanUpBlocksError(named objectivec.IObject, buffer corevideo.CVImageBufferRef, blocks objectivec.IObject) (bool, error)
-	BindInputFeaturesBufferIndexCleanUpBlocksDirectlyBoundFeatureNamesError(features objectivec.IObject, index uint64, blocks objectivec.IObject, names []objectivec.IObject) (bool, error)
+	BindInputFeaturesBufferIndexCleanUpBlocksDirectlyBoundFeatureNamesError(features objectivec.IObject, index uint64, blocks objectivec.IObject, names *objc.ID) (bool, error)
 	BindInputsAndOutputsCleanUpBlocksBufferIndexOptionsError(outputs objectivec.IObject, blocks objectivec.IObject, index uint64, options objectivec.IObject) (bool, error)
-	BindOutputBuffersOutputBackingsAutomaticOutputBackingModeDirectlyBoundOutputFeatureNamesError(buffers unsafe.Pointer, backings objectivec.IObject, mode objectivec.IObject, names []objectivec.IObject) (bool, error)
+	BindOutputBuffersOutputBackingsAutomaticOutputBackingModeDirectlyBoundOutputFeatureNamesError(buffers unsafe.Pointer, backings objectivec.IObject, mode objectivec.IObject, names *objc.ID) (bool, error)
 	BufferSemaphore() objectivec.Object
 	SetBufferSemaphore(value objectivec.Object)
 	ClassLabels() foundation.INSArray
@@ -456,8 +452,6 @@ type IMLNeuralNetworkEngine interface {
 	MultiArrayFeatureValueFromEbufBackingMultiArrayDescriptionOutputNameError(ebuf unsafe.Pointer, array objectivec.IObject, description objectivec.IObject, name objectivec.IObject) (objectivec.IObject, error)
 	NdArrayInterpretation() bool
 	SetNdArrayInterpretation(value bool)
-	Network() unsafe.Pointer
-	SetNetwork(value unsafe.Pointer)
 	NumInputs() uint64
 	NumOutputs() uint64
 	ObtainBuffer() uint64
@@ -471,7 +465,7 @@ type IMLNeuralNetworkEngine interface {
 	PixelBufferPool() IMLPixelBufferPool
 	Plan() unsafe.Pointer
 	SetPlan(value unsafe.Pointer)
-	PopulateMultiArrayShapeStridesForEbufFeatureDescriptionNdArrayInterpretation(shape []objectivec.IObject, strides []objectivec.IObject, ebuf unsafe.Pointer, description objectivec.IObject, interpretation bool)
+	PopulateMultiArrayShapeStridesForEbufFeatureDescriptionNdArrayInterpretation(shape *objc.ID, strides *objc.ID, ebuf unsafe.Pointer, description objectivec.IObject, interpretation bool)
 	PopulateOutputsOutputBackingsDirectlyBoundOutputFeatureNamesError(outputs uint64, backings objectivec.IObject, names objectivec.IObject) (objectivec.IObject, error)
 	Precision() int32
 	SetPrecision(value int32)
@@ -484,7 +478,7 @@ type IMLNeuralNetworkEngine interface {
 	SetProbabilityDictionarySharedKeySet(value objectivec.IObject)
 	Qos() int32
 	SetQos(value int32)
-	RebuildPlan(plan []objectivec.IObject) bool
+	RebuildPlan(plan *objc.ID) bool
 	RebuildPlanError(plan bool) (bool, error)
 	RegressOptionsError(regress objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
 	ReleaseBuffer(buffer uint64)
@@ -494,7 +488,7 @@ type IMLNeuralNetworkEngine interface {
 	SequenceConcatConsumesOptionalInputNamed(named objectivec.IObject) bool
 	SequenceNamed(named objectivec.IObject) int32
 	SetEspressoBlobShapesWidthsHeightsKsBatchesSequencesRanksError(shapes unsafe.Pointer, widths unsafe.Pointer, heights unsafe.Pointer, ks unsafe.Pointer, batches unsafe.Pointer, sequences unsafe.Pointer, ranks unsafe.Pointer) (bool, error)
-	SortBatchByShapeWithMapError(shape objectivec.IObject, map_ []objectivec.IObject) (objectivec.IObject, error)
+	SortBatchByShapeWithMapError(shape objectivec.IObject, map_ *objc.ID) (objectivec.IObject, error)
 	SubmitSemaphore() objectivec.Object
 	SetSubmitSemaphore(value objectivec.Object)
 	SupportFromEspressoLayerInfo(info objectivec.IObject) uint64
@@ -625,7 +619,7 @@ func (m MLNeuralNetworkEngine) CanAddNetworkToPlanError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_addNetworkToPlan:error:"))
 }
 func (m MLNeuralNetworkEngine) _deallocContextAndPlan() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_deallocContextAndPlan"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_deallocContextAndPlan"))
 }
 
 // DeallocContextAndPlan is an exported wrapper for the private method _deallocContextAndPlan.
@@ -684,7 +678,7 @@ func (m MLNeuralNetworkEngine) EspressoOutputShapeForFeatureNameMatchesShapeOfML
 func (m MLNeuralNetworkEngine) CanEspressoOutputShapeForFeatureNameMatchesShapeOfMLMultiArray() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_espressoOutputShapeForFeatureName:matchesShapeOfMLMultiArray:"))
 }
-func (m MLNeuralNetworkEngine) _handleAddNetworkToPlanStatusError(status int) (bool, error) {
+func (m MLNeuralNetworkEngine) _handleAddNetworkToPlanStatusError(status int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("_handleAddNetworkToPlanStatus:error:"), status, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -699,7 +693,7 @@ func (m MLNeuralNetworkEngine) _handleAddNetworkToPlanStatusError(status int) (b
 }
 
 // HandleAddNetworkToPlanStatusError is an exported wrapper for the private method _handleAddNetworkToPlanStatusError.
-func (m MLNeuralNetworkEngine) HandleAddNetworkToPlanStatusError(status int) (bool, error) {
+func (m MLNeuralNetworkEngine) HandleAddNetworkToPlanStatusError(status int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_handleAddNetworkToPlanStatus:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_handleAddNetworkToPlanStatus:error:"}
 		return false, err
@@ -816,7 +810,7 @@ func (m MLNeuralNetworkEngine) SetMultipleBuffersOnPlanError(plan unsafe.Pointer
 func (m MLNeuralNetworkEngine) CanSetMultipleBuffersOnPlanError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setMultipleBuffersOnPlan:error:"))
 }
-func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationPriorityError(configuration objectivec.IObject, priority int) (bool, error) {
+func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationPriorityError(configuration objectivec.IObject, priority int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:priority:error:"), configuration, priority, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -831,7 +825,7 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationPriorityErro
 }
 
 // SetupContextAndPlanWithConfigurationPriorityError is an exported wrapper for the private method _setupContextAndPlanWithConfigurationPriorityError.
-func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationPriorityError(configuration objectivec.IObject, priority int) (bool, error) {
+func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationPriorityError(configuration objectivec.IObject, priority int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:priority:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_setupContextAndPlanWithConfiguration:priority:error:"}
 		return false, err
@@ -843,7 +837,7 @@ func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationPriorityError
 func (m MLNeuralNetworkEngine) CanSetupContextAndPlanWithConfigurationPriorityError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:priority:error:"))
 }
-func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration objectivec.IObject, cpu bool, priority int) (bool, error) {
+func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration objectivec.IObject, cpu bool, priority int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:error:"), configuration, cpu, priority, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -858,7 +852,7 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPrio
 }
 
 // SetupContextAndPlanWithConfigurationUsingCPUPriorityError is an exported wrapper for the private method _setupContextAndPlanWithConfigurationUsingCPUPriorityError.
-func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration objectivec.IObject, cpu bool, priority int) (bool, error) {
+func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPriorityError(configuration objectivec.IObject, cpu bool, priority int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_setupContextAndPlanWithConfiguration:usingCPU:priority:error:"}
 		return false, err
@@ -870,7 +864,7 @@ func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPrior
 func (m MLNeuralNetworkEngine) CanSetupContextAndPlanWithConfigurationUsingCPUPriorityError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:error:"))
 }
-func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration objectivec.IObject, cpu bool, priority int, container bool) (bool, error) {
+func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration objectivec.IObject, cpu bool, priority int32, container bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:"), configuration, cpu, priority, container, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -885,7 +879,7 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithConfigurationUsingCPUPrio
 }
 
 // SetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError is an exported wrapper for the private method _setupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError.
-func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration objectivec.IObject, cpu bool, priority int, container bool) (bool, error) {
+func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError(configuration objectivec.IObject, cpu bool, priority int32, container bool) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:"}
 		return false, err
@@ -897,7 +891,7 @@ func (m MLNeuralNetworkEngine) SetupContextAndPlanWithConfigurationUsingCPUPrior
 func (m MLNeuralNetworkEngine) CanSetupContextAndPlanWithConfigurationUsingCPUPriorityReshapeWithContainerError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithConfiguration:usingCPU:priority:reshapeWithContainer:error:"))
 }
-func (m MLNeuralNetworkEngine) _setupContextAndPlanWithForceCPUPriorityError(cpu bool, priority int) (bool, error) {
+func (m MLNeuralNetworkEngine) _setupContextAndPlanWithForceCPUPriorityError(cpu bool, priority int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("_setupContextAndPlanWithForceCPU:priority:error:"), cpu, priority, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -912,7 +906,7 @@ func (m MLNeuralNetworkEngine) _setupContextAndPlanWithForceCPUPriorityError(cpu
 }
 
 // SetupContextAndPlanWithForceCPUPriorityError is an exported wrapper for the private method _setupContextAndPlanWithForceCPUPriorityError.
-func (m MLNeuralNetworkEngine) SetupContextAndPlanWithForceCPUPriorityError(cpu bool, priority int) (bool, error) {
+func (m MLNeuralNetworkEngine) SetupContextAndPlanWithForceCPUPriorityError(cpu bool, priority int32) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setupContextAndPlanWithForceCPU:priority:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_setupContextAndPlanWithForceCPU:priority:error:"}
 		return false, err
@@ -1003,9 +997,9 @@ func (m MLNeuralNetworkEngine) BindInputFeatureNamedPixelBufferCleanUpBlocksErro
 	return rv, nil
 
 }
-func (m MLNeuralNetworkEngine) BindInputFeaturesBufferIndexCleanUpBlocksDirectlyBoundFeatureNamesError(features objectivec.IObject, index uint64, blocks objectivec.IObject, names []objectivec.IObject) (bool, error) {
+func (m MLNeuralNetworkEngine) BindInputFeaturesBufferIndexCleanUpBlocksDirectlyBoundFeatureNamesError(features objectivec.IObject, index uint64, blocks objectivec.IObject, names *objc.ID) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("bindInputFeatures:bufferIndex:cleanUpBlocks:directlyBoundFeatureNames:error:"), features, index, blocks, objectivec.IObjectSliceToNSArray(names), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](m.ID, objc.Sel("bindInputFeatures:bufferIndex:cleanUpBlocks:directlyBoundFeatureNames:error:"), features, index, blocks, unsafe.Pointer(names), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -1029,9 +1023,9 @@ func (m MLNeuralNetworkEngine) BindInputsAndOutputsCleanUpBlocksBufferIndexOptio
 	return rv, nil
 
 }
-func (m MLNeuralNetworkEngine) BindOutputBuffersOutputBackingsAutomaticOutputBackingModeDirectlyBoundOutputFeatureNamesError(buffers unsafe.Pointer, backings objectivec.IObject, mode objectivec.IObject, names []objectivec.IObject) (bool, error) {
+func (m MLNeuralNetworkEngine) BindOutputBuffersOutputBackingsAutomaticOutputBackingModeDirectlyBoundOutputFeatureNamesError(buffers unsafe.Pointer, backings objectivec.IObject, mode objectivec.IObject, names *objc.ID) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](m.ID, objc.Sel("bindOutputBuffers:outputBackings:automaticOutputBackingMode:directlyBoundOutputFeatureNames:error:"), buffers, backings, mode, objectivec.IObjectSliceToNSArray(names), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](m.ID, objc.Sel("bindOutputBuffers:outputBackings:automaticOutputBackingMode:directlyBoundOutputFeatureNames:error:"), buffers, backings, mode, unsafe.Pointer(names), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -1124,7 +1118,7 @@ func (m MLNeuralNetworkEngine) CopyPixelBufferFromPixelBufferUsingPixelFormat(bu
 	return corevideo.CVImageBufferRef(rv)
 }
 func (m MLNeuralNetworkEngine) DumpTestVectorsToPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dumpTestVectorsToPath:"), path)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("dumpTestVectorsToPath:"), path)
 }
 func (m MLNeuralNetworkEngine) EvaluateError(evaluate objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -1265,8 +1259,8 @@ func (m MLNeuralNetworkEngine) PixelBufferFromOutputBackingForFeature(backing ob
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](m.ID, objc.Sel("pixelBufferFromOutputBacking:forFeature:"), backing, feature)
 	return corevideo.CVImageBufferRef(rv)
 }
-func (m MLNeuralNetworkEngine) PopulateMultiArrayShapeStridesForEbufFeatureDescriptionNdArrayInterpretation(shape []objectivec.IObject, strides []objectivec.IObject, ebuf unsafe.Pointer, description objectivec.IObject, interpretation bool) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("populateMultiArrayShape:strides:forEbuf:featureDescription:ndArrayInterpretation:"), objectivec.IObjectSliceToNSArray(shape), objectivec.IObjectSliceToNSArray(strides), ebuf, description, interpretation)
+func (m MLNeuralNetworkEngine) PopulateMultiArrayShapeStridesForEbufFeatureDescriptionNdArrayInterpretation(shape *objc.ID, strides *objc.ID, ebuf unsafe.Pointer, description objectivec.IObject, interpretation bool) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("populateMultiArrayShape:strides:forEbuf:featureDescription:ndArrayInterpretation:"), unsafe.Pointer(shape), unsafe.Pointer(strides), ebuf, description, interpretation)
 }
 func (m MLNeuralNetworkEngine) PopulateOutputsOutputBackingsDirectlyBoundOutputFeatureNamesError(outputs uint64, backings objectivec.IObject, names objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -1279,10 +1273,10 @@ func (m MLNeuralNetworkEngine) PopulateOutputsOutputBackingsDirectlyBoundOutputF
 
 }
 func (m MLNeuralNetworkEngine) PrepareBlobNamedForNewBlobBackingModeBindMode(named objectivec.IObject, mode int64, mode2 int32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("prepareBlobNamed:forNewBlobBackingMode:bindMode:"), named, mode, mode2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("prepareBlobNamed:forNewBlobBackingMode:bindMode:"), named, mode, mode2)
 }
-func (m MLNeuralNetworkEngine) RebuildPlan(plan []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("rebuildPlan:"), objectivec.IObjectSliceToNSArray(plan))
+func (m MLNeuralNetworkEngine) RebuildPlan(plan *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("rebuildPlan:"), unsafe.Pointer(plan))
 	return rv
 }
 func (m MLNeuralNetworkEngine) RebuildPlanError(plan bool) (bool, error) {
@@ -1309,7 +1303,7 @@ func (m MLNeuralNetworkEngine) RegressOptionsError(regress objectivec.IObject, o
 
 }
 func (m MLNeuralNetworkEngine) ReleaseBuffer(buffer uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("releaseBuffer:"), buffer)
 }
 func (m MLNeuralNetworkEngine) ResetSizesError(sizes objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -1371,9 +1365,9 @@ func (m MLNeuralNetworkEngine) SetEspressoBlobShapesWidthsHeightsKsBatchesSequen
 	return rv, nil
 
 }
-func (m MLNeuralNetworkEngine) SortBatchByShapeWithMapError(shape objectivec.IObject, map_ []objectivec.IObject) (objectivec.IObject, error) {
+func (m MLNeuralNetworkEngine) SortBatchByShapeWithMapError(shape objectivec.IObject, map_ *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("sortBatchByShape:withMap:error:"), shape, objectivec.IObjectSliceToNSArray(map_), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("sortBatchByShape:withMap:error:"), shape, unsafe.Pointer(map_), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -1681,13 +1675,6 @@ func (m MLNeuralNetworkEngine) NdArrayInterpretation() bool {
 }
 func (m MLNeuralNetworkEngine) SetNdArrayInterpretation(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNdArrayInterpretation:"), value)
-}
-func (m MLNeuralNetworkEngine) Network() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("network"))
-	return rv
-}
-func (m MLNeuralNetworkEngine) SetNetwork(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNetwork:"), value)
 }
 func (m MLNeuralNetworkEngine) NumInputs() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numInputs"))

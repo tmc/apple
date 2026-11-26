@@ -223,7 +223,7 @@ func (m MLE5ExecutionStream) CanPrepareForInputFeaturesOptionsError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_prepareForInputFeatures:options:error:"))
 }
 func (m MLE5ExecutionStream) _reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_reset"))
 }
 
 // Reset is an exported wrapper for the private method _reset.
@@ -259,7 +259,7 @@ func (m MLE5ExecutionStream) CanReusableForInputFeaturesOptions() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_reusableForInputFeatures:options:"))
 }
 func (m MLE5ExecutionStream) _setANEExecutionPriorityWithOptions(options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_setANEExecutionPriorityWithOptions:"), options)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_setANEExecutionPriorityWithOptions:"), options)
 }
 
 // SetANEExecutionPriorityWithOptions is an exported wrapper for the private method _setANEExecutionPriorityWithOptions.
@@ -277,7 +277,7 @@ func (m MLE5ExecutionStream) CanSetANEExecutionPriorityWithOptions() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setANEExecutionPriorityWithOptions:"))
 }
 func (m MLE5ExecutionStream) CancelPendingReset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelPendingReset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelPendingReset"))
 }
 func (m MLE5ExecutionStream) ExecuteForInputFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -306,7 +306,7 @@ func (m MLE5ExecutionStream) PrepareAsyncSubmissionForInputFeaturesOptionsError(
 
 }
 func (m MLE5ExecutionStream) ResetAfterLingering(lingering float64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resetAfterLingering:"), lingering)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resetAfterLingering:"), lingering)
 }
 func (m MLE5ExecutionStream) ReusableForAsyncSubmissionForInputFeaturesOptions(features objectivec.IObject, options objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("reusableForAsyncSubmissionForInputFeatures:options:"), features, options)
@@ -344,7 +344,7 @@ func (m MLE5ExecutionStream) SetupOperationForInputFeaturesOperationPoolError(fe
 }
 func (m MLE5ExecutionStream) SubmitWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("submitWithCompletionHandler:"), _block0)
 }
 
 func (m MLE5ExecutionStream) OperationPool() unsafe.Pointer {

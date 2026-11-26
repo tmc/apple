@@ -115,7 +115,7 @@ func NewMLInternalSettingsWithCoder(coder objectivec.IObject) MLInternalSettings
 }
 
 func (m MLInternalSettings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLInternalSettings) InitWithCoder(coder foundation.INSCoder) MLInternalSettings {
 	rv := objc.SendIfResponds[MLInternalSettings](m.ID, objc.Sel("initWithCoder:"), coder)

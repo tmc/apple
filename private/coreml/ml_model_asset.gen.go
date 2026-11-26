@@ -126,7 +126,7 @@ type IMLModelAsset interface {
 	DescriptionVendor() IMLModelAssetDescriptionVendor
 	LastConfiguration() IMLModelConfiguration
 	SetLastConfiguration(value IMLModelConfiguration)
-	Load(load []objectivec.IObject) bool
+	Load(load *objc.ID) bool
 	Model() IMLModel
 	ModelStructureWithCompletionHandler(handler ErrorHandler)
 	ModelVendor() IMLModelAssetModelVendor
@@ -212,13 +212,13 @@ func (m MLModelAsset) ClassifierWithError() (objectivec.IObject, error) {
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (m MLModelAsset) Load(load []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("load:"), objectivec.IObjectSliceToNSArray(load))
+func (m MLModelAsset) Load(load *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("load:"), unsafe.Pointer(load))
 	return rv
 }
 func (m MLModelAsset) ModelStructureWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelStructureWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelStructureWithCompletionHandler:"), _block0)
 }
 func (m MLModelAsset) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -307,9 +307,9 @@ func (_MLModelAssetClass MLModelAssetClass) IsANESupported() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("isANESupported"))
 	return rv
 }
-func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURLBlobMappingError(url foundation.NSURL, mapping []objectivec.IObject) (objectivec.IObject, error) {
+func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURLBlobMappingError(url foundation.NSURL, mapping *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURL:blobMapping:error:"), url, objectivec.IObjectSliceToNSArray(mapping), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURL:blobMapping:error:"), url, unsafe.Pointer(mapping), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

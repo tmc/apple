@@ -158,10 +158,10 @@ func (m MLSVREngine) AllocSVMNodeVector(vector uint64) unsafe.Pointer {
 	return rv
 }
 func (m MLSVREngine) DeallocSVMNodeVector(vector *SvmNode) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deallocSVMNodeVector:"), vector)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deallocSVMNodeVector:"), vector)
 }
 func (m MLSVREngine) FillSVMNodeVectorValuesCount(vector *SvmNode, values []float64, count uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fillSVMNodeVector:values:count:"), objc.CArray(vector), objc.CArray(values), count)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fillSVMNodeVector:values:count:"), objc.CArray(vector), objc.CArray(values), count)
 }
 func (m MLSVREngine) Predict(predict objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predict:"), predict)

@@ -144,7 +144,7 @@ func (m MLTreeEnsembleRegressor) ScalarRegressError(regress objectivec.IObject) 
 
 }
 func (m MLTreeEnsembleRegressor) VectorRegressDest(regress []float64, dest []float64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("vectorRegress:dest:"), regress, dest)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("vectorRegress:dest:"), regress, dest)
 }
 
 func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) CompileSpecificationToArchiveOptionsError(specification unsafe.Pointer, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {

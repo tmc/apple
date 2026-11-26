@@ -133,10 +133,10 @@ type IMLBayesianProbitRegression interface {
 	RegressOptionsError(regress objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
 	Reset()
 	ResetToLastCheckpointBeforeDate(date objectivec.IObject)
-	SaveModelToSpecification(specification []objectivec.IObject) unsafe.Pointer
+	SaveModelToSpecification(specification *objc.ID) unsafe.Pointer
 	SetFeatureCount(count uint64) bool
-	SetInputFeatureNameTo(name []objectivec.IObject, to objectivec.IObject) bool
-	SetOutputFeatureNameTo(name []objectivec.IObject, to objectivec.IObject) bool
+	SetInputFeatureNameTo(name *objc.ID, to objectivec.IObject) bool
+	SetOutputFeatureNameTo(name *objc.ID, to objectivec.IObject) bool
 	UpdateModelFromFeaturesToTargetError(features objectivec.IObject, target objectivec.IObject) (bool, error)
 	UpdateModelFromFeaturesToTargetOptionsError(features objectivec.IObject, target objectivec.IObject, options objectivec.IObject) (bool, error)
 	InitWithDescriptionNumberOfFeaturesPriorMean(description objectivec.IObject, features int64, mean objectivec.IObject) MLBayesianProbitRegression
@@ -212,7 +212,7 @@ func (m MLBayesianProbitRegression) ConvertOutputFeatureToPredictionValuesEventI
 	return event, importance, nil
 }
 func (m MLBayesianProbitRegression) CreateCheckpoint() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("createCheckpoint"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("createCheckpoint"))
 }
 func (m MLBayesianProbitRegression) CreateRegressorResult(result *Prediction) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("createRegressorResult:"), unsafe.Pointer(result))
@@ -253,25 +253,25 @@ func (m MLBayesianProbitRegression) RegressOptionsError(regress objectivec.IObje
 
 }
 func (m MLBayesianProbitRegression) Reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
 func (m MLBayesianProbitRegression) ResetToLastCheckpointBeforeDate(date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resetToLastCheckpointBeforeDate:"), date)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resetToLastCheckpointBeforeDate:"), date)
 }
-func (m MLBayesianProbitRegression) SaveModelToSpecification(specification []objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("saveModelToSpecification:"), objectivec.IObjectSliceToNSArray(specification))
+func (m MLBayesianProbitRegression) SaveModelToSpecification(specification *objc.ID) unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("saveModelToSpecification:"), unsafe.Pointer(specification))
 	return rv
 }
 func (m MLBayesianProbitRegression) SetFeatureCount(count uint64) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setFeatureCount:"), count)
 	return rv
 }
-func (m MLBayesianProbitRegression) SetInputFeatureNameTo(name []objectivec.IObject, to objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setInputFeatureName:to:"), objectivec.IObjectSliceToNSArray(name), to)
+func (m MLBayesianProbitRegression) SetInputFeatureNameTo(name *objc.ID, to objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setInputFeatureName:to:"), unsafe.Pointer(name), to)
 	return rv
 }
-func (m MLBayesianProbitRegression) SetOutputFeatureNameTo(name []objectivec.IObject, to objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setOutputFeatureName:to:"), objectivec.IObjectSliceToNSArray(name), to)
+func (m MLBayesianProbitRegression) SetOutputFeatureNameTo(name *objc.ID, to objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("setOutputFeatureName:to:"), unsafe.Pointer(name), to)
 	return rv
 }
 func (m MLBayesianProbitRegression) UpdateModelFromFeaturesToTargetError(features objectivec.IObject, target objectivec.IObject) (bool, error) {
@@ -339,8 +339,8 @@ func (_MLBayesianProbitRegressionClass MLBayesianProbitRegressionClass) ModelWit
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_MLBayesianProbitRegressionClass MLBayesianProbitRegressionClass) SetFeatureNameToDescriptions(name []objectivec.IObject, to objectivec.IObject, descriptions objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_MLBayesianProbitRegressionClass.class), objc.Sel("setFeatureName:to:descriptions:"), objectivec.IObjectSliceToNSArray(name), to, descriptions)
+func (_MLBayesianProbitRegressionClass MLBayesianProbitRegressionClass) SetFeatureNameToDescriptions(name *objc.ID, to objectivec.IObject, descriptions objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_MLBayesianProbitRegressionClass.class), objc.Sel("setFeatureName:to:descriptions:"), unsafe.Pointer(name), to, descriptions)
 	return rv
 }
 func (_MLBayesianProbitRegressionClass MLBayesianProbitRegressionClass) ValidateModelDescription(description objectivec.IObject) bool {

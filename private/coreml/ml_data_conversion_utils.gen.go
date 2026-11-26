@@ -155,9 +155,9 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) MlComputeDataTypeS
 	rv := objc.SendIfResponds[uint64](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("mlComputeDataTypeSize:"), size)
 	return rv
 }
-func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) PopulateEspressoShapeAndStridesFromInputShapeNdRepresentationEspressoShapeEspressoStridesError(shape objectivec.IObject, representation bool, shape2 []objectivec.IObject, strides []objectivec.IObject) (bool, error) {
+func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) PopulateEspressoShapeAndStridesFromInputShapeNdRepresentationEspressoShapeEspressoStridesError(shape objectivec.IObject, representation bool, shape2 *objc.ID, strides *objc.ID) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("populateEspressoShapeAndStridesFromInputShape:ndRepresentation:espressoShape:espressoStrides:error:"), shape, representation, objectivec.IObjectSliceToNSArray(shape2), objectivec.IObjectSliceToNSArray(strides), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("populateEspressoShapeAndStridesFromInputShape:ndRepresentation:espressoShape:espressoStrides:error:"), shape, representation, unsafe.Pointer(shape2), unsafe.Pointer(strides), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -168,9 +168,9 @@ func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) PopulateEspressoSh
 	return rv, nil
 
 }
-func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) PopulateShapeAndStrideForInputShapeOutputShapeOutputStridesError(for_ objectivec.IObject, shape objectivec.IObject, shape2 []objectivec.IObject, strides []objectivec.IObject) (bool, error) {
+func (_MLDataConversionUtilsClass MLDataConversionUtilsClass) PopulateShapeAndStrideForInputShapeOutputShapeOutputStridesError(for_ objectivec.IObject, shape objectivec.IObject, shape2 *objc.ID, strides *objc.ID) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("populateShapeAndStrideFor:inputShape:outputShape:outputStrides:error:"), for_, shape, objectivec.IObjectSliceToNSArray(shape2), objectivec.IObjectSliceToNSArray(strides), unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](objc.ID(_MLDataConversionUtilsClass.class), objc.Sel("populateShapeAndStrideFor:inputShape:outputShape:outputStrides:error:"), for_, shape, unsafe.Pointer(shape2), unsafe.Pointer(strides), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

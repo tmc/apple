@@ -49,9 +49,6 @@ func (ic InternalCustomTileLikeClass) Alloc() InternalCustomTileLike {
 //
 //   - [InternalCustomTileLike.EvaluateOnCPUWithInputsOutputsError]
 //   - [InternalCustomTileLike.InputRank]
-//   - [InternalCustomTileLike.InputShape]
-//   - [InternalCustomTileLike.Multiples]
-//   - [InternalCustomTileLike.OutputShape]
 //   - [InternalCustomTileLike.OutputShapesForInputShapesError]
 //   - [InternalCustomTileLike.SetWeightDataError]
 //   - [InternalCustomTileLike.InitWithParameterDictionaryError]
@@ -73,9 +70,6 @@ var _ IInternalCustomTileLike = InternalCustomTileLike{}
 //
 //   - [IInternalCustomTileLike.EvaluateOnCPUWithInputsOutputsError]
 //   - [IInternalCustomTileLike.InputRank]
-//   - [IInternalCustomTileLike.InputShape]
-//   - [IInternalCustomTileLike.Multiples]
-//   - [IInternalCustomTileLike.OutputShape]
 //   - [IInternalCustomTileLike.OutputShapesForInputShapesError]
 //   - [IInternalCustomTileLike.SetWeightDataError]
 //   - [IInternalCustomTileLike.InitWithParameterDictionaryError]
@@ -86,9 +80,6 @@ type IInternalCustomTileLike interface {
 
 	EvaluateOnCPUWithInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error)
 	InputRank() uint64
-	InputShape() unsafe.Pointer
-	Multiples() unsafe.Pointer
-	OutputShape() unsafe.Pointer
 	OutputShapesForInputShapesError(shapes objectivec.IObject) (objectivec.IObject, error)
 	SetWeightDataError(data objectivec.IObject) (bool, error)
 	InitWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomTileLike, error)
@@ -176,17 +167,5 @@ func (i InternalCustomTileLike) InitWithParameterDictionaryError(dictionary obje
 
 func (i InternalCustomTileLike) InputRank() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("inputRank"))
-	return rv
-}
-func (i InternalCustomTileLike) InputShape() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("inputShape"))
-	return rv
-}
-func (i InternalCustomTileLike) Multiples() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("multiples"))
-	return rv
-}
-func (i InternalCustomTileLike) OutputShape() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("outputShape"))
 	return rv
 }

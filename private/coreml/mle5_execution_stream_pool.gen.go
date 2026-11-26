@@ -124,7 +124,7 @@ func NewMLE5ExecutionStreamPoolWithModelConfigurationModelSignpostId(configurati
 }
 
 func (m MLE5ExecutionStreamPool) _emitMappingTracepointForStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_emitMappingTracepointForStream:"), stream)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_emitMappingTracepointForStream:"), stream)
 }
 
 // EmitMappingTracepointForStream is an exported wrapper for the private method _emitMappingTracepointForStream.
@@ -142,10 +142,10 @@ func (m MLE5ExecutionStreamPool) CanEmitMappingTracepointForStream() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_emitMappingTracepointForStream:"))
 }
 func (m MLE5ExecutionStreamPool) EnableInstrumentsTracing() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("enableInstrumentsTracing"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("enableInstrumentsTracing"))
 }
 func (m MLE5ExecutionStreamPool) PutBack(back objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("putBack:"), back)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("putBack:"), back)
 }
 func (m MLE5ExecutionStreamPool) TakeOut() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("takeOut"))

@@ -144,7 +144,7 @@ func NewMLRemoteConnectionWithOptions(options objectivec.IObject) MLRemoteConnec
 }
 
 func (m MLRemoteConnection) DoReceiveContextIsCompleteError(receive objectivec.IObject, context objectivec.IObject, complete bool, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("doReceive:context:isComplete:error:"), receive, context, complete, error_)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("doReceive:context:isComplete:error:"), receive, context, complete, error_)
 }
 func (m MLRemoteConnection) LoadFromURLOptionsError(url foundation.NSURL, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -173,7 +173,7 @@ func (m MLRemoteConnection) PredictionFromURLFeaturesOutputOptionsError(url foun
 
 }
 func (m MLRemoteConnection) SendOptions(send objectivec.IObject, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("send:options:"), send, options)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("send:options:"), send, options)
 }
 func (m MLRemoteConnection) SendDataAndWaitForAcknowledgementOrTimeout(timeout objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("sendDataAndWaitForAcknowledgementOrTimeout:"), timeout)

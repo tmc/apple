@@ -299,17 +299,17 @@ func NewMLModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNames
 }
 
 func (m MLModel) CancelPredictionRequest(request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelPredictionRequest:"), request)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelPredictionRequest:"), request)
 }
 func (m MLModel) DebugQuickLookObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugQuickLookObject"))
 	return objectivec.Object{ID: rv}
 }
 func (m MLModel) EnableInstrumentsTracing() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("enableInstrumentsTracing"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("enableInstrumentsTracing"))
 }
 func (m MLModel) EnableInstrumentsTracingIfNeeded() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("enableInstrumentsTracingIfNeeded"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("enableInstrumentsTracingIfNeeded"))
 }
 func (m MLModel) ExecutionSchedule() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("executionSchedule"))
@@ -376,17 +376,17 @@ func (m MLModel) PipelineOfPostVisionFeaturePrintModelsFromPipeline(pipeline obj
 }
 func (m MLModel) PrepareWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("prepareWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("prepareWithCompletionHandler:"), _block0)
 }
 func (m MLModel) PrepareWithConcurrencyHint(hint int64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("prepareWithConcurrencyHint:"), hint)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("prepareWithConcurrencyHint:"), hint)
 }
 func (m MLModel) SetModelPathModelName(path objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setModelPath:modelName:"), path, name)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelPath:modelName:"), path, name)
 }
 func (m MLModel) SubmitPredictionRequestCompletionHandler(request objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitPredictionRequest:completionHandler:"), request, _block1)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("submitPredictionRequest:completionHandler:"), request, _block1)
 }
 func (m MLModel) Updatable() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updatable"))

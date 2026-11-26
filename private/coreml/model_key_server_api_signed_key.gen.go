@@ -113,21 +113,21 @@ func NewModelKeyServerAPISignedKey() ModelKeyServerAPISignedKey {
 }
 
 func (m ModelKeyServerAPISignedKey) CopyTo(to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyTo:"), to)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyTo:"), to)
 }
 func (m ModelKeyServerAPISignedKey) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
 }
 func (m ModelKeyServerAPISignedKey) MergeFrom(from objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mergeFrom:"), from)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("mergeFrom:"), from)
 }
 func (m ModelKeyServerAPISignedKey) ReadFrom(from objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("readFrom:"), from)
 	return rv
 }
 func (m ModelKeyServerAPISignedKey) WriteTo(to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("writeTo:"), to)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("writeTo:"), to)
 }
 
 func (m ModelKeyServerAPISignedKey) Data() foundation.NSData {

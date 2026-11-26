@@ -57,7 +57,6 @@ func (mc MLMultiArrayClass) Alloc() MLMultiArray {
 //   - [MLMultiArray.FillWithNumber]
 //   - [MLMultiArray.Float32Pointer]
 //   - [MLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandler]
-//   - [MLMultiArray.IsContiguous]
 //   - [MLMultiArray.IsContiguousInOrder]
 //   - [MLMultiArray.IsEqualToMultiArray]
 //   - [MLMultiArray.MtlBuffer]
@@ -86,7 +85,7 @@ func (mc MLMultiArrayClass) Alloc() MLMultiArray {
 //   - [MLMultiArray.InitWithScalarsShapeDataType]
 //   - [MLMultiArray.InitWithShapeDataTypeStorageOrderBufferAlignment]
 //   - [MLMultiArray.InitWithShapeDataTypeStorageOrderError]
-//   - [MLMultiArray.Contiguous]
+//   - [MLMultiArray.IsContiguous]
 type MLMultiArray struct {
 	objectivec.Object
 }
@@ -111,7 +110,6 @@ var _ IMLMultiArray = MLMultiArray{}
 //   - [IMLMultiArray.FillWithNumber]
 //   - [IMLMultiArray.Float32Pointer]
 //   - [IMLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandler]
-//   - [IMLMultiArray.IsContiguous]
 //   - [IMLMultiArray.IsContiguousInOrder]
 //   - [IMLMultiArray.IsEqualToMultiArray]
 //   - [IMLMultiArray.MtlBuffer]
@@ -140,7 +138,7 @@ var _ IMLMultiArray = MLMultiArray{}
 //   - [IMLMultiArray.InitWithScalarsShapeDataType]
 //   - [IMLMultiArray.InitWithShapeDataTypeStorageOrderBufferAlignment]
 //   - [IMLMultiArray.InitWithShapeDataTypeStorageOrderError]
-//   - [IMLMultiArray.Contiguous]
+//   - [IMLMultiArray.IsContiguous]
 type IMLMultiArray interface {
 	objectivec.IObject
 
@@ -154,7 +152,6 @@ type IMLMultiArray interface {
 	FillWithNumber(number objectivec.IObject) bool
 	Float32Pointer() unsafe.Pointer
 	GetContiguousFirstMajorFloat32BufferWithHandler(handler VoidHandler)
-	IsContiguous() bool
 	IsContiguousInOrder(order int64) bool
 	IsEqualToMultiArray(array objectivec.IObject) bool
 	MtlBuffer() unsafe.Pointer
@@ -183,7 +180,7 @@ type IMLMultiArray interface {
 	InitWithScalarsShapeDataType(scalars objectivec.IObject, shape objectivec.IObject, type_ int64) MLMultiArray
 	InitWithShapeDataTypeStorageOrderBufferAlignment(shape objectivec.IObject, type_ int64, order int64, alignment uint64) MLMultiArray
 	InitWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (MLMultiArray, error)
-	Contiguous() bool
+	IsContiguous() bool
 }
 
 // Init initializes the instance.
@@ -208,12 +205,6 @@ func NewMLMultiArray() MLMultiArray {
 func NewMLMultiArrayWithArrayDataType(array objectivec.IObject, type_ int64) MLMultiArray {
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArray:dataType:"), array, type_)
-	return MLMultiArrayFromID(rv)
-}
-
-func NewMLMultiArrayWithMultiArrayBuffer(buffer unsafe.Pointer) MLMultiArray {
-	instance := getMLMultiArrayClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMultiArrayBuffer:"), buffer)
 	return MLMultiArrayFromID(rv)
 }
 
@@ -280,11 +271,7 @@ func (m MLMultiArray) Float32Pointer() unsafe.Pointer {
 }
 func (m MLMultiArray) GetContiguousFirstMajorFloat32BufferWithHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getContiguousFirstMajorFloat32BufferWithHandler:"), _block0)
-}
-func (m MLMultiArray) IsContiguous() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isContiguous"))
-	return rv
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("getContiguousFirstMajorFloat32BufferWithHandler:"), _block0)
 }
 func (m MLMultiArray) IsContiguousInOrder(order int64) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isContiguousInOrder:"), order)
@@ -367,7 +354,7 @@ func (m MLMultiArray) RenderToOneComponent8PixelBufferError(buffer corevideo.CVI
 
 }
 func (m MLMultiArray) SetNumberAtOffset(number objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setNumber:atOffset:"), number, offset)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNumber:atOffset:"), number, offset)
 }
 func (m MLMultiArray) SetRangeWithRawDataDestIndexError(data objectivec.IObject, index uint64) (bool, error) {
 	var errorPtr objc.ID
@@ -622,9 +609,9 @@ func (_MLMultiArrayClass MLMultiArrayClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
-func (_MLMultiArrayClass MLMultiArrayClass) ValidateMultiArraysForConcatenatingAlongAxisNormalizedAxisReason(arrays objectivec.IObject, axis int64, reason []objectivec.IObject) (uint64, bool) {
+func (_MLMultiArrayClass MLMultiArrayClass) ValidateMultiArraysForConcatenatingAlongAxisNormalizedAxisReason(arrays objectivec.IObject, axis int64, reason *objc.ID) (uint64, bool) {
 	var axis2 uint64
-	rv := objc.Send[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("validateMultiArrays:forConcatenatingAlongAxis:normalizedAxis:reason:"), arrays, axis, unsafe.Pointer(&axis2), reason)
+	rv := objc.Send[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("validateMultiArrays:forConcatenatingAlongAxis:normalizedAxis:reason:"), arrays, axis, unsafe.Pointer(&axis2), unsafe.Pointer(reason))
 	return axis2, rv
 }
 func (_MLMultiArrayClass MLMultiArrayClass) ValidateNestedArrayError(array objectivec.IObject) (bool, error) {
@@ -649,8 +636,8 @@ func (m MLMultiArray) Bytes() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("bytes"))
 	return objectivec.Object{ID: rv}
 }
-func (m MLMultiArray) Contiguous() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("contiguous"))
+func (m MLMultiArray) IsContiguous() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isContiguous"))
 	return rv
 }
 func (m MLMultiArray) MtlBuffer() unsafe.Pointer {

@@ -243,7 +243,7 @@ func NewMLNeuralNetworkMLComputeUpdateEngineWithNameInputDescriptionOutputDescri
 }
 
 func (m MLNeuralNetworkMLComputeUpdateEngine) CancelUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelUpdate"))
 }
 func (m MLNeuralNetworkMLComputeUpdateEngine) LoadLossTargetName(name unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("loadLossTargetName:"), name)
@@ -277,19 +277,19 @@ func (m MLNeuralNetworkMLComputeUpdateEngine) PerformTrainingWithCallBacksNumber
 
 }
 func (m MLNeuralNetworkMLComputeUpdateEngine) ResumeUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdate"))
 }
 func (m MLNeuralNetworkMLComputeUpdateEngine) ResumeUpdateWithParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
 }
 func (m MLNeuralNetworkMLComputeUpdateEngine) SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
 }
 func (m MLNeuralNetworkMLComputeUpdateEngine) UpdateLearningRateWithValue(value float32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateLearningRateWithValue:"), value)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateLearningRateWithValue:"), value)
 }
 func (m MLNeuralNetworkMLComputeUpdateEngine) UpdateModelWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateModelWithData:"), data)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelWithData:"), data)
 }
 func (m MLNeuralNetworkMLComputeUpdateEngine) UpdateParameters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateParameters"))

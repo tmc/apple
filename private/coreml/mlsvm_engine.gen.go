@@ -179,10 +179,10 @@ func (m MLSVMEngine) AllocSVMNodeVector(vector uint64) unsafe.Pointer {
 	return rv
 }
 func (m MLSVMEngine) DeallocSVMNodeVector(vector *SvmNode) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deallocSVMNodeVector:"), vector)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deallocSVMNodeVector:"), vector)
 }
 func (m MLSVMEngine) FillSVMNodeVectorValuesCount(vector *SvmNode, values []float64, count uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fillSVMNodeVector:values:count:"), objc.CArray(vector), objc.CArray(values), count)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fillSVMNodeVector:values:count:"), objc.CArray(vector), objc.CArray(values), count)
 }
 func (m MLSVMEngine) HasProbabilityPredictionEnabled() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasProbabilityPredictionEnabled"))
@@ -193,7 +193,7 @@ func (m MLSVMEngine) Predict(predict objectivec.IObject) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (m MLSVMEngine) PredictProbabilitiesProbabilities(probabilities objectivec.IObject, probabilities2 []float64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictProbabilities:probabilities:"), probabilities, probabilities2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("predictProbabilities:probabilities:"), probabilities, probabilities2)
 }
 func (m MLSVMEngine) InitWithLibSVMFileClassLabels(sVMFile objectivec.IObject, labels objectivec.IObject) MLSVMEngine {
 	rv := objc.SendIfResponds[MLSVMEngine](m.ID, objc.Sel("initWithLibSVMFile:classLabels:"), sVMFile, labels)

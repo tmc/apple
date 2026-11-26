@@ -235,7 +235,7 @@ func (m MLLocalOutlierFactor) PredictionFromFeaturesOptionsError(features object
 
 }
 func (m MLLocalOutlierFactor) UpdateToValidDistance(distance unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateToValidDistance:"), distance)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateToValidDistance:"), distance)
 }
 func (m MLLocalOutlierFactor) InitWithKNearestNeighborsModelAtURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLLocalOutlierFactor, error) {
 	var errorPtr objc.ID

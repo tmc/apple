@@ -50,7 +50,6 @@ func (ic InternalCustomGatherTreeClass) Alloc() InternalCustomGatherTree {
 //   - [InternalCustomGatherTree.EvaluateOnCPUWithInputsOutputsError]
 //   - [InternalCustomGatherTree.OutputShapesForInputShapesError]
 //   - [InternalCustomGatherTree.SetWeightDataError]
-//   - [InternalCustomGatherTree.Shape]
 //   - [InternalCustomGatherTree.InitWithParameterDictionaryError]
 type InternalCustomGatherTree struct {
 	objectivec.Object
@@ -71,7 +70,6 @@ var _ IInternalCustomGatherTree = InternalCustomGatherTree{}
 //   - [IInternalCustomGatherTree.EvaluateOnCPUWithInputsOutputsError]
 //   - [IInternalCustomGatherTree.OutputShapesForInputShapesError]
 //   - [IInternalCustomGatherTree.SetWeightDataError]
-//   - [IInternalCustomGatherTree.Shape]
 //   - [IInternalCustomGatherTree.InitWithParameterDictionaryError]
 type IInternalCustomGatherTree interface {
 	objectivec.IObject
@@ -81,7 +79,6 @@ type IInternalCustomGatherTree interface {
 	EvaluateOnCPUWithInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error)
 	OutputShapesForInputShapesError(shapes objectivec.IObject) (objectivec.IObject, error)
 	SetWeightDataError(data objectivec.IObject) (bool, error)
-	Shape() unsafe.Pointer
 	InitWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomGatherTree, error)
 }
 
@@ -163,9 +160,4 @@ func (i InternalCustomGatherTree) InitWithParameterDictionaryError(dictionary ob
 	}
 	return InternalCustomGatherTreeFromID(rv), nil
 
-}
-
-func (i InternalCustomGatherTree) Shape() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("shape"))
-	return rv
 }

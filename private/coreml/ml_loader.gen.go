@@ -99,9 +99,9 @@ func (_MLLoaderClass MLLoaderClass) ConformConfigurationUsingModelArchive(config
 func (_MLLoaderClass MLLoaderClass) CanConformConfigurationUsingModelArchive() bool {
 	return objc.RespondsToSelector(objc.ID(_MLLoaderClass.class), objc.Sel("_conformConfiguration:usingModelArchive:"))
 }
-func (_MLLoaderClass MLLoaderClass) _createDecryptSessionForModelAtURLConfigurationDecryptSessionLoaderEventError(url foundation.NSURL, configuration objectivec.IObject, session []objectivec.IObject, event objectivec.IObject) (bool, error) {
+func (_MLLoaderClass MLLoaderClass) _createDecryptSessionForModelAtURLConfigurationDecryptSessionLoaderEventError(url foundation.NSURL, configuration objectivec.IObject, session *objc.ID, event objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLLoaderClass.class), objc.Sel("_createDecryptSessionForModelAtURL:configuration:decryptSession:loaderEvent:error:"), url, configuration, objectivec.IObjectSliceToNSArray(session), event, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](objc.ID(_MLLoaderClass.class), objc.Sel("_createDecryptSessionForModelAtURL:configuration:decryptSession:loaderEvent:error:"), url, configuration, unsafe.Pointer(session), event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -114,7 +114,7 @@ func (_MLLoaderClass MLLoaderClass) _createDecryptSessionForModelAtURLConfigurat
 }
 
 // CreateDecryptSessionForModelAtURLConfigurationDecryptSessionLoaderEventError is an exported wrapper for the private method _createDecryptSessionForModelAtURLConfigurationDecryptSessionLoaderEventError.
-func (_MLLoaderClass MLLoaderClass) CreateDecryptSessionForModelAtURLConfigurationDecryptSessionLoaderEventError(url foundation.NSURL, configuration objectivec.IObject, session []objectivec.IObject, event objectivec.IObject) (bool, error) {
+func (_MLLoaderClass MLLoaderClass) CreateDecryptSessionForModelAtURLConfigurationDecryptSessionLoaderEventError(url foundation.NSURL, configuration objectivec.IObject, session *objc.ID, event objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(objc.ID(_MLLoaderClass.class), objc.Sel("_createDecryptSessionForModelAtURL:configuration:decryptSession:loaderEvent:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_createDecryptSessionForModelAtURL:configuration:decryptSession:loaderEvent:error:"}
 		return false, err
@@ -313,7 +313,7 @@ func (_MLLoaderClass MLLoaderClass) CanLoadWithModelLoaderFromArchiveConfigurati
 	return objc.RespondsToSelector(objc.ID(_MLLoaderClass.class), objc.Sel("_loadWithModelLoaderFromArchive:configuration:loaderEvent:useUpdatableModelLoaders:error:"))
 }
 func (_MLLoaderClass MLLoaderClass) _populateLoaderAndPredictionEventModelConfigurationLoadTimeDuration(event objectivec.IObject, model objectivec.IObject, configuration objectivec.IObject, duration uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLLoaderClass.class), objc.Sel("_populateLoaderAndPredictionEvent:model:configuration:loadTimeDuration:"), event, model, configuration, duration)
+	objc.SendIfResponds[struct{}](objc.ID(_MLLoaderClass.class), objc.Sel("_populateLoaderAndPredictionEvent:model:configuration:loadTimeDuration:"), event, model, configuration, duration)
 }
 
 // PopulateLoaderAndPredictionEventModelConfigurationLoadTimeDuration is an exported wrapper for the private method _populateLoaderAndPredictionEventModelConfigurationLoadTimeDuration.

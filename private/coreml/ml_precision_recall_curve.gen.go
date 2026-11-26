@@ -121,7 +121,7 @@ func NewMLPrecisionRecallCurveWithPrecisionValuesPrecisionConfidenceThresholdsRe
 }
 
 func (m MLPrecisionRecallCurve) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLPrecisionRecallCurve) InitWithCoder(coder foundation.INSCoder) MLPrecisionRecallCurve {
 	rv := objc.SendIfResponds[MLPrecisionRecallCurve](m.ID, objc.Sel("initWithCoder:"), coder)

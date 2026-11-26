@@ -180,7 +180,7 @@ func NewMLWrappedModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatu
 }
 
 func (m MLWrappedModel) ClearInnerModelWithReason(reason objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("clearInnerModelWithReason:"), reason)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("clearInnerModelWithReason:"), reason)
 }
 func (m MLWrappedModel) ParameterValueForKeyError(key objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

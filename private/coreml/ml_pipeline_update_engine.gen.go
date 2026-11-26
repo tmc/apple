@@ -56,7 +56,6 @@ func (mc MLPipelineUpdateEngineClass) Alloc() MLPipelineUpdateEngine {
 //   - [MLPipelineUpdateEngine.ResumeUpdate]
 //   - [MLPipelineUpdateEngine.ResumeUpdateWithParameters]
 //   - [MLPipelineUpdateEngine.SetUpdateProgressHandlersDispatchQueue]
-//   - [MLPipelineUpdateEngine.UpdatableModelIndicies]
 //   - [MLPipelineUpdateEngine.UpdateModelWithData]
 //   - [MLPipelineUpdateEngine.WriteToURLError]
 //   - [MLPipelineUpdateEngine.InitFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError]
@@ -96,7 +95,6 @@ var _ IMLPipelineUpdateEngine = MLPipelineUpdateEngine{}
 //   - [IMLPipelineUpdateEngine.ResumeUpdate]
 //   - [IMLPipelineUpdateEngine.ResumeUpdateWithParameters]
 //   - [IMLPipelineUpdateEngine.SetUpdateProgressHandlersDispatchQueue]
-//   - [IMLPipelineUpdateEngine.UpdatableModelIndicies]
 //   - [IMLPipelineUpdateEngine.UpdateModelWithData]
 //   - [IMLPipelineUpdateEngine.WriteToURLError]
 //   - [IMLPipelineUpdateEngine.InitFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError]
@@ -125,7 +123,6 @@ type IMLPipelineUpdateEngine interface {
 	ResumeUpdate()
 	ResumeUpdateWithParameters(parameters objectivec.IObject)
 	SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject)
-	UpdatableModelIndicies() unsafe.Pointer
 	UpdateModelWithData(data objectivec.IObject)
 	WriteToURLError(url foundation.NSURL) (bool, error)
 	InitFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (MLPipelineUpdateEngine, error)
@@ -176,7 +173,7 @@ func NewMLPipelineUpdateEngineFromCompiledArchiveModelVersionInfoCompilerVersion
 }
 
 func (m MLPipelineUpdateEngine) CancelUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelUpdate"))
 }
 func (m MLPipelineUpdateEngine) ParameterValueForKeyError(key objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -189,16 +186,16 @@ func (m MLPipelineUpdateEngine) ParameterValueForKeyError(key objectivec.IObject
 
 }
 func (m MLPipelineUpdateEngine) ResumeUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdate"))
 }
 func (m MLPipelineUpdateEngine) ResumeUpdateWithParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
 }
 func (m MLPipelineUpdateEngine) SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
 }
 func (m MLPipelineUpdateEngine) UpdateModelWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateModelWithData:"), data)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelWithData:"), data)
 }
 func (m MLPipelineUpdateEngine) WriteToURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
@@ -291,9 +288,5 @@ func (m MLPipelineUpdateEngine) Superclass() objc.Class {
 }
 func (m MLPipelineUpdateEngine) SupportsConcurrentSubmissions() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsConcurrentSubmissions"))
-	return rv
-}
-func (m MLPipelineUpdateEngine) UpdatableModelIndicies() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("updatableModelIndicies"))
 	return rv
 }

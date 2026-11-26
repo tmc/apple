@@ -47,8 +47,6 @@ func (kc KDNodeClass) Alloc() KDNode {
 // # Methods
 //
 //   - [KDNode.AssignSplitsForDataIndicesNumDimensions]
-//   - [KDNode.BoundingBox]
-//   - [KDNode.SetBoundingBox]
 //   - [KDNode.Count]
 //   - [KDNode.SetCount]
 //   - [KDNode.EncodeWithCoder]
@@ -87,8 +85,6 @@ var _ IKDNode = KDNode{}
 // # Methods
 //
 //   - [IKDNode.AssignSplitsForDataIndicesNumDimensions]
-//   - [IKDNode.BoundingBox]
-//   - [IKDNode.SetBoundingBox]
 //   - [IKDNode.Count]
 //   - [IKDNode.SetCount]
 //   - [IKDNode.EncodeWithCoder]
@@ -116,8 +112,6 @@ type IKDNode interface {
 	// Topic: Methods
 
 	AssignSplitsForDataIndicesNumDimensions(data *float32, indices *uint64, dimensions uint64)
-	BoundingBox() KDBoundingBox
-	SetBoundingBox(value KDBoundingBox)
 	Count() uint64
 	SetCount(value uint64)
 	EncodeWithCoder(coder foundation.INSCoder)
@@ -167,19 +161,19 @@ func NewKDNodeWithCoder(coder objectivec.IObject) KDNode {
 }
 
 func (k KDNode) AssignSplitsForDataIndicesNumDimensions(data *float32, indices *uint64, dimensions uint64) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("assignSplitsForData:indices:numDimensions:"), data, unsafe.Pointer(indices), dimensions)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("assignSplitsForData:indices:numDimensions:"), data, unsafe.Pointer(indices), dimensions)
 }
 func (k KDNode) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (k KDNode) FindMinAndMaxAlongDimensionDataIndicesNumDimensions(min *float32, max *float32, dimension uint64, data *float32, indices *uint64, dimensions uint64) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("findMin:andMax:alongDimension:data:indices:numDimensions:"), min, max, dimension, data, unsafe.Pointer(indices), dimensions)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("findMin:andMax:alongDimension:data:indices:numDimensions:"), min, max, dimension, data, unsafe.Pointer(indices), dimensions)
 }
 func (k KDNode) PartitionDataPointsIndicesNumDimensions(points *float32, indices *uint64, dimensions uint64) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("partitionDataPoints:indices:numDimensions:"), points, unsafe.Pointer(indices), dimensions)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("partitionDataPoints:indices:numDimensions:"), points, unsafe.Pointer(indices), dimensions)
 }
 func (k KDNode) Print() {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("print"))
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("print"))
 }
 func (k KDNode) InitWithCoder(coder foundation.INSCoder) KDNode {
 	rv := objc.SendIfResponds[KDNode](k.ID, objc.Sel("initWithCoder:"), coder)
@@ -191,13 +185,6 @@ func (_KDNodeClass KDNodeClass) SupportsSecureCoding() bool {
 	return rv
 }
 
-func (k KDNode) BoundingBox() KDBoundingBox {
-	rv := objc.SendIfResponds[KDBoundingBox](k.ID, objc.Sel("boundingBox"))
-	return KDBoundingBox(rv)
-}
-func (k KDNode) SetBoundingBox(value KDBoundingBox) {
-	objc.SendIfResponds[struct{}](k.ID, objc.Sel("setBoundingBox:"), value)
-}
 func (k KDNode) Count() uint64 {
 	rv := objc.SendIfResponds[uint64](k.ID, objc.Sel("count"))
 	return rv

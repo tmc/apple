@@ -82,7 +82,7 @@ func NewMLPipelineCompiler() MLPipelineCompiler {
 }
 
 func (_MLPipelineCompilerClass MLPipelineCompilerClass) _archiveCustomModelNamesTo(names unsafe.Pointer, to unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLPipelineCompilerClass.class), objc.Sel("_archiveCustomModelNames:to:"), names, to)
+	objc.SendIfResponds[struct{}](objc.ID(_MLPipelineCompilerClass.class), objc.Sel("_archiveCustomModelNames:to:"), names, to)
 }
 
 // ArchiveCustomModelNamesTo is an exported wrapper for the private method _archiveCustomModelNamesTo.
@@ -127,7 +127,7 @@ func (_MLPipelineCompilerClass MLPipelineCompilerClass) CanArchivePipelineModelD
 	return objc.RespondsToSelector(objc.ID(_MLPipelineCompilerClass.class), objc.Sel("_archivePipelineModelDetailsFrom:toArchive:error:"))
 }
 func (_MLPipelineCompilerClass MLPipelineCompilerClass) _archivePipelineUpdateParameterForModelsToUpdatable(models unsafe.Pointer, to unsafe.Pointer, updatable bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_MLPipelineCompilerClass.class), objc.Sel("_archivePipelineUpdateParameterForModels:to:updatable:"), models, to, updatable)
+	objc.SendIfResponds[struct{}](objc.ID(_MLPipelineCompilerClass.class), objc.Sel("_archivePipelineUpdateParameterForModels:to:updatable:"), models, to, updatable)
 }
 
 // ArchivePipelineUpdateParameterForModelsToUpdatable is an exported wrapper for the private method _archivePipelineUpdateParameterForModelsToUpdatable.

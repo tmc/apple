@@ -112,11 +112,11 @@ func NewMLStateWithBackings(backings objectivec.IObject) MLState {
 
 func (m MLState) GetMultiArrayWithHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getMultiArrayWithHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("getMultiArrayWithHandler:"), _block0)
 }
 func (m MLState) InternalGetMultiArrayWithHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("internalGetMultiArrayWithHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("internalGetMultiArrayWithHandler:"), _block0)
 }
 func (m MLState) InitWithBackings(backings objectivec.IObject) MLState {
 	rv := objc.SendIfResponds[MLState](m.ID, objc.Sel("initWithBackings:"), backings)

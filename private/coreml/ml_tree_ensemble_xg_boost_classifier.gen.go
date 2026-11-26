@@ -3,6 +3,7 @@
 package coreml
 
 import (
+	"errors"
 	"sync"
 	"unsafe"
 
@@ -114,8 +115,8 @@ type IMLTreeEnsembleXGBoostClassifier interface {
 	SetBooster(value unsafe.Pointer)
 	FeatureProviderArrayFromXGBoostResultLengthError(result *float32, length uint64) (objectivec.IObject, error)
 	FeatureProviderFromXGboostResultsLengthError(results *float32, length uint64) (objectivec.IObject, error)
-	InitializeAndvalidateObjectiveAndNumClassesWithConfigurationError(configuration objectivec.IObject) (MLTreeEnsembleXGBoostClassifier, error)
-	InitializeBoosterIfOneExists() MLTreeEnsembleXGBoostClassifier
+	InitializeAndvalidateObjectiveAndNumClassesWithConfigurationError(configuration objectivec.IObject) (bool, error)
+	InitializeBoosterIfOneExists() bool
 	LabelsForDataPoints() foundation.INSArray
 	SetLabelsForDataPoints(value foundation.INSArray)
 	ModelURL() foundation.NSURL
@@ -151,20 +152,6 @@ func NewMLTreeEnsembleXGBoostClassifier() MLTreeEnsembleXGBoostClassifier {
 	return rv
 }
 
-func NewMLTreeEnsembleXGBoostClassifierWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError(description objectivec.IObject, configuration objectivec.IObject, array unsafe.Pointer, array2 unsafe.Pointer, url foundation.NSURL) (MLTreeEnsembleXGBoostClassifier, error) {
-	var errorPtr objc.ID
-	instance := getMLTreeEnsembleXGBoostClassifierClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:indexToStringLabelArray:indexToIntLabelArray:modelURL:error:"), description, configuration, array, array2, url, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLTreeEnsembleXGBoostClassifier{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return MLTreeEnsembleXGBoostClassifier{}, objc.ErrInitFailed
-	}
-	return MLTreeEnsembleXGBoostClassifierFromID(rv), nil
-}
-
 func (m MLTreeEnsembleXGBoostClassifier) BatchProviderFromXGboostResultsLengthError(results *float32, length uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("batchProviderFromXGboostResults:length:error:"), results, length, unsafe.Pointer(&errorPtr))
@@ -195,18 +182,21 @@ func (m MLTreeEnsembleXGBoostClassifier) FeatureProviderFromXGboostResultsLength
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (m MLTreeEnsembleXGBoostClassifier) InitializeAndvalidateObjectiveAndNumClassesWithConfigurationError(configuration objectivec.IObject) (MLTreeEnsembleXGBoostClassifier, error) {
+func (m MLTreeEnsembleXGBoostClassifier) InitializeAndvalidateObjectiveAndNumClassesWithConfigurationError(configuration objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initializeAndvalidateObjectiveAndNumClassesWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[bool](m.ID, objc.Sel("initializeAndvalidateObjectiveAndNumClassesWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLTreeEnsembleXGBoostClassifier{}, foundation.NSErrorFrom(errorPtr)
+		return false, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLTreeEnsembleXGBoostClassifierFromID(rv), nil
+	if !rv {
+		return false, errors.New("initializeAndvalidateObjectiveAndNumClassesWithConfiguration:error: returned NO with nil NSError")
+	}
+	return rv, nil
 
 }
-func (m MLTreeEnsembleXGBoostClassifier) InitializeBoosterIfOneExists() MLTreeEnsembleXGBoostClassifier {
-	rv := objc.SendIfResponds[MLTreeEnsembleXGBoostClassifier](m.ID, objc.Sel("initializeBoosterIfOneExists"))
+func (m MLTreeEnsembleXGBoostClassifier) InitializeBoosterIfOneExists() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("initializeBoosterIfOneExists"))
 	return rv
 }
 func (m MLTreeEnsembleXGBoostClassifier) PackageOutputWithPredictedLabelClassProbabilities(label objectivec.IObject, probabilities objectivec.IObject) objectivec.IObject {

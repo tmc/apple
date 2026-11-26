@@ -162,7 +162,7 @@ func NewMLPipelineClassifierWithEngineDescriptionConfigurationError(engine objec
 
 func (m MLPipelineClassifier) ClassifyOptionsCompletionHandler(classify objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:options:completionHandler:"), classify, options, _block2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("classify:options:completionHandler:"), classify, options, _block2)
 }
 func (m MLPipelineClassifier) ClassifyOptionsError(classify objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -175,7 +175,7 @@ func (m MLPipelineClassifier) ClassifyOptionsError(classify objectivec.IObject, 
 
 }
 func (m MLPipelineClassifier) EnableInstrumentsTracing() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("enableInstrumentsTracing"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("enableInstrumentsTracing"))
 }
 func (m MLPipelineClassifier) ExecutionSchedule() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("executionSchedule"))

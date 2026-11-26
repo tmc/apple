@@ -106,7 +106,7 @@ func NewMLSecureModelDecryptCredentialWithCoder(coder objectivec.IObject) MLSecu
 }
 
 func (m MLSecureModelDecryptCredential) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLSecureModelDecryptCredential) InitWithCoder(coder foundation.INSCoder) MLSecureModelDecryptCredential {
 	rv := objc.SendIfResponds[MLSecureModelDecryptCredential](m.ID, objc.Sel("initWithCoder:"), coder)

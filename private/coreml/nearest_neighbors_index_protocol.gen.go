@@ -16,12 +16,6 @@ type MLNearestNeighborsIndex interface {
 	// DataPointCount protocol.
 	DataPointCount() uint64
 
-	// FindNearestNeighborsToIndex protocol.
-	FindNearestNeighborsToIndex(neighbors uint64, index uint64) unsafe.Pointer
-
-	// FindNearestNeighborsToQueryPoint protocol.
-	FindNearestNeighborsToQueryPoint(neighbors uint64, point unsafe.Pointer) unsafe.Pointer
-
 	// UpdateWithDataError protocol.
 	UpdateWithDataError(data unsafe.Pointer) (bool, error)
 }
@@ -45,14 +39,6 @@ func MLNearestNeighborsIndexObjectFromID(id objc.ID) MLNearestNeighborsIndexObje
 
 func (o MLNearestNeighborsIndexObject) DataPointCount() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("dataPointCount"))
-	return rv
-}
-func (o MLNearestNeighborsIndexObject) FindNearestNeighborsToIndex(neighbors uint64, index uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("findNearestNeighbors:toIndex:"), neighbors, index)
-	return rv
-}
-func (o MLNearestNeighborsIndexObject) FindNearestNeighborsToQueryPoint(neighbors uint64, point unsafe.Pointer) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("findNearestNeighbors:toQueryPoint:"), neighbors, point)
 	return rv
 }
 func (o MLNearestNeighborsIndexObject) UpdateWithDataError(data unsafe.Pointer) (bool, error) {

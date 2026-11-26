@@ -115,7 +115,7 @@ func NewMLLayerPathWithScopedModelAndLayerNameLayerName(name objectivec.IObject,
 }
 
 func (m MLLayerPath) AppendPathComponent(component objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("appendPathComponent:"), component)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("appendPathComponent:"), component)
 }
 func (m MLLayerPath) IsEqualToMLLayerPath(path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isEqualToMLLayerPath:"), path)
