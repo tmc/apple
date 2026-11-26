@@ -18,4 +18,9 @@
 // re-copies from the producer's memory on every call is indistinguishable
 // from an alias. That is impossible across a real device or process
 // boundary, which is where the probe is meant to run.
+//
+// On macOS, [SurfacePool] and [SurfaceSlab] pair IOSurface allocations with
+// zero-copy Metal buffers (MTLBuffer via NewBufferWithBytesNoCopy) and a
+// bridged MTLSharedEvent / IOSurfaceSharedEvent for hardware-synchronized
+// handoffs between Metal GPU, ANE, and CPU.
 package zerocopy

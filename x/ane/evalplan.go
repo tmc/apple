@@ -38,20 +38,21 @@ func DefaultMultiSurfaceEvalPlanConfig() MultiSurfaceEvalPlanConfig {
 
 // MultiSurfaceEvalPlan keeps a mapped ANE request alive across evals.
 type MultiSurfaceEvalPlan struct {
-	model        *Model
-	request      appleneuralengine.ANERequest
-	options      foundation.NSMutableDictionary
-	qos          uint32
-	preferDirect bool
-	waitEvent    *SharedEvent
-	waitValue    uint64
-	signalEvent  *SharedEvent
-	signalValue  uint64
-	retained     []objectivec.IObject
-	inputs       []SurfaceBinding
-	outputs      []SurfaceBinding
-	unmap        func()
-	closeOnce    sync.Once
+	model             *Model
+	request           appleneuralengine.ANERequest
+	completionBinding *appleneuralengine.CompletionHandlerBinding
+	options           foundation.NSMutableDictionary
+	qos               uint32
+	preferDirect      bool
+	waitEvent         *SharedEvent
+	waitValue         uint64
+	signalEvent       *SharedEvent
+	signalValue       uint64
+	retained          []objectivec.IObject
+	inputs            []SurfaceBinding
+	outputs           []SurfaceBinding
+	unmap             func()
+	closeOnce         sync.Once
 }
 
 // NewMultiSurfaceEvalPlan creates a reusable mapped request for caller-owned surfaces.
@@ -93,11 +94,15 @@ func NewMultiSurfaceEvalPlan(model *Model, inputs, outputs []SurfaceBinding, cfg
 	var retained []objectivec.IObject
 	var sharedEvents objectivec.IObject
 	var request appleneuralengine.ANERequest
+	var completionBinding *appleneuralengine.CompletionHandlerBinding
 
 	succeeded := false
 	defer func() {
 		if succeeded {
 			return
+		}
+		if completionBinding != nil {
+			completionBinding.Release()
 		}
 		if waitEvent != nil {
 			waitEvent.Close()
@@ -184,6 +189,11 @@ func NewMultiSurfaceEvalPlan(model *Model, inputs, outputs []SurfaceBinding, cfg
 	if !request.Validate() {
 		return nil, fmt.Errorf("ane: request validation failed")
 	}
+	if sharedEvents != nil {
+		// On macOS 26.6.2+, _ANEProgramForEvaluation invokes completionHandler
+		// unconditionally when _ANESharedEvents is attached.
+		completionBinding = request.SetCompletionHandlerRetained(func(bool) {})
+	}
 
 	unmap, err := model.mapRequest(request, !cfg.DisableCacheMapping)
 	if err != nil {
@@ -195,9 +205,10 @@ func NewMultiSurfaceEvalPlan(model *Model, inputs, outputs []SurfaceBinding, cfg
 
 	succeeded = true
 	return &MultiSurfaceEvalPlan{
-		model:        model,
-		request:      request,
-		options:      options,
+		model:             model,
+		request:           request,
+		completionBinding: completionBinding,
+		options:           options,
 		qos:          cfg.QoS,
 		preferDirect: cfg.PreferDirect,
 		waitEvent:    waitEvent,
@@ -295,6 +306,10 @@ func (p *MultiSurfaceEvalPlan) Close() error {
 				err = closeErr
 			}
 			p.signalEvent = nil
+		}
+		if p.completionBinding != nil {
+			p.completionBinding.Release()
+			p.completionBinding = nil
 		}
 		if p.request.ID != 0 {
 			objectivec.ObjectFromID(p.request.ID).Release()
