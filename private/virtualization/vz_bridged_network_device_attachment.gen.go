@@ -3,101 +3,39 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZBridgedNetworkDeviceAttachment] class.
-var (
-	_VZBridgedNetworkDeviceAttachmentClass     VZBridgedNetworkDeviceAttachmentClass
-	_VZBridgedNetworkDeviceAttachmentClassOnce sync.Once
-)
-
-func getVZBridgedNetworkDeviceAttachmentClass() VZBridgedNetworkDeviceAttachmentClass {
-	_VZBridgedNetworkDeviceAttachmentClassOnce.Do(func() {
-		_VZBridgedNetworkDeviceAttachmentClass = VZBridgedNetworkDeviceAttachmentClass{class: objc.GetClass("VZBridgedNetworkDeviceAttachment")}
-	})
-	return _VZBridgedNetworkDeviceAttachmentClass
-}
-
-// GetVZBridgedNetworkDeviceAttachmentClass returns the class object for VZBridgedNetworkDeviceAttachment.
-func GetVZBridgedNetworkDeviceAttachmentClass() VZBridgedNetworkDeviceAttachmentClass {
-	return getVZBridgedNetworkDeviceAttachmentClass()
-}
-
-type VZBridgedNetworkDeviceAttachmentClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZBridgedNetworkDeviceAttachmentClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZBridgedNetworkDeviceAttachmentClass) Alloc() VZBridgedNetworkDeviceAttachment {
-	rv := objc.SendIfResponds[VZBridgedNetworkDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZBridgedNetworkDeviceAttachment extends [publicapi.VZBridgedNetworkDeviceAttachment] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZBridgedNetworkDeviceAttachment{VZBridgedNetworkDeviceAttachment: x}
+//
 // # Methods
 //
-//   - [VZBridgedNetworkDeviceAttachment._macNatEnabled]
-//   - [VZBridgedNetworkDeviceAttachment.Set_macNatEnabled]
 //   - [VZBridgedNetworkDeviceAttachment._setMacNatEnabled]
+//   - [VZBridgedNetworkDeviceAttachment.SetMacNatEnabled]
+//   - [VZBridgedNetworkDeviceAttachment.CanSetMacNatEnabled]
+//   - [VZBridgedNetworkDeviceAttachment._macNatEnabled]
+//   - [VZBridgedNetworkDeviceAttachment.CanMacNatEnabled]
+//   - [VZBridgedNetworkDeviceAttachment.MacNatEnabled]
+//   - [VZBridgedNetworkDeviceAttachment.Set_macNatEnabled]
 type VZBridgedNetworkDeviceAttachment struct {
-	VZNetworkDeviceAttachment
+	publicapi.VZBridgedNetworkDeviceAttachment
 }
 
-// VZBridgedNetworkDeviceAttachmentFromID constructs a [VZBridgedNetworkDeviceAttachment] from an objc.ID.
-func VZBridgedNetworkDeviceAttachmentFromID(id objc.ID) VZBridgedNetworkDeviceAttachment {
-	return VZBridgedNetworkDeviceAttachment{VZNetworkDeviceAttachment: VZNetworkDeviceAttachmentFromID(id)}
-}
-
-// Ensure VZBridgedNetworkDeviceAttachment implements IVZBridgedNetworkDeviceAttachment.
-var _ IVZBridgedNetworkDeviceAttachment = VZBridgedNetworkDeviceAttachment{}
-
-// An interface definition for the [VZBridgedNetworkDeviceAttachment] class.
-//
-// # Methods
-//
-//   - [IVZBridgedNetworkDeviceAttachment._macNatEnabled]
-//   - [IVZBridgedNetworkDeviceAttachment.Set_macNatEnabled]
-//   - [IVZBridgedNetworkDeviceAttachment._setMacNatEnabled]
-type IVZBridgedNetworkDeviceAttachment interface {
-	IVZNetworkDeviceAttachment
-
-	// Topic: Methods
-
-	_macNatEnabled() bool
-	Set_macNatEnabled(value bool)
-	_setMacNatEnabled(enabled bool)
-}
-
-// Init initializes the instance.
-func (v VZBridgedNetworkDeviceAttachment) Init() VZBridgedNetworkDeviceAttachment {
-	rv := objc.SendIfResponds[VZBridgedNetworkDeviceAttachment](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZBridgedNetworkDeviceAttachment) Autorelease() VZBridgedNetworkDeviceAttachment {
-	rv := objc.SendIfResponds[VZBridgedNetworkDeviceAttachment](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZBridgedNetworkDeviceAttachment creates a new VZBridgedNetworkDeviceAttachment instance.
-func NewVZBridgedNetworkDeviceAttachment() VZBridgedNetworkDeviceAttachment {
-	class := getVZBridgedNetworkDeviceAttachmentClass()
-	rv := objc.SendIfResponds[VZBridgedNetworkDeviceAttachment](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZBridgedNetworkDeviceAttachment = VZBridgedNetworkDeviceAttachment{}
 
 func (v VZBridgedNetworkDeviceAttachment) _setMacNatEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setMacNatEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMacNatEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetMacNatEnabled is an exported wrapper for the private method _setMacNatEnabled.
 func (v VZBridgedNetworkDeviceAttachment) SetMacNatEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setMacNatEnabled:")) {
@@ -108,6 +46,8 @@ func (v VZBridgedNetworkDeviceAttachment) SetMacNatEnabled(enabled bool) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetMacNatEnabled reports whether the receiver responds to the private selector _setMacNatEnabled:.
 func (v VZBridgedNetworkDeviceAttachment) CanSetMacNatEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setMacNatEnabled:"))
@@ -118,11 +58,15 @@ func (v VZBridgedNetworkDeviceAttachment) _macNatEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMacNatEnabled reports whether the receiver responds to the private selector _macNatEnabled.
 func (v VZBridgedNetworkDeviceAttachment) CanMacNatEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_macNatEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MacNatEnabled is an exported wrapper for the private property _macNatEnabled.
 func (v VZBridgedNetworkDeviceAttachment) MacNatEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_macNatEnabled")) {
@@ -130,6 +74,8 @@ func (v VZBridgedNetworkDeviceAttachment) MacNatEnabled() (bool, error) {
 	}
 	return v._macNatEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBridgedNetworkDeviceAttachment) Set_macNatEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_macNatEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMacNatEnabled:"), value)
 }

@@ -24,26 +24,35 @@ func getMLAppleImageFeatureExtractorScenePrintParametersClass() MLAppleImageFeat
 	return _MLAppleImageFeatureExtractorScenePrintParametersClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLAppleImageFeatureExtractorScenePrintParametersClass returns the class object for MLAppleImageFeatureExtractorScenePrintParameters.
 func GetMLAppleImageFeatureExtractorScenePrintParametersClass() MLAppleImageFeatureExtractorScenePrintParametersClass {
 	return getMLAppleImageFeatureExtractorScenePrintParametersClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLAppleImageFeatureExtractorScenePrintParametersClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLAppleImageFeatureExtractorScenePrintParametersClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLAppleImageFeatureExtractorScenePrintParametersClass) Alloc() MLAppleImageFeatureExtractorScenePrintParameters {
 	rv := objc.SendIfResponds[MLAppleImageFeatureExtractorScenePrintParameters](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLAppleImageFeatureExtractorScenePrintParameters.RequestClassName]
@@ -53,6 +62,8 @@ type MLAppleImageFeatureExtractorScenePrintParameters struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLAppleImageFeatureExtractorScenePrintParametersFromID constructs a [MLAppleImageFeatureExtractorScenePrintParameters] from an objc.ID.
 func MLAppleImageFeatureExtractorScenePrintParametersFromID(id objc.ID) MLAppleImageFeatureExtractorScenePrintParameters {
 	return MLAppleImageFeatureExtractorScenePrintParameters{objectivec.Object{ID: id}}
@@ -61,6 +72,8 @@ func MLAppleImageFeatureExtractorScenePrintParametersFromID(id objc.ID) MLAppleI
 // Ensure MLAppleImageFeatureExtractorScenePrintParameters implements IMLAppleImageFeatureExtractorScenePrintParameters.
 var _ IMLAppleImageFeatureExtractorScenePrintParameters = MLAppleImageFeatureExtractorScenePrintParameters{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLAppleImageFeatureExtractorScenePrintParameters] class.
 //
 // # Methods
@@ -78,18 +91,24 @@ type IMLAppleImageFeatureExtractorScenePrintParameters interface {
 	InitScenePrintParametersRequestClassError(parameters uint64, class objectivec.IObject) (MLAppleImageFeatureExtractorScenePrintParameters, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLAppleImageFeatureExtractorScenePrintParameters) Init() MLAppleImageFeatureExtractorScenePrintParameters {
 	rv := objc.SendIfResponds[MLAppleImageFeatureExtractorScenePrintParameters](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLAppleImageFeatureExtractorScenePrintParameters) Autorelease() MLAppleImageFeatureExtractorScenePrintParameters {
 	rv := objc.SendIfResponds[MLAppleImageFeatureExtractorScenePrintParameters](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLAppleImageFeatureExtractorScenePrintParameters creates a new MLAppleImageFeatureExtractorScenePrintParameters instance.
 func NewMLAppleImageFeatureExtractorScenePrintParameters() MLAppleImageFeatureExtractorScenePrintParameters {
 	class := getMLAppleImageFeatureExtractorScenePrintParametersClass()
@@ -97,6 +116,7 @@ func NewMLAppleImageFeatureExtractorScenePrintParameters() MLAppleImageFeatureEx
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleImageFeatureExtractorScenePrintParametersScenePrintParametersRequestClassError(parameters uint64, class objectivec.IObject) (MLAppleImageFeatureExtractorScenePrintParameters, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleImageFeatureExtractorScenePrintParametersClass().Alloc()
@@ -111,6 +131,7 @@ func NewMLAppleImageFeatureExtractorScenePrintParametersScenePrintParametersRequ
 	return MLAppleImageFeatureExtractorScenePrintParametersFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleImageFeatureExtractorScenePrintParameters) InitScenePrintParametersRequestClassError(parameters uint64, class objectivec.IObject) (MLAppleImageFeatureExtractorScenePrintParameters, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initScenePrintParameters:requestClass:error:"), parameters, class, unsafe.Pointer(&errorPtr))
@@ -122,10 +143,13 @@ func (m MLAppleImageFeatureExtractorScenePrintParameters) InitScenePrintParamete
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleImageFeatureExtractorScenePrintParameters) RequestClassName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("requestClassName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleImageFeatureExtractorScenePrintParameters) ScenePrintVersion() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("scenePrintVersion"))
 	return rv

@@ -25,26 +25,35 @@ func getMLDelegateUpdatableModelClass() MLDelegateUpdatableModelClass {
 	return _MLDelegateUpdatableModelClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLDelegateUpdatableModelClass returns the class object for MLDelegateUpdatableModel.
 func GetMLDelegateUpdatableModelClass() MLDelegateUpdatableModelClass {
 	return getMLDelegateUpdatableModelClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLDelegateUpdatableModelClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLDelegateUpdatableModelClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLDelegateUpdatableModelClass) Alloc() MLDelegateUpdatableModel {
 	rv := objc.SendIfResponds[MLDelegateUpdatableModel](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLDelegateUpdatableModel.CancelUpdate]
@@ -58,6 +67,8 @@ type MLDelegateUpdatableModel struct {
 	MLDelegateModel
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLDelegateUpdatableModelFromID constructs a [MLDelegateUpdatableModel] from an objc.ID.
 func MLDelegateUpdatableModelFromID(id objc.ID) MLDelegateUpdatableModel {
 	return MLDelegateUpdatableModel{MLDelegateModel: MLDelegateModelFromID(id)}
@@ -66,6 +77,8 @@ func MLDelegateUpdatableModelFromID(id objc.ID) MLDelegateUpdatableModel {
 // Ensure MLDelegateUpdatableModel implements IMLDelegateUpdatableModel.
 var _ IMLDelegateUpdatableModel = MLDelegateUpdatableModel{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLDelegateUpdatableModel] class.
 //
 // # Methods
@@ -91,18 +104,24 @@ type IMLDelegateUpdatableModel interface {
 	WriteToURLError(url foundation.NSURL) (bool, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLDelegateUpdatableModel) Init() MLDelegateUpdatableModel {
 	rv := objc.SendIfResponds[MLDelegateUpdatableModel](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLDelegateUpdatableModel) Autorelease() MLDelegateUpdatableModel {
 	rv := objc.SendIfResponds[MLDelegateUpdatableModel](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLDelegateUpdatableModel creates a new MLDelegateUpdatableModel instance.
 func NewMLDelegateUpdatableModel() MLDelegateUpdatableModel {
 	class := getMLDelegateUpdatableModelClass()
@@ -110,6 +129,7 @@ func NewMLDelegateUpdatableModel() MLDelegateUpdatableModel {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDelegateUpdatableModelDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLDelegateUpdatableModel, error) {
 	var errorPtr objc.ID
 	instance := getMLDelegateUpdatableModelClass().Alloc()
@@ -124,6 +144,7 @@ func NewMLDelegateUpdatableModelDescriptionOnlyWithSpecificationConfigurationErr
 	return MLDelegateUpdatableModelFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDelegateUpdatableModelInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLDelegateUpdatableModel, error) {
 	var errorPtr objc.ID
 	instance := getMLDelegateUpdatableModelClass().Alloc()
@@ -138,24 +159,28 @@ func NewMLDelegateUpdatableModelInterfaceAndMetadataWithCompiledArchiveError(arc
 	return MLDelegateUpdatableModelFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDelegateUpdatableModelWithConfiguration(configuration objectivec.IObject) MLDelegateUpdatableModel {
 	instance := getMLDelegateUpdatableModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLDelegateUpdatableModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDelegateUpdatableModelWithDescription(description objectivec.IObject) MLDelegateUpdatableModel {
 	instance := getMLDelegateUpdatableModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLDelegateUpdatableModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDelegateUpdatableModelWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLDelegateUpdatableModel {
 	instance := getMLDelegateUpdatableModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLDelegateUpdatableModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDelegateUpdatableModelWithEngineError(engine objectivec.IObject) (MLDelegateUpdatableModel, error) {
 	var errorPtr objc.ID
 	instance := getMLDelegateUpdatableModelClass().Alloc()
@@ -170,27 +195,39 @@ func NewMLDelegateUpdatableModelWithEngineError(engine objectivec.IObject) (MLDe
 	return MLDelegateUpdatableModelFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDelegateUpdatableModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLDelegateUpdatableModel {
 	instance := getMLDelegateUpdatableModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLDelegateUpdatableModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDelegateUpdatableModel) CancelUpdate() {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelUpdate"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDelegateUpdatableModel) ResumeUpdate() {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdate"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDelegateUpdatableModel) ResumeUpdateWithParameters(parameters objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDelegateUpdatableModel) SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDelegateUpdatableModel) UpdateModelWithData(data objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelWithData:"), data)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDelegateUpdatableModel) WriteToURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -205,6 +242,7 @@ func (m MLDelegateUpdatableModel) WriteToURLError(url foundation.NSURL) (bool, e
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLDelegateUpdatableModelClass MLDelegateUpdatableModelClass) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive MLModelInputArchiverRef, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLDelegateUpdatableModelClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -216,6 +254,7 @@ func (_MLDelegateUpdatableModelClass MLDelegateUpdatableModelClass) LoadModelFro
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDelegateUpdatableModel) UpdatableEngine() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("updatableEngine"))
 	return rv

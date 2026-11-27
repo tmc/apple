@@ -24,26 +24,35 @@ func getMLDataSourceClass() MLDataSourceClass {
 	return _MLDataSourceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLDataSourceClass returns the class object for _MLDataSource.
 func GetMLDataSourceClass() MLDataSourceClass {
 	return getMLDataSourceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLDataSourceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLDataSourceClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLDataSourceClass) Alloc() MLDataSource {
 	rv := objc.SendIfResponds[MLDataSource](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLDataSource.DataPointAtIndexError]
@@ -59,6 +68,8 @@ type MLDataSource struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLDataSourceFromID constructs a [MLDataSource] from an objc.ID.
 func MLDataSourceFromID(id objc.ID) MLDataSource {
 	return MLDataSource{objectivec.Object{ID: id}}
@@ -67,6 +78,8 @@ func MLDataSourceFromID(id objc.ID) MLDataSource {
 // Ensure MLDataSource implements IMLDataSource.
 var _ IMLDataSource = MLDataSource{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLDataSource] class.
 //
 // # Methods
@@ -96,18 +109,24 @@ type IMLDataSource interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLDataSource) Init() MLDataSource {
 	rv := objc.SendIfResponds[MLDataSource](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLDataSource) Autorelease() MLDataSource {
 	rv := objc.SendIfResponds[MLDataSource](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLDataSource creates a new MLDataSource instance.
 func NewMLDataSource() MLDataSource {
 	class := getMLDataSourceClass()
@@ -115,6 +134,7 @@ func NewMLDataSource() MLDataSource {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLDataSourceWithMLFeatureProviderForPredictionNeuralNetworkEngineError(provider objectivec.IObject, prediction bool, engine objectivec.IObject) (MLDataSource, error) {
 	var errorPtr objc.ID
 	instance := getMLDataSourceClass().Alloc()
@@ -129,6 +149,7 @@ func NewMLDataSourceWithMLFeatureProviderForPredictionNeuralNetworkEngineError(p
 	return MLDataSourceFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) DataPointAtIndexError(index uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("dataPointAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
@@ -139,10 +160,14 @@ func (m MLDataSource) DataPointAtIndexError(index uint64) (objectivec.IObject, e
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) NumberOfDataPoints() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numberOfDataPoints"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) InitWithMLFeatureProviderForPredictionNeuralNetworkEngineError(provider objectivec.IObject, prediction bool, engine objectivec.IObject) (MLDataSource, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithMLFeatureProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
@@ -154,25 +179,36 @@ func (m MLDataSource) InitWithMLFeatureProviderForPredictionNeuralNetworkEngineE
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) DataTensorDictionary() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dataTensorDictionary"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) SetDataTensorDictionary(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setDataTensorDictionary:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDataSource) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

@@ -24,26 +24,35 @@ func getNWBrowseDescriptorClass() NWBrowseDescriptorClass {
 	return _NWBrowseDescriptorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetNWBrowseDescriptorClass returns the class object for NWBrowseDescriptor.
 func GetNWBrowseDescriptorClass() NWBrowseDescriptorClass {
 	return getNWBrowseDescriptorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type NWBrowseDescriptorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (nc NWBrowseDescriptorClass) Class() objc.Class {
 	return nc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (nc NWBrowseDescriptorClass) Alloc() NWBrowseDescriptor {
 	rv := objc.SendIfResponds[NWBrowseDescriptor](objc.ID(nc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [NWBrowseDescriptor.BonjourServiceDomain]
@@ -61,6 +70,8 @@ type NWBrowseDescriptor struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NWBrowseDescriptorFromID constructs a [NWBrowseDescriptor] from an objc.ID.
 func NWBrowseDescriptorFromID(id objc.ID) NWBrowseDescriptor {
 	return NWBrowseDescriptor{objectivec.Object{ID: id}}
@@ -69,6 +80,8 @@ func NWBrowseDescriptorFromID(id objc.ID) NWBrowseDescriptor {
 // Ensure NWBrowseDescriptor implements INWBrowseDescriptor.
 var _ INWBrowseDescriptor = NWBrowseDescriptor{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [NWBrowseDescriptor] class.
 //
 // # Methods
@@ -102,18 +115,24 @@ type INWBrowseDescriptor interface {
 	InitWithEncodedData(data objectivec.IObject) NWBrowseDescriptor
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (n NWBrowseDescriptor) Init() NWBrowseDescriptor {
 	rv := objc.SendIfResponds[NWBrowseDescriptor](n.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (n NWBrowseDescriptor) Autorelease() NWBrowseDescriptor {
 	rv := objc.SendIfResponds[NWBrowseDescriptor](n.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewNWBrowseDescriptor creates a new NWBrowseDescriptor instance.
 func NewNWBrowseDescriptor() NWBrowseDescriptor {
 	class := getNWBrowseDescriptorClass()
@@ -121,84 +140,118 @@ func NewNWBrowseDescriptor() NWBrowseDescriptor {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewNWBrowseDescriptorWithDescriptor(descriptor objectivec.IObject) NWBrowseDescriptor {
 	instance := getNWBrowseDescriptorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescriptor:"), descriptor)
 	return NWBrowseDescriptorFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewNWBrowseDescriptorWithEncodedData(data objectivec.IObject) NWBrowseDescriptor {
 	instance := getNWBrowseDescriptorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEncodedData:"), data)
 	return NWBrowseDescriptorFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) BrowseWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("browseWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("browseWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) CreateProtocolBufferObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("createProtocolBufferObject"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) DescriptionWithIndentShowFullContent(indent int32, content bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("descriptionWithIndent:showFullContent:"), indent, content)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) EncodedData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("encodedData"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) InitWithDescriptor(descriptor objectivec.IObject) NWBrowseDescriptor {
 	rv := objc.SendIfResponds[NWBrowseDescriptor](n.ID, objc.Sel("initWithDescriptor:"), descriptor)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) InitWithEncodedData(data objectivec.IObject) NWBrowseDescriptor {
 	rv := objc.SendIfResponds[NWBrowseDescriptor](n.ID, objc.Sel("initWithEncodedData:"), data)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_NWBrowseDescriptorClass NWBrowseDescriptorClass) CopyClassForDescriptorType(type_ int32) objc.Class {
 	rv := objc.SendIfResponds[objc.Class](objc.ID(_NWBrowseDescriptorClass.class), objc.Sel("copyClassForDescriptorType:"), type_)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_NWBrowseDescriptorClass NWBrowseDescriptorClass) DescriptorType() uint32 {
 	rv := objc.SendIfResponds[uint32](objc.ID(_NWBrowseDescriptorClass.class), objc.Sel("descriptorType"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_NWBrowseDescriptorClass NWBrowseDescriptorClass) DescriptorWithInternalDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_NWBrowseDescriptorClass.class), objc.Sel("descriptorWithInternalDescriptor:"), descriptor)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_NWBrowseDescriptorClass NWBrowseDescriptorClass) DescriptorWithProtocolBufferData(data objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_NWBrowseDescriptorClass.class), objc.Sel("descriptorWithProtocolBufferData:"), data)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_NWBrowseDescriptorClass NWBrowseDescriptorClass) SupportsBrowseCallback() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_NWBrowseDescriptorClass.class), objc.Sel("supportsBrowseCallback"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) BonjourServiceDomain() string {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("bonjourServiceDomain"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) BonjourServiceType() string {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("bonjourServiceType"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) InternalDescriptor() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("internalDescriptor"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) SetInternalDescriptor(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setInternalDescriptor:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (n NWBrowseDescriptor) PrivateDescription() string {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("privateDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Browse is a synchronous wrapper around [NWBrowseDescriptor.BrowseWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (n NWBrowseDescriptor) Browse(ctx context.Context) error {

@@ -26,26 +26,35 @@ func getMLE5EngineClass() MLE5EngineClass {
 	return _MLE5EngineClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLE5EngineClass returns the class object for MLE5Engine.
 func GetMLE5EngineClass() MLE5EngineClass {
 	return getMLE5EngineClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLE5EngineClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLE5EngineClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLE5EngineClass) Alloc() MLE5Engine {
 	rv := objc.SendIfResponds[MLE5Engine](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLE5Engine._classProbabilitiesInOutputFeaturesError]
@@ -92,6 +101,8 @@ type MLE5Engine struct {
 	MLModelEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLE5EngineFromID constructs a [MLE5Engine] from an objc.ID.
 func MLE5EngineFromID(id objc.ID) MLE5Engine {
 	return MLE5Engine{MLModelEngine: MLModelEngineFromID(id)}
@@ -100,6 +111,8 @@ func MLE5EngineFromID(id objc.ID) MLE5Engine {
 // Ensure MLE5Engine implements IMLE5Engine.
 var _ IMLE5Engine = MLE5Engine{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLE5Engine] class.
 //
 // # Methods
@@ -191,18 +204,24 @@ type IMLE5Engine interface {
 	InitWithProgramLibraryModelDescriptionConfigurationFunctionNameClassProbabilitiesFeatureNameOptionalInputDefaultValuesCompilerVersionInfo(library objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, values objectivec.IObject, info objectivec.IObject) MLE5Engine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLE5Engine) Init() MLE5Engine {
 	rv := objc.SendIfResponds[MLE5Engine](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLE5Engine) Autorelease() MLE5Engine {
 	rv := objc.SendIfResponds[MLE5Engine](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLE5Engine creates a new MLE5Engine instance.
 func NewMLE5Engine() MLE5Engine {
 	class := getMLE5EngineClass()
@@ -210,6 +229,7 @@ func NewMLE5Engine() MLE5Engine {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5EngineWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLE5Engine, error) {
 	var errorPtr objc.ID
 	instance := getMLE5EngineClass().Alloc()
@@ -224,18 +244,21 @@ func NewMLE5EngineWithContainerConfigurationError(container objectivec.IObject, 
 	return MLE5EngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5EngineWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLE5Engine {
 	instance := getMLE5EngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLE5EngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5EngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLE5Engine {
 	instance := getMLE5EngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLE5EngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5EngineWithProgramLibraryModelDescriptionConfigurationFunctionNameClassProbabilitiesFeatureNameOptionalInputDefaultValuesCompilerVersionInfo(library objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, values objectivec.IObject, info objectivec.IObject) MLE5Engine {
 	instance := getMLE5EngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgramLibrary:modelDescription:configuration:functionName:classProbabilitiesFeatureName:optionalInputDefaultValues:compilerVersionInfo:"), library, description, configuration, name, name2, values, info)
@@ -253,6 +276,8 @@ func (m MLE5Engine) _classProbabilitiesInOutputFeaturesError(features objectivec
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ClassProbabilitiesInOutputFeaturesError is an exported wrapper for the private method _classProbabilitiesInOutputFeaturesError.
 func (m MLE5Engine) ClassProbabilitiesInOutputFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_classProbabilitiesInOutputFeatures:error:")) {
@@ -262,6 +287,8 @@ func (m MLE5Engine) ClassProbabilitiesInOutputFeaturesError(features objectivec.
 	return m._classProbabilitiesInOutputFeaturesError(features)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanClassProbabilitiesInOutputFeaturesError reports whether the receiver responds to the private selector _classProbabilitiesInOutputFeatures:error:.
 func (m MLE5Engine) CanClassProbabilitiesInOutputFeaturesError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_classProbabilitiesInOutputFeatures:error:"))
@@ -277,6 +304,8 @@ func (m MLE5Engine) _classifierResultFromOutputFeaturesClassifyTopKError(feature
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ClassifierResultFromOutputFeaturesClassifyTopKError is an exported wrapper for the private method _classifierResultFromOutputFeaturesClassifyTopKError.
 func (m MLE5Engine) ClassifierResultFromOutputFeaturesClassifyTopKError(features objectivec.IObject, k uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_classifierResultFromOutputFeatures:classifyTopK:error:")) {
@@ -286,6 +315,8 @@ func (m MLE5Engine) ClassifierResultFromOutputFeaturesClassifyTopKError(features
 	return m._classifierResultFromOutputFeaturesClassifyTopKError(features, k)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanClassifierResultFromOutputFeaturesClassifyTopKError reports whether the receiver responds to the private selector _classifierResultFromOutputFeatures:classifyTopK:error:.
 func (m MLE5Engine) CanClassifierResultFromOutputFeaturesClassifyTopKError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_classifierResultFromOutputFeatures:classifyTopK:error:"))
@@ -304,6 +335,8 @@ func (m MLE5Engine) _cleanUpAndReconfigureStreamForInputFeaturesError(stream obj
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CleanUpAndReconfigureStreamForInputFeaturesError is an exported wrapper for the private method _cleanUpAndReconfigureStreamForInputFeaturesError.
 func (m MLE5Engine) CleanUpAndReconfigureStreamForInputFeaturesError(stream objectivec.IObject, features objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_cleanUpAndReconfigureStream:forInputFeatures:error:")) {
@@ -313,6 +346,8 @@ func (m MLE5Engine) CleanUpAndReconfigureStreamForInputFeaturesError(stream obje
 	return m._cleanUpAndReconfigureStreamForInputFeaturesError(stream, features)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCleanUpAndReconfigureStreamForInputFeaturesError reports whether the receiver responds to the private selector _cleanUpAndReconfigureStream:forInputFeatures:error:.
 func (m MLE5Engine) CanCleanUpAndReconfigureStreamForInputFeaturesError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_cleanUpAndReconfigureStream:forInputFeatures:error:"))
@@ -321,6 +356,8 @@ func (m MLE5Engine) _cleanUpStream(stream objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_cleanUpStream:"), stream)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CleanUpStream is an exported wrapper for the private method _cleanUpStream.
 func (m MLE5Engine) CleanUpStream(stream objectivec.IObject) error {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_cleanUpStream:")) {
@@ -331,6 +368,8 @@ func (m MLE5Engine) CleanUpStream(stream objectivec.IObject) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCleanUpStream reports whether the receiver responds to the private selector _cleanUpStream:.
 func (m MLE5Engine) CanCleanUpStream() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_cleanUpStream:"))
@@ -346,6 +385,8 @@ func (m MLE5Engine) _conformInputFeaturesError(features objectivec.IObject) (obj
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ConformInputFeaturesError is an exported wrapper for the private method _conformInputFeaturesError.
 func (m MLE5Engine) ConformInputFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_conformInputFeatures:error:")) {
@@ -355,6 +396,8 @@ func (m MLE5Engine) ConformInputFeaturesError(features objectivec.IObject) (obje
 	return m._conformInputFeaturesError(features)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanConformInputFeaturesError reports whether the receiver responds to the private selector _conformInputFeatures:error:.
 func (m MLE5Engine) CanConformInputFeaturesError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_conformInputFeatures:error:"))
@@ -370,6 +413,8 @@ func (m MLE5Engine) _conformStateError(state objectivec.IObject) (objectivec.IOb
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ConformStateError is an exported wrapper for the private method _conformStateError.
 func (m MLE5Engine) ConformStateError(state objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_conformState:error:")) {
@@ -379,6 +424,8 @@ func (m MLE5Engine) ConformStateError(state objectivec.IObject) (objectivec.IObj
 	return m._conformStateError(state)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanConformStateError reports whether the receiver responds to the private selector _conformState:error:.
 func (m MLE5Engine) CanConformStateError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_conformState:error:"))
@@ -388,6 +435,8 @@ func (m MLE5Engine) _extractSupportFromBackendDict(dict objectivec.IObject) uint
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ExtractSupportFromBackendDict is an exported wrapper for the private method _extractSupportFromBackendDict.
 func (m MLE5Engine) ExtractSupportFromBackendDict(dict objectivec.IObject) (uint64, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_extractSupportFromBackendDict:")) {
@@ -397,6 +446,8 @@ func (m MLE5Engine) ExtractSupportFromBackendDict(dict objectivec.IObject) (uint
 	return m._extractSupportFromBackendDict(dict), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanExtractSupportFromBackendDict reports whether the receiver responds to the private selector _extractSupportFromBackendDict:.
 func (m MLE5Engine) CanExtractSupportFromBackendDict() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_extractSupportFromBackendDict:"))
@@ -406,6 +457,8 @@ func (m MLE5Engine) _extractSupportedComputeUnitFromString(string_ objectivec.IO
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ExtractSupportedComputeUnitFromString is an exported wrapper for the private method _extractSupportedComputeUnitFromString.
 func (m MLE5Engine) ExtractSupportedComputeUnitFromString(string_ objectivec.IObject) (uint64, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_extractSupportedComputeUnitFromString:")) {
@@ -415,6 +468,8 @@ func (m MLE5Engine) ExtractSupportedComputeUnitFromString(string_ objectivec.IOb
 	return m._extractSupportedComputeUnitFromString(string_), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanExtractSupportedComputeUnitFromString reports whether the receiver responds to the private selector _extractSupportedComputeUnitFromString:.
 func (m MLE5Engine) CanExtractSupportedComputeUnitFromString() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_extractSupportedComputeUnitFromString:"))
@@ -440,6 +495,8 @@ func (m MLE5Engine) _outputFeaturesByAddingClassifierResultToClassifyTopKError(t
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // OutputFeaturesByAddingClassifierResultToClassifyTopKError is an exported wrapper for the private method _outputFeaturesByAddingClassifierResultToClassifyTopKError.
 func (m MLE5Engine) OutputFeaturesByAddingClassifierResultToClassifyTopKError(to objectivec.IObject, k uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_outputFeaturesByAddingClassifierResultTo:classifyTopK:error:")) {
@@ -449,6 +506,8 @@ func (m MLE5Engine) OutputFeaturesByAddingClassifierResultToClassifyTopKError(to
 	return m._outputFeaturesByAddingClassifierResultToClassifyTopKError(to, k)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanOutputFeaturesByAddingClassifierResultToClassifyTopKError reports whether the receiver responds to the private selector _outputFeaturesByAddingClassifierResultTo:classifyTopK:error:.
 func (m MLE5Engine) CanOutputFeaturesByAddingClassifierResultToClassifyTopKError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_outputFeaturesByAddingClassifierResultTo:classifyTopK:error:"))
@@ -464,6 +523,8 @@ func (m MLE5Engine) _postProcessingForOutputsOptionsError(outputs objectivec.IOb
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PostProcessingForOutputsOptionsError is an exported wrapper for the private method _postProcessingForOutputsOptionsError.
 func (m MLE5Engine) PostProcessingForOutputsOptionsError(outputs objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_postProcessingForOutputs:options:error:")) {
@@ -473,15 +534,20 @@ func (m MLE5Engine) PostProcessingForOutputsOptionsError(outputs objectivec.IObj
 	return m._postProcessingForOutputsOptionsError(outputs, options)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPostProcessingForOutputsOptionsError reports whether the receiver responds to the private selector _postProcessingForOutputs:options:error:.
 func (m MLE5Engine) CanPostProcessingForOutputsOptionsError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_postProcessingForOutputs:options:error:"))
 }
 func (m MLE5Engine) _predictionFromFeaturesOptionsCompletionHandler(features objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_predictionFromFeatures:options:completionHandler:"), features, options, _block2)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PredictionFromFeaturesOptionsCompletionHandler is an exported wrapper for the private method _predictionFromFeaturesOptionsCompletionHandler.
 func (m MLE5Engine) PredictionFromFeaturesOptionsCompletionHandler(features objectivec.IObject, options objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_predictionFromFeatures:options:completionHandler:")) {
@@ -492,6 +558,8 @@ func (m MLE5Engine) PredictionFromFeaturesOptionsCompletionHandler(features obje
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPredictionFromFeaturesOptionsCompletionHandler reports whether the receiver responds to the private selector _predictionFromFeatures:options:completionHandler:.
 func (m MLE5Engine) CanPredictionFromFeaturesOptionsCompletionHandler() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_predictionFromFeatures:options:completionHandler:"))
@@ -517,6 +585,8 @@ func (m MLE5Engine) _predictionFromFeaturesStreamOptionsError(features objective
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PredictionFromFeaturesStreamOptionsError is an exported wrapper for the private method _predictionFromFeaturesStreamOptionsError.
 func (m MLE5Engine) PredictionFromFeaturesStreamOptionsError(features objectivec.IObject, stream objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_predictionFromFeatures:stream:options:error:")) {
@@ -526,6 +596,8 @@ func (m MLE5Engine) PredictionFromFeaturesStreamOptionsError(features objectivec
 	return m._predictionFromFeaturesStreamOptionsError(features, stream, options)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPredictionFromFeaturesStreamOptionsError reports whether the receiver responds to the private selector _predictionFromFeatures:stream:options:error:.
 func (m MLE5Engine) CanPredictionFromFeaturesStreamOptionsError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_predictionFromFeatures:stream:options:error:"))
@@ -545,6 +617,8 @@ func (m MLE5Engine) _probabilityDictionaryWithMultiArrayClassifyTopK(array objec
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ProbabilityDictionaryWithMultiArrayClassifyTopK is an exported wrapper for the private method _probabilityDictionaryWithMultiArrayClassifyTopK.
 func (m MLE5Engine) ProbabilityDictionaryWithMultiArrayClassifyTopK(array objectivec.IObject, k int64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_probabilityDictionaryWithMultiArray:classifyTopK:")) {
@@ -554,6 +628,8 @@ func (m MLE5Engine) ProbabilityDictionaryWithMultiArrayClassifyTopK(array object
 	return m._probabilityDictionaryWithMultiArrayClassifyTopK(array, k), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanProbabilityDictionaryWithMultiArrayClassifyTopK reports whether the receiver responds to the private selector _probabilityDictionaryWithMultiArray:classifyTopK:.
 func (m MLE5Engine) CanProbabilityDictionaryWithMultiArrayClassifyTopK() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_probabilityDictionaryWithMultiArray:classifyTopK:"))
@@ -563,6 +639,8 @@ func (m MLE5Engine) _totalRuntimeInMilliSecondsFromE5AnalyticsDictionary(diction
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // TotalRuntimeInMilliSecondsFromE5AnalyticsDictionary is an exported wrapper for the private method _totalRuntimeInMilliSecondsFromE5AnalyticsDictionary.
 func (m MLE5Engine) TotalRuntimeInMilliSecondsFromE5AnalyticsDictionary(dictionary objectivec.IObject) (float64, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_totalRuntimeInMilliSecondsFromE5AnalyticsDictionary:")) {
@@ -572,6 +650,8 @@ func (m MLE5Engine) TotalRuntimeInMilliSecondsFromE5AnalyticsDictionary(dictiona
 	return m._totalRuntimeInMilliSecondsFromE5AnalyticsDictionary(dictionary), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanTotalRuntimeInMilliSecondsFromE5AnalyticsDictionary reports whether the receiver responds to the private selector _totalRuntimeInMilliSecondsFromE5AnalyticsDictionary:.
 func (m MLE5Engine) CanTotalRuntimeInMilliSecondsFromE5AnalyticsDictionary() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_totalRuntimeInMilliSecondsFromE5AnalyticsDictionary:"))
@@ -581,6 +661,8 @@ func (m MLE5Engine) _trimQuotesFromBackendName(name objectivec.IObject) objectiv
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // TrimQuotesFromBackendName is an exported wrapper for the private method _trimQuotesFromBackendName.
 func (m MLE5Engine) TrimQuotesFromBackendName(name objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_trimQuotesFromBackendName:")) {
@@ -590,6 +672,8 @@ func (m MLE5Engine) TrimQuotesFromBackendName(name objectivec.IObject) (objectiv
 	return m._trimQuotesFromBackendName(name), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanTrimQuotesFromBackendName reports whether the receiver responds to the private selector _trimQuotesFromBackendName:.
 func (m MLE5Engine) CanTrimQuotesFromBackendName() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_trimQuotesFromBackendName:"))
@@ -608,6 +692,8 @@ func (m MLE5Engine) _validateStreamReuseExpectationError(reuse bool, expectation
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ValidateStreamReuseExpectationError is an exported wrapper for the private method _validateStreamReuseExpectationError.
 func (m MLE5Engine) ValidateStreamReuseExpectationError(reuse bool, expectation objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_validateStreamReuse:expectation:error:")) {
@@ -617,14 +703,20 @@ func (m MLE5Engine) ValidateStreamReuseExpectationError(reuse bool, expectation 
 	return m._validateStreamReuseExpectationError(reuse, expectation)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanValidateStreamReuseExpectationError reports whether the receiver responds to the private selector _validateStreamReuse:expectation:error:.
 func (m MLE5Engine) CanValidateStreamReuseExpectationError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_validateStreamReuse:expectation:error:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) ClassLabels() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classLabels"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) ClassifyOptionsError(classify objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
@@ -635,6 +727,8 @@ func (m MLE5Engine) ClassifyOptionsError(classify objectivec.IObject, options ob
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) EvaluateFunctionArgumentsError(function objectivec.IObject, arguments objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("evaluateFunction:arguments:error:"), function, arguments, unsafe.Pointer(&errorPtr))
@@ -645,6 +739,8 @@ func (m MLE5Engine) EvaluateFunctionArgumentsError(function objectivec.IObject, 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) NewContextAndReturnError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("newContextAndReturnError:"), unsafe.Pointer(&errorPtr))
@@ -655,6 +751,8 @@ func (m MLE5Engine) NewContextAndReturnError() (objectivec.IObject, error) {
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) NewRequestForModelInputFeaturesUsingStateOptionsError(model objectivec.IObject, features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("newRequestForModel:inputFeatures:usingState:options:error:"), model, features, state, options, unsafe.Pointer(&errorPtr))
@@ -665,10 +763,14 @@ func (m MLE5Engine) NewRequestForModelInputFeaturesUsingStateOptionsError(model 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) NewStateWithClientBuffers(buffers objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newStateWithClientBuffers:"), buffers)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) PredictionFromFeaturesUsingStateOptionsError(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:usingState:options:error:"), features, state, options, unsafe.Pointer(&errorPtr))
@@ -679,6 +781,8 @@ func (m MLE5Engine) PredictionFromFeaturesUsingStateOptionsError(features object
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) PrepareWithConcurrencyHintError(hint int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("prepareWithConcurrencyHint:error:"), hint, unsafe.Pointer(&errorPtr))
@@ -692,6 +796,8 @@ func (m MLE5Engine) PrepareWithConcurrencyHintError(hint int64) (bool, error) {
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) InitWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLE5Engine, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
@@ -702,15 +808,20 @@ func (m MLE5Engine) InitWithContainerConfigurationError(container objectivec.IOb
 	return MLE5EngineFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) InitWithProgramLibraryModelDescriptionConfigurationFunctionNameClassProbabilitiesFeatureNameOptionalInputDefaultValuesCompilerVersionInfo(library objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, values objectivec.IObject, info objectivec.IObject) MLE5Engine {
 	rv := objc.SendIfResponds[MLE5Engine](m.ID, objc.Sel("initWithProgramLibrary:modelDescription:configuration:functionName:classProbabilitiesFeatureName:optionalInputDefaultValues:compilerVersionInfo:"), library, description, configuration, name, name2, values, info)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLE5EngineClass MLE5EngineClass) ContainerClass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](objc.ID(_MLE5EngineClass.class), objc.Sel("containerClass"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLE5EngineClass MLE5EngineClass) LoadModelAssetDescriptionFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive MLModelInputArchiverRef, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLE5EngineClass.class), objc.Sel("loadModelAssetDescriptionFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -721,6 +832,8 @@ func (_MLE5EngineClass MLE5EngineClass) LoadModelAssetDescriptionFromCompiledArc
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLE5EngineClass MLE5EngineClass) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive MLModelInputArchiverRef, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLE5EngineClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -732,46 +845,67 @@ func (_MLE5EngineClass MLE5EngineClass) LoadModelFromCompiledArchiveModelVersion
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) BatchMaxInFlightSem() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("batchMaxInFlightSem"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) ClassLabelsSharedKey() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classLabelsSharedKey"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) ClassProbabilitiesFeatureName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classProbabilitiesFeatureName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) CompilerVersionInfo() IMLVersionInfo {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compilerVersionInfo"))
 	return MLVersionInfoFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) FunctionName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) InputFeatureConformer() IMLFeatureProviderConformer {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputFeatureConformer"))
 	return MLFeatureProviderConformerFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) OperationPool() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("operationPool"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) ProgramLibrary() IMLE5ProgramLibrary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("programLibrary"))
 	return MLE5ProgramLibraryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) SerializedMILText() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("serializedMILText"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) StateFeatureConformer() IMLFeatureProviderConformer {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("stateFeatureConformer"))
 	return MLFeatureProviderConformerFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5Engine) StreamPool() IMLE5ExecutionStreamPool {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("streamPool"))
 	return MLE5ExecutionStreamPoolFromID(objc.ID(rv))

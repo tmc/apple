@@ -25,26 +25,35 @@ func getMLModelAssetResourceFactoryClass() MLModelAssetResourceFactoryClass {
 	return _MLModelAssetResourceFactoryClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelAssetResourceFactoryClass returns the class object for MLModelAssetResourceFactory.
 func GetMLModelAssetResourceFactoryClass() MLModelAssetResourceFactoryClass {
 	return getMLModelAssetResourceFactoryClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelAssetResourceFactoryClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelAssetResourceFactoryClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLModelAssetResourceFactoryClass) Alloc() MLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[MLModelAssetResourceFactory](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLModelAssetResourceFactory.CompiledModelURL]
@@ -61,6 +70,8 @@ type MLModelAssetResourceFactory struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetResourceFactoryFromID constructs a [MLModelAssetResourceFactory] from an objc.ID.
 func MLModelAssetResourceFactoryFromID(id objc.ID) MLModelAssetResourceFactory {
 	return MLModelAssetResourceFactory{objectivec.Object{ID: id}}
@@ -69,6 +80,8 @@ func MLModelAssetResourceFactoryFromID(id objc.ID) MLModelAssetResourceFactory {
 // Ensure MLModelAssetResourceFactory implements IMLModelAssetResourceFactory.
 var _ IMLModelAssetResourceFactory = MLModelAssetResourceFactory{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLModelAssetResourceFactory] class.
 //
 // # Methods
@@ -100,18 +113,24 @@ type IMLModelAssetResourceFactory interface {
 	InitWithImpl(impl objectivec.IObject) MLModelAssetResourceFactory
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLModelAssetResourceFactory) Init() MLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[MLModelAssetResourceFactory](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelAssetResourceFactory) Autorelease() MLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[MLModelAssetResourceFactory](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLModelAssetResourceFactory creates a new MLModelAssetResourceFactory instance.
 func NewMLModelAssetResourceFactory() MLModelAssetResourceFactory {
 	class := getMLModelAssetResourceFactoryClass()
@@ -119,24 +138,35 @@ func NewMLModelAssetResourceFactory() MLModelAssetResourceFactory {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetResourceFactoryWithImpl(impl objectivec.IObject) MLModelAssetResourceFactory {
 	instance := getMLModelAssetResourceFactoryClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return MLModelAssetResourceFactoryFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) ModelAssetDescriptionWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelAssetDescriptionWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) ModelStructureWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelStructureWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) ModelWithConfigurationCompletionHandler(configuration objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelWithConfiguration:completionHandler:"), configuration, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
@@ -147,15 +177,20 @@ func (m MLModelAssetResourceFactory) ModelWithConfigurationError(configuration o
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) InitWithImpl(impl objectivec.IObject) MLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[MLModelAssetResourceFactory](m.ID, objc.Sel("initWithImpl:"), impl)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetResourceFactoryClass MLModelAssetResourceFactoryClass) ResourceFactoryWithArchiveData(data objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelAssetResourceFactoryClass.class), objc.Sel("resourceFactoryWithArchiveData:"), data)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetResourceFactoryClass MLModelAssetResourceFactoryClass) ResourceFactoryWithModelURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetResourceFactoryClass.class), objc.Sel("resourceFactoryWithModelURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -167,27 +202,38 @@ func (_MLModelAssetResourceFactoryClass MLModelAssetResourceFactoryClass) Resour
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) CompiledModelURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compiledModelURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) DescriptionLoadQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("descriptionLoadQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) Impl() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("impl"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) ModelLoadQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelLoadQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactory) StructureLoadQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("structureLoadQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelAssetDescription is a synchronous wrapper around [MLModelAssetResourceFactory.ModelAssetDescriptionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetResourceFactory) ModelAssetDescription(ctx context.Context) error {
@@ -203,6 +249,8 @@ func (m MLModelAssetResourceFactory) ModelAssetDescription(ctx context.Context) 
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelStructure is a synchronous wrapper around [MLModelAssetResourceFactory.ModelStructureWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetResourceFactory) ModelStructure(ctx context.Context) error {
@@ -218,6 +266,8 @@ func (m MLModelAssetResourceFactory) ModelStructure(ctx context.Context) error {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelWithConfiguration is a synchronous wrapper around [MLModelAssetResourceFactory.ModelWithConfigurationCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetResourceFactory) ModelWithConfiguration(ctx context.Context, configuration objectivec.IObject) error {

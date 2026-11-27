@@ -11,6 +11,8 @@ import (
 
 var _ = fmt.Sprintf
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // _VZPluginConnectionDelegate protocol.
 type VZPluginConnectionDelegate interface {
 	objectivec.IObject
@@ -22,15 +24,20 @@ type VZPluginConnectionDelegate interface {
 	InvalidateConnection()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZPluginConnectionDelegateObject wraps an existing Objective-C object that conforms to the VZPluginConnectionDelegate protocol.
 type VZPluginConnectionDelegateObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o VZPluginConnectionDelegateObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZPluginConnectionDelegateObjectFromID constructs a [VZPluginConnectionDelegateObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func VZPluginConnectionDelegateObjectFromID(id objc.ID) VZPluginConnectionDelegateObject {
@@ -39,13 +46,18 @@ func VZPluginConnectionDelegateObjectFromID(id objc.ID) VZPluginConnectionDelega
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o VZPluginConnectionDelegateObject) HandleConnectionError(error_ objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("handleConnectionError:"), error_)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o VZPluginConnectionDelegateObject) InvalidateConnection() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("invalidateConnection"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZPluginConnectionDelegateConfig holds optional typed callbacks for [_VZPluginConnectionDelegate] methods.
 // Set non-nil fields to register the corresponding Objective-C delegate method.
 // Methods with nil callbacks are not registered, so [NSObject.RespondsToSelector]
@@ -56,6 +68,8 @@ type VZPluginConnectionDelegateConfig struct {
 	InvalidateConnection func()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZPluginConnectionDelegate creates an Objective-C object implementing the [_VZPluginConnectionDelegate] protocol.
 //
 // Each call registers a unique Objective-C class containing only the methods

@@ -23,26 +23,35 @@ func getMLModelAssetDescriptionVendorClass() MLModelAssetDescriptionVendorClass 
 	return _MLModelAssetDescriptionVendorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelAssetDescriptionVendorClass returns the class object for MLModelAssetDescriptionVendor.
 func GetMLModelAssetDescriptionVendorClass() MLModelAssetDescriptionVendorClass {
 	return getMLModelAssetDescriptionVendorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelAssetDescriptionVendorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelAssetDescriptionVendorClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLModelAssetDescriptionVendorClass) Alloc() MLModelAssetDescriptionVendor {
 	rv := objc.SendIfResponds[MLModelAssetDescriptionVendor](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLModelAssetDescriptionVendor._modelAssetDescriptionWithCompletionHandler]
@@ -57,6 +66,8 @@ type MLModelAssetDescriptionVendor struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetDescriptionVendorFromID constructs a [MLModelAssetDescriptionVendor] from an objc.ID.
 func MLModelAssetDescriptionVendorFromID(id objc.ID) MLModelAssetDescriptionVendor {
 	return MLModelAssetDescriptionVendor{objectivec.Object{ID: id}}
@@ -65,6 +76,8 @@ func MLModelAssetDescriptionVendorFromID(id objc.ID) MLModelAssetDescriptionVend
 // Ensure MLModelAssetDescriptionVendor implements IMLModelAssetDescriptionVendor.
 var _ IMLModelAssetDescriptionVendor = MLModelAssetDescriptionVendor{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLModelAssetDescriptionVendor] class.
 //
 // # Methods
@@ -92,18 +105,24 @@ type IMLModelAssetDescriptionVendor interface {
 	InitWithResourceFactory(factory objectivec.IObject) MLModelAssetDescriptionVendor
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLModelAssetDescriptionVendor) Init() MLModelAssetDescriptionVendor {
 	rv := objc.SendIfResponds[MLModelAssetDescriptionVendor](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelAssetDescriptionVendor) Autorelease() MLModelAssetDescriptionVendor {
 	rv := objc.SendIfResponds[MLModelAssetDescriptionVendor](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLModelAssetDescriptionVendor creates a new MLModelAssetDescriptionVendor instance.
 func NewMLModelAssetDescriptionVendor() MLModelAssetDescriptionVendor {
 	class := getMLModelAssetDescriptionVendorClass()
@@ -111,6 +130,7 @@ func NewMLModelAssetDescriptionVendor() MLModelAssetDescriptionVendor {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetDescriptionVendorWithResourceFactory(factory objectivec.IObject) MLModelAssetDescriptionVendor {
 	instance := getMLModelAssetDescriptionVendorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResourceFactory:"), factory)
@@ -118,10 +138,13 @@ func NewMLModelAssetDescriptionVendorWithResourceFactory(factory objectivec.IObj
 }
 
 func (m MLModelAssetDescriptionVendor) _modelAssetDescriptionWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_modelAssetDescriptionWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelAssetDescriptionWithCompletionHandler is an exported wrapper for the private method _modelAssetDescriptionWithCompletionHandler.
 func (m MLModelAssetDescriptionVendor) ModelAssetDescriptionWithCompletionHandler(handler ErrorHandler) error {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_modelAssetDescriptionWithCompletionHandler:")) {
@@ -132,34 +155,52 @@ func (m MLModelAssetDescriptionVendor) ModelAssetDescriptionWithCompletionHandle
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanModelAssetDescriptionWithCompletionHandler reports whether the receiver responds to the private selector _modelAssetDescriptionWithCompletionHandler:.
 func (m MLModelAssetDescriptionVendor) CanModelAssetDescriptionWithCompletionHandler() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_modelAssetDescriptionWithCompletionHandler:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetDescriptionVendor) FunctionNamesWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("functionNamesWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetDescriptionVendor) ModelDescriptionOfFunctionNamedCompletionHandler(named objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelDescriptionOfFunctionNamed:completionHandler:"), named, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetDescriptionVendor) ModelDescriptionWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelDescriptionWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetDescriptionVendor) InitWithResourceFactory(factory objectivec.IObject) MLModelAssetDescriptionVendor {
 	rv := objc.SendIfResponds[MLModelAssetDescriptionVendor](m.ID, objc.Sel("initWithResourceFactory:"), factory)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetDescriptionVendor) ModelAssetDescription() IMLModelAssetDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelAssetDescription"))
 	return MLModelAssetDescriptionFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetDescriptionVendor) SetModelAssetDescription(value IMLModelAssetDescription) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelAssetDescription:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetDescriptionVendor) ResourceFactory() IMLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resourceFactory"))
 	return MLModelAssetResourceFactoryFromID(objc.ID(rv))
@@ -180,6 +221,8 @@ func (m MLModelAssetDescriptionVendor) _modelAssetDescription(ctx context.Contex
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // FunctionNames is a synchronous wrapper around [MLModelAssetDescriptionVendor.FunctionNamesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetDescriptionVendor) FunctionNames(ctx context.Context) error {
@@ -195,6 +238,8 @@ func (m MLModelAssetDescriptionVendor) FunctionNames(ctx context.Context) error 
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelDescriptionOfFunctionNamed is a synchronous wrapper around [MLModelAssetDescriptionVendor.ModelDescriptionOfFunctionNamedCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetDescriptionVendor) ModelDescriptionOfFunctionNamed(ctx context.Context, named objectivec.IObject) error {
@@ -210,6 +255,8 @@ func (m MLModelAssetDescriptionVendor) ModelDescriptionOfFunctionNamed(ctx conte
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelDescription is a synchronous wrapper around [MLModelAssetDescriptionVendor.ModelDescriptionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAssetDescriptionVendor) ModelDescription(ctx context.Context) error {

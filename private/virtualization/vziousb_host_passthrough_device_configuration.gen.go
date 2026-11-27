@@ -24,26 +24,35 @@ func getVZIOUSBHostPassthroughDeviceConfigurationClass() VZIOUSBHostPassthroughD
 	return _VZIOUSBHostPassthroughDeviceConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZIOUSBHostPassthroughDeviceConfigurationClass returns the class object for _VZIOUSBHostPassthroughDeviceConfiguration.
 func GetVZIOUSBHostPassthroughDeviceConfigurationClass() VZIOUSBHostPassthroughDeviceConfigurationClass {
 	return getVZIOUSBHostPassthroughDeviceConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZIOUSBHostPassthroughDeviceConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZIOUSBHostPassthroughDeviceConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZIOUSBHostPassthroughDeviceConfigurationClass) Alloc() VZIOUSBHostPassthroughDeviceConfiguration {
 	rv := objc.SendIfResponds[VZIOUSBHostPassthroughDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZIOUSBHostPassthroughDeviceConfiguration.IsDuplicateConfiguration]
@@ -60,6 +69,8 @@ type VZIOUSBHostPassthroughDeviceConfiguration struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZIOUSBHostPassthroughDeviceConfigurationFromID constructs a [VZIOUSBHostPassthroughDeviceConfiguration] from an objc.ID.
 func VZIOUSBHostPassthroughDeviceConfigurationFromID(id objc.ID) VZIOUSBHostPassthroughDeviceConfiguration {
 	return VZIOUSBHostPassthroughDeviceConfiguration{objectivec.Object{ID: id}}
@@ -68,6 +79,8 @@ func VZIOUSBHostPassthroughDeviceConfigurationFromID(id objc.ID) VZIOUSBHostPass
 // Ensure VZIOUSBHostPassthroughDeviceConfiguration implements IVZIOUSBHostPassthroughDeviceConfiguration.
 var _ IVZIOUSBHostPassthroughDeviceConfiguration = VZIOUSBHostPassthroughDeviceConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZIOUSBHostPassthroughDeviceConfiguration] class.
 //
 // # Methods
@@ -99,18 +112,24 @@ type IVZIOUSBHostPassthroughDeviceConfiguration interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) Init() VZIOUSBHostPassthroughDeviceConfiguration {
 	rv := objc.SendIfResponds[VZIOUSBHostPassthroughDeviceConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) Autorelease() VZIOUSBHostPassthroughDeviceConfiguration {
 	rv := objc.SendIfResponds[VZIOUSBHostPassthroughDeviceConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZIOUSBHostPassthroughDeviceConfiguration creates a new VZIOUSBHostPassthroughDeviceConfiguration instance.
 func NewVZIOUSBHostPassthroughDeviceConfiguration() VZIOUSBHostPassthroughDeviceConfiguration {
 	class := getVZIOUSBHostPassthroughDeviceConfigurationClass()
@@ -118,6 +137,7 @@ func NewVZIOUSBHostPassthroughDeviceConfiguration() VZIOUSBHostPassthroughDevice
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZIOUSBHostPassthroughDeviceConfigurationWithServiceError(service uint32) (VZIOUSBHostPassthroughDeviceConfiguration, error) {
 	var errorPtr objc.ID
 	instance := getVZIOUSBHostPassthroughDeviceConfigurationClass().Alloc()
@@ -132,14 +152,19 @@ func NewVZIOUSBHostPassthroughDeviceConfigurationWithServiceError(service uint32
 	return VZIOUSBHostPassthroughDeviceConfigurationFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) IsDuplicateConfiguration(configuration objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isDuplicateConfiguration:"), configuration)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) MakeUSBDeviceWithVirtualMachine(machine objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makeUSBDeviceWithVirtualMachine:"), machine)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) InitWithServiceError(service uint32) (VZIOUSBHostPassthroughDeviceConfiguration, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithService:error:"), service, unsafe.Pointer(&errorPtr))
@@ -151,6 +176,7 @@ func (v VZIOUSBHostPassthroughDeviceConfiguration) InitWithServiceError(service 
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_VZIOUSBHostPassthroughDeviceConfigurationClass VZIOUSBHostPassthroughDeviceConfigurationClass) FromLocationIDError(id uint32) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_VZIOUSBHostPassthroughDeviceConfigurationClass.class), objc.Sel("fromLocationID:error:"), id, unsafe.Pointer(&errorPtr))
@@ -162,30 +188,43 @@ func (_VZIOUSBHostPassthroughDeviceConfigurationClass VZIOUSBHostPassthroughDevi
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) Signature() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("signature"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) Uuid() foundation.NSUUID {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("uuid"))
 	return foundation.NSUUIDFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZIOUSBHostPassthroughDeviceConfiguration) SetUuid(value foundation.NSUUID) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setUuid:"), value)
 }

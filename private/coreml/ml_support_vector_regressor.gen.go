@@ -24,26 +24,35 @@ func getMLSupportVectorRegressorClass() MLSupportVectorRegressorClass {
 	return _MLSupportVectorRegressorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLSupportVectorRegressorClass returns the class object for MLSupportVectorRegressor.
 func GetMLSupportVectorRegressorClass() MLSupportVectorRegressorClass {
 	return getMLSupportVectorRegressorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSupportVectorRegressorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLSupportVectorRegressorClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLSupportVectorRegressorClass) Alloc() MLSupportVectorRegressor {
 	rv := objc.SendIfResponds[MLSupportVectorRegressor](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLSupportVectorRegressor.Engine]
@@ -54,6 +63,8 @@ type MLSupportVectorRegressor struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLSupportVectorRegressorFromID constructs a [MLSupportVectorRegressor] from an objc.ID.
 func MLSupportVectorRegressorFromID(id objc.ID) MLSupportVectorRegressor {
 	return MLSupportVectorRegressor{objectivec.Object{ID: id}}
@@ -62,6 +73,8 @@ func MLSupportVectorRegressorFromID(id objc.ID) MLSupportVectorRegressor {
 // Ensure MLSupportVectorRegressor implements IMLSupportVectorRegressor.
 var _ IMLSupportVectorRegressor = MLSupportVectorRegressor{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLSupportVectorRegressor] class.
 //
 // # Methods
@@ -81,18 +94,24 @@ type IMLSupportVectorRegressor interface {
 	InitWithEngineDescriptionConfigurationError(engine objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject) (MLSupportVectorRegressor, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLSupportVectorRegressor) Init() MLSupportVectorRegressor {
 	rv := objc.SendIfResponds[MLSupportVectorRegressor](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLSupportVectorRegressor) Autorelease() MLSupportVectorRegressor {
 	rv := objc.SendIfResponds[MLSupportVectorRegressor](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLSupportVectorRegressor creates a new MLSupportVectorRegressor instance.
 func NewMLSupportVectorRegressor() MLSupportVectorRegressor {
 	class := getMLSupportVectorRegressorClass()
@@ -100,6 +119,7 @@ func NewMLSupportVectorRegressor() MLSupportVectorRegressor {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLSupportVectorRegressorWithEngineDescriptionConfigurationError(engine objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject) (MLSupportVectorRegressor, error) {
 	var errorPtr objc.ID
 	instance := getMLSupportVectorRegressorClass().Alloc()
@@ -114,6 +134,7 @@ func NewMLSupportVectorRegressorWithEngineDescriptionConfigurationError(engine o
 	return MLSupportVectorRegressorFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSupportVectorRegressor) RegressOptionsError(regress objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("regress:options:error:"), regress, options, unsafe.Pointer(&errorPtr))
@@ -124,6 +145,8 @@ func (m MLSupportVectorRegressor) RegressOptionsError(regress objectivec.IObject
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSupportVectorRegressor) InitWithEngineDescriptionConfigurationError(engine objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject) (MLSupportVectorRegressor, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithEngine:description:configuration:error:"), engine, description, configuration, unsafe.Pointer(&errorPtr))
@@ -135,10 +158,13 @@ func (m MLSupportVectorRegressor) InitWithEngineDescriptionConfigurationError(en
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSupportVectorRegressor) Engine() IMLSVREngine {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("engine"))
 	return MLSVREngineFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSupportVectorRegressor) SetEngine(value IMLSVREngine) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEngine:"), value)
 }

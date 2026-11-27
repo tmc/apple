@@ -3,45 +3,20 @@
 package avfaudio
 
 import (
-	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
 )
 
-// The class instance for the [AVAudioIONode] class.
-var (
-	_AVAudioIONodeClass     AVAudioIONodeClass
-	_AVAudioIONodeClassOnce sync.Once
-)
-
-func getAVAudioIONodeClass() AVAudioIONodeClass {
-	_AVAudioIONodeClassOnce.Do(func() {
-		_AVAudioIONodeClass = AVAudioIONodeClass{class: objc.GetClass("AVAudioIONode")}
-	})
-	return _AVAudioIONodeClass
-}
-
-// GetAVAudioIONodeClass returns the class object for AVAudioIONode.
-func GetAVAudioIONodeClass() AVAudioIONodeClass {
-	return getAVAudioIONodeClass()
-}
-
-type AVAudioIONodeClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (ac AVAudioIONodeClass) Class() objc.Class {
-	return ac.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioIONodeClass) Alloc() AVAudioIONode {
-	rv := objc.SendIfResponds[AVAudioIONode](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioIONode extends [publicapi.AVAudioIONode] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioIONode{AVAudioIONode: x}
+//
 // # Methods
 //
 //   - [AVAudioIONode.EnableManualRenderingModeIsInput]
@@ -49,95 +24,38 @@ func (ac AVAudioIONodeClass) Alloc() AVAudioIONode {
 //   - [AVAudioIONode.IsInManualRenderingMode]
 //   - [AVAudioIONode.ManualRenderingMode]
 //   - [AVAudioIONode.InitWithIOUnitIsInput]
-//   - [AVAudioIONode.VoiceProcessingEnabled]
 type AVAudioIONode struct {
-	AVAudioNode
+	publicapi.AVAudioIONode
 }
 
-// AVAudioIONodeFromID constructs a [AVAudioIONode] from an objc.ID.
-func AVAudioIONodeFromID(id objc.ID) AVAudioIONode {
-	return AVAudioIONode{AVAudioNode: AVAudioNodeFromID(id)}
-}
+var _ publicapi.IAVAudioIONode = AVAudioIONode{}
 
-// Ensure AVAudioIONode implements IAVAudioIONode.
-var _ IAVAudioIONode = AVAudioIONode{}
-
-// An interface definition for the [AVAudioIONode] class.
-//
-// # Methods
-//
-//   - [IAVAudioIONode.EnableManualRenderingModeIsInput]
-//   - [IAVAudioIONode.EnableRealtimeRenderingModeWithIOUnitIsInputForceIOUnitReset]
-//   - [IAVAudioIONode.IsInManualRenderingMode]
-//   - [IAVAudioIONode.ManualRenderingMode]
-//   - [IAVAudioIONode.InitWithIOUnitIsInput]
-//   - [IAVAudioIONode.VoiceProcessingEnabled]
-type IAVAudioIONode interface {
-	IAVAudioNode
-
-	// Topic: Methods
-
-	EnableManualRenderingModeIsInput(mode int64, input bool) bool
-	EnableRealtimeRenderingModeWithIOUnitIsInputForceIOUnitReset(iOUnit unsafe.Pointer, input bool, reset bool) bool
-	IsInManualRenderingMode() bool
-	ManualRenderingMode() int64
-	InitWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioIONode
-	VoiceProcessingEnabled() bool
-}
-
-// Init initializes the instance.
-func (a AVAudioIONode) Init() AVAudioIONode {
-	rv := objc.SendIfResponds[AVAudioIONode](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioIONode) Autorelease() AVAudioIONode {
-	rv := objc.SendIfResponds[AVAudioIONode](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioIONode creates a new AVAudioIONode instance.
-func NewAVAudioIONode() AVAudioIONode {
-	class := getAVAudioIONodeClass()
-	rv := objc.SendIfResponds[AVAudioIONode](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVAudioIONodeWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioIONode {
-	instance := getAVAudioIONodeClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOUnit:isInput:"), iOUnit, input)
-	return AVAudioIONodeFromID(rv)
-}
-
-func NewAVAudioIONodeWithImpl(impl unsafe.Pointer) AVAudioIONode {
-	instance := getAVAudioIONodeClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
-	return AVAudioIONodeFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioIONode) EnableManualRenderingModeIsInput(mode int64, input bool) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enableManualRenderingMode:isInput:"), mode, input)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioIONode) EnableRealtimeRenderingModeWithIOUnitIsInputForceIOUnitReset(iOUnit unsafe.Pointer, input bool, reset bool) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enableRealtimeRenderingModeWithIOUnit:isInput:forceIOUnitReset:"), iOUnit, input, reset)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioIONode) IsInManualRenderingMode() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isInManualRenderingMode"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioIONode) ManualRenderingMode() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("manualRenderingMode"))
 	return rv
 }
-func (a AVAudioIONode) InitWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) AVAudioIONode {
-	rv := objc.SendIfResponds[AVAudioIONode](a.ID, objc.Sel("initWithIOUnit:isInput:"), iOUnit, input)
-	return rv
-}
 
-func (a AVAudioIONode) VoiceProcessingEnabled() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("voiceProcessingEnabled"))
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioIONode) InitWithIOUnitIsInput(iOUnit unsafe.Pointer, input bool) publicapi.AVAudioIONode {
+	rv := objc.SendIfResponds[publicapi.AVAudioIONode](a.ID, objc.Sel("initWithIOUnit:isInput:"), iOUnit, input)
 	return rv
 }

@@ -329,7 +329,7 @@ func (p *Plan) walkBlock(block coreml.MLModelStructureProgramBlock, ops []Operat
 		}
 
 		// Read private fields via private/coreml bindings.
-		privOp := privatecoreml.MLModelStructureProgramOperationFromID(op.GetID())
+		privOp := privatecoreml.MLModelStructureProgramOperation{MLModelStructureProgramOperation: op}
 
 		// MilId: NSNumber -> int64
 		if milNum := privOp.MilId(); milNum.GetID() != 0 {

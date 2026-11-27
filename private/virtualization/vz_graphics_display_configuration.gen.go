@@ -3,105 +3,42 @@
 package virtualization
 
 import (
-	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZGraphicsDisplayConfiguration] class.
-var (
-	_VZGraphicsDisplayConfigurationClass     VZGraphicsDisplayConfigurationClass
-	_VZGraphicsDisplayConfigurationClassOnce sync.Once
-)
-
-func getVZGraphicsDisplayConfigurationClass() VZGraphicsDisplayConfigurationClass {
-	_VZGraphicsDisplayConfigurationClassOnce.Do(func() {
-		_VZGraphicsDisplayConfigurationClass = VZGraphicsDisplayConfigurationClass{class: objc.GetClass("VZGraphicsDisplayConfiguration")}
-	})
-	return _VZGraphicsDisplayConfigurationClass
-}
-
-// GetVZGraphicsDisplayConfigurationClass returns the class object for VZGraphicsDisplayConfiguration.
-func GetVZGraphicsDisplayConfigurationClass() VZGraphicsDisplayConfigurationClass {
-	return getVZGraphicsDisplayConfigurationClass()
-}
-
-type VZGraphicsDisplayConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZGraphicsDisplayConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZGraphicsDisplayConfigurationClass) Alloc() VZGraphicsDisplayConfiguration {
-	rv := objc.SendIfResponds[VZGraphicsDisplayConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZGraphicsDisplayConfiguration extends [publicapi.VZGraphicsDisplayConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZGraphicsDisplayConfiguration{VZGraphicsDisplayConfiguration: x}
+//
 // # Methods
 //
 //   - [VZGraphicsDisplayConfiguration._init]
 //   - [VZGraphicsDisplayConfiguration._initWithConfiguration]
+//   - [VZGraphicsDisplayConfiguration.InitWithConfiguration]
+//   - [VZGraphicsDisplayConfiguration.CanInitWithConfiguration]
 //   - [VZGraphicsDisplayConfiguration._setUUID]
+//   - [VZGraphicsDisplayConfiguration.SetUUID]
+//   - [VZGraphicsDisplayConfiguration.CanSetUUID]
 //   - [VZGraphicsDisplayConfiguration._uuid]
+//   - [VZGraphicsDisplayConfiguration.CanUuid]
+//   - [VZGraphicsDisplayConfiguration.Uuid]
 //   - [VZGraphicsDisplayConfiguration.Set_uuid]
+//   - [VZGraphicsDisplayConfiguration.CanSetUuid]
+//   - [VZGraphicsDisplayConfiguration.SetUuid]
 type VZGraphicsDisplayConfiguration struct {
-	objectivec.Object
+	publicapi.VZGraphicsDisplayConfiguration
 }
 
-// VZGraphicsDisplayConfigurationFromID constructs a [VZGraphicsDisplayConfiguration] from an objc.ID.
-func VZGraphicsDisplayConfigurationFromID(id objc.ID) VZGraphicsDisplayConfiguration {
-	return VZGraphicsDisplayConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZGraphicsDisplayConfiguration implements IVZGraphicsDisplayConfiguration.
-var _ IVZGraphicsDisplayConfiguration = VZGraphicsDisplayConfiguration{}
-
-// An interface definition for the [VZGraphicsDisplayConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZGraphicsDisplayConfiguration._init]
-//   - [IVZGraphicsDisplayConfiguration._initWithConfiguration]
-//   - [IVZGraphicsDisplayConfiguration._setUUID]
-//   - [IVZGraphicsDisplayConfiguration._uuid]
-//   - [IVZGraphicsDisplayConfiguration.Set_uuid]
-type IVZGraphicsDisplayConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-	_initWithConfiguration(configuration unsafe.Pointer) objectivec.IObject
-	_setUUID(uuid objectivec.IObject)
-	_uuid() foundation.NSUUID
-	Set_uuid(value foundation.NSUUID)
-}
-
-// Init initializes the instance.
-func (v VZGraphicsDisplayConfiguration) Init() VZGraphicsDisplayConfiguration {
-	rv := objc.SendIfResponds[VZGraphicsDisplayConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZGraphicsDisplayConfiguration) Autorelease() VZGraphicsDisplayConfiguration {
-	rv := objc.SendIfResponds[VZGraphicsDisplayConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZGraphicsDisplayConfiguration creates a new VZGraphicsDisplayConfiguration instance.
-func NewVZGraphicsDisplayConfiguration() VZGraphicsDisplayConfiguration {
-	class := getVZGraphicsDisplayConfigurationClass()
-	rv := objc.SendIfResponds[VZGraphicsDisplayConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZGraphicsDisplayConfiguration = VZGraphicsDisplayConfiguration{}
 
 func (v VZGraphicsDisplayConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
@@ -112,6 +49,8 @@ func (v VZGraphicsDisplayConfiguration) _initWithConfiguration(configuration uns
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithConfiguration is an exported wrapper for the private method _initWithConfiguration.
 func (v VZGraphicsDisplayConfiguration) InitWithConfiguration(configuration unsafe.Pointer) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithConfiguration:")) {
@@ -121,14 +60,18 @@ func (v VZGraphicsDisplayConfiguration) InitWithConfiguration(configuration unsa
 	return v._initWithConfiguration(configuration), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithConfiguration reports whether the receiver responds to the private selector _initWithConfiguration:.
 func (v VZGraphicsDisplayConfiguration) CanInitWithConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithConfiguration:"))
 }
 func (v VZGraphicsDisplayConfiguration) _setUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setUUID:"), uuid)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setUUID:"), uuid)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetUUID is an exported wrapper for the private method _setUUID.
 func (v VZGraphicsDisplayConfiguration) SetUUID(uuid objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setUUID:")) {
@@ -139,6 +82,8 @@ func (v VZGraphicsDisplayConfiguration) SetUUID(uuid objectivec.IObject) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetUUID reports whether the receiver responds to the private selector _setUUID:.
 func (v VZGraphicsDisplayConfiguration) CanSetUUID() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setUUID:"))
@@ -149,11 +94,15 @@ func (v VZGraphicsDisplayConfiguration) _uuid() foundation.NSUUID {
 	return foundation.NSUUIDFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanUuid reports whether the receiver responds to the private selector _uuid.
 func (v VZGraphicsDisplayConfiguration) CanUuid() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_uuid"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Uuid is an exported wrapper for the private property _uuid.
 func (v VZGraphicsDisplayConfiguration) Uuid() (foundation.NSUUID, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_uuid")) {
@@ -161,6 +110,26 @@ func (v VZGraphicsDisplayConfiguration) Uuid() (foundation.NSUUID, error) {
 	}
 	return v._uuid(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGraphicsDisplayConfiguration) Set_uuid(value foundation.NSUUID) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_uuid:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setUUID:"), value)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanSetUuid reports whether the receiver responds to the private selector _setUUID:.
+func (v VZGraphicsDisplayConfiguration) CanSetUuid() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setUUID:"))
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SetUuid is an exported wrapper for the private property setter Set_uuid.
+func (v VZGraphicsDisplayConfiguration) SetUuid(value foundation.NSUUID) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setUUID:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setUUID:"}
+	}
+	v.Set_uuid(value)
+	return nil
 }

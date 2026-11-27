@@ -22,30 +22,40 @@ func getCoreMLComputeStreamsClass() CoreMLComputeStreamsClass {
 	return _CoreMLComputeStreamsClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetCoreMLComputeStreamsClass returns the class object for CoreML.ComputeStreams.
 func GetCoreMLComputeStreamsClass() CoreMLComputeStreamsClass {
 	return getCoreMLComputeStreamsClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLComputeStreamsClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (cc CoreMLComputeStreamsClass) Class() objc.Class {
 	return cc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (cc CoreMLComputeStreamsClass) Alloc() CoreMLComputeStreams {
 	rv := objc.SendIfResponds[CoreMLComputeStreams](objc.ID(cc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLComputeStreams struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLComputeStreamsFromID constructs a [CoreMLComputeStreams] from an objc.ID.
 func CoreMLComputeStreamsFromID(id objc.ID) CoreMLComputeStreams {
 	return CoreMLComputeStreams{objectivec.Object{ID: id}}
@@ -54,23 +64,31 @@ func CoreMLComputeStreamsFromID(id objc.ID) CoreMLComputeStreams {
 // Ensure CoreMLComputeStreams implements ICoreMLComputeStreams.
 var _ ICoreMLComputeStreams = CoreMLComputeStreams{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [CoreMLComputeStreams] class.
 type ICoreMLComputeStreams interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (c CoreMLComputeStreams) Init() CoreMLComputeStreams {
 	rv := objc.SendIfResponds[CoreMLComputeStreams](c.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLComputeStreams) Autorelease() CoreMLComputeStreams {
 	rv := objc.SendIfResponds[CoreMLComputeStreams](c.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewCoreMLComputeStreams creates a new CoreMLComputeStreams instance.
 func NewCoreMLComputeStreams() CoreMLComputeStreams {
 	class := getCoreMLComputeStreamsClass()

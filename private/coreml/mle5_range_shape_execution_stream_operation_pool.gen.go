@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,35 @@ func getMLE5RangeShapeExecutionStreamOperationPoolClass() MLE5RangeShapeExecutio
 	return _MLE5RangeShapeExecutionStreamOperationPoolClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLE5RangeShapeExecutionStreamOperationPoolClass returns the class object for MLE5RangeShapeExecutionStreamOperationPool.
 func GetMLE5RangeShapeExecutionStreamOperationPoolClass() MLE5RangeShapeExecutionStreamOperationPoolClass {
 	return getMLE5RangeShapeExecutionStreamOperationPoolClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLE5RangeShapeExecutionStreamOperationPoolClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLE5RangeShapeExecutionStreamOperationPoolClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLE5RangeShapeExecutionStreamOperationPoolClass) Alloc() MLE5RangeShapeExecutionStreamOperationPool {
 	rv := objc.SendIfResponds[MLE5RangeShapeExecutionStreamOperationPool](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLE5RangeShapeExecutionStreamOperationPool._makeAndPreloadOperationForFunctionError]
@@ -72,6 +82,8 @@ type MLE5RangeShapeExecutionStreamOperationPool struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLE5RangeShapeExecutionStreamOperationPoolFromID constructs a [MLE5RangeShapeExecutionStreamOperationPool] from an objc.ID.
 func MLE5RangeShapeExecutionStreamOperationPoolFromID(id objc.ID) MLE5RangeShapeExecutionStreamOperationPool {
 	return MLE5RangeShapeExecutionStreamOperationPool{objectivec.Object{ID: id}}
@@ -80,6 +92,8 @@ func MLE5RangeShapeExecutionStreamOperationPoolFromID(id objc.ID) MLE5RangeShape
 // Ensure MLE5RangeShapeExecutionStreamOperationPool implements IMLE5RangeShapeExecutionStreamOperationPool.
 var _ IMLE5RangeShapeExecutionStreamOperationPool = MLE5RangeShapeExecutionStreamOperationPool{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLE5RangeShapeExecutionStreamOperationPool] class.
 //
 // # Methods
@@ -114,11 +128,11 @@ type IMLE5RangeShapeExecutionStreamOperationPool interface {
 	_putBack(back objectivec.IObject)
 	_takeOutAnyOperation() objectivec.IObject
 	CompilerVersionInfo() IMLVersionInfo
-	Configuration() IMLModelConfiguration
+	Configuration() publicapi.IMLModelConfiguration
 	DefaultShapePool() foundation.INSSet
 	MilDefaultShapeFunctionName() string
 	MilFunctionName() string
-	ModelDescription() IMLModelDescription
+	ModelDescription() publicapi.IMLModelDescription
 	ModelSignpostId() uint64
 	PrepareWithInitialPoolSizeError(size int64) (bool, error)
 	ProgramLibrary() IMLE5ProgramLibrary
@@ -133,18 +147,24 @@ type IMLE5RangeShapeExecutionStreamOperationPool interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLE5RangeShapeExecutionStreamOperationPool) Init() MLE5RangeShapeExecutionStreamOperationPool {
 	rv := objc.SendIfResponds[MLE5RangeShapeExecutionStreamOperationPool](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLE5RangeShapeExecutionStreamOperationPool) Autorelease() MLE5RangeShapeExecutionStreamOperationPool {
 	rv := objc.SendIfResponds[MLE5RangeShapeExecutionStreamOperationPool](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLE5RangeShapeExecutionStreamOperationPool creates a new MLE5RangeShapeExecutionStreamOperationPool instance.
 func NewMLE5RangeShapeExecutionStreamOperationPool() MLE5RangeShapeExecutionStreamOperationPool {
 	class := getMLE5RangeShapeExecutionStreamOperationPoolClass()
@@ -152,6 +172,7 @@ func NewMLE5RangeShapeExecutionStreamOperationPool() MLE5RangeShapeExecutionStre
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5RangeShapeExecutionStreamOperationPoolWithProgramLibraryFunctionNameModelDescriptionConfigurationModelSignpostIdCompilerVersionInfo(library objectivec.IObject, name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, id uint64, info objectivec.IObject) MLE5RangeShapeExecutionStreamOperationPool {
 	instance := getMLE5RangeShapeExecutionStreamOperationPoolClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgramLibrary:functionName:modelDescription:configuration:modelSignpostId:compilerVersionInfo:"), library, name, description, configuration, id, info)
@@ -169,6 +190,8 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) _makeAndPreloadOperationForF
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MakeAndPreloadOperationForFunctionError is an exported wrapper for the private method _makeAndPreloadOperationForFunctionError.
 func (m MLE5RangeShapeExecutionStreamOperationPool) MakeAndPreloadOperationForFunctionError(function objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_makeAndPreloadOperationForFunction:error:")) {
@@ -178,6 +201,8 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) MakeAndPreloadOperationForFu
 	return m._makeAndPreloadOperationForFunctionError(function)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMakeAndPreloadOperationForFunctionError reports whether the receiver responds to the private selector _makeAndPreloadOperationForFunction:error:.
 func (m MLE5RangeShapeExecutionStreamOperationPool) CanMakeAndPreloadOperationForFunctionError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_makeAndPreloadOperationForFunction:error:"))
@@ -190,6 +215,8 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) _takeOutAnyOperation() objec
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // TakeOutAnyOperation is an exported wrapper for the private method _takeOutAnyOperation.
 func (m MLE5RangeShapeExecutionStreamOperationPool) TakeOutAnyOperation() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_takeOutAnyOperation")) {
@@ -199,10 +226,14 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) TakeOutAnyOperation() (objec
 	return m._takeOutAnyOperation(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanTakeOutAnyOperation reports whether the receiver responds to the private selector _takeOutAnyOperation.
 func (m MLE5RangeShapeExecutionStreamOperationPool) CanTakeOutAnyOperation() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_takeOutAnyOperation"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) PrepareWithInitialPoolSizeError(size int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("prepareWithInitialPoolSize:error:"), size, unsafe.Pointer(&errorPtr))
@@ -216,9 +247,13 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) PrepareWithInitialPoolSizeEr
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) PutBack(back objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("putBack:"), back)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) TakeOutOperationForFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("takeOutOperationForFeatures:error:"), features, unsafe.Pointer(&errorPtr))
@@ -229,63 +264,92 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) TakeOutOperationForFeaturesE
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) InitWithProgramLibraryFunctionNameModelDescriptionConfigurationModelSignpostIdCompilerVersionInfo(library objectivec.IObject, name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, id uint64, info objectivec.IObject) MLE5RangeShapeExecutionStreamOperationPool {
 	rv := objc.SendIfResponds[MLE5RangeShapeExecutionStreamOperationPool](m.ID, objc.Sel("initWithProgramLibrary:functionName:modelDescription:configuration:modelSignpostId:compilerVersionInfo:"), library, name, description, configuration, id, info)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) CompilerVersionInfo() IMLVersionInfo {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compilerVersionInfo"))
 	return MLVersionInfoFromID(objc.ID(rv))
 }
-func (m MLE5RangeShapeExecutionStreamOperationPool) Configuration() IMLModelConfiguration {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLE5RangeShapeExecutionStreamOperationPool) Configuration() publicapi.IMLModelConfiguration {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("configuration"))
-	return MLModelConfigurationFromID(objc.ID(rv))
+	return publicapi.MLModelConfigurationFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) DefaultShapePool() foundation.INSSet {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("defaultShapePool"))
 	return foundation.NSSetFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) MilDefaultShapeFunctionName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("milDefaultShapeFunctionName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) MilFunctionName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("milFunctionName"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (m MLE5RangeShapeExecutionStreamOperationPool) ModelDescription() IMLModelDescription {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLE5RangeShapeExecutionStreamOperationPool) ModelDescription() publicapi.IMLModelDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescription"))
-	return MLModelDescriptionFromID(objc.ID(rv))
+	return publicapi.MLModelDescriptionFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) ModelSignpostId() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("modelSignpostId"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) ProgramLibrary() IMLE5ProgramLibrary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("programLibrary"))
 	return MLE5ProgramLibraryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) SerialQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("serialQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) ShapeHashToPoolMap() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("shapeHashToPoolMap"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5RangeShapeExecutionStreamOperationPool) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

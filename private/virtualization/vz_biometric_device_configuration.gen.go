@@ -23,26 +23,35 @@ func getVZBiometricDeviceConfigurationClass() VZBiometricDeviceConfigurationClas
 	return _VZBiometricDeviceConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZBiometricDeviceConfigurationClass returns the class object for _VZBiometricDeviceConfiguration.
 func GetVZBiometricDeviceConfigurationClass() VZBiometricDeviceConfigurationClass {
 	return getVZBiometricDeviceConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZBiometricDeviceConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZBiometricDeviceConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZBiometricDeviceConfigurationClass) Alloc() VZBiometricDeviceConfiguration {
 	rv := objc.SendIfResponds[VZBiometricDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZBiometricDeviceConfiguration._init]
@@ -54,6 +63,8 @@ type VZBiometricDeviceConfiguration struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZBiometricDeviceConfigurationFromID constructs a [VZBiometricDeviceConfiguration] from an objc.ID.
 func VZBiometricDeviceConfigurationFromID(id objc.ID) VZBiometricDeviceConfiguration {
 	return VZBiometricDeviceConfiguration{objectivec.Object{ID: id}}
@@ -62,6 +73,8 @@ func VZBiometricDeviceConfigurationFromID(id objc.ID) VZBiometricDeviceConfigura
 // Ensure VZBiometricDeviceConfiguration implements IVZBiometricDeviceConfiguration.
 var _ IVZBiometricDeviceConfiguration = VZBiometricDeviceConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZBiometricDeviceConfiguration] class.
 //
 // # Methods
@@ -83,18 +96,24 @@ type IVZBiometricDeviceConfiguration interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZBiometricDeviceConfiguration) Init() VZBiometricDeviceConfiguration {
 	rv := objc.SendIfResponds[VZBiometricDeviceConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZBiometricDeviceConfiguration) Autorelease() VZBiometricDeviceConfiguration {
 	rv := objc.SendIfResponds[VZBiometricDeviceConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZBiometricDeviceConfiguration creates a new VZBiometricDeviceConfiguration instance.
 func NewVZBiometricDeviceConfiguration() VZBiometricDeviceConfiguration {
 	class := getVZBiometricDeviceConfigurationClass()
@@ -107,18 +126,25 @@ func (v VZBiometricDeviceConfiguration) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBiometricDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBiometricDeviceConfiguration) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBiometricDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBiometricDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

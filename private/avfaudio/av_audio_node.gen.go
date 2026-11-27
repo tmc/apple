@@ -3,54 +3,28 @@
 package avfaudio
 
 import (
-	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [AVAudioNode] class.
-var (
-	_AVAudioNodeClass     AVAudioNodeClass
-	_AVAudioNodeClassOnce sync.Once
-)
-
-func getAVAudioNodeClass() AVAudioNodeClass {
-	_AVAudioNodeClassOnce.Do(func() {
-		_AVAudioNodeClass = AVAudioNodeClass{class: objc.GetClass("AVAudioNode")}
-	})
-	return _AVAudioNodeClass
-}
-
-// GetAVAudioNodeClass returns the class object for AVAudioNode.
-func GetAVAudioNodeClass() AVAudioNodeClass {
-	return getAVAudioNodeClass()
-}
-
-type AVAudioNodeClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (ac AVAudioNodeClass) Class() objc.Class {
-	return ac.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioNodeClass) Alloc() AVAudioNode {
-	rv := objc.SendIfResponds[AVAudioNode](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioNode extends [publicapi.AVAudioNode] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioNode{AVAudioNode: x}
+//
 // # Methods
 //
 //   - [AVAudioNode.Clock]
 //   - [AVAudioNode.DestinationForMixerBus]
 //   - [AVAudioNode.DidAttachToEngine]
 //   - [AVAudioNode.DidDetachFromEngineError]
-//   - [AVAudioNode.Impl]
 //   - [AVAudioNode.Obstruction]
 //   - [AVAudioNode.Occlusion]
 //   - [AVAudioNode.Pan]
@@ -75,123 +49,31 @@ func (ac AVAudioNodeClass) Alloc() AVAudioNode {
 //   - [AVAudioNode.SourceMode]
 //   - [AVAudioNode.Volume]
 //   - [AVAudioNode.InitWithImpl]
+//   - [AVAudioNode.Impl]
 type AVAudioNode struct {
-	objectivec.Object
+	publicapi.AVAudioNode
 }
 
-// AVAudioNodeFromID constructs a [AVAudioNode] from an objc.ID.
-func AVAudioNodeFromID(id objc.ID) AVAudioNode {
-	return AVAudioNode{objectivec.Object{ID: id}}
-}
+var _ publicapi.IAVAudioNode = AVAudioNode{}
 
-// Ensure AVAudioNode implements IAVAudioNode.
-var _ IAVAudioNode = AVAudioNode{}
-
-// An interface definition for the [AVAudioNode] class.
-//
-// # Methods
-//
-//   - [IAVAudioNode.Clock]
-//   - [IAVAudioNode.DestinationForMixerBus]
-//   - [IAVAudioNode.DidAttachToEngine]
-//   - [IAVAudioNode.DidDetachFromEngineError]
-//   - [IAVAudioNode.Impl]
-//   - [IAVAudioNode.Obstruction]
-//   - [IAVAudioNode.Occlusion]
-//   - [IAVAudioNode.Pan]
-//   - [IAVAudioNode.PointSourceInHeadMode]
-//   - [IAVAudioNode.Rate]
-//   - [IAVAudioNode.RenderingAlgorithm]
-//   - [IAVAudioNode.ResetImpl]
-//   - [IAVAudioNode.ReverbBlend]
-//   - [IAVAudioNode.SetInputFormatForBus]
-//   - [IAVAudioNode.SetNumberOfInputs]
-//   - [IAVAudioNode.SetNumberOfOutputs]
-//   - [IAVAudioNode.SetObstruction]
-//   - [IAVAudioNode.SetOcclusion]
-//   - [IAVAudioNode.SetOutputFormatForBus]
-//   - [IAVAudioNode.SetPan]
-//   - [IAVAudioNode.SetPointSourceInHeadMode]
-//   - [IAVAudioNode.SetRate]
-//   - [IAVAudioNode.SetRenderingAlgorithm]
-//   - [IAVAudioNode.SetReverbBlend]
-//   - [IAVAudioNode.SetSourceMode]
-//   - [IAVAudioNode.SetVolume]
-//   - [IAVAudioNode.SourceMode]
-//   - [IAVAudioNode.Volume]
-//   - [IAVAudioNode.InitWithImpl]
-type IAVAudioNode interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	Clock() objectivec.IObject
-	DestinationForMixerBus(mixer objectivec.IObject, bus uint64) objectivec.IObject
-	DidAttachToEngine(engine objectivec.IObject)
-	DidDetachFromEngineError(engine objectivec.IObject) error
-	Impl() unsafe.Pointer
-	Obstruction() float32
-	Occlusion() float32
-	Pan() float32
-	PointSourceInHeadMode() int64
-	Rate() float32
-	RenderingAlgorithm() int64
-	ResetImpl(impl unsafe.Pointer) bool
-	ReverbBlend() float32
-	SetInputFormatForBus(format objectivec.IObject, bus uint64) bool
-	SetNumberOfInputs(inputs uint32)
-	SetNumberOfOutputs(outputs uint32)
-	SetObstruction(obstruction float32)
-	SetOcclusion(occlusion float32)
-	SetOutputFormatForBus(format objectivec.IObject, bus uint64) bool
-	SetPan(pan float32)
-	SetPointSourceInHeadMode(mode int64)
-	SetRate(rate float32)
-	SetRenderingAlgorithm(algorithm int64)
-	SetReverbBlend(blend float32)
-	SetSourceMode(mode int64)
-	SetVolume(volume float32)
-	SourceMode() int64
-	Volume() float32
-	InitWithImpl(impl unsafe.Pointer) AVAudioNode
-}
-
-// Init initializes the instance.
-func (a AVAudioNode) Init() AVAudioNode {
-	rv := objc.SendIfResponds[AVAudioNode](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioNode) Autorelease() AVAudioNode {
-	rv := objc.SendIfResponds[AVAudioNode](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioNode creates a new AVAudioNode instance.
-func NewAVAudioNode() AVAudioNode {
-	class := getAVAudioNodeClass()
-	rv := objc.SendIfResponds[AVAudioNode](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVAudioNodeWithImpl(impl unsafe.Pointer) AVAudioNode {
-	instance := getAVAudioNodeClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
-	return AVAudioNodeFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) Clock() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("clock"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) DestinationForMixerBus(mixer objectivec.IObject, bus uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("destinationForMixer:bus:"), mixer, bus)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) DidAttachToEngine(engine objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("didAttachToEngine:"), engine)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("didAttachToEngine:"), engine)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) DidDetachFromEngineError(engine objectivec.IObject) error {
 	var errorPtr objc.ID
 	objc.Send[struct{}](a.ID, objc.Sel("didDetachFromEngine:error:"), engine, unsafe.Pointer(&errorPtr))
@@ -202,92 +84,141 @@ func (a AVAudioNode) DidDetachFromEngineError(engine objectivec.IObject) error {
 	return nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) Obstruction() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("obstruction"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) Occlusion() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("occlusion"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) Pan() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("pan"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) PointSourceInHeadMode() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("pointSourceInHeadMode"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) Rate() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("rate"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) RenderingAlgorithm() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("renderingAlgorithm"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) ResetImpl(impl unsafe.Pointer) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("resetImpl:"), impl)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) ReverbBlend() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("reverbBlend"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetInputFormatForBus(format objectivec.IObject, bus uint64) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setInputFormat:forBus:"), format, bus)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetNumberOfInputs(inputs uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setNumberOfInputs:"), inputs)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setNumberOfInputs:"), inputs)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetNumberOfOutputs(outputs uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setNumberOfOutputs:"), outputs)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setNumberOfOutputs:"), outputs)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetObstruction(obstruction float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setObstruction:"), obstruction)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setObstruction:"), obstruction)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetOcclusion(occlusion float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setOcclusion:"), occlusion)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setOcclusion:"), occlusion)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetOutputFormatForBus(format objectivec.IObject, bus uint64) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setOutputFormat:forBus:"), format, bus)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetPan(pan float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPan:"), pan)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPan:"), pan)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetPointSourceInHeadMode(mode int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPointSourceInHeadMode:"), mode)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPointSourceInHeadMode:"), mode)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetRate(rate float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setRate:"), rate)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRate:"), rate)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetRenderingAlgorithm(algorithm int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setRenderingAlgorithm:"), algorithm)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRenderingAlgorithm:"), algorithm)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetReverbBlend(blend float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setReverbBlend:"), blend)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setReverbBlend:"), blend)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetSourceMode(mode int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSourceMode:"), mode)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSourceMode:"), mode)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SetVolume(volume float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setVolume:"), volume)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVolume:"), volume)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) SourceMode() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("sourceMode"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) Volume() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("volume"))
 	return rv
 }
-func (a AVAudioNode) InitWithImpl(impl unsafe.Pointer) AVAudioNode {
-	rv := objc.SendIfResponds[AVAudioNode](a.ID, objc.Sel("initWithImpl:"), impl)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioNode) InitWithImpl(impl unsafe.Pointer) publicapi.AVAudioNode {
+	rv := objc.SendIfResponds[publicapi.AVAudioNode](a.ID, objc.Sel("initWithImpl:"), impl)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioNode) Impl() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("impl"))
 	return rv

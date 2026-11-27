@@ -25,30 +25,38 @@ func getVZMailboxDeviceConfigurationClass() VZMailboxDeviceConfigurationClass {
 	return _VZMailboxDeviceConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMailboxDeviceConfigurationClass returns the class object for _VZMailboxDeviceConfiguration.
 func GetVZMailboxDeviceConfigurationClass() VZMailboxDeviceConfigurationClass {
 	return getVZMailboxDeviceConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMailboxDeviceConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMailboxDeviceConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMailboxDeviceConfigurationClass) Alloc() VZMailboxDeviceConfiguration {
 	rv := objc.SendIfResponds[VZMailboxDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZMailboxDeviceConfiguration._init]
-//   - [VZMailboxDeviceConfiguration._mailboxDevice]
 //   - [VZMailboxDeviceConfiguration.Attachment]
 //   - [VZMailboxDeviceConfiguration.SetAttachment]
 //   - [VZMailboxDeviceConfiguration.ValidateWithError]
@@ -60,6 +68,8 @@ type VZMailboxDeviceConfiguration struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMailboxDeviceConfigurationFromID constructs a [VZMailboxDeviceConfiguration] from an objc.ID.
 func VZMailboxDeviceConfigurationFromID(id objc.ID) VZMailboxDeviceConfiguration {
 	return VZMailboxDeviceConfiguration{objectivec.Object{ID: id}}
@@ -68,12 +78,13 @@ func VZMailboxDeviceConfigurationFromID(id objc.ID) VZMailboxDeviceConfiguration
 // Ensure VZMailboxDeviceConfiguration implements IVZMailboxDeviceConfiguration.
 var _ IVZMailboxDeviceConfiguration = VZMailboxDeviceConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMailboxDeviceConfiguration] class.
 //
 // # Methods
 //
 //   - [IVZMailboxDeviceConfiguration._init]
-//   - [IVZMailboxDeviceConfiguration._mailboxDevice]
 //   - [IVZMailboxDeviceConfiguration.Attachment]
 //   - [IVZMailboxDeviceConfiguration.SetAttachment]
 //   - [IVZMailboxDeviceConfiguration.ValidateWithError]
@@ -87,7 +98,6 @@ type IVZMailboxDeviceConfiguration interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_mailboxDevice() unsafe.Pointer
 	Attachment() IVZMailboxDeviceAttachment
 	SetAttachment(value IVZMailboxDeviceAttachment)
 	ValidateWithError() (bool, error)
@@ -97,18 +107,24 @@ type IVZMailboxDeviceConfiguration interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMailboxDeviceConfiguration) Init() VZMailboxDeviceConfiguration {
 	rv := objc.SendIfResponds[VZMailboxDeviceConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMailboxDeviceConfiguration) Autorelease() VZMailboxDeviceConfiguration {
 	rv := objc.SendIfResponds[VZMailboxDeviceConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMailboxDeviceConfiguration creates a new VZMailboxDeviceConfiguration instance.
 func NewVZMailboxDeviceConfiguration() VZMailboxDeviceConfiguration {
 	class := getVZMailboxDeviceConfigurationClass()
@@ -120,6 +136,8 @@ func (v VZMailboxDeviceConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceConfiguration) ValidateWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("validateWithError:"), unsafe.Pointer(&errorPtr))
@@ -134,42 +152,36 @@ func (v VZMailboxDeviceConfiguration) ValidateWithError() (bool, error) {
 
 }
 
-func (v VZMailboxDeviceConfiguration) _mailboxDevice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_mailboxDevice"))
-	return rv
-}
-
-// CanMailboxDevice reports whether the receiver responds to the private selector _mailboxDevice.
-func (v VZMailboxDeviceConfiguration) CanMailboxDevice() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_mailboxDevice"))
-}
-
-// MailboxDevice is an exported wrapper for the private property _mailboxDevice.
-func (v VZMailboxDeviceConfiguration) MailboxDevice() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_mailboxDevice")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_mailboxDevice"}
-	}
-	return v._mailboxDevice(), nil
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceConfiguration) Attachment() IVZMailboxDeviceAttachment {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("attachment"))
 	return VZMailboxDeviceAttachmentFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceConfiguration) SetAttachment(value IVZMailboxDeviceAttachment) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAttachment:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceConfiguration) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceConfiguration) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

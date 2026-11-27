@@ -33,7 +33,7 @@ func NewSender(queue *vm.Queue, vm vz.VZVirtualMachine) *Sender {
 }
 
 func (s *Sender) privateVM() pvz.VZVirtualMachine {
-	return pvz.VZVirtualMachineFromID(s.vm.ID)
+	return pvz.VZVirtualMachine{VZVirtualMachine: vz.VZVirtualMachineFromID(s.vm.ID)}
 }
 
 // requireReady checks the VM is running and accepting HID reports.

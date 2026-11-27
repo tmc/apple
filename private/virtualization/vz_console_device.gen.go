@@ -3,99 +3,30 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZConsoleDevice] class.
-var (
-	_VZConsoleDeviceClass     VZConsoleDeviceClass
-	_VZConsoleDeviceClassOnce sync.Once
-)
-
-func getVZConsoleDeviceClass() VZConsoleDeviceClass {
-	_VZConsoleDeviceClassOnce.Do(func() {
-		_VZConsoleDeviceClass = VZConsoleDeviceClass{class: objc.GetClass("VZConsoleDevice")}
-	})
-	return _VZConsoleDeviceClass
-}
-
-// GetVZConsoleDeviceClass returns the class object for VZConsoleDevice.
-func GetVZConsoleDeviceClass() VZConsoleDeviceClass {
-	return getVZConsoleDeviceClass()
-}
-
-type VZConsoleDeviceClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZConsoleDeviceClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZConsoleDeviceClass) Alloc() VZConsoleDevice {
-	rv := objc.SendIfResponds[VZConsoleDevice](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZConsoleDevice extends [publicapi.VZConsoleDevice] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZConsoleDevice{VZConsoleDevice: x}
+//
 // # Methods
 //
 //   - [VZConsoleDevice.InitWithVirtualMachineConsoleDeviceIndexConfiguration]
 type VZConsoleDevice struct {
-	objectivec.Object
+	publicapi.VZConsoleDevice
 }
 
-// VZConsoleDeviceFromID constructs a [VZConsoleDevice] from an objc.ID.
-func VZConsoleDeviceFromID(id objc.ID) VZConsoleDevice {
-	return VZConsoleDevice{objectivec.Object{ID: id}}
-}
+var _ publicapi.IVZConsoleDevice = VZConsoleDevice{}
 
-// Ensure VZConsoleDevice implements IVZConsoleDevice.
-var _ IVZConsoleDevice = VZConsoleDevice{}
-
-// An interface definition for the [VZConsoleDevice] class.
-//
-// # Methods
-//
-//   - [IVZConsoleDevice.InitWithVirtualMachineConsoleDeviceIndexConfiguration]
-type IVZConsoleDevice interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	InitWithVirtualMachineConsoleDeviceIndexConfiguration(machine objectivec.IObject, index uint64, configuration objectivec.IObject) VZConsoleDevice
-}
-
-// Init initializes the instance.
-func (v VZConsoleDevice) Init() VZConsoleDevice {
-	rv := objc.SendIfResponds[VZConsoleDevice](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZConsoleDevice) Autorelease() VZConsoleDevice {
-	rv := objc.SendIfResponds[VZConsoleDevice](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZConsoleDevice creates a new VZConsoleDevice instance.
-func NewVZConsoleDevice() VZConsoleDevice {
-	class := getVZConsoleDeviceClass()
-	rv := objc.SendIfResponds[VZConsoleDevice](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewVZConsoleDeviceWithVirtualMachineConsoleDeviceIndexConfiguration(machine objectivec.IObject, index uint64, configuration objectivec.IObject) VZConsoleDevice {
-	instance := getVZConsoleDeviceClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVirtualMachine:consoleDeviceIndex:configuration:"), machine, index, configuration)
-	return VZConsoleDeviceFromID(rv)
-}
-
-func (v VZConsoleDevice) InitWithVirtualMachineConsoleDeviceIndexConfiguration(machine objectivec.IObject, index uint64, configuration objectivec.IObject) VZConsoleDevice {
-	rv := objc.SendIfResponds[VZConsoleDevice](v.ID, objc.Sel("initWithVirtualMachine:consoleDeviceIndex:configuration:"), machine, index, configuration)
+// SPI: undocumented; may change or disappear between OS releases.
+func (v VZConsoleDevice) InitWithVirtualMachineConsoleDeviceIndexConfiguration(machine objectivec.IObject, index uint64, configuration objectivec.IObject) publicapi.VZConsoleDevice {
+	rv := objc.SendIfResponds[publicapi.VZConsoleDevice](v.ID, objc.Sel("initWithVirtualMachine:consoleDeviceIndex:configuration:"), machine, index, configuration)
 	return rv
 }

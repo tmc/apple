@@ -24,30 +24,40 @@ func getMLProgramEngineClass() MLProgramEngineClass {
 	return _MLProgramEngineClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLProgramEngineClass returns the class object for MLProgramEngine.
 func GetMLProgramEngineClass() MLProgramEngineClass {
 	return getMLProgramEngineClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProgramEngineClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLProgramEngineClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLProgramEngineClass) Alloc() MLProgramEngine {
 	rv := objc.SendIfResponds[MLProgramEngine](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProgramEngine struct {
 	MLNeuralNetworkEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramEngineFromID constructs a [MLProgramEngine] from an objc.ID.
 func MLProgramEngineFromID(id objc.ID) MLProgramEngine {
 	return MLProgramEngine{MLNeuralNetworkEngine: MLNeuralNetworkEngineFromID(id)}
@@ -56,23 +66,31 @@ func MLProgramEngineFromID(id objc.ID) MLProgramEngine {
 // Ensure MLProgramEngine implements IMLProgramEngine.
 var _ IMLProgramEngine = MLProgramEngine{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLProgramEngine] class.
 type IMLProgramEngine interface {
 	IMLNeuralNetworkEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLProgramEngine) Init() MLProgramEngine {
 	rv := objc.SendIfResponds[MLProgramEngine](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLProgramEngine) Autorelease() MLProgramEngine {
 	rv := objc.SendIfResponds[MLProgramEngine](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLProgramEngine creates a new MLProgramEngine instance.
 func NewMLProgramEngine() MLProgramEngine {
 	class := getMLProgramEngineClass()
@@ -80,6 +98,7 @@ func NewMLProgramEngine() MLProgramEngine {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramEngineWithContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLProgramEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLProgramEngineClass().Alloc()
@@ -94,6 +113,7 @@ func NewMLProgramEngineWithContainerConfigurationError(container objectivec.IObj
 	return MLProgramEngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramEngineWithContainerError(container objectivec.IObject) (MLProgramEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLProgramEngineClass().Alloc()
@@ -108,12 +128,14 @@ func NewMLProgramEngineWithContainerError(container objectivec.IObject) (MLProgr
 	return MLProgramEngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramEngineWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLProgramEngine {
 	instance := getMLProgramEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLProgramEngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLProgramEngine {
 	instance := getMLProgramEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)

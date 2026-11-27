@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -24,30 +23,38 @@ func getVZMacBatterySourceClass() VZMacBatterySourceClass {
 	return _VZMacBatterySourceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMacBatterySourceClass returns the class object for _VZMacBatterySource.
 func GetVZMacBatterySourceClass() VZMacBatterySourceClass {
 	return getVZMacBatterySourceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMacBatterySourceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMacBatterySourceClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMacBatterySourceClass) Alloc() VZMacBatterySource {
 	rv := objc.SendIfResponds[VZMacBatterySource](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZMacBatterySource._init]
-//   - [VZMacBatterySource._source]
 //   - [VZMacBatterySource.RegisterObserver]
 //   - [VZMacBatterySource.UnregisterObserver]
 //   - [VZMacBatterySource.DebugDescription]
@@ -58,6 +65,8 @@ type VZMacBatterySource struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMacBatterySourceFromID constructs a [VZMacBatterySource] from an objc.ID.
 func VZMacBatterySourceFromID(id objc.ID) VZMacBatterySource {
 	return VZMacBatterySource{objectivec.Object{ID: id}}
@@ -66,12 +75,13 @@ func VZMacBatterySourceFromID(id objc.ID) VZMacBatterySource {
 // Ensure VZMacBatterySource implements IVZMacBatterySource.
 var _ IVZMacBatterySource = VZMacBatterySource{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMacBatterySource] class.
 //
 // # Methods
 //
 //   - [IVZMacBatterySource._init]
-//   - [IVZMacBatterySource._source]
 //   - [IVZMacBatterySource.RegisterObserver]
 //   - [IVZMacBatterySource.UnregisterObserver]
 //   - [IVZMacBatterySource.DebugDescription]
@@ -84,7 +94,6 @@ type IVZMacBatterySource interface {
 	// Topic: Methods
 
 	_init() objectivec.IObject
-	_source() unsafe.Pointer
 	RegisterObserver(observer objectivec.IObject)
 	UnregisterObserver(observer objectivec.IObject)
 	DebugDescription() string
@@ -93,18 +102,24 @@ type IVZMacBatterySource interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMacBatterySource) Init() VZMacBatterySource {
 	rv := objc.SendIfResponds[VZMacBatterySource](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMacBatterySource) Autorelease() VZMacBatterySource {
 	rv := objc.SendIfResponds[VZMacBatterySource](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMacBatterySource creates a new VZMacBatterySource instance.
 func NewVZMacBatterySource() VZMacBatterySource {
 	class := getVZMacBatterySourceClass()
@@ -116,42 +131,36 @@ func (v VZMacBatterySource) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacBatterySource) RegisterObserver(observer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerObserver:"), observer)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("registerObserver:"), observer)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacBatterySource) UnregisterObserver(observer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("unregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("unregisterObserver:"), observer)
 }
 
-func (v VZMacBatterySource) _source() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_source"))
-	return rv
-}
-
-// CanSource reports whether the receiver responds to the private selector _source.
-func (v VZMacBatterySource) CanSource() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_source"))
-}
-
-// Source is an exported wrapper for the private property _source.
-func (v VZMacBatterySource) Source() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_source")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_source"}
-	}
-	return v._source(), nil
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacBatterySource) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacBatterySource) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacBatterySource) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMacBatterySource) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

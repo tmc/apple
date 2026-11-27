@@ -23,26 +23,35 @@ func getMLArrayDictionaryFeatureProviderClass() MLArrayDictionaryFeatureProvider
 	return _MLArrayDictionaryFeatureProviderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLArrayDictionaryFeatureProviderClass returns the class object for MLArrayDictionaryFeatureProvider.
 func GetMLArrayDictionaryFeatureProviderClass() MLArrayDictionaryFeatureProviderClass {
 	return getMLArrayDictionaryFeatureProviderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLArrayDictionaryFeatureProviderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLArrayDictionaryFeatureProviderClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLArrayDictionaryFeatureProviderClass) Alloc() MLArrayDictionaryFeatureProvider {
 	rv := objc.SendIfResponds[MLArrayDictionaryFeatureProvider](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLArrayDictionaryFeatureProvider.Array]
@@ -55,6 +64,8 @@ type MLArrayDictionaryFeatureProvider struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLArrayDictionaryFeatureProviderFromID constructs a [MLArrayDictionaryFeatureProvider] from an objc.ID.
 func MLArrayDictionaryFeatureProviderFromID(id objc.ID) MLArrayDictionaryFeatureProvider {
 	return MLArrayDictionaryFeatureProvider{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func MLArrayDictionaryFeatureProviderFromID(id objc.ID) MLArrayDictionaryFeature
 // Ensure MLArrayDictionaryFeatureProvider implements IMLArrayDictionaryFeatureProvider.
 var _ IMLArrayDictionaryFeatureProvider = MLArrayDictionaryFeatureProvider{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLArrayDictionaryFeatureProvider] class.
 //
 // # Methods
@@ -86,18 +99,24 @@ type IMLArrayDictionaryFeatureProvider interface {
 	InitWithDictionaryFeatureProviderArray(array objectivec.IObject) MLArrayDictionaryFeatureProvider
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLArrayDictionaryFeatureProvider) Init() MLArrayDictionaryFeatureProvider {
 	rv := objc.SendIfResponds[MLArrayDictionaryFeatureProvider](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLArrayDictionaryFeatureProvider) Autorelease() MLArrayDictionaryFeatureProvider {
 	rv := objc.SendIfResponds[MLArrayDictionaryFeatureProvider](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLArrayDictionaryFeatureProvider creates a new MLArrayDictionaryFeatureProvider instance.
 func NewMLArrayDictionaryFeatureProvider() MLArrayDictionaryFeatureProvider {
 	class := getMLArrayDictionaryFeatureProviderClass()
@@ -105,43 +124,56 @@ func NewMLArrayDictionaryFeatureProvider() MLArrayDictionaryFeatureProvider {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLArrayDictionaryFeatureProviderWithCoder(coder objectivec.IObject) MLArrayDictionaryFeatureProvider {
 	instance := getMLArrayDictionaryFeatureProviderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLArrayDictionaryFeatureProviderFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLArrayDictionaryFeatureProviderWithDictionaryFeatureProviderArray(array objectivec.IObject) MLArrayDictionaryFeatureProvider {
 	instance := getMLArrayDictionaryFeatureProviderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionaryFeatureProviderArray:"), array)
 	return MLArrayDictionaryFeatureProviderFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLArrayDictionaryFeatureProvider) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLArrayDictionaryFeatureProvider) FeaturesAtIndex(index int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("featuresAtIndex:"), index)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLArrayDictionaryFeatureProvider) InitWithCoder(coder foundation.INSCoder) MLArrayDictionaryFeatureProvider {
 	rv := objc.SendIfResponds[MLArrayDictionaryFeatureProvider](m.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLArrayDictionaryFeatureProvider) InitWithDictionaryFeatureProviderArray(array objectivec.IObject) MLArrayDictionaryFeatureProvider {
 	rv := objc.SendIfResponds[MLArrayDictionaryFeatureProvider](m.ID, objc.Sel("initWithDictionaryFeatureProviderArray:"), array)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLArrayDictionaryFeatureProviderClass MLArrayDictionaryFeatureProviderClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLArrayDictionaryFeatureProviderClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLArrayDictionaryFeatureProvider) Array() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("array"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLArrayDictionaryFeatureProvider) Count() int64 {
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("count"))
 	return rv

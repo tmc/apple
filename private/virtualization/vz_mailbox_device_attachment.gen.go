@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -24,29 +23,37 @@ func getVZMailboxDeviceAttachmentClass() VZMailboxDeviceAttachmentClass {
 	return _VZMailboxDeviceAttachmentClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMailboxDeviceAttachmentClass returns the class object for _VZMailboxDeviceAttachment.
 func GetVZMailboxDeviceAttachmentClass() VZMailboxDeviceAttachmentClass {
 	return getVZMailboxDeviceAttachmentClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMailboxDeviceAttachmentClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMailboxDeviceAttachmentClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMailboxDeviceAttachmentClass) Alloc() VZMailboxDeviceAttachment {
 	rv := objc.SendIfResponds[VZMailboxDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
-//   - [VZMailboxDeviceAttachment._attachment]
 //   - [VZMailboxDeviceAttachment._init]
 //   - [VZMailboxDeviceAttachment.DebugDescription]
 //   - [VZMailboxDeviceAttachment.Description]
@@ -56,6 +63,8 @@ type VZMailboxDeviceAttachment struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMailboxDeviceAttachmentFromID constructs a [VZMailboxDeviceAttachment] from an objc.ID.
 func VZMailboxDeviceAttachmentFromID(id objc.ID) VZMailboxDeviceAttachment {
 	return VZMailboxDeviceAttachment{objectivec.Object{ID: id}}
@@ -64,11 +73,12 @@ func VZMailboxDeviceAttachmentFromID(id objc.ID) VZMailboxDeviceAttachment {
 // Ensure VZMailboxDeviceAttachment implements IVZMailboxDeviceAttachment.
 var _ IVZMailboxDeviceAttachment = VZMailboxDeviceAttachment{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMailboxDeviceAttachment] class.
 //
 // # Methods
 //
-//   - [IVZMailboxDeviceAttachment._attachment]
 //   - [IVZMailboxDeviceAttachment._init]
 //   - [IVZMailboxDeviceAttachment.DebugDescription]
 //   - [IVZMailboxDeviceAttachment.Description]
@@ -79,7 +89,6 @@ type IVZMailboxDeviceAttachment interface {
 
 	// Topic: Methods
 
-	_attachment() unsafe.Pointer
 	_init() objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -87,18 +96,24 @@ type IVZMailboxDeviceAttachment interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMailboxDeviceAttachment) Init() VZMailboxDeviceAttachment {
 	rv := objc.SendIfResponds[VZMailboxDeviceAttachment](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMailboxDeviceAttachment) Autorelease() VZMailboxDeviceAttachment {
 	rv := objc.SendIfResponds[VZMailboxDeviceAttachment](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMailboxDeviceAttachment creates a new VZMailboxDeviceAttachment instance.
 func NewVZMailboxDeviceAttachment() VZMailboxDeviceAttachment {
 	class := getVZMailboxDeviceAttachmentClass()
@@ -111,35 +126,25 @@ func (v VZMailboxDeviceAttachment) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZMailboxDeviceAttachment) _attachment() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_attachment"))
-	return rv
-}
-
-// CanAttachment reports whether the receiver responds to the private selector _attachment.
-func (v VZMailboxDeviceAttachment) CanAttachment() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_attachment"))
-}
-
-// Attachment is an exported wrapper for the private property _attachment.
-func (v VZMailboxDeviceAttachment) Attachment() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_attachment")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_attachment"}
-	}
-	return v._attachment(), nil
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceAttachment) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceAttachment) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceAttachment) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMailboxDeviceAttachment) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

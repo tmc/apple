@@ -24,26 +24,35 @@ func getMLModelAssetResourceFactoryOnDiskImplClass() MLModelAssetResourceFactory
 	return _MLModelAssetResourceFactoryOnDiskImplClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelAssetResourceFactoryOnDiskImplClass returns the class object for MLModelAssetResourceFactoryOnDiskImpl.
 func GetMLModelAssetResourceFactoryOnDiskImplClass() MLModelAssetResourceFactoryOnDiskImplClass {
 	return getMLModelAssetResourceFactoryOnDiskImplClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelAssetResourceFactoryOnDiskImplClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelAssetResourceFactoryOnDiskImplClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLModelAssetResourceFactoryOnDiskImplClass) Alloc() MLModelAssetResourceFactoryOnDiskImpl {
 	rv := objc.SendIfResponds[MLModelAssetResourceFactoryOnDiskImpl](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLModelAssetResourceFactoryOnDiskImpl.CompiledModelURL]
@@ -60,6 +69,8 @@ type MLModelAssetResourceFactoryOnDiskImpl struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelAssetResourceFactoryOnDiskImplFromID constructs a [MLModelAssetResourceFactoryOnDiskImpl] from an objc.ID.
 func MLModelAssetResourceFactoryOnDiskImplFromID(id objc.ID) MLModelAssetResourceFactoryOnDiskImpl {
 	return MLModelAssetResourceFactoryOnDiskImpl{objectivec.Object{ID: id}}
@@ -68,6 +79,8 @@ func MLModelAssetResourceFactoryOnDiskImplFromID(id objc.ID) MLModelAssetResourc
 // Ensure MLModelAssetResourceFactoryOnDiskImpl implements IMLModelAssetResourceFactoryOnDiskImpl.
 var _ IMLModelAssetResourceFactoryOnDiskImpl = MLModelAssetResourceFactoryOnDiskImpl{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLModelAssetResourceFactoryOnDiskImpl] class.
 //
 // # Methods
@@ -99,18 +112,24 @@ type IMLModelAssetResourceFactoryOnDiskImpl interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLModelAssetResourceFactoryOnDiskImpl) Init() MLModelAssetResourceFactoryOnDiskImpl {
 	rv := objc.SendIfResponds[MLModelAssetResourceFactoryOnDiskImpl](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelAssetResourceFactoryOnDiskImpl) Autorelease() MLModelAssetResourceFactoryOnDiskImpl {
 	rv := objc.SendIfResponds[MLModelAssetResourceFactoryOnDiskImpl](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLModelAssetResourceFactoryOnDiskImpl creates a new MLModelAssetResourceFactoryOnDiskImpl instance.
 func NewMLModelAssetResourceFactoryOnDiskImpl() MLModelAssetResourceFactoryOnDiskImpl {
 	class := getMLModelAssetResourceFactoryOnDiskImplClass()
@@ -118,6 +137,7 @@ func NewMLModelAssetResourceFactoryOnDiskImpl() MLModelAssetResourceFactoryOnDis
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetResourceFactoryOnDiskImplWithModelURLError(url foundation.NSURL) (MLModelAssetResourceFactoryOnDiskImpl, error) {
 	var errorPtr objc.ID
 	instance := getMLModelAssetResourceFactoryOnDiskImplClass().Alloc()
@@ -132,6 +152,7 @@ func NewMLModelAssetResourceFactoryOnDiskImplWithModelURLError(url foundation.NS
 	return MLModelAssetResourceFactoryOnDiskImplFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) ModelAssetDescriptionWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelAssetDescriptionWithError:"), unsafe.Pointer(&errorPtr))
@@ -142,6 +163,8 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) ModelAssetDescriptionWithError() 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) ModelStructureWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelStructureWithError:"), unsafe.Pointer(&errorPtr))
@@ -152,6 +175,8 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) ModelStructureWithError() (object
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
@@ -162,6 +187,8 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) ModelWithConfigurationError(confi
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) InitWithModelURLError(url foundation.NSURL) (MLModelAssetResourceFactoryOnDiskImpl, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithModelURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -173,26 +200,37 @@ func (m MLModelAssetResourceFactoryOnDiskImpl) InitWithModelURLError(url foundat
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) CompiledModelURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compiledModelURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) ModelURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAssetResourceFactoryOnDiskImpl) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

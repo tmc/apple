@@ -26,26 +26,35 @@ func getMLOutputBackingsVerifierClass() MLOutputBackingsVerifierClass {
 	return _MLOutputBackingsVerifierClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLOutputBackingsVerifierClass returns the class object for MLOutputBackingsVerifier.
 func GetMLOutputBackingsVerifierClass() MLOutputBackingsVerifierClass {
 	return getMLOutputBackingsVerifierClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLOutputBackingsVerifierClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLOutputBackingsVerifierClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLOutputBackingsVerifierClass) Alloc() MLOutputBackingsVerifier {
 	rv := objc.SendIfResponds[MLOutputBackingsVerifier](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLOutputBackingsVerifier._verifyMultiArrayOutputBackingForFeatureError]
@@ -58,6 +67,8 @@ type MLOutputBackingsVerifier struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLOutputBackingsVerifierFromID constructs a [MLOutputBackingsVerifier] from an objc.ID.
 func MLOutputBackingsVerifierFromID(id objc.ID) MLOutputBackingsVerifier {
 	return MLOutputBackingsVerifier{objectivec.Object{ID: id}}
@@ -66,6 +77,8 @@ func MLOutputBackingsVerifierFromID(id objc.ID) MLOutputBackingsVerifier {
 // Ensure MLOutputBackingsVerifier implements IMLOutputBackingsVerifier.
 var _ IMLOutputBackingsVerifier = MLOutputBackingsVerifier{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLOutputBackingsVerifier] class.
 //
 // # Methods
@@ -89,18 +102,24 @@ type IMLOutputBackingsVerifier interface {
 	InitWithOutputDescriptions(descriptions objectivec.IObject) MLOutputBackingsVerifier
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLOutputBackingsVerifier) Init() MLOutputBackingsVerifier {
 	rv := objc.SendIfResponds[MLOutputBackingsVerifier](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLOutputBackingsVerifier) Autorelease() MLOutputBackingsVerifier {
 	rv := objc.SendIfResponds[MLOutputBackingsVerifier](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLOutputBackingsVerifier creates a new MLOutputBackingsVerifier instance.
 func NewMLOutputBackingsVerifier() MLOutputBackingsVerifier {
 	class := getMLOutputBackingsVerifierClass()
@@ -108,6 +127,7 @@ func NewMLOutputBackingsVerifier() MLOutputBackingsVerifier {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLOutputBackingsVerifierWithOutputDescriptions(descriptions objectivec.IObject) MLOutputBackingsVerifier {
 	instance := getMLOutputBackingsVerifierClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOutputDescriptions:"), descriptions)
@@ -128,6 +148,8 @@ func (m MLOutputBackingsVerifier) _verifyMultiArrayOutputBackingForFeatureError(
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VerifyMultiArrayOutputBackingForFeatureError is an exported wrapper for the private method _verifyMultiArrayOutputBackingForFeatureError.
 func (m MLOutputBackingsVerifier) VerifyMultiArrayOutputBackingForFeatureError(backing objectivec.IObject, feature objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_verifyMultiArrayOutputBacking:forFeature:error:")) {
@@ -137,6 +159,8 @@ func (m MLOutputBackingsVerifier) VerifyMultiArrayOutputBackingForFeatureError(b
 	return m._verifyMultiArrayOutputBackingForFeatureError(backing, feature)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanVerifyMultiArrayOutputBackingForFeatureError reports whether the receiver responds to the private selector _verifyMultiArrayOutputBacking:forFeature:error:.
 func (m MLOutputBackingsVerifier) CanVerifyMultiArrayOutputBackingForFeatureError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_verifyMultiArrayOutputBacking:forFeature:error:"))
@@ -155,6 +179,8 @@ func (m MLOutputBackingsVerifier) _verifyOutputBackingForFeatureError(backing ob
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VerifyOutputBackingForFeatureError is an exported wrapper for the private method _verifyOutputBackingForFeatureError.
 func (m MLOutputBackingsVerifier) VerifyOutputBackingForFeatureError(backing objectivec.IObject, feature objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_verifyOutputBacking:forFeature:error:")) {
@@ -164,6 +190,8 @@ func (m MLOutputBackingsVerifier) VerifyOutputBackingForFeatureError(backing obj
 	return m._verifyOutputBackingForFeatureError(backing, feature)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanVerifyOutputBackingForFeatureError reports whether the receiver responds to the private selector _verifyOutputBacking:forFeature:error:.
 func (m MLOutputBackingsVerifier) CanVerifyOutputBackingForFeatureError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_verifyOutputBacking:forFeature:error:"))
@@ -182,6 +210,8 @@ func (m MLOutputBackingsVerifier) _verifyPixelBufferOutputBackingForFeatureError
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VerifyPixelBufferOutputBackingForFeatureError is an exported wrapper for the private method _verifyPixelBufferOutputBackingForFeatureError.
 func (m MLOutputBackingsVerifier) VerifyPixelBufferOutputBackingForFeatureError(backing corevideo.CVImageBufferRef, feature objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_verifyPixelBufferOutputBacking:forFeature:error:")) {
@@ -191,10 +221,14 @@ func (m MLOutputBackingsVerifier) VerifyPixelBufferOutputBackingForFeatureError(
 	return m._verifyPixelBufferOutputBackingForFeatureError(backing, feature)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanVerifyPixelBufferOutputBackingForFeatureError reports whether the receiver responds to the private selector _verifyPixelBufferOutputBacking:forFeature:error:.
 func (m MLOutputBackingsVerifier) CanVerifyPixelBufferOutputBackingForFeatureError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_verifyPixelBufferOutputBacking:forFeature:error:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLOutputBackingsVerifier) VerifyOutputBackingsPredictionUsesBatchError(backings objectivec.IObject, batch bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("verifyOutputBackings:predictionUsesBatch:error:"), backings, batch, unsafe.Pointer(&errorPtr))
@@ -208,11 +242,14 @@ func (m MLOutputBackingsVerifier) VerifyOutputBackingsPredictionUsesBatchError(b
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLOutputBackingsVerifier) InitWithOutputDescriptions(descriptions objectivec.IObject) MLOutputBackingsVerifier {
 	rv := objc.SendIfResponds[MLOutputBackingsVerifier](m.ID, objc.Sel("initWithOutputDescriptions:"), descriptions)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLOutputBackingsVerifier) OutputDescriptions() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputDescriptions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))

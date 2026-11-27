@@ -3,112 +3,37 @@
 package coreml
 
 import (
-	"sync"
-
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [MLModelStructureProgramBinding] class.
-var (
-	_MLModelStructureProgramBindingClass     MLModelStructureProgramBindingClass
-	_MLModelStructureProgramBindingClassOnce sync.Once
-)
-
-func getMLModelStructureProgramBindingClass() MLModelStructureProgramBindingClass {
-	_MLModelStructureProgramBindingClassOnce.Do(func() {
-		_MLModelStructureProgramBindingClass = MLModelStructureProgramBindingClass{class: objc.GetClass("MLModelStructureProgramBinding")}
-	})
-	return _MLModelStructureProgramBindingClass
-}
-
-// GetMLModelStructureProgramBindingClass returns the class object for MLModelStructureProgramBinding.
-func GetMLModelStructureProgramBindingClass() MLModelStructureProgramBindingClass {
-	return getMLModelStructureProgramBindingClass()
-}
-
-type MLModelStructureProgramBindingClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (mc MLModelStructureProgramBindingClass) Class() objc.Class {
-	return mc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (mc MLModelStructureProgramBindingClass) Alloc() MLModelStructureProgramBinding {
-	rv := objc.SendIfResponds[MLModelStructureProgramBinding](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLModelStructureProgramBinding extends [publicapi.MLModelStructureProgramBinding] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLModelStructureProgramBinding{MLModelStructureProgramBinding: x}
+//
 // # Methods
 //
 //   - [MLModelStructureProgramBinding.InitWithName]
 //   - [MLModelStructureProgramBinding.InitWithValue]
 type MLModelStructureProgramBinding struct {
-	objectivec.Object
+	publicapi.MLModelStructureProgramBinding
 }
 
-// MLModelStructureProgramBindingFromID constructs a [MLModelStructureProgramBinding] from an objc.ID.
-func MLModelStructureProgramBindingFromID(id objc.ID) MLModelStructureProgramBinding {
-	return MLModelStructureProgramBinding{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLModelStructureProgramBinding = MLModelStructureProgramBinding{}
 
-// Ensure MLModelStructureProgramBinding implements IMLModelStructureProgramBinding.
-var _ IMLModelStructureProgramBinding = MLModelStructureProgramBinding{}
-
-// An interface definition for the [MLModelStructureProgramBinding] class.
-//
-// # Methods
-//
-//   - [IMLModelStructureProgramBinding.InitWithName]
-//   - [IMLModelStructureProgramBinding.InitWithValue]
-type IMLModelStructureProgramBinding interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	InitWithName(name objectivec.IObject) MLModelStructureProgramBinding
-	InitWithValue(value objectivec.IObject) MLModelStructureProgramBinding
-}
-
-// Init initializes the instance.
-func (m MLModelStructureProgramBinding) Init() MLModelStructureProgramBinding {
-	rv := objc.SendIfResponds[MLModelStructureProgramBinding](m.ID, objc.Sel("init"))
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelStructureProgramBinding) InitWithName(name objectivec.IObject) publicapi.MLModelStructureProgramBinding {
+	rv := objc.SendIfResponds[publicapi.MLModelStructureProgramBinding](m.ID, objc.Sel("initWithName:"), name)
 	return rv
 }
 
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLModelStructureProgramBinding) Autorelease() MLModelStructureProgramBinding {
-	rv := objc.SendIfResponds[MLModelStructureProgramBinding](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLModelStructureProgramBinding creates a new MLModelStructureProgramBinding instance.
-func NewMLModelStructureProgramBinding() MLModelStructureProgramBinding {
-	class := getMLModelStructureProgramBindingClass()
-	rv := objc.SendIfResponds[MLModelStructureProgramBinding](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLModelStructureProgramBindingWithName(name objectivec.IObject) MLModelStructureProgramBinding {
-	instance := getMLModelStructureProgramBindingClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:"), name)
-	return MLModelStructureProgramBindingFromID(rv)
-}
-
-func NewMLModelStructureProgramBindingWithValue(value objectivec.IObject) MLModelStructureProgramBinding {
-	instance := getMLModelStructureProgramBindingClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithValue:"), value)
-	return MLModelStructureProgramBindingFromID(rv)
-}
-
-func (m MLModelStructureProgramBinding) InitWithName(name objectivec.IObject) MLModelStructureProgramBinding {
-	rv := objc.SendIfResponds[MLModelStructureProgramBinding](m.ID, objc.Sel("initWithName:"), name)
-	return rv
-}
-func (m MLModelStructureProgramBinding) InitWithValue(value objectivec.IObject) MLModelStructureProgramBinding {
-	rv := objc.SendIfResponds[MLModelStructureProgramBinding](m.ID, objc.Sel("initWithValue:"), value)
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelStructureProgramBinding) InitWithValue(value objectivec.IObject) publicapi.MLModelStructureProgramBinding {
+	rv := objc.SendIfResponds[publicapi.MLModelStructureProgramBinding](m.ID, objc.Sel("initWithValue:"), value)
 	return rv
 }

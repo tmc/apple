@@ -45,7 +45,7 @@ func (s *Sender) sync(fn func()) {
 }
 
 func (s *Sender) privateVM() pvz.VZVirtualMachine {
-	return pvz.VZVirtualMachineFromID(s.vm.ID)
+	return pvz.VZVirtualMachine{VZVirtualMachine: vz.VZVirtualMachineFromID(s.vm.ID)}
 }
 
 func nsArrayFromObjects[T objectivec.IObject](objs []T) foundation.NSArray {

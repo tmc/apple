@@ -24,26 +24,35 @@ func getMLSVMEngineClass() MLSVMEngineClass {
 	return _MLSVMEngineClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLSVMEngineClass returns the class object for MLSVMEngine.
 func GetMLSVMEngineClass() MLSVMEngineClass {
 	return getMLSVMEngineClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSVMEngineClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLSVMEngineClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLSVMEngineClass) Alloc() MLSVMEngine {
 	rv := objc.SendIfResponds[MLSVMEngine](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLSVMEngine.AllocSVMNodeVector]
@@ -70,6 +79,8 @@ type MLSVMEngine struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLSVMEngineFromID constructs a [MLSVMEngine] from an objc.ID.
 func MLSVMEngineFromID(id objc.ID) MLSVMEngine {
 	return MLSVMEngine{objectivec.Object{ID: id}}
@@ -78,6 +89,8 @@ func MLSVMEngineFromID(id objc.ID) MLSVMEngine {
 // Ensure MLSVMEngine implements IMLSVMEngine.
 var _ IMLSVMEngine = MLSVMEngine{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLSVMEngine] class.
 //
 // # Methods
@@ -129,18 +142,24 @@ type IMLSVMEngine interface {
 	InitWithSpecificationError(specification unsafe.Pointer) (MLSVMEngine, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLSVMEngine) Init() MLSVMEngine {
 	rv := objc.SendIfResponds[MLSVMEngine](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLSVMEngine) Autorelease() MLSVMEngine {
 	rv := objc.SendIfResponds[MLSVMEngine](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLSVMEngine creates a new MLSVMEngine instance.
 func NewMLSVMEngine() MLSVMEngine {
 	class := getMLSVMEngineClass()
@@ -148,18 +167,21 @@ func NewMLSVMEngine() MLSVMEngine {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLSVMEngineWithLibSVMFileClassLabels(sVMFile objectivec.IObject, labels objectivec.IObject) MLSVMEngine {
 	instance := getMLSVMEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLibSVMFile:classLabels:"), sVMFile, labels)
 	return MLSVMEngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLSVMEngineWithSVMModelFreeOnDeallocIsInputSizeLowerBoundOnlyInputSizeClassLabels(sVMModel *SvmModel, dealloc bool, only bool, size uint64, labels objectivec.IObject) MLSVMEngine {
 	instance := getMLSVMEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:"), sVMModel, dealloc, only, size, labels)
 	return MLSVMEngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLSVMEngineWithSpecificationError(specification unsafe.Pointer) (MLSVMEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLSVMEngineClass().Alloc()
@@ -174,35 +196,52 @@ func NewMLSVMEngineWithSpecificationError(specification unsafe.Pointer) (MLSVMEn
 	return MLSVMEngineFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) AllocSVMNodeVector(vector uint64) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("allocSVMNodeVector:"), vector)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) DeallocSVMNodeVector(vector *SvmNode) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deallocSVMNodeVector:"), vector)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) FillSVMNodeVectorValuesCount(vector *SvmNode, values []float64, count uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fillSVMNodeVector:values:count:"), objc.CArray(vector), objc.CArray(values), count)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) HasProbabilityPredictionEnabled() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasProbabilityPredictionEnabled"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) Predict(predict objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predict:"), predict)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) PredictProbabilitiesProbabilities(probabilities objectivec.IObject, probabilities2 []float64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("predictProbabilities:probabilities:"), probabilities, probabilities2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) InitWithLibSVMFileClassLabels(sVMFile objectivec.IObject, labels objectivec.IObject) MLSVMEngine {
 	rv := objc.SendIfResponds[MLSVMEngine](m.ID, objc.Sel("initWithLibSVMFile:classLabels:"), sVMFile, labels)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) InitWithSVMModelFreeOnDeallocIsInputSizeLowerBoundOnlyInputSizeClassLabels(sVMModel *SvmModel, dealloc bool, only bool, size uint64, labels objectivec.IObject) MLSVMEngine {
 	rv := objc.SendIfResponds[MLSVMEngine](m.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:"), sVMModel, dealloc, only, size, labels)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) InitWithSpecificationError(specification unsafe.Pointer) (MLSVMEngine, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
@@ -214,41 +253,62 @@ func (m MLSVMEngine) InitWithSpecificationError(specification unsafe.Pointer) (M
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) ClassLabels() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classLabels"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) SetClassLabels(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setClassLabels:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) FreeModelOnDealloc() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("freeModelOnDealloc"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) SetFreeModelOnDealloc(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setFreeModelOnDealloc:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) InputSize() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("inputSize"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) SetInputSize(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setInputSize:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) IsInputSizeLowerBoundOnly() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isInputSizeLowerBoundOnly"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) SetIsInputSizeLowerBoundOnly(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIsInputSizeLowerBoundOnly:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) Model() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("model"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) SetModel(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModel:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSVMEngine) NumberOfClasses() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numberOfClasses"))
 	return rv

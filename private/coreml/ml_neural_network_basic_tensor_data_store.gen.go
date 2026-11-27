@@ -25,26 +25,35 @@ func getMLNeuralNetworkBasicTensorDataStoreClass() MLNeuralNetworkBasicTensorDat
 	return _MLNeuralNetworkBasicTensorDataStoreClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNeuralNetworkBasicTensorDataStoreClass returns the class object for _MLNeuralNetworkBasicTensorDataStore.
 func GetMLNeuralNetworkBasicTensorDataStoreClass() MLNeuralNetworkBasicTensorDataStoreClass {
 	return getMLNeuralNetworkBasicTensorDataStoreClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkBasicTensorDataStoreClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNeuralNetworkBasicTensorDataStoreClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNeuralNetworkBasicTensorDataStoreClass) Alloc() MLNeuralNetworkBasicTensorDataStore {
 	rv := objc.SendIfResponds[MLNeuralNetworkBasicTensorDataStore](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLNeuralNetworkBasicTensorDataStore.Data]
@@ -60,6 +69,8 @@ type MLNeuralNetworkBasicTensorDataStore struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNeuralNetworkBasicTensorDataStoreFromID constructs a [MLNeuralNetworkBasicTensorDataStore] from an objc.ID.
 func MLNeuralNetworkBasicTensorDataStoreFromID(id objc.ID) MLNeuralNetworkBasicTensorDataStore {
 	return MLNeuralNetworkBasicTensorDataStore{objectivec.Object{ID: id}}
@@ -68,6 +79,8 @@ func MLNeuralNetworkBasicTensorDataStoreFromID(id objc.ID) MLNeuralNetworkBasicT
 // Ensure MLNeuralNetworkBasicTensorDataStore implements IMLNeuralNetworkBasicTensorDataStore.
 var _ IMLNeuralNetworkBasicTensorDataStore = MLNeuralNetworkBasicTensorDataStore{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNeuralNetworkBasicTensorDataStore] class.
 //
 // # Methods
@@ -97,18 +110,24 @@ type IMLNeuralNetworkBasicTensorDataStore interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNeuralNetworkBasicTensorDataStore) Init() MLNeuralNetworkBasicTensorDataStore {
 	rv := objc.SendIfResponds[MLNeuralNetworkBasicTensorDataStore](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNeuralNetworkBasicTensorDataStore) Autorelease() MLNeuralNetworkBasicTensorDataStore {
 	rv := objc.SendIfResponds[MLNeuralNetworkBasicTensorDataStore](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNeuralNetworkBasicTensorDataStore creates a new MLNeuralNetworkBasicTensorDataStore instance.
 func NewMLNeuralNetworkBasicTensorDataStore() MLNeuralNetworkBasicTensorDataStore {
 	class := getMLNeuralNetworkBasicTensorDataStoreClass()
@@ -116,6 +135,7 @@ func NewMLNeuralNetworkBasicTensorDataStore() MLNeuralNetworkBasicTensorDataStor
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkBasicTensorDataStoreWithContentsOfFileError(file objectivec.IObject) (MLNeuralNetworkBasicTensorDataStore, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkBasicTensorDataStoreClass().Alloc()
@@ -130,16 +150,20 @@ func NewMLNeuralNetworkBasicTensorDataStoreWithContentsOfFileError(file objectiv
 	return MLNeuralNetworkBasicTensorDataStoreFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkBasicTensorDataStoreWithData(data objectivec.IObject) MLNeuralNetworkBasicTensorDataStore {
 	instance := getMLNeuralNetworkBasicTensorDataStoreClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return MLNeuralNetworkBasicTensorDataStoreFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) TensorDataForOffsetExpectedLength(offset uint64, length uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("tensorDataForOffset:expectedLength:"), offset, length)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) WriteToFileError(file objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("writeToFile:error:"), file, unsafe.Pointer(&errorPtr))
@@ -153,6 +177,8 @@ func (m MLNeuralNetworkBasicTensorDataStore) WriteToFileError(file objectivec.IO
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) InitWithContentsOfFileError(file objectivec.IObject) (MLNeuralNetworkBasicTensorDataStore, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithContentsOfFile:error:"), file, unsafe.Pointer(&errorPtr))
@@ -163,27 +189,38 @@ func (m MLNeuralNetworkBasicTensorDataStore) InitWithContentsOfFileError(file ob
 	return MLNeuralNetworkBasicTensorDataStoreFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) InitWithData(data objectivec.IObject) MLNeuralNetworkBasicTensorDataStore {
 	rv := objc.SendIfResponds[MLNeuralNetworkBasicTensorDataStore](m.ID, objc.Sel("initWithData:"), data)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) Data() foundation.NSMutableData {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("data"))
 	return foundation.NSMutableDataFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkBasicTensorDataStore) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

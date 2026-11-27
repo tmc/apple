@@ -22,62 +22,26 @@ func getAVAudioConnectionPointClass() AVAudioConnectionPointClass {
 	return _AVAudioConnectionPointClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVAudioConnectionPointClass returns the class object for AVAudioConnectionPoint.
 func GetAVAudioConnectionPointClass() AVAudioConnectionPointClass {
 	return getAVAudioConnectionPointClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVAudioConnectionPointClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVAudioConnectionPointClass) Class() objc.Class {
 	return ac.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioConnectionPointClass) Alloc() AVAudioConnectionPoint {
-	rv := objc.SendIfResponds[AVAudioConnectionPoint](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
-type AVAudioConnectionPoint struct {
-	objectivec.Object
-}
-
-// AVAudioConnectionPointFromID constructs a [AVAudioConnectionPoint] from an objc.ID.
-func AVAudioConnectionPointFromID(id objc.ID) AVAudioConnectionPoint {
-	return AVAudioConnectionPoint{objectivec.Object{ID: id}}
-}
-
-// Ensure AVAudioConnectionPoint implements IAVAudioConnectionPoint.
-var _ IAVAudioConnectionPoint = AVAudioConnectionPoint{}
-
-// An interface definition for the [AVAudioConnectionPoint] class.
-type IAVAudioConnectionPoint interface {
-	objectivec.IObject
-}
-
-// Init initializes the instance.
-func (a AVAudioConnectionPoint) Init() AVAudioConnectionPoint {
-	rv := objc.SendIfResponds[AVAudioConnectionPoint](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioConnectionPoint) Autorelease() AVAudioConnectionPoint {
-	rv := objc.SendIfResponds[AVAudioConnectionPoint](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioConnectionPoint creates a new AVAudioConnectionPoint instance.
-func NewAVAudioConnectionPoint() AVAudioConnectionPoint {
-	class := getAVAudioConnectionPointClass()
-	rv := objc.SendIfResponds[AVAudioConnectionPoint](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioConnectionPointClass AVAudioConnectionPointClass) ConnectionPointWithNodeBus(node objectivec.IObject, bus uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVAudioConnectionPointClass.class), objc.Sel("connectionPointWithNode:bus:"), node, bus)
 	return objectivec.Object{ID: rv}

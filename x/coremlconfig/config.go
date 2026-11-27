@@ -21,7 +21,7 @@ func (c *Config) priv() privatecoreml.MLModelConfiguration {
 	if c == nil {
 		return privatecoreml.MLModelConfiguration{}
 	}
-	return privatecoreml.MLModelConfigurationFromID(c.raw.ID)
+	return privatecoreml.MLModelConfiguration{MLModelConfiguration: c.raw}
 }
 
 // NewConfig creates a default model configuration targeting all compute units.

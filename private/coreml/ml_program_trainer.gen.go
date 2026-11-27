@@ -24,26 +24,35 @@ func getMLProgramTrainerClass() MLProgramTrainerClass {
 	return _MLProgramTrainerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLProgramTrainerClass returns the class object for MLProgramTrainer.
 func GetMLProgramTrainerClass() MLProgramTrainerClass {
 	return getMLProgramTrainerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLProgramTrainerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLProgramTrainerClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLProgramTrainerClass) Alloc() MLProgramTrainer {
 	rv := objc.SendIfResponds[MLProgramTrainer](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLProgramTrainer.AttachLearningRateToFeatures]
@@ -71,6 +80,8 @@ type MLProgramTrainer struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLProgramTrainerFromID constructs a [MLProgramTrainer] from an objc.ID.
 func MLProgramTrainerFromID(id objc.ID) MLProgramTrainer {
 	return MLProgramTrainer{objectivec.Object{ID: id}}
@@ -79,6 +90,8 @@ func MLProgramTrainerFromID(id objc.ID) MLProgramTrainer {
 // Ensure MLProgramTrainer implements IMLProgramTrainer.
 var _ IMLProgramTrainer = MLProgramTrainer{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLProgramTrainer] class.
 //
 // # Methods
@@ -132,18 +145,24 @@ type IMLProgramTrainer interface {
 	InitWithProgramLearningRateError(program objectivec.IObject, rate float64) (MLProgramTrainer, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLProgramTrainer) Init() MLProgramTrainer {
 	rv := objc.SendIfResponds[MLProgramTrainer](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLProgramTrainer) Autorelease() MLProgramTrainer {
 	rv := objc.SendIfResponds[MLProgramTrainer](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLProgramTrainer creates a new MLProgramTrainer instance.
 func NewMLProgramTrainer() MLProgramTrainer {
 	class := getMLProgramTrainerClass()
@@ -151,6 +170,7 @@ func NewMLProgramTrainer() MLProgramTrainer {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramTrainerWithProgramLearningRateError(program objectivec.IObject, rate float64) (MLProgramTrainer, error) {
 	var errorPtr objc.ID
 	instance := getMLProgramTrainerClass().Alloc()
@@ -165,14 +185,19 @@ func NewMLProgramTrainerWithProgramLearningRateError(program objectivec.IObject,
 	return MLProgramTrainerFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) AttachLearningRateToFeatures(features objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("attachLearningRateToFeatures:"), features)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) CopyCurrentTrainingDelta() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyCurrentTrainingDelta"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) EvaluateUsingTestDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("evaluateUsingTestData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -183,6 +208,8 @@ func (m MLProgramTrainer) EvaluateUsingTestDataError(data objectivec.IObject) (o
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) EvaluateUsingTestDataEvaluationMetricNamesError(data objectivec.IObject, names objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("evaluateUsingTestData:evaluationMetricNames:error:"), data, names, unsafe.Pointer(&errorPtr))
@@ -193,6 +220,8 @@ func (m MLProgramTrainer) EvaluateUsingTestDataEvaluationMetricNamesError(data o
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) EvaluateUsingTestDataEvaluationMetricNamesEvaluateOnTrainFunctionError(data objectivec.IObject, names objectivec.IObject, function bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("evaluateUsingTestData:evaluationMetricNames:evaluateOnTrainFunction:error:"), data, names, function, unsafe.Pointer(&errorPtr))
@@ -203,14 +232,20 @@ func (m MLProgramTrainer) EvaluateUsingTestDataEvaluationMetricNamesEvaluateOnTr
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) FlattenFeaturesOrderedFeatures(features objectivec.IObject, features2 objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("flattenFeatures:orderedFeatures:"), features, features2)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) OrderedTrainableWeightsNames() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("orderedTrainableWeightsNames"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) TrainUsingTrainingDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("trainUsingTrainingData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -221,6 +256,8 @@ func (m MLProgramTrainer) TrainUsingTrainingDataError(data objectivec.IObject) (
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) TrainUsingTrainingDataEvaluationMetricNamesError(data objectivec.IObject, names objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("trainUsingTrainingData:evaluationMetricNames:error:"), data, names, unsafe.Pointer(&errorPtr))
@@ -231,6 +268,8 @@ func (m MLProgramTrainer) TrainUsingTrainingDataEvaluationMetricNamesError(data 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) InitWithProgramLearningRateError(program objectivec.IObject, rate float64) (MLProgramTrainer, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithProgram:learningRate:error:"), program, rate, unsafe.Pointer(&errorPtr))
@@ -242,42 +281,63 @@ func (m MLProgramTrainer) InitWithProgramLearningRateError(program objectivec.IO
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) Context() IMLProgramContext {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("context"))
 	return MLProgramContextFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) SetContext(value IMLProgramContext) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setContext:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) CurrentUpdatedWeights() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("currentUpdatedWeights"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) SetCurrentUpdatedWeights(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCurrentUpdatedWeights:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) Evaluator() IMLProgramEvaluator {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("evaluator"))
 	return MLProgramEvaluatorFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) SetEvaluator(value IMLProgramEvaluator) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setEvaluator:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) InferenceModel() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("inferenceModel"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) LearningRate() float64 {
 	rv := objc.SendIfResponds[float64](m.ID, objc.Sel("learningRate"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) SetLearningRate(value float64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLearningRate:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) Program() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("program"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLProgramTrainer) SetProgram(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setProgram:"), value)
 }

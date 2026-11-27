@@ -23,26 +23,35 @@ func getAVVCContextSettingsClass() AVVCContextSettingsClass {
 	return _AVVCContextSettingsClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVVCContextSettingsClass returns the class object for AVVCContextSettings.
 func GetAVVCContextSettingsClass() AVVCContextSettingsClass {
 	return getAVVCContextSettingsClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVVCContextSettingsClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVVCContextSettingsClass) Class() objc.Class {
 	return ac.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ac AVVCContextSettingsClass) Alloc() AVVCContextSettings {
 	rv := objc.SendIfResponds[AVVCContextSettings](objc.ID(ac.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [AVVCContextSettings.ActivationDeviceUID]
@@ -56,6 +65,8 @@ type AVVCContextSettings struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVVCContextSettingsFromID constructs a [AVVCContextSettings] from an objc.ID.
 func AVVCContextSettingsFromID(id objc.ID) AVVCContextSettings {
 	return AVVCContextSettings{objectivec.Object{ID: id}}
@@ -64,6 +75,8 @@ func AVVCContextSettingsFromID(id objc.ID) AVVCContextSettings {
 // Ensure AVVCContextSettings implements IAVVCContextSettings.
 var _ IAVVCContextSettings = AVVCContextSettings{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [AVVCContextSettings] class.
 //
 // # Methods
@@ -89,18 +102,24 @@ type IAVVCContextSettings interface {
 	InitWithModeDeviceUID(mode int64, uid objectivec.IObject) AVVCContextSettings
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (a AVVCContextSettings) Init() AVVCContextSettings {
 	rv := objc.SendIfResponds[AVVCContextSettings](a.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (a AVVCContextSettings) Autorelease() AVVCContextSettings {
 	rv := objc.SendIfResponds[AVVCContextSettings](a.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewAVVCContextSettings creates a new AVVCContextSettings instance.
 func NewAVVCContextSettings() AVVCContextSettings {
 	class := getAVVCContextSettingsClass()
@@ -108,35 +127,48 @@ func NewAVVCContextSettings() AVVCContextSettings {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewAVVCContextSettingsWithModeDeviceUID(mode int64, uid objectivec.IObject) AVVCContextSettings {
 	instance := getAVVCContextSettingsClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:deviceUID:"), mode, uid)
 	return AVVCContextSettingsFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVCContextSettings) InitWithModeDeviceUID(mode int64, uid objectivec.IObject) AVVCContextSettings {
 	rv := objc.SendIfResponds[AVVCContextSettings](a.ID, objc.Sel("initWithMode:deviceUID:"), mode, uid)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVCContextSettings) ActivationDeviceUID() string {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("activationDeviceUID"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVCContextSettings) SetActivationDeviceUID(value string) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setActivationDeviceUID:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVCContextSettings) ActivationMode() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("activationMode"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVCContextSettings) SetActivationMode(value int64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setActivationMode:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVCContextSettings) AnnounceCallsEnabled() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("announceCallsEnabled"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVCContextSettings) SetAnnounceCallsEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAnnounceCallsEnabled:"), value)
 }

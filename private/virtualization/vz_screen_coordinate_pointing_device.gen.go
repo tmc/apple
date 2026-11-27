@@ -22,26 +22,35 @@ func getVZScreenCoordinatePointingDeviceClass() VZScreenCoordinatePointingDevice
 	return _VZScreenCoordinatePointingDeviceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZScreenCoordinatePointingDeviceClass returns the class object for _VZScreenCoordinatePointingDevice.
 func GetVZScreenCoordinatePointingDeviceClass() VZScreenCoordinatePointingDeviceClass {
 	return getVZScreenCoordinatePointingDeviceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZScreenCoordinatePointingDeviceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZScreenCoordinatePointingDeviceClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZScreenCoordinatePointingDeviceClass) Alloc() VZScreenCoordinatePointingDevice {
 	rv := objc.SendIfResponds[VZScreenCoordinatePointingDevice](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZScreenCoordinatePointingDevice.SendPointerEvents]
@@ -49,6 +58,8 @@ type VZScreenCoordinatePointingDevice struct {
 	VZPointingDevice
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZScreenCoordinatePointingDeviceFromID constructs a [VZScreenCoordinatePointingDevice] from an objc.ID.
 func VZScreenCoordinatePointingDeviceFromID(id objc.ID) VZScreenCoordinatePointingDevice {
 	return VZScreenCoordinatePointingDevice{VZPointingDevice: VZPointingDeviceFromID(id)}
@@ -57,6 +68,8 @@ func VZScreenCoordinatePointingDeviceFromID(id objc.ID) VZScreenCoordinatePointi
 // Ensure VZScreenCoordinatePointingDevice implements IVZScreenCoordinatePointingDevice.
 var _ IVZScreenCoordinatePointingDevice = VZScreenCoordinatePointingDevice{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZScreenCoordinatePointingDevice] class.
 //
 // # Methods
@@ -70,18 +83,24 @@ type IVZScreenCoordinatePointingDevice interface {
 	SendPointerEvents(events objectivec.IObject)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZScreenCoordinatePointingDevice) Init() VZScreenCoordinatePointingDevice {
 	rv := objc.SendIfResponds[VZScreenCoordinatePointingDevice](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZScreenCoordinatePointingDevice) Autorelease() VZScreenCoordinatePointingDevice {
 	rv := objc.SendIfResponds[VZScreenCoordinatePointingDevice](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZScreenCoordinatePointingDevice creates a new VZScreenCoordinatePointingDevice instance.
 func NewVZScreenCoordinatePointingDevice() VZScreenCoordinatePointingDevice {
 	class := getVZScreenCoordinatePointingDeviceClass()
@@ -89,12 +108,14 @@ func NewVZScreenCoordinatePointingDevice() VZScreenCoordinatePointingDevice {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZScreenCoordinatePointingDeviceWithTypeVirtualMachinePointingDeviceIndex(type_ int64, machine objectivec.IObject, index uint64) VZScreenCoordinatePointingDevice {
 	instance := getVZScreenCoordinatePointingDeviceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:virtualMachine:pointingDeviceIndex:"), type_, machine, index)
 	return VZScreenCoordinatePointingDeviceFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZScreenCoordinatePointingDevice) SendPointerEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendPointerEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendPointerEvents:"), events)
 }

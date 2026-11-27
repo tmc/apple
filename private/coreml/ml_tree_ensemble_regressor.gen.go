@@ -24,26 +24,35 @@ func getMLTreeEnsembleRegressorClass() MLTreeEnsembleRegressorClass {
 	return _MLTreeEnsembleRegressorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLTreeEnsembleRegressorClass returns the class object for MLTreeEnsembleRegressor.
 func GetMLTreeEnsembleRegressorClass() MLTreeEnsembleRegressorClass {
 	return getMLTreeEnsembleRegressorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLTreeEnsembleRegressorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLTreeEnsembleRegressorClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLTreeEnsembleRegressorClass) Alloc() MLTreeEnsembleRegressor {
 	rv := objc.SendIfResponds[MLTreeEnsembleRegressor](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLTreeEnsembleRegressor.ModelData]
@@ -59,6 +68,8 @@ type MLTreeEnsembleRegressor struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLTreeEnsembleRegressorFromID constructs a [MLTreeEnsembleRegressor] from an objc.ID.
 func MLTreeEnsembleRegressorFromID(id objc.ID) MLTreeEnsembleRegressor {
 	return MLTreeEnsembleRegressor{objectivec.Object{ID: id}}
@@ -67,6 +78,8 @@ func MLTreeEnsembleRegressorFromID(id objc.ID) MLTreeEnsembleRegressor {
 // Ensure MLTreeEnsembleRegressor implements IMLTreeEnsembleRegressor.
 var _ IMLTreeEnsembleRegressor = MLTreeEnsembleRegressor{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLTreeEnsembleRegressor] class.
 //
 // # Methods
@@ -96,18 +109,24 @@ type IMLTreeEnsembleRegressor interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLTreeEnsembleRegressor) Init() MLTreeEnsembleRegressor {
 	rv := objc.SendIfResponds[MLTreeEnsembleRegressor](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLTreeEnsembleRegressor) Autorelease() MLTreeEnsembleRegressor {
 	rv := objc.SendIfResponds[MLTreeEnsembleRegressor](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLTreeEnsembleRegressor creates a new MLTreeEnsembleRegressor instance.
 func NewMLTreeEnsembleRegressor() MLTreeEnsembleRegressor {
 	class := getMLTreeEnsembleRegressorClass()
@@ -115,10 +134,13 @@ func NewMLTreeEnsembleRegressor() MLTreeEnsembleRegressor {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) ModelData() string {
 	rv := objc.SendIfResponds[*byte](m.ID, objc.Sel("modelData"))
 	return objc.GoString(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) RegressOptionsError(regress objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("regress:options:error:"), regress, options, unsafe.Pointer(&errorPtr))
@@ -129,10 +151,14 @@ func (m MLTreeEnsembleRegressor) RegressOptionsError(regress objectivec.IObject,
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) ScalarRegress(regress []float64) float64 {
 	rv := objc.SendIfResponds[float64](m.ID, objc.Sel("scalarRegress:"), regress)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) ScalarRegressError(regress objectivec.IObject) (float64, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[float64](m.ID, objc.Sel("scalarRegress:error:"), regress, unsafe.Pointer(&errorPtr))
@@ -143,10 +169,13 @@ func (m MLTreeEnsembleRegressor) ScalarRegressError(regress objectivec.IObject) 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) VectorRegressDest(regress []float64, dest []float64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("vectorRegress:dest:"), regress, dest)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) CompileSpecificationToArchiveOptionsError(specification unsafe.Pointer, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleRegressorClass.class), objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options, unsafe.Pointer(&errorPtr))
@@ -157,6 +186,8 @@ func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) CompileSpecifi
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) CompiledVersionForSpecificationOptionsError(specification unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleRegressorClass.class), objc.Sel("compiledVersionForSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
@@ -167,6 +198,8 @@ func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) CompiledVersio
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleRegressorClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -177,6 +210,8 @@ func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) LoadModelFromC
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleRegressorClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -187,6 +222,8 @@ func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) LoadModelFromS
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) LoadModelFromSpecificationWithCompilationOptionsOptionsError(options unsafe.Pointer, options2 objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleRegressorClass.class), objc.Sel("loadModelFromSpecificationWithCompilationOptions:options:error:"), options, options2, unsafe.Pointer(&errorPtr))
@@ -198,18 +235,25 @@ func (_MLTreeEnsembleRegressorClass MLTreeEnsembleRegressorClass) LoadModelFromS
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleRegressor) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

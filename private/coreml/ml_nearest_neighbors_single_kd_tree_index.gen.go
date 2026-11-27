@@ -25,26 +25,35 @@ func getMLNearestNeighborsSingleKdTreeIndexClass() MLNearestNeighborsSingleKdTre
 	return _MLNearestNeighborsSingleKdTreeIndexClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNearestNeighborsSingleKdTreeIndexClass returns the class object for MLNearestNeighborsSingleKdTreeIndex.
 func GetMLNearestNeighborsSingleKdTreeIndexClass() MLNearestNeighborsSingleKdTreeIndexClass {
 	return getMLNearestNeighborsSingleKdTreeIndexClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNearestNeighborsSingleKdTreeIndexClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNearestNeighborsSingleKdTreeIndexClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNearestNeighborsSingleKdTreeIndexClass) Alloc() MLNearestNeighborsSingleKdTreeIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsSingleKdTreeIndex](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLNearestNeighborsSingleKdTreeIndex.ConstructTree]
@@ -65,6 +74,8 @@ type MLNearestNeighborsSingleKdTreeIndex struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNearestNeighborsSingleKdTreeIndexFromID constructs a [MLNearestNeighborsSingleKdTreeIndex] from an objc.ID.
 func MLNearestNeighborsSingleKdTreeIndexFromID(id objc.ID) MLNearestNeighborsSingleKdTreeIndex {
 	return MLNearestNeighborsSingleKdTreeIndex{objectivec.Object{ID: id}}
@@ -73,6 +84,8 @@ func MLNearestNeighborsSingleKdTreeIndexFromID(id objc.ID) MLNearestNeighborsSin
 // Ensure MLNearestNeighborsSingleKdTreeIndex implements IMLNearestNeighborsSingleKdTreeIndex.
 var _ IMLNearestNeighborsSingleKdTreeIndex = MLNearestNeighborsSingleKdTreeIndex{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNearestNeighborsSingleKdTreeIndex] class.
 //
 // # Methods
@@ -112,18 +125,24 @@ type IMLNearestNeighborsSingleKdTreeIndex interface {
 	InitWithDatasetNumberOfDimensionsLeafSizeError(dataset unsafe.Pointer, dimensions uint64, size uint64) (MLNearestNeighborsSingleKdTreeIndex, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNearestNeighborsSingleKdTreeIndex) Init() MLNearestNeighborsSingleKdTreeIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsSingleKdTreeIndex](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNearestNeighborsSingleKdTreeIndex) Autorelease() MLNearestNeighborsSingleKdTreeIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsSingleKdTreeIndex](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNearestNeighborsSingleKdTreeIndex creates a new MLNearestNeighborsSingleKdTreeIndex instance.
 func NewMLNearestNeighborsSingleKdTreeIndex() MLNearestNeighborsSingleKdTreeIndex {
 	class := getMLNearestNeighborsSingleKdTreeIndexClass()
@@ -131,12 +150,14 @@ func NewMLNearestNeighborsSingleKdTreeIndex() MLNearestNeighborsSingleKdTreeInde
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNearestNeighborsSingleKdTreeIndexWithCoder(coder objectivec.IObject) MLNearestNeighborsSingleKdTreeIndex {
 	instance := getMLNearestNeighborsSingleKdTreeIndexClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLNearestNeighborsSingleKdTreeIndexFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNearestNeighborsSingleKdTreeIndexWithDatasetNumberOfDimensionsLeafSizeError(dataset unsafe.Pointer, dimensions uint64, size uint64) (MLNearestNeighborsSingleKdTreeIndex, error) {
 	var errorPtr objc.ID
 	instance := getMLNearestNeighborsSingleKdTreeIndexClass().Alloc()
@@ -151,24 +172,35 @@ func NewMLNearestNeighborsSingleKdTreeIndexWithDatasetNumberOfDimensionsLeafSize
 	return MLNearestNeighborsSingleKdTreeIndexFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) ConstructTree() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("constructTree"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) ConstructTreeForPointsBoundedByStartingIndexCount(by unsafe.Pointer, index uint64, count uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("constructTreeForPointsBoundedBy:startingIndex:count:"), objc.CArray(by), index, count)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) DataPointCount() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("dataPointCount"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) FindKNearestNeighborsToQueryPointInTree(k uint64, neighbors unsafe.Pointer, point unsafe.Pointer, tree objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("findK:nearestNeighbors:toQueryPoint:inTree:"), k, neighbors, point, tree)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) UpdateWithDataError(data unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("updateWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -182,10 +214,14 @@ func (m MLNearestNeighborsSingleKdTreeIndex) UpdateWithDataError(data unsafe.Poi
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) InitWithCoder(coder foundation.INSCoder) MLNearestNeighborsSingleKdTreeIndex {
 	rv := objc.SendIfResponds[MLNearestNeighborsSingleKdTreeIndex](m.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) InitWithDatasetNumberOfDimensionsLeafSizeError(dataset unsafe.Pointer, dimensions uint64, size uint64) (MLNearestNeighborsSingleKdTreeIndex, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithDataset:numberOfDimensions:leafSize:error:"), dataset, dimensions, size, unsafe.Pointer(&errorPtr))
@@ -197,29 +233,41 @@ func (m MLNearestNeighborsSingleKdTreeIndex) InitWithDatasetNumberOfDimensionsLe
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNearestNeighborsSingleKdTreeIndexClass MLNearestNeighborsSingleKdTreeIndexClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLNearestNeighborsSingleKdTreeIndexClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) LeafSize() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("leafSize"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) SetLeafSize(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLeafSize:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) NumDimensions() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numDimensions"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) SetNumDimensions(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNumDimensions:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) Root() IKDNode {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("root"))
 	return KDNodeFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNearestNeighborsSingleKdTreeIndex) SetRoot(value IKDNode) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setRoot:"), value)
 }

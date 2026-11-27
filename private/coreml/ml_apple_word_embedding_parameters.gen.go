@@ -24,26 +24,35 @@ func getMLAppleWordEmbeddingParametersClass() MLAppleWordEmbeddingParametersClas
 	return _MLAppleWordEmbeddingParametersClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLAppleWordEmbeddingParametersClass returns the class object for MLAppleWordEmbeddingParameters.
 func GetMLAppleWordEmbeddingParametersClass() MLAppleWordEmbeddingParametersClass {
 	return getMLAppleWordEmbeddingParametersClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLAppleWordEmbeddingParametersClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLAppleWordEmbeddingParametersClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLAppleWordEmbeddingParametersClass) Alloc() MLAppleWordEmbeddingParameters {
 	rv := objc.SendIfResponds[MLAppleWordEmbeddingParameters](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLAppleWordEmbeddingParameters.InputFeatureName]
@@ -64,6 +73,8 @@ type MLAppleWordEmbeddingParameters struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLAppleWordEmbeddingParametersFromID constructs a [MLAppleWordEmbeddingParameters] from an objc.ID.
 func MLAppleWordEmbeddingParametersFromID(id objc.ID) MLAppleWordEmbeddingParameters {
 	return MLAppleWordEmbeddingParameters{objectivec.Object{ID: id}}
@@ -72,6 +83,8 @@ func MLAppleWordEmbeddingParametersFromID(id objc.ID) MLAppleWordEmbeddingParame
 // Ensure MLAppleWordEmbeddingParameters implements IMLAppleWordEmbeddingParameters.
 var _ IMLAppleWordEmbeddingParameters = MLAppleWordEmbeddingParameters{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLAppleWordEmbeddingParameters] class.
 //
 // # Methods
@@ -111,18 +124,24 @@ type IMLAppleWordEmbeddingParameters interface {
 	InitWithDataLanguageInputFeatureNameOutputFeatureNameModelDataMetadataError(data uint64, language objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, data2 objectivec.IObject, metadata objectivec.IObject) (MLAppleWordEmbeddingParameters, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLAppleWordEmbeddingParameters) Init() MLAppleWordEmbeddingParameters {
 	rv := objc.SendIfResponds[MLAppleWordEmbeddingParameters](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLAppleWordEmbeddingParameters) Autorelease() MLAppleWordEmbeddingParameters {
 	rv := objc.SendIfResponds[MLAppleWordEmbeddingParameters](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLAppleWordEmbeddingParameters creates a new MLAppleWordEmbeddingParameters instance.
 func NewMLAppleWordEmbeddingParameters() MLAppleWordEmbeddingParameters {
 	class := getMLAppleWordEmbeddingParametersClass()
@@ -130,6 +149,7 @@ func NewMLAppleWordEmbeddingParameters() MLAppleWordEmbeddingParameters {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleWordEmbeddingParametersWithDataLanguageInputFeatureNameOutputFeatureNameModelDataError(data uint64, language objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, data2 objectivec.IObject) (MLAppleWordEmbeddingParameters, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleWordEmbeddingParametersClass().Alloc()
@@ -144,6 +164,7 @@ func NewMLAppleWordEmbeddingParametersWithDataLanguageInputFeatureNameOutputFeat
 	return MLAppleWordEmbeddingParametersFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleWordEmbeddingParametersWithDataLanguageInputFeatureNameOutputFeatureNameModelDataMetadataError(data uint64, language objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, data2 objectivec.IObject, metadata objectivec.IObject) (MLAppleWordEmbeddingParameters, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleWordEmbeddingParametersClass().Alloc()
@@ -158,6 +179,7 @@ func NewMLAppleWordEmbeddingParametersWithDataLanguageInputFeatureNameOutputFeat
 	return MLAppleWordEmbeddingParametersFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) InitWithDataLanguageInputFeatureNameOutputFeatureNameModelDataError(data uint64, language objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, data2 objectivec.IObject) (MLAppleWordEmbeddingParameters, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:error:"), data, language, name, name2, data2, unsafe.Pointer(&errorPtr))
@@ -168,6 +190,8 @@ func (m MLAppleWordEmbeddingParameters) InitWithDataLanguageInputFeatureNameOutp
 	return MLAppleWordEmbeddingParametersFromID(rv), nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) InitWithDataLanguageInputFeatureNameOutputFeatureNameModelDataMetadataError(data uint64, language objectivec.IObject, name objectivec.IObject, name2 objectivec.IObject, data2 objectivec.IObject, metadata objectivec.IObject) (MLAppleWordEmbeddingParameters, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithData:language:inputFeatureName:outputFeatureName:modelData:metadata:error:"), data, language, name, name2, data2, metadata, unsafe.Pointer(&errorPtr))
@@ -179,45 +203,68 @@ func (m MLAppleWordEmbeddingParameters) InitWithDataLanguageInputFeatureNameOutp
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) InputFeatureName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputFeatureName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) SetInputFeatureName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setInputFeatureName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) Language() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("language"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) SetLanguage(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLanguage:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) Metadata() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("metadata"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) SetMetadata(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMetadata:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) ModelParameterData() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelParameterData"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) SetModelParameterData(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelParameterData:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) OutputFeatureName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputFeatureName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) SetOutputFeatureName(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setOutputFeatureName:"), objc.String(value))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) Revision() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("revision"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLAppleWordEmbeddingParameters) SetRevision(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setRevision:"), value)
 }

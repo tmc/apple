@@ -126,7 +126,7 @@ func CreateNATAttachment(isolate bool) (vz.VZNetworkDeviceAttachment, error) {
 		return vz.VZNetworkDeviceAttachment{}, fmt.Errorf("create NAT attachment")
 	}
 	if isolate {
-		privvz.VZNATNetworkDeviceAttachmentFromID(attachment.ID).SetInterfaceIsolationEnabled(true)
+		privvz.VZNATNetworkDeviceAttachment{VZNATNetworkDeviceAttachment: attachment}.SetInterfaceIsolationEnabled(true)
 	}
 	return vz.VZNetworkDeviceAttachmentFromID(attachment.ID), nil
 }
@@ -142,7 +142,7 @@ func CreateBridgedAttachment(identifier string, macNAT bool) (vz.VZNetworkDevice
 		return vz.VZNetworkDeviceAttachment{}, fmt.Errorf("create bridged attachment for %s", identifier)
 	}
 	if macNAT {
-		privvz.VZBridgedNetworkDeviceAttachmentFromID(attachment.ID).SetMacNatEnabled(true)
+		privvz.VZBridgedNetworkDeviceAttachment{VZBridgedNetworkDeviceAttachment: attachment}.SetMacNatEnabled(true)
 	}
 	return attachment.VZNetworkDeviceAttachment, nil
 }

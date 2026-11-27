@@ -22,26 +22,35 @@ func getMLMetalDeviceObserverClass() MLMetalDeviceObserverClass {
 	return _MLMetalDeviceObserverClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLMetalDeviceObserverClass returns the class object for MLMetalDeviceObserver.
 func GetMLMetalDeviceObserverClass() MLMetalDeviceObserverClass {
 	return getMLMetalDeviceObserverClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLMetalDeviceObserverClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLMetalDeviceObserverClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLMetalDeviceObserverClass) Alloc() MLMetalDeviceObserver {
 	rv := objc.SendIfResponds[MLMetalDeviceObserver](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLMetalDeviceObserver.CopyAllMTLDevicesWithHandlerDeviceObserver]
@@ -51,6 +60,8 @@ type MLMetalDeviceObserver struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLMetalDeviceObserverFromID constructs a [MLMetalDeviceObserver] from an objc.ID.
 func MLMetalDeviceObserverFromID(id objc.ID) MLMetalDeviceObserver {
 	return MLMetalDeviceObserver{objectivec.Object{ID: id}}
@@ -59,6 +70,8 @@ func MLMetalDeviceObserverFromID(id objc.ID) MLMetalDeviceObserver {
 // Ensure MLMetalDeviceObserver implements IMLMetalDeviceObserver.
 var _ IMLMetalDeviceObserver = MLMetalDeviceObserver{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLMetalDeviceObserver] class.
 //
 // # Methods
@@ -76,18 +89,24 @@ type IMLMetalDeviceObserver interface {
 	StopObserving(observing objectivec.IObject)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLMetalDeviceObserver) Init() MLMetalDeviceObserver {
 	rv := objc.SendIfResponds[MLMetalDeviceObserver](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLMetalDeviceObserver) Autorelease() MLMetalDeviceObserver {
 	rv := objc.SendIfResponds[MLMetalDeviceObserver](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLMetalDeviceObserver creates a new MLMetalDeviceObserver instance.
 func NewMLMetalDeviceObserver() MLMetalDeviceObserver {
 	class := getMLMetalDeviceObserverClass()
@@ -95,16 +114,23 @@ func NewMLMetalDeviceObserver() MLMetalDeviceObserver {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMetalDeviceObserver) CopyAllMTLDevicesWithHandlerDeviceObserver(handler VoidHandler, observer *objc.ID) objectivec.IObject {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyAllMTLDevicesWithHandler:deviceObserver:"), _block0, observer)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMetalDeviceObserver) StartObservingWithBlockDeviceObserver(block VoidHandler, observer *objc.ID) objectivec.IObject {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("startObservingWithBlock:deviceObserver:"), _block0, observer)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMetalDeviceObserver) StopObserving(observing objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("stopObserving:"), observing)
 }

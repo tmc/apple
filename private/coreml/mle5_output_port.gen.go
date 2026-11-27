@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,26 +26,35 @@ func getMLE5OutputPortClass() MLE5OutputPortClass {
 	return _MLE5OutputPortClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLE5OutputPortClass returns the class object for MLE5OutputPort.
 func GetMLE5OutputPortClass() MLE5OutputPortClass {
 	return getMLE5OutputPortClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLE5OutputPortClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLE5OutputPortClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLE5OutputPortClass) Alloc() MLE5OutputPort {
 	rv := objc.SendIfResponds[MLE5OutputPort](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLE5OutputPort.Binder]
@@ -69,6 +79,8 @@ type MLE5OutputPort struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLE5OutputPortFromID constructs a [MLE5OutputPort] from an objc.ID.
 func MLE5OutputPortFromID(id objc.ID) MLE5OutputPort {
 	return MLE5OutputPort{objectivec.Object{ID: id}}
@@ -77,6 +89,8 @@ func MLE5OutputPortFromID(id objc.ID) MLE5OutputPort {
 // Ensure MLE5OutputPort implements IMLE5OutputPort.
 var _ IMLE5OutputPort = MLE5OutputPort{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLE5OutputPort] class.
 //
 // # Methods
@@ -107,8 +121,8 @@ type IMLE5OutputPort interface {
 	Binder() IMLE5OutputPortBinder
 	SetBinder(value IMLE5OutputPortBinder)
 	BoundFeatureDirectly() bool
-	FeatureDescription() IMLFeatureDescription
-	FeatureValue() IMLFeatureValue
+	FeatureDescription() publicapi.IMLFeatureDescription
+	FeatureValue() publicapi.IMLFeatureValue
 	Name() string
 	OutputBackingWasDirectlyBound() bool
 	PixelBufferPool() IMLPixelBufferPool
@@ -124,18 +138,24 @@ type IMLE5OutputPort interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLE5OutputPort) Init() MLE5OutputPort {
 	rv := objc.SendIfResponds[MLE5OutputPort](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLE5OutputPort) Autorelease() MLE5OutputPort {
 	rv := objc.SendIfResponds[MLE5OutputPort](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLE5OutputPort creates a new MLE5OutputPort instance.
 func NewMLE5OutputPort() MLE5OutputPort {
 	class := getMLE5OutputPortClass()
@@ -143,12 +163,14 @@ func NewMLE5OutputPort() MLE5OutputPort {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5OutputPortWithPortHandleNameFeatureDescription(handle E5rtIOPortRef, name objectivec.IObject, description objectivec.IObject) MLE5OutputPort {
 	instance := getMLE5OutputPortClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPortHandle:name:featureDescription:"), handle, name, description)
 	return MLE5OutputPortFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) PrepareWithOptionsError(options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("prepareWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
@@ -162,69 +184,102 @@ func (m MLE5OutputPort) PrepareWithOptionsError(options objectivec.IObject) (boo
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) Reset() {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) ReusableForOutputBackingWillBindDirectly(backing objectivec.IObject) (bool, bool) {
 	var directly bool
 	rv := objc.Send[bool](m.ID, objc.Sel("reusableForOutputBacking:willBindDirectly:"), backing, unsafe.Pointer(&directly))
 	return directly, rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) InitWithPortHandleNameFeatureDescription(handle E5rtIOPortRef, name objectivec.IObject, description objectivec.IObject) MLE5OutputPort {
 	rv := objc.SendIfResponds[MLE5OutputPort](m.ID, objc.Sel("initWithPortHandle:name:featureDescription:"), handle, name, description)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) Binder() IMLE5OutputPortBinder {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("binder"))
 	return MLE5OutputPortBinderFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) SetBinder(value IMLE5OutputPortBinder) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBinder:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) BoundFeatureDirectly() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("boundFeatureDirectly"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (m MLE5OutputPort) FeatureDescription() IMLFeatureDescription {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLE5OutputPort) FeatureDescription() publicapi.IMLFeatureDescription {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("featureDescription"))
-	return MLFeatureDescriptionFromID(objc.ID(rv))
+	return publicapi.MLFeatureDescriptionFromID(objc.ID(rv))
 }
-func (m MLE5OutputPort) FeatureValue() IMLFeatureValue {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLE5OutputPort) FeatureValue() publicapi.IMLFeatureValue {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("featureValue"))
-	return MLFeatureValueFromID(objc.ID(rv))
+	return publicapi.MLFeatureValueFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) Name() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) OutputBackingWasDirectlyBound() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("outputBackingWasDirectlyBound"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) PixelBufferPool() IMLPixelBufferPool {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("pixelBufferPool"))
 	return MLPixelBufferPoolFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) SetPixelBufferPool(value IMLPixelBufferPool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPixelBufferPool:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) PortHandle() E5rtIOPortRef {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("portHandle"))
 	return E5rtIOPortRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5OutputPort) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

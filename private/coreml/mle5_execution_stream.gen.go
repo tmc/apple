@@ -26,26 +26,35 @@ func getMLE5ExecutionStreamClass() MLE5ExecutionStreamClass {
 	return _MLE5ExecutionStreamClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLE5ExecutionStreamClass returns the class object for MLE5ExecutionStream.
 func GetMLE5ExecutionStreamClass() MLE5ExecutionStreamClass {
 	return getMLE5ExecutionStreamClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLE5ExecutionStreamClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLE5ExecutionStreamClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLE5ExecutionStreamClass) Alloc() MLE5ExecutionStream {
 	rv := objc.SendIfResponds[MLE5ExecutionStream](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLE5ExecutionStream._executeStreamError]
@@ -78,6 +87,8 @@ type MLE5ExecutionStream struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLE5ExecutionStreamFromID constructs a [MLE5ExecutionStream] from an objc.ID.
 func MLE5ExecutionStreamFromID(id objc.ID) MLE5ExecutionStream {
 	return MLE5ExecutionStream{objectivec.Object{ID: id}}
@@ -86,6 +97,8 @@ func MLE5ExecutionStreamFromID(id objc.ID) MLE5ExecutionStream {
 // Ensure MLE5ExecutionStream implements IMLE5ExecutionStream.
 var _ IMLE5ExecutionStream = MLE5ExecutionStream{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLE5ExecutionStream] class.
 //
 // # Methods
@@ -149,18 +162,24 @@ type IMLE5ExecutionStream interface {
 	SubmitWithCompletionHandler(handler ErrorHandler)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLE5ExecutionStream) Init() MLE5ExecutionStream {
 	rv := objc.SendIfResponds[MLE5ExecutionStream](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLE5ExecutionStream) Autorelease() MLE5ExecutionStream {
 	rv := objc.SendIfResponds[MLE5ExecutionStream](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLE5ExecutionStream creates a new MLE5ExecutionStream instance.
 func NewMLE5ExecutionStream() MLE5ExecutionStream {
 	class := getMLE5ExecutionStreamClass()
@@ -182,6 +201,8 @@ func (m MLE5ExecutionStream) _executeStreamError(stream E5rtExecutionStreamRef) 
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ExecuteStreamError is an exported wrapper for the private method _executeStreamError.
 func (m MLE5ExecutionStream) ExecuteStreamError(stream E5rtExecutionStreamRef) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_executeStream:error:")) {
@@ -191,6 +212,8 @@ func (m MLE5ExecutionStream) ExecuteStreamError(stream E5rtExecutionStreamRef) (
 	return m._executeStreamError(stream)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanExecuteStreamError reports whether the receiver responds to the private selector _executeStream:error:.
 func (m MLE5ExecutionStream) CanExecuteStreamError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_executeStream:error:"))
@@ -209,6 +232,8 @@ func (m MLE5ExecutionStream) _prepareForInputFeaturesOptionsError(features objec
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PrepareForInputFeaturesOptionsError is an exported wrapper for the private method _prepareForInputFeaturesOptionsError.
 func (m MLE5ExecutionStream) PrepareForInputFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_prepareForInputFeatures:options:error:")) {
@@ -218,6 +243,8 @@ func (m MLE5ExecutionStream) PrepareForInputFeaturesOptionsError(features object
 	return m._prepareForInputFeaturesOptionsError(features, options)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPrepareForInputFeaturesOptionsError reports whether the receiver responds to the private selector _prepareForInputFeatures:options:error:.
 func (m MLE5ExecutionStream) CanPrepareForInputFeaturesOptionsError() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_prepareForInputFeatures:options:error:"))
@@ -226,6 +253,8 @@ func (m MLE5ExecutionStream) _reset() {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_reset"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Reset is an exported wrapper for the private method _reset.
 func (m MLE5ExecutionStream) Reset() error {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_reset")) {
@@ -236,6 +265,8 @@ func (m MLE5ExecutionStream) Reset() error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanReset reports whether the receiver responds to the private selector _reset.
 func (m MLE5ExecutionStream) CanReset() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_reset"))
@@ -245,6 +276,8 @@ func (m MLE5ExecutionStream) _reusableForInputFeaturesOptions(features objective
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ReusableForInputFeaturesOptions is an exported wrapper for the private method _reusableForInputFeaturesOptions.
 func (m MLE5ExecutionStream) ReusableForInputFeaturesOptions(features objectivec.IObject, options objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_reusableForInputFeatures:options:")) {
@@ -254,6 +287,8 @@ func (m MLE5ExecutionStream) ReusableForInputFeaturesOptions(features objectivec
 	return m._reusableForInputFeaturesOptions(features, options), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanReusableForInputFeaturesOptions reports whether the receiver responds to the private selector _reusableForInputFeatures:options:.
 func (m MLE5ExecutionStream) CanReusableForInputFeaturesOptions() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_reusableForInputFeatures:options:"))
@@ -262,6 +297,8 @@ func (m MLE5ExecutionStream) _setANEExecutionPriorityWithOptions(options objecti
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_setANEExecutionPriorityWithOptions:"), options)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetANEExecutionPriorityWithOptions is an exported wrapper for the private method _setANEExecutionPriorityWithOptions.
 func (m MLE5ExecutionStream) SetANEExecutionPriorityWithOptions(options objectivec.IObject) error {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_setANEExecutionPriorityWithOptions:")) {
@@ -272,13 +309,19 @@ func (m MLE5ExecutionStream) SetANEExecutionPriorityWithOptions(options objectiv
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetANEExecutionPriorityWithOptions reports whether the receiver responds to the private selector _setANEExecutionPriorityWithOptions:.
 func (m MLE5ExecutionStream) CanSetANEExecutionPriorityWithOptions() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_setANEExecutionPriorityWithOptions:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) CancelPendingReset() {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelPendingReset"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) ExecuteForInputFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("executeForInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
@@ -292,6 +335,8 @@ func (m MLE5ExecutionStream) ExecuteForInputFeaturesOptionsError(features object
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) PrepareAsyncSubmissionForInputFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("prepareAsyncSubmissionForInputFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
@@ -305,17 +350,25 @@ func (m MLE5ExecutionStream) PrepareAsyncSubmissionForInputFeaturesOptionsError(
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) ResetAfterLingering(lingering float64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resetAfterLingering:"), lingering)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) ReusableForAsyncSubmissionForInputFeaturesOptions(features objectivec.IObject, options objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("reusableForAsyncSubmissionForInputFeatures:options:"), features, options)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) ReusableForSyncPredictionForInputFeaturesOptions(features objectivec.IObject, options objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("reusableForSyncPredictionForInputFeatures:options:"), features, options)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SerializeInferenceFrameDataForOptionsError(options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("serializeInferenceFrameDataForOptions:error:"), options, unsafe.Pointer(&errorPtr))
@@ -329,6 +382,8 @@ func (m MLE5ExecutionStream) SerializeInferenceFrameDataForOptionsError(options 
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SetupOperationForInputFeaturesOperationPoolError(features objectivec.IObject, pool objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setupOperationForInputFeatures:operationPool:error:"), features, pool, unsafe.Pointer(&errorPtr))
@@ -342,55 +397,83 @@ func (m MLE5ExecutionStream) SetupOperationForInputFeaturesOperationPoolError(fe
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SubmitWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("submitWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) OperationPool() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("operationPool"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SetOperationPool(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setOperationPool:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) Operations() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("operations"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SetOperations(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setOperations:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) ResetQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resetQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) ResetTimer() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resetTimer"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SetResetTimer(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setResetTimer:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) State() int64 {
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("state"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SetState(value int64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setState:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) StreamHandle() E5rtExecutionStreamRef {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("streamHandle"))
 	return E5rtExecutionStreamRef(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) SetStreamHandle(value E5rtExecutionStreamRef) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setStreamHandle:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ExecutionStream) StreamId() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("streamId"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Submit is a synchronous wrapper around [MLE5ExecutionStream.SubmitWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLE5ExecutionStream) Submit(ctx context.Context) error {

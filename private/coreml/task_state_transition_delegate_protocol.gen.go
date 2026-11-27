@@ -11,6 +11,8 @@ import (
 
 var _ = fmt.Sprintf
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLTaskStateTransitionDelegate protocol.
 type MLTaskStateTransitionDelegate interface {
 	objectivec.IObject
@@ -31,15 +33,20 @@ type MLTaskStateTransitionDelegate interface {
 	OnSuspensionWithTaskContext(context objectivec.IObject)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLTaskStateTransitionDelegateObject wraps an existing Objective-C object that conforms to the MLTaskStateTransitionDelegate protocol.
 type MLTaskStateTransitionDelegateObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLTaskStateTransitionDelegateObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLTaskStateTransitionDelegateObjectFromID constructs a [MLTaskStateTransitionDelegateObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func MLTaskStateTransitionDelegateObjectFromID(id objc.ID) MLTaskStateTransitionDelegateObject {
@@ -48,22 +55,33 @@ func MLTaskStateTransitionDelegateObjectFromID(id objc.ID) MLTaskStateTransition
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLTaskStateTransitionDelegateObject) OnCancellation() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("onCancellation"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLTaskStateTransitionDelegateObject) OnCompletionWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("onCompletionWithTaskContext:"), context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLTaskStateTransitionDelegateObject) OnFailureWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("onFailureWithTaskContext:"), context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLTaskStateTransitionDelegateObject) OnResumptionWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("onResumptionWithTaskContext:"), context)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLTaskStateTransitionDelegateObject) OnSuspensionWithTaskContext(context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("onSuspensionWithTaskContext:"), context)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLTaskStateTransitionDelegateConfig holds optional typed callbacks for [MLTaskStateTransitionDelegate] methods.
 // Set non-nil fields to register the corresponding Objective-C delegate method.
 // Methods with nil callbacks are not registered, so [NSObject.RespondsToSelector]
@@ -74,6 +92,8 @@ type MLTaskStateTransitionDelegateConfig struct {
 	OnCancellation func()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLTaskStateTransitionDelegate creates an Objective-C object implementing the [MLTaskStateTransitionDelegate] protocol.
 //
 // Each call registers a unique Objective-C class containing only the methods

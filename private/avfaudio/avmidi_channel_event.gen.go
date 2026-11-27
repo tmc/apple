@@ -3,45 +3,18 @@
 package avfaudio
 
 import (
-	"sync"
-
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
-// The class instance for the [AVMIDIChannelEvent] class.
-var (
-	_AVMIDIChannelEventClass     AVMIDIChannelEventClass
-	_AVMIDIChannelEventClassOnce sync.Once
-)
-
-func getAVMIDIChannelEventClass() AVMIDIChannelEventClass {
-	_AVMIDIChannelEventClassOnce.Do(func() {
-		_AVMIDIChannelEventClass = AVMIDIChannelEventClass{class: objc.GetClass("AVMIDIChannelEvent")}
-	})
-	return _AVMIDIChannelEventClass
-}
-
-// GetAVMIDIChannelEventClass returns the class object for AVMIDIChannelEvent.
-func GetAVMIDIChannelEventClass() AVMIDIChannelEventClass {
-	return getAVMIDIChannelEventClass()
-}
-
-type AVMIDIChannelEventClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (ac AVMIDIChannelEventClass) Class() objc.Class {
-	return ac.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (ac AVMIDIChannelEventClass) Alloc() AVMIDIChannelEvent {
-	rv := objc.SendIfResponds[AVMIDIChannelEvent](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVMIDIChannelEvent extends [publicapi.AVMIDIChannelEvent] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVMIDIChannelEvent{AVMIDIChannelEvent: x}
+//
 // # Methods
 //
 //   - [AVMIDIChannelEvent.Data1]
@@ -50,79 +23,35 @@ func (ac AVMIDIChannelEventClass) Alloc() AVMIDIChannelEvent {
 //   - [AVMIDIChannelEvent.SetData2]
 //   - [AVMIDIChannelEvent.InitWithChannelStatusData1Data2]
 type AVMIDIChannelEvent struct {
-	objectivec.Object
+	publicapi.AVMIDIChannelEvent
 }
 
-// AVMIDIChannelEventFromID constructs a [AVMIDIChannelEvent] from an objc.ID.
-func AVMIDIChannelEventFromID(id objc.ID) AVMIDIChannelEvent {
-	return AVMIDIChannelEvent{objectivec.Object{ID: id}}
-}
+var _ publicapi.IAVMIDIChannelEvent = AVMIDIChannelEvent{}
 
-// NOTE: AVMIDIChannelEvent embeds objectivec.Object because the parent type is
-// unavailable, but IAVMIDIChannelEvent embeds IAVMusicEvent, which that fallback
-// cannot satisfy; skip compile-time assertion.
-
-// An interface definition for the [AVMIDIChannelEvent] class.
-//
-// # Methods
-//
-//   - [IAVMIDIChannelEvent.Data1]
-//   - [IAVMIDIChannelEvent.Data2]
-//   - [IAVMIDIChannelEvent.SetData1]
-//   - [IAVMIDIChannelEvent.SetData2]
-//   - [IAVMIDIChannelEvent.InitWithChannelStatusData1Data2]
-type IAVMIDIChannelEvent interface {
-	IAVMusicEvent
-
-	// Topic: Methods
-
-	Data1() byte
-	Data2() byte
-	SetData1(data1 byte)
-	SetData2(data2 byte)
-	InitWithChannelStatusData1Data2(channel byte, status byte, data1 byte, data2 byte) AVMIDIChannelEvent
-}
-
-// Init initializes the instance.
-func (a AVMIDIChannelEvent) Init() AVMIDIChannelEvent {
-	rv := objc.SendIfResponds[AVMIDIChannelEvent](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVMIDIChannelEvent) Autorelease() AVMIDIChannelEvent {
-	rv := objc.SendIfResponds[AVMIDIChannelEvent](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVMIDIChannelEvent creates a new AVMIDIChannelEvent instance.
-func NewAVMIDIChannelEvent() AVMIDIChannelEvent {
-	class := getAVMIDIChannelEventClass()
-	rv := objc.SendIfResponds[AVMIDIChannelEvent](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVMIDIChannelEventWithChannelStatusData1Data2(channel byte, status byte, data1 byte, data2 byte) AVMIDIChannelEvent {
-	instance := getAVMIDIChannelEventClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:status:data1:data2:"), channel, status, data1, data2)
-	return AVMIDIChannelEventFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVMIDIChannelEvent) Data1() byte {
 	rv := objc.SendIfResponds[byte](a.ID, objc.Sel("data1"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVMIDIChannelEvent) Data2() byte {
 	rv := objc.SendIfResponds[byte](a.ID, objc.Sel("data2"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVMIDIChannelEvent) SetData1(data1 byte) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setData1:"), data1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setData1:"), data1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVMIDIChannelEvent) SetData2(data2 byte) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setData2:"), data2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setData2:"), data2)
 }
-func (a AVMIDIChannelEvent) InitWithChannelStatusData1Data2(channel byte, status byte, data1 byte, data2 byte) AVMIDIChannelEvent {
-	rv := objc.SendIfResponds[AVMIDIChannelEvent](a.ID, objc.Sel("initWithChannel:status:data1:data2:"), channel, status, data1, data2)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVMIDIChannelEvent) InitWithChannelStatusData1Data2(channel byte, status byte, data1 byte, data2 byte) publicapi.AVMIDIChannelEvent {
+	rv := objc.SendIfResponds[publicapi.AVMIDIChannelEvent](a.ID, objc.Sel("initWithChannel:status:data1:data2:"), channel, status, data1, data2)
 	return rv
 }

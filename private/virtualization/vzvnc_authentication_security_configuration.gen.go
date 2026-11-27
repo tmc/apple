@@ -23,26 +23,35 @@ func getVZVNCAuthenticationSecurityConfigurationClass() VZVNCAuthenticationSecur
 	return _VZVNCAuthenticationSecurityConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZVNCAuthenticationSecurityConfigurationClass returns the class object for _VZVNCAuthenticationSecurityConfiguration.
 func GetVZVNCAuthenticationSecurityConfigurationClass() VZVNCAuthenticationSecurityConfigurationClass {
 	return getVZVNCAuthenticationSecurityConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZVNCAuthenticationSecurityConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZVNCAuthenticationSecurityConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZVNCAuthenticationSecurityConfigurationClass) Alloc() VZVNCAuthenticationSecurityConfiguration {
 	rv := objc.SendIfResponds[VZVNCAuthenticationSecurityConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZVNCAuthenticationSecurityConfiguration.Password]
@@ -51,6 +60,8 @@ type VZVNCAuthenticationSecurityConfiguration struct {
 	VZVNCSecurityConfiguration
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZVNCAuthenticationSecurityConfigurationFromID constructs a [VZVNCAuthenticationSecurityConfiguration] from an objc.ID.
 func VZVNCAuthenticationSecurityConfigurationFromID(id objc.ID) VZVNCAuthenticationSecurityConfiguration {
 	return VZVNCAuthenticationSecurityConfiguration{VZVNCSecurityConfiguration: VZVNCSecurityConfigurationFromID(id)}
@@ -59,6 +70,8 @@ func VZVNCAuthenticationSecurityConfigurationFromID(id objc.ID) VZVNCAuthenticat
 // Ensure VZVNCAuthenticationSecurityConfiguration implements IVZVNCAuthenticationSecurityConfiguration.
 var _ IVZVNCAuthenticationSecurityConfiguration = VZVNCAuthenticationSecurityConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZVNCAuthenticationSecurityConfiguration] class.
 //
 // # Methods
@@ -74,18 +87,24 @@ type IVZVNCAuthenticationSecurityConfiguration interface {
 	InitWithPassword(password objectivec.IObject) VZVNCAuthenticationSecurityConfiguration
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZVNCAuthenticationSecurityConfiguration) Init() VZVNCAuthenticationSecurityConfiguration {
 	rv := objc.SendIfResponds[VZVNCAuthenticationSecurityConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZVNCAuthenticationSecurityConfiguration) Autorelease() VZVNCAuthenticationSecurityConfiguration {
 	rv := objc.SendIfResponds[VZVNCAuthenticationSecurityConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZVNCAuthenticationSecurityConfiguration creates a new VZVNCAuthenticationSecurityConfiguration instance.
 func NewVZVNCAuthenticationSecurityConfiguration() VZVNCAuthenticationSecurityConfiguration {
 	class := getVZVNCAuthenticationSecurityConfigurationClass()
@@ -93,17 +112,20 @@ func NewVZVNCAuthenticationSecurityConfiguration() VZVNCAuthenticationSecurityCo
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZVNCAuthenticationSecurityConfigurationWithPassword(password objectivec.IObject) VZVNCAuthenticationSecurityConfiguration {
 	instance := getVZVNCAuthenticationSecurityConfigurationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPassword:"), password)
 	return VZVNCAuthenticationSecurityConfigurationFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVNCAuthenticationSecurityConfiguration) InitWithPassword(password objectivec.IObject) VZVNCAuthenticationSecurityConfiguration {
 	rv := objc.SendIfResponds[VZVNCAuthenticationSecurityConfiguration](v.ID, objc.Sel("initWithPassword:"), password)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVNCAuthenticationSecurityConfiguration) Password() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("password"))
 	return foundation.NSStringFromID(rv).String()

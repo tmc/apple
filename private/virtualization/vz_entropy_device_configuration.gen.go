@@ -3,107 +3,32 @@
 package virtualization
 
 import (
-	"sync"
-
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZEntropyDeviceConfiguration] class.
-var (
-	_VZEntropyDeviceConfigurationClass     VZEntropyDeviceConfigurationClass
-	_VZEntropyDeviceConfigurationClassOnce sync.Once
-)
-
-func getVZEntropyDeviceConfigurationClass() VZEntropyDeviceConfigurationClass {
-	_VZEntropyDeviceConfigurationClassOnce.Do(func() {
-		_VZEntropyDeviceConfigurationClass = VZEntropyDeviceConfigurationClass{class: objc.GetClass("VZEntropyDeviceConfiguration")}
-	})
-	return _VZEntropyDeviceConfigurationClass
-}
-
-// GetVZEntropyDeviceConfigurationClass returns the class object for VZEntropyDeviceConfiguration.
-func GetVZEntropyDeviceConfigurationClass() VZEntropyDeviceConfigurationClass {
-	return getVZEntropyDeviceConfigurationClass()
-}
-
-type VZEntropyDeviceConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZEntropyDeviceConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZEntropyDeviceConfigurationClass) Alloc() VZEntropyDeviceConfiguration {
-	rv := objc.SendIfResponds[VZEntropyDeviceConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZEntropyDeviceConfiguration extends [publicapi.VZEntropyDeviceConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZEntropyDeviceConfiguration{VZEntropyDeviceConfiguration: x}
+//
 // # Methods
 //
-//   - [VZEntropyDeviceConfiguration._entropyDevice]
 //   - [VZEntropyDeviceConfiguration._init]
-//   - [VZEntropyDeviceConfiguration.DebugDescription]
-//   - [VZEntropyDeviceConfiguration.Description]
+//   - [VZEntropyDeviceConfiguration._entropyDevice]
+//   - [VZEntropyDeviceConfiguration.CanEntropyDevice]
+//   - [VZEntropyDeviceConfiguration.EntropyDevice]
 //   - [VZEntropyDeviceConfiguration.Hash]
 //   - [VZEntropyDeviceConfiguration.Superclass]
 type VZEntropyDeviceConfiguration struct {
-	objectivec.Object
+	publicapi.VZEntropyDeviceConfiguration
 }
 
-// VZEntropyDeviceConfigurationFromID constructs a [VZEntropyDeviceConfiguration] from an objc.ID.
-func VZEntropyDeviceConfigurationFromID(id objc.ID) VZEntropyDeviceConfiguration {
-	return VZEntropyDeviceConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZEntropyDeviceConfiguration implements IVZEntropyDeviceConfiguration.
-var _ IVZEntropyDeviceConfiguration = VZEntropyDeviceConfiguration{}
-
-// An interface definition for the [VZEntropyDeviceConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZEntropyDeviceConfiguration._entropyDevice]
-//   - [IVZEntropyDeviceConfiguration._init]
-//   - [IVZEntropyDeviceConfiguration.DebugDescription]
-//   - [IVZEntropyDeviceConfiguration.Description]
-//   - [IVZEntropyDeviceConfiguration.Hash]
-//   - [IVZEntropyDeviceConfiguration.Superclass]
-type IVZEntropyDeviceConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_entropyDevice() int32
-	_init() objectivec.IObject
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZEntropyDeviceConfiguration) Init() VZEntropyDeviceConfiguration {
-	rv := objc.SendIfResponds[VZEntropyDeviceConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZEntropyDeviceConfiguration) Autorelease() VZEntropyDeviceConfiguration {
-	rv := objc.SendIfResponds[VZEntropyDeviceConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZEntropyDeviceConfiguration creates a new VZEntropyDeviceConfiguration instance.
-func NewVZEntropyDeviceConfiguration() VZEntropyDeviceConfiguration {
-	class := getVZEntropyDeviceConfigurationClass()
-	rv := objc.SendIfResponds[VZEntropyDeviceConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZEntropyDeviceConfiguration = VZEntropyDeviceConfiguration{}
 
 func (v VZEntropyDeviceConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
@@ -115,11 +40,15 @@ func (v VZEntropyDeviceConfiguration) _entropyDevice() int32 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanEntropyDevice reports whether the receiver responds to the private selector _entropyDevice.
 func (v VZEntropyDeviceConfiguration) CanEntropyDevice() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_entropyDevice"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EntropyDevice is an exported wrapper for the private property _entropyDevice.
 func (v VZEntropyDeviceConfiguration) EntropyDevice() (int32, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_entropyDevice")) {
@@ -127,18 +56,14 @@ func (v VZEntropyDeviceConfiguration) EntropyDevice() (int32, error) {
 	}
 	return v._entropyDevice(), nil
 }
-func (v VZEntropyDeviceConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZEntropyDeviceConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZEntropyDeviceConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZEntropyDeviceConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

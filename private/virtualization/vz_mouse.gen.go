@@ -22,26 +22,35 @@ func getVZMouseClass() VZMouseClass {
 	return _VZMouseClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMouseClass returns the class object for _VZMouse.
 func GetVZMouseClass() VZMouseClass {
 	return getVZMouseClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMouseClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMouseClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZMouseClass) Alloc() VZMouse {
 	rv := objc.SendIfResponds[VZMouse](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZMouse.SendMouseEvents]
@@ -49,6 +58,8 @@ type VZMouse struct {
 	VZPointingDevice
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZMouseFromID constructs a [VZMouse] from an objc.ID.
 func VZMouseFromID(id objc.ID) VZMouse {
 	return VZMouse{VZPointingDevice: VZPointingDeviceFromID(id)}
@@ -57,6 +68,8 @@ func VZMouseFromID(id objc.ID) VZMouse {
 // Ensure VZMouse implements IVZMouse.
 var _ IVZMouse = VZMouse{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZMouse] class.
 //
 // # Methods
@@ -70,18 +83,24 @@ type IVZMouse interface {
 	SendMouseEvents(events objectivec.IObject)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZMouse) Init() VZMouse {
 	rv := objc.SendIfResponds[VZMouse](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZMouse) Autorelease() VZMouse {
 	rv := objc.SendIfResponds[VZMouse](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZMouse creates a new VZMouse instance.
 func NewVZMouse() VZMouse {
 	class := getVZMouseClass()
@@ -89,12 +108,14 @@ func NewVZMouse() VZMouse {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZMouseWithTypeVirtualMachinePointingDeviceIndex(type_ int64, machine objectivec.IObject, index uint64) VZMouse {
 	instance := getVZMouseClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:virtualMachine:pointingDeviceIndex:"), type_, machine, index)
 	return VZMouseFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZMouse) SendMouseEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMouseEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMouseEvents:"), events)
 }

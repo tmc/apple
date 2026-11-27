@@ -23,26 +23,35 @@ func getAVVoiceTriggerClientClass() AVVoiceTriggerClientClass {
 	return _AVVoiceTriggerClientClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVVoiceTriggerClientClass returns the class object for AVVoiceTriggerClient.
 func GetAVVoiceTriggerClientClass() AVVoiceTriggerClientClass {
 	return getAVVoiceTriggerClientClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVVoiceTriggerClientClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVVoiceTriggerClientClass) Class() objc.Class {
 	return ac.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ac AVVoiceTriggerClientClass) Alloc() AVVoiceTriggerClient {
 	rv := objc.SendIfResponds[AVVoiceTriggerClient](objc.ID(ac.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [AVVoiceTriggerClient.ActivateSecureSession]
@@ -95,6 +104,8 @@ type AVVoiceTriggerClient struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVVoiceTriggerClientFromID constructs a [AVVoiceTriggerClient] from an objc.ID.
 func AVVoiceTriggerClientFromID(id objc.ID) AVVoiceTriggerClient {
 	return AVVoiceTriggerClient{objectivec.Object{ID: id}}
@@ -103,6 +114,8 @@ func AVVoiceTriggerClientFromID(id objc.ID) AVVoiceTriggerClient {
 // Ensure AVVoiceTriggerClient implements IAVVoiceTriggerClient.
 var _ IAVVoiceTriggerClient = AVVoiceTriggerClient{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [AVVoiceTriggerClient] class.
 //
 // # Methods
@@ -206,18 +219,24 @@ type IAVVoiceTriggerClient interface {
 	InitWithValue(init_ int64) AVVoiceTriggerClient
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (a AVVoiceTriggerClient) Init() AVVoiceTriggerClient {
 	rv := objc.SendIfResponds[AVVoiceTriggerClient](a.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (a AVVoiceTriggerClient) Autorelease() AVVoiceTriggerClient {
 	rv := objc.SendIfResponds[AVVoiceTriggerClient](a.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewAVVoiceTriggerClient creates a new AVVoiceTriggerClient instance.
 func NewAVVoiceTriggerClient() AVVoiceTriggerClient {
 	class := getAVVoiceTriggerClientClass()
@@ -225,229 +244,343 @@ func NewAVVoiceTriggerClient() AVVoiceTriggerClient {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewAVVoiceTriggerClientWithValue(init_ int64) AVVoiceTriggerClient {
 	instance := getAVVoiceTriggerClientClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), init_)
 	return AVVoiceTriggerClientFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) ActivateSecureSession(session bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("activateSecureSession:"), session)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) CallServerCrashedBlock() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callServerCrashedBlock"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callServerCrashedBlock"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) CallServerResetBlock() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callServerResetBlock"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callServerResetBlock"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) EnableBargeInModeCompletionBlock(mode bool, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableBargeInMode:completionBlock:"), mode, _block1)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableBargeInMode:completionBlock:"), mode, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) EnableListeningOnPortsCompletionBlock(ports objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableListeningOnPorts:completionBlock:"), ports, _block1)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableListeningOnPorts:completionBlock:"), ports, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) EnableSpeakerStateListening(listening bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableSpeakerStateListening:"), listening)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableSpeakerStateListening:"), listening)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) EnableSpeakerStateListeningCompletionBlock(listening bool, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableSpeakerStateListening:completionBlock:"), listening, _block1)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableSpeakerStateListening:completionBlock:"), listening, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) EnableVoiceTriggerListening(listening bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableVoiceTriggerListening:"), listening)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableVoiceTriggerListening:"), listening)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) EnableVoiceTriggerListeningCompletionBlock(listening bool, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableVoiceTriggerListening:completionBlock:"), listening, _block1)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableVoiceTriggerListening:completionBlock:"), listening, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) GetInputChannelInfoCompletion(completion VoidHandler) {
-	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getInputChannelInfoCompletion:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(completion)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getInputChannelInfoCompletion:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) IsSiriClient() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSiriClient"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) ListeningEnabledCompletionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("listeningEnabledCompletionBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("listeningEnabledCompletionBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) PortStateActiveCompletionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("portStateActiveCompletionBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("portStateActiveCompletionBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) PortStateChangedNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("portStateChangedNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("portStateChangedNotification:"), notification)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) RecordingAuditTokenList() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("recordingAuditTokenList"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) RecordingPIDList() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("recordingPIDList"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SecureSessionServerCrash() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("secureSessionServerCrash"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("secureSessionServerCrash"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SecureSessionServerReset() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("secureSessionServerReset"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("secureSessionServerReset"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetAggressiveECModeCompletionBlock(eCMode bool, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAggressiveECMode:completionBlock:"), eCMode, _block1)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAggressiveECMode:completionBlock:"), eCMode, _block1)
 }
 
 var _avvoicetriggerclient_setavvcservercrashedblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetAvvcServerCrashedBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAvvcServerCrashedBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAvvcServerCrashedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setavvcserverresetblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetAvvcServerResetBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAvvcServerResetBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAvvcServerResetBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetListeningPropertyCompletionBlock(property bool, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setListeningProperty:completionBlock:"), property, _block1)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setListeningProperty:completionBlock:"), property, _block1)
 }
 
 var _avvoicetriggerclient_setportstatechangedblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetPortStateChangedBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPortStateChangedBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPortStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setservercrashedblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetServerCrashedBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setServerCrashedBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setServerCrashedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setserverresetblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetServerResetBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setServerResetBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setServerResetBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setsiriclientrecordstatechangedblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetSiriClientRecordStateChangedBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSiriClientRecordStateChangedBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSiriClientRecordStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setspeakermutestatechangedblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetSpeakerMuteStateChangedBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSpeakerMuteStateChangedBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSpeakerMuteStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setspeakerstatechangedblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetSpeakerStateChangedBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSpeakerStateChangedBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSpeakerStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setvoicetriggerblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetVoiceTriggerBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setVoiceTriggerBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoiceTriggerBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SiriClientRecordStateChangedNotificationRecordingCount(notification bool, count uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("siriClientRecordStateChangedNotification:recordingCount:"), notification, count)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("siriClientRecordStateChangedNotification:recordingCount:"), notification, count)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SiriClientsRecordingCompletionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("siriClientsRecordingCompletionBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("siriClientsRecordingCompletionBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SpeakerMuteStateChangedNotification(notification bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerMuteStateChangedNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerMuteStateChangedNotification:"), notification)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SpeakerStateActive() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("speakerStateActive"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SpeakerStateActiveCompletionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerStateActiveCompletionBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerStateActiveCompletionBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SpeakerStateChangedNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerStateChangedNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerStateChangedNotification:"), notification)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SpeakerStateMuted() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("speakerStateMuted"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SpeakerStateMutedCompletionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerStateMutedCompletionBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerStateMutedCompletionBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) UpdateVoiceTriggerConfiguration(configuration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateVoiceTriggerConfiguration:"), configuration)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateVoiceTriggerConfiguration:"), configuration)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) UpdateVoiceTriggerConfigurationCompletionBlock(configuration objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateVoiceTriggerConfiguration:completionBlock:"), configuration, _block1)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateVoiceTriggerConfiguration:completionBlock:"), configuration, _block1)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) VoiceTriggerNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voiceTriggerNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("voiceTriggerNotification:"), notification)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) VoiceTriggerPastDataFramesAvailableCompletion(completion VoidHandler) {
-	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voiceTriggerPastDataFramesAvailableCompletion:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(completion)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("voiceTriggerPastDataFramesAvailableCompletion:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) VoiceTriggerServerConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voiceTriggerServerConnection"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) InitWithValue(init_ int64) AVVoiceTriggerClient {
 	rv := objc.SendIfResponds[AVVoiceTriggerClient](a.ID, objc.Sel("init:"), init_)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVVoiceTriggerClientClass AVVoiceTriggerClientClass) IsAPIAvailable() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVVoiceTriggerClientClass.class), objc.Sel("isAPIAvailable"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVVoiceTriggerClientClass AVVoiceTriggerClientClass) SharedInstance() AVVoiceTriggerClient {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVVoiceTriggerClientClass.class), objc.Sel("sharedInstance"))
 	return AVVoiceTriggerClientFromID(rv)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVVoiceTriggerClientClass AVVoiceTriggerClientClass) SharedInstanceWithInstance(instance int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVVoiceTriggerClientClass.class), objc.Sel("sharedInstance:"), instance)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVVoiceTriggerClientClass AVVoiceTriggerClientClass) SupportsDuckingOnSpeakerOutput() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVVoiceTriggerClientClass.class), objc.Sel("supportsDuckingOnSpeakerOutput"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) ClientType() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("clientType"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) SetClientType(value int64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setClientType:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClient) VoiceTriggerPastDataFramesAvailable() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("voiceTriggerPastDataFramesAvailable"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EnableBargeInModeCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.EnableBargeInModeCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) EnableBargeInModeCompletionBlockSync(ctx context.Context, mode bool) error {
@@ -463,6 +596,8 @@ func (a AVVoiceTriggerClient) EnableBargeInModeCompletionBlockSync(ctx context.C
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EnableListeningOnPortsCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.EnableListeningOnPortsCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) EnableListeningOnPortsCompletionBlockSync(ctx context.Context, ports objectivec.IObject) error {
@@ -478,6 +613,8 @@ func (a AVVoiceTriggerClient) EnableListeningOnPortsCompletionBlockSync(ctx cont
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EnableSpeakerStateListeningCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.EnableSpeakerStateListeningCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) EnableSpeakerStateListeningCompletionBlockSync(ctx context.Context, listening bool) error {
@@ -493,6 +630,8 @@ func (a AVVoiceTriggerClient) EnableSpeakerStateListeningCompletionBlockSync(ctx
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EnableVoiceTriggerListeningCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.EnableVoiceTriggerListeningCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) EnableVoiceTriggerListeningCompletionBlockSync(ctx context.Context, listening bool) error {
@@ -508,6 +647,8 @@ func (a AVVoiceTriggerClient) EnableVoiceTriggerListeningCompletionBlockSync(ctx
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetInputChannelInfoCompletionSync is a synchronous wrapper around [AVVoiceTriggerClient.GetInputChannelInfoCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) GetInputChannelInfoCompletionSync(ctx context.Context) error {
@@ -523,6 +664,8 @@ func (a AVVoiceTriggerClient) GetInputChannelInfoCompletionSync(ctx context.Cont
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ListeningEnabledCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.ListeningEnabledCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) ListeningEnabledCompletionBlockSync(ctx context.Context) error {
@@ -538,6 +681,8 @@ func (a AVVoiceTriggerClient) ListeningEnabledCompletionBlockSync(ctx context.Co
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PortStateActiveCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.PortStateActiveCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) PortStateActiveCompletionBlockSync(ctx context.Context) error {
@@ -553,6 +698,8 @@ func (a AVVoiceTriggerClient) PortStateActiveCompletionBlockSync(ctx context.Con
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetAggressiveECModeCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetAggressiveECModeCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetAggressiveECModeCompletionBlockSync(ctx context.Context, eCMode bool) error {
@@ -568,6 +715,8 @@ func (a AVVoiceTriggerClient) SetAggressiveECModeCompletionBlockSync(ctx context
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetAvvcServerCrashedBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetAvvcServerCrashedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetAvvcServerCrashedBlockSync(ctx context.Context) error {
@@ -583,6 +732,8 @@ func (a AVVoiceTriggerClient) SetAvvcServerCrashedBlockSync(ctx context.Context)
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetAvvcServerResetBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetAvvcServerResetBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetAvvcServerResetBlockSync(ctx context.Context) error {
@@ -598,6 +749,8 @@ func (a AVVoiceTriggerClient) SetAvvcServerResetBlockSync(ctx context.Context) e
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetListeningPropertyCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetListeningPropertyCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetListeningPropertyCompletionBlockSync(ctx context.Context, property bool) error {
@@ -613,6 +766,8 @@ func (a AVVoiceTriggerClient) SetListeningPropertyCompletionBlockSync(ctx contex
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetPortStateChangedBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetPortStateChangedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetPortStateChangedBlockSync(ctx context.Context) error {
@@ -628,6 +783,8 @@ func (a AVVoiceTriggerClient) SetPortStateChangedBlockSync(ctx context.Context) 
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetServerCrashedBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetServerCrashedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetServerCrashedBlockSync(ctx context.Context) error {
@@ -643,6 +800,8 @@ func (a AVVoiceTriggerClient) SetServerCrashedBlockSync(ctx context.Context) err
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetServerResetBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetServerResetBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetServerResetBlockSync(ctx context.Context) error {
@@ -658,6 +817,8 @@ func (a AVVoiceTriggerClient) SetServerResetBlockSync(ctx context.Context) error
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSiriClientRecordStateChangedBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetSiriClientRecordStateChangedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetSiriClientRecordStateChangedBlockSync(ctx context.Context) error {
@@ -673,6 +834,8 @@ func (a AVVoiceTriggerClient) SetSiriClientRecordStateChangedBlockSync(ctx conte
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSpeakerMuteStateChangedBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetSpeakerMuteStateChangedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetSpeakerMuteStateChangedBlockSync(ctx context.Context) error {
@@ -688,6 +851,8 @@ func (a AVVoiceTriggerClient) SetSpeakerMuteStateChangedBlockSync(ctx context.Co
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetSpeakerStateChangedBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetSpeakerStateChangedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetSpeakerStateChangedBlockSync(ctx context.Context) error {
@@ -703,6 +868,8 @@ func (a AVVoiceTriggerClient) SetSpeakerStateChangedBlockSync(ctx context.Contex
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetVoiceTriggerBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SetVoiceTriggerBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SetVoiceTriggerBlockSync(ctx context.Context) error {
@@ -718,6 +885,8 @@ func (a AVVoiceTriggerClient) SetVoiceTriggerBlockSync(ctx context.Context) erro
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SiriClientsRecordingCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SiriClientsRecordingCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SiriClientsRecordingCompletionBlockSync(ctx context.Context) error {
@@ -733,6 +902,8 @@ func (a AVVoiceTriggerClient) SiriClientsRecordingCompletionBlockSync(ctx contex
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SpeakerStateActiveCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SpeakerStateActiveCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SpeakerStateActiveCompletionBlockSync(ctx context.Context) error {
@@ -748,6 +919,8 @@ func (a AVVoiceTriggerClient) SpeakerStateActiveCompletionBlockSync(ctx context.
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SpeakerStateMutedCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.SpeakerStateMutedCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) SpeakerStateMutedCompletionBlockSync(ctx context.Context) error {
@@ -763,6 +936,8 @@ func (a AVVoiceTriggerClient) SpeakerStateMutedCompletionBlockSync(ctx context.C
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // UpdateVoiceTriggerConfigurationCompletionBlockSync is a synchronous wrapper around [AVVoiceTriggerClient.UpdateVoiceTriggerConfigurationCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) UpdateVoiceTriggerConfigurationCompletionBlockSync(ctx context.Context, configuration objectivec.IObject) error {
@@ -778,6 +953,8 @@ func (a AVVoiceTriggerClient) UpdateVoiceTriggerConfigurationCompletionBlockSync
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VoiceTriggerPastDataFramesAvailableCompletionSync is a synchronous wrapper around [AVVoiceTriggerClient.VoiceTriggerPastDataFramesAvailableCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClient) VoiceTriggerPastDataFramesAvailableCompletionSync(ctx context.Context) error {

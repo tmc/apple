@@ -23,26 +23,35 @@ func getPluginInstanceDelegateClass() PluginInstanceDelegateClass {
 	return _PluginInstanceDelegateClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetPluginInstanceDelegateClass returns the class object for PluginInstanceDelegate.
 func GetPluginInstanceDelegateClass() PluginInstanceDelegateClass {
 	return getPluginInstanceDelegateClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type PluginInstanceDelegateClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (pc PluginInstanceDelegateClass) Class() objc.Class {
 	return pc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (pc PluginInstanceDelegateClass) Alloc() PluginInstanceDelegate {
 	rv := objc.SendIfResponds[PluginInstanceDelegate](objc.ID(pc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [PluginInstanceDelegate.HandleConnectionError]
@@ -55,6 +64,8 @@ type PluginInstanceDelegate struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PluginInstanceDelegateFromID constructs a [PluginInstanceDelegate] from an objc.ID.
 func PluginInstanceDelegateFromID(id objc.ID) PluginInstanceDelegate {
 	return PluginInstanceDelegate{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func PluginInstanceDelegateFromID(id objc.ID) PluginInstanceDelegate {
 // Ensure PluginInstanceDelegate implements IPluginInstanceDelegate.
 var _ IPluginInstanceDelegate = PluginInstanceDelegate{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [PluginInstanceDelegate] class.
 //
 // # Methods
@@ -86,18 +99,24 @@ type IPluginInstanceDelegate interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (p PluginInstanceDelegate) Init() PluginInstanceDelegate {
 	rv := objc.SendIfResponds[PluginInstanceDelegate](p.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (p PluginInstanceDelegate) Autorelease() PluginInstanceDelegate {
 	rv := objc.SendIfResponds[PluginInstanceDelegate](p.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewPluginInstanceDelegate creates a new PluginInstanceDelegate instance.
 func NewPluginInstanceDelegate() PluginInstanceDelegate {
 	class := getPluginInstanceDelegateClass()
@@ -105,25 +124,35 @@ func NewPluginInstanceDelegate() PluginInstanceDelegate {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (p PluginInstanceDelegate) HandleConnectionError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleConnectionError:"), error_)
-}
-func (p PluginInstanceDelegate) InvalidateConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("invalidateConnection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleConnectionError:"), error_)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+func (p PluginInstanceDelegate) InvalidateConnection() {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("invalidateConnection"))
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (p PluginInstanceDelegate) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (p PluginInstanceDelegate) Description() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (p PluginInstanceDelegate) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (p PluginInstanceDelegate) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](p.ID, objc.Sel("superclass"))
 	return rv

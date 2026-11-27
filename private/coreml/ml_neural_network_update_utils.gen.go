@@ -25,30 +25,40 @@ func getMLNeuralNetworkUpdateUtilsClass() MLNeuralNetworkUpdateUtilsClass {
 	return _MLNeuralNetworkUpdateUtilsClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNeuralNetworkUpdateUtilsClass returns the class object for MLNeuralNetworkUpdateUtils.
 func GetMLNeuralNetworkUpdateUtilsClass() MLNeuralNetworkUpdateUtilsClass {
 	return getMLNeuralNetworkUpdateUtilsClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkUpdateUtilsClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNeuralNetworkUpdateUtilsClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNeuralNetworkUpdateUtilsClass) Alloc() MLNeuralNetworkUpdateUtils {
 	rv := objc.SendIfResponds[MLNeuralNetworkUpdateUtils](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkUpdateUtils struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNeuralNetworkUpdateUtilsFromID constructs a [MLNeuralNetworkUpdateUtils] from an objc.ID.
 func MLNeuralNetworkUpdateUtilsFromID(id objc.ID) MLNeuralNetworkUpdateUtils {
 	return MLNeuralNetworkUpdateUtils{objectivec.Object{ID: id}}
@@ -57,23 +67,31 @@ func MLNeuralNetworkUpdateUtilsFromID(id objc.ID) MLNeuralNetworkUpdateUtils {
 // Ensure MLNeuralNetworkUpdateUtils implements IMLNeuralNetworkUpdateUtils.
 var _ IMLNeuralNetworkUpdateUtils = MLNeuralNetworkUpdateUtils{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNeuralNetworkUpdateUtils] class.
 type IMLNeuralNetworkUpdateUtils interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNeuralNetworkUpdateUtils) Init() MLNeuralNetworkUpdateUtils {
 	rv := objc.SendIfResponds[MLNeuralNetworkUpdateUtils](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNeuralNetworkUpdateUtils) Autorelease() MLNeuralNetworkUpdateUtils {
 	rv := objc.SendIfResponds[MLNeuralNetworkUpdateUtils](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNeuralNetworkUpdateUtils creates a new MLNeuralNetworkUpdateUtils instance.
 func NewMLNeuralNetworkUpdateUtils() MLNeuralNetworkUpdateUtils {
 	class := getMLNeuralNetworkUpdateUtilsClass()
@@ -81,14 +99,19 @@ func NewMLNeuralNetworkUpdateUtils() MLNeuralNetworkUpdateUtils {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkUpdateUtilsClass MLNeuralNetworkUpdateUtilsClass) CreateClassLabelToIndexMapWith(with objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkUpdateUtilsClass.class), objc.Sel("createClassLabelToIndexMapWith:"), with)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkUpdateUtilsClass MLNeuralNetworkUpdateUtilsClass) LoadParameterDescriptionsAndContainerFromUpdateParametersModelDescription(parameters unsafe.Pointer, description objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNeuralNetworkUpdateUtilsClass.class), objc.Sel("loadParameterDescriptionsAndContainerFromUpdateParameters:modelDescription:"), parameters, description)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNeuralNetworkUpdateUtilsClass MLNeuralNetworkUpdateUtilsClass) LoadUpdateParametersFromCompiledArchiveError(parameters unsafe.Pointer, archive unsafe.Pointer) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLNeuralNetworkUpdateUtilsClass.class), objc.Sel("loadUpdateParameters:fromCompiledArchive:error:"), parameters, archive, unsafe.Pointer(&errorPtr))

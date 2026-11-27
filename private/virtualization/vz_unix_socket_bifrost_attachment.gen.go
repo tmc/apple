@@ -24,26 +24,35 @@ func getVZUnixSocketBifrostAttachmentClass() VZUnixSocketBifrostAttachmentClass 
 	return _VZUnixSocketBifrostAttachmentClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZUnixSocketBifrostAttachmentClass returns the class object for _VZUnixSocketBifrostAttachment.
 func GetVZUnixSocketBifrostAttachmentClass() VZUnixSocketBifrostAttachmentClass {
 	return getVZUnixSocketBifrostAttachmentClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZUnixSocketBifrostAttachmentClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZUnixSocketBifrostAttachmentClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZUnixSocketBifrostAttachmentClass) Alloc() VZUnixSocketBifrostAttachment {
 	rv := objc.SendIfResponds[VZUnixSocketBifrostAttachment](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZUnixSocketBifrostAttachment.Path]
@@ -52,6 +61,8 @@ type VZUnixSocketBifrostAttachment struct {
 	VZBifrostAttachment
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZUnixSocketBifrostAttachmentFromID constructs a [VZUnixSocketBifrostAttachment] from an objc.ID.
 func VZUnixSocketBifrostAttachmentFromID(id objc.ID) VZUnixSocketBifrostAttachment {
 	return VZUnixSocketBifrostAttachment{VZBifrostAttachment: VZBifrostAttachmentFromID(id)}
@@ -60,6 +71,8 @@ func VZUnixSocketBifrostAttachmentFromID(id objc.ID) VZUnixSocketBifrostAttachme
 // Ensure VZUnixSocketBifrostAttachment implements IVZUnixSocketBifrostAttachment.
 var _ IVZUnixSocketBifrostAttachment = VZUnixSocketBifrostAttachment{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZUnixSocketBifrostAttachment] class.
 //
 // # Methods
@@ -75,18 +88,24 @@ type IVZUnixSocketBifrostAttachment interface {
 	InitWithPathError(path objectivec.IObject) (VZUnixSocketBifrostAttachment, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZUnixSocketBifrostAttachment) Init() VZUnixSocketBifrostAttachment {
 	rv := objc.SendIfResponds[VZUnixSocketBifrostAttachment](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZUnixSocketBifrostAttachment) Autorelease() VZUnixSocketBifrostAttachment {
 	rv := objc.SendIfResponds[VZUnixSocketBifrostAttachment](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZUnixSocketBifrostAttachment creates a new VZUnixSocketBifrostAttachment instance.
 func NewVZUnixSocketBifrostAttachment() VZUnixSocketBifrostAttachment {
 	class := getVZUnixSocketBifrostAttachmentClass()
@@ -94,6 +113,7 @@ func NewVZUnixSocketBifrostAttachment() VZUnixSocketBifrostAttachment {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewVZUnixSocketBifrostAttachmentWithPathError(path objectivec.IObject) (VZUnixSocketBifrostAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZUnixSocketBifrostAttachmentClass().Alloc()
@@ -108,6 +128,7 @@ func NewVZUnixSocketBifrostAttachmentWithPathError(path objectivec.IObject) (VZU
 	return VZUnixSocketBifrostAttachmentFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZUnixSocketBifrostAttachment) InitWithPathError(path objectivec.IObject) (VZUnixSocketBifrostAttachment, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](v.ID, objc.Sel("initWithPath:error:"), path, unsafe.Pointer(&errorPtr))
@@ -119,11 +140,13 @@ func (v VZUnixSocketBifrostAttachment) InitWithPathError(path objectivec.IObject
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_VZUnixSocketBifrostAttachmentClass VZUnixSocketBifrostAttachmentClass) MaximumPathLength() uint64 {
 	rv := objc.SendIfResponds[uint64](objc.ID(_VZUnixSocketBifrostAttachmentClass.class), objc.Sel("maximumPathLength"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZUnixSocketBifrostAttachment) Path() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("path"))
 	return foundation.NSStringFromID(rv).String()

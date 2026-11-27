@@ -4,7 +4,6 @@ package virtualization
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -24,29 +23,37 @@ func getVZBifrostAttachmentClass() VZBifrostAttachmentClass {
 	return _VZBifrostAttachmentClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZBifrostAttachmentClass returns the class object for _VZBifrostAttachment.
 func GetVZBifrostAttachmentClass() VZBifrostAttachmentClass {
 	return getVZBifrostAttachmentClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZBifrostAttachmentClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZBifrostAttachmentClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZBifrostAttachmentClass) Alloc() VZBifrostAttachment {
 	rv := objc.SendIfResponds[VZBifrostAttachment](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
-//   - [VZBifrostAttachment._attachment]
 //   - [VZBifrostAttachment._init]
 //   - [VZBifrostAttachment.DebugDescription]
 //   - [VZBifrostAttachment.Description]
@@ -56,6 +63,8 @@ type VZBifrostAttachment struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZBifrostAttachmentFromID constructs a [VZBifrostAttachment] from an objc.ID.
 func VZBifrostAttachmentFromID(id objc.ID) VZBifrostAttachment {
 	return VZBifrostAttachment{objectivec.Object{ID: id}}
@@ -64,11 +73,12 @@ func VZBifrostAttachmentFromID(id objc.ID) VZBifrostAttachment {
 // Ensure VZBifrostAttachment implements IVZBifrostAttachment.
 var _ IVZBifrostAttachment = VZBifrostAttachment{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZBifrostAttachment] class.
 //
 // # Methods
 //
-//   - [IVZBifrostAttachment._attachment]
 //   - [IVZBifrostAttachment._init]
 //   - [IVZBifrostAttachment.DebugDescription]
 //   - [IVZBifrostAttachment.Description]
@@ -79,7 +89,6 @@ type IVZBifrostAttachment interface {
 
 	// Topic: Methods
 
-	_attachment() unsafe.Pointer
 	_init() objectivec.IObject
 	DebugDescription() string
 	Description() string
@@ -87,18 +96,24 @@ type IVZBifrostAttachment interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZBifrostAttachment) Init() VZBifrostAttachment {
 	rv := objc.SendIfResponds[VZBifrostAttachment](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZBifrostAttachment) Autorelease() VZBifrostAttachment {
 	rv := objc.SendIfResponds[VZBifrostAttachment](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZBifrostAttachment creates a new VZBifrostAttachment instance.
 func NewVZBifrostAttachment() VZBifrostAttachment {
 	class := getVZBifrostAttachmentClass()
@@ -111,35 +126,25 @@ func (v VZBifrostAttachment) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZBifrostAttachment) _attachment() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_attachment"))
-	return rv
-}
-
-// CanAttachment reports whether the receiver responds to the private selector _attachment.
-func (v VZBifrostAttachment) CanAttachment() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_attachment"))
-}
-
-// Attachment is an exported wrapper for the private property _attachment.
-func (v VZBifrostAttachment) Attachment() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_attachment")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_attachment"}
-	}
-	return v._attachment(), nil
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBifrostAttachment) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBifrostAttachment) Description() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBifrostAttachment) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZBifrostAttachment) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

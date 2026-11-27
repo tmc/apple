@@ -25,26 +25,35 @@ func getMLWritableWrappedModelClass() MLWritableWrappedModelClass {
 	return _MLWritableWrappedModelClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLWritableWrappedModelClass returns the class object for MLWritableWrappedModel.
 func GetMLWritableWrappedModelClass() MLWritableWrappedModelClass {
 	return getMLWritableWrappedModelClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLWritableWrappedModelClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLWritableWrappedModelClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLWritableWrappedModelClass) Alloc() MLWritableWrappedModel {
 	rv := objc.SendIfResponds[MLWritableWrappedModel](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLWritableWrappedModel.WriteToURLError]
@@ -52,6 +61,8 @@ type MLWritableWrappedModel struct {
 	MLWrappedModel
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLWritableWrappedModelFromID constructs a [MLWritableWrappedModel] from an objc.ID.
 func MLWritableWrappedModelFromID(id objc.ID) MLWritableWrappedModel {
 	return MLWritableWrappedModel{MLWrappedModel: MLWrappedModelFromID(id)}
@@ -60,6 +71,8 @@ func MLWritableWrappedModelFromID(id objc.ID) MLWritableWrappedModel {
 // Ensure MLWritableWrappedModel implements IMLWritableWrappedModel.
 var _ IMLWritableWrappedModel = MLWritableWrappedModel{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLWritableWrappedModel] class.
 //
 // # Methods
@@ -73,18 +86,24 @@ type IMLWritableWrappedModel interface {
 	WriteToURLError(url foundation.NSURL) (bool, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLWritableWrappedModel) Init() MLWritableWrappedModel {
 	rv := objc.SendIfResponds[MLWritableWrappedModel](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLWritableWrappedModel) Autorelease() MLWritableWrappedModel {
 	rv := objc.SendIfResponds[MLWritableWrappedModel](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLWritableWrappedModel creates a new MLWritableWrappedModel instance.
 func NewMLWritableWrappedModel() MLWritableWrappedModel {
 	class := getMLWritableWrappedModelClass()
@@ -92,6 +111,7 @@ func NewMLWritableWrappedModel() MLWritableWrappedModel {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLWritableWrappedModelDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLWritableWrappedModel, error) {
 	var errorPtr objc.ID
 	instance := getMLWritableWrappedModelClass().Alloc()
@@ -106,6 +126,7 @@ func NewMLWritableWrappedModelDescriptionOnlyWithSpecificationConfigurationError
 	return MLWritableWrappedModelFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLWritableWrappedModelInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLWritableWrappedModel, error) {
 	var errorPtr objc.ID
 	instance := getMLWritableWrappedModelClass().Alloc()
@@ -120,36 +141,42 @@ func NewMLWritableWrappedModelInterfaceAndMetadataWithCompiledArchiveError(archi
 	return MLWritableWrappedModelFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLWritableWrappedModelWithConfiguration(configuration objectivec.IObject) MLWritableWrappedModel {
 	instance := getMLWritableWrappedModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLWritableWrappedModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLWritableWrappedModelWithDescription(description objectivec.IObject) MLWritableWrappedModel {
 	instance := getMLWritableWrappedModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLWritableWrappedModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLWritableWrappedModelWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLWritableWrappedModel {
 	instance := getMLWritableWrappedModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLWritableWrappedModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLWritableWrappedModelWithInnerModel(model objectivec.IObject) MLWritableWrappedModel {
 	instance := getMLWritableWrappedModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInnerModel:"), model)
 	return MLWritableWrappedModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLWritableWrappedModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLWritableWrappedModel {
 	instance := getMLWritableWrappedModelClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLWritableWrappedModelFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLWritableWrappedModel) WriteToURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -164,6 +191,7 @@ func (m MLWritableWrappedModel) WriteToURLError(url foundation.NSURL) (bool, err
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLWritableWrappedModelClass MLWritableWrappedModelClass) WrapperAroundWritableModel(model objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLWritableWrappedModelClass.class), objc.Sel("wrapperAroundWritableModel:"), model)
 	return objectivec.Object{ID: rv}

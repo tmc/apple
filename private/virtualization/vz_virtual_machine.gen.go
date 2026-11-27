@@ -5,82 +5,66 @@ package virtualization
 import (
 	"context"
 	"errors"
-	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZVirtualMachine] class.
-var (
-	_VZVirtualMachineClass     VZVirtualMachineClass
-	_VZVirtualMachineClassOnce sync.Once
-)
-
-func getVZVirtualMachineClass() VZVirtualMachineClass {
-	_VZVirtualMachineClassOnce.Do(func() {
-		_VZVirtualMachineClass = VZVirtualMachineClass{class: objc.GetClass("VZVirtualMachine")}
-	})
-	return _VZVirtualMachineClass
-}
-
-// GetVZVirtualMachineClass returns the class object for VZVirtualMachine.
-func GetVZVirtualMachineClass() VZVirtualMachineClass {
-	return getVZVirtualMachineClass()
-}
-
-type VZVirtualMachineClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZVirtualMachineClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZVirtualMachineClass) Alloc() VZVirtualMachine {
-	rv := objc.SendIfResponds[VZVirtualMachine](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZVirtualMachine extends [publicapi.VZVirtualMachine] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZVirtualMachine{VZVirtualMachine: x}
+//
 // # Methods
 //
-//   - [VZVirtualMachine._audioDevices]
-//   - [VZVirtualMachine._canCreateCore]
-//   - [VZVirtualMachine._coprocessors]
-//   - [VZVirtualMachine._crashContextMessage]
-//   - [VZVirtualMachine.Set_crashContextMessage]
 //   - [VZVirtualMachine._createCoreWithCompletionHandler]
+//   - [VZVirtualMachine.CreateCoreWithCompletionHandler]
+//   - [VZVirtualMachine.CanCreateCoreWithCompletionHandler]
 //   - [VZVirtualMachine._createCoresWithCompletionHandler]
+//   - [VZVirtualMachine.CreateCoresWithCompletionHandler]
+//   - [VZVirtualMachine.CanCreateCoresWithCompletionHandler]
 //   - [VZVirtualMachine._createSharedMemoryCoresWithOptionsCompletionHandler]
+//   - [VZVirtualMachine.CreateSharedMemoryCoresWithOptionsCompletionHandler]
+//   - [VZVirtualMachine.CanCreateSharedMemoryCoresWithOptionsCompletionHandler]
 //   - [VZVirtualMachine._createViewEndpointWithOptions]
-//   - [VZVirtualMachine._currentConfiguration]
-//   - [VZVirtualMachine._debugStub]
+//   - [VZVirtualMachine.CreateViewEndpointWithOptions]
+//   - [VZVirtualMachine.CanCreateViewEndpointWithOptions]
 //   - [VZVirtualMachine._enterRestrictedModeWithCompletionHandler]
+//   - [VZVirtualMachine.EnterRestrictedModeWithCompletionHandler]
+//   - [VZVirtualMachine.CanEnterRestrictedModeWithCompletionHandler]
 //   - [VZVirtualMachine._getUSBControllerLocationIDWithCompletionHandler]
-//   - [VZVirtualMachine._hidDevices]
-//   - [VZVirtualMachine._hidEventMonitor]
-//   - [VZVirtualMachine._keyboards]
-//   - [VZVirtualMachine._multiTouchDevices]
-//   - [VZVirtualMachine._name]
-//   - [VZVirtualMachine.Set_name]
+//   - [VZVirtualMachine.GetUSBControllerLocationIDWithCompletionHandler]
+//   - [VZVirtualMachine.CanGetUSBControllerLocationIDWithCompletionHandler]
 //   - [VZVirtualMachine._overrideConnectionForTesting]
-//   - [VZVirtualMachine._pointingDevices]
-//   - [VZVirtualMachine._powerSourceDevices]
+//   - [VZVirtualMachine.OverrideConnectionForTesting]
+//   - [VZVirtualMachine.CanOverrideConnectionForTesting]
 //   - [VZVirtualMachine._processHIDReportsForDeviceDeviceType]
+//   - [VZVirtualMachine.ProcessHIDReportsForDeviceDeviceType]
+//   - [VZVirtualMachine.CanProcessHIDReportsForDeviceDeviceType]
 //   - [VZVirtualMachine._resetWithTypeCompletionHandler]
+//   - [VZVirtualMachine.ResetWithTypeCompletionHandler]
+//   - [VZVirtualMachine.CanResetWithTypeCompletionHandler]
 //   - [VZVirtualMachine._saveMachineStateToURLOptionsCompletionHandler]
-//   - [VZVirtualMachine._serialPorts]
-//   - [VZVirtualMachine._serviceProcessIdentifier]
+//   - [VZVirtualMachine.SaveMachineStateToURLOptionsCompletionHandler]
+//   - [VZVirtualMachine.CanSaveMachineStateToURLOptionsCompletionHandler]
 //   - [VZVirtualMachine._setCrashContextMessage]
+//   - [VZVirtualMachine.SetCrashContextMessage]
+//   - [VZVirtualMachine.CanSetCrashContextMessage]
 //   - [VZVirtualMachine._setName]
+//   - [VZVirtualMachine.SetName]
+//   - [VZVirtualMachine.CanSetName]
 //   - [VZVirtualMachine._shouldSendHIDReports]
-//   - [VZVirtualMachine._stateDescription]
-//   - [VZVirtualMachine._storageDevices]
+//   - [VZVirtualMachine.ShouldSendHIDReports]
+//   - [VZVirtualMachine.CanShouldSendHIDReports]
 //   - [VZVirtualMachine._validateRestrictedModeSupportWithError]
+//   - [VZVirtualMachine.ValidateRestrictedModeSupportWithError]
+//   - [VZVirtualMachine.CanValidateRestrictedModeSupportWithError]
 //   - [VZVirtualMachine.SendDigitizerEventsPointingDeviceIndex]
 //   - [VZVirtualMachine.SendIOHIDEventsHidDeviceIndex]
 //   - [VZVirtualMachine.SendKeyboardEventsKeyboardID]
@@ -92,147 +76,81 @@ func (vc VZVirtualMachineClass) Alloc() VZVirtualMachine {
 //   - [VZVirtualMachine.SendRotationEventsPointingDeviceIndex]
 //   - [VZVirtualMachine.SendScrollWheelEventsPointingDeviceIndex]
 //   - [VZVirtualMachine.SendSmartMagnifyEventsPointingDeviceIndex]
-//   - [VZVirtualMachine.State]
+//   - [VZVirtualMachine._audioDevices]
+//   - [VZVirtualMachine.CanAudioDevices]
+//   - [VZVirtualMachine.AudioDevices]
+//   - [VZVirtualMachine._canCreateCore]
+//   - [VZVirtualMachine.CanCanCreateCore]
+//   - [VZVirtualMachine.CanCreateCore]
+//   - [VZVirtualMachine._coprocessors]
+//   - [VZVirtualMachine.CanCoprocessors]
+//   - [VZVirtualMachine.Coprocessors]
+//   - [VZVirtualMachine._crashContextMessage]
+//   - [VZVirtualMachine.CanCrashContextMessage]
+//   - [VZVirtualMachine.CrashContextMessage]
+//   - [VZVirtualMachine.Set_crashContextMessage]
+//   - [VZVirtualMachine._currentConfiguration]
+//   - [VZVirtualMachine.CanCurrentConfiguration]
+//   - [VZVirtualMachine.CurrentConfiguration]
+//   - [VZVirtualMachine._debugStub]
+//   - [VZVirtualMachine.CanDebugStub]
+//   - [VZVirtualMachine.DebugStub]
+//   - [VZVirtualMachine._hidDevices]
+//   - [VZVirtualMachine.CanHidDevices]
+//   - [VZVirtualMachine.HidDevices]
+//   - [VZVirtualMachine._hidEventMonitor]
+//   - [VZVirtualMachine.CanHidEventMonitor]
+//   - [VZVirtualMachine.HidEventMonitor]
+//   - [VZVirtualMachine._keyboards]
+//   - [VZVirtualMachine.CanKeyboards]
+//   - [VZVirtualMachine.Keyboards]
+//   - [VZVirtualMachine._multiTouchDevices]
+//   - [VZVirtualMachine.CanMultiTouchDevices]
+//   - [VZVirtualMachine.MultiTouchDevices]
+//   - [VZVirtualMachine._name]
+//   - [VZVirtualMachine.CanName]
+//   - [VZVirtualMachine.Name]
+//   - [VZVirtualMachine.Set_name]
+//   - [VZVirtualMachine._pointingDevices]
+//   - [VZVirtualMachine.CanPointingDevices]
+//   - [VZVirtualMachine.PointingDevices]
+//   - [VZVirtualMachine._powerSourceDevices]
+//   - [VZVirtualMachine.CanPowerSourceDevices]
+//   - [VZVirtualMachine.PowerSourceDevices]
+//   - [VZVirtualMachine._serialPorts]
+//   - [VZVirtualMachine.CanSerialPorts]
+//   - [VZVirtualMachine.SerialPorts]
+//   - [VZVirtualMachine._serviceProcessIdentifier]
+//   - [VZVirtualMachine.CanServiceProcessIdentifier]
+//   - [VZVirtualMachine.ServiceProcessIdentifier]
+//   - [VZVirtualMachine._stateDescription]
+//   - [VZVirtualMachine.CanStateDescription]
+//   - [VZVirtualMachine.StateDescription]
+//   - [VZVirtualMachine._storageDevices]
+//   - [VZVirtualMachine.CanStorageDevices]
+//   - [VZVirtualMachine.StorageDevices]
 //   - [VZVirtualMachine.SetState]
+//   - [VZVirtualMachine._createCore]
+//   - [VZVirtualMachine._createCores]
+//   - [VZVirtualMachine._createSharedMemoryCoresWithOptions]
+//   - [VZVirtualMachine._enterRestrictedMode]
+//   - [VZVirtualMachine._getUSBControllerLocationID]
+//   - [VZVirtualMachine._resetWithType]
+//   - [VZVirtualMachine._saveMachineStateToURLOptions]
 type VZVirtualMachine struct {
-	objectivec.Object
+	publicapi.VZVirtualMachine
 }
 
-// VZVirtualMachineFromID constructs a [VZVirtualMachine] from an objc.ID.
-func VZVirtualMachineFromID(id objc.ID) VZVirtualMachine {
-	return VZVirtualMachine{objectivec.Object{ID: id}}
-}
-
-// Ensure VZVirtualMachine implements IVZVirtualMachine.
-var _ IVZVirtualMachine = VZVirtualMachine{}
-
-// An interface definition for the [VZVirtualMachine] class.
-//
-// # Methods
-//
-//   - [IVZVirtualMachine._audioDevices]
-//   - [IVZVirtualMachine._canCreateCore]
-//   - [IVZVirtualMachine._coprocessors]
-//   - [IVZVirtualMachine._crashContextMessage]
-//   - [IVZVirtualMachine.Set_crashContextMessage]
-//   - [IVZVirtualMachine._createCoreWithCompletionHandler]
-//   - [IVZVirtualMachine._createCoresWithCompletionHandler]
-//   - [IVZVirtualMachine._createSharedMemoryCoresWithOptionsCompletionHandler]
-//   - [IVZVirtualMachine._createViewEndpointWithOptions]
-//   - [IVZVirtualMachine._currentConfiguration]
-//   - [IVZVirtualMachine._debugStub]
-//   - [IVZVirtualMachine._enterRestrictedModeWithCompletionHandler]
-//   - [IVZVirtualMachine._getUSBControllerLocationIDWithCompletionHandler]
-//   - [IVZVirtualMachine._hidDevices]
-//   - [IVZVirtualMachine._hidEventMonitor]
-//   - [IVZVirtualMachine._keyboards]
-//   - [IVZVirtualMachine._multiTouchDevices]
-//   - [IVZVirtualMachine._name]
-//   - [IVZVirtualMachine.Set_name]
-//   - [IVZVirtualMachine._overrideConnectionForTesting]
-//   - [IVZVirtualMachine._pointingDevices]
-//   - [IVZVirtualMachine._powerSourceDevices]
-//   - [IVZVirtualMachine._processHIDReportsForDeviceDeviceType]
-//   - [IVZVirtualMachine._resetWithTypeCompletionHandler]
-//   - [IVZVirtualMachine._saveMachineStateToURLOptionsCompletionHandler]
-//   - [IVZVirtualMachine._serialPorts]
-//   - [IVZVirtualMachine._serviceProcessIdentifier]
-//   - [IVZVirtualMachine._setCrashContextMessage]
-//   - [IVZVirtualMachine._setName]
-//   - [IVZVirtualMachine._shouldSendHIDReports]
-//   - [IVZVirtualMachine._stateDescription]
-//   - [IVZVirtualMachine._storageDevices]
-//   - [IVZVirtualMachine._validateRestrictedModeSupportWithError]
-//   - [IVZVirtualMachine.SendDigitizerEventsPointingDeviceIndex]
-//   - [IVZVirtualMachine.SendIOHIDEventsHidDeviceIndex]
-//   - [IVZVirtualMachine.SendKeyboardEventsKeyboardID]
-//   - [IVZVirtualMachine.SendMagnifyEventsPointingDeviceIndex]
-//   - [IVZVirtualMachine.SendMouseEventsPointingDeviceIndex]
-//   - [IVZVirtualMachine.SendMultiTouchEventsMultiTouchDeviceIndex]
-//   - [IVZVirtualMachine.SendPointerNSEventPointingDeviceIndex]
-//   - [IVZVirtualMachine.SendQuickLookEventsPointingDeviceIndex]
-//   - [IVZVirtualMachine.SendRotationEventsPointingDeviceIndex]
-//   - [IVZVirtualMachine.SendScrollWheelEventsPointingDeviceIndex]
-//   - [IVZVirtualMachine.SendSmartMagnifyEventsPointingDeviceIndex]
-//   - [IVZVirtualMachine.State]
-//   - [IVZVirtualMachine.SetState]
-type IVZVirtualMachine interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_audioDevices() foundation.INSArray
-	_canCreateCore() bool
-	_coprocessors() foundation.INSArray
-	_crashContextMessage() string
-	Set_crashContextMessage(value string)
-	_createCoreWithCompletionHandler(handler ErrorHandler)
-	_createCoresWithCompletionHandler(handler ErrorHandler)
-	_createSharedMemoryCoresWithOptionsCompletionHandler(options unsafe.Pointer, handler ErrorHandler)
-	_createViewEndpointWithOptions(options uint64) objectivec.IObject
-	_currentConfiguration() IVZVirtualMachineConfiguration
-	_debugStub() IVZDebugStub
-	_enterRestrictedModeWithCompletionHandler(handler ErrorHandler)
-	_getUSBControllerLocationIDWithCompletionHandler(handler ErrorHandler)
-	_hidDevices() foundation.INSArray
-	_hidEventMonitor() IVZHIDEventMonitor
-	_keyboards() foundation.INSArray
-	_multiTouchDevices() foundation.INSArray
-	_name() string
-	Set_name(value string)
-	_overrideConnectionForTesting(testing objectivec.IObject)
-	_pointingDevices() foundation.INSArray
-	_powerSourceDevices() foundation.INSArray
-	_processHIDReportsForDeviceDeviceType(hIDReports VZOpaqueHIDReports, device uint32, type_ int32)
-	_resetWithTypeCompletionHandler(type_ int64, handler ErrorHandler)
-	_saveMachineStateToURLOptionsCompletionHandler(url foundation.NSURL, options objectivec.IObject, handler ErrorHandler)
-	_serialPorts() foundation.INSArray
-	_serviceProcessIdentifier() int32
-	_setCrashContextMessage(message objectivec.IObject)
-	_setName(name objectivec.IObject)
-	_shouldSendHIDReports() bool
-	_stateDescription() string
-	_storageDevices() foundation.INSArray
-	_validateRestrictedModeSupportWithError() (bool, error)
-	SendDigitizerEventsPointingDeviceIndex(events unsafe.Pointer, index uint32)
-	SendIOHIDEventsHidDeviceIndex(iOHIDEvents VZOpaqueIOHIDEvents, index uint32)
-	SendKeyboardEventsKeyboardID(events VZOpaqueKeyboardEvents, id uint32)
-	SendMagnifyEventsPointingDeviceIndex(events unsafe.Pointer, index uint32)
-	SendMouseEventsPointingDeviceIndex(events VZOpaqueMouseEvents, index uint32)
-	SendMultiTouchEventsMultiTouchDeviceIndex(events unsafe.Pointer, index uint32)
-	SendPointerNSEventPointingDeviceIndex(nSEvent objectivec.IObject, index uint32)
-	SendQuickLookEventsPointingDeviceIndex(events unsafe.Pointer, index uint32)
-	SendRotationEventsPointingDeviceIndex(events unsafe.Pointer, index uint32)
-	SendScrollWheelEventsPointingDeviceIndex(events unsafe.Pointer, index uint32)
-	SendSmartMagnifyEventsPointingDeviceIndex(events unsafe.Pointer, index uint32)
-	State() int64
-	SetState(value int64)
-}
-
-// Init initializes the instance.
-func (v VZVirtualMachine) Init() VZVirtualMachine {
-	rv := objc.SendIfResponds[VZVirtualMachine](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZVirtualMachine) Autorelease() VZVirtualMachine {
-	rv := objc.SendIfResponds[VZVirtualMachine](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZVirtualMachine creates a new VZVirtualMachine instance.
-func NewVZVirtualMachine() VZVirtualMachine {
-	class := getVZVirtualMachineClass()
-	rv := objc.SendIfResponds[VZVirtualMachine](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZVirtualMachine = VZVirtualMachine{}
 
 func (v VZVirtualMachine) _createCoreWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createCoreWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_createCoreWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CreateCoreWithCompletionHandler is an exported wrapper for the private method _createCoreWithCompletionHandler.
 func (v VZVirtualMachine) CreateCoreWithCompletionHandler(handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_createCoreWithCompletionHandler:")) {
@@ -243,15 +161,20 @@ func (v VZVirtualMachine) CreateCoreWithCompletionHandler(handler ErrorHandler) 
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCreateCoreWithCompletionHandler reports whether the receiver responds to the private selector _createCoreWithCompletionHandler:.
 func (v VZVirtualMachine) CanCreateCoreWithCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_createCoreWithCompletionHandler:"))
 }
 func (v VZVirtualMachine) _createCoresWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createCoresWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_createCoresWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CreateCoresWithCompletionHandler is an exported wrapper for the private method _createCoresWithCompletionHandler.
 func (v VZVirtualMachine) CreateCoresWithCompletionHandler(handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_createCoresWithCompletionHandler:")) {
@@ -262,15 +185,20 @@ func (v VZVirtualMachine) CreateCoresWithCompletionHandler(handler ErrorHandler)
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCreateCoresWithCompletionHandler reports whether the receiver responds to the private selector _createCoresWithCompletionHandler:.
 func (v VZVirtualMachine) CanCreateCoresWithCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_createCoresWithCompletionHandler:"))
 }
 func (v VZVirtualMachine) _createSharedMemoryCoresWithOptionsCompletionHandler(options unsafe.Pointer, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createSharedMemoryCoresWithOptions:completionHandler:"), options, _block1)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_createSharedMemoryCoresWithOptions:completionHandler:"), options, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CreateSharedMemoryCoresWithOptionsCompletionHandler is an exported wrapper for the private method _createSharedMemoryCoresWithOptionsCompletionHandler.
 func (v VZVirtualMachine) CreateSharedMemoryCoresWithOptionsCompletionHandler(options unsafe.Pointer, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_createSharedMemoryCoresWithOptions:completionHandler:")) {
@@ -281,6 +209,8 @@ func (v VZVirtualMachine) CreateSharedMemoryCoresWithOptionsCompletionHandler(op
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCreateSharedMemoryCoresWithOptionsCompletionHandler reports whether the receiver responds to the private selector _createSharedMemoryCoresWithOptions:completionHandler:.
 func (v VZVirtualMachine) CanCreateSharedMemoryCoresWithOptionsCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_createSharedMemoryCoresWithOptions:completionHandler:"))
@@ -290,6 +220,8 @@ func (v VZVirtualMachine) _createViewEndpointWithOptions(options uint64) objecti
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CreateViewEndpointWithOptions is an exported wrapper for the private method _createViewEndpointWithOptions.
 func (v VZVirtualMachine) CreateViewEndpointWithOptions(options uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_createViewEndpointWithOptions:")) {
@@ -299,15 +231,20 @@ func (v VZVirtualMachine) CreateViewEndpointWithOptions(options uint64) (objecti
 	return v._createViewEndpointWithOptions(options), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCreateViewEndpointWithOptions reports whether the receiver responds to the private selector _createViewEndpointWithOptions:.
 func (v VZVirtualMachine) CanCreateViewEndpointWithOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_createViewEndpointWithOptions:"))
 }
 func (v VZVirtualMachine) _enterRestrictedModeWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_enterRestrictedModeWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_enterRestrictedModeWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // EnterRestrictedModeWithCompletionHandler is an exported wrapper for the private method _enterRestrictedModeWithCompletionHandler.
 func (v VZVirtualMachine) EnterRestrictedModeWithCompletionHandler(handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_enterRestrictedModeWithCompletionHandler:")) {
@@ -318,15 +255,20 @@ func (v VZVirtualMachine) EnterRestrictedModeWithCompletionHandler(handler Error
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanEnterRestrictedModeWithCompletionHandler reports whether the receiver responds to the private selector _enterRestrictedModeWithCompletionHandler:.
 func (v VZVirtualMachine) CanEnterRestrictedModeWithCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_enterRestrictedModeWithCompletionHandler:"))
 }
 func (v VZVirtualMachine) _getUSBControllerLocationIDWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetUSBControllerLocationIDWithCompletionHandler is an exported wrapper for the private method _getUSBControllerLocationIDWithCompletionHandler.
 func (v VZVirtualMachine) GetUSBControllerLocationIDWithCompletionHandler(handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:")) {
@@ -337,14 +279,18 @@ func (v VZVirtualMachine) GetUSBControllerLocationIDWithCompletionHandler(handle
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanGetUSBControllerLocationIDWithCompletionHandler reports whether the receiver responds to the private selector _getUSBControllerLocationIDWithCompletionHandler:.
 func (v VZVirtualMachine) CanGetUSBControllerLocationIDWithCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:"))
 }
 func (v VZVirtualMachine) _overrideConnectionForTesting(testing objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_overrideConnectionForTesting:"), testing)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_overrideConnectionForTesting:"), testing)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // OverrideConnectionForTesting is an exported wrapper for the private method _overrideConnectionForTesting.
 func (v VZVirtualMachine) OverrideConnectionForTesting(testing objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_overrideConnectionForTesting:")) {
@@ -355,14 +301,18 @@ func (v VZVirtualMachine) OverrideConnectionForTesting(testing objectivec.IObjec
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanOverrideConnectionForTesting reports whether the receiver responds to the private selector _overrideConnectionForTesting:.
 func (v VZVirtualMachine) CanOverrideConnectionForTesting() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_overrideConnectionForTesting:"))
 }
 func (v VZVirtualMachine) _processHIDReportsForDeviceDeviceType(hIDReports VZOpaqueHIDReports, device uint32, type_ int32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_processHIDReports:forDevice:deviceType:"), hIDReports.UnsafePointer(), device, type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_processHIDReports:forDevice:deviceType:"), hIDReports.UnsafePointer(), device, type_)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ProcessHIDReportsForDeviceDeviceType is an exported wrapper for the private method _processHIDReportsForDeviceDeviceType.
 func (v VZVirtualMachine) ProcessHIDReportsForDeviceDeviceType(hIDReports VZOpaqueHIDReports, device uint32, type_ int32) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_processHIDReports:forDevice:deviceType:")) {
@@ -373,15 +323,20 @@ func (v VZVirtualMachine) ProcessHIDReportsForDeviceDeviceType(hIDReports VZOpaq
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanProcessHIDReportsForDeviceDeviceType reports whether the receiver responds to the private selector _processHIDReports:forDevice:deviceType:.
 func (v VZVirtualMachine) CanProcessHIDReportsForDeviceDeviceType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_processHIDReports:forDevice:deviceType:"))
 }
 func (v VZVirtualMachine) _resetWithTypeCompletionHandler(type_ int64, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_resetWithType:completionHandler:"), type_, _block1)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_resetWithType:completionHandler:"), type_, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ResetWithTypeCompletionHandler is an exported wrapper for the private method _resetWithTypeCompletionHandler.
 func (v VZVirtualMachine) ResetWithTypeCompletionHandler(type_ int64, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_resetWithType:completionHandler:")) {
@@ -392,15 +347,20 @@ func (v VZVirtualMachine) ResetWithTypeCompletionHandler(type_ int64, handler Er
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanResetWithTypeCompletionHandler reports whether the receiver responds to the private selector _resetWithType:completionHandler:.
 func (v VZVirtualMachine) CanResetWithTypeCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_resetWithType:completionHandler:"))
 }
 func (v VZVirtualMachine) _saveMachineStateToURLOptionsCompletionHandler(url foundation.NSURL, options objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_saveMachineStateToURL:options:completionHandler:"), url, options, _block2)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_saveMachineStateToURL:options:completionHandler:"), url, options, _block2)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SaveMachineStateToURLOptionsCompletionHandler is an exported wrapper for the private method _saveMachineStateToURLOptionsCompletionHandler.
 func (v VZVirtualMachine) SaveMachineStateToURLOptionsCompletionHandler(url foundation.NSURL, options objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_saveMachineStateToURL:options:completionHandler:")) {
@@ -411,14 +371,18 @@ func (v VZVirtualMachine) SaveMachineStateToURLOptionsCompletionHandler(url foun
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSaveMachineStateToURLOptionsCompletionHandler reports whether the receiver responds to the private selector _saveMachineStateToURL:options:completionHandler:.
 func (v VZVirtualMachine) CanSaveMachineStateToURLOptionsCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_saveMachineStateToURL:options:completionHandler:"))
 }
 func (v VZVirtualMachine) _setCrashContextMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setCrashContextMessage:"), message)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCrashContextMessage:"), message)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetCrashContextMessage is an exported wrapper for the private method _setCrashContextMessage.
 func (v VZVirtualMachine) SetCrashContextMessage(message objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setCrashContextMessage:")) {
@@ -429,14 +393,18 @@ func (v VZVirtualMachine) SetCrashContextMessage(message objectivec.IObject) err
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetCrashContextMessage reports whether the receiver responds to the private selector _setCrashContextMessage:.
 func (v VZVirtualMachine) CanSetCrashContextMessage() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setCrashContextMessage:"))
 }
 func (v VZVirtualMachine) _setName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setName:"), name)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setName:"), name)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetName is an exported wrapper for the private method _setName.
 func (v VZVirtualMachine) SetName(name objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setName:")) {
@@ -447,6 +415,8 @@ func (v VZVirtualMachine) SetName(name objectivec.IObject) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetName reports whether the receiver responds to the private selector _setName:.
 func (v VZVirtualMachine) CanSetName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setName:"))
@@ -456,6 +426,8 @@ func (v VZVirtualMachine) _shouldSendHIDReports() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ShouldSendHIDReports is an exported wrapper for the private method _shouldSendHIDReports.
 func (v VZVirtualMachine) ShouldSendHIDReports() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_shouldSendHIDReports")) {
@@ -465,6 +437,8 @@ func (v VZVirtualMachine) ShouldSendHIDReports() (bool, error) {
 	return v._shouldSendHIDReports(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanShouldSendHIDReports reports whether the receiver responds to the private selector _shouldSendHIDReports.
 func (v VZVirtualMachine) CanShouldSendHIDReports() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_shouldSendHIDReports"))
@@ -483,6 +457,8 @@ func (v VZVirtualMachine) _validateRestrictedModeSupportWithError() (bool, error
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ValidateRestrictedModeSupportWithError is an exported wrapper for the private method _validateRestrictedModeSupportWithError.
 func (v VZVirtualMachine) ValidateRestrictedModeSupportWithError() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_validateRestrictedModeSupportWithError:")) {
@@ -492,42 +468,66 @@ func (v VZVirtualMachine) ValidateRestrictedModeSupportWithError() (bool, error)
 	return v._validateRestrictedModeSupportWithError()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanValidateRestrictedModeSupportWithError reports whether the receiver responds to the private selector _validateRestrictedModeSupportWithError:.
 func (v VZVirtualMachine) CanValidateRestrictedModeSupportWithError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_validateRestrictedModeSupportWithError:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendDigitizerEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendDigitizerEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendDigitizerEvents:pointingDeviceIndex:"), events, index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendIOHIDEventsHidDeviceIndex(iOHIDEvents VZOpaqueIOHIDEvents, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendIOHIDEvents:hidDeviceIndex:"), iOHIDEvents.UnsafePointer(), index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendIOHIDEvents:hidDeviceIndex:"), iOHIDEvents.UnsafePointer(), index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendKeyboardEventsKeyboardID(events VZOpaqueKeyboardEvents, id uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendKeyboardEvents:keyboardID:"), events.UnsafePointer(), id)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendKeyboardEvents:keyboardID:"), events.UnsafePointer(), id)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendMagnifyEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMagnifyEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMagnifyEvents:pointingDeviceIndex:"), events, index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendMouseEventsPointingDeviceIndex(events VZOpaqueMouseEvents, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMouseEvents:pointingDeviceIndex:"), events.UnsafePointer(), index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMouseEvents:pointingDeviceIndex:"), events.UnsafePointer(), index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendMultiTouchEventsMultiTouchDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMultiTouchEvents:multiTouchDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMultiTouchEvents:multiTouchDeviceIndex:"), events, index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendPointerNSEventPointingDeviceIndex(nSEvent objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendPointerNSEvent:pointingDeviceIndex:"), nSEvent, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendPointerNSEvent:pointingDeviceIndex:"), nSEvent, index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendQuickLookEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendQuickLookEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendQuickLookEvents:pointingDeviceIndex:"), events, index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendRotationEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendRotationEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendRotationEvents:pointingDeviceIndex:"), events, index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendScrollWheelEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendScrollWheelEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendScrollWheelEvents:pointingDeviceIndex:"), events, index)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SendSmartMagnifyEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendSmartMagnifyEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendSmartMagnifyEvents:pointingDeviceIndex:"), events, index)
 }
 
 func (v VZVirtualMachine) _audioDevices() foundation.INSArray {
@@ -535,11 +535,15 @@ func (v VZVirtualMachine) _audioDevices() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAudioDevices reports whether the receiver responds to the private selector _audioDevices.
 func (v VZVirtualMachine) CanAudioDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_audioDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AudioDevices is an exported wrapper for the private property _audioDevices.
 func (v VZVirtualMachine) AudioDevices() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_audioDevices")) {
@@ -552,11 +556,15 @@ func (v VZVirtualMachine) _canCreateCore() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCanCreateCore reports whether the receiver responds to the private selector _canCreateCore.
 func (v VZVirtualMachine) CanCanCreateCore() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_canCreateCore"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCreateCore is an exported wrapper for the private property _canCreateCore.
 func (v VZVirtualMachine) CanCreateCore() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_canCreateCore")) {
@@ -569,11 +577,15 @@ func (v VZVirtualMachine) _coprocessors() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCoprocessors reports whether the receiver responds to the private selector _coprocessors.
 func (v VZVirtualMachine) CanCoprocessors() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_coprocessors"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Coprocessors is an exported wrapper for the private property _coprocessors.
 func (v VZVirtualMachine) Coprocessors() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_coprocessors")) {
@@ -586,11 +598,15 @@ func (v VZVirtualMachine) _crashContextMessage() string {
 	return foundation.NSStringFromID(rv).String()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCrashContextMessage reports whether the receiver responds to the private selector _crashContextMessage.
 func (v VZVirtualMachine) CanCrashContextMessage() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_crashContextMessage"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CrashContextMessage is an exported wrapper for the private property _crashContextMessage.
 func (v VZVirtualMachine) CrashContextMessage() (string, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_crashContextMessage")) {
@@ -598,21 +614,27 @@ func (v VZVirtualMachine) CrashContextMessage() (string, error) {
 	}
 	return v._crashContextMessage(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) Set_crashContextMessage(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_crashContextMessage:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCrashContextMessage:"), objc.String(value))
 }
-func (v VZVirtualMachine) _currentConfiguration() IVZVirtualMachineConfiguration {
+func (v VZVirtualMachine) _currentConfiguration() publicapi.IVZVirtualMachineConfiguration {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_currentConfiguration"))
-	return VZVirtualMachineConfigurationFromID(objc.ID(rv))
+	return publicapi.VZVirtualMachineConfigurationFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanCurrentConfiguration reports whether the receiver responds to the private selector _currentConfiguration.
 func (v VZVirtualMachine) CanCurrentConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_currentConfiguration"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CurrentConfiguration is an exported wrapper for the private property _currentConfiguration.
-func (v VZVirtualMachine) CurrentConfiguration() (IVZVirtualMachineConfiguration, error) {
+func (v VZVirtualMachine) CurrentConfiguration() (publicapi.IVZVirtualMachineConfiguration, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_currentConfiguration")) {
 		return nil, &objc.UnrecognizedSelectorError{Selector: "_currentConfiguration"}
 	}
@@ -623,11 +645,15 @@ func (v VZVirtualMachine) _debugStub() IVZDebugStub {
 	return VZDebugStubFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDebugStub reports whether the receiver responds to the private selector _debugStub.
 func (v VZVirtualMachine) CanDebugStub() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_debugStub"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DebugStub is an exported wrapper for the private property _debugStub.
 func (v VZVirtualMachine) DebugStub() (IVZDebugStub, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_debugStub")) {
@@ -640,11 +666,15 @@ func (v VZVirtualMachine) _hidDevices() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanHidDevices reports whether the receiver responds to the private selector _hidDevices.
 func (v VZVirtualMachine) CanHidDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_hidDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // HidDevices is an exported wrapper for the private property _hidDevices.
 func (v VZVirtualMachine) HidDevices() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_hidDevices")) {
@@ -657,11 +687,15 @@ func (v VZVirtualMachine) _hidEventMonitor() IVZHIDEventMonitor {
 	return VZHIDEventMonitorFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanHidEventMonitor reports whether the receiver responds to the private selector _hidEventMonitor.
 func (v VZVirtualMachine) CanHidEventMonitor() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_hidEventMonitor"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // HidEventMonitor is an exported wrapper for the private property _hidEventMonitor.
 func (v VZVirtualMachine) HidEventMonitor() (IVZHIDEventMonitor, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_hidEventMonitor")) {
@@ -674,11 +708,15 @@ func (v VZVirtualMachine) _keyboards() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanKeyboards reports whether the receiver responds to the private selector _keyboards.
 func (v VZVirtualMachine) CanKeyboards() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_keyboards"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Keyboards is an exported wrapper for the private property _keyboards.
 func (v VZVirtualMachine) Keyboards() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_keyboards")) {
@@ -691,11 +729,15 @@ func (v VZVirtualMachine) _multiTouchDevices() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMultiTouchDevices reports whether the receiver responds to the private selector _multiTouchDevices.
 func (v VZVirtualMachine) CanMultiTouchDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_multiTouchDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MultiTouchDevices is an exported wrapper for the private property _multiTouchDevices.
 func (v VZVirtualMachine) MultiTouchDevices() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_multiTouchDevices")) {
@@ -708,11 +750,15 @@ func (v VZVirtualMachine) _name() string {
 	return foundation.NSStringFromID(rv).String()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanName reports whether the receiver responds to the private selector _name.
 func (v VZVirtualMachine) CanName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_name"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Name is an exported wrapper for the private property _name.
 func (v VZVirtualMachine) Name() (string, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_name")) {
@@ -720,19 +766,25 @@ func (v VZVirtualMachine) Name() (string, error) {
 	}
 	return v._name(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) Set_name(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_name:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setName:"), objc.String(value))
 }
 func (v VZVirtualMachine) _pointingDevices() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_pointingDevices"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPointingDevices reports whether the receiver responds to the private selector _pointingDevices.
 func (v VZVirtualMachine) CanPointingDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_pointingDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PointingDevices is an exported wrapper for the private property _pointingDevices.
 func (v VZVirtualMachine) PointingDevices() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_pointingDevices")) {
@@ -745,11 +797,15 @@ func (v VZVirtualMachine) _powerSourceDevices() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPowerSourceDevices reports whether the receiver responds to the private selector _powerSourceDevices.
 func (v VZVirtualMachine) CanPowerSourceDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_powerSourceDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PowerSourceDevices is an exported wrapper for the private property _powerSourceDevices.
 func (v VZVirtualMachine) PowerSourceDevices() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_powerSourceDevices")) {
@@ -762,11 +818,15 @@ func (v VZVirtualMachine) _serialPorts() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSerialPorts reports whether the receiver responds to the private selector _serialPorts.
 func (v VZVirtualMachine) CanSerialPorts() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_serialPorts"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SerialPorts is an exported wrapper for the private property _serialPorts.
 func (v VZVirtualMachine) SerialPorts() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_serialPorts")) {
@@ -779,11 +839,15 @@ func (v VZVirtualMachine) _serviceProcessIdentifier() int32 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanServiceProcessIdentifier reports whether the receiver responds to the private selector _serviceProcessIdentifier.
 func (v VZVirtualMachine) CanServiceProcessIdentifier() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_serviceProcessIdentifier"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ServiceProcessIdentifier is an exported wrapper for the private property _serviceProcessIdentifier.
 func (v VZVirtualMachine) ServiceProcessIdentifier() (int32, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_serviceProcessIdentifier")) {
@@ -796,11 +860,15 @@ func (v VZVirtualMachine) _stateDescription() string {
 	return foundation.NSStringFromID(rv).String()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanStateDescription reports whether the receiver responds to the private selector _stateDescription.
 func (v VZVirtualMachine) CanStateDescription() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_stateDescription"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StateDescription is an exported wrapper for the private property _stateDescription.
 func (v VZVirtualMachine) StateDescription() (string, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_stateDescription")) {
@@ -813,11 +881,15 @@ func (v VZVirtualMachine) _storageDevices() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanStorageDevices reports whether the receiver responds to the private selector _storageDevices.
 func (v VZVirtualMachine) CanStorageDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_storageDevices"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // StorageDevices is an exported wrapper for the private property _storageDevices.
 func (v VZVirtualMachine) StorageDevices() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_storageDevices")) {
@@ -825,10 +897,8 @@ func (v VZVirtualMachine) StorageDevices() (foundation.INSArray, error) {
 	}
 	return v._storageDevices(), nil
 }
-func (v VZVirtualMachine) State() int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("state"))
-	return rv
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZVirtualMachine) SetState(value int64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setState:"), value)
 }

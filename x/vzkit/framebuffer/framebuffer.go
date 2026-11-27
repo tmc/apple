@@ -23,7 +23,7 @@ func FromGraphicsDisplay(display pvz.VZGraphicsDisplay) Display {
 
 // FromGraphicsDisplayID wraps a private graphics display from an objc.ID.
 func FromGraphicsDisplayID(id objectivec.IObject) Display {
-	return Display{raw: pvz.VZGraphicsDisplayFromID(id.GetID())}
+	return Display{raw: pvz.VZGraphicsDisplay{VZGraphicsDisplay: vz.VZGraphicsDisplayFromID(id.GetID())}}
 }
 
 // Raw returns the underlying display.
@@ -159,11 +159,11 @@ func (v View) SetSuppressFrameUpdates(suppress bool) {
 
 // DisplayProtectionOptions returns the current display protection options.
 func (v View) DisplayProtectionOptions() objectivec.IObject {
-	raw := v.raw.GetDisplayProtectionOptions()
-	if raw == nil {
+	raw := v.raw.DisplayProtectionOptions()
+	if raw.GetID() == 0 {
 		return nil
 	}
-	return objectivec.ObjectFromID(objc.ID(uintptr(raw)))
+	return raw
 }
 
 // AttachFramebuffer allocates a framebuffer and attaches it to the view.

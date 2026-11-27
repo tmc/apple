@@ -24,26 +24,35 @@ func getMLDummySpecificationLoaderClass() MLDummySpecificationLoaderClass {
 	return _MLDummySpecificationLoaderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLDummySpecificationLoaderClass returns the class object for MLDummySpecificationLoader.
 func GetMLDummySpecificationLoaderClass() MLDummySpecificationLoaderClass {
 	return getMLDummySpecificationLoaderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLDummySpecificationLoaderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLDummySpecificationLoaderClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLDummySpecificationLoaderClass) Alloc() MLDummySpecificationLoader {
 	rv := objc.SendIfResponds[MLDummySpecificationLoader](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLDummySpecificationLoader.DebugDescription]
@@ -54,6 +63,8 @@ type MLDummySpecificationLoader struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLDummySpecificationLoaderFromID constructs a [MLDummySpecificationLoader] from an objc.ID.
 func MLDummySpecificationLoaderFromID(id objc.ID) MLDummySpecificationLoader {
 	return MLDummySpecificationLoader{objectivec.Object{ID: id}}
@@ -62,6 +73,8 @@ func MLDummySpecificationLoaderFromID(id objc.ID) MLDummySpecificationLoader {
 // Ensure MLDummySpecificationLoader implements IMLDummySpecificationLoader.
 var _ IMLDummySpecificationLoader = MLDummySpecificationLoader{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLDummySpecificationLoader] class.
 //
 // # Methods
@@ -81,18 +94,24 @@ type IMLDummySpecificationLoader interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLDummySpecificationLoader) Init() MLDummySpecificationLoader {
 	rv := objc.SendIfResponds[MLDummySpecificationLoader](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLDummySpecificationLoader) Autorelease() MLDummySpecificationLoader {
 	rv := objc.SendIfResponds[MLDummySpecificationLoader](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLDummySpecificationLoader creates a new MLDummySpecificationLoader instance.
 func NewMLDummySpecificationLoader() MLDummySpecificationLoader {
 	class := getMLDummySpecificationLoaderClass()
@@ -100,6 +119,7 @@ func NewMLDummySpecificationLoader() MLDummySpecificationLoader {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLDummySpecificationLoaderClass MLDummySpecificationLoaderClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLDummySpecificationLoaderClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -111,18 +131,25 @@ func (_MLDummySpecificationLoaderClass MLDummySpecificationLoaderClass) LoadMode
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDummySpecificationLoader) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDummySpecificationLoader) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDummySpecificationLoader) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLDummySpecificationLoader) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

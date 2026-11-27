@@ -3,127 +3,57 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZGenericPlatformConfiguration] class.
-var (
-	_VZGenericPlatformConfigurationClass     VZGenericPlatformConfigurationClass
-	_VZGenericPlatformConfigurationClassOnce sync.Once
-)
-
-func getVZGenericPlatformConfigurationClass() VZGenericPlatformConfigurationClass {
-	_VZGenericPlatformConfigurationClassOnce.Do(func() {
-		_VZGenericPlatformConfigurationClass = VZGenericPlatformConfigurationClass{class: objc.GetClass("VZGenericPlatformConfiguration")}
-	})
-	return _VZGenericPlatformConfigurationClass
-}
-
-// GetVZGenericPlatformConfigurationClass returns the class object for VZGenericPlatformConfiguration.
-func GetVZGenericPlatformConfigurationClass() VZGenericPlatformConfigurationClass {
-	return getVZGenericPlatformConfigurationClass()
-}
-
-type VZGenericPlatformConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZGenericPlatformConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZGenericPlatformConfigurationClass) Alloc() VZGenericPlatformConfiguration {
-	rv := objc.SendIfResponds[VZGenericPlatformConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZGenericPlatformConfiguration extends [publicapi.VZGenericPlatformConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZGenericPlatformConfiguration{VZGenericPlatformConfiguration: x}
+//
 // # Methods
 //
+//   - [VZGenericPlatformConfiguration._setFineGrainedTrapsEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.SetFineGrainedTrapsEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.CanSetFineGrainedTrapsEmulationEnabled]
+//   - [VZGenericPlatformConfiguration._setGuestType]
+//   - [VZGenericPlatformConfiguration.SetGuestType]
+//   - [VZGenericPlatformConfiguration.CanSetGuestType]
+//   - [VZGenericPlatformConfiguration._setPerformanceMonitoringUnitEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.SetPerformanceMonitoringUnitEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.CanSetPerformanceMonitoringUnitEmulationEnabled]
 //   - [VZGenericPlatformConfiguration._fineGrainTrapsEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.CanFineGrainTrapsEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.FineGrainTrapsEmulationEnabled]
 //   - [VZGenericPlatformConfiguration.Set_fineGrainTrapsEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.CanSetFineGrainTrapsEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.SetFineGrainTrapsEmulationEnabled]
 //   - [VZGenericPlatformConfiguration._guestType]
+//   - [VZGenericPlatformConfiguration.CanGuestType]
+//   - [VZGenericPlatformConfiguration.GuestType]
 //   - [VZGenericPlatformConfiguration.Set_guestType]
 //   - [VZGenericPlatformConfiguration._performanceMonitoringUnitEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.CanPerformanceMonitoringUnitEmulationEnabled]
+//   - [VZGenericPlatformConfiguration.PerformanceMonitoringUnitEmulationEnabled]
 //   - [VZGenericPlatformConfiguration.Set_performanceMonitoringUnitEmulationEnabled]
-//   - [VZGenericPlatformConfiguration._setFineGrainedTrapsEmulationEnabled]
-//   - [VZGenericPlatformConfiguration._setGuestType]
-//   - [VZGenericPlatformConfiguration._setPerformanceMonitoringUnitEmulationEnabled]
-//   - [VZGenericPlatformConfiguration.NestedVirtualizationEnabled]
-//   - [VZGenericPlatformConfiguration.SetNestedVirtualizationEnabled]
 type VZGenericPlatformConfiguration struct {
-	VZPlatformConfiguration
+	publicapi.VZGenericPlatformConfiguration
 }
 
-// VZGenericPlatformConfigurationFromID constructs a [VZGenericPlatformConfiguration] from an objc.ID.
-func VZGenericPlatformConfigurationFromID(id objc.ID) VZGenericPlatformConfiguration {
-	return VZGenericPlatformConfiguration{VZPlatformConfiguration: VZPlatformConfigurationFromID(id)}
-}
-
-// Ensure VZGenericPlatformConfiguration implements IVZGenericPlatformConfiguration.
-var _ IVZGenericPlatformConfiguration = VZGenericPlatformConfiguration{}
-
-// An interface definition for the [VZGenericPlatformConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZGenericPlatformConfiguration._fineGrainTrapsEmulationEnabled]
-//   - [IVZGenericPlatformConfiguration.Set_fineGrainTrapsEmulationEnabled]
-//   - [IVZGenericPlatformConfiguration._guestType]
-//   - [IVZGenericPlatformConfiguration.Set_guestType]
-//   - [IVZGenericPlatformConfiguration._performanceMonitoringUnitEmulationEnabled]
-//   - [IVZGenericPlatformConfiguration.Set_performanceMonitoringUnitEmulationEnabled]
-//   - [IVZGenericPlatformConfiguration._setFineGrainedTrapsEmulationEnabled]
-//   - [IVZGenericPlatformConfiguration._setGuestType]
-//   - [IVZGenericPlatformConfiguration._setPerformanceMonitoringUnitEmulationEnabled]
-//   - [IVZGenericPlatformConfiguration.NestedVirtualizationEnabled]
-//   - [IVZGenericPlatformConfiguration.SetNestedVirtualizationEnabled]
-type IVZGenericPlatformConfiguration interface {
-	IVZPlatformConfiguration
-
-	// Topic: Methods
-
-	_fineGrainTrapsEmulationEnabled() bool
-	Set_fineGrainTrapsEmulationEnabled(value bool)
-	_guestType() string
-	Set_guestType(value string)
-	_performanceMonitoringUnitEmulationEnabled() bool
-	Set_performanceMonitoringUnitEmulationEnabled(value bool)
-	_setFineGrainedTrapsEmulationEnabled(enabled bool)
-	_setGuestType(type_ objectivec.IObject)
-	_setPerformanceMonitoringUnitEmulationEnabled(enabled bool)
-	NestedVirtualizationEnabled() bool
-	SetNestedVirtualizationEnabled(value bool)
-}
-
-// Init initializes the instance.
-func (v VZGenericPlatformConfiguration) Init() VZGenericPlatformConfiguration {
-	rv := objc.SendIfResponds[VZGenericPlatformConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZGenericPlatformConfiguration) Autorelease() VZGenericPlatformConfiguration {
-	rv := objc.SendIfResponds[VZGenericPlatformConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZGenericPlatformConfiguration creates a new VZGenericPlatformConfiguration instance.
-func NewVZGenericPlatformConfiguration() VZGenericPlatformConfiguration {
-	class := getVZGenericPlatformConfigurationClass()
-	rv := objc.SendIfResponds[VZGenericPlatformConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZGenericPlatformConfiguration = VZGenericPlatformConfiguration{}
 
 func (v VZGenericPlatformConfiguration) _setFineGrainedTrapsEmulationEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetFineGrainedTrapsEmulationEnabled is an exported wrapper for the private method _setFineGrainedTrapsEmulationEnabled.
 func (v VZGenericPlatformConfiguration) SetFineGrainedTrapsEmulationEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:")) {
@@ -134,14 +64,18 @@ func (v VZGenericPlatformConfiguration) SetFineGrainedTrapsEmulationEnabled(enab
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetFineGrainedTrapsEmulationEnabled reports whether the receiver responds to the private selector _setFineGrainedTrapsEmulationEnabled:.
 func (v VZGenericPlatformConfiguration) CanSetFineGrainedTrapsEmulationEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"))
 }
 func (v VZGenericPlatformConfiguration) _setGuestType(type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setGuestType:"), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestType:"), type_)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetGuestType is an exported wrapper for the private method _setGuestType.
 func (v VZGenericPlatformConfiguration) SetGuestType(type_ objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setGuestType:")) {
@@ -152,14 +86,18 @@ func (v VZGenericPlatformConfiguration) SetGuestType(type_ objectivec.IObject) e
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetGuestType reports whether the receiver responds to the private selector _setGuestType:.
 func (v VZGenericPlatformConfiguration) CanSetGuestType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setGuestType:"))
 }
 func (v VZGenericPlatformConfiguration) _setPerformanceMonitoringUnitEmulationEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:"), enabled)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetPerformanceMonitoringUnitEmulationEnabled is an exported wrapper for the private method _setPerformanceMonitoringUnitEmulationEnabled.
 func (v VZGenericPlatformConfiguration) SetPerformanceMonitoringUnitEmulationEnabled(enabled bool) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:")) {
@@ -170,6 +108,8 @@ func (v VZGenericPlatformConfiguration) SetPerformanceMonitoringUnitEmulationEna
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetPerformanceMonitoringUnitEmulationEnabled reports whether the receiver responds to the private selector _setPerformanceMonitoringUnitEmulationEnabled:.
 func (v VZGenericPlatformConfiguration) CanSetPerformanceMonitoringUnitEmulationEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:"))
@@ -180,11 +120,15 @@ func (v VZGenericPlatformConfiguration) _fineGrainTrapsEmulationEnabled() bool {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanFineGrainTrapsEmulationEnabled reports whether the receiver responds to the private selector _fineGrainTrapsEmulationEnabled.
 func (v VZGenericPlatformConfiguration) CanFineGrainTrapsEmulationEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_fineGrainTrapsEmulationEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // FineGrainTrapsEmulationEnabled is an exported wrapper for the private property _fineGrainTrapsEmulationEnabled.
 func (v VZGenericPlatformConfiguration) FineGrainTrapsEmulationEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_fineGrainTrapsEmulationEnabled")) {
@@ -192,19 +136,43 @@ func (v VZGenericPlatformConfiguration) FineGrainTrapsEmulationEnabled() (bool, 
 	}
 	return v._fineGrainTrapsEmulationEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGenericPlatformConfiguration) Set_fineGrainTrapsEmulationEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_fineGrainTrapsEmulationEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"), value)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// CanSetFineGrainTrapsEmulationEnabled reports whether the receiver responds to the private selector _setFineGrainedTrapsEmulationEnabled:.
+func (v VZGenericPlatformConfiguration) CanSetFineGrainTrapsEmulationEnabled() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"))
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SetFineGrainTrapsEmulationEnabled is an exported wrapper for the private property setter Set_fineGrainTrapsEmulationEnabled.
+func (v VZGenericPlatformConfiguration) SetFineGrainTrapsEmulationEnabled(value bool) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "_setFineGrainedTrapsEmulationEnabled:"}
+	}
+	v.Set_fineGrainTrapsEmulationEnabled(value)
+	return nil
 }
 func (v VZGenericPlatformConfiguration) _guestType() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_guestType"))
 	return foundation.NSStringFromID(rv).String()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanGuestType reports whether the receiver responds to the private selector _guestType.
 func (v VZGenericPlatformConfiguration) CanGuestType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_guestType"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GuestType is an exported wrapper for the private property _guestType.
 func (v VZGenericPlatformConfiguration) GuestType() (string, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_guestType")) {
@@ -212,19 +180,25 @@ func (v VZGenericPlatformConfiguration) GuestType() (string, error) {
 	}
 	return v._guestType(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGenericPlatformConfiguration) Set_guestType(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_guestType:"), objc.String(value))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestType:"), objc.String(value))
 }
 func (v VZGenericPlatformConfiguration) _performanceMonitoringUnitEmulationEnabled() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_performanceMonitoringUnitEmulationEnabled"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanPerformanceMonitoringUnitEmulationEnabled reports whether the receiver responds to the private selector _performanceMonitoringUnitEmulationEnabled.
 func (v VZGenericPlatformConfiguration) CanPerformanceMonitoringUnitEmulationEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_performanceMonitoringUnitEmulationEnabled"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PerformanceMonitoringUnitEmulationEnabled is an exported wrapper for the private property _performanceMonitoringUnitEmulationEnabled.
 func (v VZGenericPlatformConfiguration) PerformanceMonitoringUnitEmulationEnabled() (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_performanceMonitoringUnitEmulationEnabled")) {
@@ -232,13 +206,8 @@ func (v VZGenericPlatformConfiguration) PerformanceMonitoringUnitEmulationEnable
 	}
 	return v._performanceMonitoringUnitEmulationEnabled(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZGenericPlatformConfiguration) Set_performanceMonitoringUnitEmulationEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_performanceMonitoringUnitEmulationEnabled:"), value)
-}
-func (v VZGenericPlatformConfiguration) NestedVirtualizationEnabled() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("nestedVirtualizationEnabled"))
-	return rv
-}
-func (v VZGenericPlatformConfiguration) SetNestedVirtualizationEnabled(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setNestedVirtualizationEnabled:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:"), value)
 }

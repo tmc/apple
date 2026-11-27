@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
 // The class instance for the [VZMacOSRestoreImage] class.
@@ -24,81 +25,52 @@ func getVZMacOSRestoreImageClass() VZMacOSRestoreImageClass {
 	return _VZMacOSRestoreImageClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZMacOSRestoreImageClass returns the class object for VZMacOSRestoreImage.
 func GetVZMacOSRestoreImageClass() VZMacOSRestoreImageClass {
 	return getVZMacOSRestoreImageClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZMacOSRestoreImageClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZMacOSRestoreImageClass) Class() objc.Class {
 	return vc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacOSRestoreImageClass) Alloc() VZMacOSRestoreImage {
-	rv := objc.SendIfResponds[VZMacOSRestoreImage](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacOSRestoreImage extends [publicapi.VZMacOSRestoreImage] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacOSRestoreImage{VZMacOSRestoreImage: x}
+//
 // # Methods
 //
 //   - [VZMacOSRestoreImage._configurations]
-//   - [VZMacOSRestoreImage.Supported]
+//   - [VZMacOSRestoreImage.CanConfigurations]
+//   - [VZMacOSRestoreImage.Configurations]
 type VZMacOSRestoreImage struct {
-	objectivec.Object
+	publicapi.VZMacOSRestoreImage
 }
 
-// VZMacOSRestoreImageFromID constructs a [VZMacOSRestoreImage] from an objc.ID.
-func VZMacOSRestoreImageFromID(id objc.ID) VZMacOSRestoreImage {
-	return VZMacOSRestoreImage{objectivec.Object{ID: id}}
-}
-
-// Ensure VZMacOSRestoreImage implements IVZMacOSRestoreImage.
-var _ IVZMacOSRestoreImage = VZMacOSRestoreImage{}
-
-// An interface definition for the [VZMacOSRestoreImage] class.
-//
-// # Methods
-//
-//   - [IVZMacOSRestoreImage._configurations]
-//   - [IVZMacOSRestoreImage.Supported]
-type IVZMacOSRestoreImage interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_configurations() foundation.INSArray
-	Supported() bool
-}
-
-// Init initializes the instance.
-func (v VZMacOSRestoreImage) Init() VZMacOSRestoreImage {
-	rv := objc.SendIfResponds[VZMacOSRestoreImage](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacOSRestoreImage) Autorelease() VZMacOSRestoreImage {
-	rv := objc.SendIfResponds[VZMacOSRestoreImage](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacOSRestoreImage creates a new VZMacOSRestoreImage instance.
-func NewVZMacOSRestoreImage() VZMacOSRestoreImage {
-	class := getVZMacOSRestoreImageClass()
-	rv := objc.SendIfResponds[VZMacOSRestoreImage](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacOSRestoreImage = VZMacOSRestoreImage{}
 
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) _fetchAvailableImagesWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchAvailableImagesWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchAvailableImagesWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // FetchAvailableImagesWithCompletionHandler is an exported wrapper for the private method _fetchAvailableImagesWithCompletionHandler.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchAvailableImagesWithCompletionHandler(handler ErrorHandler) error {
 	if !objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchAvailableImagesWithCompletionHandler:")) {
@@ -109,15 +81,20 @@ func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchAvailableImagesWi
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanFetchAvailableImagesWithCompletionHandler reports whether the receiver responds to the private selector _fetchAvailableImagesWithCompletionHandler:.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) CanFetchAvailableImagesWithCompletionHandler() bool {
 	return objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchAvailableImagesWithCompletionHandler:"))
 }
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) _fetchLatestSupportedWithOptionsCompletionHandler(options objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchLatestSupportedWithOptions:completionHandler:"), options, _block1)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchLatestSupportedWithOptions:completionHandler:"), options, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // FetchLatestSupportedWithOptionsCompletionHandler is an exported wrapper for the private method _fetchLatestSupportedWithOptionsCompletionHandler.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchLatestSupportedWithOptionsCompletionHandler(options objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchLatestSupportedWithOptions:completionHandler:")) {
@@ -128,15 +105,20 @@ func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchLatestSupportedWi
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanFetchLatestSupportedWithOptionsCompletionHandler reports whether the receiver responds to the private selector _fetchLatestSupportedWithOptions:completionHandler:.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) CanFetchLatestSupportedWithOptionsCompletionHandler() bool {
 	return objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_fetchLatestSupportedWithOptions:completionHandler:"))
 }
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) _loadCatalogWithOptionsCompletionHandler(options objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadCatalogWithOptions:completionHandler:"), options, _block1)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadCatalogWithOptions:completionHandler:"), options, _block1)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // LoadCatalogWithOptionsCompletionHandler is an exported wrapper for the private method _loadCatalogWithOptionsCompletionHandler.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) LoadCatalogWithOptionsCompletionHandler(options objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadCatalogWithOptions:completionHandler:")) {
@@ -147,15 +129,20 @@ func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) LoadCatalogWithOptions
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanLoadCatalogWithOptionsCompletionHandler reports whether the receiver responds to the private selector _loadCatalogWithOptions:completionHandler:.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) CanLoadCatalogWithOptionsCompletionHandler() bool {
 	return objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadCatalogWithOptions:completionHandler:"))
 }
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) _loadFileURLDeviceClassParserCompletionHandler(url foundation.NSURL, parser objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadFileURL:deviceClassParser:completionHandler:"), url, parser, _block2)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadFileURL:deviceClassParser:completionHandler:"), url, parser, _block2)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // LoadFileURLDeviceClassParserCompletionHandler is an exported wrapper for the private method _loadFileURLDeviceClassParserCompletionHandler.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) LoadFileURLDeviceClassParserCompletionHandler(url foundation.NSURL, parser objectivec.IObject, handler ErrorHandler) error {
 	if !objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadFileURL:deviceClassParser:completionHandler:")) {
@@ -166,6 +153,8 @@ func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) LoadFileURLDeviceClass
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanLoadFileURLDeviceClassParserCompletionHandler reports whether the receiver responds to the private selector _loadFileURL:deviceClassParser:completionHandler:.
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) CanLoadFileURLDeviceClassParserCompletionHandler() bool {
 	return objc.RespondsToSelector(objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("_loadFileURL:deviceClassParser:completionHandler:"))
@@ -176,21 +165,21 @@ func (v VZMacOSRestoreImage) _configurations() foundation.INSArray {
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanConfigurations reports whether the receiver responds to the private selector _configurations.
 func (v VZMacOSRestoreImage) CanConfigurations() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_configurations"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Configurations is an exported wrapper for the private property _configurations.
 func (v VZMacOSRestoreImage) Configurations() (foundation.INSArray, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_configurations")) {
 		return nil, &objc.UnrecognizedSelectorError{Selector: "_configurations"}
 	}
 	return v._configurations(), nil
-}
-func (v VZMacOSRestoreImage) Supported() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("supported"))
-	return rv
 }
 
 // _fetchAvailableImages is a synchronous wrapper around [VZMacOSRestoreImage._fetchAvailableImagesWithCompletionHandler].

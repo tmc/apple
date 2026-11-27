@@ -5,6 +5,7 @@ package avfaudio
 import (
 	"sync"
 
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -22,83 +23,54 @@ func getAVAudioUnitComponentManagerClass() AVAudioUnitComponentManagerClass {
 	return _AVAudioUnitComponentManagerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVAudioUnitComponentManagerClass returns the class object for AVAudioUnitComponentManager.
 func GetAVAudioUnitComponentManagerClass() AVAudioUnitComponentManagerClass {
 	return getAVAudioUnitComponentManagerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVAudioUnitComponentManagerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVAudioUnitComponentManagerClass) Class() objc.Class {
 	return ac.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioUnitComponentManagerClass) Alloc() AVAudioUnitComponentManager {
-	rv := objc.SendIfResponds[AVAudioUnitComponentManager](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioUnitComponentManager extends [publicapi.AVAudioUnitComponentManager] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioUnitComponentManager{AVAudioUnitComponentManager: x}
+//
 // # Methods
 //
 //   - [AVAudioUnitComponentManager.LocaleChanged]
 //   - [AVAudioUnitComponentManager.RegistrationsChanged]
 type AVAudioUnitComponentManager struct {
-	objectivec.Object
+	publicapi.AVAudioUnitComponentManager
 }
 
-// AVAudioUnitComponentManagerFromID constructs a [AVAudioUnitComponentManager] from an objc.ID.
-func AVAudioUnitComponentManagerFromID(id objc.ID) AVAudioUnitComponentManager {
-	return AVAudioUnitComponentManager{objectivec.Object{ID: id}}
-}
+var _ publicapi.IAVAudioUnitComponentManager = AVAudioUnitComponentManager{}
 
-// Ensure AVAudioUnitComponentManager implements IAVAudioUnitComponentManager.
-var _ IAVAudioUnitComponentManager = AVAudioUnitComponentManager{}
-
-// An interface definition for the [AVAudioUnitComponentManager] class.
-//
-// # Methods
-//
-//   - [IAVAudioUnitComponentManager.LocaleChanged]
-//   - [IAVAudioUnitComponentManager.RegistrationsChanged]
-type IAVAudioUnitComponentManager interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	LocaleChanged(changed objectivec.IObject)
-	RegistrationsChanged(changed objectivec.IObject)
-}
-
-// Init initializes the instance.
-func (a AVAudioUnitComponentManager) Init() AVAudioUnitComponentManager {
-	rv := objc.SendIfResponds[AVAudioUnitComponentManager](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioUnitComponentManager) Autorelease() AVAudioUnitComponentManager {
-	rv := objc.SendIfResponds[AVAudioUnitComponentManager](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioUnitComponentManager creates a new AVAudioUnitComponentManager instance.
-func NewAVAudioUnitComponentManager() AVAudioUnitComponentManager {
-	class := getAVAudioUnitComponentManagerClass()
-	rv := objc.SendIfResponds[AVAudioUnitComponentManager](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioUnitComponentManager) LocaleChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("localeChanged:"), changed)
-}
-func (a AVAudioUnitComponentManager) RegistrationsChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("registrationsChanged:"), changed)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("localeChanged:"), changed)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioUnitComponentManager) RegistrationsChanged(changed objectivec.IObject) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("registrationsChanged:"), changed)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioUnitComponentManagerClass AVAudioUnitComponentManagerClass) PrivateAllocInitSingleton() {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVAudioUnitComponentManagerClass.class), objc.Sel("privateAllocInitSingleton"))
+	objc.SendIfResponds[struct{}](objc.ID(_AVAudioUnitComponentManagerClass.class), objc.Sel("privateAllocInitSingleton"))
 }

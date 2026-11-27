@@ -25,26 +25,35 @@ func getMLGLMClassificationClass() MLGLMClassificationClass {
 	return _MLGLMClassificationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLGLMClassificationClass returns the class object for MLGLMClassification.
 func GetMLGLMClassificationClass() MLGLMClassificationClass {
 	return getMLGLMClassificationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLGLMClassificationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLGLMClassificationClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLGLMClassificationClass) Alloc() MLGLMClassification {
 	rv := objc.SendIfResponds[MLGLMClassification](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLGLMClassification.CalculateClassProbabilityInputError]
@@ -60,6 +69,8 @@ type MLGLMClassification struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLGLMClassificationFromID constructs a [MLGLMClassification] from an objc.ID.
 func MLGLMClassificationFromID(id objc.ID) MLGLMClassification {
 	return MLGLMClassification{objectivec.Object{ID: id}}
@@ -68,6 +79,8 @@ func MLGLMClassificationFromID(id objc.ID) MLGLMClassification {
 // Ensure MLGLMClassification implements IMLGLMClassification.
 var _ IMLGLMClassification = MLGLMClassification{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLGLMClassification] class.
 //
 // # Methods
@@ -97,18 +110,24 @@ type IMLGLMClassification interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLGLMClassification) Init() MLGLMClassification {
 	rv := objc.SendIfResponds[MLGLMClassification](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLGLMClassification) Autorelease() MLGLMClassification {
 	rv := objc.SendIfResponds[MLGLMClassification](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLGLMClassification creates a new MLGLMClassification instance.
 func NewMLGLMClassification() MLGLMClassification {
 	class := getMLGLMClassificationClass()
@@ -116,6 +135,7 @@ func NewMLGLMClassification() MLGLMClassification {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLGLMClassificationWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLGLMClassification, error) {
 	var errorPtr objc.ID
 	instance := getMLGLMClassificationClass().Alloc()
@@ -130,6 +150,7 @@ func NewMLGLMClassificationWithSpecificationConfigurationError(specification uns
 	return MLGLMClassificationFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) CalculateClassProbabilityInputError(input objectivec.IObject) (float64, error) {
 	var probability float64
 	var errorPtr objc.ID
@@ -143,6 +164,8 @@ func (m MLGLMClassification) CalculateClassProbabilityInputError(input objective
 	}
 	return probability, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) ClassifyError(classify objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("classify:error:"), classify, unsafe.Pointer(&errorPtr))
@@ -153,6 +176,8 @@ func (m MLGLMClassification) ClassifyError(classify objectivec.IObject) (objecti
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) ClassifyOptionsError(classify objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
@@ -163,6 +188,8 @@ func (m MLGLMClassification) ClassifyOptionsError(classify objectivec.IObject, o
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) ClassifyTopKError(classify objectivec.IObject, k uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("classify:topK:error:"), classify, k, unsafe.Pointer(&errorPtr))
@@ -173,6 +200,8 @@ func (m MLGLMClassification) ClassifyTopKError(classify objectivec.IObject, k ui
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) InitWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLGLMClassification, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -184,6 +213,7 @@ func (m MLGLMClassification) InitWithSpecificationConfigurationError(specificati
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLGLMClassificationClass MLGLMClassificationClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLGLMClassificationClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
@@ -195,18 +225,25 @@ func (_MLGLMClassificationClass MLGLMClassificationClass) LoadModelFromSpecifica
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLGLMClassification) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

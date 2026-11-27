@@ -3,129 +3,49 @@
 package virtualization
 
 import (
-	"sync"
-
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZKeyboardConfiguration] class.
-var (
-	_VZKeyboardConfigurationClass     VZKeyboardConfigurationClass
-	_VZKeyboardConfigurationClassOnce sync.Once
-)
-
-func getVZKeyboardConfigurationClass() VZKeyboardConfigurationClass {
-	_VZKeyboardConfigurationClassOnce.Do(func() {
-		_VZKeyboardConfigurationClass = VZKeyboardConfigurationClass{class: objc.GetClass("VZKeyboardConfiguration")}
-	})
-	return _VZKeyboardConfigurationClass
-}
-
-// GetVZKeyboardConfigurationClass returns the class object for VZKeyboardConfiguration.
-func GetVZKeyboardConfigurationClass() VZKeyboardConfigurationClass {
-	return getVZKeyboardConfigurationClass()
-}
-
-type VZKeyboardConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZKeyboardConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZKeyboardConfigurationClass) Alloc() VZKeyboardConfiguration {
-	rv := objc.SendIfResponds[VZKeyboardConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZKeyboardConfiguration extends [publicapi.VZKeyboardConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZKeyboardConfiguration{VZKeyboardConfiguration: x}
+//
 // # Methods
 //
 //   - [VZKeyboardConfiguration._init]
 //   - [VZKeyboardConfiguration.MakeKeyboardForVirtualMachineDeviceIdentifier]
-//   - [VZKeyboardConfiguration.DebugDescription]
-//   - [VZKeyboardConfiguration.Description]
 //   - [VZKeyboardConfiguration.Hash]
 //   - [VZKeyboardConfiguration.Superclass]
 type VZKeyboardConfiguration struct {
-	objectivec.Object
+	publicapi.VZKeyboardConfiguration
 }
 
-// VZKeyboardConfigurationFromID constructs a [VZKeyboardConfiguration] from an objc.ID.
-func VZKeyboardConfigurationFromID(id objc.ID) VZKeyboardConfiguration {
-	return VZKeyboardConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZKeyboardConfiguration implements IVZKeyboardConfiguration.
-var _ IVZKeyboardConfiguration = VZKeyboardConfiguration{}
-
-// An interface definition for the [VZKeyboardConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZKeyboardConfiguration._init]
-//   - [IVZKeyboardConfiguration.MakeKeyboardForVirtualMachineDeviceIdentifier]
-//   - [IVZKeyboardConfiguration.DebugDescription]
-//   - [IVZKeyboardConfiguration.Description]
-//   - [IVZKeyboardConfiguration.Hash]
-//   - [IVZKeyboardConfiguration.Superclass]
-type IVZKeyboardConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-	MakeKeyboardForVirtualMachineDeviceIdentifier(machine objectivec.IObject, identifier uint32) objectivec.IObject
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZKeyboardConfiguration) Init() VZKeyboardConfiguration {
-	rv := objc.SendIfResponds[VZKeyboardConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZKeyboardConfiguration) Autorelease() VZKeyboardConfiguration {
-	rv := objc.SendIfResponds[VZKeyboardConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZKeyboardConfiguration creates a new VZKeyboardConfiguration instance.
-func NewVZKeyboardConfiguration() VZKeyboardConfiguration {
-	class := getVZKeyboardConfigurationClass()
-	rv := objc.SendIfResponds[VZKeyboardConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZKeyboardConfiguration = VZKeyboardConfiguration{}
 
 func (v VZKeyboardConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZKeyboardConfiguration) MakeKeyboardForVirtualMachineDeviceIdentifier(machine objectivec.IObject, identifier uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("makeKeyboardForVirtualMachine:deviceIdentifier:"), machine, identifier)
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZKeyboardConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZKeyboardConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZKeyboardConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZKeyboardConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

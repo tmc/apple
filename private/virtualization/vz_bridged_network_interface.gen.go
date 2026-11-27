@@ -24,60 +24,23 @@ func getVZBridgedNetworkInterfaceClass() VZBridgedNetworkInterfaceClass {
 	return _VZBridgedNetworkInterfaceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZBridgedNetworkInterfaceClass returns the class object for VZBridgedNetworkInterface.
 func GetVZBridgedNetworkInterfaceClass() VZBridgedNetworkInterfaceClass {
 	return getVZBridgedNetworkInterfaceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZBridgedNetworkInterfaceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZBridgedNetworkInterfaceClass) Class() objc.Class {
 	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZBridgedNetworkInterfaceClass) Alloc() VZBridgedNetworkInterface {
-	rv := objc.SendIfResponds[VZBridgedNetworkInterface](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
-type VZBridgedNetworkInterface struct {
-	objectivec.Object
-}
-
-// VZBridgedNetworkInterfaceFromID constructs a [VZBridgedNetworkInterface] from an objc.ID.
-func VZBridgedNetworkInterfaceFromID(id objc.ID) VZBridgedNetworkInterface {
-	return VZBridgedNetworkInterface{objectivec.Object{ID: id}}
-}
-
-// Ensure VZBridgedNetworkInterface implements IVZBridgedNetworkInterface.
-var _ IVZBridgedNetworkInterface = VZBridgedNetworkInterface{}
-
-// An interface definition for the [VZBridgedNetworkInterface] class.
-type IVZBridgedNetworkInterface interface {
-	objectivec.IObject
-}
-
-// Init initializes the instance.
-func (v VZBridgedNetworkInterface) Init() VZBridgedNetworkInterface {
-	rv := objc.SendIfResponds[VZBridgedNetworkInterface](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZBridgedNetworkInterface) Autorelease() VZBridgedNetworkInterface {
-	rv := objc.SendIfResponds[VZBridgedNetworkInterface](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZBridgedNetworkInterface creates a new VZBridgedNetworkInterface instance.
-func NewVZBridgedNetworkInterface() VZBridgedNetworkInterface {
-	class := getVZBridgedNetworkInterfaceClass()
-	rv := objc.SendIfResponds[VZBridgedNetworkInterface](objc.ID(class.class), objc.Sel("new"))
-	return rv
 }
 
 func (_VZBridgedNetworkInterfaceClass VZBridgedNetworkInterfaceClass) _interfaceWithIdentifierError(identifier objectivec.IObject) (objectivec.IObject, error) {
@@ -91,6 +54,8 @@ func (_VZBridgedNetworkInterfaceClass VZBridgedNetworkInterfaceClass) _interface
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InterfaceWithIdentifierError is an exported wrapper for the private method _interfaceWithIdentifierError.
 func (_VZBridgedNetworkInterfaceClass VZBridgedNetworkInterfaceClass) InterfaceWithIdentifierError(identifier objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZBridgedNetworkInterfaceClass.class), objc.Sel("_interfaceWithIdentifier:error:")) {
@@ -100,6 +65,8 @@ func (_VZBridgedNetworkInterfaceClass VZBridgedNetworkInterfaceClass) InterfaceW
 	return _VZBridgedNetworkInterfaceClass._interfaceWithIdentifierError(identifier)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInterfaceWithIdentifierError reports whether the receiver responds to the private selector _interfaceWithIdentifier:error:.
 func (_VZBridgedNetworkInterfaceClass VZBridgedNetworkInterfaceClass) CanInterfaceWithIdentifierError() bool {
 	return objc.RespondsToSelector(objc.ID(_VZBridgedNetworkInterfaceClass.class), objc.Sel("_interfaceWithIdentifier:error:"))

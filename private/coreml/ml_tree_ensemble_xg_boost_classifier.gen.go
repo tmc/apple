@@ -25,26 +25,35 @@ func getMLTreeEnsembleXGBoostClassifierClass() MLTreeEnsembleXGBoostClassifierCl
 	return _MLTreeEnsembleXGBoostClassifierClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLTreeEnsembleXGBoostClassifierClass returns the class object for MLTreeEnsembleXGBoostClassifier.
 func GetMLTreeEnsembleXGBoostClassifierClass() MLTreeEnsembleXGBoostClassifierClass {
 	return getMLTreeEnsembleXGBoostClassifierClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLTreeEnsembleXGBoostClassifierClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLTreeEnsembleXGBoostClassifierClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLTreeEnsembleXGBoostClassifierClass) Alloc() MLTreeEnsembleXGBoostClassifier {
 	rv := objc.SendIfResponds[MLTreeEnsembleXGBoostClassifier](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLTreeEnsembleXGBoostClassifier.BatchProviderFromXGboostResultsLengthError]
@@ -72,6 +81,8 @@ type MLTreeEnsembleXGBoostClassifier struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLTreeEnsembleXGBoostClassifierFromID constructs a [MLTreeEnsembleXGBoostClassifier] from an objc.ID.
 func MLTreeEnsembleXGBoostClassifierFromID(id objc.ID) MLTreeEnsembleXGBoostClassifier {
 	return MLTreeEnsembleXGBoostClassifier{objectivec.Object{ID: id}}
@@ -80,6 +91,8 @@ func MLTreeEnsembleXGBoostClassifierFromID(id objc.ID) MLTreeEnsembleXGBoostClas
 // Ensure MLTreeEnsembleXGBoostClassifier implements IMLTreeEnsembleXGBoostClassifier.
 var _ IMLTreeEnsembleXGBoostClassifier = MLTreeEnsembleXGBoostClassifier{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLTreeEnsembleXGBoostClassifier] class.
 //
 // # Methods
@@ -133,18 +146,24 @@ type IMLTreeEnsembleXGBoostClassifier interface {
 	PredictionsFromBatchOptionsError(batch objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLTreeEnsembleXGBoostClassifier) Init() MLTreeEnsembleXGBoostClassifier {
 	rv := objc.SendIfResponds[MLTreeEnsembleXGBoostClassifier](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLTreeEnsembleXGBoostClassifier) Autorelease() MLTreeEnsembleXGBoostClassifier {
 	rv := objc.SendIfResponds[MLTreeEnsembleXGBoostClassifier](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLTreeEnsembleXGBoostClassifier creates a new MLTreeEnsembleXGBoostClassifier instance.
 func NewMLTreeEnsembleXGBoostClassifier() MLTreeEnsembleXGBoostClassifier {
 	class := getMLTreeEnsembleXGBoostClassifierClass()
@@ -152,6 +171,7 @@ func NewMLTreeEnsembleXGBoostClassifier() MLTreeEnsembleXGBoostClassifier {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) BatchProviderFromXGboostResultsLengthError(results *float32, length uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("batchProviderFromXGboostResults:length:error:"), results, length, unsafe.Pointer(&errorPtr))
@@ -162,6 +182,8 @@ func (m MLTreeEnsembleXGBoostClassifier) BatchProviderFromXGboostResultsLengthEr
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) FeatureProviderArrayFromXGBoostResultLengthError(result *float32, length uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("featureProviderArrayFromXGBoostResult:length:error:"), result, length, unsafe.Pointer(&errorPtr))
@@ -172,6 +194,8 @@ func (m MLTreeEnsembleXGBoostClassifier) FeatureProviderArrayFromXGBoostResultLe
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) FeatureProviderFromXGboostResultsLengthError(results *float32, length uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("featureProviderFromXGboostResults:length:error:"), results, length, unsafe.Pointer(&errorPtr))
@@ -182,6 +206,8 @@ func (m MLTreeEnsembleXGBoostClassifier) FeatureProviderFromXGboostResultsLength
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) InitializeAndvalidateObjectiveAndNumClassesWithConfigurationError(configuration objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("initializeAndvalidateObjectiveAndNumClassesWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
@@ -195,14 +221,20 @@ func (m MLTreeEnsembleXGBoostClassifier) InitializeAndvalidateObjectiveAndNumCla
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) InitializeBoosterIfOneExists() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("initializeBoosterIfOneExists"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) PackageOutputWithPredictedLabelClassProbabilities(label objectivec.IObject, probabilities objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("packageOutputWithPredictedLabel:classProbabilities:"), label, probabilities)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) PopulateXGBoostDataFormatTrainingDataDataIndexInputNameNeedLabelsError(format unsafe.Pointer, data objectivec.IObject, index int64, name objectivec.IObject, labels bool) error {
 	var errorPtr objc.ID
 	objc.Send[struct{}](m.ID, objc.Sel("populateXGBoostDataFormat:trainingData:dataIndex:inputName:needLabels:error:"), format, data, index, name, labels, unsafe.Pointer(&errorPtr))
@@ -213,6 +245,8 @@ func (m MLTreeEnsembleXGBoostClassifier) PopulateXGBoostDataFormatTrainingDataDa
 	return nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) PredictionFromFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:error:"), features, unsafe.Pointer(&errorPtr))
@@ -223,6 +257,8 @@ func (m MLTreeEnsembleXGBoostClassifier) PredictionFromFeaturesError(features ob
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:error:"), features, options, unsafe.Pointer(&errorPtr))
@@ -233,6 +269,8 @@ func (m MLTreeEnsembleXGBoostClassifier) PredictionFromFeaturesOptionsError(feat
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) PredictionsFromBatchError(batch objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionsFromBatch:error:"), batch, unsafe.Pointer(&errorPtr))
@@ -243,6 +281,8 @@ func (m MLTreeEnsembleXGBoostClassifier) PredictionsFromBatchError(batch objecti
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) PredictionsFromBatchOptionsError(batch objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictionsFromBatch:options:error:"), batch, options, unsafe.Pointer(&errorPtr))
@@ -254,38 +294,57 @@ func (m MLTreeEnsembleXGBoostClassifier) PredictionsFromBatchOptionsError(batch 
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) Booster() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("booster"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) SetBooster(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBooster:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) LabelsForDataPoints() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("labelsForDataPoints"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) SetLabelsForDataPoints(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLabelsForDataPoints:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) ModelURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) SetModelURL(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setModelURL:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) NumClasses() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numClasses"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) SetNumClasses(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNumClasses:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) Objective() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("objective"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLTreeEnsembleXGBoostClassifier) SetObjective(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setObjective:"), objc.String(value))
 }

@@ -5,6 +5,7 @@ package coreml
 import (
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
@@ -13,8 +14,6 @@ import (
 //
 // Used by:
 //   - [CoreMLMLOdieEngine.SubmitPredictionRequestCompletionHandler]
-//   - [MLDelegateModel.PredictionFromFeaturesOptionsCompletionHandler]
-//   - [MLDelegateModel.PredictionFromFeaturesUsingStateOptionsCompletionHandler]
 //   - [MLDelegateModel.PrepareWithCompletionHandler]
 //   - [MLDelegateModel.SubmitPredictionRequestCompletionHandler]
 //   - [MLDelegateModel._predictionFromFeaturesUsingStateOptionsCompletionHandler]
@@ -45,13 +44,13 @@ import (
 //   - [MLUpdateProgressHandlers.SetCompletionHandler]
 type ErrorHandler = func(error)
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewErrorBlock wraps a Go [ErrorHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //
 // Used by:
 //   - [CoreMLMLOdieEngine.SubmitPredictionRequestCompletionHandler]
-//   - [MLDelegateModel.PredictionFromFeaturesOptionsCompletionHandler]
-//   - [MLDelegateModel.PredictionFromFeaturesUsingStateOptionsCompletionHandler]
 //   - [MLDelegateModel.PrepareWithCompletionHandler]
 //   - [MLDelegateModel.SubmitPredictionRequestCompletionHandler]
 //   - [MLDelegateModel._predictionFromFeaturesUsingStateOptionsCompletionHandler]
@@ -97,6 +96,8 @@ func NewErrorBlock(handler ErrorHandler) (objc.ID, func()) {
 //   - [MLAsyncClassifier.ClassifyOptionsCompletionHandler]
 type MLClassifierResultErrorHandler = func(*MLClassifierResult, error)
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLClassifierResultErrorBlock wraps a Go [MLClassifierResultErrorHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //
@@ -129,8 +130,10 @@ type MLFeatureProviderErrorHandler = func(*unsafe.Pointer, error)
 //
 // Used by:
 //   - [CoreMLModelSecurityServiceToClientProtocol.ClientFeatureValueForNameUniqueKeyForProviderWithReply]
-type MLFeatureValueErrorHandler = func(*MLFeatureValue, error)
+type MLFeatureValueErrorHandler = func(*publicapi.MLFeatureValue, error)
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLFeatureValueErrorBlock wraps a Go [MLFeatureValueErrorHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //
@@ -141,10 +144,10 @@ func NewMLFeatureValueErrorBlock(handler MLFeatureValueErrorHandler) (objc.ID, f
 		return 0, func() {}
 	}
 	block := objc.NewBlock(func(b objc.Block, resultID objc.ID, errID objc.ID) {
-		var result *MLFeatureValue
+		var result *publicapi.MLFeatureValue
 		if resultID != 0 {
 			objc.Send[objc.ID](resultID, objc.Sel("retain"))
-			v := MLFeatureValueFromID(resultID)
+			v := publicapi.MLFeatureValueFromID(resultID)
 			result = &v
 		}
 		handler(result, foundation.SafeErrorFrom(errID))
@@ -205,6 +208,8 @@ type SetErrorHandler = func(*foundation.INSSet, error)
 //   - [MLWritableWrappedModel.NewStateForFeatureNamedInitializerBlock]
 type VoidHandler = func()
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVoidBlock wraps a Go [VoidHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
 //

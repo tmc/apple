@@ -23,26 +23,35 @@ func getModelKeyServerAPIResultErrorClass() ModelKeyServerAPIResultErrorClass {
 	return _ModelKeyServerAPIResultErrorClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetModelKeyServerAPIResultErrorClass returns the class object for ModelKeyServerAPIResultError.
 func GetModelKeyServerAPIResultErrorClass() ModelKeyServerAPIResultErrorClass {
 	return getModelKeyServerAPIResultErrorClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type ModelKeyServerAPIResultErrorClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc ModelKeyServerAPIResultErrorClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc ModelKeyServerAPIResultErrorClass) Alloc() ModelKeyServerAPIResultError {
 	rv := objc.SendIfResponds[ModelKeyServerAPIResultError](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [ModelKeyServerAPIResultError.CopyTo]
@@ -57,6 +66,8 @@ type ModelKeyServerAPIResultError struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelKeyServerAPIResultErrorFromID constructs a [ModelKeyServerAPIResultError] from an objc.ID.
 func ModelKeyServerAPIResultErrorFromID(id objc.ID) ModelKeyServerAPIResultError {
 	return ModelKeyServerAPIResultError{objectivec.Object{ID: id}}
@@ -66,6 +77,8 @@ func ModelKeyServerAPIResultErrorFromID(id objc.ID) ModelKeyServerAPIResultError
 // unavailable, but IModelKeyServerAPIResultError embeds IPBCodable, which that fallback
 // cannot satisfy; skip compile-time assertion.
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [ModelKeyServerAPIResultError] class.
 //
 // # Methods
@@ -93,18 +106,24 @@ type IModelKeyServerAPIResultError interface {
 	WriteTo(to objectivec.IObject)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m ModelKeyServerAPIResultError) Init() ModelKeyServerAPIResultError {
 	rv := objc.SendIfResponds[ModelKeyServerAPIResultError](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m ModelKeyServerAPIResultError) Autorelease() ModelKeyServerAPIResultError {
 	rv := objc.SendIfResponds[ModelKeyServerAPIResultError](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewModelKeyServerAPIResultError creates a new ModelKeyServerAPIResultError instance.
 func NewModelKeyServerAPIResultError() ModelKeyServerAPIResultError {
 	class := getModelKeyServerAPIResultErrorClass()
@@ -112,32 +131,46 @@ func NewModelKeyServerAPIResultError() ModelKeyServerAPIResultError {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) CopyTo(to objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyTo:"), to)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) MergeFrom(from objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("mergeFrom:"), from)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) ReadFrom(from objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("readFrom:"), from)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) WriteTo(to objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("writeTo:"), to)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) HasMessage() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasMessage"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) Message() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("message"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m ModelKeyServerAPIResultError) SetMessage(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setMessage:"), objc.String(value))
 }

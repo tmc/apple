@@ -4,120 +4,59 @@ package virtualization
 
 import (
 	"errors"
-	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZMacAuxiliaryStorage] class.
-var (
-	_VZMacAuxiliaryStorageClass     VZMacAuxiliaryStorageClass
-	_VZMacAuxiliaryStorageClassOnce sync.Once
-)
-
-func getVZMacAuxiliaryStorageClass() VZMacAuxiliaryStorageClass {
-	_VZMacAuxiliaryStorageClassOnce.Do(func() {
-		_VZMacAuxiliaryStorageClass = VZMacAuxiliaryStorageClass{class: objc.GetClass("VZMacAuxiliaryStorage")}
-	})
-	return _VZMacAuxiliaryStorageClass
-}
-
-// GetVZMacAuxiliaryStorageClass returns the class object for VZMacAuxiliaryStorage.
-func GetVZMacAuxiliaryStorageClass() VZMacAuxiliaryStorageClass {
-	return getVZMacAuxiliaryStorageClass()
-}
-
-type VZMacAuxiliaryStorageClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZMacAuxiliaryStorageClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacAuxiliaryStorageClass) Alloc() VZMacAuxiliaryStorage {
-	rv := objc.SendIfResponds[VZMacAuxiliaryStorage](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacAuxiliaryStorage extends [publicapi.VZMacAuxiliaryStorage] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacAuxiliaryStorage{VZMacAuxiliaryStorage: x}
+//
 // # Methods
 //
 //   - [VZMacAuxiliaryStorage._allNVRAMDataVariablesInPartitionError]
+//   - [VZMacAuxiliaryStorage.AllNVRAMDataVariablesInPartitionError]
+//   - [VZMacAuxiliaryStorage.CanAllNVRAMDataVariablesInPartitionError]
 //   - [VZMacAuxiliaryStorage._allNVRAMDataVariablesWithError]
+//   - [VZMacAuxiliaryStorage.AllNVRAMDataVariablesWithError]
+//   - [VZMacAuxiliaryStorage.CanAllNVRAMDataVariablesWithError]
 //   - [VZMacAuxiliaryStorage._allNVRAMVariablesInPartitionError]
+//   - [VZMacAuxiliaryStorage.AllNVRAMVariablesInPartitionError]
+//   - [VZMacAuxiliaryStorage.CanAllNVRAMVariablesInPartitionError]
 //   - [VZMacAuxiliaryStorage._allNVRAMVariablesWithError]
+//   - [VZMacAuxiliaryStorage.AllNVRAMVariablesWithError]
+//   - [VZMacAuxiliaryStorage.CanAllNVRAMVariablesWithError]
 //   - [VZMacAuxiliaryStorage._dataValueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.DataValueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.CanDataValueForNVRAMVariableNamedError]
 //   - [VZMacAuxiliaryStorage._initializeUIDKeyWithWrappingKeyError]
+//   - [VZMacAuxiliaryStorage.InitializeUIDKeyWithWrappingKeyError]
+//   - [VZMacAuxiliaryStorage.CanInitializeUIDKeyWithWrappingKeyError]
 //   - [VZMacAuxiliaryStorage._removeNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.RemoveNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.CanRemoveNVRAMVariableNamedError]
 //   - [VZMacAuxiliaryStorage._setDataValueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.SetDataValueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.CanSetDataValueForNVRAMVariableNamedError]
 //   - [VZMacAuxiliaryStorage._setValueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.SetValueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.CanSetValueForNVRAMVariableNamedError]
 //   - [VZMacAuxiliaryStorage._valueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.ValueForNVRAMVariableNamedError]
+//   - [VZMacAuxiliaryStorage.CanValueForNVRAMVariableNamedError]
 type VZMacAuxiliaryStorage struct {
-	objectivec.Object
+	publicapi.VZMacAuxiliaryStorage
 }
 
-// VZMacAuxiliaryStorageFromID constructs a [VZMacAuxiliaryStorage] from an objc.ID.
-func VZMacAuxiliaryStorageFromID(id objc.ID) VZMacAuxiliaryStorage {
-	return VZMacAuxiliaryStorage{objectivec.Object{ID: id}}
-}
-
-// Ensure VZMacAuxiliaryStorage implements IVZMacAuxiliaryStorage.
-var _ IVZMacAuxiliaryStorage = VZMacAuxiliaryStorage{}
-
-// An interface definition for the [VZMacAuxiliaryStorage] class.
-//
-// # Methods
-//
-//   - [IVZMacAuxiliaryStorage._allNVRAMDataVariablesInPartitionError]
-//   - [IVZMacAuxiliaryStorage._allNVRAMDataVariablesWithError]
-//   - [IVZMacAuxiliaryStorage._allNVRAMVariablesInPartitionError]
-//   - [IVZMacAuxiliaryStorage._allNVRAMVariablesWithError]
-//   - [IVZMacAuxiliaryStorage._dataValueForNVRAMVariableNamedError]
-//   - [IVZMacAuxiliaryStorage._initializeUIDKeyWithWrappingKeyError]
-//   - [IVZMacAuxiliaryStorage._removeNVRAMVariableNamedError]
-//   - [IVZMacAuxiliaryStorage._setDataValueForNVRAMVariableNamedError]
-//   - [IVZMacAuxiliaryStorage._setValueForNVRAMVariableNamedError]
-//   - [IVZMacAuxiliaryStorage._valueForNVRAMVariableNamedError]
-type IVZMacAuxiliaryStorage interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_allNVRAMDataVariablesInPartitionError(partition uint64) (objectivec.IObject, error)
-	_allNVRAMDataVariablesWithError() (objectivec.IObject, error)
-	_allNVRAMVariablesInPartitionError(partition uint64) (objectivec.IObject, error)
-	_allNVRAMVariablesWithError() (objectivec.IObject, error)
-	_dataValueForNVRAMVariableNamedError(named objectivec.IObject) (objectivec.IObject, error)
-	_initializeUIDKeyWithWrappingKeyError(key objectivec.IObject) (bool, error)
-	_removeNVRAMVariableNamedError(named objectivec.IObject) (bool, error)
-	_setDataValueForNVRAMVariableNamedError(value objectivec.IObject, named objectivec.IObject) (bool, error)
-	_setValueForNVRAMVariableNamedError(value objectivec.IObject, named objectivec.IObject) (bool, error)
-	_valueForNVRAMVariableNamedError(named objectivec.IObject) (objectivec.IObject, error)
-}
-
-// Init initializes the instance.
-func (v VZMacAuxiliaryStorage) Init() VZMacAuxiliaryStorage {
-	rv := objc.SendIfResponds[VZMacAuxiliaryStorage](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacAuxiliaryStorage) Autorelease() VZMacAuxiliaryStorage {
-	rv := objc.SendIfResponds[VZMacAuxiliaryStorage](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacAuxiliaryStorage creates a new VZMacAuxiliaryStorage instance.
-func NewVZMacAuxiliaryStorage() VZMacAuxiliaryStorage {
-	class := getVZMacAuxiliaryStorageClass()
-	rv := objc.SendIfResponds[VZMacAuxiliaryStorage](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacAuxiliaryStorage = VZMacAuxiliaryStorage{}
 
 func (v VZMacAuxiliaryStorage) _allNVRAMDataVariablesInPartitionError(partition uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -130,6 +69,8 @@ func (v VZMacAuxiliaryStorage) _allNVRAMDataVariablesInPartitionError(partition 
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AllNVRAMDataVariablesInPartitionError is an exported wrapper for the private method _allNVRAMDataVariablesInPartitionError.
 func (v VZMacAuxiliaryStorage) AllNVRAMDataVariablesInPartitionError(partition uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMDataVariablesInPartition:error:")) {
@@ -139,6 +80,8 @@ func (v VZMacAuxiliaryStorage) AllNVRAMDataVariablesInPartitionError(partition u
 	return v._allNVRAMDataVariablesInPartitionError(partition)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAllNVRAMDataVariablesInPartitionError reports whether the receiver responds to the private selector _allNVRAMDataVariablesInPartition:error:.
 func (v VZMacAuxiliaryStorage) CanAllNVRAMDataVariablesInPartitionError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMDataVariablesInPartition:error:"))
@@ -154,6 +97,8 @@ func (v VZMacAuxiliaryStorage) _allNVRAMDataVariablesWithError() (objectivec.IOb
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AllNVRAMDataVariablesWithError is an exported wrapper for the private method _allNVRAMDataVariablesWithError.
 func (v VZMacAuxiliaryStorage) AllNVRAMDataVariablesWithError() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMDataVariablesWithError:")) {
@@ -163,6 +108,8 @@ func (v VZMacAuxiliaryStorage) AllNVRAMDataVariablesWithError() (objectivec.IObj
 	return v._allNVRAMDataVariablesWithError()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAllNVRAMDataVariablesWithError reports whether the receiver responds to the private selector _allNVRAMDataVariablesWithError:.
 func (v VZMacAuxiliaryStorage) CanAllNVRAMDataVariablesWithError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMDataVariablesWithError:"))
@@ -178,6 +125,8 @@ func (v VZMacAuxiliaryStorage) _allNVRAMVariablesInPartitionError(partition uint
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AllNVRAMVariablesInPartitionError is an exported wrapper for the private method _allNVRAMVariablesInPartitionError.
 func (v VZMacAuxiliaryStorage) AllNVRAMVariablesInPartitionError(partition uint64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMVariablesInPartition:error:")) {
@@ -187,6 +136,8 @@ func (v VZMacAuxiliaryStorage) AllNVRAMVariablesInPartitionError(partition uint6
 	return v._allNVRAMVariablesInPartitionError(partition)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAllNVRAMVariablesInPartitionError reports whether the receiver responds to the private selector _allNVRAMVariablesInPartition:error:.
 func (v VZMacAuxiliaryStorage) CanAllNVRAMVariablesInPartitionError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMVariablesInPartition:error:"))
@@ -202,6 +153,8 @@ func (v VZMacAuxiliaryStorage) _allNVRAMVariablesWithError() (objectivec.IObject
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AllNVRAMVariablesWithError is an exported wrapper for the private method _allNVRAMVariablesWithError.
 func (v VZMacAuxiliaryStorage) AllNVRAMVariablesWithError() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMVariablesWithError:")) {
@@ -211,6 +164,8 @@ func (v VZMacAuxiliaryStorage) AllNVRAMVariablesWithError() (objectivec.IObject,
 	return v._allNVRAMVariablesWithError()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanAllNVRAMVariablesWithError reports whether the receiver responds to the private selector _allNVRAMVariablesWithError:.
 func (v VZMacAuxiliaryStorage) CanAllNVRAMVariablesWithError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_allNVRAMVariablesWithError:"))
@@ -226,6 +181,8 @@ func (v VZMacAuxiliaryStorage) _dataValueForNVRAMVariableNamedError(named object
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DataValueForNVRAMVariableNamedError is an exported wrapper for the private method _dataValueForNVRAMVariableNamedError.
 func (v VZMacAuxiliaryStorage) DataValueForNVRAMVariableNamedError(named objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_dataValueForNVRAMVariableNamed:error:")) {
@@ -235,6 +192,8 @@ func (v VZMacAuxiliaryStorage) DataValueForNVRAMVariableNamedError(named objecti
 	return v._dataValueForNVRAMVariableNamedError(named)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDataValueForNVRAMVariableNamedError reports whether the receiver responds to the private selector _dataValueForNVRAMVariableNamed:error:.
 func (v VZMacAuxiliaryStorage) CanDataValueForNVRAMVariableNamedError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_dataValueForNVRAMVariableNamed:error:"))
@@ -253,6 +212,8 @@ func (v VZMacAuxiliaryStorage) _initializeUIDKeyWithWrappingKeyError(key objecti
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitializeUIDKeyWithWrappingKeyError is an exported wrapper for the private method _initializeUIDKeyWithWrappingKeyError.
 func (v VZMacAuxiliaryStorage) InitializeUIDKeyWithWrappingKeyError(key objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initializeUIDKeyWithWrappingKey:error:")) {
@@ -262,6 +223,8 @@ func (v VZMacAuxiliaryStorage) InitializeUIDKeyWithWrappingKeyError(key objectiv
 	return v._initializeUIDKeyWithWrappingKeyError(key)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitializeUIDKeyWithWrappingKeyError reports whether the receiver responds to the private selector _initializeUIDKeyWithWrappingKey:error:.
 func (v VZMacAuxiliaryStorage) CanInitializeUIDKeyWithWrappingKeyError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initializeUIDKeyWithWrappingKey:error:"))
@@ -280,6 +243,8 @@ func (v VZMacAuxiliaryStorage) _removeNVRAMVariableNamedError(named objectivec.I
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // RemoveNVRAMVariableNamedError is an exported wrapper for the private method _removeNVRAMVariableNamedError.
 func (v VZMacAuxiliaryStorage) RemoveNVRAMVariableNamedError(named objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_removeNVRAMVariableNamed:error:")) {
@@ -289,6 +254,8 @@ func (v VZMacAuxiliaryStorage) RemoveNVRAMVariableNamedError(named objectivec.IO
 	return v._removeNVRAMVariableNamedError(named)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanRemoveNVRAMVariableNamedError reports whether the receiver responds to the private selector _removeNVRAMVariableNamed:error:.
 func (v VZMacAuxiliaryStorage) CanRemoveNVRAMVariableNamedError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_removeNVRAMVariableNamed:error:"))
@@ -307,6 +274,8 @@ func (v VZMacAuxiliaryStorage) _setDataValueForNVRAMVariableNamedError(value obj
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetDataValueForNVRAMVariableNamedError is an exported wrapper for the private method _setDataValueForNVRAMVariableNamedError.
 func (v VZMacAuxiliaryStorage) SetDataValueForNVRAMVariableNamedError(value objectivec.IObject, named objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setDataValue:forNVRAMVariableNamed:error:")) {
@@ -316,6 +285,8 @@ func (v VZMacAuxiliaryStorage) SetDataValueForNVRAMVariableNamedError(value obje
 	return v._setDataValueForNVRAMVariableNamedError(value, named)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetDataValueForNVRAMVariableNamedError reports whether the receiver responds to the private selector _setDataValue:forNVRAMVariableNamed:error:.
 func (v VZMacAuxiliaryStorage) CanSetDataValueForNVRAMVariableNamedError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDataValue:forNVRAMVariableNamed:error:"))
@@ -334,6 +305,8 @@ func (v VZMacAuxiliaryStorage) _setValueForNVRAMVariableNamedError(value objecti
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetValueForNVRAMVariableNamedError is an exported wrapper for the private method _setValueForNVRAMVariableNamedError.
 func (v VZMacAuxiliaryStorage) SetValueForNVRAMVariableNamedError(value objectivec.IObject, named objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setValue:forNVRAMVariableNamed:error:")) {
@@ -343,6 +316,8 @@ func (v VZMacAuxiliaryStorage) SetValueForNVRAMVariableNamedError(value objectiv
 	return v._setValueForNVRAMVariableNamedError(value, named)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetValueForNVRAMVariableNamedError reports whether the receiver responds to the private selector _setValue:forNVRAMVariableNamed:error:.
 func (v VZMacAuxiliaryStorage) CanSetValueForNVRAMVariableNamedError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setValue:forNVRAMVariableNamed:error:"))
@@ -358,6 +333,8 @@ func (v VZMacAuxiliaryStorage) _valueForNVRAMVariableNamedError(named objectivec
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ValueForNVRAMVariableNamedError is an exported wrapper for the private method _valueForNVRAMVariableNamedError.
 func (v VZMacAuxiliaryStorage) ValueForNVRAMVariableNamedError(named objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_valueForNVRAMVariableNamed:error:")) {
@@ -367,6 +344,8 @@ func (v VZMacAuxiliaryStorage) ValueForNVRAMVariableNamedError(named objectivec.
 	return v._valueForNVRAMVariableNamedError(named)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanValueForNVRAMVariableNamedError reports whether the receiver responds to the private selector _valueForNVRAMVariableNamed:error:.
 func (v VZMacAuxiliaryStorage) CanValueForNVRAMVariableNamedError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_valueForNVRAMVariableNamed:error:"))

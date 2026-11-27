@@ -60,6 +60,8 @@ type boundSendCall struct {
 // TestRepairedSelectorsAndDroppedAbsences verifies that repaired property
 // getter selectors (isOptional, isUndefined, isContiguous, isValid) are bound
 // and absent selectors (validForObjectprint, validForSceneprint) were dropped.
+// Documented selectors reach the companion by promotion from the public
+// package, so both packages are scanned.
 func TestRepairedSelectorsAndDroppedAbsences(t *testing.T) {
 	if frameworkHandle == 0 {
 		t.Fatal("CoreML framework handle is 0")
@@ -81,6 +83,11 @@ func TestRepairedSelectorsAndDroppedAbsences(t *testing.T) {
 	if err != nil || len(files) == 0 {
 		t.Fatalf("Glob(*.gen.go): %v (count=%d)", err, len(files))
 	}
+	public, err := filepath.Glob("../../coreml/*.gen.go")
+	if err != nil || len(public) == 0 {
+		t.Fatalf("Glob(../../coreml/*.gen.go): %v (count=%d)", err, len(public))
+	}
+	files = append(files, public...)
 	fset := token.NewFileSet()
 	for _, fpath := range files {
 		f, err := parser.ParseFile(fset, fpath, nil, 0)
@@ -168,6 +175,9 @@ func TestRuntimeObjCConformance(t *testing.T) {
 			}
 			return true
 		})
+		if fileObjCClass == "" {
+			fileObjCClass = embeddedPublicClass(f)
+		}
 
 		for _, decl := range f.Decls {
 			gd, ok := decl.(*ast.GenDecl)
@@ -230,6 +240,9 @@ func TestRuntimeObjCConformance(t *testing.T) {
 					return true
 				})
 			}
+		}
+		if fileObjCClass == "" {
+			fileObjCClass = embeddedPublicClass(f)
 		}
 		if fileObjCClass == "" {
 			continue
@@ -449,6 +462,33 @@ func TestRuntimeObjCConformance(t *testing.T) {
 		t.Fatalf("verified only %d live calls, want >= 3000", checked)
 	}
 	t.Logf("verified %d live objc.Send/SendIfResponds calls across %d bound Go types", checked, len(goTypeToObjCClass))
+}
+
+// embeddedPublicClass returns X when f declares a companion type X that
+// embeds publicapi.X. A companion with no SPI class methods has no
+// getXClass, so its Objective-C class is the name of the type it extends.
+func embeddedPublicClass(f *ast.File) string {
+	for _, decl := range f.Decls {
+		gd, ok := decl.(*ast.GenDecl)
+		if !ok || gd.Tok != token.TYPE {
+			continue
+		}
+		for _, spec := range gd.Specs {
+			ts := spec.(*ast.TypeSpec)
+			st, ok := ts.Type.(*ast.StructType)
+			if !ok || len(st.Fields.List) != 1 || len(st.Fields.List[0].Names) != 0 {
+				continue
+			}
+			sel, ok := st.Fields.List[0].Type.(*ast.SelectorExpr)
+			if !ok || sel.Sel.Name != ts.Name.Name {
+				continue
+			}
+			if id, ok := sel.X.(*ast.Ident); ok && id.Name == "publicapi" {
+				return ts.Name.Name
+			}
+		}
+	}
+	return ""
 }
 
 func isNonTrivialCxxStructEncoding(enc string) bool {

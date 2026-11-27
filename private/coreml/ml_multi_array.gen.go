@@ -8,6 +8,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -27,30 +28,35 @@ func getMLMultiArrayClass() MLMultiArrayClass {
 	return _MLMultiArrayClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLMultiArrayClass returns the class object for MLMultiArray.
 func GetMLMultiArrayClass() MLMultiArrayClass {
 	return getMLMultiArrayClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLMultiArrayClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLMultiArrayClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLMultiArrayClass) Alloc() MLMultiArray {
-	rv := objc.SendIfResponds[MLMultiArray](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLMultiArray extends [publicapi.MLMultiArray] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLMultiArray{MLMultiArray: x}
+//
 // # Methods
 //
-//   - [MLMultiArray.BackingPixelBufferWasLocked]
-//   - [MLMultiArray.Bytes]
 //   - [MLMultiArray.CopyIntoMultiArrayError]
 //   - [MLMultiArray.DebugQuickLookObject]
 //   - [MLMultiArray.DoublePointer]
@@ -59,13 +65,10 @@ func (mc MLMultiArrayClass) Alloc() MLMultiArray {
 //   - [MLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandler]
 //   - [MLMultiArray.IsContiguousInOrder]
 //   - [MLMultiArray.IsEqualToMultiArray]
-//   - [MLMultiArray.MtlBuffer]
 //   - [MLMultiArray.MultiArrayBuffer]
 //   - [MLMultiArray.MultiArrayViewExpandingDimensionsAtAxis]
-//   - [MLMultiArray.MutableBytes]
 //   - [MLMultiArray.NumberArray]
 //   - [MLMultiArray.NumberAtOffset]
-//   - [MLMultiArray.NumberOfBytesPerElement]
 //   - [MLMultiArray.OffsetForKeyedSubscript]
 //   - [MLMultiArray.RenderTo32BGRAPixelBufferChannelOrderIsBGRError]
 //   - [MLMultiArray.RenderToCVPixelBufferChannelOrderIsBGRError]
@@ -85,161 +88,22 @@ func (mc MLMultiArrayClass) Alloc() MLMultiArray {
 //   - [MLMultiArray.InitWithScalarsShapeDataType]
 //   - [MLMultiArray.InitWithShapeDataTypeStorageOrderBufferAlignment]
 //   - [MLMultiArray.InitWithShapeDataTypeStorageOrderError]
+//   - [MLMultiArray.BackingPixelBufferWasLocked]
+//   - [MLMultiArray.Bytes]
 //   - [MLMultiArray.IsContiguous]
+//   - [MLMultiArray.MtlBuffer]
+//   - [MLMultiArray.MutableBytes]
+//   - [MLMultiArray.NumberOfBytesPerElement]
+//   - [MLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandlerSync]
+//   - [MLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync]
+//   - [MLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync]
 type MLMultiArray struct {
-	objectivec.Object
+	publicapi.MLMultiArray
 }
 
-// MLMultiArrayFromID constructs a [MLMultiArray] from an objc.ID.
-func MLMultiArrayFromID(id objc.ID) MLMultiArray {
-	return MLMultiArray{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLMultiArray = MLMultiArray{}
 
-// Ensure MLMultiArray implements IMLMultiArray.
-var _ IMLMultiArray = MLMultiArray{}
-
-// An interface definition for the [MLMultiArray] class.
-//
-// # Methods
-//
-//   - [IMLMultiArray.BackingPixelBufferWasLocked]
-//   - [IMLMultiArray.Bytes]
-//   - [IMLMultiArray.CopyIntoMultiArrayError]
-//   - [IMLMultiArray.DebugQuickLookObject]
-//   - [IMLMultiArray.DoublePointer]
-//   - [IMLMultiArray.FillWithNumber]
-//   - [IMLMultiArray.Float32Pointer]
-//   - [IMLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandler]
-//   - [IMLMultiArray.IsContiguousInOrder]
-//   - [IMLMultiArray.IsEqualToMultiArray]
-//   - [IMLMultiArray.MtlBuffer]
-//   - [IMLMultiArray.MultiArrayBuffer]
-//   - [IMLMultiArray.MultiArrayViewExpandingDimensionsAtAxis]
-//   - [IMLMultiArray.MutableBytes]
-//   - [IMLMultiArray.NumberArray]
-//   - [IMLMultiArray.NumberAtOffset]
-//   - [IMLMultiArray.NumberOfBytesPerElement]
-//   - [IMLMultiArray.OffsetForKeyedSubscript]
-//   - [IMLMultiArray.RenderTo32BGRAPixelBufferChannelOrderIsBGRError]
-//   - [IMLMultiArray.RenderToCVPixelBufferChannelOrderIsBGRError]
-//   - [IMLMultiArray.RenderToOneComponent16HalfPixelBufferError]
-//   - [IMLMultiArray.RenderToOneComponent8PixelBufferError]
-//   - [IMLMultiArray.SetNumberAtOffset]
-//   - [IMLMultiArray.SetRangeWithRawDataDestIndexError]
-//   - [IMLMultiArray.SliceAtOriginShapeSqueezeError]
-//   - [IMLMultiArray.Squeeze]
-//   - [IMLMultiArray.SqueezeDimensionsError]
-//   - [IMLMultiArray.VectorizeIntoMultiArrayStorageOrderError]
-//   - [IMLMultiArray.InitWithArrayDataType]
-//   - [IMLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesDeallocatorMutableShapedBufferProviderError]
-//   - [IMLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider]
-//   - [IMLMultiArray.InitWithPixelBufferShapeStrides]
-//   - [IMLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProvider]
-//   - [IMLMultiArray.InitWithScalarsShapeDataType]
-//   - [IMLMultiArray.InitWithShapeDataTypeStorageOrderBufferAlignment]
-//   - [IMLMultiArray.InitWithShapeDataTypeStorageOrderError]
-//   - [IMLMultiArray.IsContiguous]
-type IMLMultiArray interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	BackingPixelBufferWasLocked() bool
-	Bytes() objectivec.IObject
-	CopyIntoMultiArrayError(array objectivec.IObject) (bool, error)
-	DebugQuickLookObject() objectivec.IObject
-	DoublePointer() unsafe.Pointer
-	FillWithNumber(number objectivec.IObject) bool
-	Float32Pointer() unsafe.Pointer
-	GetContiguousFirstMajorFloat32BufferWithHandler(handler VoidHandler)
-	IsContiguousInOrder(order int64) bool
-	IsEqualToMultiArray(array objectivec.IObject) bool
-	MtlBuffer() unsafe.Pointer
-	MultiArrayBuffer() unsafe.Pointer
-	MultiArrayViewExpandingDimensionsAtAxis(axis int64) objectivec.IObject
-	MutableBytes() unsafe.Pointer
-	NumberArray() objectivec.IObject
-	NumberAtOffset(offset uint64) objectivec.IObject
-	NumberOfBytesPerElement() uint64
-	OffsetForKeyedSubscript(subscript objectivec.IObject) uint64
-	RenderTo32BGRAPixelBufferChannelOrderIsBGRError(buffer corevideo.CVImageBufferRef, bgr bool) (bool, error)
-	RenderToCVPixelBufferChannelOrderIsBGRError(buffer corevideo.CVImageBufferRef, bgr bool) (bool, error)
-	RenderToOneComponent16HalfPixelBufferError(buffer corevideo.CVImageBufferRef) (bool, error)
-	RenderToOneComponent8PixelBufferError(buffer corevideo.CVImageBufferRef) (bool, error)
-	SetNumberAtOffset(number objectivec.IObject, offset uint64)
-	SetRangeWithRawDataDestIndexError(data objectivec.IObject, index uint64) (bool, error)
-	SliceAtOriginShapeSqueezeError(origin objectivec.IObject, shape objectivec.IObject, squeeze bool) (objectivec.IObject, error)
-	Squeeze() objectivec.IObject
-	SqueezeDimensionsError(dimensions objectivec.IObject) (objectivec.IObject, error)
-	VectorizeIntoMultiArrayStorageOrderError(array objectivec.IObject, order int64) (bool, error)
-	InitWithArrayDataType(array objectivec.IObject, type_ int64) MLMultiArray
-	InitWithBytesNoCopyShapeDataTypeStridesDeallocatorMutableShapedBufferProviderError(copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject, deallocator func(), provider func()) (MLMultiArray, error)
-	InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider(copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject, provider VoidHandler) MLMultiArray
-	InitWithPixelBufferShapeStrides(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) MLMultiArray
-	InitWithPixelBufferShapeStridesMutableShapedBufferProvider(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject, provider VoidHandler) MLMultiArray
-	InitWithScalarsShapeDataType(scalars objectivec.IObject, shape objectivec.IObject, type_ int64) MLMultiArray
-	InitWithShapeDataTypeStorageOrderBufferAlignment(shape objectivec.IObject, type_ int64, order int64, alignment uint64) MLMultiArray
-	InitWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (MLMultiArray, error)
-	IsContiguous() bool
-}
-
-// Init initializes the instance.
-func (m MLMultiArray) Init() MLMultiArray {
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLMultiArray) Autorelease() MLMultiArray {
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLMultiArray creates a new MLMultiArray instance.
-func NewMLMultiArray() MLMultiArray {
-	class := getMLMultiArrayClass()
-	rv := objc.SendIfResponds[MLMultiArray](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLMultiArrayWithArrayDataType(array objectivec.IObject, type_ int64) MLMultiArray {
-	instance := getMLMultiArrayClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArray:dataType:"), array, type_)
-	return MLMultiArrayFromID(rv)
-}
-
-func NewMLMultiArrayWithPixelBufferShapeStrides(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) MLMultiArray {
-	instance := getMLMultiArrayClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPixelBuffer:shape:strides:"), buffer, shape, strides)
-	return MLMultiArrayFromID(rv)
-}
-
-func NewMLMultiArrayWithScalarsShapeDataType(scalars objectivec.IObject, shape objectivec.IObject, type_ int64) MLMultiArray {
-	instance := getMLMultiArrayClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScalars:shape:dataType:"), scalars, shape, type_)
-	return MLMultiArrayFromID(rv)
-}
-
-func NewMLMultiArrayWithShapeDataTypeStorageOrderBufferAlignment(shape objectivec.IObject, type_ int64, order int64, alignment uint64) MLMultiArray {
-	instance := getMLMultiArrayClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:storageOrder:bufferAlignment:"), shape, type_, order, alignment)
-	return MLMultiArrayFromID(rv)
-}
-
-func NewMLMultiArrayWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (MLMultiArray, error) {
-	var errorPtr objc.ID
-	instance := getMLMultiArrayClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:storageOrder:error:"), shape, type_, order, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return MLMultiArray{}, objc.ErrInitFailed
-	}
-	return MLMultiArrayFromID(rv), nil
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) CopyIntoMultiArrayError(array objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("copyIntoMultiArray:error:"), array, unsafe.Pointer(&errorPtr))
@@ -253,54 +117,81 @@ func (m MLMultiArray) CopyIntoMultiArrayError(array objectivec.IObject) (bool, e
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) DebugQuickLookObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugQuickLookObject"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) DoublePointer() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("doublePointer"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) FillWithNumber(number objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("fillWithNumber:"), number)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) Float32Pointer() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("float32Pointer"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) GetContiguousFirstMajorFloat32BufferWithHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("getContiguousFirstMajorFloat32BufferWithHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) IsContiguousInOrder(order int64) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isContiguousInOrder:"), order)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) IsEqualToMultiArray(array objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isEqualToMultiArray:"), array)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) MultiArrayBuffer() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("multiArrayBuffer"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) MultiArrayViewExpandingDimensionsAtAxis(axis int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("multiArrayViewExpandingDimensionsAtAxis:"), axis)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) NumberArray() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("numberArray"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) NumberAtOffset(offset uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("numberAtOffset:"), offset)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) OffsetForKeyedSubscript(subscript objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("offsetForKeyedSubscript:"), subscript)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) RenderTo32BGRAPixelBufferChannelOrderIsBGRError(buffer corevideo.CVImageBufferRef, bgr bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("renderTo32BGRAPixelBuffer:channelOrderIsBGR:error:"), buffer, bgr, unsafe.Pointer(&errorPtr))
@@ -314,6 +205,8 @@ func (m MLMultiArray) RenderTo32BGRAPixelBufferChannelOrderIsBGRError(buffer cor
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) RenderToCVPixelBufferChannelOrderIsBGRError(buffer corevideo.CVImageBufferRef, bgr bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("renderToCVPixelBuffer:channelOrderIsBGR:error:"), buffer, bgr, unsafe.Pointer(&errorPtr))
@@ -327,6 +220,8 @@ func (m MLMultiArray) RenderToCVPixelBufferChannelOrderIsBGRError(buffer corevid
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) RenderToOneComponent16HalfPixelBufferError(buffer corevideo.CVImageBufferRef) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("renderToOneComponent16HalfPixelBuffer:error:"), buffer, unsafe.Pointer(&errorPtr))
@@ -340,6 +235,8 @@ func (m MLMultiArray) RenderToOneComponent16HalfPixelBufferError(buffer corevide
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) RenderToOneComponent8PixelBufferError(buffer corevideo.CVImageBufferRef) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("renderToOneComponent8PixelBuffer:error:"), buffer, unsafe.Pointer(&errorPtr))
@@ -353,9 +250,13 @@ func (m MLMultiArray) RenderToOneComponent8PixelBufferError(buffer corevideo.CVI
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) SetNumberAtOffset(number objectivec.IObject, offset uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setNumber:atOffset:"), number, offset)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) SetRangeWithRawDataDestIndexError(data objectivec.IObject, index uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setRangeWithRawData:destIndex:error:"), data, index, unsafe.Pointer(&errorPtr))
@@ -369,6 +270,8 @@ func (m MLMultiArray) SetRangeWithRawDataDestIndexError(data objectivec.IObject,
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) SliceAtOriginShapeSqueezeError(origin objectivec.IObject, shape objectivec.IObject, squeeze bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("sliceAtOrigin:shape:squeeze:error:"), origin, shape, squeeze, unsafe.Pointer(&errorPtr))
@@ -379,10 +282,14 @@ func (m MLMultiArray) SliceAtOriginShapeSqueezeError(origin objectivec.IObject, 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) Squeeze() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("squeeze"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) SqueezeDimensionsError(dimensions objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("squeezeDimensions:error:"), dimensions, unsafe.Pointer(&errorPtr))
@@ -393,6 +300,8 @@ func (m MLMultiArray) SqueezeDimensionsError(dimensions objectivec.IObject) (obj
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) VectorizeIntoMultiArrayStorageOrderError(array objectivec.IObject, order int64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("vectorizeIntoMultiArray:storageOrder:error:"), array, order, unsafe.Pointer(&errorPtr))
@@ -406,15 +315,18 @@ func (m MLMultiArray) VectorizeIntoMultiArrayStorageOrderError(array objectivec.
 	return rv, nil
 
 }
-func (m MLMultiArray) InitWithArrayDataType(array objectivec.IObject, type_ int64) MLMultiArray {
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("initWithArray:dataType:"), array, type_)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithArrayDataType(array objectivec.IObject, type_ int64) publicapi.MLMultiArray {
+	rv := objc.SendIfResponds[publicapi.MLMultiArray](m.ID, objc.Sel("initWithArray:dataType:"), array, type_)
 	return rv
 }
 
 var _mlmultiarray_initwithbytesnocopy_shape_datatype_strides_deallocator_mutableshapedbufferprovider_error_p4_key byte
 var _mlmultiarray_initwithbytesnocopy_shape_datatype_strides_deallocator_mutableshapedbufferprovider_error_p5_key byte
 
-func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesDeallocatorMutableShapedBufferProviderError(copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject, deallocator func(), provider func()) (MLMultiArray, error) {
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesDeallocatorMutableShapedBufferProviderError(copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject, deallocator func(), provider func()) (publicapi.MLMultiArray, error) {
 	_block4, _cleanup4 := NewVoidBlock(deallocator)
 	defer _cleanup4()
 	_block5, _cleanup5 := NewVoidBlock(provider)
@@ -423,43 +335,57 @@ func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesDeallocatorMutableS
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithBytesNoCopy:shape:dataType:strides:deallocator:mutableShapedBufferProvider:error:"), copy_, shape, type_, strides, objc.ID(_block4), objc.ID(_block5), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
+		return publicapi.MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
 	}
 	objc.AssociateBlockWithReceiver(rv, &_mlmultiarray_initwithbytesnocopy_shape_datatype_strides_deallocator_mutableshapedbufferprovider_error_p4_key, objc.Block(_block4))
 	objc.AssociateBlockWithReceiver(rv, &_mlmultiarray_initwithbytesnocopy_shape_datatype_strides_deallocator_mutableshapedbufferprovider_error_p5_key, objc.Block(_block5))
-	return MLMultiArrayFromID(rv), nil
+	return publicapi.MLMultiArrayFromID(rv), nil
 
 }
-func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider(copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject, provider VoidHandler) MLMultiArray {
-	_block4, _ := NewVoidBlock(provider)
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("initWithBytesNoCopy:shape:dataType:strides:mutableShapedBufferProvider:"), copy_, shape, type_, strides, _block4)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider(copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject, provider VoidHandler) publicapi.MLMultiArray {
+	_block4, _cleanup4 := NewVoidBlock(provider)
+	defer _cleanup4()
+	rv := objc.SendIfResponds[publicapi.MLMultiArray](m.ID, objc.Sel("initWithBytesNoCopy:shape:dataType:strides:mutableShapedBufferProvider:"), copy_, shape, type_, strides, _block4)
 	return rv
 }
-func (m MLMultiArray) InitWithPixelBufferShapeStrides(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) MLMultiArray {
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("initWithPixelBuffer:shape:strides:"), buffer, shape, strides)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithPixelBufferShapeStrides(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) publicapi.MLMultiArray {
+	rv := objc.SendIfResponds[publicapi.MLMultiArray](m.ID, objc.Sel("initWithPixelBuffer:shape:strides:"), buffer, shape, strides)
 	return rv
 }
-func (m MLMultiArray) InitWithPixelBufferShapeStridesMutableShapedBufferProvider(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject, provider VoidHandler) MLMultiArray {
-	_block3, _ := NewVoidBlock(provider)
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("initWithPixelBuffer:shape:strides:mutableShapedBufferProvider:"), buffer, shape, strides, _block3)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithPixelBufferShapeStridesMutableShapedBufferProvider(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject, provider VoidHandler) publicapi.MLMultiArray {
+	_block3, _cleanup3 := NewVoidBlock(provider)
+	defer _cleanup3()
+	rv := objc.SendIfResponds[publicapi.MLMultiArray](m.ID, objc.Sel("initWithPixelBuffer:shape:strides:mutableShapedBufferProvider:"), buffer, shape, strides, _block3)
 	return rv
 }
-func (m MLMultiArray) InitWithScalarsShapeDataType(scalars objectivec.IObject, shape objectivec.IObject, type_ int64) MLMultiArray {
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("initWithScalars:shape:dataType:"), scalars, shape, type_)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithScalarsShapeDataType(scalars objectivec.IObject, shape objectivec.IObject, type_ int64) publicapi.MLMultiArray {
+	rv := objc.SendIfResponds[publicapi.MLMultiArray](m.ID, objc.Sel("initWithScalars:shape:dataType:"), scalars, shape, type_)
 	return rv
 }
-func (m MLMultiArray) InitWithShapeDataTypeStorageOrderBufferAlignment(shape objectivec.IObject, type_ int64, order int64, alignment uint64) MLMultiArray {
-	rv := objc.SendIfResponds[MLMultiArray](m.ID, objc.Sel("initWithShape:dataType:storageOrder:bufferAlignment:"), shape, type_, order, alignment)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithShapeDataTypeStorageOrderBufferAlignment(shape objectivec.IObject, type_ int64, order int64, alignment uint64) publicapi.MLMultiArray {
+	rv := objc.SendIfResponds[publicapi.MLMultiArray](m.ID, objc.Sel("initWithShape:dataType:storageOrder:bufferAlignment:"), shape, type_, order, alignment)
 	return rv
 }
-func (m MLMultiArray) InitWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (MLMultiArray, error) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLMultiArray) InitWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (publicapi.MLMultiArray, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithShape:dataType:storageOrder:error:"), shape, type_, order, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
+		return publicapi.MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLMultiArrayFromID(rv), nil
+	return publicapi.MLMultiArrayFromID(rv), nil
 
 }
 
@@ -478,6 +404,8 @@ func (_MLMultiArrayClass MLMultiArrayClass) _shapeOfNestedArrayError(array objec
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ShapeOfNestedArrayError is an exported wrapper for the private method _shapeOfNestedArrayError.
 func (_MLMultiArrayClass MLMultiArrayClass) ShapeOfNestedArrayError(array objectivec.IObject) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_MLMultiArrayClass.class), objc.Sel("_shapeOfNestedArray:error:")) {
@@ -487,14 +415,20 @@ func (_MLMultiArrayClass MLMultiArrayClass) ShapeOfNestedArrayError(array object
 	return _MLMultiArrayClass._shapeOfNestedArrayError(array)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanShapeOfNestedArrayError reports whether the receiver responds to the private selector _shapeOfNestedArray:error:.
 func (_MLMultiArrayClass MLMultiArrayClass) CanShapeOfNestedArrayError() bool {
 	return objc.RespondsToSelector(objc.ID(_MLMultiArrayClass.class), objc.Sel("_shapeOfNestedArray:error:"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) CppStorageOrder(order int64) int32 {
 	rv := objc.SendIfResponds[int32](objc.ID(_MLMultiArrayClass.class), objc.Sel("cppStorageOrder:"), order)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) DoubleMatrixWithValuesError(values objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("doubleMatrixWithValues:error:"), values, unsafe.Pointer(&errorPtr))
@@ -505,10 +439,14 @@ func (_MLMultiArrayClass MLMultiArrayClass) DoubleMatrixWithValuesError(values o
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) DoubleMultiArrayWithCopyOfMultiArray(array objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("doubleMultiArrayWithCopyOfMultiArray:"), array)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) DoubleMultiArrayWithShapeValueArrayError(shape objectivec.IObject, array objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("doubleMultiArrayWithShape:valueArray:error:"), shape, array, unsafe.Pointer(&errorPtr))
@@ -519,10 +457,14 @@ func (_MLMultiArrayClass MLMultiArrayClass) DoubleMultiArrayWithShapeValueArrayE
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) DoubleVectorWithValues(values objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("doubleVectorWithValues:"), values)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) Float32MatrixWithValuesError(values objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("float32MatrixWithValues:error:"), values, unsafe.Pointer(&errorPtr))
@@ -533,6 +475,8 @@ func (_MLMultiArrayClass MLMultiArrayClass) Float32MatrixWithValuesError(values 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) GetShapeOfArrayOfSameLengthArraysNumberOfRowsNumberOfColumnsError(arrays objectivec.IObject) (uint64, uint64, error) {
 	var rows uint64
 	var columns uint64
@@ -547,10 +491,14 @@ func (_MLMultiArrayClass MLMultiArrayClass) GetShapeOfArrayOfSameLengthArraysNum
 	}
 	return rows, columns, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) MultiArrayByConcatenatingMultiArraysAlongAxisDataType(arrays objectivec.IObject, axis int64, type_ int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("multiArrayByConcatenatingMultiArrays:alongAxis:dataType:"), arrays, axis, type_)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) MultiArrayOwningBufferObjectOfPortError(port E5rtIOPortRef) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("multiArrayOwningBufferObjectOfPort:error:"), port, unsafe.Pointer(&errorPtr))
@@ -561,6 +509,8 @@ func (_MLMultiArrayClass MLMultiArrayClass) MultiArrayOwningBufferObjectOfPortEr
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) NewMultiArrayForStateStridesDtypeError(state objectivec.IObject, strides objectivec.IObject, dtype int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("newMultiArrayForState:strides:dtype:error:"), state, strides, dtype, unsafe.Pointer(&errorPtr))
@@ -571,6 +521,8 @@ func (_MLMultiArrayClass MLMultiArrayClass) NewMultiArrayForStateStridesDtypeErr
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferBGRA8FromMultiArrayCHWChannelOrderIsBGRError(chw objectivec.IObject, bgr bool) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[corevideo.CVImageBufferRef](objc.ID(_MLMultiArrayClass.class), objc.Sel("pixelBufferBGRA8FromMultiArrayCHW:channelOrderIsBGR:error:"), chw, bgr, unsafe.Pointer(&errorPtr))
@@ -581,6 +533,8 @@ func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferBGRA8FromMultiArrayCHWCha
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferGray16HalfFromMultiArrayHWError(hw objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[corevideo.CVImageBufferRef](objc.ID(_MLMultiArrayClass.class), objc.Sel("pixelBufferGray16HalfFromMultiArrayHW:error:"), hw, unsafe.Pointer(&errorPtr))
@@ -591,6 +545,8 @@ func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferGray16HalfFromMultiArrayH
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferGray8FromMultiArrayHWError(hw objectivec.IObject) (corevideo.CVImageBufferRef, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[corevideo.CVImageBufferRef](objc.ID(_MLMultiArrayClass.class), objc.Sel("pixelBufferGray8FromMultiArrayHW:error:"), hw, unsafe.Pointer(&errorPtr))
@@ -601,19 +557,27 @@ func (_MLMultiArrayClass MLMultiArrayClass) PixelBufferGray8FromMultiArrayHWErro
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) StringForDataType(type_ int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLMultiArrayClass.class), objc.Sel("stringForDataType:"), type_)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) ValidateMultiArraysForConcatenatingAlongAxisNormalizedAxisReason(arrays objectivec.IObject, axis int64, reason *objc.ID) (uint64, bool) {
 	var axis2 uint64
 	rv := objc.Send[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("validateMultiArrays:forConcatenatingAlongAxis:normalizedAxis:reason:"), arrays, axis, unsafe.Pointer(&axis2), unsafe.Pointer(reason))
 	return axis2, rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLMultiArrayClass MLMultiArrayClass) ValidateNestedArrayError(array objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLMultiArrayClass.class), objc.Sel("validateNestedArray:error:"), array, unsafe.Pointer(&errorPtr))
@@ -628,31 +592,44 @@ func (_MLMultiArrayClass MLMultiArrayClass) ValidateNestedArrayError(array objec
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) BackingPixelBufferWasLocked() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("backingPixelBufferWasLocked"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) Bytes() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("bytes"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) IsContiguous() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isContiguous"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) MtlBuffer() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("mtlBuffer"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) MutableBytes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("mutableBytes"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLMultiArray) NumberOfBytesPerElement() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("numberOfBytesPerElement"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetContiguousFirstMajorFloat32BufferWithHandlerSync is a synchronous wrapper around [MLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLMultiArray) GetContiguousFirstMajorFloat32BufferWithHandlerSync(ctx context.Context) error {
@@ -668,6 +645,8 @@ func (m MLMultiArray) GetContiguousFirstMajorFloat32BufferWithHandlerSync(ctx co
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync is a synchronous wrapper around [MLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync(ctx context.Context, copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject) error {
@@ -683,6 +662,8 @@ func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBuffer
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync is a synchronous wrapper around [MLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProvider].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLMultiArray) InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync(ctx context.Context, buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) error {

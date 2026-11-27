@@ -25,26 +25,35 @@ func getMLPipelineLoaderClass() MLPipelineLoaderClass {
 	return _MLPipelineLoaderClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLPipelineLoaderClass returns the class object for MLPipelineLoader.
 func GetMLPipelineLoaderClass() MLPipelineLoaderClass {
 	return getMLPipelineLoaderClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLPipelineLoaderClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLPipelineLoaderClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLPipelineLoaderClass) Alloc() MLPipelineLoader {
 	rv := objc.SendIfResponds[MLPipelineLoader](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLPipelineLoader.DebugDescription]
@@ -55,6 +64,8 @@ type MLPipelineLoader struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLPipelineLoaderFromID constructs a [MLPipelineLoader] from an objc.ID.
 func MLPipelineLoaderFromID(id objc.ID) MLPipelineLoader {
 	return MLPipelineLoader{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func MLPipelineLoaderFromID(id objc.ID) MLPipelineLoader {
 // Ensure MLPipelineLoader implements IMLPipelineLoader.
 var _ IMLPipelineLoader = MLPipelineLoader{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLPipelineLoader] class.
 //
 // # Methods
@@ -82,18 +95,24 @@ type IMLPipelineLoader interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLPipelineLoader) Init() MLPipelineLoader {
 	rv := objc.SendIfResponds[MLPipelineLoader](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLPipelineLoader) Autorelease() MLPipelineLoader {
 	rv := objc.SendIfResponds[MLPipelineLoader](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLPipelineLoader creates a new MLPipelineLoader instance.
 func NewMLPipelineLoader() MLPipelineLoader {
 	class := getMLPipelineLoaderClass()
@@ -101,6 +120,7 @@ func NewMLPipelineLoader() MLPipelineLoader {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLPipelineLoaderClass MLPipelineLoaderClass) EnsureFrameworkSupportsCompilerVersionError(version objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLPipelineLoaderClass.class), objc.Sel("ensureFrameworkSupportsCompilerVersion:error:"), version, unsafe.Pointer(&errorPtr))
@@ -114,6 +134,8 @@ func (_MLPipelineLoaderClass MLPipelineLoaderClass) EnsureFrameworkSupportsCompi
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLPipelineLoaderClass MLPipelineLoaderClass) LoadModelAssetDescriptionFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLPipelineLoaderClass.class), objc.Sel("loadModelAssetDescriptionFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -124,6 +146,8 @@ func (_MLPipelineLoaderClass MLPipelineLoaderClass) LoadModelAssetDescriptionFro
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLPipelineLoaderClass MLPipelineLoaderClass) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLPipelineLoaderClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
@@ -135,18 +159,25 @@ func (_MLPipelineLoaderClass MLPipelineLoaderClass) LoadModelFromCompiledArchive
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPipelineLoader) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPipelineLoader) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPipelineLoader) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLPipelineLoader) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

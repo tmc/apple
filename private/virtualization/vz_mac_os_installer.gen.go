@@ -3,96 +3,35 @@
 package virtualization
 
 import (
-	"sync"
-
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZMacOSInstaller] class.
-var (
-	_VZMacOSInstallerClass     VZMacOSInstallerClass
-	_VZMacOSInstallerClassOnce sync.Once
-)
-
-func getVZMacOSInstallerClass() VZMacOSInstallerClass {
-	_VZMacOSInstallerClassOnce.Do(func() {
-		_VZMacOSInstallerClass = VZMacOSInstallerClass{class: objc.GetClass("VZMacOSInstaller")}
-	})
-	return _VZMacOSInstallerClass
-}
-
-// GetVZMacOSInstallerClass returns the class object for VZMacOSInstaller.
-func GetVZMacOSInstallerClass() VZMacOSInstallerClass {
-	return getVZMacOSInstallerClass()
-}
-
-type VZMacOSInstallerClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZMacOSInstallerClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZMacOSInstallerClass) Alloc() VZMacOSInstaller {
-	rv := objc.SendIfResponds[VZMacOSInstaller](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZMacOSInstaller extends [publicapi.VZMacOSInstaller] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZMacOSInstaller{VZMacOSInstaller: x}
+//
 // # Methods
 //
 //   - [VZMacOSInstaller._disableMobileDeviceUpdate]
+//   - [VZMacOSInstaller.DisableMobileDeviceUpdate]
+//   - [VZMacOSInstaller.CanDisableMobileDeviceUpdate]
 type VZMacOSInstaller struct {
-	objectivec.Object
+	publicapi.VZMacOSInstaller
 }
 
-// VZMacOSInstallerFromID constructs a [VZMacOSInstaller] from an objc.ID.
-func VZMacOSInstallerFromID(id objc.ID) VZMacOSInstaller {
-	return VZMacOSInstaller{objectivec.Object{ID: id}}
-}
-
-// Ensure VZMacOSInstaller implements IVZMacOSInstaller.
-var _ IVZMacOSInstaller = VZMacOSInstaller{}
-
-// An interface definition for the [VZMacOSInstaller] class.
-//
-// # Methods
-//
-//   - [IVZMacOSInstaller._disableMobileDeviceUpdate]
-type IVZMacOSInstaller interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_disableMobileDeviceUpdate()
-}
-
-// Init initializes the instance.
-func (v VZMacOSInstaller) Init() VZMacOSInstaller {
-	rv := objc.SendIfResponds[VZMacOSInstaller](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZMacOSInstaller) Autorelease() VZMacOSInstaller {
-	rv := objc.SendIfResponds[VZMacOSInstaller](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZMacOSInstaller creates a new VZMacOSInstaller instance.
-func NewVZMacOSInstaller() VZMacOSInstaller {
-	class := getVZMacOSInstallerClass()
-	rv := objc.SendIfResponds[VZMacOSInstaller](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZMacOSInstaller = VZMacOSInstaller{}
 
 func (v VZMacOSInstaller) _disableMobileDeviceUpdate() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_disableMobileDeviceUpdate"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_disableMobileDeviceUpdate"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DisableMobileDeviceUpdate is an exported wrapper for the private method _disableMobileDeviceUpdate.
 func (v VZMacOSInstaller) DisableMobileDeviceUpdate() error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_disableMobileDeviceUpdate")) {
@@ -103,6 +42,8 @@ func (v VZMacOSInstaller) DisableMobileDeviceUpdate() error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDisableMobileDeviceUpdate reports whether the receiver responds to the private selector _disableMobileDeviceUpdate.
 func (v VZMacOSInstaller) CanDisableMobileDeviceUpdate() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_disableMobileDeviceUpdate"))

@@ -157,7 +157,7 @@ func (s *Server) Start() {
 // StartVirtualMachine attaches machine, attaches its first graphics display if
 // present, starts the server, and returns the observed server state.
 func (s *Server) StartVirtualMachine(machine vz.VZVirtualMachine) (StartResult, error) {
-	s.SetVirtualMachine(pvz.VZVirtualMachineFromID(machine.ID))
+	s.SetVirtualMachine(pvz.VZVirtualMachine{VZVirtualMachine: vz.VZVirtualMachineFromID(machine.ID)})
 
 	var displayErr error
 	displayAttached := false
@@ -218,7 +218,7 @@ func (s *Server) firstGraphicsDisplay(machine vz.VZVirtualMachine) (pvz.VZGraphi
 			err = fmt.Errorf("no graphics displays")
 			return
 		}
-		display = pvz.VZGraphicsDisplayFromID(displays[0].ID)
+		display = pvz.VZGraphicsDisplay{VZGraphicsDisplay: vz.VZGraphicsDisplayFromID(displays[0].ID)}
 	})
 	if err != nil {
 		return pvz.VZGraphicsDisplay{}, err

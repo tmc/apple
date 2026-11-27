@@ -24,26 +24,35 @@ func getMLNeuralNetworkFunctionInfoClass() MLNeuralNetworkFunctionInfoClass {
 	return _MLNeuralNetworkFunctionInfoClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNeuralNetworkFunctionInfoClass returns the class object for MLNeuralNetworkFunctionInfo.
 func GetMLNeuralNetworkFunctionInfoClass() MLNeuralNetworkFunctionInfoClass {
 	return getMLNeuralNetworkFunctionInfoClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNeuralNetworkFunctionInfoClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNeuralNetworkFunctionInfoClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNeuralNetworkFunctionInfoClass) Alloc() MLNeuralNetworkFunctionInfo {
 	rv := objc.SendIfResponds[MLNeuralNetworkFunctionInfo](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLNeuralNetworkFunctionInfo.ClassLabels]
@@ -55,6 +64,8 @@ type MLNeuralNetworkFunctionInfo struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNeuralNetworkFunctionInfoFromID constructs a [MLNeuralNetworkFunctionInfo] from an objc.ID.
 func MLNeuralNetworkFunctionInfoFromID(id objc.ID) MLNeuralNetworkFunctionInfo {
 	return MLNeuralNetworkFunctionInfo{objectivec.Object{ID: id}}
@@ -63,6 +74,8 @@ func MLNeuralNetworkFunctionInfoFromID(id objc.ID) MLNeuralNetworkFunctionInfo {
 // Ensure MLNeuralNetworkFunctionInfo implements IMLNeuralNetworkFunctionInfo.
 var _ IMLNeuralNetworkFunctionInfo = MLNeuralNetworkFunctionInfo{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNeuralNetworkFunctionInfo] class.
 //
 // # Methods
@@ -84,18 +97,24 @@ type IMLNeuralNetworkFunctionInfo interface {
 	InitWithCompiledModelArchiveCompilerVersionInfoError(archive unsafe.Pointer, info objectivec.IObject) (MLNeuralNetworkFunctionInfo, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNeuralNetworkFunctionInfo) Init() MLNeuralNetworkFunctionInfo {
 	rv := objc.SendIfResponds[MLNeuralNetworkFunctionInfo](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNeuralNetworkFunctionInfo) Autorelease() MLNeuralNetworkFunctionInfo {
 	rv := objc.SendIfResponds[MLNeuralNetworkFunctionInfo](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNeuralNetworkFunctionInfo creates a new MLNeuralNetworkFunctionInfo instance.
 func NewMLNeuralNetworkFunctionInfo() MLNeuralNetworkFunctionInfo {
 	class := getMLNeuralNetworkFunctionInfoClass()
@@ -103,6 +122,7 @@ func NewMLNeuralNetworkFunctionInfo() MLNeuralNetworkFunctionInfo {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkFunctionInfoWithCompiledModelArchiveCompilerVersionInfoError(archive unsafe.Pointer, info objectivec.IObject) (MLNeuralNetworkFunctionInfo, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkFunctionInfoClass().Alloc()
@@ -117,6 +137,7 @@ func NewMLNeuralNetworkFunctionInfoWithCompiledModelArchiveCompilerVersionInfoEr
 	return MLNeuralNetworkFunctionInfoFromID(rv), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkFunctionInfo) InitWithCompiledModelArchiveCompilerVersionInfoError(archive unsafe.Pointer, info objectivec.IObject) (MLNeuralNetworkFunctionInfo, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithCompiledModelArchive:compilerVersionInfo:error:"), archive, info, unsafe.Pointer(&errorPtr))
@@ -128,18 +149,25 @@ func (m MLNeuralNetworkFunctionInfo) InitWithCompiledModelArchiveCompilerVersion
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkFunctionInfo) ClassLabels() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classLabels"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkFunctionInfo) ClassScoreVectorName() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classScoreVectorName"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkFunctionInfo) IsClassifier() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isClassifier"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNeuralNetworkFunctionInfo) OutputNames() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputNames"))
 	return foundation.NSArrayFromID(objc.ID(rv))

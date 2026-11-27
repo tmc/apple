@@ -23,26 +23,35 @@ func getMLSplitNDBrickClass() MLSplitNDBrickClass {
 	return _MLSplitNDBrickClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLSplitNDBrickClass returns the class object for MLSplitNDBrick.
 func GetMLSplitNDBrickClass() MLSplitNDBrickClass {
 	return getMLSplitNDBrickClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSplitNDBrickClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLSplitNDBrickClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLSplitNDBrickClass) Alloc() MLSplitNDBrick {
 	rv := objc.SendIfResponds[MLSplitNDBrick](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLSplitNDBrick.Axis]
@@ -65,6 +74,8 @@ type MLSplitNDBrick struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLSplitNDBrickFromID constructs a [MLSplitNDBrick] from an objc.ID.
 func MLSplitNDBrickFromID(id objc.ID) MLSplitNDBrick {
 	return MLSplitNDBrick{objectivec.Object{ID: id}}
@@ -73,6 +84,8 @@ func MLSplitNDBrickFromID(id objc.ID) MLSplitNDBrick {
 // Ensure MLSplitNDBrick implements IMLSplitNDBrick.
 var _ IMLSplitNDBrick = MLSplitNDBrick{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLSplitNDBrick] class.
 //
 // # Methods
@@ -116,18 +129,24 @@ type IMLSplitNDBrick interface {
 	Superclass() objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLSplitNDBrick) Init() MLSplitNDBrick {
 	rv := objc.SendIfResponds[MLSplitNDBrick](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLSplitNDBrick) Autorelease() MLSplitNDBrick {
 	rv := objc.SendIfResponds[MLSplitNDBrick](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLSplitNDBrick creates a new MLSplitNDBrick instance.
 func NewMLSplitNDBrick() MLSplitNDBrick {
 	class := getMLSplitNDBrickClass()
@@ -135,72 +154,103 @@ func NewMLSplitNDBrick() MLSplitNDBrick {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLSplitNDBrickWithParameters(parameters objectivec.IObject) MLSplitNDBrick {
 	instance := getMLSplitNDBrickClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLSplitNDBrickFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) ComputeOnCPUWithInputTensorsOutputTensors(tensors objectivec.IObject, tensors2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeOnCPUWithInputTensors:outputTensors:"), tensors, tensors2)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) HasGPUSupport() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("hasGPUSupport"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) SetupForInputShapesWithParameters(shapes objectivec.IObject, parameters objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setupForInputShapes:withParameters:"), shapes, parameters)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) InitWithParameters(parameters objectivec.IObject) MLSplitNDBrick {
 	rv := objc.SendIfResponds[MLSplitNDBrick](m.ID, objc.Sel("initWithParameters:"), parameters)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) Axis() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("axis"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) Description() string {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) InputRanks() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputRanks"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) InputShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("inputShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) NumSplits() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("numSplits"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) OutputRanks() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputRanks"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) OutputShapes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("outputShapes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) ShapeInfoNeeded() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("shapeInfoNeeded"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) SplitSizes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("splitSizes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLSplitNDBrick) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv

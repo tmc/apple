@@ -8,6 +8,7 @@ import (
 	"sync"
 	"unsafe"
 
+	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -26,182 +27,67 @@ func getMLModelAssetClass() MLModelAssetClass {
 	return _MLModelAssetClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelAssetClass returns the class object for MLModelAsset.
 func GetMLModelAssetClass() MLModelAssetClass {
 	return getMLModelAssetClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelAssetClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelAssetClass) Class() objc.Class {
 	return mc.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (mc MLModelAssetClass) Alloc() MLModelAsset {
-	rv := objc.SendIfResponds[MLModelAsset](objc.ID(mc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// MLModelAsset extends [publicapi.MLModelAsset] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privcoreml.MLModelAsset{MLModelAsset: x}
+//
 // # Methods
 //
+//   - [MLModelAsset.ClassifierWithError]
+//   - [MLModelAsset.Load]
+//   - [MLModelAsset.ModelStructureWithCompletionHandler]
+//   - [MLModelAsset.ModelWithConfigurationError]
+//   - [MLModelAsset.ModelWithError]
+//   - [MLModelAsset.RegressorWithError]
+//   - [MLModelAsset.StorageType]
+//   - [MLModelAsset.InitWithArchiveData]
+//   - [MLModelAsset.InitWithResourceFactoryConfiguration]
+//   - [MLModelAsset.InitWithURLConfigurationError]
+//   - [MLModelAsset.InitWithURLError]
 //   - [MLModelAsset.ArchiveData]
 //   - [MLModelAsset.SetArchiveData]
 //   - [MLModelAsset.Classifier]
-//   - [MLModelAsset.ClassifierWithError]
 //   - [MLModelAsset.CompiledModelURL]
 //   - [MLModelAsset.CompiledURL]
 //   - [MLModelAsset.DescriptionVendor]
 //   - [MLModelAsset.LastConfiguration]
 //   - [MLModelAsset.SetLastConfiguration]
-//   - [MLModelAsset.Load]
 //   - [MLModelAsset.Model]
-//   - [MLModelAsset.ModelStructureWithCompletionHandler]
 //   - [MLModelAsset.ModelVendor]
-//   - [MLModelAsset.ModelWithConfigurationError]
-//   - [MLModelAsset.ModelWithError]
 //   - [MLModelAsset.Regressor]
-//   - [MLModelAsset.RegressorWithError]
 //   - [MLModelAsset.ResourceFactory]
-//   - [MLModelAsset.StorageType]
 //   - [MLModelAsset.StructureVendor]
-//   - [MLModelAsset.InitWithArchiveData]
-//   - [MLModelAsset.InitWithResourceFactoryConfiguration]
-//   - [MLModelAsset.InitWithURLConfigurationError]
-//   - [MLModelAsset.InitWithURLError]
+//   - [MLModelAsset.ModelStructure]
 type MLModelAsset struct {
-	objectivec.Object
+	publicapi.MLModelAsset
 }
 
-// MLModelAssetFromID constructs a [MLModelAsset] from an objc.ID.
-func MLModelAssetFromID(id objc.ID) MLModelAsset {
-	return MLModelAsset{objectivec.Object{ID: id}}
-}
+var _ publicapi.IMLModelAsset = MLModelAsset{}
 
-// Ensure MLModelAsset implements IMLModelAsset.
-var _ IMLModelAsset = MLModelAsset{}
-
-// An interface definition for the [MLModelAsset] class.
-//
-// # Methods
-//
-//   - [IMLModelAsset.ArchiveData]
-//   - [IMLModelAsset.SetArchiveData]
-//   - [IMLModelAsset.Classifier]
-//   - [IMLModelAsset.ClassifierWithError]
-//   - [IMLModelAsset.CompiledModelURL]
-//   - [IMLModelAsset.CompiledURL]
-//   - [IMLModelAsset.DescriptionVendor]
-//   - [IMLModelAsset.LastConfiguration]
-//   - [IMLModelAsset.SetLastConfiguration]
-//   - [IMLModelAsset.Load]
-//   - [IMLModelAsset.Model]
-//   - [IMLModelAsset.ModelStructureWithCompletionHandler]
-//   - [IMLModelAsset.ModelVendor]
-//   - [IMLModelAsset.ModelWithConfigurationError]
-//   - [IMLModelAsset.ModelWithError]
-//   - [IMLModelAsset.Regressor]
-//   - [IMLModelAsset.RegressorWithError]
-//   - [IMLModelAsset.ResourceFactory]
-//   - [IMLModelAsset.StorageType]
-//   - [IMLModelAsset.StructureVendor]
-//   - [IMLModelAsset.InitWithArchiveData]
-//   - [IMLModelAsset.InitWithResourceFactoryConfiguration]
-//   - [IMLModelAsset.InitWithURLConfigurationError]
-//   - [IMLModelAsset.InitWithURLError]
-type IMLModelAsset interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	ArchiveData() foundation.INSDictionary
-	SetArchiveData(value foundation.INSDictionary)
-	Classifier() unsafe.Pointer
-	ClassifierWithError() (objectivec.IObject, error)
-	CompiledModelURL() foundation.NSURL
-	CompiledURL() foundation.NSURL
-	DescriptionVendor() IMLModelAssetDescriptionVendor
-	LastConfiguration() IMLModelConfiguration
-	SetLastConfiguration(value IMLModelConfiguration)
-	Load(load *objc.ID) bool
-	Model() IMLModel
-	ModelStructureWithCompletionHandler(handler ErrorHandler)
-	ModelVendor() IMLModelAssetModelVendor
-	ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error)
-	ModelWithError() (objectivec.IObject, error)
-	Regressor() unsafe.Pointer
-	RegressorWithError() (objectivec.IObject, error)
-	ResourceFactory() IMLModelAssetResourceFactory
-	StorageType() int64
-	StructureVendor() IMLModelAssetModelStructureVendor
-	InitWithArchiveData(data objectivec.IObject) MLModelAsset
-	InitWithResourceFactoryConfiguration(factory objectivec.IObject, configuration objectivec.IObject) MLModelAsset
-	InitWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLModelAsset, error)
-	InitWithURLError(url foundation.NSURL) (MLModelAsset, error)
-}
-
-// Init initializes the instance.
-func (m MLModelAsset) Init() MLModelAsset {
-	rv := objc.SendIfResponds[MLModelAsset](m.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (m MLModelAsset) Autorelease() MLModelAsset {
-	rv := objc.SendIfResponds[MLModelAsset](m.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewMLModelAsset creates a new MLModelAsset instance.
-func NewMLModelAsset() MLModelAsset {
-	class := getMLModelAssetClass()
-	rv := objc.SendIfResponds[MLModelAsset](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewMLModelAssetWithArchiveData(data objectivec.IObject) MLModelAsset {
-	instance := getMLModelAssetClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchiveData:"), data)
-	return MLModelAssetFromID(rv)
-}
-
-func NewMLModelAssetWithResourceFactoryConfiguration(factory objectivec.IObject, configuration objectivec.IObject) MLModelAsset {
-	instance := getMLModelAssetClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResourceFactory:configuration:"), factory, configuration)
-	return MLModelAssetFromID(rv)
-}
-
-func NewMLModelAssetWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLModelAsset, error) {
-	var errorPtr objc.ID
-	instance := getMLModelAssetClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return MLModelAsset{}, objc.ErrInitFailed
-	}
-	return MLModelAssetFromID(rv), nil
-}
-
-func NewMLModelAssetWithURLError(url foundation.NSURL) (MLModelAsset, error) {
-	var errorPtr objc.ID
-	instance := getMLModelAssetClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
-	}
-	if rv == 0 {
-		return MLModelAsset{}, objc.ErrInitFailed
-	}
-	return MLModelAssetFromID(rv), nil
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) ClassifierWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("classifierWithError:"), unsafe.Pointer(&errorPtr))
@@ -212,14 +98,21 @@ func (m MLModelAsset) ClassifierWithError() (objectivec.IObject, error) {
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) Load(load *objc.ID) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("load:"), unsafe.Pointer(load))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) ModelStructureWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelStructureWithCompletionHandler:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) ModelWithConfigurationError(configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
@@ -230,6 +123,8 @@ func (m MLModelAsset) ModelWithConfigurationError(configuration objectivec.IObje
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) ModelWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("modelWithError:"), unsafe.Pointer(&errorPtr))
@@ -240,6 +135,8 @@ func (m MLModelAsset) ModelWithError() (objectivec.IObject, error) {
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) RegressorWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("regressorWithError:"), unsafe.Pointer(&errorPtr))
@@ -250,36 +147,46 @@ func (m MLModelAsset) RegressorWithError() (objectivec.IObject, error) {
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) StorageType() int64 {
 	rv := objc.SendIfResponds[int64](m.ID, objc.Sel("storageType"))
 	return rv
 }
-func (m MLModelAsset) InitWithArchiveData(data objectivec.IObject) MLModelAsset {
-	rv := objc.SendIfResponds[MLModelAsset](m.ID, objc.Sel("initWithArchiveData:"), data)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAsset) InitWithArchiveData(data objectivec.IObject) publicapi.MLModelAsset {
+	rv := objc.SendIfResponds[publicapi.MLModelAsset](m.ID, objc.Sel("initWithArchiveData:"), data)
 	return rv
 }
-func (m MLModelAsset) InitWithResourceFactoryConfiguration(factory objectivec.IObject, configuration objectivec.IObject) MLModelAsset {
-	rv := objc.SendIfResponds[MLModelAsset](m.ID, objc.Sel("initWithResourceFactory:configuration:"), factory, configuration)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAsset) InitWithResourceFactoryConfiguration(factory objectivec.IObject, configuration objectivec.IObject) publicapi.MLModelAsset {
+	rv := objc.SendIfResponds[publicapi.MLModelAsset](m.ID, objc.Sel("initWithResourceFactory:configuration:"), factory, configuration)
 	return rv
 }
-func (m MLModelAsset) InitWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLModelAsset, error) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAsset) InitWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (publicapi.MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
+		return publicapi.MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLModelAssetFromID(rv), nil
+	return publicapi.MLModelAssetFromID(rv), nil
 
 }
-func (m MLModelAsset) InitWithURLError(url foundation.NSURL) (MLModelAsset, error) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAsset) InitWithURLError(url foundation.NSURL) (publicapi.MLModelAsset, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
+		return publicapi.MLModelAsset{}, foundation.NSErrorFrom(errorPtr)
 	}
-	return MLModelAssetFromID(rv), nil
+	return publicapi.MLModelAssetFromID(rv), nil
 
 }
 
@@ -293,6 +200,8 @@ func (_MLModelAssetClass MLModelAssetClass) _modelAssetWithSpecificationDataBlob
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) FetchNetworkURLFromCompiledModelAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("fetchNetworkURLFromCompiledModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -303,10 +212,14 @@ func (_MLModelAssetClass MLModelAssetClass) FetchNetworkURLFromCompiledModelAtUR
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) IsANESupported() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("isANESupported"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURLBlobMappingError(url foundation.NSURL, mapping *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByLoadingBlobFileReferencesInModelSpecificationAtURL:blobMapping:error:"), url, unsafe.Pointer(mapping), unsafe.Pointer(&errorPtr))
@@ -317,6 +230,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByLoadingBlobFileRefer
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByResolvingBlobFileReferencesIntoInMemoryValuesInModelSpecificationAtURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetDataByResolvingBlobFileReferencesIntoInMemoryValuesInModelSpecificationAtURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -327,6 +242,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetDataByResolvingBlobFileRef
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationCompilerOptionsError(specification unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecification:compilerOptions:error:"), specification, options, unsafe.Pointer(&errorPtr))
@@ -337,6 +254,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationCompilerO
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationError(specification unsafe.Pointer) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
@@ -347,6 +266,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationError(spe
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataBlobMappingError(data objectivec.IObject, mapping objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationData:blobMapping:error:"), data, mapping, unsafe.Pointer(&errorPtr))
@@ -357,6 +278,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataBlobM
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataError(data objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -367,6 +290,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationDataError
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLCompilerOptionsError(url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationURL:compilerOptions:error:"), url, options, unsafe.Pointer(&errorPtr))
@@ -377,6 +302,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLCompil
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithSpecificationURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -387,6 +314,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithSpecificationURLError(
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
@@ -397,6 +326,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLConfigurationError(
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_MLModelAssetClass.class), objc.Sel("modelAssetWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -407,6 +338,8 @@ func (_MLModelAssetClass MLModelAssetClass) ModelAssetWithURLError(url foundatio
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) NeedsANECompilationForModelAtURLResultError(url foundation.NSURL) (bool, error) {
 	var result bool
 	var errorPtr objc.ID
@@ -420,6 +353,8 @@ func (_MLModelAssetClass MLModelAssetClass) NeedsANECompilationForModelAtURLResu
 	}
 	return result, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) PurgeANEBinaryForModelAtURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("purgeANEBinaryForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -433,6 +368,8 @@ func (_MLModelAssetClass MLModelAssetClass) PurgeANEBinaryForModelAtURLError(url
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelAssetClass MLModelAssetClass) PurgeANEIRForModelAtURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLModelAssetClass.class), objc.Sel("purgeANEIRForModelAtURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -447,57 +384,84 @@ func (_MLModelAssetClass MLModelAssetClass) PurgeANEIRForModelAtURLError(url fou
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) ArchiveData() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("archiveData"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) SetArchiveData(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setArchiveData:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) Classifier() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("classifier"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) CompiledModelURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compiledModelURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) CompiledURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("compiledURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) DescriptionVendor() IMLModelAssetDescriptionVendor {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("descriptionVendor"))
 	return MLModelAssetDescriptionVendorFromID(objc.ID(rv))
 }
-func (m MLModelAsset) LastConfiguration() IMLModelConfiguration {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAsset) LastConfiguration() publicapi.IMLModelConfiguration {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("lastConfiguration"))
-	return MLModelConfigurationFromID(objc.ID(rv))
+	return publicapi.MLModelConfigurationFromID(objc.ID(rv))
 }
-func (m MLModelAsset) SetLastConfiguration(value IMLModelConfiguration) {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAsset) SetLastConfiguration(value publicapi.IMLModelConfiguration) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLastConfiguration:"), value)
 }
-func (m MLModelAsset) Model() IMLModel {
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (m MLModelAsset) Model() publicapi.IMLModel {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("model"))
-	return MLModelFromID(objc.ID(rv))
+	return publicapi.MLModelFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) ModelVendor() IMLModelAssetModelVendor {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelVendor"))
 	return MLModelAssetModelVendorFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) Regressor() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("regressor"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) ResourceFactory() IMLModelAssetResourceFactory {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resourceFactory"))
 	return MLModelAssetResourceFactoryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLModelAsset) StructureVendor() IMLModelAssetModelStructureVendor {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("structureVendor"))
 	return MLModelAssetModelStructureVendorFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ModelStructure is a synchronous wrapper around [MLModelAsset.ModelStructureWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLModelAsset) ModelStructure(ctx context.Context) error {

@@ -4,140 +4,52 @@ package avfaudio
 
 import (
 	"context"
-	"sync"
-	"unsafe"
 
-	"github.com/tmc/apple/foundation"
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/objc"
 )
 
-// The class instance for the [AVAudioPlayerNode] class.
-var (
-	_AVAudioPlayerNodeClass     AVAudioPlayerNodeClass
-	_AVAudioPlayerNodeClassOnce sync.Once
-)
-
-func getAVAudioPlayerNodeClass() AVAudioPlayerNodeClass {
-	_AVAudioPlayerNodeClassOnce.Do(func() {
-		_AVAudioPlayerNodeClass = AVAudioPlayerNodeClass{class: objc.GetClass("AVAudioPlayerNode")}
-	})
-	return _AVAudioPlayerNodeClass
-}
-
-// GetAVAudioPlayerNodeClass returns the class object for AVAudioPlayerNode.
-func GetAVAudioPlayerNodeClass() AVAudioPlayerNodeClass {
-	return getAVAudioPlayerNodeClass()
-}
-
-type AVAudioPlayerNodeClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (ac AVAudioPlayerNodeClass) Class() objc.Class {
-	return ac.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (ac AVAudioPlayerNodeClass) Alloc() AVAudioPlayerNode {
-	rv := objc.SendIfResponds[AVAudioPlayerNode](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioPlayerNode extends [publicapi.AVAudioPlayerNode] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioPlayerNode{AVAudioPlayerNode: x}
+//
 // # Methods
 //
 //   - [AVAudioPlayerNode.CallLegacyCompletionHandlerForTypeLegacyHandler]
-//   - [AVAudioPlayerNode.DebugDescription]
-//   - [AVAudioPlayerNode.Description]
 //   - [AVAudioPlayerNode.Hash]
-//   - [AVAudioPlayerNode.Playing]
 //   - [AVAudioPlayerNode.Superclass]
+//   - [AVAudioPlayerNode.CallLegacyCompletionHandlerForTypeLegacyHandlerSync]
 type AVAudioPlayerNode struct {
-	AVAudioNode
+	publicapi.AVAudioPlayerNode
 }
 
-// AVAudioPlayerNodeFromID constructs a [AVAudioPlayerNode] from an objc.ID.
-func AVAudioPlayerNodeFromID(id objc.ID) AVAudioPlayerNode {
-	return AVAudioPlayerNode{AVAudioNode: AVAudioNodeFromID(id)}
-}
+var _ publicapi.IAVAudioPlayerNode = AVAudioPlayerNode{}
 
-// Ensure AVAudioPlayerNode implements IAVAudioPlayerNode.
-var _ IAVAudioPlayerNode = AVAudioPlayerNode{}
-
-// An interface definition for the [AVAudioPlayerNode] class.
-//
-// # Methods
-//
-//   - [IAVAudioPlayerNode.CallLegacyCompletionHandlerForTypeLegacyHandler]
-//   - [IAVAudioPlayerNode.DebugDescription]
-//   - [IAVAudioPlayerNode.Description]
-//   - [IAVAudioPlayerNode.Hash]
-//   - [IAVAudioPlayerNode.Playing]
-//   - [IAVAudioPlayerNode.Superclass]
-type IAVAudioPlayerNode interface {
-	IAVAudioNode
-
-	// Topic: Methods
-
-	CallLegacyCompletionHandlerForTypeLegacyHandler(type_ int64, handler VoidHandler)
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Playing() bool
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (a AVAudioPlayerNode) Init() AVAudioPlayerNode {
-	rv := objc.SendIfResponds[AVAudioPlayerNode](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVAudioPlayerNode) Autorelease() AVAudioPlayerNode {
-	rv := objc.SendIfResponds[AVAudioPlayerNode](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVAudioPlayerNode creates a new AVAudioPlayerNode instance.
-func NewAVAudioPlayerNode() AVAudioPlayerNode {
-	class := getAVAudioPlayerNodeClass()
-	rv := objc.SendIfResponds[AVAudioPlayerNode](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVAudioPlayerNodeWithImpl(impl unsafe.Pointer) AVAudioPlayerNode {
-	instance := getAVAudioPlayerNodeClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
-	return AVAudioPlayerNodeFromID(rv)
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayerNode) CallLegacyCompletionHandlerForTypeLegacyHandler(type_ int64, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callLegacyCompletionHandlerForType:legacyHandler:"), type_, _block1)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callLegacyCompletionHandlerForType:legacyHandler:"), type_, _block1)
 }
 
-func (a AVAudioPlayerNode) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (a AVAudioPlayerNode) Description() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayerNode) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hash"))
 	return rv
 }
-func (a AVAudioPlayerNode) Playing() bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playing"))
-	return rv
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayerNode) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](a.ID, objc.Sel("superclass"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CallLegacyCompletionHandlerForTypeLegacyHandlerSync is a synchronous wrapper around [AVAudioPlayerNode.CallLegacyCompletionHandlerForTypeLegacyHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) CallLegacyCompletionHandlerForTypeLegacyHandlerSync(ctx context.Context, type_ int64) error {

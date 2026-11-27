@@ -23,26 +23,35 @@ func getVZAppleTouchScreenConfigurationClass() VZAppleTouchScreenConfigurationCl
 	return _VZAppleTouchScreenConfigurationClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZAppleTouchScreenConfigurationClass returns the class object for _VZAppleTouchScreenConfiguration.
 func GetVZAppleTouchScreenConfigurationClass() VZAppleTouchScreenConfigurationClass {
 	return getVZAppleTouchScreenConfigurationClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZAppleTouchScreenConfigurationClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZAppleTouchScreenConfigurationClass) Class() objc.Class {
 	return vc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (vc VZAppleTouchScreenConfigurationClass) Alloc() VZAppleTouchScreenConfiguration {
 	rv := objc.SendIfResponds[VZAppleTouchScreenConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [VZAppleTouchScreenConfiguration._registryProperties]
@@ -52,6 +61,8 @@ type VZAppleTouchScreenConfiguration struct {
 	VZMultiTouchDeviceConfiguration
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // VZAppleTouchScreenConfigurationFromID constructs a [VZAppleTouchScreenConfiguration] from an objc.ID.
 func VZAppleTouchScreenConfigurationFromID(id objc.ID) VZAppleTouchScreenConfiguration {
 	return VZAppleTouchScreenConfiguration{VZMultiTouchDeviceConfiguration: VZMultiTouchDeviceConfigurationFromID(id)}
@@ -60,6 +71,8 @@ func VZAppleTouchScreenConfigurationFromID(id objc.ID) VZAppleTouchScreenConfigu
 // Ensure VZAppleTouchScreenConfiguration implements IVZAppleTouchScreenConfiguration.
 var _ IVZAppleTouchScreenConfiguration = VZAppleTouchScreenConfiguration{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [VZAppleTouchScreenConfiguration] class.
 //
 // # Methods
@@ -77,18 +90,24 @@ type IVZAppleTouchScreenConfiguration interface {
 	_setRegistryProperties(properties objectivec.IObject)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (v VZAppleTouchScreenConfiguration) Init() VZAppleTouchScreenConfiguration {
 	rv := objc.SendIfResponds[VZAppleTouchScreenConfiguration](v.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (v VZAppleTouchScreenConfiguration) Autorelease() VZAppleTouchScreenConfiguration {
 	rv := objc.SendIfResponds[VZAppleTouchScreenConfiguration](v.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewVZAppleTouchScreenConfiguration creates a new VZAppleTouchScreenConfiguration instance.
 func NewVZAppleTouchScreenConfiguration() VZAppleTouchScreenConfiguration {
 	class := getVZAppleTouchScreenConfigurationClass()
@@ -97,9 +116,11 @@ func NewVZAppleTouchScreenConfiguration() VZAppleTouchScreenConfiguration {
 }
 
 func (v VZAppleTouchScreenConfiguration) _setRegistryProperties(properties objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setRegistryProperties:"), properties)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRegistryProperties:"), properties)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetRegistryProperties is an exported wrapper for the private method _setRegistryProperties.
 func (v VZAppleTouchScreenConfiguration) SetRegistryProperties(properties objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setRegistryProperties:")) {
@@ -110,6 +131,8 @@ func (v VZAppleTouchScreenConfiguration) SetRegistryProperties(properties object
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetRegistryProperties reports whether the receiver responds to the private selector _setRegistryProperties:.
 func (v VZAppleTouchScreenConfiguration) CanSetRegistryProperties() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setRegistryProperties:"))
@@ -120,11 +143,15 @@ func (v VZAppleTouchScreenConfiguration) _registryProperties() foundation.INSDic
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanRegistryProperties reports whether the receiver responds to the private selector _registryProperties.
 func (v VZAppleTouchScreenConfiguration) CanRegistryProperties() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_registryProperties"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // RegistryProperties is an exported wrapper for the private property _registryProperties.
 func (v VZAppleTouchScreenConfiguration) RegistryProperties() (foundation.INSDictionary, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_registryProperties")) {
@@ -132,6 +159,8 @@ func (v VZAppleTouchScreenConfiguration) RegistryProperties() (foundation.INSDic
 	}
 	return v._registryProperties(), nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZAppleTouchScreenConfiguration) Set_registryProperties(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("set_registryProperties:"), value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRegistryProperties:"), value)
 }

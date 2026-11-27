@@ -68,7 +68,7 @@ func (m *Model) priv() privatecoreml.MLModel {
 	if m == nil {
 		return privatecoreml.MLModel{}
 	}
-	return privatecoreml.MLModelFromID(m.raw.ID)
+	return privatecoreml.MLModel{MLModel: m.raw}
 }
 
 func (m *Model) engine() privatecoreml.MLModel {
@@ -79,7 +79,7 @@ func (m *Model) engine() privatecoreml.MLModel {
 	if eng == nil || eng.GetID() == 0 {
 		return privatecoreml.MLModel{}
 	}
-	return privatecoreml.MLModelFromID(eng.GetID())
+	return privatecoreml.MLModel{MLModel: coreml.MLModelFromID(eng.GetID())}
 }
 
 // NewState allocates a new CoreML state handle for a stateful model.

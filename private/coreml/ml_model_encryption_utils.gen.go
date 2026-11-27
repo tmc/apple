@@ -25,30 +25,40 @@ func getMLModelEncryptionUtilsClass() MLModelEncryptionUtilsClass {
 	return _MLModelEncryptionUtilsClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLModelEncryptionUtilsClass returns the class object for MLModelEncryptionUtils.
 func GetMLModelEncryptionUtilsClass() MLModelEncryptionUtilsClass {
 	return getMLModelEncryptionUtilsClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelEncryptionUtilsClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLModelEncryptionUtilsClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLModelEncryptionUtilsClass) Alloc() MLModelEncryptionUtils {
 	rv := objc.SendIfResponds[MLModelEncryptionUtils](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLModelEncryptionUtils struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLModelEncryptionUtilsFromID constructs a [MLModelEncryptionUtils] from an objc.ID.
 func MLModelEncryptionUtilsFromID(id objc.ID) MLModelEncryptionUtils {
 	return MLModelEncryptionUtils{objectivec.Object{ID: id}}
@@ -57,23 +67,31 @@ func MLModelEncryptionUtilsFromID(id objc.ID) MLModelEncryptionUtils {
 // Ensure MLModelEncryptionUtils implements IMLModelEncryptionUtils.
 var _ IMLModelEncryptionUtils = MLModelEncryptionUtils{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLModelEncryptionUtils] class.
 type IMLModelEncryptionUtils interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLModelEncryptionUtils) Init() MLModelEncryptionUtils {
 	rv := objc.SendIfResponds[MLModelEncryptionUtils](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLModelEncryptionUtils) Autorelease() MLModelEncryptionUtils {
 	rv := objc.SendIfResponds[MLModelEncryptionUtils](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLModelEncryptionUtils creates a new MLModelEncryptionUtils instance.
 func NewMLModelEncryptionUtils() MLModelEncryptionUtils {
 	class := getMLModelEncryptionUtilsClass()
@@ -81,6 +99,7 @@ func NewMLModelEncryptionUtils() MLModelEncryptionUtils {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelEncryptionUtilsClass MLModelEncryptionUtilsClass) AddEncryptionHeaderToUnencryptedFileSaveToFileError(file objectivec.IObject, file2 objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLModelEncryptionUtilsClass.class), objc.Sel("addEncryptionHeaderToUnencryptedFile:saveToFile:error:"), file, file2, unsafe.Pointer(&errorPtr))
@@ -94,6 +113,8 @@ func (_MLModelEncryptionUtilsClass MLModelEncryptionUtilsClass) AddEncryptionHea
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelEncryptionUtilsClass MLModelEncryptionUtilsClass) EncryptFileWithKeyIvSaveToFileError(file objectivec.IObject, key objectivec.IObject, iv objectivec.IObject, file2 objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLModelEncryptionUtilsClass.class), objc.Sel("encryptFile:withKey:iv:saveToFile:error:"), file, key, iv, file2, unsafe.Pointer(&errorPtr))
@@ -107,6 +128,8 @@ func (_MLModelEncryptionUtilsClass MLModelEncryptionUtilsClass) EncryptFileWithK
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLModelEncryptionUtilsClass MLModelEncryptionUtilsClass) SinfData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLModelEncryptionUtilsClass.class), objc.Sel("sinfData"))
 	return objectivec.Object{ID: rv}

@@ -24,26 +24,35 @@ func getCoreMLMLOdieEngineClass() CoreMLMLOdieEngineClass {
 	return _CoreMLMLOdieEngineClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetCoreMLMLOdieEngineClass returns the class object for CoreML.MLOdieEngine.
 func GetCoreMLMLOdieEngineClass() CoreMLMLOdieEngineClass {
 	return getCoreMLMLOdieEngineClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type CoreMLMLOdieEngineClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (cc CoreMLMLOdieEngineClass) Class() objc.Class {
 	return cc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (cc CoreMLMLOdieEngineClass) Alloc() CoreMLMLOdieEngine {
 	rv := objc.SendIfResponds[CoreMLMLOdieEngine](objc.ID(cc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [CoreMLMLOdieEngine.NewRequestForModelInputFeaturesUsingStateOptionsError]
@@ -53,6 +62,8 @@ type CoreMLMLOdieEngine struct {
 	MLModelSwiftEngine
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CoreMLMLOdieEngineFromID constructs a [CoreMLMLOdieEngine] from an objc.ID.
 func CoreMLMLOdieEngineFromID(id objc.ID) CoreMLMLOdieEngine {
 	return CoreMLMLOdieEngine{MLModelSwiftEngine: MLModelSwiftEngineFromID(id)}
@@ -61,6 +72,8 @@ func CoreMLMLOdieEngineFromID(id objc.ID) CoreMLMLOdieEngine {
 // Ensure CoreMLMLOdieEngine implements ICoreMLMLOdieEngine.
 var _ ICoreMLMLOdieEngine = CoreMLMLOdieEngine{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [CoreMLMLOdieEngine] class.
 //
 // # Methods
@@ -78,18 +91,24 @@ type ICoreMLMLOdieEngine interface {
 	PredictionFromFeaturesUsingStateOptionsError(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (c CoreMLMLOdieEngine) Init() CoreMLMLOdieEngine {
 	rv := objc.SendIfResponds[CoreMLMLOdieEngine](c.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (c CoreMLMLOdieEngine) Autorelease() CoreMLMLOdieEngine {
 	rv := objc.SendIfResponds[CoreMLMLOdieEngine](c.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewCoreMLMLOdieEngine creates a new CoreMLMLOdieEngine instance.
 func NewCoreMLMLOdieEngine() CoreMLMLOdieEngine {
 	class := getCoreMLMLOdieEngineClass()
@@ -97,18 +116,21 @@ func NewCoreMLMLOdieEngine() CoreMLMLOdieEngine {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewCoreMLMLOdieEngineWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) CoreMLMLOdieEngine {
 	instance := getCoreMLMLOdieEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return CoreMLMLOdieEngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewCoreMLMLOdieEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) CoreMLMLOdieEngine {
 	instance := getCoreMLMLOdieEngineClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return CoreMLMLOdieEngineFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (c CoreMLMLOdieEngine) NewRequestForModelInputFeaturesUsingStateOptionsError(model objectivec.IObject, features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("newRequestForModel:inputFeatures:usingState:options:error:"), model, features, state, options, unsafe.Pointer(&errorPtr))
@@ -119,10 +141,14 @@ func (c CoreMLMLOdieEngine) NewRequestForModelInputFeaturesUsingStateOptionsErro
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (c CoreMLMLOdieEngine) NewStateWithClientBuffers(buffers objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newStateWithClientBuffers:"), buffers)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (c CoreMLMLOdieEngine) PredictionFromFeaturesUsingStateOptionsError(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("predictionFromFeatures:usingState:options:error:"), features, state, options, unsafe.Pointer(&errorPtr))

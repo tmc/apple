@@ -3,143 +3,42 @@
 package virtualization
 
 import (
-	"sync"
-	"unsafe"
-
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZPlatformConfiguration] class.
-var (
-	_VZPlatformConfigurationClass     VZPlatformConfigurationClass
-	_VZPlatformConfigurationClassOnce sync.Once
-)
-
-func getVZPlatformConfigurationClass() VZPlatformConfigurationClass {
-	_VZPlatformConfigurationClassOnce.Do(func() {
-		_VZPlatformConfigurationClass = VZPlatformConfigurationClass{class: objc.GetClass("VZPlatformConfiguration")}
-	})
-	return _VZPlatformConfigurationClass
-}
-
-// GetVZPlatformConfigurationClass returns the class object for VZPlatformConfiguration.
-func GetVZPlatformConfigurationClass() VZPlatformConfigurationClass {
-	return getVZPlatformConfigurationClass()
-}
-
-type VZPlatformConfigurationClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZPlatformConfigurationClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZPlatformConfigurationClass) Alloc() VZPlatformConfiguration {
-	rv := objc.SendIfResponds[VZPlatformConfiguration](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZPlatformConfiguration extends [publicapi.VZPlatformConfiguration] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZPlatformConfiguration{VZPlatformConfiguration: x}
+//
 // # Methods
 //
 //   - [VZPlatformConfiguration._init]
-//   - [VZPlatformConfiguration._platform]
-//   - [VZPlatformConfiguration.DebugDescription]
-//   - [VZPlatformConfiguration.Description]
 //   - [VZPlatformConfiguration.Hash]
 //   - [VZPlatformConfiguration.Superclass]
 type VZPlatformConfiguration struct {
-	objectivec.Object
+	publicapi.VZPlatformConfiguration
 }
 
-// VZPlatformConfigurationFromID constructs a [VZPlatformConfiguration] from an objc.ID.
-func VZPlatformConfigurationFromID(id objc.ID) VZPlatformConfiguration {
-	return VZPlatformConfiguration{objectivec.Object{ID: id}}
-}
-
-// Ensure VZPlatformConfiguration implements IVZPlatformConfiguration.
-var _ IVZPlatformConfiguration = VZPlatformConfiguration{}
-
-// An interface definition for the [VZPlatformConfiguration] class.
-//
-// # Methods
-//
-//   - [IVZPlatformConfiguration._init]
-//   - [IVZPlatformConfiguration._platform]
-//   - [IVZPlatformConfiguration.DebugDescription]
-//   - [IVZPlatformConfiguration.Description]
-//   - [IVZPlatformConfiguration.Hash]
-//   - [IVZPlatformConfiguration.Superclass]
-type IVZPlatformConfiguration interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_init() objectivec.IObject
-	_platform() unsafe.Pointer
-	DebugDescription() string
-	Description() string
-	Hash() uint64
-	Superclass() objc.Class
-}
-
-// Init initializes the instance.
-func (v VZPlatformConfiguration) Init() VZPlatformConfiguration {
-	rv := objc.SendIfResponds[VZPlatformConfiguration](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZPlatformConfiguration) Autorelease() VZPlatformConfiguration {
-	rv := objc.SendIfResponds[VZPlatformConfiguration](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZPlatformConfiguration creates a new VZPlatformConfiguration instance.
-func NewVZPlatformConfiguration() VZPlatformConfiguration {
-	class := getVZPlatformConfigurationClass()
-	rv := objc.SendIfResponds[VZPlatformConfiguration](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZPlatformConfiguration = VZPlatformConfiguration{}
 
 func (v VZPlatformConfiguration) _init() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_init"))
 	return objectivec.Object{ID: rv}
 }
 
-func (v VZPlatformConfiguration) _platform() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_platform"))
-	return rv
-}
-
-// CanPlatform reports whether the receiver responds to the private selector _platform.
-func (v VZPlatformConfiguration) CanPlatform() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_platform"))
-}
-
-// Platform is an exported wrapper for the private property _platform.
-func (v VZPlatformConfiguration) Platform() (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_platform")) {
-		return nil, &objc.UnrecognizedSelectorError{Selector: "_platform"}
-	}
-	return v._platform(), nil
-}
-func (v VZPlatformConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VZPlatformConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZPlatformConfiguration) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (v VZPlatformConfiguration) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](v.ID, objc.Sel("superclass"))
 	return rv

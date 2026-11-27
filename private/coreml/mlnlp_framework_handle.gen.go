@@ -24,48 +24,37 @@ func getMLNLPFrameworkHandleClass() MLNLPFrameworkHandleClass {
 	return _MLNLPFrameworkHandleClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLNLPFrameworkHandleClass returns the class object for _MLNLPFrameworkHandle.
 func GetMLNLPFrameworkHandleClass() MLNLPFrameworkHandleClass {
 	return getMLNLPFrameworkHandleClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLNLPFrameworkHandleClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLNLPFrameworkHandleClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLNLPFrameworkHandleClass) Alloc() MLNLPFrameworkHandle {
 	rv := objc.SendIfResponds[MLNLPFrameworkHandle](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
-//   - [MLNLPFrameworkHandle.NLPClassifierModelCopyPredictedLabelForTextImpl]
-//   - [MLNLPFrameworkHandle.NLPClassifierModelCreateWithDataImpl]
-//   - [MLNLPFrameworkHandle.NLPClassifierModelGetCurrentRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPClassifierModelGetRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPClassifierModelIsRevisionSupportedImpl]
-//   - [MLNLPFrameworkHandle.NLPEmbeddingModelCopyVectorForStringImpl]
-//   - [MLNLPFrameworkHandle.NLPEmbeddingModelCreateWithDataImpl]
-//   - [MLNLPFrameworkHandle.NLPEmbeddingModelGetCurrentRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPEmbeddingModelGetRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPEmbeddingModelIsRevisionSupportedImpl]
-//   - [MLNLPFrameworkHandle.NLPGazetteerModelCopyLabelForStringImpl]
-//   - [MLNLPFrameworkHandle.NLPGazetteerModelCreateWithDataImpl]
-//   - [MLNLPFrameworkHandle.NLPGazetteerModelGetCurrentRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPGazetteerModelGetRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPGazetteerModelIsRevisionSupportedImpl]
-//   - [MLNLPFrameworkHandle.NLPSequenceModelCopyPredictedTokensAndLabelsForTextImpl]
-//   - [MLNLPFrameworkHandle.NLPSequenceModelCreateWithDataImpl]
-//   - [MLNLPFrameworkHandle.NLPSequenceModelGetCurrentRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPSequenceModelGetRevisionImpl]
-//   - [MLNLPFrameworkHandle.NLPSequenceModelIsRevisionSupportedImpl]
 //   - [MLNLPFrameworkHandle.InitializeEmbeddingModelWithDataError]
 //   - [MLNLPFrameworkHandle.InitializeGazetteerModelWithDataError]
 //   - [MLNLPFrameworkHandle.InitializeSentenceClassifierModelWithDataError]
@@ -79,6 +68,8 @@ type MLNLPFrameworkHandle struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLNLPFrameworkHandleFromID constructs a [MLNLPFrameworkHandle] from an objc.ID.
 func MLNLPFrameworkHandleFromID(id objc.ID) MLNLPFrameworkHandle {
 	return MLNLPFrameworkHandle{objectivec.Object{ID: id}}
@@ -87,30 +78,12 @@ func MLNLPFrameworkHandleFromID(id objc.ID) MLNLPFrameworkHandle {
 // Ensure MLNLPFrameworkHandle implements IMLNLPFrameworkHandle.
 var _ IMLNLPFrameworkHandle = MLNLPFrameworkHandle{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLNLPFrameworkHandle] class.
 //
 // # Methods
 //
-//   - [IMLNLPFrameworkHandle.NLPClassifierModelCopyPredictedLabelForTextImpl]
-//   - [IMLNLPFrameworkHandle.NLPClassifierModelCreateWithDataImpl]
-//   - [IMLNLPFrameworkHandle.NLPClassifierModelGetCurrentRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPClassifierModelGetRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPClassifierModelIsRevisionSupportedImpl]
-//   - [IMLNLPFrameworkHandle.NLPEmbeddingModelCopyVectorForStringImpl]
-//   - [IMLNLPFrameworkHandle.NLPEmbeddingModelCreateWithDataImpl]
-//   - [IMLNLPFrameworkHandle.NLPEmbeddingModelGetCurrentRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPEmbeddingModelGetRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPEmbeddingModelIsRevisionSupportedImpl]
-//   - [IMLNLPFrameworkHandle.NLPGazetteerModelCopyLabelForStringImpl]
-//   - [IMLNLPFrameworkHandle.NLPGazetteerModelCreateWithDataImpl]
-//   - [IMLNLPFrameworkHandle.NLPGazetteerModelGetCurrentRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPGazetteerModelGetRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPGazetteerModelIsRevisionSupportedImpl]
-//   - [IMLNLPFrameworkHandle.NLPSequenceModelCopyPredictedTokensAndLabelsForTextImpl]
-//   - [IMLNLPFrameworkHandle.NLPSequenceModelCreateWithDataImpl]
-//   - [IMLNLPFrameworkHandle.NLPSequenceModelGetCurrentRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPSequenceModelGetRevisionImpl]
-//   - [IMLNLPFrameworkHandle.NLPSequenceModelIsRevisionSupportedImpl]
 //   - [IMLNLPFrameworkHandle.InitializeEmbeddingModelWithDataError]
 //   - [IMLNLPFrameworkHandle.InitializeGazetteerModelWithDataError]
 //   - [IMLNLPFrameworkHandle.InitializeSentenceClassifierModelWithDataError]
@@ -125,26 +98,6 @@ type IMLNLPFrameworkHandle interface {
 
 	// Topic: Methods
 
-	NLPClassifierModelCopyPredictedLabelForTextImpl() VoidHandler
-	NLPClassifierModelCreateWithDataImpl() VoidHandler
-	NLPClassifierModelGetCurrentRevisionImpl() VoidHandler
-	NLPClassifierModelGetRevisionImpl() VoidHandler
-	NLPClassifierModelIsRevisionSupportedImpl() VoidHandler
-	NLPEmbeddingModelCopyVectorForStringImpl() VoidHandler
-	NLPEmbeddingModelCreateWithDataImpl() VoidHandler
-	NLPEmbeddingModelGetCurrentRevisionImpl() VoidHandler
-	NLPEmbeddingModelGetRevisionImpl() VoidHandler
-	NLPEmbeddingModelIsRevisionSupportedImpl() VoidHandler
-	NLPGazetteerModelCopyLabelForStringImpl() VoidHandler
-	NLPGazetteerModelCreateWithDataImpl() VoidHandler
-	NLPGazetteerModelGetCurrentRevisionImpl() VoidHandler
-	NLPGazetteerModelGetRevisionImpl() VoidHandler
-	NLPGazetteerModelIsRevisionSupportedImpl() VoidHandler
-	NLPSequenceModelCopyPredictedTokensAndLabelsForTextImpl() VoidHandler
-	NLPSequenceModelCreateWithDataImpl() VoidHandler
-	NLPSequenceModelGetCurrentRevisionImpl() VoidHandler
-	NLPSequenceModelGetRevisionImpl() VoidHandler
-	NLPSequenceModelIsRevisionSupportedImpl() VoidHandler
 	InitializeEmbeddingModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error)
 	InitializeGazetteerModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error)
 	InitializeSentenceClassifierModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error)
@@ -156,18 +109,24 @@ type IMLNLPFrameworkHandle interface {
 	IsValid() bool
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLNLPFrameworkHandle) Init() MLNLPFrameworkHandle {
 	rv := objc.SendIfResponds[MLNLPFrameworkHandle](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLNLPFrameworkHandle) Autorelease() MLNLPFrameworkHandle {
 	rv := objc.SendIfResponds[MLNLPFrameworkHandle](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLNLPFrameworkHandle creates a new MLNLPFrameworkHandle instance.
 func NewMLNLPFrameworkHandle() MLNLPFrameworkHandle {
 	class := getMLNLPFrameworkHandleClass()
@@ -175,6 +134,7 @@ func NewMLNLPFrameworkHandle() MLNLPFrameworkHandle {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) InitializeEmbeddingModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeEmbeddingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -185,6 +145,8 @@ func (m MLNLPFrameworkHandle) InitializeEmbeddingModelWithDataError(data objecti
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) InitializeGazetteerModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeGazetteerModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -195,6 +157,8 @@ func (m MLNLPFrameworkHandle) InitializeGazetteerModelWithDataError(data objecti
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) InitializeSentenceClassifierModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeSentenceClassifierModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -205,6 +169,8 @@ func (m MLNLPFrameworkHandle) InitializeSentenceClassifierModelWithDataError(dat
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) InitializeWordTaggingModelWithDataError(data objectivec.IObject) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[unsafe.Pointer](m.ID, objc.Sel("initializeWordTaggingModelWithData:error:"), data, unsafe.Pointer(&errorPtr))
@@ -215,6 +181,8 @@ func (m MLNLPFrameworkHandle) InitializeWordTaggingModelWithDataError(data objec
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) PredictLabelForWordStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictLabelForWordString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
@@ -225,6 +193,8 @@ func (m MLNLPFrameworkHandle) PredictLabelForWordStringInputStringError(string_ 
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) PredictLabelsForSentenceStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictLabelsForSentenceString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
@@ -235,6 +205,8 @@ func (m MLNLPFrameworkHandle) PredictLabelsForSentenceStringInputStringError(str
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) PredictTokensLabelsLocationsLengthsForStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictTokensLabelsLocationsLengthsForString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
@@ -245,6 +217,8 @@ func (m MLNLPFrameworkHandle) PredictTokensLabelsLocationsLengthsForStringInputS
 	return objectivec.Object{ID: rv}, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) PredictVectorForStringInputStringError(string_ unsafe.Pointer, string_2 objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("predictVectorForString:inputString:error:"), string_, string_2, unsafe.Pointer(&errorPtr))
@@ -256,111 +230,13 @@ func (m MLNLPFrameworkHandle) PredictVectorForStringInputStringError(string_ uns
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLNLPFrameworkHandleClass MLNLPFrameworkHandleClass) SharedHandle() MLNLPFrameworkHandle {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNLPFrameworkHandleClass.class), objc.Sel("sharedHandle"))
 	return MLNLPFrameworkHandleFromID(rv)
 }
 
-func (m MLNLPFrameworkHandle) NLPClassifierModelCopyPredictedLabelForTextImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPClassifierModelCopyPredictedLabelForTextImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPClassifierModelCreateWithDataImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPClassifierModelCreateWithDataImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPClassifierModelGetCurrentRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPClassifierModelGetCurrentRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPClassifierModelGetRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPClassifierModelGetRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPClassifierModelIsRevisionSupportedImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPClassifierModelIsRevisionSupportedImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPEmbeddingModelCopyVectorForStringImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPEmbeddingModelCopyVectorForStringImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPEmbeddingModelCreateWithDataImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPEmbeddingModelCreateWithDataImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPEmbeddingModelGetCurrentRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPEmbeddingModelGetCurrentRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPEmbeddingModelGetRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPEmbeddingModelGetRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPEmbeddingModelIsRevisionSupportedImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPEmbeddingModelIsRevisionSupportedImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPGazetteerModelCopyLabelForStringImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPGazetteerModelCopyLabelForStringImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPGazetteerModelCreateWithDataImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPGazetteerModelCreateWithDataImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPGazetteerModelGetCurrentRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPGazetteerModelGetCurrentRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPGazetteerModelGetRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPGazetteerModelGetRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPGazetteerModelIsRevisionSupportedImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPGazetteerModelIsRevisionSupportedImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPSequenceModelCopyPredictedTokensAndLabelsForTextImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPSequenceModelCopyPredictedTokensAndLabelsForTextImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPSequenceModelCreateWithDataImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPSequenceModelCreateWithDataImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPSequenceModelGetCurrentRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPSequenceModelGetCurrentRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPSequenceModelGetRevisionImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPSequenceModelGetRevisionImpl"))
-	_ = rv
-	return nil
-}
-func (m MLNLPFrameworkHandle) NLPSequenceModelIsRevisionSupportedImpl() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("NLPSequenceModelIsRevisionSupportedImpl"))
-	_ = rv
-	return nil
-}
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLNLPFrameworkHandle) IsValid() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isValid"))
 	return rv

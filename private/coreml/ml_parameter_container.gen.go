@@ -25,26 +25,35 @@ func getMLParameterContainerClass() MLParameterContainerClass {
 	return _MLParameterContainerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLParameterContainerClass returns the class object for MLParameterContainer.
 func GetMLParameterContainerClass() MLParameterContainerClass {
 	return getMLParameterContainerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLParameterContainerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLParameterContainerClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLParameterContainerClass) Alloc() MLParameterContainer {
 	rv := objc.SendIfResponds[MLParameterContainer](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [MLParameterContainer.CurrentParameterValues]
@@ -61,6 +70,8 @@ type MLParameterContainer struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLParameterContainerFromID constructs a [MLParameterContainer] from an objc.ID.
 func MLParameterContainerFromID(id objc.ID) MLParameterContainer {
 	return MLParameterContainer{objectivec.Object{ID: id}}
@@ -69,6 +80,8 @@ func MLParameterContainerFromID(id objc.ID) MLParameterContainer {
 // Ensure MLParameterContainer implements IMLParameterContainer.
 var _ IMLParameterContainer = MLParameterContainer{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLParameterContainer] class.
 //
 // # Methods
@@ -100,18 +113,24 @@ type IMLParameterContainer interface {
 	InitWithCoder(coder foundation.INSCoder) MLParameterContainer
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLParameterContainer) Init() MLParameterContainer {
 	rv := objc.SendIfResponds[MLParameterContainer](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLParameterContainer) Autorelease() MLParameterContainer {
 	rv := objc.SendIfResponds[MLParameterContainer](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLParameterContainer creates a new MLParameterContainer instance.
 func NewMLParameterContainer() MLParameterContainer {
 	class := getMLParameterContainerClass()
@@ -119,15 +138,19 @@ func NewMLParameterContainer() MLParameterContainer {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func NewMLParameterContainerWithCoder(coder objectivec.IObject) MLParameterContainer {
 	instance := getMLParameterContainerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLParameterContainerFromID(rv)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) SetCurrentValueForKeyError(value objectivec.IObject, key objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setCurrentValue:forKey:error:"), value, key, unsafe.Pointer(&errorPtr))
@@ -141,42 +164,60 @@ func (m MLParameterContainer) SetCurrentValueForKeyError(value objectivec.IObjec
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) ValidateParameterValueGivenConstraint(value objectivec.IObject, constraint objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("validateParameterValue:givenConstraint:"), value, constraint)
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) InitWithCoder(coder foundation.INSCoder) MLParameterContainer {
 	rv := objc.SendIfResponds[MLParameterContainer](m.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterContainerClass MLParameterContainerClass) ParameterContainerForDescriptions(for_ objectivec.IObject, descriptions objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLParameterContainerClass.class), objc.Sel("parameterContainerFor:descriptions:"), for_, descriptions)
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLParameterContainerClass MLParameterContainerClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_MLParameterContainerClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) CurrentParameterValues() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("currentParameterValues"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) SetCurrentParameterValues(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCurrentParameterValues:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) ParameterDescriptions() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("parameterDescriptions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) SetParameterDescriptions(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setParameterDescriptions:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) ParameterKeys() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("parameterKeys"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (m MLParameterContainer) SetParameterKeys(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setParameterKeys:"), value)
 }

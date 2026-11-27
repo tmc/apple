@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -25,30 +26,35 @@ func getAVSpeechUtteranceClass() AVSpeechUtteranceClass {
 	return _AVSpeechUtteranceClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVSpeechUtteranceClass returns the class object for AVSpeechUtterance.
 func GetAVSpeechUtteranceClass() AVSpeechUtteranceClass {
 	return getAVSpeechUtteranceClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVSpeechUtteranceClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVSpeechUtteranceClass) Class() objc.Class {
 	return ac.class
 }
 
-// Alloc allocates memory for a new instance of the class.
-func (ac AVSpeechUtteranceClass) Alloc() AVSpeechUtterance {
-	rv := objc.SendIfResponds[AVSpeechUtterance](objc.ID(ac.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// AVSpeechUtterance extends [publicapi.AVSpeechUtterance] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVSpeechUtterance{AVSpeechUtterance: x}
+//
 // # Methods
 //
-//   - [AVSpeechUtterance.Action]
-//   - [AVSpeechUtterance.SetAction]
 //   - [AVSpeechUtterance.AudioBufferCallback]
 //   - [AVSpeechUtterance.MarkerCallback]
 //   - [AVSpeechUtterance.PrefersAssistiveTechnologyExceptions]
@@ -61,98 +67,35 @@ func (ac AVSpeechUtteranceClass) Alloc() AVSpeechUtterance {
 //   - [AVSpeechUtterance.SetVoiceSelection]
 //   - [AVSpeechUtterance.SsmlRepresentation]
 //   - [AVSpeechUtterance.VoiceSelection]
-//   - [AVSpeechUtterance.AttributedSpeechString]
+//   - [AVSpeechUtterance.Action]
+//   - [AVSpeechUtterance.SetAction]
 //   - [AVSpeechUtterance.SetAttributedSpeechString]
-//   - [AVSpeechUtterance.SpeechString]
 //   - [AVSpeechUtterance.SetSpeechString]
+//   - [AVSpeechUtterance.SetAudioBufferCallbackSync]
+//   - [AVSpeechUtterance.SetMarkerCallbackSync]
 type AVSpeechUtterance struct {
-	objectivec.Object
+	publicapi.AVSpeechUtterance
 }
 
-// AVSpeechUtteranceFromID constructs a [AVSpeechUtterance] from an objc.ID.
-func AVSpeechUtteranceFromID(id objc.ID) AVSpeechUtterance {
-	return AVSpeechUtterance{objectivec.Object{ID: id}}
-}
+var _ publicapi.IAVSpeechUtterance = AVSpeechUtterance{}
 
-// Ensure AVSpeechUtterance implements IAVSpeechUtterance.
-var _ IAVSpeechUtterance = AVSpeechUtterance{}
-
-// An interface definition for the [AVSpeechUtterance] class.
-//
-// # Methods
-//
-//   - [IAVSpeechUtterance.Action]
-//   - [IAVSpeechUtterance.SetAction]
-//   - [IAVSpeechUtterance.AudioBufferCallback]
-//   - [IAVSpeechUtterance.MarkerCallback]
-//   - [IAVSpeechUtterance.PrefersAssistiveTechnologyExceptions]
-//   - [IAVSpeechUtterance.ProcessEmoticons]
-//   - [IAVSpeechUtterance.SetAudioBufferCallback]
-//   - [IAVSpeechUtterance.SetMarkerCallback]
-//   - [IAVSpeechUtterance.SetPrefersAssistiveTechnologyExceptions]
-//   - [IAVSpeechUtterance.SetProcessEmoticons]
-//   - [IAVSpeechUtterance.SetSsmlRepresentation]
-//   - [IAVSpeechUtterance.SetVoiceSelection]
-//   - [IAVSpeechUtterance.SsmlRepresentation]
-//   - [IAVSpeechUtterance.VoiceSelection]
-//   - [IAVSpeechUtterance.AttributedSpeechString]
-//   - [IAVSpeechUtterance.SetAttributedSpeechString]
-//   - [IAVSpeechUtterance.SpeechString]
-//   - [IAVSpeechUtterance.SetSpeechString]
-type IAVSpeechUtterance interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	Action() texttospeech.TTSSpeechAction
-	SetAction(value texttospeech.TTSSpeechAction)
-	AudioBufferCallback()
-	MarkerCallback()
-	PrefersAssistiveTechnologyExceptions() objectivec.IObject
-	ProcessEmoticons() bool
-	SetAudioBufferCallback(callback VoidHandler)
-	SetMarkerCallback(callback VoidHandler)
-	SetPrefersAssistiveTechnologyExceptions(exceptions objectivec.IObject)
-	SetProcessEmoticons(emoticons bool)
-	SetSsmlRepresentation(representation objectivec.IObject)
-	SetVoiceSelection(selection objectivec.IObject)
-	SsmlRepresentation() objectivec.IObject
-	VoiceSelection() objectivec.IObject
-	AttributedSpeechString() foundation.NSAttributedString
-	SetAttributedSpeechString(value foundation.NSAttributedString)
-	SpeechString() string
-	SetSpeechString(value string)
-}
-
-// Init initializes the instance.
-func (a AVSpeechUtterance) Init() AVSpeechUtterance {
-	rv := objc.SendIfResponds[AVSpeechUtterance](a.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (a AVSpeechUtterance) Autorelease() AVSpeechUtterance {
-	rv := objc.SendIfResponds[AVSpeechUtterance](a.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewAVSpeechUtterance creates a new AVSpeechUtterance instance.
-func NewAVSpeechUtterance() AVSpeechUtterance {
-	class := getAVSpeechUtteranceClass()
-	rv := objc.SendIfResponds[AVSpeechUtterance](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) AudioBufferCallback() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("audioBufferCallback"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("audioBufferCallback"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) MarkerCallback() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("markerCallback"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("markerCallback"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) PrefersAssistiveTechnologyExceptions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("prefersAssistiveTechnologyExceptions"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) ProcessEmoticons() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("processEmoticons"))
 	return rv
@@ -160,68 +103,88 @@ func (a AVSpeechUtterance) ProcessEmoticons() bool {
 
 var _avspeechutterance_setaudiobuffercallback_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetAudioBufferCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAudioBufferCallback:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAudioBufferCallback:"), _block0)
 }
 
 var _avspeechutterance_setmarkercallback_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetMarkerCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setMarkerCallback:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMarkerCallback:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetPrefersAssistiveTechnologyExceptions(exceptions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPrefersAssistiveTechnologyExceptions:"), exceptions)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPrefersAssistiveTechnologyExceptions:"), exceptions)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetProcessEmoticons(emoticons bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setProcessEmoticons:"), emoticons)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setProcessEmoticons:"), emoticons)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetSsmlRepresentation(representation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSsmlRepresentation:"), representation)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSsmlRepresentation:"), representation)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetVoiceSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setVoiceSelection:"), selection)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoiceSelection:"), selection)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SsmlRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("ssmlRepresentation"))
 	return objectivec.Object{ID: rv}
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) VoiceSelection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voiceSelection"))
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVSpeechUtteranceClass AVSpeechUtteranceClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVSpeechUtteranceClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVSpeechUtteranceClass AVSpeechUtteranceClass) TransformUtteranceBasedOnSSMLIfDetected(detected objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechUtteranceClass.class), objc.Sel("transformUtteranceBasedOnSSMLIfDetected:"), detected)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechUtteranceClass.class), objc.Sel("transformUtteranceBasedOnSSMLIfDetected:"), detected)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) Action() texttospeech.TTSSpeechAction {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("action"))
 	return texttospeech.TTSSpeechActionFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetAction(value texttospeech.TTSSpeechAction) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAction:"), value)
 }
-func (a AVSpeechUtterance) AttributedSpeechString() foundation.NSAttributedString {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("attributedSpeechString"))
-	return foundation.NSAttributedStringFromID(objc.ID(rv))
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetAttributedSpeechString(value foundation.NSAttributedString) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAttributedSpeechString:"), value)
 }
-func (a AVSpeechUtterance) SpeechString() string {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speechString"))
-	return foundation.NSStringFromID(rv).String()
-}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVSpeechUtterance) SetSpeechString(value string) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSpeechString:"), objc.String(value))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetAudioBufferCallbackSync is a synchronous wrapper around [AVSpeechUtterance.SetAudioBufferCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVSpeechUtterance) SetAudioBufferCallbackSync(ctx context.Context) error {
@@ -237,6 +200,8 @@ func (a AVSpeechUtterance) SetAudioBufferCallbackSync(ctx context.Context) error
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetMarkerCallbackSync is a synchronous wrapper around [AVSpeechUtterance.SetMarkerCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVSpeechUtterance) SetMarkerCallbackSync(ctx context.Context) error {

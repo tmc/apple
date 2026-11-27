@@ -21,71 +21,23 @@ func getVZNetworkBlockDeviceStorageDeviceAttachmentClass() VZNetworkBlockDeviceS
 	return _VZNetworkBlockDeviceStorageDeviceAttachmentClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetVZNetworkBlockDeviceStorageDeviceAttachmentClass returns the class object for VZNetworkBlockDeviceStorageDeviceAttachment.
 func GetVZNetworkBlockDeviceStorageDeviceAttachmentClass() VZNetworkBlockDeviceStorageDeviceAttachmentClass {
 	return getVZNetworkBlockDeviceStorageDeviceAttachmentClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type VZNetworkBlockDeviceStorageDeviceAttachmentClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (vc VZNetworkBlockDeviceStorageDeviceAttachmentClass) Class() objc.Class {
 	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZNetworkBlockDeviceStorageDeviceAttachmentClass) Alloc() VZNetworkBlockDeviceStorageDeviceAttachment {
-	rv := objc.SendIfResponds[VZNetworkBlockDeviceStorageDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
-// # Methods
-//
-//   - [VZNetworkBlockDeviceStorageDeviceAttachment.ForcedReadOnly]
-type VZNetworkBlockDeviceStorageDeviceAttachment struct {
-	VZStorageDeviceAttachment
-}
-
-// VZNetworkBlockDeviceStorageDeviceAttachmentFromID constructs a [VZNetworkBlockDeviceStorageDeviceAttachment] from an objc.ID.
-func VZNetworkBlockDeviceStorageDeviceAttachmentFromID(id objc.ID) VZNetworkBlockDeviceStorageDeviceAttachment {
-	return VZNetworkBlockDeviceStorageDeviceAttachment{VZStorageDeviceAttachment: VZStorageDeviceAttachmentFromID(id)}
-}
-
-// Ensure VZNetworkBlockDeviceStorageDeviceAttachment implements IVZNetworkBlockDeviceStorageDeviceAttachment.
-var _ IVZNetworkBlockDeviceStorageDeviceAttachment = VZNetworkBlockDeviceStorageDeviceAttachment{}
-
-// An interface definition for the [VZNetworkBlockDeviceStorageDeviceAttachment] class.
-//
-// # Methods
-//
-//   - [IVZNetworkBlockDeviceStorageDeviceAttachment.ForcedReadOnly]
-type IVZNetworkBlockDeviceStorageDeviceAttachment interface {
-	IVZStorageDeviceAttachment
-
-	// Topic: Methods
-
-	ForcedReadOnly() bool
-}
-
-// Init initializes the instance.
-func (v VZNetworkBlockDeviceStorageDeviceAttachment) Init() VZNetworkBlockDeviceStorageDeviceAttachment {
-	rv := objc.SendIfResponds[VZNetworkBlockDeviceStorageDeviceAttachment](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZNetworkBlockDeviceStorageDeviceAttachment) Autorelease() VZNetworkBlockDeviceStorageDeviceAttachment {
-	rv := objc.SendIfResponds[VZNetworkBlockDeviceStorageDeviceAttachment](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZNetworkBlockDeviceStorageDeviceAttachment creates a new VZNetworkBlockDeviceStorageDeviceAttachment instance.
-func NewVZNetworkBlockDeviceStorageDeviceAttachment() VZNetworkBlockDeviceStorageDeviceAttachment {
-	class := getVZNetworkBlockDeviceStorageDeviceAttachmentClass()
-	rv := objc.SendIfResponds[VZNetworkBlockDeviceStorageDeviceAttachment](objc.ID(class.class), objc.Sel("new"))
-	return rv
 }
 
 func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStorageDeviceAttachmentClass) _defaultReadOnly() bool {
@@ -93,6 +45,8 @@ func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStor
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DefaultReadOnly is an exported wrapper for the private method _defaultReadOnly.
 func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStorageDeviceAttachmentClass) DefaultReadOnly() (bool, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZNetworkBlockDeviceStorageDeviceAttachmentClass.class), objc.Sel("_defaultReadOnly")) {
@@ -102,6 +56,8 @@ func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStor
 	return _VZNetworkBlockDeviceStorageDeviceAttachmentClass._defaultReadOnly(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDefaultReadOnly reports whether the receiver responds to the private selector _defaultReadOnly.
 func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStorageDeviceAttachmentClass) CanDefaultReadOnly() bool {
 	return objc.RespondsToSelector(objc.ID(_VZNetworkBlockDeviceStorageDeviceAttachmentClass.class), objc.Sel("_defaultReadOnly"))
@@ -111,6 +67,8 @@ func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStor
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DefaultSynchronizationMode is an exported wrapper for the private method _defaultSynchronizationMode.
 func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStorageDeviceAttachmentClass) DefaultSynchronizationMode() (int64, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZNetworkBlockDeviceStorageDeviceAttachmentClass.class), objc.Sel("_defaultSynchronizationMode")) {
@@ -120,6 +78,8 @@ func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStor
 	return _VZNetworkBlockDeviceStorageDeviceAttachmentClass._defaultSynchronizationMode(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDefaultSynchronizationMode reports whether the receiver responds to the private selector _defaultSynchronizationMode.
 func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStorageDeviceAttachmentClass) CanDefaultSynchronizationMode() bool {
 	return objc.RespondsToSelector(objc.ID(_VZNetworkBlockDeviceStorageDeviceAttachmentClass.class), objc.Sel("_defaultSynchronizationMode"))
@@ -129,6 +89,8 @@ func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStor
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // DefaultTimeout is an exported wrapper for the private method _defaultTimeout.
 func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStorageDeviceAttachmentClass) DefaultTimeout() (float64, error) {
 	if !objc.RespondsToSelector(objc.ID(_VZNetworkBlockDeviceStorageDeviceAttachmentClass.class), objc.Sel("_defaultTimeout")) {
@@ -138,12 +100,9 @@ func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStor
 	return _VZNetworkBlockDeviceStorageDeviceAttachmentClass._defaultTimeout(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanDefaultTimeout reports whether the receiver responds to the private selector _defaultTimeout.
 func (_VZNetworkBlockDeviceStorageDeviceAttachmentClass VZNetworkBlockDeviceStorageDeviceAttachmentClass) CanDefaultTimeout() bool {
 	return objc.RespondsToSelector(objc.ID(_VZNetworkBlockDeviceStorageDeviceAttachmentClass.class), objc.Sel("_defaultTimeout"))
-}
-
-func (v VZNetworkBlockDeviceStorageDeviceAttachment) ForcedReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("forcedReadOnly"))
-	return rv
 }

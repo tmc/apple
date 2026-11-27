@@ -25,30 +25,40 @@ func getMLSaverClass() MLSaverClass {
 	return _MLSaverClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetMLSaverClass returns the class object for MLSaver.
 func GetMLSaverClass() MLSaverClass {
 	return getMLSaverClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSaverClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (mc MLSaverClass) Class() objc.Class {
 	return mc.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (mc MLSaverClass) Alloc() MLSaver {
 	rv := objc.SendIfResponds[MLSaver](objc.ID(mc.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type MLSaver struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLSaverFromID constructs a [MLSaver] from an objc.ID.
 func MLSaverFromID(id objc.ID) MLSaver {
 	return MLSaver{objectivec.Object{ID: id}}
@@ -57,23 +67,31 @@ func MLSaverFromID(id objc.ID) MLSaver {
 // Ensure MLSaver implements IMLSaver.
 var _ IMLSaver = MLSaver{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [MLSaver] class.
 type IMLSaver interface {
 	objectivec.IObject
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (m MLSaver) Init() MLSaver {
 	rv := objc.SendIfResponds[MLSaver](m.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (m MLSaver) Autorelease() MLSaver {
 	rv := objc.SendIfResponds[MLSaver](m.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewMLSaver creates a new MLSaver instance.
 func NewMLSaver() MLSaver {
 	class := getMLSaverClass()
@@ -81,6 +99,7 @@ func NewMLSaver() MLSaver {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLSaverClass MLSaverClass) CopyModelAtURLToURLError(url foundation.NSURL, url2 foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("copyModelAtURL:toURL:error:"), url, url2, unsafe.Pointer(&errorPtr))
@@ -94,6 +113,8 @@ func (_MLSaverClass MLSaverClass) CopyModelAtURLToURLError(url foundation.NSURL,
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelCompilerOptionsError(archive unsafe.Pointer, model objectivec.IObject, options objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToArchive:model:compilerOptions:error:"), archive, model, options, unsafe.Pointer(&errorPtr))
@@ -107,6 +128,8 @@ func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelCompilerOptionsError(ar
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelError(archive unsafe.Pointer, model objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToArchive:model:error:"), archive, model, unsafe.Pointer(&errorPtr))
@@ -120,6 +143,8 @@ func (_MLSaverClass MLSaverClass) SaveModelToArchiveModelError(archive unsafe.Po
 	return rv, nil
 
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_MLSaverClass MLSaverClass) SaveModelToAssetAtURLModelError(url foundation.NSURL, model objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_MLSaverClass.class), objc.Sel("saveModelToAssetAtURL:model:error:"), url, model, unsafe.Pointer(&errorPtr))

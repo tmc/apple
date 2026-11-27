@@ -3,99 +3,35 @@
 package virtualization
 
 import (
-	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZDiskBlockDeviceStorageDeviceAttachment] class.
-var (
-	_VZDiskBlockDeviceStorageDeviceAttachmentClass     VZDiskBlockDeviceStorageDeviceAttachmentClass
-	_VZDiskBlockDeviceStorageDeviceAttachmentClassOnce sync.Once
-)
-
-func getVZDiskBlockDeviceStorageDeviceAttachmentClass() VZDiskBlockDeviceStorageDeviceAttachmentClass {
-	_VZDiskBlockDeviceStorageDeviceAttachmentClassOnce.Do(func() {
-		_VZDiskBlockDeviceStorageDeviceAttachmentClass = VZDiskBlockDeviceStorageDeviceAttachmentClass{class: objc.GetClass("VZDiskBlockDeviceStorageDeviceAttachment")}
-	})
-	return _VZDiskBlockDeviceStorageDeviceAttachmentClass
-}
-
-// GetVZDiskBlockDeviceStorageDeviceAttachmentClass returns the class object for VZDiskBlockDeviceStorageDeviceAttachment.
-func GetVZDiskBlockDeviceStorageDeviceAttachmentClass() VZDiskBlockDeviceStorageDeviceAttachmentClass {
-	return getVZDiskBlockDeviceStorageDeviceAttachmentClass()
-}
-
-type VZDiskBlockDeviceStorageDeviceAttachmentClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZDiskBlockDeviceStorageDeviceAttachmentClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZDiskBlockDeviceStorageDeviceAttachmentClass) Alloc() VZDiskBlockDeviceStorageDeviceAttachment {
-	rv := objc.SendIfResponds[VZDiskBlockDeviceStorageDeviceAttachment](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZDiskBlockDeviceStorageDeviceAttachment extends [publicapi.VZDiskBlockDeviceStorageDeviceAttachment] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZDiskBlockDeviceStorageDeviceAttachment{VZDiskBlockDeviceStorageDeviceAttachment: x}
+//
 // # Methods
 //
 //   - [VZDiskBlockDeviceStorageDeviceAttachment._initWithURLReadOnlySynchronizationModeError]
+//   - [VZDiskBlockDeviceStorageDeviceAttachment.InitWithURLReadOnlySynchronizationModeError]
+//   - [VZDiskBlockDeviceStorageDeviceAttachment.CanInitWithURLReadOnlySynchronizationModeError]
 //   - [VZDiskBlockDeviceStorageDeviceAttachment._url]
-//   - [VZDiskBlockDeviceStorageDeviceAttachment.ReadOnly]
+//   - [VZDiskBlockDeviceStorageDeviceAttachment.CanUrl]
+//   - [VZDiskBlockDeviceStorageDeviceAttachment.Url]
 type VZDiskBlockDeviceStorageDeviceAttachment struct {
-	VZStorageDeviceAttachment
+	publicapi.VZDiskBlockDeviceStorageDeviceAttachment
 }
 
-// VZDiskBlockDeviceStorageDeviceAttachmentFromID constructs a [VZDiskBlockDeviceStorageDeviceAttachment] from an objc.ID.
-func VZDiskBlockDeviceStorageDeviceAttachmentFromID(id objc.ID) VZDiskBlockDeviceStorageDeviceAttachment {
-	return VZDiskBlockDeviceStorageDeviceAttachment{VZStorageDeviceAttachment: VZStorageDeviceAttachmentFromID(id)}
-}
-
-// Ensure VZDiskBlockDeviceStorageDeviceAttachment implements IVZDiskBlockDeviceStorageDeviceAttachment.
-var _ IVZDiskBlockDeviceStorageDeviceAttachment = VZDiskBlockDeviceStorageDeviceAttachment{}
-
-// An interface definition for the [VZDiskBlockDeviceStorageDeviceAttachment] class.
-//
-// # Methods
-//
-//   - [IVZDiskBlockDeviceStorageDeviceAttachment._initWithURLReadOnlySynchronizationModeError]
-//   - [IVZDiskBlockDeviceStorageDeviceAttachment._url]
-//   - [IVZDiskBlockDeviceStorageDeviceAttachment.ReadOnly]
-type IVZDiskBlockDeviceStorageDeviceAttachment interface {
-	IVZStorageDeviceAttachment
-
-	// Topic: Methods
-
-	_initWithURLReadOnlySynchronizationModeError(url foundation.NSURL, only bool, mode int64) (objectivec.IObject, error)
-	_url() foundation.NSURL
-	ReadOnly() bool
-}
-
-// Init initializes the instance.
-func (v VZDiskBlockDeviceStorageDeviceAttachment) Init() VZDiskBlockDeviceStorageDeviceAttachment {
-	rv := objc.SendIfResponds[VZDiskBlockDeviceStorageDeviceAttachment](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZDiskBlockDeviceStorageDeviceAttachment) Autorelease() VZDiskBlockDeviceStorageDeviceAttachment {
-	rv := objc.SendIfResponds[VZDiskBlockDeviceStorageDeviceAttachment](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZDiskBlockDeviceStorageDeviceAttachment creates a new VZDiskBlockDeviceStorageDeviceAttachment instance.
-func NewVZDiskBlockDeviceStorageDeviceAttachment() VZDiskBlockDeviceStorageDeviceAttachment {
-	class := getVZDiskBlockDeviceStorageDeviceAttachmentClass()
-	rv := objc.SendIfResponds[VZDiskBlockDeviceStorageDeviceAttachment](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
+var _ publicapi.IVZDiskBlockDeviceStorageDeviceAttachment = VZDiskBlockDeviceStorageDeviceAttachment{}
 
 func (v VZDiskBlockDeviceStorageDeviceAttachment) _initWithURLReadOnlySynchronizationModeError(url foundation.NSURL, only bool, mode int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -108,6 +44,8 @@ func (v VZDiskBlockDeviceStorageDeviceAttachment) _initWithURLReadOnlySynchroniz
 
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithURLReadOnlySynchronizationModeError is an exported wrapper for the private method _initWithURLReadOnlySynchronizationModeError.
 func (v VZDiskBlockDeviceStorageDeviceAttachment) InitWithURLReadOnlySynchronizationModeError(url foundation.NSURL, only bool, mode int64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initWithURL:readOnly:synchronizationMode:error:")) {
@@ -117,6 +55,8 @@ func (v VZDiskBlockDeviceStorageDeviceAttachment) InitWithURLReadOnlySynchroniza
 	return v._initWithURLReadOnlySynchronizationModeError(url, only, mode)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitWithURLReadOnlySynchronizationModeError reports whether the receiver responds to the private selector _initWithURL:readOnly:synchronizationMode:error:.
 func (v VZDiskBlockDeviceStorageDeviceAttachment) CanInitWithURLReadOnlySynchronizationModeError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithURL:readOnly:synchronizationMode:error:"))
@@ -127,19 +67,19 @@ func (v VZDiskBlockDeviceStorageDeviceAttachment) _url() foundation.NSURL {
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanUrl reports whether the receiver responds to the private selector _url.
 func (v VZDiskBlockDeviceStorageDeviceAttachment) CanUrl() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_url"))
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Url is an exported wrapper for the private property _url.
 func (v VZDiskBlockDeviceStorageDeviceAttachment) Url() (foundation.NSURL, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_url")) {
 		return foundation.NSURL{}, &objc.UnrecognizedSelectorError{Selector: "_url"}
 	}
 	return v._url(), nil
-}
-func (v VZDiskBlockDeviceStorageDeviceAttachment) ReadOnly() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readOnly"))
-	return rv
 }

@@ -26,19 +26,19 @@ func NewDiskImageAttachment(path string, readOnly bool) (pvz.VZDiskImageStorageD
 	if err != nil {
 		return pvz.VZDiskImageStorageDeviceAttachment{}, fmt.Errorf("create disk image attachment: %w", err)
 	}
-	return pvz.VZDiskImageStorageDeviceAttachmentFromID(attachment.GetID()), nil
+	return pvz.VZDiskImageStorageDeviceAttachment{VZDiskImageStorageDeviceAttachment: attachment}, nil
 }
 
 // NewDevice creates a live storage device for attachment.
-func NewDevice(attachment pvz.VZStorageDeviceAttachment) (Device, error) {
-	raw, err := pvz.NewVZStorageDevice().InitWithAttachment(attachment)
+func NewDevice(attachment vz.IVZStorageDeviceAttachment) (Device, error) {
+	raw, err := pvz.VZStorageDevice{VZStorageDevice: vz.NewVZStorageDevice()}.InitWithAttachment(attachment)
 	if err != nil {
 		return Device{}, fmt.Errorf("create storage device: %w", err)
 	}
 	if raw == nil || raw.GetID() == 0 {
 		return Device{}, fmt.Errorf("create storage device")
 	}
-	return Device{raw: pvz.VZStorageDeviceFromID(raw.GetID())}, nil
+	return Device{raw: pvz.VZStorageDevice{VZStorageDevice: vz.VZStorageDeviceFromID(raw.GetID())}}, nil
 }
 
 // NewDiskImageDevice opens path and creates a live storage device.
@@ -47,7 +47,7 @@ func NewDiskImageDevice(path string, readOnly bool) (Device, pvz.VZDiskImageStor
 	if err != nil {
 		return Device{}, pvz.VZDiskImageStorageDeviceAttachment{}, err
 	}
-	device, err := NewDevice(attachment.VZStorageDeviceAttachment)
+	device, err := NewDevice(attachment)
 	if err != nil {
 		return Device{}, pvz.VZDiskImageStorageDeviceAttachment{}, err
 	}
@@ -59,7 +59,7 @@ func FromID(id objectivec.IObject) Device {
 	if id == nil || id.GetID() == 0 {
 		return Device{}
 	}
-	return Device{raw: pvz.VZStorageDeviceFromID(id.GetID())}
+	return Device{raw: pvz.VZStorageDevice{VZStorageDevice: vz.VZStorageDeviceFromID(id.GetID())}}
 }
 
 // Raw returns the underlying Objective-C wrapper.

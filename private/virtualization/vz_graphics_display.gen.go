@@ -4,127 +4,61 @@ package virtualization
 
 import (
 	"context"
-	"sync"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	publicapi "github.com/tmc/apple/virtualization"
 )
 
-// The class instance for the [VZGraphicsDisplay] class.
-var (
-	_VZGraphicsDisplayClass     VZGraphicsDisplayClass
-	_VZGraphicsDisplayClassOnce sync.Once
-)
-
-func getVZGraphicsDisplayClass() VZGraphicsDisplayClass {
-	_VZGraphicsDisplayClassOnce.Do(func() {
-		_VZGraphicsDisplayClass = VZGraphicsDisplayClass{class: objc.GetClass("VZGraphicsDisplay")}
-	})
-	return _VZGraphicsDisplayClass
-}
-
-// GetVZGraphicsDisplayClass returns the class object for VZGraphicsDisplay.
-func GetVZGraphicsDisplayClass() VZGraphicsDisplayClass {
-	return getVZGraphicsDisplayClass()
-}
-
-type VZGraphicsDisplayClass struct {
-	class objc.Class
-}
-
-// Class returns the underlying Objective-C class pointer.
-func (vc VZGraphicsDisplayClass) Class() objc.Class {
-	return vc.class
-}
-
-// Alloc allocates memory for a new instance of the class.
-func (vc VZGraphicsDisplayClass) Alloc() VZGraphicsDisplay {
-	rv := objc.SendIfResponds[VZGraphicsDisplay](objc.ID(vc.class), objc.Sel("alloc"))
-	return rv
-}
-
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// VZGraphicsDisplay extends [publicapi.VZGraphicsDisplay] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privvirtualization.VZGraphicsDisplay{VZGraphicsDisplay: x}
+//
 // # Methods
 //
 //   - [VZGraphicsDisplay._configuration]
+//   - [VZGraphicsDisplay.Configuration]
+//   - [VZGraphicsDisplay.CanConfiguration]
 //   - [VZGraphicsDisplay._graphicsDevice]
+//   - [VZGraphicsDisplay.GraphicsDevice]
+//   - [VZGraphicsDisplay.CanGraphicsDevice]
 //   - [VZGraphicsDisplay._graphicsOrientation]
+//   - [VZGraphicsDisplay.GraphicsOrientation]
+//   - [VZGraphicsDisplay.CanGraphicsOrientation]
 //   - [VZGraphicsDisplay._initDetached]
+//   - [VZGraphicsDisplay.InitDetached]
+//   - [VZGraphicsDisplay.CanInitDetached]
 //   - [VZGraphicsDisplay._matchesConfiguration]
+//   - [VZGraphicsDisplay.MatchesConfiguration]
+//   - [VZGraphicsDisplay.CanMatchesConfiguration]
 //   - [VZGraphicsDisplay._setGraphicsDevice]
+//   - [VZGraphicsDisplay.SetGraphicsDevice]
+//   - [VZGraphicsDisplay.CanSetGraphicsDevice]
 //   - [VZGraphicsDisplay._takeScreenshotWithCompletionHandler]
+//   - [VZGraphicsDisplay.TakeScreenshotWithCompletionHandler]
+//   - [VZGraphicsDisplay.CanTakeScreenshotWithCompletionHandler]
 //   - [VZGraphicsDisplay._uuid]
+//   - [VZGraphicsDisplay.Uuid]
+//   - [VZGraphicsDisplay.CanUuid]
 //   - [VZGraphicsDisplay.InitWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid]
+//   - [VZGraphicsDisplay._takeScreenshot]
 type VZGraphicsDisplay struct {
-	objectivec.Object
+	publicapi.VZGraphicsDisplay
 }
 
-// VZGraphicsDisplayFromID constructs a [VZGraphicsDisplay] from an objc.ID.
-func VZGraphicsDisplayFromID(id objc.ID) VZGraphicsDisplay {
-	return VZGraphicsDisplay{objectivec.Object{ID: id}}
-}
-
-// Ensure VZGraphicsDisplay implements IVZGraphicsDisplay.
-var _ IVZGraphicsDisplay = VZGraphicsDisplay{}
-
-// An interface definition for the [VZGraphicsDisplay] class.
-//
-// # Methods
-//
-//   - [IVZGraphicsDisplay._configuration]
-//   - [IVZGraphicsDisplay._graphicsDevice]
-//   - [IVZGraphicsDisplay._graphicsOrientation]
-//   - [IVZGraphicsDisplay._initDetached]
-//   - [IVZGraphicsDisplay._matchesConfiguration]
-//   - [IVZGraphicsDisplay._setGraphicsDevice]
-//   - [IVZGraphicsDisplay._takeScreenshotWithCompletionHandler]
-//   - [IVZGraphicsDisplay._uuid]
-//   - [IVZGraphicsDisplay.InitWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid]
-type IVZGraphicsDisplay interface {
-	objectivec.IObject
-
-	// Topic: Methods
-
-	_configuration() objectivec.IObject
-	_graphicsDevice() objectivec.IObject
-	_graphicsOrientation() int64
-	_initDetached() objectivec.IObject
-	_matchesConfiguration(configuration objectivec.IObject) bool
-	_setGraphicsDevice(device objectivec.IObject)
-	_takeScreenshotWithCompletionHandler(handler ErrorHandler)
-	_uuid() objectivec.IObject
-	InitWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid(machine objectivec.IObject, index uint64, index2 uint64, uuid objectivec.IObject) VZGraphicsDisplay
-}
-
-// Init initializes the instance.
-func (v VZGraphicsDisplay) Init() VZGraphicsDisplay {
-	rv := objc.SendIfResponds[VZGraphicsDisplay](v.ID, objc.Sel("init"))
-	return rv
-}
-
-// Autorelease adds the receiver to the current autorelease pool.
-func (v VZGraphicsDisplay) Autorelease() VZGraphicsDisplay {
-	rv := objc.SendIfResponds[VZGraphicsDisplay](v.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewVZGraphicsDisplay creates a new VZGraphicsDisplay instance.
-func NewVZGraphicsDisplay() VZGraphicsDisplay {
-	class := getVZGraphicsDisplayClass()
-	rv := objc.SendIfResponds[VZGraphicsDisplay](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewVZGraphicsDisplayWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid(machine objectivec.IObject, index uint64, index2 uint64, uuid objectivec.IObject) VZGraphicsDisplay {
-	instance := getVZGraphicsDisplayClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVirtualMachine:graphicsDeviceIndex:framebufferIndex:uuid:"), machine, index, index2, uuid)
-	return VZGraphicsDisplayFromID(rv)
-}
+var _ publicapi.IVZGraphicsDisplay = VZGraphicsDisplay{}
 
 func (v VZGraphicsDisplay) _configuration() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_configuration"))
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Configuration is an exported wrapper for the private method _configuration.
 func (v VZGraphicsDisplay) Configuration() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_configuration")) {
@@ -134,6 +68,8 @@ func (v VZGraphicsDisplay) Configuration() (objectivec.IObject, error) {
 	return v._configuration(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanConfiguration reports whether the receiver responds to the private selector _configuration.
 func (v VZGraphicsDisplay) CanConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_configuration"))
@@ -143,6 +79,8 @@ func (v VZGraphicsDisplay) _graphicsDevice() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GraphicsDevice is an exported wrapper for the private method _graphicsDevice.
 func (v VZGraphicsDisplay) GraphicsDevice() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_graphicsDevice")) {
@@ -152,6 +90,8 @@ func (v VZGraphicsDisplay) GraphicsDevice() (objectivec.IObject, error) {
 	return v._graphicsDevice(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanGraphicsDevice reports whether the receiver responds to the private selector _graphicsDevice.
 func (v VZGraphicsDisplay) CanGraphicsDevice() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_graphicsDevice"))
@@ -161,6 +101,8 @@ func (v VZGraphicsDisplay) _graphicsOrientation() int64 {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GraphicsOrientation is an exported wrapper for the private method _graphicsOrientation.
 func (v VZGraphicsDisplay) GraphicsOrientation() (int64, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_graphicsOrientation")) {
@@ -170,6 +112,8 @@ func (v VZGraphicsDisplay) GraphicsOrientation() (int64, error) {
 	return v._graphicsOrientation(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanGraphicsOrientation reports whether the receiver responds to the private selector _graphicsOrientation.
 func (v VZGraphicsDisplay) CanGraphicsOrientation() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_graphicsOrientation"))
@@ -179,6 +123,8 @@ func (v VZGraphicsDisplay) _initDetached() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitDetached is an exported wrapper for the private method _initDetached.
 func (v VZGraphicsDisplay) InitDetached() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_initDetached")) {
@@ -188,6 +134,8 @@ func (v VZGraphicsDisplay) InitDetached() (objectivec.IObject, error) {
 	return v._initDetached(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanInitDetached reports whether the receiver responds to the private selector _initDetached.
 func (v VZGraphicsDisplay) CanInitDetached() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initDetached"))
@@ -197,6 +145,8 @@ func (v VZGraphicsDisplay) _matchesConfiguration(configuration objectivec.IObjec
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MatchesConfiguration is an exported wrapper for the private method _matchesConfiguration.
 func (v VZGraphicsDisplay) MatchesConfiguration(configuration objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_matchesConfiguration:")) {
@@ -206,14 +156,18 @@ func (v VZGraphicsDisplay) MatchesConfiguration(configuration objectivec.IObject
 	return v._matchesConfiguration(configuration), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanMatchesConfiguration reports whether the receiver responds to the private selector _matchesConfiguration:.
 func (v VZGraphicsDisplay) CanMatchesConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_matchesConfiguration:"))
 }
 func (v VZGraphicsDisplay) _setGraphicsDevice(device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setGraphicsDevice:"), device)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGraphicsDevice:"), device)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetGraphicsDevice is an exported wrapper for the private method _setGraphicsDevice.
 func (v VZGraphicsDisplay) SetGraphicsDevice(device objectivec.IObject) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_setGraphicsDevice:")) {
@@ -224,15 +178,20 @@ func (v VZGraphicsDisplay) SetGraphicsDevice(device objectivec.IObject) error {
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanSetGraphicsDevice reports whether the receiver responds to the private selector _setGraphicsDevice:.
 func (v VZGraphicsDisplay) CanSetGraphicsDevice() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setGraphicsDevice:"))
 }
 func (v VZGraphicsDisplay) _takeScreenshotWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:"), _block0)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // TakeScreenshotWithCompletionHandler is an exported wrapper for the private method _takeScreenshotWithCompletionHandler.
 func (v VZGraphicsDisplay) TakeScreenshotWithCompletionHandler(handler ErrorHandler) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:")) {
@@ -243,6 +202,8 @@ func (v VZGraphicsDisplay) TakeScreenshotWithCompletionHandler(handler ErrorHand
 	return nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanTakeScreenshotWithCompletionHandler reports whether the receiver responds to the private selector _takeScreenshotWithCompletionHandler:.
 func (v VZGraphicsDisplay) CanTakeScreenshotWithCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:"))
@@ -252,6 +213,8 @@ func (v VZGraphicsDisplay) _uuid() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Uuid is an exported wrapper for the private method _uuid.
 func (v VZGraphicsDisplay) Uuid() (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_uuid")) {
@@ -261,12 +224,16 @@ func (v VZGraphicsDisplay) Uuid() (objectivec.IObject, error) {
 	return v._uuid(), nil
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // CanUuid reports whether the receiver responds to the private selector _uuid.
 func (v VZGraphicsDisplay) CanUuid() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_uuid"))
 }
-func (v VZGraphicsDisplay) InitWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid(machine objectivec.IObject, index uint64, index2 uint64, uuid objectivec.IObject) VZGraphicsDisplay {
-	rv := objc.SendIfResponds[VZGraphicsDisplay](v.ID, objc.Sel("initWithVirtualMachine:graphicsDeviceIndex:framebufferIndex:uuid:"), machine, index, index2, uuid)
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (v VZGraphicsDisplay) InitWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid(machine objectivec.IObject, index uint64, index2 uint64, uuid objectivec.IObject) publicapi.VZGraphicsDisplay {
+	rv := objc.SendIfResponds[publicapi.VZGraphicsDisplay](v.ID, objc.Sel("initWithVirtualMachine:graphicsDeviceIndex:framebufferIndex:uuid:"), machine, index, index2, uuid)
 	return rv
 }
 

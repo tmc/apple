@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	pvz "github.com/tmc/apple/private/virtualization"
+	vz "github.com/tmc/apple/virtualization"
 	"github.com/tmc/apple/x/vzkit"
 )
 
@@ -112,25 +113,32 @@ func NewUSBPassthroughConfigurationFromDevice(device objectivec.IObject) (pvz.VZ
 }
 
 // NewControllerConfiguration creates an XHCI controller configuration.
-func NewControllerConfiguration() pvz.VZXHCIControllerConfiguration {
-	return pvz.NewVZXHCIControllerConfiguration()
+func NewControllerConfiguration() vz.VZXHCIControllerConfiguration {
+	return vz.NewVZXHCIControllerConfiguration()
 }
 
 // NewController creates a live XHCI controller for a VM.
-func NewController(config pvz.VZXHCIControllerConfiguration, vm objectivec.IObject, index uint64, devices objectivec.IObject) (Controller, error) {
+func NewController(config vz.VZXHCIControllerConfiguration, vm objectivec.IObject, index uint64, devices objectivec.IObject) (Controller, error) {
 	if config.ID == 0 {
 		return Controller{}, fmt.Errorf("controller configuration is nil")
 	}
-	raw := config.MakeUSBControllerForVirtualMachineUsbControllerIndexUsbDevices(vm, index, devices)
+	usb := pvz.VZUSBControllerConfiguration{VZUSBControllerConfiguration: config.VZUSBControllerConfiguration}
+	raw := usb.MakeUSBControllerForVirtualMachineUsbControllerIndexUsbDevices(vm, index, devices)
 	if raw == nil || raw.GetID() == 0 {
 		return Controller{}, fmt.Errorf("create xhci controller")
 	}
-	return Controller{raw: pvz.VZXHCIControllerFromID(raw.GetID())}, nil
+	return Controller{raw: vz.VZXHCIControllerFromID(raw.GetID())}, nil
 }
 
 // Raw returns the underlying controller.
 func (c Controller) Raw() pvz.VZXHCIController {
 	return c.raw
+}
+
+// usb widens the controller to the USB controller companion that carries
+// the passthrough SPI.
+func (c Controller) usb() pvz.VZUSBController {
+	return pvz.VZUSBController{VZUSBController: c.raw.VZUSBController}
 }
 
 // Capture asks the controller to capture host passthrough devices.
@@ -147,7 +155,7 @@ func (c Controller) Capture(ctx context.Context) error {
 		done <- foundation.NSErrorFrom(errID)
 	})
 	defer block.Release()
-	if err := c.raw.CapturePassthroughDevicesWithCompletionHandler(unsafe.Pointer(block)); err != nil {
+	if err := c.usb().CapturePassthroughDevicesWithCompletionHandler(unsafe.Pointer(block)); err != nil {
 		return err
 	}
 	select {
@@ -166,7 +174,7 @@ func (c Controller) Release() {
 	if c.raw.ID == 0 {
 		return
 	}
-	c.raw.ReleasePassthroughDevices()
+	c.usb().ReleasePassthroughDevices()
 }
 
 // Attach attaches a device to the controller.
@@ -178,7 +186,7 @@ func (c Controller) Attach(ctx context.Context, device objectivec.IObject) error
 		return fmt.Errorf("device is nil")
 	}
 	done := make(chan error, 1)
-	c.raw.AttachDeviceCompletionHandler(device, func(err error) {
+	c.raw.AttachDeviceCompletionHandler(vz.VZUSBDeviceObjectFromID(device.GetID()), func(err error) {
 		done <- err
 	})
 	select {
@@ -201,7 +209,7 @@ func (c Controller) Detach(ctx context.Context, device objectivec.IObject) error
 		return fmt.Errorf("device is nil")
 	}
 	done := make(chan error, 1)
-	c.raw.DetachDeviceCompletionHandler(device, func(err error) {
+	c.raw.DetachDeviceCompletionHandler(vz.VZUSBDeviceObjectFromID(device.GetID()), func(err error) {
 		done <- err
 	})
 	select {

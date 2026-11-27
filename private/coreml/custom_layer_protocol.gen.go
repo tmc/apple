@@ -7,6 +7,8 @@ import (
 	"github.com/tmc/apple/objectivec"
 )
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLCustomLayer protocol.
 type MLCustomLayer interface {
 	objectivec.IObject
@@ -24,15 +26,20 @@ type MLCustomLayer interface {
 	SetWeightDataError(data objectivec.IObject) (bool, error)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLCustomLayerObject wraps an existing Objective-C object that conforms to the MLCustomLayer protocol.
 type MLCustomLayerObject struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) BaseObject() objectivec.Object {
 	return o.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // MLCustomLayerObjectFromID constructs a [MLCustomLayerObject] from an objc.ID.
 // The object is determined to conform to the protocol at runtime.
 func MLCustomLayerObjectFromID(id objc.ID) MLCustomLayerObject {
@@ -41,6 +48,7 @@ func MLCustomLayerObjectFromID(id objc.ID) MLCustomLayerObject {
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) EncodeToCommandBufferInputsOutputsError(buffer objectivec.IObject, inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("encodeToCommandBuffer:inputs:outputs:error:"), buffer, inputs, outputs)
 	if err != nil {
@@ -48,6 +56,8 @@ func (o MLCustomLayerObject) EncodeToCommandBufferInputsOutputsError(buffer obje
 	}
 	return rv, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) EvaluateOnCPUWithInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("evaluateOnCPUWithInputs:outputs:error:"), inputs, outputs)
 	if err != nil {
@@ -55,6 +65,8 @@ func (o MLCustomLayerObject) EvaluateOnCPUWithInputsOutputsError(inputs objectiv
 	}
 	return rv, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) OutputShapesForInputShapesError(shapes objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("outputShapesForInputShapes:error:"), shapes)
 	if err != nil {
@@ -62,6 +74,8 @@ func (o MLCustomLayerObject) OutputShapesForInputShapesError(shapes objectivec.I
 	}
 	return objectivec.Object{ID: rv}, nil
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (o MLCustomLayerObject) SetWeightDataError(data objectivec.IObject) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setWeightData:error:"), data)
 	if err != nil {

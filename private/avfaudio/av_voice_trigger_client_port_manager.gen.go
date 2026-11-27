@@ -23,26 +23,35 @@ func getAVVoiceTriggerClientPortManagerClass() AVVoiceTriggerClientPortManagerCl
 	return _AVVoiceTriggerClientPortManagerClass
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // GetAVVoiceTriggerClientPortManagerClass returns the class object for AVVoiceTriggerClientPortManager.
 func GetAVVoiceTriggerClientPortManagerClass() AVVoiceTriggerClientPortManagerClass {
 	return getAVVoiceTriggerClientPortManagerClass()
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 type AVVoiceTriggerClientPortManagerClass struct {
 	class objc.Class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Class returns the underlying Objective-C class pointer.
 func (ac AVVoiceTriggerClientPortManagerClass) Class() objc.Class {
 	return ac.class
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Alloc allocates memory for a new instance of the class.
 func (ac AVVoiceTriggerClientPortManagerClass) Alloc() AVVoiceTriggerClientPortManager {
 	rv := objc.SendIfResponds[AVVoiceTriggerClientPortManager](objc.ID(ac.class), objc.Sel("alloc"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // # Methods
 //
 //   - [AVVoiceTriggerClientPortManager.CallMuteStateChangeNotificationBlock]
@@ -74,6 +83,8 @@ type AVVoiceTriggerClientPortManager struct {
 	objectivec.Object
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // AVVoiceTriggerClientPortManagerFromID constructs a [AVVoiceTriggerClientPortManager] from an objc.ID.
 func AVVoiceTriggerClientPortManagerFromID(id objc.ID) AVVoiceTriggerClientPortManager {
 	return AVVoiceTriggerClientPortManager{objectivec.Object{ID: id}}
@@ -82,6 +93,8 @@ func AVVoiceTriggerClientPortManagerFromID(id objc.ID) AVVoiceTriggerClientPortM
 // Ensure AVVoiceTriggerClientPortManager implements IAVVoiceTriggerClientPortManager.
 var _ IAVVoiceTriggerClientPortManager = AVVoiceTriggerClientPortManager{}
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // An interface definition for the [AVVoiceTriggerClientPortManager] class.
 //
 // # Methods
@@ -143,18 +156,24 @@ type IAVVoiceTriggerClientPortManager interface {
 	InitWithSerialQueuePortTypeHysteresisDurationSecondsRunningStateChangeNotificationBlockMuteStateChangeNotificationBlock(queue objectivec.IObject, type_ uint64, seconds float32, block VoidHandler, block2 VoidHandler) AVVoiceTriggerClientPortManager
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Init initializes the instance.
 func (a AVVoiceTriggerClientPortManager) Init() AVVoiceTriggerClientPortManager {
 	rv := objc.SendIfResponds[AVVoiceTriggerClientPortManager](a.ID, objc.Sel("init"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // Autorelease adds the receiver to the current autorelease pool.
 func (a AVVoiceTriggerClientPortManager) Autorelease() AVVoiceTriggerClientPortManager {
 	rv := objc.SendIfResponds[AVVoiceTriggerClientPortManager](a.ID, objc.Sel("autorelease"))
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // NewAVVoiceTriggerClientPortManager creates a new AVVoiceTriggerClientPortManager instance.
 func NewAVVoiceTriggerClientPortManager() AVVoiceTriggerClientPortManager {
 	class := getAVVoiceTriggerClientPortManagerClass()
@@ -162,103 +181,155 @@ func NewAVVoiceTriggerClientPortManager() AVVoiceTriggerClientPortManager {
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) CallMuteStateChangeNotificationBlock(block bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callMuteStateChangeNotificationBlock:"), block)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callMuteStateChangeNotificationBlock:"), block)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) CallRunningStateChangeNotificationBlock(block bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callRunningStateChangeNotificationBlock:"), block)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callRunningStateChangeNotificationBlock:"), block)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) NotifyMuteStateChanged() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("notifyMuteStateChanged"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyMuteStateChanged"))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) NotifyRunningStateChangedWithHysteresis() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("notifyRunningStateChangedWithHysteresis"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyRunningStateChangedWithHysteresis"))
 }
 
 var _avvoicetriggerclientportmanager_setmutestatechangenotificationblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetMuteStateChangeNotificationBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setMuteStateChangeNotificationBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMuteStateChangeNotificationBlock:"), _block0)
 }
 
 var _avvoicetriggerclientportmanager_setrunningstatechangenotificationblock_p0_key byte
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetRunningStateChangeNotificationBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setRunningStateChangeNotificationBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRunningStateChangeNotificationBlock:"), _block0)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) InitWithSerialQueuePortTypeHysteresisDurationSecondsRunningStateChangeNotificationBlockMuteStateChangeNotificationBlock(queue objectivec.IObject, type_ uint64, seconds float32, block VoidHandler, block2 VoidHandler) AVVoiceTriggerClientPortManager {
-	_block3, _ := NewVoidBlock(block)
-	_block4, _ := NewVoidBlock(block2)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
+	_block4, _cleanup4 := NewVoidBlock(block2)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[AVVoiceTriggerClientPortManager](a.ID, objc.Sel("initWithSerialQueue:portType:hysteresisDurationSeconds:runningStateChangeNotificationBlock:muteStateChangeNotificationBlock:"), queue, type_, seconds, _block3, _block4)
 	return rv
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) DeviceID() uint32 {
 	rv := objc.SendIfResponds[uint32](a.ID, objc.Sel("deviceID"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetDeviceID(value uint32) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setDeviceID:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) Generation() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("generation"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetGeneration(value int64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setGeneration:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) HysteresisDurationSeconds() float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("hysteresisDurationSeconds"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetHysteresisDurationSeconds(value float32) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setHysteresisDurationSeconds:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) LastRunningStateSent() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("lastRunningStateSent"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetLastRunningStateSent(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setLastRunningStateSent:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) ListeningEnabled() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("listeningEnabled"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetListeningEnabled(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setListeningEnabled:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) MuteStateChangeNotificationRegistered() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("muteStateChangeNotificationRegistered"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetMuteStateChangeNotificationRegistered(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMuteStateChangeNotificationRegistered:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) PortType() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("portType"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetPortType(value uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPortType:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) Queue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("queue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setQueue:"), value)
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) RunningStateChangeNotificationRegistered() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("runningStateChangeNotificationRegistered"))
 	return rv
 }
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (a AVVoiceTriggerClientPortManager) SetRunningStateChangeNotificationRegistered(value bool) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRunningStateChangeNotificationRegistered:"), value)
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetMuteStateChangeNotificationBlockSync is a synchronous wrapper around [AVVoiceTriggerClientPortManager.SetMuteStateChangeNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClientPortManager) SetMuteStateChangeNotificationBlockSync(ctx context.Context) error {
@@ -274,6 +345,8 @@ func (a AVVoiceTriggerClientPortManager) SetMuteStateChangeNotificationBlockSync
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // SetRunningStateChangeNotificationBlockSync is a synchronous wrapper around [AVVoiceTriggerClientPortManager.SetRunningStateChangeNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClientPortManager) SetRunningStateChangeNotificationBlockSync(ctx context.Context) error {
@@ -289,6 +362,8 @@ func (a AVVoiceTriggerClientPortManager) SetRunningStateChangeNotificationBlockS
 	}
 }
 
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // InitWithSerialQueuePortTypeHysteresisDurationSecondsRunningStateChangeNotificationBlockMuteStateChangeNotificationBlockSync is a synchronous wrapper around [AVVoiceTriggerClientPortManager.InitWithSerialQueuePortTypeHysteresisDurationSecondsRunningStateChangeNotificationBlockMuteStateChangeNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceTriggerClientPortManager) InitWithSerialQueuePortTypeHysteresisDurationSecondsRunningStateChangeNotificationBlockMuteStateChangeNotificationBlockSync(ctx context.Context, queue objectivec.IObject, type_ uint64, seconds float32, block VoidHandler) error {
