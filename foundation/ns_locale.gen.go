@@ -313,6 +313,9 @@ func NewNSLocale() NSLocale {
 	return rv
 }
 
+// Deprecated: use NewNSLocale instead.
+var NewLocale = NewNSLocale
+
 // Returns a locale initialized from data in the given unarchiver.
 //
 // coder: The decoder to use during initialization.
@@ -322,11 +325,14 @@ func NewNSLocale() NSLocale {
 // The initialized locale.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocale/init(coder:)
-func NewLocaleWithCoder(coder INSCoder) NSLocale {
+func NewNSLocaleWithCoder(coder INSCoder) NSLocale {
 	instance := getNSLocaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSLocaleFromID(rv)
 }
+
+// Deprecated: use NewNSLocaleWithCoder instead.
+var NewLocaleWithCoder = NewNSLocaleWithCoder
 
 // Initializes a locale using a given locale identifier.
 //
@@ -341,11 +347,14 @@ func NewLocaleWithCoder(coder INSCoder) NSLocale {
 // This method is the designated initializer for this class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocale/init(localeIdentifier:)
-func NewLocaleWithLocaleIdentifier(string_ string) NSLocale {
+func NewNSLocaleWithLocaleIdentifier(string_ string) NSLocale {
 	instance := getNSLocaleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLocaleIdentifier:"), objc.String(string_))
 	return NSLocaleFromID(rv)
 }
+
+// Deprecated: use NewNSLocaleWithLocaleIdentifier instead.
+var NewLocaleWithLocaleIdentifier = NewNSLocaleWithLocaleIdentifier
 
 // Initializes a locale using a given locale identifier.
 //
@@ -642,7 +651,7 @@ func (l NSLocale) DisplayNameForKeyValue(key NSLocaleKey, value objectivec.IObje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (l NSLocale) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the canonical identifier for a given locale identification string.

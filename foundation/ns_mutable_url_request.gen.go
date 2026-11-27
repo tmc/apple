@@ -124,12 +124,18 @@ func NewNSMutableURLRequest() NSMutableURLRequest {
 	return rv
 }
 
+// Deprecated: use NewNSMutableURLRequest instead.
+var NewMutableURLRequest = NewNSMutableURLRequest
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewMutableURLRequestWithCoder(coder INSCoder) NSMutableURLRequest {
+func NewNSMutableURLRequestWithCoder(coder INSCoder) NSMutableURLRequest {
 	instance := getNSMutableURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableURLRequestFromID(rv)
 }
+
+// Deprecated: use NewNSMutableURLRequestWithCoder instead.
+var NewMutableURLRequestWithCoder = NewNSMutableURLRequestWithCoder
 
 // Creates a URL request for a specified URL.
 //
@@ -146,11 +152,14 @@ func NewMutableURLRequestWithCoder(coder INSCoder) NSMutableURLRequest {
 // (60 seconds).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLRequest/init(url:)
-func NewMutableURLRequestWithURL(URL INSURL) NSMutableURLRequest {
+func NewNSMutableURLRequestWithURL(URL INSURL) NSMutableURLRequest {
 	instance := getNSMutableURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return NSMutableURLRequestFromID(rv)
 }
+
+// Deprecated: use NewNSMutableURLRequestWithURL instead.
+var NewMutableURLRequestWithURL = NewNSMutableURLRequestWithURL
 
 // Creates a URL request with the specified URL, cache policy, and timeout
 // values.
@@ -170,11 +179,14 @@ func NewMutableURLRequestWithURL(URL INSURL) NSMutableURLRequest {
 // This is the designated initializer for [NSURLRequest].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLRequest/init(url:cachePolicy:timeoutInterval:)
-func NewMutableURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSMutableURLRequest {
+func NewNSMutableURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSMutableURLRequest {
 	instance := getNSMutableURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:cachePolicy:timeoutInterval:"), URL, cachePolicy, timeoutInterval)
 	return NSMutableURLRequestFromID(rv)
 }
+
+// Deprecated: use NewNSMutableURLRequestWithURLCachePolicyTimeoutInterval instead.
+var NewMutableURLRequestWithURLCachePolicyTimeoutInterval = NewNSMutableURLRequestWithURLCachePolicyTimeoutInterval
 
 // Adds a value to the header field.
 //
@@ -195,7 +207,7 @@ func NewMutableURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePoli
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableURLRequest/addValue(_:forHTTPHeaderField:)
 func (m NSMutableURLRequest) AddValueForHTTPHeaderField(value string, field string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
+	objc.Send[struct{}](m.ID, objc.Sel("addValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
 }
 
 // Sets a value for the header field.
@@ -214,5 +226,5 @@ func (m NSMutableURLRequest) AddValueForHTTPHeaderField(value string, field stri
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableURLRequest/setValue(_:forHTTPHeaderField:)
 func (m NSMutableURLRequest) SetValueForHTTPHeaderField(value string, field string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
+	objc.Send[struct{}](m.ID, objc.Sel("setValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
 }

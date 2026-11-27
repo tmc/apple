@@ -195,6 +195,9 @@ func NewNSCondition() NSCondition {
 	return rv
 }
 
+// Deprecated: use NewNSCondition instead.
+var NewCondition = NewNSCondition
+
 // Blocks the current thread until the condition is signaled.
 //
 // # Discussion
@@ -203,7 +206,7 @@ func NewNSCondition() NSCondition {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCondition/wait()
 func (c NSCondition) Wait() {
-	objc.Send[objc.ID](c.ID, objc.Sel("wait"))
+	objc.Send[struct{}](c.ID, objc.Sel("wait"))
 }
 
 // Blocks the current thread until the condition is signaled or the specified
@@ -240,7 +243,7 @@ func (c NSCondition) WaitUntilDate(limit INSDate) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCondition/signal()
 func (c NSCondition) Signal() {
-	objc.Send[objc.ID](c.ID, objc.Sel("signal"))
+	objc.Send[struct{}](c.ID, objc.Sel("signal"))
 }
 
 // Signals the condition, waking up all threads waiting on it.
@@ -254,7 +257,7 @@ func (c NSCondition) Signal() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCondition/broadcast()
 func (c NSCondition) Broadcast() {
-	objc.Send[objc.ID](c.ID, objc.Sel("broadcast"))
+	objc.Send[struct{}](c.ID, objc.Sel("broadcast"))
 }
 
 // Attempts to acquire a lock, blocking a thread’s execution until the lock
@@ -268,14 +271,14 @@ func (c NSCondition) Broadcast() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/lock()
 func (c NSCondition) Lock() {
-	objc.Send[objc.ID](c.ID, objc.Sel("lock"))
+	objc.Send[struct{}](c.ID, objc.Sel("lock"))
 }
 
 // Relinquishes a previously acquired lock.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/unlock()
 func (c NSCondition) Unlock() {
-	objc.Send[objc.ID](c.ID, objc.Sel("unlock"))
+	objc.Send[struct{}](c.ID, objc.Sel("unlock"))
 }
 
 // The name of the condition.

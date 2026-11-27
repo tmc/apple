@@ -173,12 +173,18 @@ func NewNSMeasurement() NSMeasurement {
 	return rv
 }
 
+// Deprecated: use NewNSMeasurement instead.
+var NewMeasurement = NewNSMeasurement
+
 // See: https://developer.apple.com/documentation/Foundation/NSMeasurement/init(coder:)
-func NewMeasurementWithCoder(coder INSCoder) NSMeasurement {
+func NewNSMeasurementWithCoder(coder INSCoder) NSMeasurement {
 	instance := getNSMeasurementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMeasurementFromID(rv)
 }
+
+// Deprecated: use NewNSMeasurementWithCoder instead.
+var NewMeasurementWithCoder = NewNSMeasurementWithCoder
 
 // Initializes a new measurement with a specified double-precision
 // floating-point value and unit.
@@ -193,11 +199,14 @@ func NewMeasurementWithCoder(coder INSCoder) NSMeasurement {
 // floating-point value and unit.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMeasurement/init(doubleValue:unit:)
-func NewMeasurementWithDoubleValueUnit(doubleValue float64, unit unsafe.Pointer) NSMeasurement {
+func NewNSMeasurementWithDoubleValueUnit(doubleValue float64, unit unsafe.Pointer) NSMeasurement {
 	instance := getNSMeasurementClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDoubleValue:unit:"), doubleValue, unit)
 	return NSMeasurementFromID(rv)
 }
+
+// Deprecated: use NewNSMeasurementWithDoubleValueUnit instead.
+var NewMeasurementWithDoubleValueUnit = NewNSMeasurementWithDoubleValueUnit
 
 // Initializes a new measurement with a specified double-precision
 // floating-point value and unit.
@@ -307,7 +316,7 @@ func (m NSMeasurement) MeasurementBySubtractingMeasurement(measurement INSMeasur
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMeasurement) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMeasurement/init(coder:)

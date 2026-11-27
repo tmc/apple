@@ -148,6 +148,9 @@ func NewNSFileProviderService() NSFileProviderService {
 	return rv
 }
 
+// Deprecated: use NewNSFileProviderService instead.
+var NewFileProviderService = NewNSFileProviderService
+
 // Asynchronously returns the service’s connection object.
 //
 // completionHandler: A block that is called on an anonymous background queue. The system passes
@@ -159,8 +162,9 @@ func NewNSFileProviderService() NSFileProviderService {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFileProviderService/getFileProviderConnection(completionHandler:)
 func (f NSFileProviderService) GetFileProviderConnectionWithCompletionHandler(completionHandler XPCConnectionErrorHandler) {
-	_block0, _ := NewXPCConnectionErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("getFileProviderConnectionWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewXPCConnectionErrorBlock(completionHandler)
+	defer _cleanup0()
+	objc.Send[struct{}](f.ID, objc.Sel("getFileProviderConnectionWithCompletionHandler:"), _block0)
 }
 
 // The File Provider service’s name.

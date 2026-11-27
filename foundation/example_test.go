@@ -9,7 +9,7 @@ import (
 )
 
 func ExampleNSString() {
-	str := foundation.NewStringWithString("Apple Frameworks")
+	str := foundation.NewNSStringWithString("Apple Frameworks")
 	fmt.Println(str.Length())
 	fmt.Println(str.SubstringToIndex(5))
 	fmt.Println(str.SubstringFromIndex(6))

@@ -164,12 +164,18 @@ func NewNSUUID() NSUUID {
 	return rv
 }
 
+// Deprecated: use NewNSUUID instead.
+var NewUUID = NewNSUUID
+
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(coder:)
-func NewUUIDWithCoder(coder INSCoder) NSUUID {
+func NewNSUUIDWithCoder(coder INSCoder) NSUUID {
 	instance := getNSUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSUUIDFromID(rv)
 }
+
+// Deprecated: use NewNSUUIDWithCoder instead.
+var NewUUIDWithCoder = NewNSUUIDWithCoder
 
 // Initializes a new UUID with the given bytes.
 //
@@ -180,11 +186,14 @@ func NewUUIDWithCoder(coder INSCoder) NSUUID {
 // A new UUID object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(uuidBytes:)
-func NewUUIDWithUUIDBytes(bytes [16]byte) NSUUID {
+func NewNSUUIDWithUUIDBytes(bytes [16]byte) NSUUID {
 	instance := getNSUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUIDBytes:"), bytes)
 	return NSUUIDFromID(rv)
 }
+
+// Deprecated: use NewNSUUIDWithUUIDBytes instead.
+var NewUUIDWithUUIDBytes = NewNSUUIDWithUUIDBytes
 
 // Initializes a new UUID with the formatted string.
 //
@@ -197,11 +206,14 @@ func NewUUIDWithUUIDBytes(bytes [16]byte) NSUUID {
 // A new UUID object. Returns `nil` for invalid strings.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(uuidString:)
-func NewUUIDWithUUIDString(string_ string) NSUUID {
+func NewNSUUIDWithUUIDString(string_ string) NSUUID {
 	instance := getNSUUIDClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUIDString:"), objc.String(string_))
 	return NSUUIDFromID(rv)
 }
+
+// Deprecated: use NewNSUUIDWithUUIDString instead.
+var NewUUIDWithUUIDString = NewNSUUIDWithUUIDString
 
 // Initializes a new UUID with the formatted string.
 //
@@ -239,7 +251,7 @@ func (u NSUUID) InitWithUUIDBytes(bytes [16]byte) NSUUID {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/getBytes(_:)
 func (u NSUUID) GetUUIDBytes(uuid [16]byte) {
-	objc.Send[objc.ID](u.ID, objc.Sel("getUUIDBytes:"), uuid)
+	objc.Send[struct{}](u.ID, objc.Sel("getUUIDBytes:"), uuid)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/compare(_:)
@@ -254,7 +266,7 @@ func (u NSUUID) Compare(otherUUID INSUUID) NSComparisonResult {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u NSUUID) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(coder:)

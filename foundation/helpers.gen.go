@@ -71,7 +71,7 @@ func NewDataFromBytes(b []byte) NSData {
 	if len(b) == 0 {
 		return NewNSData()
 	}
-	return NewDataWithBytesLength(b)
+	return NewNSDataWithBytesLength(b)
 }
 
 // GoBytes returns the NSData contents as a Go byte slice.

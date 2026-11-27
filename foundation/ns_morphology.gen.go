@@ -177,6 +177,9 @@ func NewNSMorphology() NSMorphology {
 	return rv
 }
 
+// Deprecated: use NewNSMorphology instead.
+var NewMorphology = NewNSMorphology
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (m NSMorphology) InitWithCoder(coder INSCoder) NSMorphology {
 	rv := objc.Send[NSMorphology](m.ID, objc.Sel("initWithCoder:"), coder)
@@ -189,7 +192,7 @@ func (m NSMorphology) InitWithCoder(coder INSCoder) NSMorphology {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMorphology) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether this instance specifies no

@@ -350,11 +350,14 @@ func NewXMLNode() XMLNode {
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
+func NewNSXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
 	instance := getXMLNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:"), kind)
 	return XMLNodeFromID(rv)
 }
+
+// Deprecated: use NewNSXMLNodeWithKind instead.
+var NewXMLNodeWithKind = NewNSXMLNodeWithKind
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind and one or more initialization options.
@@ -385,11 +388,14 @@ func NewXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:options:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLNode {
+func NewNSXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLNode {
 	instance := getXMLNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:options:"), kind, options)
 	return XMLNodeFromID(rv)
 }
+
+// Deprecated: use NewNSXMLNodeWithKindOptions instead.
+var NewXMLNodeWithKindOptions = NewNSXMLNodeWithKindOptions
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind.
@@ -478,7 +484,7 @@ func (x XMLNode) InitWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOption
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/setStringValue(_:resolvingEntities:)
 func (x XMLNode) SetStringValueResolvingEntities(string_ string, resolve bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setStringValue:resolvingEntities:"), objc.String(string_), resolve)
+	objc.Send[struct{}](x.ID, objc.Sel("setStringValue:resolvingEntities:"), objc.String(string_), resolve)
 }
 
 // Returns the child node of the receiver at the specified location.
@@ -513,7 +519,7 @@ func (x XMLNode) ChildAtIndex(index uint) INSXMLNode {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/detach()
 func (x XMLNode) Detach() {
-	objc.Send[objc.ID](x.ID, objc.Sel("detach"))
+	objc.Send[struct{}](x.ID, objc.Sel("detach"))
 }
 
 // Returns the string representation of the receiver as it would appear in an

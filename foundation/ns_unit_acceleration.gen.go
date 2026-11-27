@@ -105,11 +105,14 @@ func NewUnitAcceleration() UnitAcceleration {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitAccelerationWithCoder(coder INSCoder) UnitAcceleration {
+func NewNSUnitAccelerationWithCoder(coder INSCoder) UnitAcceleration {
 	instance := getUnitAccelerationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitAccelerationFromID(rv)
 }
+
+// Deprecated: use NewNSUnitAccelerationWithCoder instead.
+var NewUnitAccelerationWithCoder = NewNSUnitAccelerationWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -120,11 +123,14 @@ func NewUnitAccelerationWithCoder(coder INSCoder) UnitAcceleration {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitAccelerationWithSymbol(symbol string) UnitAcceleration {
+func NewNSUnitAccelerationWithSymbol(symbol string) UnitAcceleration {
 	instance := getUnitAccelerationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitAccelerationFromID(rv)
 }
+
+// Deprecated: use NewNSUnitAccelerationWithSymbol instead.
+var NewUnitAccelerationWithSymbol = NewNSUnitAccelerationWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -143,11 +149,14 @@ func NewUnitAccelerationWithSymbol(symbol string) UnitAcceleration {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitAccelerationWithSymbolConverter(symbol string, converter INSUnitConverter) UnitAcceleration {
+func NewNSUnitAccelerationWithSymbolConverter(symbol string, converter INSUnitConverter) UnitAcceleration {
 	instance := getUnitAccelerationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitAccelerationFromID(rv)
 }
+
+// Deprecated: use NewNSUnitAccelerationWithSymbolConverter instead.
+var NewUnitAccelerationWithSymbolConverter = NewNSUnitAccelerationWithSymbolConverter
 
 // Returns the meter per second squared unit of acceleration.
 //

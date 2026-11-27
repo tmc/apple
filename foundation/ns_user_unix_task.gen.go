@@ -148,6 +148,9 @@ func NewNSUserUnixTask() NSUserUnixTask {
 	return rv
 }
 
+// Deprecated: use NewNSUserUnixTask instead.
+var NewUserUnixTask = NewNSUserUnixTask
+
 // Return a user script task instance given a URL for a script file.
 //
 // url: The script URL.
@@ -166,7 +169,7 @@ func NewNSUserUnixTask() NSUserUnixTask {
 // If invoked from a subclass, the result will be that class or `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/init(url:)
-func NewUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
+func NewNSUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 	var errorPtr objc.ID
 	instance := getNSUserUnixTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -179,6 +182,9 @@ func NewUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 	}
 	return NSUserUnixTaskFromID(rv), nil
 }
+
+// Deprecated: use NewNSUserUnixTaskWithURLError instead.
+var NewUserUnixTaskWithURLError = NewNSUserUnixTaskWithURLError
 
 // Execute the unix script with the specified arguments.
 //
@@ -199,8 +205,9 @@ func NewUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserUnixTask/execute(withArguments:completionHandler:)
 func (u NSUserUnixTask) ExecuteWithArgumentsCompletionHandler(arguments []string, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithArguments:completionHandler:"), arguments, _block1)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithArguments:completionHandler:"), arguments, _block1)
 }
 
 // The standard error stream.

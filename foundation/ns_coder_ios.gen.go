@@ -26,7 +26,7 @@ import (
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-29jyx
 func (c NSCoder) EncodeCGAffineTransformForKey(transform corefoundation.CGAffineTransform, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCGAffineTransform:forKey:"), transform, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCGAffineTransform:forKey:"), transform, objc.String(key))
 }
 
 // Encodes a point and associates it with the specified key in the
@@ -44,7 +44,7 @@ func (c NSCoder) EncodeCGAffineTransformForKey(transform corefoundation.CGAffine
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-7z9kc
 func (c NSCoder) EncodeCGPointForKey(point corefoundation.CGPoint, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCGPoint:forKey:"), point, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCGPoint:forKey:"), point, objc.String(key))
 }
 
 // Encodes a rectangle and associates it with the specified key in the
@@ -62,7 +62,7 @@ func (c NSCoder) EncodeCGPointForKey(point corefoundation.CGPoint, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-10qhm
 func (c NSCoder) EncodeCGRectForKey(rect corefoundation.CGRect, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCGRect:forKey:"), rect, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCGRect:forKey:"), rect, objc.String(key))
 }
 
 // Encodes size information and associates it with the specified key in the
@@ -80,7 +80,7 @@ func (c NSCoder) EncodeCGRectForKey(rect corefoundation.CGRect, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-6wq3n
 func (c NSCoder) EncodeCGSizeForKey(size corefoundation.CGSize, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCGSize:forKey:"), size, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCGSize:forKey:"), size, objc.String(key))
 }
 
 // Encodes vector data and associates it with the specified key in the
@@ -98,7 +98,7 @@ func (c NSCoder) EncodeCGSizeForKey(size corefoundation.CGSize, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-26fxa
 func (c NSCoder) EncodeCGVectorForKey(vector corefoundation.CGVector, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCGVector:forKey:"), vector, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCGVector:forKey:"), vector, objc.String(key))
 }
 
 // Encodes directional edge inset data and associates it with the specified
@@ -118,7 +118,7 @@ func (c NSCoder) EncodeCGVectorForKey(vector corefoundation.CGVector, key string
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-7oo2n
 func (c NSCoder) EncodeDirectionalEdgeInsetsForKey(insets unsafe.Pointer, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeDirectionalEdgeInsets:forKey:"), insets, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeDirectionalEdgeInsets:forKey:"), insets, objc.String(key))
 }
 
 // Encodes edge inset data and associates it with the specified key in the
@@ -138,7 +138,7 @@ func (c NSCoder) EncodeDirectionalEdgeInsetsForKey(insets unsafe.Pointer, key st
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-44zsc
 func (c NSCoder) EncodeUIEdgeInsetsForKey(insets unsafe.Pointer, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeUIEdgeInsets:forKey:"), insets, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeUIEdgeInsets:forKey:"), insets, objc.String(key))
 }
 
 // Encodes offset data and associates it with the specified key in the
@@ -158,7 +158,7 @@ func (c NSCoder) EncodeUIEdgeInsetsForKey(insets unsafe.Pointer, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-9d1qy
 func (c NSCoder) EncodeUIOffsetForKey(offset unsafe.Pointer, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeUIOffset:forKey:"), offset, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeUIOffset:forKey:"), offset, objc.String(key))
 }
 
 // Decodes and returns the Core Graphics affine transform structure associated

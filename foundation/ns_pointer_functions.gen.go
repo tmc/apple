@@ -121,6 +121,9 @@ func NewNSPointerFunctions() NSPointerFunctions {
 	return rv
 }
 
+// Deprecated: use NewNSPointerFunctions instead.
+var NewPointerFunctions = NewNSPointerFunctions
+
 // Returns an [NSPointerFunctions] object initialized with the given options.
 //
 // options: The options for the new [NSPointerFunctions] object.
@@ -130,11 +133,14 @@ func NewNSPointerFunctions() NSPointerFunctions {
 // The [NSPointerFunctions] object, initialized with the given options.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerFunctions/init(options:)
-func NewPointerFunctionsWithOptions(options NSPointerFunctionsOptions) NSPointerFunctions {
+func NewNSPointerFunctionsWithOptions(options NSPointerFunctionsOptions) NSPointerFunctions {
 	instance := getNSPointerFunctionsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return NSPointerFunctionsFromID(rv)
 }
+
+// Deprecated: use NewNSPointerFunctionsWithOptions instead.
+var NewPointerFunctionsWithOptions = NewNSPointerFunctionsWithOptions
 
 // Returns an [NSPointerFunctions] object initialized with the given options.
 //

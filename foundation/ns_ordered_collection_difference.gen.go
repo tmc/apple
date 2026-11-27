@@ -162,17 +162,23 @@ func NewNSOrderedCollectionDifference() NSOrderedCollectionDifference {
 	return rv
 }
 
+// Deprecated: use NewNSOrderedCollectionDifference instead.
+var NewOrderedCollectionDifference = NewNSOrderedCollectionDifference
+
 // Creates an ordered collection difference using an array of ordered
 // collection changes.
 //
 // changes: An array of ordered collection changes.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedCollectionDifference/init(changes:)
-func NewOrderedCollectionDifferenceWithChanges(changes []NSOrderedCollectionChange) NSOrderedCollectionDifference {
+func NewNSOrderedCollectionDifferenceWithChanges(changes []NSOrderedCollectionChange) NSOrderedCollectionDifference {
 	instance := getNSOrderedCollectionDifferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChanges:"), objectivec.IObjectSliceToNSArray(changes))
 	return NSOrderedCollectionDifferenceFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedCollectionDifferenceWithChanges instead.
+var NewOrderedCollectionDifferenceWithChanges = NewNSOrderedCollectionDifferenceWithChanges
 
 // Creates an ordered collection difference from arrays of inserted and
 // removed objects with corresponding sets of indices.
@@ -188,11 +194,14 @@ func NewOrderedCollectionDifferenceWithChanges(changes []NSOrderedCollectionChan
 // removedObjects: An array of objects the ordered collection difference will remove.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedCollectionDifference/init(insert:insertedObjects:remove:removedObjects:)
-func NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects(inserts INSIndexSet, insertedObjects []objectivec.IObject, removes INSIndexSet, removedObjects []objectivec.IObject) NSOrderedCollectionDifference {
+func NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects(inserts INSIndexSet, insertedObjects []objectivec.IObject, removes INSIndexSet, removedObjects []objectivec.IObject) NSOrderedCollectionDifference {
 	instance := getNSOrderedCollectionDifferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInsertIndexes:insertedObjects:removeIndexes:removedObjects:"), inserts, objectivec.IObjectSliceToNSArray(insertedObjects), removes, objectivec.IObjectSliceToNSArray(removedObjects))
 	return NSOrderedCollectionDifferenceFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects instead.
+var NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects = NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects
 
 // Creates an ordered collection difference from arrays of inserted and
 // removed objects with corresponding sets of indices, in addition to an array
@@ -211,11 +220,14 @@ func NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexes
 // changes: An array of ordered collection changes.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedCollectionDifference/init(insert:insertedObjects:remove:removedObjects:additionalChanges:)
-func NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges(inserts INSIndexSet, insertedObjects []objectivec.IObject, removes INSIndexSet, removedObjects []objectivec.IObject, changes []NSOrderedCollectionChange) NSOrderedCollectionDifference {
+func NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges(inserts INSIndexSet, insertedObjects []objectivec.IObject, removes INSIndexSet, removedObjects []objectivec.IObject, changes []NSOrderedCollectionChange) NSOrderedCollectionDifference {
 	instance := getNSOrderedCollectionDifferenceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInsertIndexes:insertedObjects:removeIndexes:removedObjects:additionalChanges:"), inserts, objectivec.IObjectSliceToNSArray(insertedObjects), removes, objectivec.IObjectSliceToNSArray(removedObjects), objectivec.IObjectSliceToNSArray(changes))
 	return NSOrderedCollectionDifferenceFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges instead.
+var NewOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges = NewNSOrderedCollectionDifferenceWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges
 
 // Calculate the difference between two objects in the reverse direction of
 // comparison.

@@ -169,47 +169,65 @@ func NewNSMutableCharacterSet() NSMutableCharacterSet {
 	return rv
 }
 
+// Deprecated: use NewNSMutableCharacterSet instead.
+var NewMutableCharacterSet = NewNSMutableCharacterSet
+
 // Returns a character set containing characters determined by a given bitmap
 // representation.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(bitmapRepresentation:)
-func NewMutableCharacterSetWithBitmapRepresentation(data INSData) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithBitmapRepresentation(data INSData) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithBitmapRepresentation:"), data)
 	return NSMutableCharacterSetFromID(rv)
 }
 
+// Deprecated: use NewNSMutableCharacterSetWithBitmapRepresentation instead.
+var NewMutableCharacterSetWithBitmapRepresentation = NewNSMutableCharacterSetWithBitmapRepresentation
+
 // Returns a character set containing the characters in a given string.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(charactersIn:)
-func NewMutableCharacterSetWithCharactersInString(aString string) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithCharactersInString(aString string) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithCharactersInString:"), objc.String(aString))
 	return NSMutableCharacterSetFromID(rv)
 }
 
+// Deprecated: use NewNSMutableCharacterSetWithCharactersInString instead.
+var NewMutableCharacterSetWithCharactersInString = NewNSMutableCharacterSetWithCharactersInString
+
 // See: https://developer.apple.com/documentation/Foundation/NSCharacterSet/init(coder:)
-func NewMutableCharacterSetWithCoder(coder INSCoder) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithCoder(coder INSCoder) NSMutableCharacterSet {
 	instance := getNSMutableCharacterSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableCharacterSetFromID(rv)
 }
 
+// Deprecated: use NewNSMutableCharacterSetWithCoder instead.
+var NewMutableCharacterSetWithCoder = NewNSMutableCharacterSetWithCoder
+
 // Returns a character set read from the bitmap representation stored in the
 // file a given path.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(contentsOfFile:)
-func NewMutableCharacterSetWithContentsOfFile(fName string) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithContentsOfFile(fName string) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithContentsOfFile:"), objc.String(fName))
 	return NSMutableCharacterSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableCharacterSetWithContentsOfFile instead.
+var NewMutableCharacterSetWithContentsOfFile = NewNSMutableCharacterSetWithContentsOfFile
 
 // Returns a character set containing characters with Unicode values in a
 // given range.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/init(range:)
-func NewMutableCharacterSetWithRange(aRange NSRange) NSMutableCharacterSet {
+func NewNSMutableCharacterSetWithRange(aRange NSRange) NSMutableCharacterSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableCharacterSetClass().class), objc.Sel("characterSetWithRange:"), aRange)
 	return NSMutableCharacterSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableCharacterSetWithRange instead.
+var NewMutableCharacterSetWithRange = NewNSMutableCharacterSetWithRange
 
 // Adds to the receiver the characters whose Unicode values are in a given
 // range.
@@ -225,7 +243,7 @@ func NewMutableCharacterSetWithRange(aRange NSRange) NSMutableCharacterSet {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/addCharacters(in:)-4ppyw
 func (m NSMutableCharacterSet) AddCharactersInRange(aRange NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addCharactersInRange:"), aRange)
+	objc.Send[struct{}](m.ID, objc.Sel("addCharactersInRange:"), aRange)
 }
 
 // Removes from the receiver the characters whose Unicode values are in a
@@ -238,7 +256,7 @@ func (m NSMutableCharacterSet) AddCharactersInRange(aRange NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/removeCharacters(in:)-70nqp
 func (m NSMutableCharacterSet) RemoveCharactersInRange(aRange NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeCharactersInRange:"), aRange)
+	objc.Send[struct{}](m.ID, objc.Sel("removeCharactersInRange:"), aRange)
 }
 
 // Adds to the receiver the characters in a given string.
@@ -251,7 +269,7 @@ func (m NSMutableCharacterSet) RemoveCharactersInRange(aRange NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/addCharacters(in:)-7q02
 func (m NSMutableCharacterSet) AddCharactersInString(aString string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addCharactersInString:"), objc.String(aString))
+	objc.Send[struct{}](m.ID, objc.Sel("addCharactersInString:"), objc.String(aString))
 }
 
 // Removes from the receiver the characters in a given string.
@@ -264,7 +282,7 @@ func (m NSMutableCharacterSet) AddCharactersInString(aString string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/removeCharacters(in:)-762gt
 func (m NSMutableCharacterSet) RemoveCharactersInString(aString string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeCharactersInString:"), objc.String(aString))
+	objc.Send[struct{}](m.ID, objc.Sel("removeCharactersInString:"), objc.String(aString))
 }
 
 // Modifies the receiver so it contains only characters that exist in both the
@@ -274,7 +292,7 @@ func (m NSMutableCharacterSet) RemoveCharactersInString(aString string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/formIntersection(with:)
 func (m NSMutableCharacterSet) FormIntersectionWithCharacterSet(otherSet INSCharacterSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("formIntersectionWithCharacterSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("formIntersectionWithCharacterSet:"), otherSet)
 }
 
 // Modifies the receiver so it contains all characters that exist in either
@@ -282,7 +300,7 @@ func (m NSMutableCharacterSet) FormIntersectionWithCharacterSet(otherSet INSChar
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/formUnion(with:)
 func (m NSMutableCharacterSet) FormUnionWithCharacterSet(otherSet INSCharacterSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("formUnionWithCharacterSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("formUnionWithCharacterSet:"), otherSet)
 }
 
 // Replaces all the characters in the receiver with all the characters it
@@ -297,5 +315,5 @@ func (m NSMutableCharacterSet) FormUnionWithCharacterSet(otherSet INSCharacterSe
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableCharacterSet/invert()
 func (m NSMutableCharacterSet) Invert() {
-	objc.Send[objc.ID](m.ID, objc.Sel("invert"))
+	objc.Send[struct{}](m.ID, objc.Sel("invert"))
 }

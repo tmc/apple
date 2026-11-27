@@ -105,11 +105,14 @@ func NewUnitPower() UnitPower {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitPowerWithCoder(coder INSCoder) UnitPower {
+func NewNSUnitPowerWithCoder(coder INSCoder) UnitPower {
 	instance := getUnitPowerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitPowerFromID(rv)
 }
+
+// Deprecated: use NewNSUnitPowerWithCoder instead.
+var NewUnitPowerWithCoder = NewNSUnitPowerWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -120,11 +123,14 @@ func NewUnitPowerWithCoder(coder INSCoder) UnitPower {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitPowerWithSymbol(symbol string) UnitPower {
+func NewNSUnitPowerWithSymbol(symbol string) UnitPower {
 	instance := getUnitPowerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitPowerFromID(rv)
 }
+
+// Deprecated: use NewNSUnitPowerWithSymbol instead.
+var NewUnitPowerWithSymbol = NewNSUnitPowerWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -143,11 +149,14 @@ func NewUnitPowerWithSymbol(symbol string) UnitPower {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitPowerWithSymbolConverter(symbol string, converter INSUnitConverter) UnitPower {
+func NewNSUnitPowerWithSymbolConverter(symbol string, converter INSUnitConverter) UnitPower {
 	instance := getUnitPowerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitPowerFromID(rv)
 }
+
+// Deprecated: use NewNSUnitPowerWithSymbolConverter instead.
+var NewUnitPowerWithSymbolConverter = NewNSUnitPowerWithSymbolConverter
 
 // The terawatts unit of power.
 //

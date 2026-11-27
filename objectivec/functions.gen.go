@@ -78,482 +78,52 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
-var _nXCompareHashTables func(table1 *NXHashTable, table2 *NXHashTable) bool
-var _nXCompareHashTablesErr error
-
-func tryNXCompareHashTables(table1 *NXHashTable, table2 *NXHashTable) (bool, error) {
-	if _nXCompareHashTables == nil {
-		return false, symbolCallError("NXCompareHashTables", "10.0", _nXCompareHashTablesErr)
+// SymbolAddress returns the address of name in ObjectiveC, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("ObjectiveC: symbol %s unavailable because the framework could not be loaded", name)
 	}
-	return _nXCompareHashTables(table1, table2), nil
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
 }
 
-// NXCompareHashTables.
+// BindFunc binds the ObjectiveC symbol name into fptr, which must be a
+// pointer to a func variable.
 //
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXCompareHashTables
-func NXCompareHashTables(table1 *NXHashTable, table2 *NXHashTable) bool {
-	result, callErr := tryNXCompareHashTables(table1, table2)
-	if callErr != nil {
-		panic(callErr)
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
 	}
-	return result
-}
-
-var _nXCopyHashTable func(table *NXHashTable) *NXHashTable
-var _nXCopyHashTableErr error
-
-func tryNXCopyHashTable(table *NXHashTable) (*NXHashTable, error) {
-	if _nXCopyHashTable == nil {
-		return nil, symbolCallError("NXCopyHashTable", "10.0", _nXCopyHashTableErr)
-	}
-	return _nXCopyHashTable(table), nil
-}
-
-// NXCopyHashTable.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXCopyHashTable
-func NXCopyHashTable(table *NXHashTable) *NXHashTable {
-	result, callErr := tryNXCopyHashTable(table)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXCountHashTable func(table *NXHashTable) uint32
-var _nXCountHashTableErr error
-
-func tryNXCountHashTable(table *NXHashTable) (uint32, error) {
-	if _nXCountHashTable == nil {
-		return 0, symbolCallError("NXCountHashTable", "10.0", _nXCountHashTableErr)
-	}
-	return _nXCountHashTable(table), nil
-}
-
-// NXCountHashTable.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXCountHashTable
-func NXCountHashTable(table *NXHashTable) uint32 {
-	result, callErr := tryNXCountHashTable(table)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXCreateHashTable func(prototype NXHashTablePrototype, capacity uint32, info unsafe.Pointer) *NXHashTable
-var _nXCreateHashTableErr error
-
-func tryNXCreateHashTable(prototype NXHashTablePrototype, capacity uint32, info unsafe.Pointer) (*NXHashTable, error) {
-	if _nXCreateHashTable == nil {
-		return nil, symbolCallError("NXCreateHashTable", "10.0", _nXCreateHashTableErr)
-	}
-	return _nXCreateHashTable(prototype, capacity, info), nil
-}
-
-// NXCreateHashTable.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXCreateHashTable
-func NXCreateHashTable(prototype NXHashTablePrototype, capacity uint32, info unsafe.Pointer) *NXHashTable {
-	result, callErr := tryNXCreateHashTable(prototype, capacity, info)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXCreateHashTableFromZone func(prototype NXHashTablePrototype, capacity uint32, info unsafe.Pointer, zone unsafe.Pointer) *NXHashTable
-var _nXCreateHashTableFromZoneErr error
-
-func tryNXCreateHashTableFromZone(prototype NXHashTablePrototype, capacity uint32, info unsafe.Pointer, zone unsafe.Pointer) (*NXHashTable, error) {
-	if _nXCreateHashTableFromZone == nil {
-		return nil, symbolCallError("NXCreateHashTableFromZone", "10.0", _nXCreateHashTableFromZoneErr)
-	}
-	return _nXCreateHashTableFromZone(prototype, capacity, info, zone), nil
-}
-
-// NXCreateHashTableFromZone.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXCreateHashTableFromZone
-func NXCreateHashTableFromZone(prototype NXHashTablePrototype, capacity uint32, info unsafe.Pointer, zone unsafe.Pointer) *NXHashTable {
-	result, callErr := tryNXCreateHashTableFromZone(prototype, capacity, info, zone)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXEmptyHashTable func(table *NXHashTable)
-var _nXEmptyHashTableErr error
-
-func tryNXEmptyHashTable(table *NXHashTable) error {
-	if _nXEmptyHashTable == nil {
-		return symbolCallError("NXEmptyHashTable", "10.0", _nXEmptyHashTableErr)
-	}
-	_nXEmptyHashTable(table)
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("ObjectiveC: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
 	return nil
-}
-
-// NXEmptyHashTable.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXEmptyHashTable
-func NXEmptyHashTable(table *NXHashTable) {
-	if callErr := tryNXEmptyHashTable(table); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _nXFreeHashTable func(table *NXHashTable)
-var _nXFreeHashTableErr error
-
-func tryNXFreeHashTable(table *NXHashTable) error {
-	if _nXFreeHashTable == nil {
-		return symbolCallError("NXFreeHashTable", "10.0", _nXFreeHashTableErr)
-	}
-	_nXFreeHashTable(table)
-	return nil
-}
-
-// NXFreeHashTable.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXFreeHashTable
-func NXFreeHashTable(table *NXHashTable) {
-	if callErr := tryNXFreeHashTable(table); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _nXHashGet func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
-var _nXHashGetErr error
-
-func tryNXHashGet(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashGet == nil {
-		return nil, symbolCallError("NXHashGet", "10.0", _nXHashGetErr)
-	}
-	return _nXHashGet(table, data), nil
-}
-
-// NXHashGet.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXHashGet
-func NXHashGet(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNXHashGet(table, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXHashInsert func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
-var _nXHashInsertErr error
-
-func tryNXHashInsert(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashInsert == nil {
-		return nil, symbolCallError("NXHashInsert", "10.0", _nXHashInsertErr)
-	}
-	return _nXHashInsert(table, data), nil
-}
-
-// NXHashInsert.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXHashInsert
-func NXHashInsert(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNXHashInsert(table, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXHashInsertIfAbsent func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
-var _nXHashInsertIfAbsentErr error
-
-func tryNXHashInsertIfAbsent(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashInsertIfAbsent == nil {
-		return nil, symbolCallError("NXHashInsertIfAbsent", "10.0", _nXHashInsertIfAbsentErr)
-	}
-	return _nXHashInsertIfAbsent(table, data), nil
-}
-
-// NXHashInsertIfAbsent.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXHashInsertIfAbsent
-func NXHashInsertIfAbsent(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNXHashInsertIfAbsent(table, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXHashMember func(table *NXHashTable, data unsafe.Pointer) int32
-var _nXHashMemberErr error
-
-func tryNXHashMember(table *NXHashTable, data unsafe.Pointer) (int32, error) {
-	if _nXHashMember == nil {
-		return 0, symbolCallError("NXHashMember", "10.0", _nXHashMemberErr)
-	}
-	return _nXHashMember(table, data), nil
-}
-
-// NXHashMember.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXHashMember
-func NXHashMember(table *NXHashTable, data unsafe.Pointer) int32 {
-	result, callErr := tryNXHashMember(table, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXHashRemove func(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer
-var _nXHashRemoveErr error
-
-func tryNXHashRemove(table *NXHashTable, data unsafe.Pointer) (unsafe.Pointer, error) {
-	if _nXHashRemove == nil {
-		return nil, symbolCallError("NXHashRemove", "10.0", _nXHashRemoveErr)
-	}
-	return _nXHashRemove(table, data), nil
-}
-
-// NXHashRemove.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXHashRemove
-func NXHashRemove(table *NXHashTable, data unsafe.Pointer) unsafe.Pointer {
-	result, callErr := tryNXHashRemove(table, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXInitHashState func(table *NXHashTable) NXHashState
-var _nXInitHashStateErr error
-
-func tryNXInitHashState(table *NXHashTable) (NXHashState, error) {
-	if _nXInitHashState == nil {
-		return NXHashState{}, symbolCallError("NXInitHashState", "10.0", _nXInitHashStateErr)
-	}
-	return _nXInitHashState(table), nil
-}
-
-// NXInitHashState.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXInitHashState
-func NXInitHashState(table *NXHashTable) NXHashState {
-	result, callErr := tryNXInitHashState(table)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXNextHashState func(table *NXHashTable, state *NXHashState, data unsafe.Pointer) int32
-var _nXNextHashStateErr error
-
-func tryNXNextHashState(table *NXHashTable, state *NXHashState, data unsafe.Pointer) (int32, error) {
-	if _nXNextHashState == nil {
-		return 0, symbolCallError("NXNextHashState", "10.0", _nXNextHashStateErr)
-	}
-	return _nXNextHashState(table, state, data), nil
-}
-
-// NXNextHashState.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXNextHashState
-func NXNextHashState(table *NXHashTable, state *NXHashState, data unsafe.Pointer) int32 {
-	result, callErr := tryNXNextHashState(table, state, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXNoEffectFree func(info unsafe.Pointer, data unsafe.Pointer)
-var _nXNoEffectFreeErr error
-
-func tryNXNoEffectFree(info unsafe.Pointer, data unsafe.Pointer) error {
-	if _nXNoEffectFree == nil {
-		return symbolCallError("NXNoEffectFree", "10.0", _nXNoEffectFreeErr)
-	}
-	_nXNoEffectFree(info, data)
-	return nil
-}
-
-// NXNoEffectFree.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXNoEffectFree
-func NXNoEffectFree(info unsafe.Pointer, data unsafe.Pointer) {
-	if callErr := tryNXNoEffectFree(info, data); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _nXPtrHash func(info unsafe.Pointer, data unsafe.Pointer) uintptr
-var _nXPtrHashErr error
-
-func tryNXPtrHash(info unsafe.Pointer, data unsafe.Pointer) (uintptr, error) {
-	if _nXPtrHash == nil {
-		return 0, symbolCallError("NXPtrHash", "10.0", _nXPtrHashErr)
-	}
-	return _nXPtrHash(info, data), nil
-}
-
-// NXPtrHash.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXPtrHash
-func NXPtrHash(info unsafe.Pointer, data unsafe.Pointer) uintptr {
-	result, callErr := tryNXPtrHash(info, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXPtrIsEqual func(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) int32
-var _nXPtrIsEqualErr error
-
-func tryNXPtrIsEqual(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) (int32, error) {
-	if _nXPtrIsEqual == nil {
-		return 0, symbolCallError("NXPtrIsEqual", "10.0", _nXPtrIsEqualErr)
-	}
-	return _nXPtrIsEqual(info, data1, data2), nil
-}
-
-// NXPtrIsEqual.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXPtrIsEqual
-func NXPtrIsEqual(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) int32 {
-	result, callErr := tryNXPtrIsEqual(info, data1, data2)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXReallyFree func(info unsafe.Pointer, data unsafe.Pointer)
-var _nXReallyFreeErr error
-
-func tryNXReallyFree(info unsafe.Pointer, data unsafe.Pointer) error {
-	if _nXReallyFree == nil {
-		return symbolCallError("NXReallyFree", "10.0", _nXReallyFreeErr)
-	}
-	_nXReallyFree(info, data)
-	return nil
-}
-
-// NXReallyFree.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXReallyFree
-func NXReallyFree(info unsafe.Pointer, data unsafe.Pointer) {
-	if callErr := tryNXReallyFree(info, data); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _nXResetHashTable func(table *NXHashTable)
-var _nXResetHashTableErr error
-
-func tryNXResetHashTable(table *NXHashTable) error {
-	if _nXResetHashTable == nil {
-		return symbolCallError("NXResetHashTable", "10.0", _nXResetHashTableErr)
-	}
-	_nXResetHashTable(table)
-	return nil
-}
-
-// NXResetHashTable.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXResetHashTable
-func NXResetHashTable(table *NXHashTable) {
-	if callErr := tryNXResetHashTable(table); callErr != nil {
-		panic(callErr)
-	}
-}
-
-var _nXStrHash func(info unsafe.Pointer, data unsafe.Pointer) uintptr
-var _nXStrHashErr error
-
-func tryNXStrHash(info unsafe.Pointer, data unsafe.Pointer) (uintptr, error) {
-	if _nXStrHash == nil {
-		return 0, symbolCallError("NXStrHash", "10.0", _nXStrHashErr)
-	}
-	return _nXStrHash(info, data), nil
-}
-
-// NXStrHash.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXStrHash
-func NXStrHash(info unsafe.Pointer, data unsafe.Pointer) uintptr {
-	result, callErr := tryNXStrHash(info, data)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _nXStrIsEqual func(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) int32
-var _nXStrIsEqualErr error
-
-func tryNXStrIsEqual(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) (int32, error) {
-	if _nXStrIsEqual == nil {
-		return 0, symbolCallError("NXStrIsEqual", "10.0", _nXStrIsEqualErr)
-	}
-	return _nXStrIsEqual(info, data1, data2), nil
-}
-
-// NXStrIsEqual.
-//
-// Deprecated: Deprecated since macOS 10.1.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/NXStrIsEqual
-func NXStrIsEqual(info unsafe.Pointer, data1 unsafe.Pointer, data2 unsafe.Pointer) int32 {
-	result, callErr := tryNXStrIsEqual(info, data1, data2)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
 }
 
 var _class_addIvar func(cls objc.Class, name string, size uintptr, alignment uint8, types string) bool
@@ -619,10 +189,10 @@ func Class_addProperty(cls objc.Class, name string, attributes *Objc_property_at
 	return result
 }
 
-var _class_addProtocol func(cls objc.Class, protocol_ **Protocol) bool
+var _class_addProtocol func(cls objc.Class, protocol_ *Protocol) bool
 var _class_addProtocolErr error
 
-func tryClass_addProtocol(cls objc.Class, protocol_ **Protocol) (bool, error) {
+func tryClass_addProtocol(cls objc.Class, protocol_ *Protocol) (bool, error) {
 	if _class_addProtocol == nil {
 		return false, symbolCallError("class_addProtocol", "10.5", _class_addProtocolErr)
 	}
@@ -632,7 +202,7 @@ func tryClass_addProtocol(cls objc.Class, protocol_ **Protocol) (bool, error) {
 // Class_addProtocol adds a protocol to a class.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_addProtocol(_:_:)
-func Class_addProtocol(cls objc.Class, protocol_ **Protocol) bool {
+func Class_addProtocol(cls objc.Class, protocol_ *Protocol) bool {
 	result, callErr := tryClass_addProtocol(cls, protocol_)
 	if callErr != nil {
 		panic(callErr)
@@ -640,10 +210,10 @@ func Class_addProtocol(cls objc.Class, protocol_ **Protocol) bool {
 	return result
 }
 
-var _class_conformsToProtocol func(cls objc.Class, protocol_ **Protocol) bool
+var _class_conformsToProtocol func(cls objc.Class, protocol_ *Protocol) bool
 var _class_conformsToProtocolErr error
 
-func tryClass_conformsToProtocol(cls objc.Class, protocol_ **Protocol) (bool, error) {
+func tryClass_conformsToProtocol(cls objc.Class, protocol_ *Protocol) (bool, error) {
 	if _class_conformsToProtocol == nil {
 		return false, symbolCallError("class_conformsToProtocol", "10.5", _class_conformsToProtocolErr)
 	}
@@ -653,7 +223,7 @@ func tryClass_conformsToProtocol(cls objc.Class, protocol_ **Protocol) (bool, er
 // Class_conformsToProtocol returns a Boolean value that indicates whether a class conforms to a given protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/class_conformsToProtocol(_:_:)
-func Class_conformsToProtocol(cls objc.Class, protocol_ **Protocol) bool {
+func Class_conformsToProtocol(cls objc.Class, protocol_ *Protocol) bool {
 	result, callErr := tryClass_conformsToProtocol(cls, protocol_)
 	if callErr != nil {
 		panic(callErr)
@@ -760,29 +330,6 @@ func tryClass_createInstance(cls objc.Class, extraBytes uintptr) (Object, error)
 // See: https://developer.apple.com/documentation/ObjectiveC/class_createInstance(_:_:)
 func Class_createInstance(cls objc.Class, extraBytes uintptr) Object {
 	result, callErr := tryClass_createInstance(cls, extraBytes)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _class_createInstanceFromZone func(arg0 objc.Class, idxIvars uintptr, zone unsafe.Pointer) Object
-var _class_createInstanceFromZoneErr error
-
-func tryClass_createInstanceFromZone(arg0 objc.Class, idxIvars uintptr, zone unsafe.Pointer) (Object, error) {
-	if _class_createInstanceFromZone == nil {
-		return *new(Object), symbolCallError("class_createInstanceFromZone", "10.0", _class_createInstanceFromZoneErr)
-	}
-	return _class_createInstanceFromZone(arg0, idxIvars, zone), nil
-}
-
-// Class_createInstanceFromZone.
-//
-// Deprecated: Deprecated since macOS 10.5.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/class_createInstanceFromZone
-func Class_createInstanceFromZone(arg0 objc.Class, idxIvars uintptr, zone unsafe.Pointer) Object {
-	result, callErr := tryClass_createInstanceFromZone(arg0, idxIvars, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -1641,10 +1188,10 @@ func Objc_allocateClassPair(superclass objc.Class, name string, extraBytes uintp
 	return result
 }
 
-var _objc_allocateProtocol func(name string) **Protocol
+var _objc_allocateProtocol func(name string) *Protocol
 var _objc_allocateProtocolErr error
 
-func tryObjc_allocateProtocol(name string) (**Protocol, error) {
+func tryObjc_allocateProtocol(name string) (*Protocol, error) {
 	if _objc_allocateProtocol == nil {
 		return nil, symbolCallError("objc_allocateProtocol", "10.7", _objc_allocateProtocolErr)
 	}
@@ -1654,7 +1201,7 @@ func tryObjc_allocateProtocol(name string) (**Protocol, error) {
 // Objc_allocateProtocol creates a new protocol instance.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_allocateProtocol(_:)
-func Objc_allocateProtocol(name string) **Protocol {
+func Objc_allocateProtocol(name string) *Protocol {
 	result, callErr := tryObjc_allocateProtocol(name)
 	if callErr != nil {
 		panic(callErr)
@@ -1725,10 +1272,10 @@ func Objc_copyClassList(outCount *uint32) objc.Class {
 	return result
 }
 
-var _objc_copyClassNamesForImage func(image string, outCount *uint32) *byte
+var _objc_copyClassNamesForImage func(image string, outCount *uint32) **byte
 var _objc_copyClassNamesForImageErr error
 
-func tryObjc_copyClassNamesForImage(image string, outCount *uint32) (*byte, error) {
+func tryObjc_copyClassNamesForImage(image string, outCount *uint32) (**byte, error) {
 	if _objc_copyClassNamesForImage == nil {
 		return nil, symbolCallError("objc_copyClassNamesForImage", "10.5", _objc_copyClassNamesForImageErr)
 	}
@@ -1738,7 +1285,7 @@ func tryObjc_copyClassNamesForImage(image string, outCount *uint32) (*byte, erro
 // Objc_copyClassNamesForImage returns the names of all the classes within a specified library or framework.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_copyClassNamesForImage(_:_:)
-func Objc_copyClassNamesForImage(image string, outCount *uint32) *byte {
+func Objc_copyClassNamesForImage(image string, outCount *uint32) **byte {
 	result, callErr := tryObjc_copyClassNamesForImage(image, outCount)
 	if callErr != nil {
 		panic(callErr)
@@ -1746,10 +1293,10 @@ func Objc_copyClassNamesForImage(image string, outCount *uint32) *byte {
 	return result
 }
 
-var _objc_copyImageNames func(outCount *uint32) *byte
+var _objc_copyImageNames func(outCount *uint32) **byte
 var _objc_copyImageNamesErr error
 
-func tryObjc_copyImageNames(outCount *uint32) (*byte, error) {
+func tryObjc_copyImageNames(outCount *uint32) (**byte, error) {
 	if _objc_copyImageNames == nil {
 		return nil, symbolCallError("objc_copyImageNames", "10.5", _objc_copyImageNamesErr)
 	}
@@ -1759,7 +1306,7 @@ func tryObjc_copyImageNames(outCount *uint32) (*byte, error) {
 // Objc_copyImageNames returns the names of all the loaded Objective-C frameworks and dynamic libraries.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_copyImageNames(_:)
-func Objc_copyImageNames(outCount *uint32) *byte {
+func Objc_copyImageNames(outCount *uint32) **byte {
 	result, callErr := tryObjc_copyImageNames(outCount)
 	if callErr != nil {
 		panic(callErr)
@@ -1870,10 +1417,10 @@ func Objc_end_catch() {
 	}
 }
 
-var _objc_enumerateClasses func(image unsafe.Pointer, namePrefix string, conformingTo **Protocol, subclassing objc.Class, block func(uintptr, *bool))
+var _objc_enumerateClasses func(image unsafe.Pointer, namePrefix string, conformingTo *Protocol, subclassing objc.Class, block func(uintptr, *bool))
 var _objc_enumerateClassesErr error
 
-func tryObjc_enumerateClasses(image unsafe.Pointer, namePrefix string, conformingTo **Protocol, subclassing objc.Class, block func(uintptr, *bool)) error {
+func tryObjc_enumerateClasses(image unsafe.Pointer, namePrefix string, conformingTo *Protocol, subclassing objc.Class, block func(uintptr, *bool)) error {
 	if _objc_enumerateClasses == nil {
 		return symbolCallError("objc_enumerateClasses", "13.0", _objc_enumerateClassesErr)
 	}
@@ -1884,7 +1431,7 @@ func tryObjc_enumerateClasses(image unsafe.Pointer, namePrefix string, conformin
 // Objc_enumerateClasses.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_enumerateClasses
-func Objc_enumerateClasses(image unsafe.Pointer, namePrefix string, conformingTo **Protocol, subclassing objc.Class, block func(uintptr, *bool)) {
+func Objc_enumerateClasses(image unsafe.Pointer, namePrefix string, conformingTo *Protocol, subclassing objc.Class, block func(uintptr, *bool)) {
 	if callErr := tryObjc_enumerateClasses(image, namePrefix, conformingTo, subclassing, block); callErr != nil {
 		panic(callErr)
 	}
@@ -2055,10 +1602,10 @@ func Objc_getMetaClass(name string) Object {
 	return result
 }
 
-var _objc_getProtocol func(name string) **Protocol
+var _objc_getProtocol func(name string) *Protocol
 var _objc_getProtocolErr error
 
-func tryObjc_getProtocol(name string) (**Protocol, error) {
+func tryObjc_getProtocol(name string) (*Protocol, error) {
 	if _objc_getProtocol == nil {
 		return nil, symbolCallError("objc_getProtocol", "10.5", _objc_getProtocolErr)
 	}
@@ -2068,7 +1615,7 @@ func tryObjc_getProtocol(name string) (**Protocol, error) {
 // Objc_getProtocol returns a specified protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_getProtocol(_:)
-func Objc_getProtocol(name string) **Protocol {
+func Objc_getProtocol(name string) *Protocol {
 	result, callErr := tryObjc_getProtocol(name)
 	if callErr != nil {
 		panic(callErr)
@@ -2199,10 +1746,10 @@ func Objc_registerClassPair(cls objc.Class) {
 	}
 }
 
-var _objc_registerProtocol func(proto **Protocol)
+var _objc_registerProtocol func(proto *Protocol)
 var _objc_registerProtocolErr error
 
-func tryObjc_registerProtocol(proto **Protocol) error {
+func tryObjc_registerProtocol(proto *Protocol) error {
 	if _objc_registerProtocol == nil {
 		return symbolCallError("objc_registerProtocol", "10.7", _objc_registerProtocolErr)
 	}
@@ -2213,7 +1760,7 @@ func tryObjc_registerProtocol(proto **Protocol) error {
 // Objc_registerProtocol registers a newly created protocol with the Objective-C runtime.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/objc_registerProtocol(_:)
-func Objc_registerProtocol(proto **Protocol) {
+func Objc_registerProtocol(proto *Protocol) {
 	if callErr := tryObjc_registerProtocol(proto); callErr != nil {
 		panic(callErr)
 	}
@@ -2540,29 +2087,6 @@ func tryObject_copy(obj Object, size uintptr) (Object, error) {
 // See: https://developer.apple.com/documentation/ObjectiveC/object_copy
 func Object_copy(obj Object, size uintptr) Object {
 	result, callErr := tryObject_copy(obj, size)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _object_copyFromZone func(anObject Object, nBytes uintptr, zone unsafe.Pointer) Object
-var _object_copyFromZoneErr error
-
-func tryObject_copyFromZone(anObject Object, nBytes uintptr, zone unsafe.Pointer) (Object, error) {
-	if _object_copyFromZone == nil {
-		return *new(Object), symbolCallError("object_copyFromZone", "10.0", _object_copyFromZoneErr)
-	}
-	return _object_copyFromZone(anObject, nBytes, zone), nil
-}
-
-// Object_copyFromZone.
-//
-// Deprecated: Deprecated since macOS 10.5.
-//
-// See: https://developer.apple.com/documentation/ObjectiveC/object_copyFromZone
-func Object_copyFromZone(anObject Object, nBytes uintptr, zone unsafe.Pointer) Object {
-	result, callErr := tryObject_copyFromZone(anObject, nBytes, zone)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2903,10 +2427,10 @@ func Property_getName(property unsafe.Pointer) *byte {
 	return result
 }
 
-var _protocol_addMethodDescription func(proto **Protocol, name SEL, types string, isRequiredMethod bool, isInstanceMethod bool)
+var _protocol_addMethodDescription func(proto *Protocol, name SEL, types string, isRequiredMethod bool, isInstanceMethod bool)
 var _protocol_addMethodDescriptionErr error
 
-func tryProtocol_addMethodDescription(proto **Protocol, name SEL, types string, isRequiredMethod bool, isInstanceMethod bool) error {
+func tryProtocol_addMethodDescription(proto *Protocol, name SEL, types string, isRequiredMethod bool, isInstanceMethod bool) error {
 	if _protocol_addMethodDescription == nil {
 		return symbolCallError("protocol_addMethodDescription", "10.7", _protocol_addMethodDescriptionErr)
 	}
@@ -2917,16 +2441,16 @@ func tryProtocol_addMethodDescription(proto **Protocol, name SEL, types string, 
 // Protocol_addMethodDescription adds a method to a protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_addMethodDescription(_:_:_:_:_:)
-func Protocol_addMethodDescription(proto **Protocol, name SEL, types string, isRequiredMethod bool, isInstanceMethod bool) {
+func Protocol_addMethodDescription(proto *Protocol, name SEL, types string, isRequiredMethod bool, isInstanceMethod bool) {
 	if callErr := tryProtocol_addMethodDescription(proto, name, types, isRequiredMethod, isInstanceMethod); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _protocol_addProperty func(proto **Protocol, name string, attributes *Objc_property_attribute_t, attributeCount uint32, isRequiredProperty bool, isInstanceProperty bool)
+var _protocol_addProperty func(proto *Protocol, name string, attributes *Objc_property_attribute_t, attributeCount uint32, isRequiredProperty bool, isInstanceProperty bool)
 var _protocol_addPropertyErr error
 
-func tryProtocol_addProperty(proto **Protocol, name string, attributes *Objc_property_attribute_t, attributeCount uint32, isRequiredProperty bool, isInstanceProperty bool) error {
+func tryProtocol_addProperty(proto *Protocol, name string, attributes *Objc_property_attribute_t, attributeCount uint32, isRequiredProperty bool, isInstanceProperty bool) error {
 	if _protocol_addProperty == nil {
 		return symbolCallError("protocol_addProperty", "10.7", _protocol_addPropertyErr)
 	}
@@ -2937,16 +2461,16 @@ func tryProtocol_addProperty(proto **Protocol, name string, attributes *Objc_pro
 // Protocol_addProperty adds a property to a protocol that is under construction.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_addProperty(_:_:_:_:_:_:)
-func Protocol_addProperty(proto **Protocol, name string, attributes *Objc_property_attribute_t, attributeCount uint32, isRequiredProperty bool, isInstanceProperty bool) {
+func Protocol_addProperty(proto *Protocol, name string, attributes *Objc_property_attribute_t, attributeCount uint32, isRequiredProperty bool, isInstanceProperty bool) {
 	if callErr := tryProtocol_addProperty(proto, name, attributes, attributeCount, isRequiredProperty, isInstanceProperty); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _protocol_addProtocol func(proto **Protocol, addition **Protocol)
+var _protocol_addProtocol func(proto *Protocol, addition *Protocol)
 var _protocol_addProtocolErr error
 
-func tryProtocol_addProtocol(proto **Protocol, addition **Protocol) error {
+func tryProtocol_addProtocol(proto *Protocol, addition *Protocol) error {
 	if _protocol_addProtocol == nil {
 		return symbolCallError("protocol_addProtocol", "10.7", _protocol_addProtocolErr)
 	}
@@ -2957,16 +2481,16 @@ func tryProtocol_addProtocol(proto **Protocol, addition **Protocol) error {
 // Protocol_addProtocol adds a registered protocol to another protocol that is under construction.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_addProtocol(_:_:)
-func Protocol_addProtocol(proto **Protocol, addition **Protocol) {
+func Protocol_addProtocol(proto *Protocol, addition *Protocol) {
 	if callErr := tryProtocol_addProtocol(proto, addition); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _protocol_conformsToProtocol func(proto **Protocol, other **Protocol) bool
+var _protocol_conformsToProtocol func(proto *Protocol, other *Protocol) bool
 var _protocol_conformsToProtocolErr error
 
-func tryProtocol_conformsToProtocol(proto **Protocol, other **Protocol) (bool, error) {
+func tryProtocol_conformsToProtocol(proto *Protocol, other *Protocol) (bool, error) {
 	if _protocol_conformsToProtocol == nil {
 		return false, symbolCallError("protocol_conformsToProtocol", "10.5", _protocol_conformsToProtocolErr)
 	}
@@ -2976,7 +2500,7 @@ func tryProtocol_conformsToProtocol(proto **Protocol, other **Protocol) (bool, e
 // Protocol_conformsToProtocol returns a Boolean value that indicates whether one protocol conforms to another protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_conformsToProtocol(_:_:)
-func Protocol_conformsToProtocol(proto **Protocol, other **Protocol) bool {
+func Protocol_conformsToProtocol(proto *Protocol, other *Protocol) bool {
 	result, callErr := tryProtocol_conformsToProtocol(proto, other)
 	if callErr != nil {
 		panic(callErr)
@@ -2984,10 +2508,10 @@ func Protocol_conformsToProtocol(proto **Protocol, other **Protocol) bool {
 	return result
 }
 
-var _protocol_copyMethodDescriptionList func(proto **Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) *Objc_method_description
+var _protocol_copyMethodDescriptionList func(proto *Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) *Objc_method_description
 var _protocol_copyMethodDescriptionListErr error
 
-func tryProtocol_copyMethodDescriptionList(proto **Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) (*Objc_method_description, error) {
+func tryProtocol_copyMethodDescriptionList(proto *Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) (*Objc_method_description, error) {
 	if _protocol_copyMethodDescriptionList == nil {
 		return nil, symbolCallError("protocol_copyMethodDescriptionList", "10.5", _protocol_copyMethodDescriptionListErr)
 	}
@@ -2997,7 +2521,7 @@ func tryProtocol_copyMethodDescriptionList(proto **Protocol, isRequiredMethod bo
 // Protocol_copyMethodDescriptionList returns an array of method descriptions of methods meeting a given specification for a given protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyMethodDescriptionList(_:_:_:_:)
-func Protocol_copyMethodDescriptionList(proto **Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) *Objc_method_description {
+func Protocol_copyMethodDescriptionList(proto *Protocol, isRequiredMethod bool, isInstanceMethod bool, outCount *uint32) *Objc_method_description {
 	result, callErr := tryProtocol_copyMethodDescriptionList(proto, isRequiredMethod, isInstanceMethod, outCount)
 	if callErr != nil {
 		panic(callErr)
@@ -3005,10 +2529,10 @@ func Protocol_copyMethodDescriptionList(proto **Protocol, isRequiredMethod bool,
 	return result
 }
 
-var _protocol_copyPropertyList func(proto **Protocol, outCount *uint32) *Objc_property_t
+var _protocol_copyPropertyList func(proto *Protocol, outCount *uint32) *Objc_property_t
 var _protocol_copyPropertyListErr error
 
-func tryProtocol_copyPropertyList(proto **Protocol, outCount *uint32) (*Objc_property_t, error) {
+func tryProtocol_copyPropertyList(proto *Protocol, outCount *uint32) (*Objc_property_t, error) {
 	if _protocol_copyPropertyList == nil {
 		return nil, symbolCallError("protocol_copyPropertyList", "10.5", _protocol_copyPropertyListErr)
 	}
@@ -3018,7 +2542,7 @@ func tryProtocol_copyPropertyList(proto **Protocol, outCount *uint32) (*Objc_pro
 // Protocol_copyPropertyList returns an array of the properties declared by a protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyPropertyList(_:_:)
-func Protocol_copyPropertyList(proto **Protocol, outCount *uint32) *Objc_property_t {
+func Protocol_copyPropertyList(proto *Protocol, outCount *uint32) *Objc_property_t {
 	result, callErr := tryProtocol_copyPropertyList(proto, outCount)
 	if callErr != nil {
 		panic(callErr)
@@ -3026,10 +2550,10 @@ func Protocol_copyPropertyList(proto **Protocol, outCount *uint32) *Objc_propert
 	return result
 }
 
-var _protocol_copyPropertyList2 func(proto **Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) *Objc_property_t
+var _protocol_copyPropertyList2 func(proto *Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) *Objc_property_t
 var _protocol_copyPropertyList2Err error
 
-func tryProtocol_copyPropertyList2(proto **Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) (*Objc_property_t, error) {
+func tryProtocol_copyPropertyList2(proto *Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) (*Objc_property_t, error) {
 	if _protocol_copyPropertyList2 == nil {
 		return nil, symbolCallError("protocol_copyPropertyList2", "10.12", _protocol_copyPropertyList2Err)
 	}
@@ -3039,7 +2563,7 @@ func tryProtocol_copyPropertyList2(proto **Protocol, outCount *uint32, isRequire
 // Protocol_copyPropertyList2.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyPropertyList2(_:_:_:_:)
-func Protocol_copyPropertyList2(proto **Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) *Objc_property_t {
+func Protocol_copyPropertyList2(proto *Protocol, outCount *uint32, isRequiredProperty bool, isInstanceProperty bool) *Objc_property_t {
 	result, callErr := tryProtocol_copyPropertyList2(proto, outCount, isRequiredProperty, isInstanceProperty)
 	if callErr != nil {
 		panic(callErr)
@@ -3047,10 +2571,10 @@ func Protocol_copyPropertyList2(proto **Protocol, outCount *uint32, isRequiredPr
 	return result
 }
 
-var _protocol_copyProtocolList func(proto **Protocol, outCount *uint32) **Protocol
+var _protocol_copyProtocolList func(proto *Protocol, outCount *uint32) **Protocol
 var _protocol_copyProtocolListErr error
 
-func tryProtocol_copyProtocolList(proto **Protocol, outCount *uint32) (**Protocol, error) {
+func tryProtocol_copyProtocolList(proto *Protocol, outCount *uint32) (**Protocol, error) {
 	if _protocol_copyProtocolList == nil {
 		return nil, symbolCallError("protocol_copyProtocolList", "10.5", _protocol_copyProtocolListErr)
 	}
@@ -3060,7 +2584,7 @@ func tryProtocol_copyProtocolList(proto **Protocol, outCount *uint32) (**Protoco
 // Protocol_copyProtocolList returns an array of the protocols adopted by a protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_copyProtocolList(_:_:)
-func Protocol_copyProtocolList(proto **Protocol, outCount *uint32) **Protocol {
+func Protocol_copyProtocolList(proto *Protocol, outCount *uint32) **Protocol {
 	result, callErr := tryProtocol_copyProtocolList(proto, outCount)
 	if callErr != nil {
 		panic(callErr)
@@ -3068,10 +2592,10 @@ func Protocol_copyProtocolList(proto **Protocol, outCount *uint32) **Protocol {
 	return result
 }
 
-var _protocol_getMethodDescription func(proto **Protocol, aSel SEL, isRequiredMethod bool, isInstanceMethod bool) Objc_method_description
+var _protocol_getMethodDescription func(proto *Protocol, aSel SEL, isRequiredMethod bool, isInstanceMethod bool) Objc_method_description
 var _protocol_getMethodDescriptionErr error
 
-func tryProtocol_getMethodDescription(proto **Protocol, aSel SEL, isRequiredMethod bool, isInstanceMethod bool) (Objc_method_description, error) {
+func tryProtocol_getMethodDescription(proto *Protocol, aSel SEL, isRequiredMethod bool, isInstanceMethod bool) (Objc_method_description, error) {
 	if _protocol_getMethodDescription == nil {
 		return *new(Objc_method_description), symbolCallError("protocol_getMethodDescription", "10.5", _protocol_getMethodDescriptionErr)
 	}
@@ -3081,7 +2605,7 @@ func tryProtocol_getMethodDescription(proto **Protocol, aSel SEL, isRequiredMeth
 // Protocol_getMethodDescription returns a method description structure for a specified method of a given protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_getMethodDescription(_:_:_:_:)
-func Protocol_getMethodDescription(proto **Protocol, aSel SEL, isRequiredMethod bool, isInstanceMethod bool) Objc_method_description {
+func Protocol_getMethodDescription(proto *Protocol, aSel SEL, isRequiredMethod bool, isInstanceMethod bool) Objc_method_description {
 	result, callErr := tryProtocol_getMethodDescription(proto, aSel, isRequiredMethod, isInstanceMethod)
 	if callErr != nil {
 		panic(callErr)
@@ -3089,10 +2613,10 @@ func Protocol_getMethodDescription(proto **Protocol, aSel SEL, isRequiredMethod 
 	return result
 }
 
-var _protocol_getName func(proto **Protocol) *byte
+var _protocol_getName func(proto *Protocol) *byte
 var _protocol_getNameErr error
 
-func tryProtocol_getName(proto **Protocol) (*byte, error) {
+func tryProtocol_getName(proto *Protocol) (*byte, error) {
 	if _protocol_getName == nil {
 		return nil, symbolCallError("protocol_getName", "10.5", _protocol_getNameErr)
 	}
@@ -3102,7 +2626,7 @@ func tryProtocol_getName(proto **Protocol) (*byte, error) {
 // Protocol_getName returns the name of a protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_getName(_:)
-func Protocol_getName(proto **Protocol) *byte {
+func Protocol_getName(proto *Protocol) *byte {
 	result, callErr := tryProtocol_getName(proto)
 	if callErr != nil {
 		panic(callErr)
@@ -3110,10 +2634,10 @@ func Protocol_getName(proto **Protocol) *byte {
 	return result
 }
 
-var _protocol_getProperty func(proto **Protocol, name string, isRequiredProperty bool, isInstanceProperty bool) unsafe.Pointer
+var _protocol_getProperty func(proto *Protocol, name string, isRequiredProperty bool, isInstanceProperty bool) unsafe.Pointer
 var _protocol_getPropertyErr error
 
-func tryProtocol_getProperty(proto **Protocol, name string, isRequiredProperty bool, isInstanceProperty bool) (unsafe.Pointer, error) {
+func tryProtocol_getProperty(proto *Protocol, name string, isRequiredProperty bool, isInstanceProperty bool) (unsafe.Pointer, error) {
 	if _protocol_getProperty == nil {
 		return nil, symbolCallError("protocol_getProperty", "10.5", _protocol_getPropertyErr)
 	}
@@ -3123,7 +2647,7 @@ func tryProtocol_getProperty(proto **Protocol, name string, isRequiredProperty b
 // Protocol_getProperty returns the specified property of a given protocol.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_getProperty(_:_:_:_:)
-func Protocol_getProperty(proto **Protocol, name string, isRequiredProperty bool, isInstanceProperty bool) unsafe.Pointer {
+func Protocol_getProperty(proto *Protocol, name string, isRequiredProperty bool, isInstanceProperty bool) unsafe.Pointer {
 	result, callErr := tryProtocol_getProperty(proto, name, isRequiredProperty, isInstanceProperty)
 	if callErr != nil {
 		panic(callErr)
@@ -3131,10 +2655,10 @@ func Protocol_getProperty(proto **Protocol, name string, isRequiredProperty bool
 	return result
 }
 
-var _protocol_isEqual func(proto **Protocol, other **Protocol) bool
+var _protocol_isEqual func(proto *Protocol, other *Protocol) bool
 var _protocol_isEqualErr error
 
-func tryProtocol_isEqual(proto **Protocol, other **Protocol) (bool, error) {
+func tryProtocol_isEqual(proto *Protocol, other *Protocol) (bool, error) {
 	if _protocol_isEqual == nil {
 		return false, symbolCallError("protocol_isEqual", "10.5", _protocol_isEqualErr)
 	}
@@ -3144,7 +2668,7 @@ func tryProtocol_isEqual(proto **Protocol, other **Protocol) (bool, error) {
 // Protocol_isEqual returns a Boolean value that indicates whether two protocols are equal.
 //
 // See: https://developer.apple.com/documentation/ObjectiveC/protocol_isEqual(_:_:)
-func Protocol_isEqual(proto **Protocol, other **Protocol) bool {
+func Protocol_isEqual(proto *Protocol, other *Protocol) bool {
 	result, callErr := tryProtocol_isEqual(proto, other)
 	if callErr != nil {
 		panic(callErr)
@@ -3261,27 +2785,6 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_nXCompareHashTables, &_nXCompareHashTablesErr, frameworkHandle, "NXCompareHashTables", "10.0")
-	registerFunc(&_nXCopyHashTable, &_nXCopyHashTableErr, frameworkHandle, "NXCopyHashTable", "10.0")
-	registerFunc(&_nXCountHashTable, &_nXCountHashTableErr, frameworkHandle, "NXCountHashTable", "10.0")
-	registerFunc(&_nXCreateHashTable, &_nXCreateHashTableErr, frameworkHandle, "NXCreateHashTable", "10.0")
-	registerFunc(&_nXCreateHashTableFromZone, &_nXCreateHashTableFromZoneErr, frameworkHandle, "NXCreateHashTableFromZone", "10.0")
-	registerFunc(&_nXEmptyHashTable, &_nXEmptyHashTableErr, frameworkHandle, "NXEmptyHashTable", "10.0")
-	registerFunc(&_nXFreeHashTable, &_nXFreeHashTableErr, frameworkHandle, "NXFreeHashTable", "10.0")
-	registerFunc(&_nXHashGet, &_nXHashGetErr, frameworkHandle, "NXHashGet", "10.0")
-	registerFunc(&_nXHashInsert, &_nXHashInsertErr, frameworkHandle, "NXHashInsert", "10.0")
-	registerFunc(&_nXHashInsertIfAbsent, &_nXHashInsertIfAbsentErr, frameworkHandle, "NXHashInsertIfAbsent", "10.0")
-	registerFunc(&_nXHashMember, &_nXHashMemberErr, frameworkHandle, "NXHashMember", "10.0")
-	registerFunc(&_nXHashRemove, &_nXHashRemoveErr, frameworkHandle, "NXHashRemove", "10.0")
-	registerFunc(&_nXInitHashState, &_nXInitHashStateErr, frameworkHandle, "NXInitHashState", "10.0")
-	registerFunc(&_nXNextHashState, &_nXNextHashStateErr, frameworkHandle, "NXNextHashState", "10.0")
-	registerFunc(&_nXNoEffectFree, &_nXNoEffectFreeErr, frameworkHandle, "NXNoEffectFree", "10.0")
-	registerFunc(&_nXPtrHash, &_nXPtrHashErr, frameworkHandle, "NXPtrHash", "10.0")
-	registerFunc(&_nXPtrIsEqual, &_nXPtrIsEqualErr, frameworkHandle, "NXPtrIsEqual", "10.0")
-	registerFunc(&_nXReallyFree, &_nXReallyFreeErr, frameworkHandle, "NXReallyFree", "10.0")
-	registerFunc(&_nXResetHashTable, &_nXResetHashTableErr, frameworkHandle, "NXResetHashTable", "10.0")
-	registerFunc(&_nXStrHash, &_nXStrHashErr, frameworkHandle, "NXStrHash", "10.0")
-	registerFunc(&_nXStrIsEqual, &_nXStrIsEqualErr, frameworkHandle, "NXStrIsEqual", "10.0")
 	registerFunc(&_class_addIvar, &_class_addIvarErr, frameworkHandle, "class_addIvar", "10.5")
 	registerFunc(&_class_addMethod, &_class_addMethodErr, frameworkHandle, "class_addMethod", "10.5")
 	registerFunc(&_class_addProperty, &_class_addPropertyErr, frameworkHandle, "class_addProperty", "10.7")
@@ -3292,7 +2795,6 @@ func init() {
 	registerFunc(&_class_copyPropertyList, &_class_copyPropertyListErr, frameworkHandle, "class_copyPropertyList", "10.5")
 	registerFunc(&_class_copyProtocolList, &_class_copyProtocolListErr, frameworkHandle, "class_copyProtocolList", "10.5")
 	registerFunc(&_class_createInstance, &_class_createInstanceErr, frameworkHandle, "class_createInstance", "10.0")
-	registerFunc(&_class_createInstanceFromZone, &_class_createInstanceFromZoneErr, frameworkHandle, "class_createInstanceFromZone", "10.0")
 	registerFunc(&_class_getClassMethod, &_class_getClassMethodErr, frameworkHandle, "class_getClassMethod", "10.0")
 	registerFunc(&_class_getClassVariable, &_class_getClassVariableErr, frameworkHandle, "class_getClassVariable", "10.5")
 	registerFunc(&_class_getImageName, &_class_getImageNameErr, frameworkHandle, "class_getImageName", "10.5")
@@ -3378,7 +2880,6 @@ func init() {
 	registerFunc(&_objc_sync_exit, &_objc_sync_exitErr, frameworkHandle, "objc_sync_exit", "10.3")
 	registerFunc(&_objc_terminate, &_objc_terminateErr, frameworkHandle, "objc_terminate", "10.8")
 	registerFunc(&_object_copy, &_object_copyErr, frameworkHandle, "object_copy", "10.0")
-	registerFunc(&_object_copyFromZone, &_object_copyFromZoneErr, frameworkHandle, "object_copyFromZone", "10.0")
 	registerFunc(&_object_dispose, &_object_disposeErr, frameworkHandle, "object_dispose", "10.0")
 	registerFunc(&_object_getClass, &_object_getClassErr, frameworkHandle, "object_getClass", "10.5")
 	registerFunc(&_object_getClassName, &_object_getClassNameErr, frameworkHandle, "object_getClassName", "10.0")

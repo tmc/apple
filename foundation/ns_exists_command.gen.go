@@ -96,12 +96,18 @@ func NewNSExistsCommand() NSExistsCommand {
 	return rv
 }
 
+// Deprecated: use NewNSExistsCommand instead.
+var NewExistsCommand = NewNSExistsCommand
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewExistsCommandWithCoder(inCoder INSCoder) NSExistsCommand {
+func NewNSExistsCommandWithCoder(inCoder INSCoder) NSExistsCommand {
 	instance := getNSExistsCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSExistsCommandFromID(rv)
 }
+
+// Deprecated: use NewNSExistsCommandWithCoder instead.
+var NewExistsCommandWithCoder = NewNSExistsCommandWithCoder
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -118,8 +124,11 @@ func NewExistsCommandWithCoder(inCoder INSCoder) NSExistsCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewExistsCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSExistsCommand {
+func NewNSExistsCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSExistsCommand {
 	instance := getNSExistsCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSExistsCommandFromID(rv)
 }
+
+// Deprecated: use NewNSExistsCommandWithCommandDescription instead.
+var NewExistsCommandWithCommandDescription = NewNSExistsCommandWithCommandDescription

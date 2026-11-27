@@ -124,6 +124,9 @@ func NewNSMetadataItem() NSMetadataItem {
 	return rv
 }
 
+// Deprecated: use NewNSMetadataItem instead.
+var NewMetadataItem = NewNSMetadataItem
+
 // Initializes a metadata item with a given URL.
 //
 // url: The URL for the metadata item.
@@ -133,11 +136,14 @@ func NewNSMetadataItem() NSMetadataItem {
 // A metadata item for the file identified by `url`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMetadataItem/init(url:)
-func NewMetadataItemWithURL(url INSURL) NSMetadataItem {
+func NewNSMetadataItemWithURL(url INSURL) NSMetadataItem {
 	instance := getNSMetadataItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return NSMetadataItemFromID(rv)
 }
+
+// Deprecated: use NewNSMetadataItemWithURL instead.
+var NewMetadataItemWithURL = NewNSMetadataItemWithURL
 
 // Initializes a metadata item with a given URL.
 //

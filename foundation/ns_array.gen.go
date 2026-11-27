@@ -445,9 +445,9 @@ type INSArray interface {
 	// Analyzes the array and returns a “hint” that speeds the sorting of the array when the hint is supplied to [sortedArray(_:context:hint:)](<https://developer.apple.com/documentation/Foundation/NSArray/sortedArray(_:context:hint:)>).
 	SortedArrayHint() INSData
 	// Returns a new array that lists the receiving array’s elements in ascending order as defined by the comparison function `comparator`.
-	SortedArrayUsingFunctionContext(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject
+	SortedArrayUsingFunctionContext(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject
 	// Returns a new array that lists the receiving array’s elements in ascending order as defined by the comparison function `comparator`.
-	SortedArrayUsingFunctionContextHint(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject
+	SortedArrayUsingFunctionContextHint(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject
 	// Returns a copy of the receiving array sorted as specified by a given array of sort descriptors.
 	SortedArrayUsingDescriptors(sortDescriptors []NSSortDescriptor) []objectivec.IObject
 	// Returns an array that lists the receiving array’s elements in ascending order, as determined by the comparison method specified by a given selector.
@@ -541,6 +541,9 @@ func NewNSArray() NSArray {
 	return rv
 }
 
+// Deprecated: use NewNSArray instead.
+var NewArray = NewNSArray
+
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
 //
@@ -557,11 +560,14 @@ func NewNSArray() NSArray {
 // modified.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:)-o72h
-func NewArrayWithArray(array []objectivec.IObject) NSArray {
+func NewNSArrayWithArray(array []objectivec.IObject) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSArrayFromID(rv)
 }
+
+// Deprecated: use NewNSArrayWithArray instead.
+var NewArrayWithArray = NewNSArrayWithArray
 
 // Initializes a newly allocated array using `anArray` as the source of data
 // objects for the array.
@@ -597,22 +603,28 @@ func NewArrayWithArray(array []objectivec.IObject) NSArray {
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
+func NewNSArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:copyItems:"), objectivec.IObjectSliceToNSArray(array), flag)
 	return NSArrayFromID(rv)
 }
+
+// Deprecated: use NewNSArrayWithArrayCopyItems instead.
+var NewArrayWithArrayCopyItems = NewNSArrayWithArrayCopyItems
 
 // # Return Value
 //
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(coder:)
-func NewArrayWithCoder(coder INSCoder) NSArray {
+func NewNSArrayWithCoder(coder INSCoder) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSArrayFromID(rv)
 }
+
+// Deprecated: use NewNSArrayWithCoder instead.
+var NewArrayWithCoder = NewNSArrayWithCoder
 
 // Creates and returns an array containing a given object.
 //
@@ -628,10 +640,13 @@ func NewArrayWithCoder(coder INSCoder) NSArray {
 // create an array containing a given object:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(object:)
-func NewArrayWithObject(anObject objectivec.IObject) NSArray {
+func NewNSArrayWithObject(anObject objectivec.IObject) NSArray {
 	rv := objc.Send[objc.ID](objc.ID(getNSArrayClass().class), objc.Sel("arrayWithObject:"), anObject)
 	return NSArrayFromID(rv)
 }
+
+// Deprecated: use NewNSArrayWithObject instead.
+var NewArrayWithObject = NewNSArrayWithObject
 
 // Initializes a newly allocated array by placing in it the objects in the
 // argument list.
@@ -654,11 +669,14 @@ func NewArrayWithObject(anObject objectivec.IObject) NSArray {
 // This method is a designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/initWithObjects:
-func NewArrayWithObjects(firstObj objectivec.IObject) NSArray {
+func NewNSArrayWithObjects(firstObj objectivec.IObject) NSArray {
 	instance := getNSArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSArrayFromID(rv)
 }
+
+// Deprecated: use NewNSArrayWithObjects instead.
+var NewArrayWithObjects = NewNSArrayWithObjects
 
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
@@ -1312,7 +1330,7 @@ func (a NSArray) IndexOfObjectInSortedRangeOptionsUsingComparator(obj objectivec
 func (a NSArray) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 	_block0, _cleanup0 := NewIObjectUintBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
 }
 
 // Executes a given closure or block using each object in the array with the
@@ -1344,7 +1362,7 @@ func (a NSArray) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 func (a NSArray) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block1, _cleanup1 := NewIObjectUintBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Executes a given block using the objects in the array at the specified
@@ -1382,7 +1400,7 @@ func (a NSArray) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions
 func (a NSArray) EnumerateObjectsAtIndexesOptionsUsingBlock(s INSIndexSet, opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block2, _cleanup2 := NewIObjectUintBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
 }
 
 // Returns the first object contained in the receiving array that’s equal to
@@ -1546,7 +1564,7 @@ func (a NSArray) SubarrayWithRange(range_ NSRange) []objectivec.IObject {
 // A sorted version of `anArray` is created in this way:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/sortedArray(_:context:)
-func (a NSArray) SortedArrayUsingFunctionContext(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject {
+func (a NSArray) SortedArrayUsingFunctionContext(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) []objectivec.IObject {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("sortedArrayUsingFunction:context:"), comparator, context)
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
 		return objectivec.Object{ID: id}
@@ -1594,7 +1612,7 @@ func (a NSArray) SortedArrayUsingFunctionContext(comparator func(objectivec.IObj
 // perform a cheap merge sort with {C} that yields {A, B, C, E, F}.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/sortedArray(_:context:hint:)
-func (a NSArray) SortedArrayUsingFunctionContextHint(comparator func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject {
+func (a NSArray) SortedArrayUsingFunctionContextHint(comparator func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer, hint INSData) []objectivec.IObject {
 	rv := objc.Send[[]objc.ID](a.ID, objc.Sel("sortedArrayUsingFunction:context:hint:"), comparator, context, hint)
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
 		return objectivec.Object{ID: id}
@@ -1828,7 +1846,7 @@ func (a NSArray) PathsMatchingExtensions(filterTypes []string) []string {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/removeObserver(_:fromObjectsAt:forKeyPath:context:)
 func (a NSArray) RemoveObserverFromObjectsAtIndexesForKeyPathContext(observer objectivec.NSObject, indexes INSIndexSet, keyPath string, context unsafe.Pointer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:context:"), observer, indexes, objc.String(keyPath), context)
+	objc.Send[struct{}](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:context:"), observer, indexes, objc.String(keyPath), context)
 }
 
 // Registers an observer to receive key value observer notifications for the
@@ -1857,7 +1875,7 @@ func (a NSArray) RemoveObserverFromObjectsAtIndexesForKeyPathContext(observer ob
 //
 // [addObserver(_:forKeyPath:options:context:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/addObserver(_:forKeyPath:options:context:)
 func (a NSArray) AddObserverToObjectsAtIndexesForKeyPathOptionsContext(observer objectivec.NSObject, indexes INSIndexSet, keyPath string, options uint, context unsafe.Pointer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addObserver:toObjectsAtIndexes:forKeyPath:options:context:"), observer, indexes, objc.String(keyPath), options, context)
+	objc.Send[struct{}](a.ID, objc.Sel("addObserver:toObjectsAtIndexes:forKeyPath:options:context:"), observer, indexes, objc.String(keyPath), options, context)
 }
 
 // Removes `anObserver` from all key value observer notifications associated
@@ -1880,7 +1898,7 @@ func (a NSArray) AddObserverToObjectsAtIndexesForKeyPathOptionsContext(observer 
 //
 // [removeObserver(_:forKeyPath:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/removeObserver(_:forKeyPath:)
 func (a NSArray) RemoveObserverFromObjectsAtIndexesForKeyPath(observer objectivec.NSObject, indexes INSIndexSet, keyPath string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:"), observer, indexes, objc.String(keyPath))
+	objc.Send[struct{}](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:"), observer, indexes, objc.String(keyPath))
 }
 
 // Returns a new array that lists this array’s elements in a random order.
@@ -2060,7 +2078,7 @@ func (a NSArray) DifferenceFromArrayWithOptionsUsingEquivalenceTest(other []obje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSArray) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated array by placing in it the objects in the
@@ -2104,7 +2122,7 @@ func (a NSArray) InitWithObjects(firstObj objectivec.IObject) NSArray {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/makeObjectsPerformSelector:
 func (a NSArray) MakeObjectsPerformSelector(aSelector objc.SEL) {
-	objc.Send[objc.ID](a.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
+	objc.Send[struct{}](a.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
 }
 
 // Sends the `aSelector` message to each object in the array, starting with
@@ -2124,7 +2142,7 @@ func (a NSArray) MakeObjectsPerformSelector(aSelector objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/makeObjectsPerformSelector:withObject:
 func (a NSArray) MakeObjectsPerformSelectorWithObject(aSelector objc.SEL, argument objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
+	objc.Send[struct{}](a.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
 }
 
 // Creates and returns an empty array.

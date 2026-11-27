@@ -183,12 +183,18 @@ func NewNSOrthography() NSOrthography {
 	return rv
 }
 
+// Deprecated: use NewNSOrthography instead.
+var NewOrthography = NewNSOrthography
+
 // See: https://developer.apple.com/documentation/Foundation/NSOrthography/init(coder:)
-func NewOrthographyWithCoder(coder INSCoder) NSOrthography {
+func NewNSOrthographyWithCoder(coder INSCoder) NSOrthography {
 	instance := getNSOrthographyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSOrthographyFromID(rv)
 }
+
+// Deprecated: use NewNSOrthographyWithCoder instead.
+var NewOrthographyWithCoder = NewNSOrthographyWithCoder
 
 // Creates an orthography object with the specified dominant script and
 // language map.
@@ -211,11 +217,14 @@ func NewOrthographyWithCoder(coder INSCoder) NSOrthography {
 // one or more languages.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrthography/init(dominantScript:languageMap:)
-func NewOrthographyWithDominantScriptLanguageMap(script string, map_ INSDictionary) NSOrthography {
+func NewNSOrthographyWithDominantScriptLanguageMap(script string, map_ INSDictionary) NSOrthography {
 	instance := getNSOrthographyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDominantScript:languageMap:"), objc.String(script), map_)
 	return NSOrthographyFromID(rv)
 }
+
+// Deprecated: use NewNSOrthographyWithDominantScriptLanguageMap instead.
+var NewOrthographyWithDominantScriptLanguageMap = NewNSOrthographyWithDominantScriptLanguageMap
 
 // Creates an orthography object with the specified dominant script and
 // language map.
@@ -285,7 +294,7 @@ func (o NSOrthography) InitWithCoder(coder INSCoder) NSOrthography {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (o NSOrthography) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns an orthography object with the default language map for

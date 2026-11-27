@@ -191,11 +191,14 @@ func NewByteCountFormatter() ByteCountFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewByteCountFormatterWithCoder(coder INSCoder) ByteCountFormatter {
+func NewNSByteCountFormatterWithCoder(coder INSCoder) ByteCountFormatter {
 	instance := getByteCountFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ByteCountFormatterFromID(rv)
 }
+
+// Deprecated: use NewNSByteCountFormatterWithCoder instead.
+var NewByteCountFormatterWithCoder = NewNSByteCountFormatterWithCoder
 
 // Converts a byte count into a string without creating an [NSNumber] object.
 //

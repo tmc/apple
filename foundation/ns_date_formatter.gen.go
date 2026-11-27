@@ -501,11 +501,14 @@ func NewDateFormatter() DateFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewDateFormatterWithCoder(coder INSCoder) DateFormatter {
+func NewNSDateFormatterWithCoder(coder INSCoder) DateFormatter {
 	instance := getDateFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DateFormatterFromID(rv)
 }
+
+// Deprecated: use NewNSDateFormatterWithCoder instead.
+var NewDateFormatterWithCoder = NewNSDateFormatterWithCoder
 
 // Returns a date representation of a specified string that the system
 // interprets using the receiver’s current settings.
@@ -576,7 +579,7 @@ func (d DateFormatter) StringFromDate(date INSDate) string {
 // [Date and Time Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DatesAndTimes/DatesAndTimes.html#//apple_ref/doc/uid/10000039i
 // [Data Formatting Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i
 func (d DateFormatter) SetLocalizedDateFormatFromTemplate(dateFormatTemplate string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setLocalizedDateFormatFromTemplate:"), objc.String(dateFormatTemplate))
+	objc.Send[struct{}](d.ID, objc.Sel("setLocalizedDateFormatFromTemplate:"), objc.String(dateFormatTemplate))
 }
 
 // Returns a string representation of a specified date, that the system

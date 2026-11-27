@@ -129,12 +129,18 @@ func NewNSScriptWhoseTest() NSScriptWhoseTest {
 	return rv
 }
 
+// Deprecated: use NewNSScriptWhoseTest instead.
+var NewScriptWhoseTest = NewNSScriptWhoseTest
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptWhoseTest/init(coder:)
-func NewScriptWhoseTestWithCoder(inCoder INSCoder) NSScriptWhoseTest {
+func NewNSScriptWhoseTestWithCoder(inCoder INSCoder) NSScriptWhoseTest {
 	instance := getNSScriptWhoseTestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSScriptWhoseTestFromID(rv)
 }
+
+// Deprecated: use NewNSScriptWhoseTestWithCoder instead.
+var NewScriptWhoseTestWithCoder = NewNSScriptWhoseTestWithCoder
 
 // Returns a Boolean value that indicates whether the test represented by the
 // receiver evaluates to true.
@@ -162,7 +168,7 @@ func (s NSScriptWhoseTest) InitWithCoder(inCoder INSCoder) NSScriptWhoseTest {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSScriptWhoseTest) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Protocol methods for NSCoding

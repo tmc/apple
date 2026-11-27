@@ -115,6 +115,9 @@ func NewNSUserAppleScriptTask() NSUserAppleScriptTask {
 	return rv
 }
 
+// Deprecated: use NewNSUserAppleScriptTask instead.
+var NewUserAppleScriptTask = NewNSUserAppleScriptTask
+
 // Return a user script task instance given a URL for a script file.
 //
 // url: The script URL.
@@ -133,7 +136,7 @@ func NewNSUserAppleScriptTask() NSUserAppleScriptTask {
 // If invoked from a subclass, the result will be that class or `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/init(url:)
-func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, error) {
+func NewNSUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, error) {
 	var errorPtr objc.ID
 	instance := getNSUserAppleScriptTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -146,6 +149,9 @@ func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, erro
 	}
 	return NSUserAppleScriptTaskFromID(rv), nil
 }
+
+// Deprecated: use NewNSUserAppleScriptTaskWithURLError instead.
+var NewUserAppleScriptTaskWithURLError = NewNSUserAppleScriptTaskWithURLError
 
 // Execute the AppleScript script by sending it the specified Apple event.
 //
@@ -166,8 +172,9 @@ func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, erro
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserAppleScriptTask/execute(withAppleEvent:completionHandler:)
 func (u NSUserAppleScriptTask) ExecuteWithAppleEventCompletionHandler(event INSAppleEventDescriptor, handler AppleEventDescriptorErrorHandler) {
-	_block1, _ := NewAppleEventDescriptorErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithAppleEvent:completionHandler:"), event, _block1)
+	_block1, _cleanup1 := NewAppleEventDescriptorErrorBlock(handler)
+	defer _cleanup1()
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithAppleEvent:completionHandler:"), event, _block1)
 }
 
 // ExecuteWithAppleEvent is a synchronous wrapper around [NSUserAppleScriptTask.ExecuteWithAppleEventCompletionHandler].

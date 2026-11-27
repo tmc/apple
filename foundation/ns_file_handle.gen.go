@@ -110,10 +110,8 @@ func (fc FileHandleClass) Alloc() FileHandle {
 //
 // # Monitoring for Readability and Writability
 //
-//   - [FileHandle.ReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
-//   - [FileHandle.SetReadabilityHandler]
-//   - [FileHandle.WriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
-//   - [FileHandle.SetWriteabilityHandler]
+//   - [FileHandle.SetReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
+//   - [FileHandle.SetWriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
 //
 // # Deprecated
 //
@@ -176,10 +174,8 @@ func NSFileHandleFromID(id objc.ID) FileHandle { return FileHandleFromID(id) }
 //
 // # Monitoring for Readability and Writability
 //
-//   - [IFileHandle.ReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
-//   - [IFileHandle.SetReadabilityHandler]
-//   - [IFileHandle.WriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
-//   - [IFileHandle.SetWriteabilityHandler]
+//   - [IFileHandle.SetReadabilityHandler]: The block to use for reading the contents of the file handle asynchronously.
+//   - [IFileHandle.SetWriteabilityHandler]: The block to use for writing the contents of the file handle asynchronously.
 //
 // # Deprecated
 //
@@ -244,10 +240,8 @@ type IFileHandle interface {
 	// Topic: Monitoring for Readability and Writability
 
 	// The block to use for reading the contents of the file handle asynchronously.
-	ReadabilityHandler() FileHandleHandler
 	SetReadabilityHandler(value FileHandleHandler)
 	// The block to use for writing the contents of the file handle asynchronously.
-	WriteabilityHandler() FileHandleHandler
 	SetWriteabilityHandler(value FileHandleHandler)
 
 	// Topic: Deprecated
@@ -308,10 +302,13 @@ func NewFileHandle() FileHandle {
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forReadingAtPath:)
-func NewFileHandleForReadingAtPath(path string) FileHandle {
+func NewNSFileHandleForReadingAtPath(path string) FileHandle {
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForReadingAtPath:"), objc.String(path))
 	return FileHandleFromID(rv)
 }
+
+// Deprecated: use NewNSFileHandleForReadingAtPath instead.
+var NewFileHandleForReadingAtPath = NewNSFileHandleForReadingAtPath
 
 // Returns a file handle initialized for reading the file, device, or named
 // socket at the specified URL.
@@ -333,7 +330,7 @@ func NewFileHandleForReadingAtPath(path string) FileHandle {
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forReadingFromURL:)
-func NewFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
+func NewNSFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForReadingFromURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -345,6 +342,9 @@ func NewFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
 	}
 	return FileHandleFromID(rv), nil
 }
+
+// Deprecated: use NewNSFileHandleForReadingFromURLError instead.
+var NewFileHandleForReadingFromURLError = NewNSFileHandleForReadingFromURLError
 
 // Returns a file handle initialized for reading and writing to the file,
 // device, or named socket at the specified path.
@@ -364,10 +364,13 @@ func NewFileHandleForReadingFromURLError(url INSURL) (FileHandle, error) {
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forUpdatingAtPath:)
-func NewFileHandleForUpdatingAtPath(path string) FileHandle {
+func NewNSFileHandleForUpdatingAtPath(path string) FileHandle {
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForUpdatingAtPath:"), objc.String(path))
 	return FileHandleFromID(rv)
 }
+
+// Deprecated: use NewNSFileHandleForUpdatingAtPath instead.
+var NewFileHandleForUpdatingAtPath = NewNSFileHandleForUpdatingAtPath
 
 // Returns a file handle initialized for reading and writing to the file,
 // device, or named socket at the specified URL.
@@ -388,7 +391,7 @@ func NewFileHandleForUpdatingAtPath(path string) FileHandle {
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forUpdatingURL:)
-func NewFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
+func NewNSFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForUpdatingURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -400,6 +403,9 @@ func NewFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
 	}
 	return FileHandleFromID(rv), nil
 }
+
+// Deprecated: use NewNSFileHandleForUpdatingURLError instead.
+var NewFileHandleForUpdatingURLError = NewNSFileHandleForUpdatingURLError
 
 // Returns a file handle initialized for writing to the file, device, or named
 // socket at the specified path.
@@ -420,10 +426,13 @@ func NewFileHandleForUpdatingURLError(url INSURL) (FileHandle, error) {
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forWritingAtPath:)
-func NewFileHandleForWritingAtPath(path string) FileHandle {
+func NewNSFileHandleForWritingAtPath(path string) FileHandle {
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForWritingAtPath:"), objc.String(path))
 	return FileHandleFromID(rv)
 }
+
+// Deprecated: use NewNSFileHandleForWritingAtPath instead.
+var NewFileHandleForWritingAtPath = NewNSFileHandleForWritingAtPath
 
 // Returns a file handle initialized for writing to the file, device, or named
 // socket at the specified URL.
@@ -443,7 +452,7 @@ func NewFileHandleForWritingAtPath(path string) FileHandle {
 // its associated file descriptor and is responsible for closing it.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(forWritingToURL:)
-func NewFileHandleForWritingToURLError(url INSURL) (FileHandle, error) {
+func NewNSFileHandleForWritingToURLError(url INSURL) (FileHandle, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getFileHandleClass().class), objc.Sel("fileHandleForWritingToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -456,14 +465,20 @@ func NewFileHandleForWritingToURLError(url INSURL) (FileHandle, error) {
 	return FileHandleFromID(rv), nil
 }
 
+// Deprecated: use NewNSFileHandleForWritingToURLError instead.
+var NewFileHandleForWritingToURLError = NewNSFileHandleForWritingToURLError
+
 // Returns a file handle initialized from data in an unarchiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(coder:)
-func NewFileHandleWithCoder(coder INSCoder) FileHandle {
+func NewNSFileHandleWithCoder(coder INSCoder) FileHandle {
 	instance := getFileHandleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FileHandleFromID(rv)
 }
+
+// Deprecated: use NewNSFileHandleWithCoder instead.
+var NewFileHandleWithCoder = NewNSFileHandleWithCoder
 
 // Creates and returns a file handle object associated with the specified file
 // descriptor.
@@ -487,11 +502,14 @@ func NewFileHandleWithCoder(coder INSCoder) FileHandle {
 // call as `fileDescriptor`.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(fileDescriptor:)
-func NewFileHandleWithFileDescriptor(fd int32) FileHandle {
+func NewNSFileHandleWithFileDescriptor(fd int32) FileHandle {
 	instance := getFileHandleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:"), fd)
 	return FileHandleFromID(rv)
 }
+
+// Deprecated: use NewNSFileHandleWithFileDescriptor instead.
+var NewFileHandleWithFileDescriptor = NewNSFileHandleWithFileDescriptor
 
 // Creates and returns a file handle object associated with the specified file
 // descriptor and deallocation policy.
@@ -515,11 +533,14 @@ func NewFileHandleWithFileDescriptor(fd int32) FileHandle {
 // for you automatically, pass true for the `flag` parameter.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/init(fileDescriptor:closeOnDealloc:)
-func NewFileHandleWithFileDescriptorCloseOnDealloc(fd int32, closeopt bool) FileHandle {
+func NewNSFileHandleWithFileDescriptorCloseOnDealloc(fd int32, closeopt bool) FileHandle {
 	instance := getFileHandleClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:closeOnDealloc:"), fd, closeopt)
 	return FileHandleFromID(rv)
 }
+
+// Deprecated: use NewNSFileHandleWithFileDescriptorCloseOnDealloc instead.
+var NewFileHandleWithFileDescriptorCloseOnDealloc = NewNSFileHandleWithFileDescriptorCloseOnDealloc
 
 // Creates and returns a file handle object associated with the specified file
 // descriptor.
@@ -619,7 +640,7 @@ func (f FileHandle) InitWithCoder(coder INSCoder) FileHandle {
 //
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 func (f FileHandle) AcceptConnectionInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotify"))
 }
 
 // Accepts a socket connection (for stream-type sockets only) in the
@@ -643,7 +664,7 @@ func (f FileHandle) AcceptConnectionInBackgroundAndNotify() {
 //
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 func (f FileHandle) AcceptConnectionInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Reads from the file or communications channel in the background and posts a
@@ -676,7 +697,7 @@ func (f FileHandle) AcceptConnectionInBackgroundAndNotifyForModes(modes []string
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 // [readCompletionNotification]: https://developer.apple.com/documentation/Foundation/FileHandle/readCompletionNotification
 func (f FileHandle) ReadInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("readInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("readInBackgroundAndNotify"))
 }
 
 // Reads from the file or communications channel in the background and posts a
@@ -697,7 +718,7 @@ func (f FileHandle) ReadInBackgroundAndNotify() {
 //
 // [readCompletionNotification]: https://developer.apple.com/documentation/Foundation/FileHandle/readCompletionNotification
 func (f FileHandle) ReadInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("readInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("readInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Reads to the end of file from the file or communications channel in the
@@ -723,7 +744,7 @@ func (f FileHandle) ReadInBackgroundAndNotifyForModes(modes []string) {
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 // [NSFileHandleReadToEndOfFileCompletion]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleReadToEndOfFileCompletion
 func (f FileHandle) ReadToEndOfFileInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotify"))
 }
 
 // Reads to the end of file from the file or communications channel in the
@@ -745,7 +766,7 @@ func (f FileHandle) ReadToEndOfFileInBackgroundAndNotify() {
 //
 // [NSFileHandleReadToEndOfFileCompletion]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleReadToEndOfFileCompletion
 func (f FileHandle) ReadToEndOfFileInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Asynchronously checks to see if data is available.
@@ -761,7 +782,7 @@ func (f FileHandle) ReadToEndOfFileInBackgroundAndNotifyForModes(modes []string)
 //
 // [NSFileHandleDataAvailable]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleDataAvailable
 func (f FileHandle) WaitForDataInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("waitForDataInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("waitForDataInBackgroundAndNotify"))
 }
 
 // Asynchronously checks to see if data is available.
@@ -782,7 +803,7 @@ func (f FileHandle) WaitForDataInBackgroundAndNotify() {
 //
 // [NSFileHandleDataAvailable]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleDataAvailable
 func (f FileHandle) WaitForDataInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("waitForDataInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("waitForDataInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Moves the file pointer to the specified offset within the file.
@@ -893,7 +914,7 @@ func (f FileHandle) TruncateAtOffsetError(offset uint64) (bool, error) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (f FileHandle) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Get the current position of the file pointer within the file.
@@ -1128,11 +1149,6 @@ func (f FileHandle) AvailableData() INSData {
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/readabilityHandler
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
-func (f FileHandle) ReadabilityHandler() FileHandleHandler {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("readabilityHandler"))
-	_ = rv
-	return nil
-}
 func (f FileHandle) SetReadabilityHandler(value FileHandleHandler) {
 	block, cleanup := NewFileHandleBlock(value)
 	defer cleanup()
@@ -1163,11 +1179,6 @@ func (f FileHandle) SetReadabilityHandler(value FileHandleHandler) {
 // See: https://developer.apple.com/documentation/Foundation/FileHandle/writeabilityHandler
 //
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
-func (f FileHandle) WriteabilityHandler() FileHandleHandler {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("writeabilityHandler"))
-	_ = rv
-	return nil
-}
 func (f FileHandle) SetWriteabilityHandler(value FileHandleHandler) {
 	block, cleanup := NewFileHandleBlock(value)
 	defer cleanup()

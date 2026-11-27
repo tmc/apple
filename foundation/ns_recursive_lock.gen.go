@@ -133,6 +133,9 @@ func NewNSRecursiveLock() NSRecursiveLock {
 	return rv
 }
 
+// Deprecated: use NewNSRecursiveLock instead.
+var NewRecursiveLock = NewNSRecursiveLock
+
 // Attempts to acquire a lock before a given date.
 //
 // limit: The time before which the lock should be acquired.
@@ -176,14 +179,14 @@ func (r NSRecursiveLock) TryLock() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/lock()
 func (r NSRecursiveLock) Lock() {
-	objc.Send[objc.ID](r.ID, objc.Sel("lock"))
+	objc.Send[struct{}](r.ID, objc.Sel("lock"))
 }
 
 // Relinquishes a previously acquired lock.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/unlock()
 func (r NSRecursiveLock) Unlock() {
-	objc.Send[objc.ID](r.ID, objc.Sel("unlock"))
+	objc.Send[struct{}](r.ID, objc.Sel("unlock"))
 }
 
 // The name associated with the receiver.

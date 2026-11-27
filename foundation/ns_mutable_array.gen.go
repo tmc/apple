@@ -272,7 +272,7 @@ type INSMutableArray interface {
 	// Sorts the receiver in ascending order using the specified options and the comparison method specified by a given [Comparator](<https://developer.apple.com/documentation/Foundation/Comparator>) block.
 	SortWithOptionsUsingComparator(opts NSSortOptions, cmptr NSComparisonResultIObjectHandler)
 	// Sorts the receiver in ascending order as defined by the comparison function `compare`.
-	SortUsingFunctionContext(compare func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer)
+	SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer)
 	// Sorts the receiver in ascending order, as determined by the comparison method specified by a given selector.
 	SortUsingSelector(comparator objc.SEL)
 
@@ -300,6 +300,9 @@ func NewNSMutableArray() NSMutableArray {
 	return rv
 }
 
+// Deprecated: use NewNSMutableArray instead.
+var NewMutableArray = NewNSMutableArray
+
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
 //
@@ -316,11 +319,14 @@ func NewNSMutableArray() NSMutableArray {
 // modified.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:)-o72h
-func NewMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
+func NewNSMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSMutableArrayFromID(rv)
 }
+
+// Deprecated: use NewNSMutableArrayWithArray instead.
+var NewMutableArrayWithArray = NewNSMutableArrayWithArray
 
 // Initializes a newly allocated array using `anArray` as the source of data
 // objects for the array.
@@ -356,11 +362,14 @@ func NewMutableArrayWithArray(array []objectivec.IObject) NSMutableArray {
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(array:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSMutableArray {
+func NewNSMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:copyItems:"), objectivec.IObjectSliceToNSArray(array), flag)
 	return NSMutableArrayFromID(rv)
 }
+
+// Deprecated: use NewNSMutableArrayWithArrayCopyItems instead.
+var NewMutableArrayWithArrayCopyItems = NewNSMutableArrayWithArrayCopyItems
 
 // Returns an array, initialized with enough memory to initially hold a given
 // number of objects.
@@ -380,18 +389,24 @@ func NewMutableArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NS
 // This method is a designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(capacity:)
-func NewMutableArrayWithCapacity(numItems uint) NSMutableArray {
+func NewNSMutableArrayWithCapacity(numItems uint) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return NSMutableArrayFromID(rv)
 }
 
+// Deprecated: use NewNSMutableArrayWithCapacity instead.
+var NewMutableArrayWithCapacity = NewNSMutableArrayWithCapacity
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(coder:)
-func NewMutableArrayWithCoder(coder INSCoder) NSMutableArray {
+func NewNSMutableArrayWithCoder(coder INSCoder) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableArrayFromID(rv)
 }
+
+// Deprecated: use NewNSMutableArrayWithCoder instead.
+var NewMutableArrayWithCoder = NewNSMutableArrayWithCoder
 
 // Creates and returns a mutable array containing the contents specified by a
 // given URL.
@@ -413,10 +428,13 @@ func NewMutableArrayWithCoder(coder INSCoder) NSMutableArray {
 // are immutable even if the array is mutable.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/init(contentsOfURL:)
-func NewMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
+func NewNSMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableArrayClass().class), objc.Sel("arrayWithContentsOfURL:"), url)
 	return NSMutableArrayFromID(rv)
 }
+
+// Deprecated: use NewNSMutableArrayWithContentsOfURL instead.
+var NewMutableArrayWithContentsOfURL = NewNSMutableArrayWithContentsOfURL
 
 // Creates and returns an array containing a given object.
 //
@@ -432,10 +450,13 @@ func NewMutableArrayWithContentsOfURL(url INSURL) NSMutableArray {
 // create an array containing a given object:
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/init(object:)
-func NewMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
+func NewNSMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableArrayClass().class), objc.Sel("arrayWithObject:"), anObject)
 	return NSMutableArrayFromID(rv)
 }
+
+// Deprecated: use NewNSMutableArrayWithObject instead.
+var NewMutableArrayWithObject = NewNSMutableArrayWithObject
 
 // Initializes a newly allocated array by placing in it the objects in the
 // argument list.
@@ -458,11 +479,14 @@ func NewMutableArrayWithObject(anObject objectivec.IObject) NSMutableArray {
 // This method is a designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/initWithObjects:
-func NewMutableArrayWithObjects(firstObj objectivec.IObject) NSMutableArray {
+func NewNSMutableArrayWithObjects(firstObj objectivec.IObject) NSMutableArray {
 	instance := getNSMutableArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSMutableArrayFromID(rv)
 }
+
+// Deprecated: use NewNSMutableArrayWithObjects instead.
+var NewMutableArrayWithObjects = NewNSMutableArrayWithObjects
 
 // Returns an array, initialized with enough memory to initially hold a given
 // number of objects.
@@ -494,7 +518,7 @@ func (m NSMutableArray) InitWithCapacity(numItems uint) NSMutableArray {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/add(_:)
 func (m NSMutableArray) AddObject(anObject objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObject:"), anObject)
+	objc.Send[struct{}](m.ID, objc.Sel("addObject:"), anObject)
 }
 
 // Adds the objects contained in another given array to the end of the
@@ -504,7 +528,7 @@ func (m NSMutableArray) AddObject(anObject objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/addObjects(from:)
 func (m NSMutableArray) AddObjectsFromArray(otherArray []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(otherArray))
+	objc.Send[struct{}](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(otherArray))
 }
 
 // Inserts a given object into the array’s contents at a given index.
@@ -530,7 +554,7 @@ func (m NSMutableArray) AddObjectsFromArray(otherArray []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/insert(_:at:)-5dbx5
 func (m NSMutableArray) InsertObjectAtIndex(anObject objectivec.IObject, index uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertObject:atIndex:"), anObject, index)
+	objc.Send[struct{}](m.ID, objc.Sel("insertObject:atIndex:"), anObject, index)
 }
 
 // Inserts the objects in the provided array into the receiving array at the
@@ -573,21 +597,21 @@ func (m NSMutableArray) InsertObjectAtIndex(anObject objectivec.IObject, index u
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/insert(_:at:)-73pln
 func (m NSMutableArray) InsertObjectsAtIndexes(objects []objectivec.IObject, indexes INSIndexSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertObjects:atIndexes:"), objectivec.IObjectSliceToNSArray(objects), indexes)
+	objc.Send[struct{}](m.ID, objc.Sel("insertObjects:atIndexes:"), objectivec.IObjectSliceToNSArray(objects), indexes)
 }
 
 // Empties the array of all its elements.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeAllObjects()
 func (m NSMutableArray) RemoveAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllObjects"))
 }
 
 // Removes the object with the highest-valued index in the array
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeLastObject()
 func (m NSMutableArray) RemoveLastObject() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeLastObject"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeLastObject"))
 }
 
 // Removes all occurrences in the array of a given object.
@@ -603,7 +627,7 @@ func (m NSMutableArray) RemoveLastObject() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/remove(_:)
 func (m NSMutableArray) RemoveObject(anObject objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObject:"), anObject)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObject:"), anObject)
 }
 
 // Removes all occurrences within a specified range in the array of a given
@@ -622,7 +646,7 @@ func (m NSMutableArray) RemoveObject(anObject objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/remove(_:in:)
 func (m NSMutableArray) RemoveObjectInRange(anObject objectivec.IObject, range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObject:inRange:"), anObject, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObject:inRange:"), anObject, range_)
 }
 
 // Removes the object at `index` .
@@ -637,7 +661,7 @@ func (m NSMutableArray) RemoveObjectInRange(anObject objectivec.IObject, range_ 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObject(at:)
 func (m NSMutableArray) RemoveObjectAtIndex(index uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectAtIndex:"), index)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectAtIndex:"), index)
 }
 
 // Removes the objects at the specified indexes from the array.
@@ -657,7 +681,7 @@ func (m NSMutableArray) RemoveObjectAtIndex(index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObjects(at:)
 func (m NSMutableArray) RemoveObjectsAtIndexes(indexes INSIndexSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsAtIndexes:"), indexes)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsAtIndexes:"), indexes)
 }
 
 // Removes all occurrences of a given object in the array.
@@ -673,7 +697,7 @@ func (m NSMutableArray) RemoveObjectsAtIndexes(indexes INSIndexSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObject(identicalTo:)
 func (m NSMutableArray) RemoveObjectIdenticalTo(anObject objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectIdenticalTo:"), anObject)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectIdenticalTo:"), anObject)
 }
 
 // Removes all occurrences of `anObject` within the specified range in the
@@ -692,7 +716,7 @@ func (m NSMutableArray) RemoveObjectIdenticalTo(anObject objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObject(identicalTo:in:)
 func (m NSMutableArray) RemoveObjectIdenticalToInRange(anObject objectivec.IObject, range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectIdenticalTo:inRange:"), anObject, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectIdenticalTo:inRange:"), anObject, range_)
 }
 
 // Removes from the receiving array the objects in another given array.
@@ -711,7 +735,7 @@ func (m NSMutableArray) RemoveObjectIdenticalToInRange(anObject objectivec.IObje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObjects(in:)-4yb26
 func (m NSMutableArray) RemoveObjectsInArray(otherArray []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsInArray:"), objectivec.IObjectSliceToNSArray(otherArray))
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsInArray:"), objectivec.IObjectSliceToNSArray(otherArray))
 }
 
 // Removes from the array each of the objects within a given range.
@@ -724,7 +748,7 @@ func (m NSMutableArray) RemoveObjectsInArray(otherArray []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObjects(in:)-1udmn
 func (m NSMutableArray) RemoveObjectsInRange(range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsInRange:"), range_)
 }
 
 // Replaces the object at `index` with `anObject`.
@@ -737,7 +761,7 @@ func (m NSMutableArray) RemoveObjectsInRange(range_ NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/replaceObject(at:with:)
 func (m NSMutableArray) ReplaceObjectAtIndexWithObject(index uint, anObject objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceObjectAtIndex:withObject:"), index, anObject)
+	objc.Send[struct{}](m.ID, objc.Sel("replaceObjectAtIndex:withObject:"), index, anObject)
 }
 
 // Replaces the objects in the receiving array at locations specified with the
@@ -758,7 +782,7 @@ func (m NSMutableArray) ReplaceObjectAtIndexWithObject(index uint, anObject obje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/replaceObjects(at:with:)
 func (m NSMutableArray) ReplaceObjectsAtIndexesWithObjects(indexes INSIndexSet, objects []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceObjectsAtIndexes:withObjects:"), indexes, objectivec.IObjectSliceToNSArray(objects))
+	objc.Send[struct{}](m.ID, objc.Sel("replaceObjectsAtIndexes:withObjects:"), indexes, objectivec.IObjectSliceToNSArray(objects))
 }
 
 // Replaces the objects in the receiving array specified by one given range
@@ -782,7 +806,7 @@ func (m NSMutableArray) ReplaceObjectsAtIndexesWithObjects(indexes INSIndexSet, 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/replaceObjects(in:withObjectsFrom:range:)
 func (m NSMutableArray) ReplaceObjectsInRangeWithObjectsFromArrayRange(range_ NSRange, otherArray []objectivec.IObject, otherRange NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceObjectsInRange:withObjectsFromArray:range:"), range_, objectivec.IObjectSliceToNSArray(otherArray), otherRange)
+	objc.Send[struct{}](m.ID, objc.Sel("replaceObjectsInRange:withObjectsFromArray:range:"), range_, objectivec.IObjectSliceToNSArray(otherArray), otherRange)
 }
 
 // Replaces the objects in the receiving array specified by a given range with
@@ -803,7 +827,7 @@ func (m NSMutableArray) ReplaceObjectsInRangeWithObjectsFromArrayRange(range_ NS
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/replaceObjects(in:withObjectsFrom:)
 func (m NSMutableArray) ReplaceObjectsInRangeWithObjectsFromArray(range_ NSRange, otherArray []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceObjectsInRange:withObjectsFromArray:"), range_, objectivec.IObjectSliceToNSArray(otherArray))
+	objc.Send[struct{}](m.ID, objc.Sel("replaceObjectsInRange:withObjectsFromArray:"), range_, objectivec.IObjectSliceToNSArray(otherArray))
 }
 
 // Sets the receiving array’s elements to those in another given array.
@@ -812,7 +836,7 @@ func (m NSMutableArray) ReplaceObjectsInRangeWithObjectsFromArray(range_ NSRange
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/setArray(_:)
 func (m NSMutableArray) SetArray(otherArray []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setArray:"), objectivec.IObjectSliceToNSArray(otherArray))
+	objc.Send[struct{}](m.ID, objc.Sel("setArray:"), objectivec.IObjectSliceToNSArray(otherArray))
 }
 
 // Evaluates a given predicate against the array’s content and leaves only
@@ -822,7 +846,7 @@ func (m NSMutableArray) SetArray(otherArray []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/filter(using:)
 func (m NSMutableArray) FilterUsingPredicate(predicate INSPredicate) {
-	objc.Send[objc.ID](m.ID, objc.Sel("filterUsingPredicate:"), predicate)
+	objc.Send[struct{}](m.ID, objc.Sel("filterUsingPredicate:"), predicate)
 }
 
 // Exchanges the objects in the array at given indexes.
@@ -833,7 +857,7 @@ func (m NSMutableArray) FilterUsingPredicate(predicate INSPredicate) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/exchangeObject(at:withObjectAt:)
 func (m NSMutableArray) ExchangeObjectAtIndexWithObjectAtIndex(idx1 uint, idx2 uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("exchangeObjectAtIndex:withObjectAtIndex:"), idx1, idx2)
+	objc.Send[struct{}](m.ID, objc.Sel("exchangeObjectAtIndex:withObjectAtIndex:"), idx1, idx2)
 }
 
 // Sorts the receiver using a given array of sort descriptors.
@@ -847,7 +871,7 @@ func (m NSMutableArray) ExchangeObjectAtIndexWithObjectAtIndex(idx1 uint, idx2 u
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/sort(using:)-4eh07
 func (m NSMutableArray) SortUsingDescriptors(sortDescriptors []NSSortDescriptor) {
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingDescriptors:"), objectivec.IObjectSliceToNSArray(sortDescriptors))
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingDescriptors:"), objectivec.IObjectSliceToNSArray(sortDescriptors))
 }
 
 // Sorts the receiver in ascending order using the comparison method specified
@@ -859,7 +883,7 @@ func (m NSMutableArray) SortUsingDescriptors(sortDescriptors []NSSortDescriptor)
 func (m NSMutableArray) SortUsingComparator(cmptr NSComparisonResultIObjectHandler) {
 	_block0, _cleanup0 := NewNSComparisonResultIObjectBlock(cmptr)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingComparator:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingComparator:"), _block0)
 }
 
 // Sorts the receiver in ascending order using the specified options and the
@@ -874,7 +898,7 @@ func (m NSMutableArray) SortUsingComparator(cmptr NSComparisonResultIObjectHandl
 func (m NSMutableArray) SortWithOptionsUsingComparator(opts NSSortOptions, cmptr NSComparisonResultIObjectHandler) {
 	_block1, _cleanup1 := NewNSComparisonResultIObjectBlock(cmptr)
 	defer _cleanup1()
-	objc.Send[objc.ID](m.ID, objc.Sel("sortWithOptions:usingComparator:"), opts, _block1)
+	objc.Send[struct{}](m.ID, objc.Sel("sortWithOptions:usingComparator:"), opts, _block1)
 }
 
 // Sorts the receiver in ascending order as defined by the comparison function
@@ -896,8 +920,8 @@ func (m NSMutableArray) SortWithOptionsUsingComparator(opts NSSortOptions, cmptr
 // such as whether character sorting is case sensitive or case insensitive.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/sort(_:context:)
-func (m NSMutableArray) SortUsingFunctionContext(compare func(objectivec.IObject, objectivec.IObject, unsafe.Pointer) int, context unsafe.Pointer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingFunction:context:"), compare, context)
+func (m NSMutableArray) SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) {
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingFunction:context:"), compare, context)
 }
 
 // Sorts the receiver in ascending order, as determined by the comparison
@@ -914,12 +938,12 @@ func (m NSMutableArray) SortUsingFunctionContext(compare func(objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/sort(using:)-537vs
 func (m NSMutableArray) SortUsingSelector(comparator objc.SEL) {
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingSelector:"), comparator)
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingSelector:"), comparator)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMutableArray/applyDifference:
 func (m NSMutableArray) ApplyDifference(difference INSOrderedCollectionDifference) {
-	objc.Send[objc.ID](m.ID, objc.Sel("applyDifference:"), difference)
+	objc.Send[struct{}](m.ID, objc.Sel("applyDifference:"), difference)
 }
 
 // Replaces the object at the index with the new object, possibly adding the
@@ -946,7 +970,7 @@ func (m NSMutableArray) ApplyDifference(difference INSOrderedCollectionDifferenc
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (m NSMutableArray) SetObjectAtIndexedSubscript(obj objectivec.IObject, idx uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
 }
 
 // Creates and returns an [NSMutableArray] object with enough allocated memory

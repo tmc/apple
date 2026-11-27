@@ -167,6 +167,9 @@ func NewNSPositionalSpecifier() NSPositionalSpecifier {
 	return rv
 }
 
+// Deprecated: use NewNSPositionalSpecifier instead.
+var NewPositionalSpecifier = NewNSPositionalSpecifier
+
 // Initializes a positional specifier with a given position relative to
 // another given specifier.
 //
@@ -180,11 +183,14 @@ func NewNSPositionalSpecifier() NSPositionalSpecifier {
 // `position` relative to the object specified by `specifier`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPositionalSpecifier/init(position:objectSpecifier:)
-func NewPositionalSpecifierWithPositionObjectSpecifier(position NSInsertionPosition, specifier INSScriptObjectSpecifier) NSPositionalSpecifier {
+func NewNSPositionalSpecifierWithPositionObjectSpecifier(position NSInsertionPosition, specifier INSScriptObjectSpecifier) NSPositionalSpecifier {
 	instance := getNSPositionalSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPosition:objectSpecifier:"), position, specifier)
 	return NSPositionalSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSPositionalSpecifierWithPositionObjectSpecifier instead.
+var NewPositionalSpecifierWithPositionObjectSpecifier = NewNSPositionalSpecifierWithPositionObjectSpecifier
 
 // Initializes a positional specifier with a given position relative to
 // another given specifier.
@@ -215,7 +221,7 @@ func (p NSPositionalSpecifier) InitWithPositionObjectSpecifier(position NSInsert
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPositionalSpecifier/setInsertionClassDescription(_:)
 func (p NSPositionalSpecifier) SetInsertionClassDescription(classDescription INSScriptClassDescription) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setInsertionClassDescription:"), classDescription)
+	objc.Send[struct{}](p.ID, objc.Sel("setInsertionClassDescription:"), classDescription)
 }
 
 // Causes the receiver to evaluate its position.
@@ -230,7 +236,7 @@ func (p NSPositionalSpecifier) SetInsertionClassDescription(classDescription INS
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPositionalSpecifier/evaluate()
 func (p NSPositionalSpecifier) Evaluate() {
-	objc.Send[objc.ID](p.ID, objc.Sel("evaluate"))
+	objc.Send[struct{}](p.ID, objc.Sel("evaluate"))
 }
 
 // Returns the container in which the new or copied object or objects should

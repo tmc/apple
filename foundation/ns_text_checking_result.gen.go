@@ -290,12 +290,18 @@ func NewNSTextCheckingResult() NSTextCheckingResult {
 	return rv
 }
 
+// Deprecated: use NewNSTextCheckingResult instead.
+var NewTextCheckingResult = NewNSTextCheckingResult
+
 // See: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/init(coder:)
-func NewTextCheckingResultWithCoder(coder INSCoder) NSTextCheckingResult {
+func NewNSTextCheckingResultWithCoder(coder INSCoder) NSTextCheckingResult {
 	instance := getNSTextCheckingResultClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSTextCheckingResultFromID(rv)
 }
+
+// Deprecated: use NewNSTextCheckingResultWithCoder instead.
+var NewTextCheckingResultWithCoder = NewNSTextCheckingResultWithCoder
 
 // Returns the result type that the range represents.
 //
@@ -347,7 +353,7 @@ func (t NSTextCheckingResult) RangeWithName(name string) NSRange {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (t NSTextCheckingResult) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/init(coder:)

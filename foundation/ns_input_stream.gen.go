@@ -193,11 +193,14 @@ func NewInputStream() InputStream {
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/init(data:)
-func NewInputStreamWithData(data INSData) InputStream {
+func NewNSInputStreamWithData(data INSData) InputStream {
 	instance := getInputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return InputStreamFromID(rv)
 }
+
+// Deprecated: use NewNSInputStreamWithData instead.
+var NewInputStreamWithData = NewNSInputStreamWithData
 
 // Initializes and returns an [NSInputStream] object that reads data from the
 // file at a given path.
@@ -214,11 +217,14 @@ func NewInputStreamWithData(data INSData) InputStream {
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/init(fileAtPath:)
-func NewInputStreamWithFileAtPath(path string) InputStream {
+func NewNSInputStreamWithFileAtPath(path string) InputStream {
 	instance := getInputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileAtPath:"), objc.String(path))
 	return InputStreamFromID(rv)
 }
+
+// Deprecated: use NewNSInputStreamWithFileAtPath instead.
+var NewInputStreamWithFileAtPath = NewNSInputStreamWithFileAtPath
 
 // Initializes and returns an [NSInputStream] object that reads data from the
 // file at a given URL.
@@ -235,11 +241,14 @@ func NewInputStreamWithFileAtPath(path string) InputStream {
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/init(url:)
-func NewInputStreamWithURL(url INSURL) InputStream {
+func NewNSInputStreamWithURL(url INSURL) InputStream {
 	instance := getInputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return InputStreamFromID(rv)
 }
+
+// Deprecated: use NewNSInputStreamWithURL instead.
+var NewInputStreamWithURL = NewNSInputStreamWithURL
 
 // Initializes and returns an [NSInputStream] object for reading from a given
 // [NSData] object.

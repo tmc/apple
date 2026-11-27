@@ -122,6 +122,9 @@ func NewNSPurgeableData() NSPurgeableData {
 	return rv
 }
 
+// Deprecated: use NewNSPurgeableData instead.
+var NewPurgeableData = NewNSPurgeableData
+
 // Initializes a data object with the given Base64 encoded data.
 //
 // base64Data: A Base64, UTF-8 encoded data object.
@@ -144,11 +147,14 @@ func NewNSPurgeableData() NSPurgeableData {
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64EncodedData:options:)
 //
 // [NSData.Base64DecodingOptions]: https://developer.apple.com/documentation/Foundation/NSData/Base64DecodingOptions
-func NewPurgeableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSPurgeableData {
+func NewNSPurgeableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64EncodedData:options:"), base64Data, options)
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithBase64EncodedDataOptions instead.
+var NewPurgeableDataWithBase64EncodedDataOptions = NewNSPurgeableDataWithBase64EncodedDataOptions
 
 // Initializes a data object with the given Base64 encoded string.
 //
@@ -172,11 +178,14 @@ func NewPurgeableDataWithBase64EncodedDataOptions(base64Data INSData, options NS
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64EncodedString:options:)
 //
 // [NSData.Base64DecodingOptions]: https://developer.apple.com/documentation/Foundation/NSData/Base64DecodingOptions
-func NewPurgeableDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSPurgeableData {
+func NewNSPurgeableDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64EncodedString:options:"), objc.String(base64String), options)
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithBase64EncodedStringOptions instead.
+var NewPurgeableDataWithBase64EncodedStringOptions = NewNSPurgeableDataWithBase64EncodedStringOptions
 
 // Initializes a data object initialized with the given Base64 encoded string.
 //
@@ -196,11 +205,14 @@ func NewPurgeableDataWithBase64EncodedStringOptions(base64String string, options
 // unknown characters.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(base64Encoding:)
-func NewPurgeableDataWithBase64Encoding(base64String string) NSPurgeableData {
+func NewNSPurgeableDataWithBase64Encoding(base64String string) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBase64Encoding:"), objc.String(base64String))
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithBase64Encoding instead.
+var NewPurgeableDataWithBase64Encoding = NewNSPurgeableDataWithBase64Encoding
 
 // Initializes a data object filled with a given number of bytes copied from a
 // given buffer.
@@ -212,11 +224,14 @@ func NewPurgeableDataWithBase64Encoding(base64String string) NSPurgeableData {
 // original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytes:length:)
-func NewPurgeableDataWithBytesLength(bytes []byte) NSPurgeableData {
+func NewNSPurgeableDataWithBytesLength(bytes []byte) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytes:length:"), objc.BytesPointer(bytes), uint(len(bytes)))
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithBytesLength instead.
+var NewPurgeableDataWithBytesLength = NewNSPurgeableDataWithBytesLength
 
 // Initializes a data object filled with a given number of bytes of data from
 // a given buffer.
@@ -240,11 +255,14 @@ func NewPurgeableDataWithBytesLength(bytes []byte) NSPurgeableData {
 // with `malloc`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytesNoCopy:length:)
-func NewPurgeableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSPurgeableData {
+func NewNSPurgeableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytesNoCopy:length:"), bytes, length)
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithBytesNoCopyLength instead.
+var NewPurgeableDataWithBytesNoCopyLength = NewNSPurgeableDataWithBytesNoCopyLength
 
 // Initializes a newly allocated data object by adding the given number of
 // bytes from the given buffer.
@@ -259,11 +277,14 @@ func NewPurgeableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NS
 // frees it on deallocation.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(bytesNoCopy:length:freeWhenDone:)
-func NewPurgeableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSPurgeableData {
+func NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytesNoCopy:length:freeWhenDone:"), bytes, length, b)
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone instead.
+var NewPurgeableDataWithBytesNoCopyLengthFreeWhenDone = NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone
 
 // Returns an initialized mutable data object capable of holding the specified
 // number of bytes.
@@ -289,18 +310,24 @@ func NewPurgeableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, len
 // nearest full page.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/init(capacity:)
-func NewPurgeableDataWithCapacity(capacity uint) NSPurgeableData {
+func NewNSPurgeableDataWithCapacity(capacity uint) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), capacity)
 	return NSPurgeableDataFromID(rv)
 }
 
+// Deprecated: use NewNSPurgeableDataWithCapacity instead.
+var NewPurgeableDataWithCapacity = NewNSPurgeableDataWithCapacity
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)
-func NewPurgeableDataWithCoder(coder INSCoder) NSPurgeableData {
+func NewNSPurgeableDataWithCoder(coder INSCoder) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithCoder instead.
+var NewPurgeableDataWithCoder = NewNSPurgeableDataWithCoder
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -317,11 +344,14 @@ func NewPurgeableDataWithCoder(coder INSCoder) NSPurgeableData {
 // [NSPurgeableData.InitWithContentsOfFileOptionsError] with no options.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfFile:)
-func NewPurgeableDataWithContentsOfFile(path string) NSPurgeableData {
+func NewNSPurgeableDataWithContentsOfFile(path string) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:"), objc.String(path))
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithContentsOfFile instead.
+var NewPurgeableDataWithContentsOfFile = NewNSPurgeableDataWithContentsOfFile
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -340,7 +370,7 @@ func NewPurgeableDataWithContentsOfFile(path string) NSPurgeableData {
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOfFile:options:)
 //
 // [NSData.ReadingOptions]: https://developer.apple.com/documentation/Foundation/NSData/ReadingOptions
-func NewPurgeableDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSPurgeableData, error) {
+func NewNSPurgeableDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSPurgeableData, error) {
 	var errorPtr objc.ID
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:options:error:"), objc.String(path), readOptionsMask, unsafe.Pointer(&errorPtr))
@@ -354,15 +384,21 @@ func NewPurgeableDataWithContentsOfFileOptionsError(path string, readOptionsMask
 	return NSPurgeableDataFromID(rv), nil
 }
 
+// Deprecated: use NewNSPurgeableDataWithContentsOfFileOptionsError instead.
+var NewPurgeableDataWithContentsOfFileOptionsError = NewNSPurgeableDataWithContentsOfFileOptionsError
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:)
-func NewPurgeableDataWithContentsOfURL(url INSURL) NSPurgeableData {
+func NewNSPurgeableDataWithContentsOfURL(url INSURL) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return NSPurgeableDataFromID(rv)
 }
 
+// Deprecated: use NewNSPurgeableDataWithContentsOfURL instead.
+var NewPurgeableDataWithContentsOfURL = NewNSPurgeableDataWithContentsOfURL
+
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:options:)
-func NewPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSPurgeableData, error) {
+func NewNSPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSPurgeableData, error) {
 	var errorPtr objc.ID
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, readOptionsMask, unsafe.Pointer(&errorPtr))
@@ -376,6 +412,9 @@ func NewPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask N
 	return NSPurgeableDataFromID(rv), nil
 }
 
+// Deprecated: use NewNSPurgeableDataWithContentsOfURLOptionsError instead.
+var NewPurgeableDataWithContentsOfURLOptionsError = NewNSPurgeableDataWithContentsOfURLOptionsError
+
 // Initializes a data object with the contents of another data object.
 //
 // data: A data object.
@@ -385,11 +424,14 @@ func NewPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask N
 // A data object initialized with the contents `data`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(data:)
-func NewPurgeableDataWithData(data INSData) NSPurgeableData {
+func NewNSPurgeableDataWithData(data INSData) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithData instead.
+var NewPurgeableDataWithData = NewNSPurgeableDataWithData
 
 // Initializes and returns a mutable data object containing a given number of
 // zeroed bytes.
@@ -402,11 +444,14 @@ func NewPurgeableDataWithData(data INSData) NSPurgeableData {
 // returned object has the same memory alignment guarantees as `malloc(_:)`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/init(length:)
-func NewPurgeableDataWithLength(length uint) NSPurgeableData {
+func NewNSPurgeableDataWithLength(length uint) NSPurgeableData {
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLength:"), length)
 	return NSPurgeableDataFromID(rv)
 }
+
+// Deprecated: use NewNSPurgeableDataWithLength instead.
+var NewPurgeableDataWithLength = NewNSPurgeableDataWithLength
 
 // Returns a Boolean value indicating whether the discardable contents are
 // still available and have been successfully accessed.
@@ -442,7 +487,7 @@ func (p NSPurgeableData) BeginContentAccess() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDiscardableContent/discardContentIfPossible()
 func (p NSPurgeableData) DiscardContentIfPossible() {
-	objc.Send[objc.ID](p.ID, objc.Sel("discardContentIfPossible"))
+	objc.Send[struct{}](p.ID, objc.Sel("discardContentIfPossible"))
 }
 
 // Called if the discardable contents are no longer being accessed.
@@ -456,7 +501,7 @@ func (p NSPurgeableData) DiscardContentIfPossible() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDiscardableContent/endContentAccess()
 func (p NSPurgeableData) EndContentAccess() {
-	objc.Send[objc.ID](p.ID, objc.Sel("endContentAccess"))
+	objc.Send[struct{}](p.ID, objc.Sel("endContentAccess"))
 }
 
 // Returns a Boolean value indicating whether the content has been discarded.

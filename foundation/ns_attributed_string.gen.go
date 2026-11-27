@@ -484,6 +484,9 @@ func NewNSAttributedString() NSAttributedString {
 	return rv
 }
 
+// Deprecated: use NewNSAttributedString instead.
+var NewAttributedString = NewNSAttributedString
+
 // Creates an attributed string with an adaptive image glyph and applies the
 // specified attributes to it.
 //
@@ -498,10 +501,13 @@ func NewNSAttributedString() NSAttributedString {
 // An attributed string containing the adaptive image glyph.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(adaptiveImageGlyph:attributes:)
-func NewAttributedStringWithAdaptiveImageGlyphAttributes(adaptiveImageGlyph objectivec.IObject, attributes INSDictionary) NSAttributedString {
+func NewNSAttributedStringWithAdaptiveImageGlyphAttributes(adaptiveImageGlyph objectivec.IObject, attributes INSDictionary) NSAttributedString {
 	rv := objc.Send[objc.ID](objc.ID(getNSAttributedStringClass().class), objc.Sel("attributedStringWithAdaptiveImageGlyph:attributes:"), adaptiveImageGlyph, attributes)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithAdaptiveImageGlyphAttributes instead.
+var NewAttributedStringWithAdaptiveImageGlyphAttributes = NewNSAttributedStringWithAdaptiveImageGlyphAttributes
 
 // Creates an attributed string with an attachment.
 //
@@ -519,10 +525,13 @@ func NewAttributedStringWithAdaptiveImageGlyphAttributes(adaptiveImageGlyph obje
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(attachment:)
 //
 // [character]: https://developer.apple.com/documentation/AppKit/NSTextAttachment/character
-func NewAttributedStringWithAttachment(attachment objectivec.IObject) NSAttributedString {
+func NewNSAttributedStringWithAttachment(attachment objectivec.IObject) NSAttributedString {
 	rv := objc.Send[objc.ID](objc.ID(getNSAttributedStringClass().class), objc.Sel("attributedStringWithAttachment:"), attachment)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithAttachment instead.
+var NewAttributedStringWithAttachment = NewNSAttributedStringWithAttachment
 
 // Creates an attributed string with an attachment and applies the specified
 // attributes to it.
@@ -537,10 +546,13 @@ func NewAttributedStringWithAttachment(attachment objectivec.IObject) NSAttribut
 // An attributed string containing the attachment.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(attachment:attributes:)
-func NewAttributedStringWithAttachmentAttributes(attachment objectivec.IObject, attributes INSDictionary) NSAttributedString {
+func NewNSAttributedStringWithAttachmentAttributes(attachment objectivec.IObject, attributes INSDictionary) NSAttributedString {
 	rv := objc.Send[objc.ID](objc.ID(getNSAttributedStringClass().class), objc.Sel("attributedStringWithAttachment:attributes:"), attachment, attributes)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithAttachmentAttributes instead.
+var NewAttributedStringWithAttachmentAttributes = NewNSAttributedStringWithAttachmentAttributes
 
 // Creates a new attributed string from the contents of another attributed
 // string.
@@ -553,18 +565,24 @@ func NewAttributedStringWithAttachmentAttributes(attachment objectivec.IObject, 
 // attributes of `attrStr`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(attributedString:)
-func NewAttributedStringWithAttributedString(attrStr INSAttributedString) NSAttributedString {
+func NewNSAttributedStringWithAttributedString(attrStr INSAttributedString) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAttributedString:"), attrStr)
 	return NSAttributedStringFromID(rv)
 }
 
+// Deprecated: use NewNSAttributedStringWithAttributedString instead.
+var NewAttributedStringWithAttributedString = NewNSAttributedStringWithAttributedString
+
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(coder:)
-func NewAttributedStringWithCoder(coder INSCoder) NSAttributedString {
+func NewNSAttributedStringWithCoder(coder INSCoder) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithCoder instead.
+var NewAttributedStringWithCoder = NewNSAttributedStringWithCoder
 
 // Creates an attributed string from the contents of a specified URL that
 // contains Markdown-formatted data using the provided options.
@@ -588,7 +606,7 @@ func NewAttributedStringWithCoder(coder INSCoder) NSAttributedString {
 // parsing the data fails.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/initWithContentsOfMarkdownFileAtURL:options:baseURL:error:
-func NewAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError(markdownFile INSURL, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSAttributedString, error) {
+func NewNSAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError(markdownFile INSURL, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSAttributedString, error) {
 	var errorPtr objc.ID
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfMarkdownFileAtURL:options:baseURL:error:"), markdownFile, options, baseURL, unsafe.Pointer(&errorPtr))
@@ -601,6 +619,9 @@ func NewAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError(markd
 	}
 	return NSAttributedStringFromID(rv), nil
 }
+
+// Deprecated: use NewNSAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError instead.
+var NewAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError = NewNSAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError
 
 // Creates an attributed string from the contents of the specified data
 // object.
@@ -645,7 +666,7 @@ func NewAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError(markd
 // [html]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentType/html
 //
 // [documentType]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentAttributeKey/documentType
-func NewAttributedStringWithDataOptionsDocumentAttributesError(data INSData, options INSDictionary, dict *NSDictionary) (NSAttributedString, error) {
+func NewNSAttributedStringWithDataOptionsDocumentAttributesError(data INSData, options INSDictionary, dict *NSDictionary) (NSAttributedString, error) {
 	var errorPtr objc.ID
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:documentAttributes:error:"), data, options, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
@@ -658,6 +679,9 @@ func NewAttributedStringWithDataOptionsDocumentAttributesError(data INSData, opt
 	}
 	return NSAttributedStringFromID(rv), nil
 }
+
+// Deprecated: use NewNSAttributedStringWithDataOptionsDocumentAttributesError instead.
+var NewAttributedStringWithDataOptionsDocumentAttributesError = NewNSAttributedStringWithDataOptionsDocumentAttributesError
 
 // Creates an attributed string from Microsoft Word format data in the
 // specified data object.
@@ -674,11 +698,14 @@ func NewAttributedStringWithDataOptionsDocumentAttributesError(data INSData, opt
 // can’t decode the data.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(docFormat:documentAttributes:)
-func NewAttributedStringWithDocFormatDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
+func NewNSAttributedStringWithDocFormatDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDocFormat:documentAttributes:"), data, unsafe.Pointer(dict))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithDocFormatDocumentAttributes instead.
+var NewAttributedStringWithDocFormatDocumentAttributes = NewNSAttributedStringWithDocFormatDocumentAttributes
 
 // Initializes a new attributed string object from the data at the specified
 // URL.
@@ -716,7 +743,7 @@ func NewAttributedStringWithDocFormatDocumentAttributes(data INSData, dict *NSDi
 // [html]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentType/html
 //
 // [documentType]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentAttributeKey/documentType
-func NewAttributedStringWithFileURLOptionsDocumentAttributesError(url INSURL, options INSDictionary, dict *NSDictionary) (NSAttributedString, error) {
+func NewNSAttributedStringWithFileURLOptionsDocumentAttributesError(url INSURL, options INSDictionary, dict *NSDictionary) (NSAttributedString, error) {
 	var errorPtr objc.ID
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileURL:options:documentAttributes:error:"), url, options, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
@@ -729,6 +756,9 @@ func NewAttributedStringWithFileURLOptionsDocumentAttributesError(url INSURL, op
 	}
 	return NSAttributedStringFromID(rv), nil
 }
+
+// Deprecated: use NewNSAttributedStringWithFileURLOptionsDocumentAttributesError instead.
+var NewAttributedStringWithFileURLOptionsDocumentAttributesError = NewNSAttributedStringWithFileURLOptionsDocumentAttributesError
 
 // Initializes an attributed string by substituting arguments into a specially
 // formatted string.
@@ -754,11 +784,14 @@ func NewAttributedStringWithFileURLOptionsDocumentAttributesError(url INSURL, op
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/initWithFormat:options:locale:
 //
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
-func NewAttributedStringWithFormatOptionsLocale(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale) NSAttributedString {
+func NewNSAttributedStringWithFormatOptionsLocale(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:options:locale:"), format, options, locale)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithFormatOptionsLocale instead.
+var NewAttributedStringWithFormatOptionsLocale = NewNSAttributedStringWithFormatOptionsLocale
 
 // Initializes an attributed string by substituting a list of function
 // arguments into a specially formatted string.
@@ -781,11 +814,14 @@ func NewAttributedStringWithFormatOptionsLocale(format INSAttributedString, opti
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/initWithFormat:options:locale:arguments:
 //
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
-func NewAttributedStringWithFormatOptionsLocaleArguments(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, arguments kernel.VaList) NSAttributedString {
+func NewNSAttributedStringWithFormatOptionsLocaleArguments(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, arguments kernel.VaList) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:options:locale:arguments:"), format, options, locale, arguments)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithFormatOptionsLocaleArguments instead.
+var NewAttributedStringWithFormatOptionsLocaleArguments = NewNSAttributedStringWithFormatOptionsLocaleArguments
 
 // Initializes an attributed string by substituting arguments into a specially
 // formatted string and applying additional contextual information.
@@ -813,11 +849,14 @@ func NewAttributedStringWithFormatOptionsLocaleArguments(format INSAttributedStr
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/initWithFormat:options:locale:context:
 //
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
-func NewAttributedStringWithFormatOptionsLocaleContext(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, context INSDictionary) NSAttributedString {
+func NewNSAttributedStringWithFormatOptionsLocaleContext(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, context INSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:options:locale:context:"), format, options, locale, context)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithFormatOptionsLocaleContext instead.
+var NewAttributedStringWithFormatOptionsLocaleContext = NewNSAttributedStringWithFormatOptionsLocaleContext
 
 // Initializes an attributed string by substituting a list of function
 // arguments into a specially formatted string and applying additional
@@ -843,11 +882,14 @@ func NewAttributedStringWithFormatOptionsLocaleContext(format INSAttributedStrin
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/initWithFormat:options:locale:context:arguments:
 //
 // [String Format Specifiers]: https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFStrings/formatSpecifiers.html#//apple_ref/doc/uid/TP40004265
-func NewAttributedStringWithFormatOptionsLocaleContextArguments(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, context INSDictionary, arguments kernel.VaList) NSAttributedString {
+func NewNSAttributedStringWithFormatOptionsLocaleContextArguments(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, context INSDictionary, arguments kernel.VaList) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:options:locale:context:arguments:"), format, options, locale, context, arguments)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithFormatOptionsLocaleContextArguments instead.
+var NewAttributedStringWithFormatOptionsLocaleContextArguments = NewNSAttributedStringWithFormatOptionsLocaleContextArguments
 
 // Creates an attributed string from the HTML in the specified data object and
 // base URL.
@@ -866,11 +908,14 @@ func NewAttributedStringWithFormatOptionsLocaleContextArguments(format INSAttrib
 // Returns an initialized object, or `nil` if the data can’t be decoded.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(HTML:baseURL:documentAttributes:)
-func NewAttributedStringWithHTMLBaseURLDocumentAttributes(data INSData, base INSURL, dict *NSDictionary) NSAttributedString {
+func NewNSAttributedStringWithHTMLBaseURLDocumentAttributes(data INSData, base INSURL, dict *NSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithHTML:baseURL:documentAttributes:"), data, base, unsafe.Pointer(dict))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithHTMLBaseURLDocumentAttributes instead.
+var NewAttributedStringWithHTMLBaseURLDocumentAttributes = NewNSAttributedStringWithHTMLBaseURLDocumentAttributes
 
 // Creates an attributed string from the HTML in the specified data object.
 //
@@ -886,11 +931,14 @@ func NewAttributedStringWithHTMLBaseURLDocumentAttributes(data INSData, base INS
 // Returns an initialized object, or `nil` if the data can’t be decoded.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(HTML:documentAttributes:)
-func NewAttributedStringWithHTMLDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
+func NewNSAttributedStringWithHTMLDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithHTML:documentAttributes:"), data, unsafe.Pointer(dict))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithHTMLDocumentAttributes instead.
+var NewAttributedStringWithHTMLDocumentAttributes = NewNSAttributedStringWithHTMLDocumentAttributes
 
 // Creates an attributed string from the HTML in the specified data object.
 //
@@ -911,11 +959,14 @@ func NewAttributedStringWithHTMLDocumentAttributes(data INSData, dict *NSDiction
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(HTML:options:documentAttributes:)
 //
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
-func NewAttributedStringWithHTMLOptionsDocumentAttributes(data INSData, options INSDictionary, dict *NSDictionary) NSAttributedString {
+func NewNSAttributedStringWithHTMLOptionsDocumentAttributes(data INSData, options INSDictionary, dict *NSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithHTML:options:documentAttributes:"), data, options, unsafe.Pointer(dict))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithHTMLOptionsDocumentAttributes instead.
+var NewAttributedStringWithHTMLOptionsDocumentAttributes = NewNSAttributedStringWithHTMLOptionsDocumentAttributes
 
 // Creates an attributed string from Markdown-formatted data using the
 // provided options.
@@ -939,7 +990,7 @@ func NewAttributedStringWithHTMLOptionsDocumentAttributes(data INSData, options 
 // parsing the data fails.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/initWithMarkdown:options:baseURL:error:
-func NewAttributedStringWithMarkdownOptionsBaseURLError(markdown INSData, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSAttributedString, error) {
+func NewNSAttributedStringWithMarkdownOptionsBaseURLError(markdown INSData, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSAttributedString, error) {
 	var errorPtr objc.ID
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMarkdown:options:baseURL:error:"), markdown, options, baseURL, unsafe.Pointer(&errorPtr))
@@ -952,6 +1003,9 @@ func NewAttributedStringWithMarkdownOptionsBaseURLError(markdown INSData, option
 	}
 	return NSAttributedStringFromID(rv), nil
 }
+
+// Deprecated: use NewNSAttributedStringWithMarkdownOptionsBaseURLError instead.
+var NewAttributedStringWithMarkdownOptionsBaseURLError = NewNSAttributedStringWithMarkdownOptionsBaseURLError
 
 // Creates an attributed string from a Markdown-formatted string using the
 // provided options.
@@ -975,7 +1029,7 @@ func NewAttributedStringWithMarkdownOptionsBaseURLError(markdown INSData, option
 // parsing the data fails.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/initWithMarkdownString:options:baseURL:error:
-func NewAttributedStringWithMarkdownStringOptionsBaseURLError(markdownString string, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSAttributedString, error) {
+func NewNSAttributedStringWithMarkdownStringOptionsBaseURLError(markdownString string, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSAttributedString, error) {
 	var errorPtr objc.ID
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMarkdownString:options:baseURL:error:"), objc.String(markdownString), options, baseURL, unsafe.Pointer(&errorPtr))
@@ -988,6 +1042,9 @@ func NewAttributedStringWithMarkdownStringOptionsBaseURLError(markdownString str
 	}
 	return NSAttributedStringFromID(rv), nil
 }
+
+// Deprecated: use NewNSAttributedStringWithMarkdownStringOptionsBaseURLError instead.
+var NewAttributedStringWithMarkdownStringOptionsBaseURLError = NewNSAttributedStringWithMarkdownStringOptionsBaseURLError
 
 // Creates an attributed string by decoding the stream of RTFD commands and
 // data in the specified data object.
@@ -1004,11 +1061,14 @@ func NewAttributedStringWithMarkdownStringOptionsBaseURLError(markdownString str
 // can’t decode the data.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(RTFD:documentAttributes:)
-func NewAttributedStringWithRTFDDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
+func NewNSAttributedStringWithRTFDDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRTFD:documentAttributes:"), data, unsafe.Pointer(dict))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithRTFDDocumentAttributes instead.
+var NewAttributedStringWithRTFDDocumentAttributes = NewNSAttributedStringWithRTFDDocumentAttributes
 
 // Creates an attributed string from the specified file wrapper that contains
 // an RTFD document.
@@ -1035,11 +1095,14 @@ func NewAttributedStringWithRTFDDocumentAttributes(data INSData, dict *NSDiction
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(RTFDFileWrapper:documentAttributes:)
 //
 // [NSAttributedString.DocumentAttributeKey]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentAttributeKey
-func NewAttributedStringWithRTFDFileWrapperDocumentAttributes(wrapper INSFileWrapper, dict *NSDictionary) NSAttributedString {
+func NewNSAttributedStringWithRTFDFileWrapperDocumentAttributes(wrapper INSFileWrapper, dict *NSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRTFDFileWrapper:documentAttributes:"), wrapper, unsafe.Pointer(dict))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithRTFDFileWrapperDocumentAttributes instead.
+var NewAttributedStringWithRTFDFileWrapperDocumentAttributes = NewNSAttributedStringWithRTFDFileWrapperDocumentAttributes
 
 // Creates an attributed string by decoding the stream of RTF commands and
 // data in the specified data object.
@@ -1065,11 +1128,14 @@ func NewAttributedStringWithRTFDFileWrapperDocumentAttributes(wrapper INSFileWra
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(RTF:documentAttributes:)
 //
 // [NSAttributedString.DocumentAttributeKey]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentAttributeKey
-func NewAttributedStringWithRTFDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
+func NewNSAttributedStringWithRTFDocumentAttributes(data INSData, dict *NSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRTF:documentAttributes:"), data, unsafe.Pointer(dict))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithRTFDocumentAttributes instead.
+var NewAttributedStringWithRTFDocumentAttributes = NewNSAttributedStringWithRTFDocumentAttributes
 
 // Creates an attributed string with the specified text and no attribute
 // information.
@@ -1082,11 +1148,14 @@ func NewAttributedStringWithRTFDocumentAttributes(data INSData, dict *NSDictiona
 // no attribute information.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(string:)
-func NewAttributedStringWithString(str string) NSAttributedString {
+func NewNSAttributedStringWithString(str string) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(str))
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithString instead.
+var NewAttributedStringWithString = NewNSAttributedStringWithString
 
 // Creates an attributed string with the specified text and attributes.
 //
@@ -1102,11 +1171,14 @@ func NewAttributedStringWithString(str string) NSAttributedString {
 // `str` and the attributes of `attrs`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(string:attributes:)
-func NewAttributedStringWithStringAttributes(str string, attrs INSDictionary) NSAttributedString {
+func NewNSAttributedStringWithStringAttributes(str string, attrs INSDictionary) NSAttributedString {
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:attributes:"), objc.String(str), attrs)
 	return NSAttributedStringFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringWithStringAttributes instead.
+var NewAttributedStringWithStringAttributes = NewNSAttributedStringWithStringAttributes
 
 // Creates an attributed string from the contents of the specified URL.
 //
@@ -1156,7 +1228,7 @@ func NewAttributedStringWithStringAttributes(str string, attrs INSDictionary) NS
 //
 // [documentType]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentReadingOptionKey/documentType
 // [fileType]: https://developer.apple.com/documentation/Foundation/NSAttributedString/DocumentReadingOptionKey/fileType
-func NewAttributedStringWithURLOptionsDocumentAttributesError(url INSURL, options INSDictionary, dict *NSDictionary) (NSAttributedString, error) {
+func NewNSAttributedStringWithURLOptionsDocumentAttributesError(url INSURL, options INSDictionary, dict *NSDictionary) (NSAttributedString, error) {
 	var errorPtr objc.ID
 	instance := getNSAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:documentAttributes:error:"), url, options, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
@@ -1169,6 +1241,9 @@ func NewAttributedStringWithURLOptionsDocumentAttributesError(url INSURL, option
 	}
 	return NSAttributedStringFromID(rv), nil
 }
+
+// Deprecated: use NewNSAttributedStringWithURLOptionsDocumentAttributesError instead.
+var NewAttributedStringWithURLOptionsDocumentAttributesError = NewNSAttributedStringWithURLOptionsDocumentAttributesError
 
 // Returns a data object that contains a text stream corresponding to the
 // characters and attributes within the specified range.
@@ -1639,7 +1714,7 @@ func (a NSAttributedString) AttributeAtIndexLongestEffectiveRangeInRange(attrNam
 func (a NSAttributedString) EnumerateAttributeInRangeOptionsUsingBlock(attrName NSAttributedStringKey, enumerationRange NSRange, opts NSAttributedStringEnumerationOptions, block IObjectNSRangeBoolHandler) {
 	_block3, _cleanup3 := NewIObjectNSRangeBoolBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateAttribute:inRange:options:usingBlock:"), objc.String(string(attrName)), enumerationRange, opts, _block3)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateAttribute:inRange:options:usingBlock:"), objc.String(string(attrName)), enumerationRange, opts, _block3)
 }
 
 // Returns a Boolean value that indicates whether the attributed string is
@@ -1905,7 +1980,7 @@ func (a NSAttributedString) RangeOfTextTableAtIndex(table objectivec.IObject, lo
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/draw(at:)
 func (a NSAttributedString) DrawAtPoint(point corefoundation.CGPoint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawAtPoint:"), point)
+	objc.Send[struct{}](a.ID, objc.Sel("drawAtPoint:"), point)
 }
 
 // Draws the attributed string inside the specified bounding rectangle in the
@@ -1942,7 +2017,7 @@ func (a NSAttributedString) DrawAtPoint(point corefoundation.CGPoint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/draw(in:)
 func (a NSAttributedString) DrawInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawInRect:"), rect)
+	objc.Send[struct{}](a.ID, objc.Sel("drawInRect:"), rect)
 }
 
 // Draws the attributed string in the specified bounding rectangle using the
@@ -1992,7 +2067,7 @@ func (a NSAttributedString) DrawInRect(rect corefoundation.CGRect) {
 // [NSStringDrawingOptions]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions
 // [usesLineFragmentOrigin]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions/usesLineFragmentOrigin
 func (a NSAttributedString) DrawWithRectOptionsContext(rect corefoundation.CGRect, options NSStringDrawingOptions, context objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawWithRect:options:context:"), rect, options, context)
+	objc.Send[struct{}](a.ID, objc.Sel("drawWithRect:options:context:"), rect, options, context)
 }
 
 // Returns the size necessary to draw the string.
@@ -2143,7 +2218,7 @@ func (a NSAttributedString) BoundingRectWithSizeOptions(size NSSize, options NSS
 //
 // [NSStringDrawingOptions]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions
 func (a NSAttributedString) DrawWithRectOptions(rect NSRect, options NSStringDrawingOptions) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawWithRect:options:"), rect, options)
+	objc.Send[struct{}](a.ID, objc.Sel("drawWithRect:options:"), rect, options)
 }
 
 // Encodes the receiver using a given archiver.
@@ -2152,7 +2227,7 @@ func (a NSAttributedString) DrawWithRectOptions(rect NSRect, options NSStringDra
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSAttributedString) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a new attributed string from the contents of another attributed
@@ -2735,7 +2810,8 @@ func (a NSAttributedString) ItemProviderVisibilityForRepresentationWithTypeIdent
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProviderWriting/loadData(withTypeIdentifier:forItemProviderCompletionHandler:)
 func (a NSAttributedString) LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier string, completionHandler DataErrorHandler) INSProgress {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:"), objc.String(typeIdentifier), _block1)
 	return NSProgressFromID(rv)
 }
@@ -2763,8 +2839,9 @@ func (a NSAttributedString) WritableTypeIdentifiersForItemProvider() []string {
 //
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithDataOptionsCompletionHandler(data INSData, options INSDictionary, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithData:options:completionHandler:"), data, options, _block2)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithData:options:completionHandler:"), data, options, _block2)
 }
 
 // Creates an attributed string by converting the content of a local HTML file
@@ -2781,8 +2858,9 @@ func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithDataOpti
 //
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithFileURLOptionsCompletionHandler(fileURL INSURL, options INSDictionary, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithFileURL:options:completionHandler:"), fileURL, options, _block2)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithFileURL:options:completionHandler:"), fileURL, options, _block2)
 }
 
 // Creates an attributed string by converting the contents of the specified
@@ -2799,8 +2877,9 @@ func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithFileURLO
 //
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithRequestOptionsCompletionHandler(request INSURLRequest, options INSDictionary, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithRequest:options:completionHandler:"), request, options, _block2)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithRequest:options:completionHandler:"), request, options, _block2)
 }
 
 // Creates an attributed string from the specified HTML string.
@@ -2816,8 +2895,9 @@ func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithRequestO
 //
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithStringOptionsCompletionHandler(string_ string, options INSDictionary, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithString:options:completionHandler:"), objc.String(string_), options, _block2)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithString:options:completionHandler:"), objc.String(string_), options, _block2)
 }
 
 // Creates an attributed string by substituting arguments into a specially

@@ -114,7 +114,6 @@ import (
 // shared cache as bundles.
 var frameworkPaths = []string{
 	"/System/Library/Frameworks/Foundation.framework/Foundation",
-	"/usr/lib/libFoundation.dylib",
 }
 
 // frameworkHandle is the handle to the loaded framework.

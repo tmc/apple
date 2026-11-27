@@ -130,12 +130,18 @@ func NewNSSpecifierTest() NSSpecifierTest {
 	return rv
 }
 
+// Deprecated: use NewNSSpecifierTest instead.
+var NewSpecifierTest = NewNSSpecifierTest
+
 // See: https://developer.apple.com/documentation/Foundation/NSSpecifierTest/init(coder:)
-func NewSpecifierTestWithCoder(inCoder INSCoder) NSSpecifierTest {
+func NewNSSpecifierTestWithCoder(inCoder INSCoder) NSSpecifierTest {
 	instance := getNSSpecifierTestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSSpecifierTestFromID(rv)
 }
+
+// Deprecated: use NewNSSpecifierTestWithCoder instead.
+var NewSpecifierTestWithCoder = NewNSSpecifierTestWithCoder
 
 // Returns a specifier test initialized to evaluate a test object against an
 // object specified by an object specifier using a given comparison operation.
@@ -152,11 +158,14 @@ func NewSpecifierTestWithCoder(inCoder INSCoder) NSSpecifierTest {
 // specified by `obj1` using the comparison operation `compOp`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSpecifierTest/init(objectSpecifier:comparisonOperator:test:)
-func NewSpecifierTestWithObjectSpecifierComparisonOperatorTestObject(obj1 INSScriptObjectSpecifier, compOp NSTestComparisonOperation, obj2 objectivec.IObject) NSSpecifierTest {
+func NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject(obj1 INSScriptObjectSpecifier, compOp NSTestComparisonOperation, obj2 objectivec.IObject) NSSpecifierTest {
 	instance := getNSSpecifierTestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjectSpecifier:comparisonOperator:testObject:"), obj1, compOp, obj2)
 	return NSSpecifierTestFromID(rv)
 }
+
+// Deprecated: use NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject instead.
+var NewSpecifierTestWithObjectSpecifierComparisonOperatorTestObject = NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject
 
 // Returns a specifier test initialized to evaluate a test object against an
 // object specified by an object specifier using a given comparison operation.

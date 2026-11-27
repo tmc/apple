@@ -153,10 +153,13 @@ func NewHost() Host {
 // The host for `address`.
 //
 // See: https://developer.apple.com/documentation/Foundation/Host/init(address:)
-func NewHostWithAddress(address string) Host {
+func NewNSHostWithAddress(address string) Host {
 	rv := objc.Send[objc.ID](objc.ID(getHostClass().class), objc.Sel("hostWithAddress:"), objc.String(address))
 	return HostFromID(rv)
 }
+
+// Deprecated: use NewNSHostWithAddress instead.
+var NewHostWithAddress = NewNSHostWithAddress
 
 // Returns a host with a specific name.
 //
@@ -169,10 +172,13 @@ func NewHostWithAddress(address string) Host {
 // The host named `hostname`.
 //
 // See: https://developer.apple.com/documentation/Foundation/Host/init(name:)
-func NewHostWithName(name string) Host {
+func NewNSHostWithName(name string) Host {
 	rv := objc.Send[objc.ID](objc.ID(getHostClass().class), objc.Sel("hostWithName:"), objc.String(name))
 	return HostFromID(rv)
 }
+
+// Deprecated: use NewNSHostWithName instead.
+var NewHostWithName = NewNSHostWithName
 
 // Returns one of the network addresses of the receiver.
 //

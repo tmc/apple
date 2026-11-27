@@ -145,12 +145,15 @@ func NewNSDirectoryEnumerator() NSDirectoryEnumerator {
 	return rv
 }
 
+// Deprecated: use NewNSDirectoryEnumerator instead.
+var NewDirectoryEnumerator = NewNSDirectoryEnumerator
+
 // Causes the receiver to skip recursion into the most recently obtained
 // subdirectory.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/DirectoryEnumerator/skipDescendents()
 func (d NSDirectoryEnumerator) SkipDescendents() {
-	objc.Send[objc.ID](d.ID, objc.Sel("skipDescendents"))
+	objc.Send[struct{}](d.ID, objc.Sel("skipDescendents"))
 }
 
 // Causes the receiver to skip recursion into the most recently obtained
@@ -163,7 +166,7 @@ func (d NSDirectoryEnumerator) SkipDescendents() {
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/DirectoryEnumerator/skipDescendants()
 func (d NSDirectoryEnumerator) SkipDescendants() {
-	objc.Send[objc.ID](d.ID, objc.Sel("skipDescendants"))
+	objc.Send[struct{}](d.ID, objc.Sel("skipDescendants"))
 }
 
 // A dictionary with the attributes of the directory at which enumeration

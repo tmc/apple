@@ -449,10 +449,13 @@ func NewURLSession() URLSession {
 // `nil` delegate and queue.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/init(configuration:)
-func NewURLSessionWithConfiguration(configuration INSURLSessionConfiguration) URLSession {
+func NewNSURLSessionWithConfiguration(configuration INSURLSessionConfiguration) URLSession {
 	rv := objc.Send[objc.ID](objc.ID(getURLSessionClass().class), objc.Sel("sessionWithConfiguration:"), configuration)
 	return URLSessionFromID(rv)
 }
+
+// Deprecated: use NewNSURLSessionWithConfiguration instead.
+var NewURLSessionWithConfiguration = NewNSURLSessionWithConfiguration
 
 // Creates a session with the specified session configuration, delegate, and
 // operation queue.
@@ -478,10 +481,13 @@ func NewURLSessionWithConfiguration(configuration INSURLSessionConfiguration) UR
 // handler calls.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/init(configuration:delegate:delegateQueue:)
-func NewURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLSessionConfiguration, delegate NSURLSessionDelegate, queue INSOperationQueue) URLSession {
+func NewNSURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLSessionConfiguration, delegate NSURLSessionDelegate, queue INSOperationQueue) URLSession {
 	rv := objc.Send[objc.ID](objc.ID(getURLSessionClass().class), objc.Sel("sessionWithConfiguration:delegate:delegateQueue:"), configuration, delegate, queue)
 	return URLSessionFromID(rv)
 }
+
+// Deprecated: use NewNSURLSessionWithConfigurationDelegateDelegateQueue instead.
+var NewURLSessionWithConfigurationDelegateDelegateQueue = NewNSURLSessionWithConfigurationDelegateDelegateQueue
 
 // Creates a task that retrieves the contents of the specified URL.
 //
@@ -552,7 +558,8 @@ func (u URLSession) DataTaskWithURL(url INSURL) INSURLSessionDataTask {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/dataTask(with:completionHandler:)-52wk8
 func (u URLSession) DataTaskWithURLCompletionHandler(url INSURL, completionHandler DataURLResponseErrorHandler) INSURLSessionDataTask {
-	_block1, _ := NewDataURLResponseErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataURLResponseErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("dataTaskWithURL:completionHandler:"), url, _block1)
 	return NSURLSessionDataTaskFromID(rv)
 }
@@ -633,7 +640,8 @@ func (u URLSession) DataTaskWithRequest(request INSURLRequest) INSURLSessionData
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/dataTask(with:completionHandler:)-e6xv
 func (u URLSession) DataTaskWithRequestCompletionHandler(request INSURLRequest, completionHandler DataURLResponseErrorHandler) INSURLSessionDataTask {
-	_block1, _ := NewDataURLResponseErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataURLResponseErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("dataTaskWithRequest:completionHandler:"), request, _block1)
 	return NSURLSessionDataTaskFromID(rv)
 }
@@ -712,7 +720,8 @@ func (u URLSession) DownloadTaskWithURL(url INSURL) INSURLSessionDownloadTask {
 //
 // [NSData]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/PropertyLists/OldStylePlists/OldStylePLists.html#//apple_ref/doc/uid/20001012-47169
 func (u URLSession) DownloadTaskWithURLCompletionHandler(url INSURL, completionHandler URLURLResponseErrorHandler) INSURLSessionDownloadTask {
-	_block1, _ := NewURLURLResponseErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewURLURLResponseErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("downloadTaskWithURL:completionHandler:"), url, _block1)
 	return NSURLSessionDownloadTaskFromID(rv)
 }
@@ -798,7 +807,8 @@ func (u URLSession) DownloadTaskWithRequest(request INSURLRequest) INSURLSession
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/downloadTask(with:completionHandler:)-4a84s
 func (u URLSession) DownloadTaskWithRequestCompletionHandler(request INSURLRequest, completionHandler URLURLResponseErrorHandler) INSURLSessionDownloadTask {
-	_block1, _ := NewURLURLResponseErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewURLURLResponseErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("downloadTaskWithRequest:completionHandler:"), request, _block1)
 	return NSURLSessionDownloadTaskFromID(rv)
 }
@@ -888,7 +898,8 @@ func (u URLSession) DownloadTaskWithResumeData(resumeData INSData) INSURLSession
 //
 // [NSURLSessionDownloadTaskResumeData]: https://developer.apple.com/documentation/Foundation/NSURLSessionDownloadTaskResumeData
 func (u URLSession) DownloadTaskWithResumeDataCompletionHandler(resumeData INSData, completionHandler URLURLResponseErrorHandler) INSURLSessionDownloadTask {
-	_block1, _ := NewURLURLResponseErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewURLURLResponseErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("downloadTaskWithResumeData:completionHandler:"), resumeData, _block1)
 	return NSURLSessionDownloadTaskFromID(rv)
 }
@@ -985,7 +996,8 @@ func (u URLSession) UploadTaskWithRequestFromData(request INSURLRequest, bodyDat
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/uploadTask(with:from:completionHandler:)
 func (u URLSession) UploadTaskWithRequestFromDataCompletionHandler(request INSURLRequest, bodyData INSData, completionHandler DataURLResponseErrorHandler) INSURLSessionUploadTask {
-	_block2, _ := NewDataURLResponseErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewDataURLResponseErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("uploadTaskWithRequest:fromData:completionHandler:"), request, bodyData, _block2)
 	return NSURLSessionUploadTaskFromID(rv)
 }
@@ -1082,7 +1094,8 @@ func (u URLSession) UploadTaskWithRequestFromFile(request INSURLRequest, fileURL
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/uploadTask(with:fromFile:completionHandler:)
 func (u URLSession) UploadTaskWithRequestFromFileCompletionHandler(request INSURLRequest, fileURL INSURL, completionHandler DataURLResponseErrorHandler) INSURLSessionUploadTask {
-	_block2, _ := NewDataURLResponseErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewDataURLResponseErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("uploadTaskWithRequest:fromFile:completionHandler:"), request, fileURL, _block2)
 	return NSURLSessionUploadTaskFromID(rv)
 }
@@ -1154,7 +1167,8 @@ func (u URLSession) UploadTaskWithResumeData(resumeData INSData) INSURLSessionUp
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/uploadTask(withResumeData:completionHandler:)
 func (u URLSession) UploadTaskWithResumeDataCompletionHandler(resumeData INSData, completionHandler DataURLResponseErrorHandler) INSURLSessionUploadTask {
-	_block1, _ := NewDataURLResponseErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataURLResponseErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("uploadTaskWithResumeData:completionHandler:"), resumeData, _block1)
 	return NSURLSessionUploadTaskFromID(rv)
 }
@@ -1250,7 +1264,7 @@ func (u URLSession) WebSocketTaskWithURLProtocols(url INSURL, protocols []string
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/finishTasksAndInvalidate()
 func (u URLSession) FinishTasksAndInvalidate() {
-	objc.Send[objc.ID](u.ID, objc.Sel("finishTasksAndInvalidate"))
+	objc.Send[struct{}](u.ID, objc.Sel("finishTasksAndInvalidate"))
 }
 
 // Flushes cookies and credentials to disk, clears transient caches, and
@@ -1261,8 +1275,9 @@ func (u URLSession) FinishTasksAndInvalidate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/flush(completionHandler:)
 func (u URLSession) FlushWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("flushWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
+	objc.Send[struct{}](u.ID, objc.Sel("flushWithCompletionHandler:"), _block0)
 }
 
 // Asynchronously calls a completion callback with all data, upload, and
@@ -1279,8 +1294,9 @@ func (u URLSession) FlushWithCompletionHandler(completionHandler VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/getTasksWithCompletionHandler(_:)
 func (u URLSession) GetTasksWithCompletionHandler(completionHandler NSURLSessionDataTaskArrayNSURLSessionUploadTaskArrayNSURLSessionDownloadTaskArrayHandler) {
-	_block0, _ := NewNSURLSessionDataTaskArrayNSURLSessionUploadTaskArrayNSURLSessionDownloadTaskArrayBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getTasksWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewNSURLSessionDataTaskArrayNSURLSessionUploadTaskArrayNSURLSessionDownloadTaskArrayBlock(completionHandler)
+	defer _cleanup0()
+	objc.Send[struct{}](u.ID, objc.Sel("getTasksWithCompletionHandler:"), _block0)
 }
 
 // Asynchronously calls a completion callback with all tasks in a session
@@ -1289,8 +1305,9 @@ func (u URLSession) GetTasksWithCompletionHandler(completionHandler NSURLSession
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/getAllTasks(completionHandler:)
 func (u URLSession) GetAllTasksWithCompletionHandler(completionHandler NSURLSessionTaskArrayHandler) {
-	_block0, _ := NewNSURLSessionTaskArrayBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getAllTasksWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewNSURLSessionTaskArrayBlock(completionHandler)
+	defer _cleanup0()
+	objc.Send[struct{}](u.ID, objc.Sel("getAllTasksWithCompletionHandler:"), _block0)
 }
 
 // Cancels all outstanding tasks and then invalidates the session.
@@ -1305,7 +1322,7 @@ func (u URLSession) GetAllTasksWithCompletionHandler(completionHandler NSURLSess
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/invalidateAndCancel()
 func (u URLSession) InvalidateAndCancel() {
-	objc.Send[objc.ID](u.ID, objc.Sel("invalidateAndCancel"))
+	objc.Send[struct{}](u.ID, objc.Sel("invalidateAndCancel"))
 }
 
 // Empties all cookies, caches and credential stores, removes disk files,
@@ -1317,8 +1334,9 @@ func (u URLSession) InvalidateAndCancel() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/reset(completionHandler:)
 func (u URLSession) ResetWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("resetWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
+	objc.Send[struct{}](u.ID, objc.Sel("resetWithCompletionHandler:"), _block0)
 }
 
 // A copy of the configuration object for this session.

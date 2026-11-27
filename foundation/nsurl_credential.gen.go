@@ -182,17 +182,23 @@ func NewURLCredential() URLCredential {
 // See: https://developer.apple.com/documentation/Foundation/URLCredential/init(forTrust:)
 //
 // [SecTrustEvaluate(_:_:)]: https://developer.apple.com/documentation/Security/SecTrustEvaluate(_:_:)
-func NewURLCredentialForTrust(trust objectivec.IObject) URLCredential {
+func NewNSURLCredentialForTrust(trust objectivec.IObject) URLCredential {
 	rv := objc.Send[objc.ID](objc.ID(getURLCredentialClass().class), objc.Sel("credentialForTrust:"), trust)
 	return URLCredentialFromID(rv)
 }
 
+// Deprecated: use NewNSURLCredentialForTrust instead.
+var NewURLCredentialForTrust = NewNSURLCredentialForTrust
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewURLCredentialWithCoder(coder INSCoder) URLCredential {
+func NewNSURLCredentialWithCoder(coder INSCoder) URLCredential {
 	instance := getURLCredentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return URLCredentialFromID(rv)
 }
+
+// Deprecated: use NewNSURLCredentialWithCoder instead.
+var NewURLCredentialWithCoder = NewNSURLCredentialWithCoder
 
 // Creates a URL credential instance for resolving a client certificate
 // authentication challenge.
@@ -228,11 +234,14 @@ func NewURLCredentialWithCoder(coder INSCoder) URLCredential {
 // See: https://developer.apple.com/documentation/Foundation/URLCredential/init(identity:certificates:persistence:)
 //
 // [NSURLAuthenticationMethodClientCertificate]: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodClientCertificate
-func NewURLCredentialWithIdentityCertificatesPersistence(identity objectivec.IObject, certArray INSArray, persistence NSURLCredentialPersistence) URLCredential {
+func NewNSURLCredentialWithIdentityCertificatesPersistence(identity objectivec.IObject, certArray INSArray, persistence NSURLCredentialPersistence) URLCredential {
 	instance := getURLCredentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentity:certificates:persistence:"), identity, certArray, persistence)
 	return URLCredentialFromID(rv)
 }
+
+// Deprecated: use NewNSURLCredentialWithIdentityCertificatesPersistence instead.
+var NewURLCredentialWithIdentityCertificatesPersistence = NewNSURLCredentialWithIdentityCertificatesPersistence
 
 // Creates a URL credential instance for server trust authentication,
 // initialized with a accepted trust.
@@ -262,11 +271,14 @@ func NewURLCredentialWithIdentityCertificatesPersistence(identity objectivec.IOb
 //
 // [SecTrustEvaluate(_:_:)]: https://developer.apple.com/documentation/Security/SecTrustEvaluate(_:_:)
 // [SecTrust]: https://developer.apple.com/documentation/Security/SecTrust
-func NewURLCredentialWithTrust(trust objectivec.IObject) URLCredential {
+func NewNSURLCredentialWithTrust(trust objectivec.IObject) URLCredential {
 	instance := getURLCredentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTrust:"), trust)
 	return URLCredentialFromID(rv)
 }
+
+// Deprecated: use NewNSURLCredentialWithTrust instead.
+var NewURLCredentialWithTrust = NewNSURLCredentialWithTrust
 
 // Creates a URL credential instance initialized with a given user name and
 // password, using a given persistence setting.
@@ -294,11 +306,14 @@ func NewURLCredentialWithTrust(trust objectivec.IObject) URLCredential {
 // See: https://developer.apple.com/documentation/Foundation/URLCredential/init(user:password:persistence:)
 //
 // [URLCredential.Persistence]: https://developer.apple.com/documentation/Foundation/URLCredential/Persistence-swift.enum
-func NewURLCredentialWithUserPasswordPersistence(user string, password string, persistence NSURLCredentialPersistence) URLCredential {
+func NewNSURLCredentialWithUserPasswordPersistence(user string, password string, persistence NSURLCredentialPersistence) URLCredential {
 	instance := getURLCredentialClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUser:password:persistence:"), objc.String(user), objc.String(password), persistence)
 	return URLCredentialFromID(rv)
 }
+
+// Deprecated: use NewNSURLCredentialWithUserPasswordPersistence instead.
+var NewURLCredentialWithUserPasswordPersistence = NewNSURLCredentialWithUserPasswordPersistence
 
 // Creates a URL credential instance for resolving a client certificate
 // authentication challenge.
@@ -409,7 +424,7 @@ func (u URLCredential) InitWithUserPasswordPersistence(user string, password str
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u URLCredential) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

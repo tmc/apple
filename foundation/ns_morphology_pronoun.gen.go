@@ -128,12 +128,18 @@ func NewNSMorphologyPronoun() NSMorphologyPronoun {
 	return rv
 }
 
+// Deprecated: use NewNSMorphologyPronoun instead.
+var NewMorphologyPronoun = NewNSMorphologyPronoun
+
 // See: https://developer.apple.com/documentation/Foundation/NSMorphologyPronoun/initWithPronoun:morphology:dependentMorphology:
-func NewMorphologyPronounWithPronounMorphologyDependentMorphology(pronoun string, morphology INSMorphology, dependentMorphology INSMorphology) NSMorphologyPronoun {
+func NewNSMorphologyPronounWithPronounMorphologyDependentMorphology(pronoun string, morphology INSMorphology, dependentMorphology INSMorphology) NSMorphologyPronoun {
 	instance := getNSMorphologyPronounClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPronoun:morphology:dependentMorphology:"), objc.String(pronoun), morphology, dependentMorphology)
 	return NSMorphologyPronounFromID(rv)
 }
+
+// Deprecated: use NewNSMorphologyPronounWithPronounMorphologyDependentMorphology instead.
+var NewMorphologyPronounWithPronounMorphologyDependentMorphology = NewNSMorphologyPronounWithPronounMorphologyDependentMorphology
 
 // See: https://developer.apple.com/documentation/Foundation/NSMorphologyPronoun/initWithPronoun:morphology:dependentMorphology:
 func (m NSMorphologyPronoun) InitWithPronounMorphologyDependentMorphology(pronoun string, morphology INSMorphology, dependentMorphology INSMorphology) NSMorphologyPronoun {
@@ -153,7 +159,7 @@ func (m NSMorphologyPronoun) InitWithCoder(coder INSCoder) NSMorphologyPronoun {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMorphologyPronoun) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMorphologyPronoun/pronoun

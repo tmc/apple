@@ -161,12 +161,18 @@ func NewNSDataDetector() NSDataDetector {
 	return rv
 }
 
+// Deprecated: use NewNSDataDetector instead.
+var NewDataDetector = NewNSDataDetector
+
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(coder:)
-func NewDataDetectorWithCoder(coder INSCoder) NSDataDetector {
+func NewNSDataDetectorWithCoder(coder INSCoder) NSDataDetector {
 	instance := getNSDataDetectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDataDetectorFromID(rv)
 }
+
+// Deprecated: use NewNSDataDetectorWithCoder instead.
+var NewDataDetectorWithCoder = NewNSDataDetectorWithCoder
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.
@@ -186,7 +192,7 @@ func NewDataDetectorWithCoder(coder INSCoder) NSDataDetector {
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(pattern:options:)
 //
 // [NSRegularExpression.Options]: https://developer.apple.com/documentation/Foundation/NSRegularExpression/Options-swift.struct
-func NewDataDetectorWithPatternOptionsError(pattern string, options NSRegularExpressionOptions) (NSDataDetector, error) {
+func NewNSDataDetectorWithPatternOptionsError(pattern string, options NSRegularExpressionOptions) (NSDataDetector, error) {
 	var errorPtr objc.ID
 	instance := getNSDataDetectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPattern:options:error:"), objc.String(pattern), options, unsafe.Pointer(&errorPtr))
@@ -199,6 +205,9 @@ func NewDataDetectorWithPatternOptionsError(pattern string, options NSRegularExp
 	}
 	return NSDataDetectorFromID(rv), nil
 }
+
+// Deprecated: use NewNSDataDetectorWithPatternOptionsError instead.
+var NewDataDetectorWithPatternOptionsError = NewNSDataDetectorWithPatternOptionsError
 
 // Initializes and returns a data detector instance.
 //
@@ -221,7 +230,7 @@ func NewDataDetectorWithPatternOptionsError(pattern string, options NSRegularExp
 // See: https://developer.apple.com/documentation/Foundation/NSDataDetector/init(types:)
 //
 // [NSTextCheckingResult.CheckingType]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/CheckingType
-func NewDataDetectorWithTypesError(checkingTypes NSTextCheckingTypes) (NSDataDetector, error) {
+func NewNSDataDetectorWithTypesError(checkingTypes NSTextCheckingTypes) (NSDataDetector, error) {
 	var errorPtr objc.ID
 	instance := getNSDataDetectorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTypes:error:"), checkingTypes, unsafe.Pointer(&errorPtr))
@@ -234,6 +243,9 @@ func NewDataDetectorWithTypesError(checkingTypes NSTextCheckingTypes) (NSDataDet
 	}
 	return NSDataDetectorFromID(rv), nil
 }
+
+// Deprecated: use NewNSDataDetectorWithTypesError instead.
+var NewDataDetectorWithTypesError = NewNSDataDetectorWithTypesError
 
 // Initializes and returns a data detector instance.
 //

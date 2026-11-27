@@ -144,8 +144,9 @@ func NewURLSessionUploadTask() URLSessionUploadTask {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionUploadTask/cancel(byProducingResumeData:)
 func (u URLSessionUploadTask) CancelByProducingResumeData(completionHandler DataHandler) {
-	_block0, _ := NewDataBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("cancelByProducingResumeData:"), _block0)
+	_block0, _cleanup0 := NewDataBlock(completionHandler)
+	defer _cleanup0()
+	objc.Send[struct{}](u.ID, objc.Sel("cancelByProducingResumeData:"), _block0)
 }
 
 // CancelByProducingResumeDataSync is a synchronous wrapper around [URLSessionUploadTask.CancelByProducingResumeData].

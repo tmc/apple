@@ -276,6 +276,8 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 	UserDefaultsDidChangeNotification NSNotificationName
+	// See: https://developer.apple.com/documentation/foundation/userdefaults/sizelimitexceedednotification
+	NSUserDefaultsSizeLimitExceededNotification NSNotificationName
 	// WillBecomeMultiThreadedNotification is posted when the first thread is detached from the current thread. The [NSThread] class posts this notification at most once—the first time a thread is detached using [detachNewThreadSelector(_:toTarget:with:)] or the [start()] method. Subsequent invocations of those methods do not post this notification. Observers of this notification have their notification method invoked in the main thread, not the new thread. The observer notification methods always execute before the new thread begins executing.
 	//
 	// Deprecated: Deprecated since macOS 26.0. This notification does not protect against data races
@@ -2389,11 +2391,6 @@ var ()
 var ()
 
 var ()
-
-var (
-	// See: https://developer.apple.com/documentation/foundation/userdefaults/sizelimitexceedednotification
-	NSUserDefaultsSizeLimitExceededNotification NSNotification
-)
 
 func init() {
 	if frameworkHandle == 0 {
@@ -9827,7 +9824,13 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSUserDefaultsSizeLimitExceededNotification"); err == nil && ptr != 0 {
-		NSUserDefaultsSizeLimitExceededNotification = objc.ValueAt[NSNotification](ptr)
+		nsStringID := objc.IDValueAt(ptr)
+		if nsStringID != 0 {
+			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
+			if cstr != nil {
+				NSUserDefaultsSizeLimitExceededNotification = NSNotificationName(objc.GoString(cstr))
+			}
+		}
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSWillBecomeMultiThreadedNotification"); err == nil && ptr != 0 {

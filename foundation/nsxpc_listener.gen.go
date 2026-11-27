@@ -177,6 +177,9 @@ func NewNSXPCListener() NSXPCListener {
 	return rv
 }
 
+// Deprecated: use NewNSXPCListener instead.
+var NewXPCListener = NewNSXPCListener
+
 // Initializes a listener in a LaunchAgent or LaunchDaemon which has a name
 // advertised in a `launchd.Plist()` file.
 //
@@ -188,11 +191,14 @@ func NewNSXPCListener() NSXPCListener {
 // `/Library/LaunchDaemons`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListener/init(machServiceName:)
-func NewXPCListenerWithMachServiceName(name string) NSXPCListener {
+func NewNSXPCListenerWithMachServiceName(name string) NSXPCListener {
 	instance := getNSXPCListenerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMachServiceName:"), objc.String(name))
 	return NSXPCListenerFromID(rv)
 }
+
+// Deprecated: use NewNSXPCListenerWithMachServiceName instead.
+var NewXPCListenerWithMachServiceName = NewNSXPCListenerWithMachServiceName
 
 // Initializes a listener in a LaunchAgent or LaunchDaemon which has a name
 // advertised in a `launchd.Plist()` file.
@@ -227,7 +233,7 @@ func (x NSXPCListener) InitWithMachServiceName(name string) NSXPCListener {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListener/activate()
 func (x NSXPCListener) Activate() {
-	objc.Send[objc.ID](x.ID, objc.Sel("activate"))
+	objc.Send[struct{}](x.ID, objc.Sel("activate"))
 }
 
 // Starts processing of incoming requests.
@@ -247,7 +253,7 @@ func (x NSXPCListener) Activate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListener/resume()
 func (x NSXPCListener) Resume() {
-	objc.Send[objc.ID](x.ID, objc.Sel("resume"))
+	objc.Send[struct{}](x.ID, objc.Sel("resume"))
 }
 
 // Invalidates the listener.
@@ -259,7 +265,7 @@ func (x NSXPCListener) Resume() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListener/invalidate()
 func (x NSXPCListener) Invalidate() {
-	objc.Send[objc.ID](x.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](x.ID, objc.Sel("invalidate"))
 }
 
 // Suspends the listener.
@@ -272,7 +278,7 @@ func (x NSXPCListener) Invalidate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListener/suspend()
 func (x NSXPCListener) Suspend() {
-	objc.Send[objc.ID](x.ID, objc.Sel("suspend"))
+	objc.Send[struct{}](x.ID, objc.Sel("suspend"))
 }
 
 // Sets the code signing requirement for connections to this listener.
@@ -292,7 +298,7 @@ func (x NSXPCListener) Suspend() {
 //
 // [Code Signing Guide]: https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/
 func (x NSXPCListener) SetConnectionCodeSigningRequirement(requirement string) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setConnectionCodeSigningRequirement:"), objc.String(requirement))
+	objc.Send[struct{}](x.ID, objc.Sel("setConnectionCodeSigningRequirement:"), objc.String(requirement))
 }
 
 // Returns the singleton listener used to listen for incoming connections in

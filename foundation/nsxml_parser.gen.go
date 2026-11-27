@@ -242,11 +242,14 @@ func NewXMLParser() XMLParser {
 // An initialized [NSXMLParser] object or `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/init(contentsOf:)
-func NewXMLParserWithContentsOfURL(url INSURL) XMLParser {
+func NewNSXMLParserWithContentsOfURL(url INSURL) XMLParser {
 	instance := getXMLParserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:"), url)
 	return XMLParserFromID(rv)
 }
+
+// Deprecated: use NewNSXMLParserWithContentsOfURL instead.
+var NewXMLParserWithContentsOfURL = NewNSXMLParserWithContentsOfURL
 
 // Initializes a parser with the XML contents encapsulated in a given data
 // object.
@@ -262,11 +265,14 @@ func NewXMLParserWithContentsOfURL(url INSURL) XMLParser {
 // This method is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/init(data:)
-func NewXMLParserWithData(data INSData) XMLParser {
+func NewNSXMLParserWithData(data INSData) XMLParser {
 	instance := getXMLParserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return XMLParserFromID(rv)
 }
+
+// Deprecated: use NewNSXMLParserWithData instead.
+var NewXMLParserWithData = NewNSXMLParserWithData
 
 // Initializes a parser with the XML contents from the specified stream and
 // parses it.
@@ -280,11 +286,14 @@ func NewXMLParserWithData(data INSData) XMLParser {
 // An initialized [NSXMLParser] object or `nil` if an error occurs.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/init(stream:)
-func NewXMLParserWithStream(stream INSInputStream) XMLParser {
+func NewNSXMLParserWithStream(stream INSInputStream) XMLParser {
 	instance := getXMLParserClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStream:"), stream)
 	return XMLParserFromID(rv)
 }
+
+// Deprecated: use NewNSXMLParserWithStream instead.
+var NewXMLParserWithStream = NewNSXMLParserWithStream
 
 // Initializes a parser with the XML content referenced by the given URL.
 //
@@ -359,7 +368,7 @@ func (x XMLParser) Parse() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/abortParsing()
 func (x XMLParser) AbortParsing() {
-	objc.Send[objc.ID](x.ID, objc.Sel("abortParsing"))
+	objc.Send[struct{}](x.ID, objc.Sel("abortParsing"))
 }
 
 // A delegate object that receives messages about the parsing process.

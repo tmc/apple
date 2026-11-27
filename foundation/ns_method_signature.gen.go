@@ -188,6 +188,9 @@ func NewNSMethodSignature() NSMethodSignature {
 	return rv
 }
 
+// Deprecated: use NewNSMethodSignature instead.
+var NewMethodSignature = NewNSMethodSignature
+
 // Returns the type encoding for the argument at a given index.
 //
 // idx: The index of the argument to get.

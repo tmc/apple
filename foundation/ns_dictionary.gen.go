@@ -7,7 +7,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -487,7 +486,7 @@ type INSDictionary interface {
 	__swiftInitWithDictionary_NSDictionary(otherDictionary INSDictionary) INSDictionary
 
 	// Returns by reference a C array of objects over which the sender should iterate.
-	CountByEnumeratingWithStateObjectsCount(state NSFastEnumerationState, buffer []kernel.ID, len_ uint) uint
+	CountByEnumeratingWithStateObjectsCount(state NSFastEnumerationState, buffer []objc.ID, len_ uint) uint
 	// Encodes the receiver using a given archiver.
 	EncodeWithCoder(coder INSCoder)
 	// Initializes a newly allocated dictionary with entries constructed from the specified set of values and keys.
@@ -513,16 +512,22 @@ func NewNSDictionary() NSDictionary {
 	return rv
 }
 
+// Deprecated: use NewNSDictionary instead.
+var NewDictionary = NewNSDictionary
+
 // Creates a dictionary initialized from data in the provided unarchiver.
 //
 // coder: An unarchiver object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(coder:)
-func NewDictionaryWithCoder(coder INSCoder) NSDictionary {
+func NewNSDictionaryWithCoder(coder INSCoder) NSDictionary {
 	instance := getNSDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSDictionaryWithCoder instead.
+var NewDictionaryWithCoder = NewNSDictionaryWithCoder
 
 // Initializes a newly allocated dictionary using the keys and values found at
 // a given URL.
@@ -553,7 +558,7 @@ func NewDictionaryWithCoder(coder INSCoder) NSDictionary {
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(contentsOfURL:error:)
 //
 // [Property List Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/PropertyLists/Introduction/Introduction.html#//apple_ref/doc/uid/10000048i
-func NewDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
+func NewNSDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
 	var errorPtr objc.ID
 	instance := getNSDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -567,6 +572,9 @@ func NewDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
 	return NSDictionaryFromID(rv), nil
 }
 
+// Deprecated: use NewNSDictionaryWithContentsOfURLError instead.
+var NewDictionaryWithContentsOfURLError = NewNSDictionaryWithContentsOfURLError
+
 // Initializes a newly allocated dictionary by placing in it the keys and
 // values contained in another given dictionary.
 //
@@ -579,11 +587,14 @@ func NewDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
 // receiver—containing the keys and values found in `otherDictionary`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(dictionary:)-9fw1u
-func NewDictionaryWithDictionary(otherDictionary INSDictionary) NSDictionary {
+func NewNSDictionaryWithDictionary(otherDictionary INSDictionary) NSDictionary {
 	instance := getNSDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), otherDictionary)
 	return NSDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSDictionaryWithDictionary instead.
+var NewDictionaryWithDictionary = NewNSDictionaryWithDictionary
 
 // Initializes a newly allocated dictionary using the objects contained in
 // another given dictionary.
@@ -620,11 +631,14 @@ func NewDictionaryWithDictionary(otherDictionary INSDictionary) NSDictionary {
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(dictionary:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag bool) NSDictionary {
+func NewNSDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag bool) NSDictionary {
 	instance := getNSDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:copyItems:"), otherDictionary, flag)
 	return NSDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSDictionaryWithDictionaryCopyItems instead.
+var NewDictionaryWithDictionaryCopyItems = NewNSDictionaryWithDictionaryCopyItems
 
 // Creates a dictionary containing a given key and value.
 //
@@ -646,10 +660,13 @@ func NewDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag bo
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-func NewDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) NSDictionary {
+func NewNSDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) NSDictionary {
 	rv := objc.Send[objc.ID](objc.ID(getNSDictionaryClass().class), objc.Sel("dictionaryWithObject:forKey:"), object, key)
 	return NSDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSDictionaryWithObjectForKey instead.
+var NewDictionaryWithObjectForKey = NewNSDictionaryWithObjectForKey
 
 // Initializes a newly allocated dictionary with entries constructed from the
 // specified set of values and keys.
@@ -670,11 +687,14 @@ func NewDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) NSD
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/initWithObjectsAndKeys:
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-func NewDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSDictionary {
+func NewNSDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSDictionary {
 	instance := getNSDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjectsAndKeys:"), firstObject)
 	return NSDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSDictionaryWithObjectsAndKeys instead.
+var NewDictionaryWithObjectsAndKeys = NewNSDictionaryWithObjectsAndKeys
 
 // Initializes a newly allocated dictionary with key-value pairs constructed
 // from the provided arrays of keys and objects.
@@ -692,11 +712,14 @@ func NewDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSDictionar
 // if the objects and keys arrays do not have the same number of elements.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(objects:forKeys:)
-func NewDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []objectivec.IObject) NSDictionary {
+func NewNSDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []objectivec.IObject) NSDictionary {
 	instance := getNSDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:forKeys:"), objectivec.IObjectSliceToNSArray(objects), objectivec.IObjectSliceToNSArray(keys))
 	return NSDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSDictionaryWithObjectsForKeys instead.
+var NewDictionaryWithObjectsForKeys = NewNSDictionaryWithObjectsForKeys
 
 // Initializes a newly allocated dictionary with key-value pairs constructed
 // from the provided arrays of keys and objects.
@@ -1009,7 +1032,7 @@ func (d NSDictionary) ObjectEnumerator() INSEnumerator {
 func (d NSDictionary) EnumerateKeysAndObjectsUsingBlock(block IObjectIObjectBoolHandler) {
 	_block0, _cleanup0 := NewIObjectIObjectBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](d.ID, objc.Sel("enumerateKeysAndObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("enumerateKeysAndObjectsUsingBlock:"), _block0)
 }
 
 // Applies a given block object to the entries of the dictionary, with options
@@ -1027,7 +1050,7 @@ func (d NSDictionary) EnumerateKeysAndObjectsUsingBlock(block IObjectIObjectBool
 func (d NSDictionary) EnumerateKeysAndObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectIObjectBoolHandler) {
 	_block1, _cleanup1 := NewIObjectIObjectBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](d.ID, objc.Sel("enumerateKeysAndObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("enumerateKeysAndObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Returns an array of the dictionary’s keys, in the order they would be in
@@ -1537,7 +1560,7 @@ func (d NSDictionary) CanSwiftInitWithDictionary_NSDictionary() bool {
 // is finished.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/countByEnumeratingWithState:objects:count:
-func (d NSDictionary) CountByEnumeratingWithStateObjectsCount(state NSFastEnumerationState, buffer []kernel.ID, len_ uint) uint {
+func (d NSDictionary) CountByEnumeratingWithStateObjectsCount(state NSFastEnumerationState, buffer []objc.ID, len_ uint) uint {
 	rv := objc.Send[uint](d.ID, objc.Sel("countByEnumeratingWithState:objects:count:"), state, objc.CArray(buffer), len_)
 	return rv
 }
@@ -1548,7 +1571,7 @@ func (d NSDictionary) CountByEnumeratingWithStateObjectsCount(state NSFastEnumer
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDictionary) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated dictionary with entries constructed from the

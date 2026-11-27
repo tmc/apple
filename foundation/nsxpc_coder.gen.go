@@ -134,6 +134,9 @@ func NewNSXPCCoder() NSXPCCoder {
 	return rv
 }
 
+// Deprecated: use NewNSXPCCoder instead.
+var NewXPCCoder = NewNSXPCCoder
+
 // Encodes an object to send over an XPC connection.
 //
 // xpcObject: An object that XPC can encode.
@@ -142,7 +145,7 @@ func NewNSXPCCoder() NSXPCCoder {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCCoder/encodeXPCObject(_:forKey:)
 func (x NSXPCCoder) EncodeXPCObjectForKey(xpcObject objectivec.NSObject, key string) {
-	objc.Send[objc.ID](x.ID, objc.Sel("encodeXPCObject:forKey:"), xpcObject, objc.String(key))
+	objc.Send[struct{}](x.ID, objc.Sel("encodeXPCObject:forKey:"), xpcObject, objc.String(key))
 }
 
 // Decodes an object and validates that its type matches the type a service

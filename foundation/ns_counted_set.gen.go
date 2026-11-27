@@ -139,6 +139,9 @@ func NewNSCountedSet() NSCountedSet {
 	return rv
 }
 
+// Deprecated: use NewNSCountedSet instead.
+var NewCountedSet = NewNSCountedSet
+
 // Returns a counted set object initialized with the contents of a given
 // array.
 //
@@ -150,11 +153,14 @@ func NewNSCountedSet() NSCountedSet {
 // returned object might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCountedSet/init(array:)
-func NewCountedSetWithArray(array []objectivec.IObject) NSCountedSet {
+func NewNSCountedSetWithArray(array []objectivec.IObject) NSCountedSet {
 	instance := getNSCountedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSCountedSetFromID(rv)
 }
+
+// Deprecated: use NewNSCountedSetWithArray instead.
+var NewCountedSetWithArray = NewNSCountedSetWithArray
 
 // Returns a counted set object initialized with enough memory to hold a given
 // number of objects.
@@ -176,30 +182,42 @@ func NewCountedSetWithArray(array []objectivec.IObject) NSCountedSet {
 // useful if the set will become large.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCountedSet/init(capacity:)
-func NewCountedSetWithCapacity(numItems uint) NSCountedSet {
+func NewNSCountedSetWithCapacity(numItems uint) NSCountedSet {
 	instance := getNSCountedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return NSCountedSetFromID(rv)
 }
 
+// Deprecated: use NewNSCountedSetWithCapacity instead.
+var NewCountedSetWithCapacity = NewNSCountedSetWithCapacity
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/init(coder:)
-func NewCountedSetWithCoder(coder INSCoder) NSCountedSet {
+func NewNSCountedSetWithCoder(coder INSCoder) NSCountedSet {
 	instance := getNSCountedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSCountedSetFromID(rv)
 }
 
+// Deprecated: use NewNSCountedSetWithCoder instead.
+var NewCountedSetWithCoder = NewNSCountedSetWithCoder
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPath:)
-func NewCountedSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSCountedSet {
+func NewNSCountedSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSCountedSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSCountedSetClass().class), objc.Sel("setWithCollectionViewIndexPath:"), indexPath)
 	return NSCountedSetFromID(rv)
 }
 
+// Deprecated: use NewNSCountedSetWithCollectionViewIndexPath instead.
+var NewCountedSetWithCollectionViewIndexPath = NewNSCountedSetWithCollectionViewIndexPath
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPaths:)
-func NewCountedSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) NSCountedSet {
-	rv := objc.Send[objc.ID](objc.ID(getNSCountedSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IObjectSliceToNSArray(indexPaths))
+func NewNSCountedSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSCountedSet {
+	rv := objc.Send[objc.ID](objc.ID(getNSCountedSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IDSliceToNSArray(indexPaths))
 	return NSCountedSetFromID(rv)
 }
+
+// Deprecated: use NewNSCountedSetWithCollectionViewIndexPaths instead.
+var NewCountedSetWithCollectionViewIndexPaths = NewNSCountedSetWithCollectionViewIndexPaths
 
 // Creates and returns a set that contains a single given object.
 //
@@ -213,10 +231,13 @@ func NewCountedSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) 
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(object:)
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewCountedSetWithObject(object objectivec.IObject) NSCountedSet {
+func NewNSCountedSetWithObject(object objectivec.IObject) NSCountedSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSCountedSetClass().class), objc.Sel("setWithObject:"), object)
 	return NSCountedSetFromID(rv)
 }
+
+// Deprecated: use NewNSCountedSetWithObject instead.
+var NewCountedSetWithObject = NewNSCountedSetWithObject
 
 // Initializes a newly allocated set with members taken from the specified
 // list of objects.
@@ -239,11 +260,14 @@ func NewCountedSetWithObject(object objectivec.IObject) NSCountedSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/initWithObjects:
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewCountedSetWithObjects(firstObj objectivec.IObject) NSCountedSet {
+func NewNSCountedSetWithObjects(firstObj objectivec.IObject) NSCountedSet {
 	instance := getNSCountedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSCountedSetFromID(rv)
 }
+
+// Deprecated: use NewNSCountedSetWithObjects instead.
+var NewCountedSetWithObjects = NewNSCountedSetWithObjects
 
 // Returns a counted set object initialized with the contents of a given set.
 //
@@ -255,11 +279,14 @@ func NewCountedSetWithObjects(firstObj objectivec.IObject) NSCountedSet {
 // object might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCountedSet/init(set:)
-func NewCountedSetWithSet(set INSSet) NSCountedSet {
+func NewNSCountedSetWithSet(set INSSet) NSCountedSet {
 	instance := getNSCountedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:"), set)
 	return NSCountedSetFromID(rv)
 }
+
+// Deprecated: use NewNSCountedSetWithSet instead.
+var NewCountedSetWithSet = NewNSCountedSetWithSet
 
 // Initializes a newly allocated set and adds to it members of another given
 // set.
@@ -294,11 +321,14 @@ func NewCountedSetWithSet(set INSSet) NSCountedSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(set:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewCountedSetWithSetCopyItems(set INSSet, flag bool) NSCountedSet {
+func NewNSCountedSetWithSetCopyItems(set INSSet, flag bool) NSCountedSet {
 	instance := getNSCountedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:copyItems:"), set, flag)
 	return NSCountedSetFromID(rv)
 }
+
+// Deprecated: use NewNSCountedSetWithSetCopyItems instead.
+var NewCountedSetWithSetCopyItems = NewNSCountedSetWithSetCopyItems
 
 // Returns the count associated with a given object in the set.
 //

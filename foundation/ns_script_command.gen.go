@@ -305,12 +305,18 @@ func NewNSScriptCommand() NSScriptCommand {
 	return rv
 }
 
+// Deprecated: use NewNSScriptCommand instead.
+var NewScriptCommand = NewNSScriptCommand
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewScriptCommandWithCoder(inCoder INSCoder) NSScriptCommand {
+func NewNSScriptCommandWithCoder(inCoder INSCoder) NSScriptCommand {
 	instance := getNSScriptCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSScriptCommandFromID(rv)
 }
+
+// Deprecated: use NewNSScriptCommandWithCoder instead.
+var NewScriptCommandWithCoder = NewNSScriptCommandWithCoder
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -327,11 +333,14 @@ func NewScriptCommandWithCoder(inCoder INSCoder) NSScriptCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewScriptCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSScriptCommand {
+func NewNSScriptCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSScriptCommand {
 	instance := getNSScriptCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSScriptCommandFromID(rv)
 }
+
+// Deprecated: use NewNSScriptCommandWithCommandDescription instead.
+var NewScriptCommandWithCommandDescription = NewNSScriptCommandWithCommandDescription
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -407,7 +416,7 @@ func (s NSScriptCommand) PerformDefaultImplementation() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/suspendExecution()
 func (s NSScriptCommand) SuspendExecution() {
-	objc.Send[objc.ID](s.ID, objc.Sel("suspendExecution"))
+	objc.Send[struct{}](s.ID, objc.Sel("suspendExecution"))
 }
 
 // If a successful, unmatched, invocation of
@@ -438,7 +447,7 @@ func (s NSScriptCommand) SuspendExecution() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/resumeExecution(withResult:)
 func (s NSScriptCommand) ResumeExecutionWithResult(result objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("resumeExecutionWithResult:"), result)
+	objc.Send[struct{}](s.ID, objc.Sel("resumeExecutionWithResult:"), result)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
@@ -453,7 +462,7 @@ func (s NSScriptCommand) InitWithCoder(inCoder INSCoder) NSScriptCommand {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSScriptCommand) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // If a command is being executed in the current thread by Cocoa scripting’s

@@ -170,11 +170,14 @@ func NewSocketPort() SocketPort {
 // A connection is not opened to the remote address until data is sent.
 //
 // See: https://developer.apple.com/documentation/Foundation/SocketPort/init(remoteWithProtocolFamily:socketType:protocol:address:)
-func NewSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress(family int32, type_ int32, protocol_ int32, address INSData) SocketPort {
+func NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress(family int32, type_ int32, protocol_ int32, address INSData) SocketPort {
 	instance := getSocketPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initRemoteWithProtocolFamily:socketType:protocol:address:"), family, type_, protocol_, address)
 	return SocketPortFromID(rv)
 }
+
+// Deprecated: use NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress instead.
+var NewSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress = NewNSSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress
 
 // Initializes the receiver as a TCP/IP socket of type `SOCK_STREAM` that can
 // connect to a remote host on a specified port.
@@ -194,18 +197,24 @@ func NewSocketPortRemoteWithProtocolFamilySocketTypeProtocolAddress(family int32
 // A connection is not opened to the remote host until data is sent.
 //
 // See: https://developer.apple.com/documentation/Foundation/SocketPort/init(remoteWithTCPPort:host:)
-func NewSocketPortRemoteWithTCPPortHost(port uint16, hostName string) SocketPort {
+func NewNSSocketPortRemoteWithTCPPortHost(port uint16, hostName string) SocketPort {
 	instance := getSocketPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initRemoteWithTCPPort:host:"), port, objc.String(hostName))
 	return SocketPortFromID(rv)
 }
 
+// Deprecated: use NewNSSocketPortRemoteWithTCPPortHost instead.
+var NewSocketPortRemoteWithTCPPortHost = NewNSSocketPortRemoteWithTCPPortHost
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewSocketPortWithCoder(coder INSCoder) SocketPort {
+func NewNSSocketPortWithCoder(coder INSCoder) SocketPort {
 	instance := getSocketPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SocketPortFromID(rv)
 }
+
+// Deprecated: use NewNSSocketPortWithCoder instead.
+var NewSocketPortWithCoder = NewNSSocketPortWithCoder
 
 // Initializes the receiver as a local socket with the provided arguments.
 //
@@ -232,11 +241,14 @@ func NewSocketPortWithCoder(coder INSCoder) SocketPort {
 // To create a standard TCP/IP socket, use [NSSocketPort.InitWithTCPPort].
 //
 // See: https://developer.apple.com/documentation/Foundation/SocketPort/init(protocolFamily:socketType:protocol:address:)
-func NewSocketPortWithProtocolFamilySocketTypeProtocolAddress(family int32, type_ int32, protocol_ int32, address INSData) SocketPort {
+func NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress(family int32, type_ int32, protocol_ int32, address INSData) SocketPort {
 	instance := getSocketPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProtocolFamily:socketType:protocol:address:"), family, type_, protocol_, address)
 	return SocketPortFromID(rv)
 }
+
+// Deprecated: use NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress instead.
+var NewSocketPortWithProtocolFamilySocketTypeProtocolAddress = NewNSSocketPortWithProtocolFamilySocketTypeProtocolAddress
 
 // Initializes the receiver with a previously created local socket.
 //
@@ -254,11 +266,14 @@ func NewSocketPortWithProtocolFamilySocketTypeProtocolAddress(family int32, type
 // A local socket port initialized with the provided socket.
 //
 // See: https://developer.apple.com/documentation/Foundation/SocketPort/init(protocolFamily:socketType:protocol:socket:)
-func NewSocketPortWithProtocolFamilySocketTypeProtocolSocket(family int32, type_ int32, protocol_ int32, sock NSSocketNativeHandle) SocketPort {
+func NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket(family int32, type_ int32, protocol_ int32, sock NSSocketNativeHandle) SocketPort {
 	instance := getSocketPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProtocolFamily:socketType:protocol:socket:"), family, type_, protocol_, sock)
 	return SocketPortFromID(rv)
 }
+
+// Deprecated: use NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket instead.
+var NewSocketPortWithProtocolFamilySocketTypeProtocolSocket = NewNSSocketPortWithProtocolFamilySocketTypeProtocolSocket
 
 // Initializes the receiver as a local TCP/IP socket of type `SOCK_STREAM`,
 // listening on a specified port number.
@@ -276,11 +291,14 @@ func NewSocketPortWithProtocolFamilySocketTypeProtocolSocket(family int32, type_
 // This method creates an IPv4 port, not an IPv6 port.
 //
 // See: https://developer.apple.com/documentation/Foundation/SocketPort/init(tcpPort:)
-func NewSocketPortWithTCPPort(port uint16) SocketPort {
+func NewNSSocketPortWithTCPPort(port uint16) SocketPort {
 	instance := getSocketPortClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTCPPort:"), port)
 	return SocketPortFromID(rv)
 }
+
+// Deprecated: use NewNSSocketPortWithTCPPort instead.
+var NewSocketPortWithTCPPort = NewNSSocketPortWithTCPPort
 
 // Initializes the receiver as a local TCP/IP socket of type `SOCK_STREAM`,
 // listening on a specified port number.

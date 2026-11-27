@@ -88,3 +88,6 @@ func NewNSKeyValueSharedObserversSnapshot() NSKeyValueSharedObserversSnapshot {
 	rv := objc.Send[NSKeyValueSharedObserversSnapshot](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: use NewNSKeyValueSharedObserversSnapshot instead.
+var NewKeyValueSharedObserversSnapshot = NewNSKeyValueSharedObserversSnapshot

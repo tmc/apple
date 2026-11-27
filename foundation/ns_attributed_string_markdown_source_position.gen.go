@@ -142,6 +142,9 @@ func NewNSAttributedStringMarkdownSourcePosition() NSAttributedStringMarkdownSou
 	return rv
 }
 
+// Deprecated: use NewNSAttributedStringMarkdownSourcePosition instead.
+var NewAttributedStringMarkdownSourcePosition = NewNSAttributedStringMarkdownSourcePosition
+
 // Creates a Markdown source position instance from its start and end line and
 // column.
 //
@@ -159,11 +162,14 @@ func NewNSAttributedStringMarkdownSourcePosition() NSAttributedStringMarkdownSou
 // endColumn: The column number where the Markdown source ends. Specify a 1-based number.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedStringMarkdownSourcePosition/initWithStartLine:startColumn:endLine:endColumn:
-func NewAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn(startLine int, startColumn int, endLine int, endColumn int) NSAttributedStringMarkdownSourcePosition {
+func NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn(startLine int, startColumn int, endLine int, endColumn int) NSAttributedStringMarkdownSourcePosition {
 	instance := getNSAttributedStringMarkdownSourcePositionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStartLine:startColumn:endLine:endColumn:"), startLine, startColumn, endLine, endColumn)
 	return NSAttributedStringMarkdownSourcePositionFromID(rv)
 }
+
+// Deprecated: use NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn instead.
+var NewAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn = NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn
 
 // Creates a Markdown source position instance from its start and end line and
 // column.
@@ -218,7 +224,7 @@ func (a NSAttributedStringMarkdownSourcePosition) InitWithCoder(coder INSCoder) 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSAttributedStringMarkdownSourcePosition) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The line where the text begins in the Markdown source.

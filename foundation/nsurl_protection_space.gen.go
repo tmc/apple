@@ -168,11 +168,14 @@ func NewURLProtectionSpace() URLProtectionSpace {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
+func NewNSURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
 	instance := getURLProtectionSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return URLProtectionSpaceFromID(rv)
 }
+
+// Deprecated: use NewNSURLProtectionSpaceWithCoder instead.
+var NewURLProtectionSpaceWithCoder = NewNSURLProtectionSpaceWithCoder
 
 // Creates a protection space object from the given host, port, protocol,
 // realm, and authentication method.
@@ -204,11 +207,14 @@ func NewURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
 //
 // [NSURLAuthenticationMethodDefault]: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodDefault
 // [NSURLProtectionSpace authentication method constants]: https://developer.apple.com/documentation/Foundation/nsurlprotectionspace-authentication-method-constants
-func NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host string, port int, protocol_ string, realm string, authenticationMethod string) URLProtectionSpace {
+func NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host string, port int, protocol_ string, realm string, authenticationMethod string) URLProtectionSpace {
 	instance := getURLProtectionSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithHost:port:protocol:realm:authenticationMethod:"), objc.String(host), port, objc.String(protocol_), objc.String(realm), objc.String(authenticationMethod))
 	return URLProtectionSpaceFromID(rv)
 }
+
+// Deprecated: use NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod instead.
+var NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod = NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod
 
 // Creates a protection space object representing a proxy server.
 //
@@ -239,11 +245,14 @@ func NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host str
 // [NSURLProtectionSpace proxy types]: https://developer.apple.com/documentation/Foundation/nsurlprotectionspace-proxy-types
 // [NSURLAuthenticationMethodDefault]: https://developer.apple.com/documentation/Foundation/NSURLAuthenticationMethodDefault
 // [NSURLProtectionSpace authentication method constants]: https://developer.apple.com/documentation/Foundation/nsurlprotectionspace-authentication-method-constants
-func NewURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host string, port int, type_ string, realm string, authenticationMethod string) URLProtectionSpace {
+func NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host string, port int, type_ string, realm string, authenticationMethod string) URLProtectionSpace {
 	instance := getURLProtectionSpaceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProxyHost:port:type:realm:authenticationMethod:"), objc.String(host), port, objc.String(type_), objc.String(realm), objc.String(authenticationMethod))
 	return URLProtectionSpaceFromID(rv)
 }
+
+// Deprecated: use NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod instead.
+var NewURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod = NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod
 
 // Creates a protection space object from the given host, port, protocol,
 // realm, and authentication method.
@@ -320,7 +329,7 @@ func (u URLProtectionSpace) InitWithProxyHostPortTypeRealmAuthenticationMethod(h
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u URLProtectionSpace) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

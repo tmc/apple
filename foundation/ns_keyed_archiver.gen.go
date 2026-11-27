@@ -169,6 +169,9 @@ func NewNSKeyedArchiver() NSKeyedArchiver {
 	return rv
 }
 
+// Deprecated: use NewNSKeyedArchiver instead.
+var NewKeyedArchiver = NewNSKeyedArchiver
+
 // Creates an archiver to encode data, and optionally disables secure coding.
 //
 // requiresSecureCoding: A Boolean value indicating whether all encoded objects must conform to
@@ -181,11 +184,14 @@ func NewNSKeyedArchiver() NSKeyedArchiver {
 // ensures that all encoded objects conform to [NSSecureCoding].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedArchiver/init(requiringSecureCoding:)
-func NewKeyedArchiverRequiringSecureCoding(requiresSecureCoding bool) NSKeyedArchiver {
+func NewNSKeyedArchiverRequiringSecureCoding(requiresSecureCoding bool) NSKeyedArchiver {
 	instance := getNSKeyedArchiverClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initRequiringSecureCoding:"), requiresSecureCoding)
 	return NSKeyedArchiverFromID(rv)
 }
+
+// Deprecated: use NewNSKeyedArchiverRequiringSecureCoding instead.
+var NewKeyedArchiverRequiringSecureCoding = NewNSKeyedArchiverRequiringSecureCoding
 
 // Creates an archiver to encode data, and optionally disables secure coding.
 //
@@ -213,7 +219,7 @@ func (k NSKeyedArchiver) InitRequiringSecureCoding(requiresSecureCoding bool) NS
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedArchiver/finishEncoding()
 func (k NSKeyedArchiver) FinishEncoding() {
-	objc.Send[objc.ID](k.ID, objc.Sel("finishEncoding"))
+	objc.Send[struct{}](k.ID, objc.Sel("finishEncoding"))
 }
 
 // Encodes an object graph with the given root object into a data
@@ -255,8 +261,8 @@ func (_NSKeyedArchiverClass NSKeyedArchiverClass) ArchivedDataWithRootObjectRequ
 // the class’ translation map.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedArchiver/setClassName(_:for:)-swift.type.method
-func (_NSKeyedArchiverClass NSKeyedArchiverClass) SetClassNameForClass(codedName string, cls objectivec.Class) {
-	objc.Send[objc.ID](objc.ID(_NSKeyedArchiverClass.class), objc.Sel("setClassName:forClass:"), objc.String(codedName), cls)
+func (_NSKeyedArchiverClass NSKeyedArchiverClass) SetClassNameForClass(codedName string, cls objc.Class) {
+	objc.Send[struct{}](objc.ID(_NSKeyedArchiverClass.class), objc.Sel("setClassName:forClass:"), objc.String(codedName), cls)
 }
 
 // Returns the class name with which the archiver class encodes instances of a
@@ -271,7 +277,7 @@ func (_NSKeyedArchiverClass NSKeyedArchiverClass) SetClassNameForClass(codedName
 // `cls`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedArchiver/className(for:)-swift.type.method
-func (_NSKeyedArchiverClass NSKeyedArchiverClass) ClassNameForClassWithCls(cls objectivec.Class) string {
+func (_NSKeyedArchiverClass NSKeyedArchiverClass) ClassNameForClassWithCls(cls objc.Class) string {
 	rv := objc.Send[objc.ID](objc.ID(_NSKeyedArchiverClass.class), objc.Sel("classNameForClass:"), cls)
 	return NSStringFromID(rv).String()
 }

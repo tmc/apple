@@ -64,10 +64,8 @@ func (nc NSXPCConnectionClass) Alloc() NSXPCConnection {
 //   - [NSXPCConnection.Resume]: Starts or resumes handling of messages on a connection.
 //   - [NSXPCConnection.Invalidate]: Invalidates the connection.
 //   - [NSXPCConnection.Suspend]: Suspends the connection.
-//   - [NSXPCConnection.InterruptionHandler]: An interruption handler that is called if the remote process exits or crashes.
-//   - [NSXPCConnection.SetInterruptionHandler]
-//   - [NSXPCConnection.InvalidationHandler]: An invalidation handler that is called if the connection can not be formed or the connection has terminated and may not be re-established.
-//   - [NSXPCConnection.SetInvalidationHandler]
+//   - [NSXPCConnection.SetInterruptionHandler]: An interruption handler that is called if the remote process exits or crashes.
+//   - [NSXPCConnection.SetInvalidationHandler]: An invalidation handler that is called if the connection can not be formed or the connection has terminated and may not be re-established.
 //   - [NSXPCConnection.ScheduleSendBarrierBlock]: Add a barrier block to execute on the connection.
 //
 // # Managing the connection interface
@@ -121,10 +119,8 @@ func NSXPCConnectionFromID(id objc.ID) NSXPCConnection {
 //   - [INSXPCConnection.Resume]: Starts or resumes handling of messages on a connection.
 //   - [INSXPCConnection.Invalidate]: Invalidates the connection.
 //   - [INSXPCConnection.Suspend]: Suspends the connection.
-//   - [INSXPCConnection.InterruptionHandler]: An interruption handler that is called if the remote process exits or crashes.
-//   - [INSXPCConnection.SetInterruptionHandler]
-//   - [INSXPCConnection.InvalidationHandler]: An invalidation handler that is called if the connection can not be formed or the connection has terminated and may not be re-established.
-//   - [INSXPCConnection.SetInvalidationHandler]
+//   - [INSXPCConnection.SetInterruptionHandler]: An interruption handler that is called if the remote process exits or crashes.
+//   - [INSXPCConnection.SetInvalidationHandler]: An invalidation handler that is called if the connection can not be formed or the connection has terminated and may not be re-established.
 //   - [INSXPCConnection.ScheduleSendBarrierBlock]: Add a barrier block to execute on the connection.
 //
 // # Managing the connection interface
@@ -174,10 +170,8 @@ type INSXPCConnection interface {
 	// Suspends the connection.
 	Suspend()
 	// An interruption handler that is called if the remote process exits or crashes.
-	InterruptionHandler() VoidHandler
 	SetInterruptionHandler(value VoidHandler)
 	// An invalidation handler that is called if the connection can not be formed or the connection has terminated and may not be re-established.
-	InvalidationHandler() VoidHandler
 	SetInvalidationHandler(value VoidHandler)
 	// Add a barrier block to execute on the connection.
 	ScheduleSendBarrierBlock(block VoidHandler)
@@ -234,17 +228,23 @@ func NewNSXPCConnection() NSXPCConnection {
 	return rv
 }
 
+// Deprecated: use NewNSXPCConnection instead.
+var NewXPCConnection = NewNSXPCConnection
+
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in another process, identified by an [NSXPCListenerEndpoint] object.
 //
 // endpoint: The desired listener endpoint for the service.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/init(listenerEndpoint:)
-func NewXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPCConnection {
+func NewNSXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPCConnection {
 	instance := getNSXPCConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithListenerEndpoint:"), endpoint)
 	return NSXPCConnectionFromID(rv)
 }
+
+// Deprecated: use NewNSXPCConnectionWithListenerEndpoint instead.
+var NewXPCConnectionWithListenerEndpoint = NewNSXPCConnectionWithListenerEndpoint
 
 // Initializes an [NSXPCConnection] object to connect to a LaunchAgent or
 // LaunchDaemon with a name advertised in a `launchd.Plist()`.
@@ -262,11 +262,14 @@ func NewXPCConnectionWithListenerEndpoint(endpoint INSXPCListenerEndpoint) NSXPC
 // [NSXPCConnection] option.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/init(machServiceName:options:)
-func NewXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnectionOptions) NSXPCConnection {
+func NewNSXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnectionOptions) NSXPCConnection {
 	instance := getNSXPCConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMachServiceName:options:"), objc.String(name), options)
 	return NSXPCConnectionFromID(rv)
 }
+
+// Deprecated: use NewNSXPCConnectionWithMachServiceNameOptions instead.
+var NewXPCConnectionWithMachServiceNameOptions = NewNSXPCConnectionWithMachServiceNameOptions
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in an XPC service, identified by a service name.
@@ -277,11 +280,14 @@ func NewXPCConnectionWithMachServiceNameOptions(name string, options NSXPCConnec
 // bundle. The service should use [NSXPCListener] to wait for new connections.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/init(serviceName:)
-func NewXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
+func NewNSXPCConnectionWithServiceName(serviceName string) NSXPCConnection {
 	instance := getNSXPCConnectionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithServiceName:"), objc.String(serviceName))
 	return NSXPCConnectionFromID(rv)
 }
+
+// Deprecated: use NewNSXPCConnectionWithServiceName instead.
+var NewXPCConnectionWithServiceName = NewNSXPCConnectionWithServiceName
 
 // Initializes an [NSXPCConnection] object to connect to an [NSXPCListener]
 // object in another process, identified by an [NSXPCListenerEndpoint] object.
@@ -346,7 +352,7 @@ func (x NSXPCConnection) InitWithServiceName(serviceName string) NSXPCConnection
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/activate()
 func (x NSXPCConnection) Activate() {
-	objc.Send[objc.ID](x.ID, objc.Sel("activate"))
+	objc.Send[struct{}](x.ID, objc.Sel("activate"))
 }
 
 // Starts or resumes handling of messages on a connection.
@@ -359,7 +365,7 @@ func (x NSXPCConnection) Activate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/resume()
 func (x NSXPCConnection) Resume() {
-	objc.Send[objc.ID](x.ID, objc.Sel("resume"))
+	objc.Send[struct{}](x.ID, objc.Sel("resume"))
 }
 
 // Invalidates the connection.
@@ -373,7 +379,7 @@ func (x NSXPCConnection) Resume() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/invalidate()
 func (x NSXPCConnection) Invalidate() {
-	objc.Send[objc.ID](x.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](x.ID, objc.Sel("invalidate"))
 }
 
 // Suspends the connection.
@@ -386,7 +392,7 @@ func (x NSXPCConnection) Invalidate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/suspend()
 func (x NSXPCConnection) Suspend() {
-	objc.Send[objc.ID](x.ID, objc.Sel("suspend"))
+	objc.Send[struct{}](x.ID, objc.Sel("suspend"))
 }
 
 // Add a barrier block to execute on the connection.
@@ -403,8 +409,9 @@ func (x NSXPCConnection) Suspend() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/scheduleSendBarrierBlock(_:)
 func (x NSXPCConnection) ScheduleSendBarrierBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](x.ID, objc.Sel("scheduleSendBarrierBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.Send[struct{}](x.ID, objc.Sel("scheduleSendBarrierBlock:"), _block0)
 }
 
 // Returns a proxy for the remote object (that is, the object exported from
@@ -416,14 +423,16 @@ func (x NSXPCConnection) ScheduleSendBarrierBlock(block VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/remoteObjectProxyWithErrorHandler(_:)
 func (x NSXPCConnection) RemoteObjectProxyWithErrorHandler(handler ErrorHandler) objectivec.IObject {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("remoteObjectProxyWithErrorHandler:"), _block0)
 	return objectivec.Object{ID: rv}
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/synchronousRemoteObjectProxyWithErrorHandler(_:)
 func (x NSXPCConnection) SynchronousRemoteObjectProxyWithErrorHandler(handler ErrorHandler) objectivec.IObject {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("synchronousRemoteObjectProxyWithErrorHandler:"), _block0)
 	return objectivec.Object{ID: rv}
 }
@@ -452,7 +461,7 @@ func (x NSXPCConnection) SynchronousRemoteObjectProxyWithErrorHandler(handler Er
 //
 // [Code Signing Guide]: https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/
 func (x NSXPCConnection) SetCodeSigningRequirement(requirement string) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setCodeSigningRequirement:"), objc.String(requirement))
+	objc.Send[struct{}](x.ID, objc.Sel("setCodeSigningRequirement:"), objc.String(requirement))
 }
 
 // Returns the current connection, in the context of a call to a method on
@@ -483,11 +492,6 @@ func (_NSXPCConnectionClass NSXPCConnectionClass) CurrentConnection() NSXPCConne
 // block handlers (except for the invalidation handler).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/interruptionHandler
-func (x NSXPCConnection) InterruptionHandler() VoidHandler {
-	rv := objc.Send[objc.ID](x.ID, objc.Sel("interruptionHandler"))
-	_ = rv
-	return nil
-}
 func (x NSXPCConnection) SetInterruptionHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()
@@ -505,11 +509,6 @@ func (x NSXPCConnection) SetInterruptionHandler(value VoidHandler) {
 // invalidation handler block.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/invalidationHandler
-func (x NSXPCConnection) InvalidationHandler() VoidHandler {
-	rv := objc.Send[objc.ID](x.ID, objc.Sel("invalidationHandler"))
-	_ = rv
-	return nil
-}
 func (x NSXPCConnection) SetInvalidationHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()
@@ -672,30 +671,30 @@ func (x NSXPCConnection) ScheduleSendBarrierBlockSync(ctx context.Context) error
 
 // RemoteObjectProxyWithErrorHandlerSync is a synchronous wrapper around [NSXPCConnection.RemoteObjectProxyWithErrorHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (x NSXPCConnection) RemoteObjectProxyWithErrorHandlerSync(ctx context.Context) error {
+func (x NSXPCConnection) RemoteObjectProxyWithErrorHandlerSync(ctx context.Context) (objectivec.IObject, error) {
 	done := make(chan error, 1)
-	x.RemoteObjectProxyWithErrorHandler(func(err error) {
+	rv := x.RemoteObjectProxyWithErrorHandler(func(err error) {
 		done <- err
 	})
 	select {
 	case err := <-done:
-		return err
+		return rv, err
 	case <-ctx.Done():
-		return ctx.Err()
+		return rv, ctx.Err()
 	}
 }
 
 // SynchronousRemoteObjectProxyWithErrorHandlerSync is a synchronous wrapper around [NSXPCConnection.SynchronousRemoteObjectProxyWithErrorHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (x NSXPCConnection) SynchronousRemoteObjectProxyWithErrorHandlerSync(ctx context.Context) error {
+func (x NSXPCConnection) SynchronousRemoteObjectProxyWithErrorHandlerSync(ctx context.Context) (objectivec.IObject, error) {
 	done := make(chan error, 1)
-	x.SynchronousRemoteObjectProxyWithErrorHandler(func(err error) {
+	rv := x.SynchronousRemoteObjectProxyWithErrorHandler(func(err error) {
 		done <- err
 	})
 	select {
 	case err := <-done:
-		return err
+		return rv, err
 	case <-ctx.Done():
-		return ctx.Err()
+		return rv, ctx.Err()
 	}
 }

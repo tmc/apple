@@ -107,12 +107,18 @@ func NewNSFileSecurity() NSFileSecurity {
 	return rv
 }
 
+// Deprecated: use NewNSFileSecurity instead.
+var NewFileSecurity = NewNSFileSecurity
+
 // See: https://developer.apple.com/documentation/Foundation/NSFileSecurity/init(coder:)
-func NewFileSecurityWithCoder(coder INSCoder) NSFileSecurity {
+func NewNSFileSecurityWithCoder(coder INSCoder) NSFileSecurity {
 	instance := getNSFileSecurityClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSFileSecurityFromID(rv)
 }
+
+// Deprecated: use NewNSFileSecurityWithCoder instead.
+var NewFileSecurityWithCoder = NewNSFileSecurityWithCoder
 
 // See: https://developer.apple.com/documentation/Foundation/NSFileSecurity/init(coder:)
 func (f NSFileSecurity) InitWithCoder(coder INSCoder) NSFileSecurity {
@@ -126,7 +132,7 @@ func (f NSFileSecurity) InitWithCoder(coder INSCoder) NSFileSecurity {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (f NSFileSecurity) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Protocol methods for NSCopying

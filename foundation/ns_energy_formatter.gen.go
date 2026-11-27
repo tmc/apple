@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 )
@@ -108,7 +109,7 @@ type IEnergyFormatter interface {
 	// Returns a properly formatted energy string for the given value and unit.
 	StringFromValueUnit(value float64, unit NSEnergyFormatterUnit) string
 	// Returns the unit string for the provided value.
-	UnitStringFromJoulesUsedUnit(numberInJoules float64, unitp NSEnergyFormatterUnit) string
+	UnitStringFromJoulesUsedUnit(numberInJoules float64, unitp *NSEnergyFormatterUnit) string
 	// Returns the unit string based on the provided value and unit.
 	UnitStringFromValueUnit(value float64, unit NSEnergyFormatterUnit) string
 	// The unit style used by this formatter.
@@ -136,11 +137,14 @@ func NewEnergyFormatter() EnergyFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewEnergyFormatterWithCoder(coder INSCoder) EnergyFormatter {
+func NewNSEnergyFormatterWithCoder(coder INSCoder) EnergyFormatter {
 	instance := getEnergyFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return EnergyFormatterFromID(rv)
 }
+
+// Deprecated: use NewNSEnergyFormatterWithCoder instead.
+var NewEnergyFormatterWithCoder = NewNSEnergyFormatterWithCoder
 
 // Returns an energy string for the provided value.
 //
@@ -198,8 +202,8 @@ func (e EnergyFormatter) StringFromValueUnit(value float64, unit NSEnergyFormatt
 // See: https://developer.apple.com/documentation/Foundation/EnergyFormatter/unitString(fromJoules:usedUnit:)
 //
 // [EnergyFormatter.Unit]: https://developer.apple.com/documentation/Foundation/EnergyFormatter/Unit
-func (e EnergyFormatter) UnitStringFromJoulesUsedUnit(numberInJoules float64, unitp NSEnergyFormatterUnit) string {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("unitStringFromJoules:usedUnit:"), numberInJoules, unitp)
+func (e EnergyFormatter) UnitStringFromJoulesUsedUnit(numberInJoules float64, unitp *NSEnergyFormatterUnit) string {
+	rv := objc.Send[objc.ID](e.ID, objc.Sel("unitStringFromJoules:usedUnit:"), numberInJoules, unsafe.Pointer(unitp))
 	return NSStringFromID(rv).String()
 }
 

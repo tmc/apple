@@ -89,7 +89,7 @@ type INSKeyValueSharedObservers interface {
 	// Topic: Initializers
 
 	// A new collection of observables for an observable object of the given class
-	InitWithObservableClass(observableClass objectivec.Class) NSKeyValueSharedObservers
+	InitWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers
 
 	// Topic: Instance Methods
 
@@ -118,19 +118,25 @@ func NewNSKeyValueSharedObservers() NSKeyValueSharedObservers {
 	return rv
 }
 
+// Deprecated: use NewNSKeyValueSharedObservers instead.
+var NewKeyValueSharedObservers = NewNSKeyValueSharedObservers
+
 // A new collection of observables for an observable object of the given class
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyValueSharedObservers/init(observableClass:)
-func NewKeyValueSharedObserversWithObservableClass(observableClass objectivec.Class) NSKeyValueSharedObservers {
+func NewNSKeyValueSharedObserversWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers {
 	instance := getNSKeyValueSharedObserversClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObservableClass:"), observableClass)
 	return NSKeyValueSharedObserversFromID(rv)
 }
 
+// Deprecated: use NewNSKeyValueSharedObserversWithObservableClass instead.
+var NewKeyValueSharedObserversWithObservableClass = NewNSKeyValueSharedObserversWithObservableClass
+
 // A new collection of observables for an observable object of the given class
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyValueSharedObservers/init(observableClass:)
-func (k NSKeyValueSharedObservers) InitWithObservableClass(observableClass objectivec.Class) NSKeyValueSharedObservers {
+func (k NSKeyValueSharedObservers) InitWithObservableClass(observableClass objc.Class) NSKeyValueSharedObservers {
 	rv := objc.Send[NSKeyValueSharedObservers](k.ID, objc.Sel("initWithObservableClass:"), observableClass)
 	return rv
 }
@@ -157,7 +163,7 @@ func (k NSKeyValueSharedObservers) InitWithObservableClass(observableClass objec
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyValueSharedObservers/addSharedObserver(_:forKey:options:context:)
 func (k NSKeyValueSharedObservers) AddSharedObserverForKeyOptionsContext(observer objectivec.NSObject, key string, options uint, context unsafe.Pointer) {
-	objc.Send[objc.ID](k.ID, objc.Sel("addSharedObserver:forKey:options:context:"), observer, objc.String(key), options, context)
+	objc.Send[struct{}](k.ID, objc.Sel("addSharedObserver:forKey:options:context:"), observer, objc.String(key), options, context)
 }
 
 // A momentary snapshot of all observers added to the collection thus far,

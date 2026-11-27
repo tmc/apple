@@ -245,11 +245,14 @@ func NewNetService() NetService {
 // [NSNetServicesBadArgumentError] error.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetService/init(domain:type:name:)
-func NewNetServiceWithDomainTypeName(domain string, type_ string, name string) NetService {
+func NewNSNetServiceWithDomainTypeName(domain string, type_ string, name string) NetService {
 	instance := getNetServiceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDomain:type:name:"), objc.String(domain), objc.String(type_), objc.String(name))
 	return NetServiceFromID(rv)
 }
+
+// Deprecated: use NewNSNetServiceWithDomainTypeName instead.
+var NewNetServiceWithDomainTypeName = NewNSNetServiceWithDomainTypeName
 
 // Initializes the receiver for publishing a network service of type `type` at
 // the socket location specified by `domain`, `name`, and `port`.
@@ -306,11 +309,14 @@ func NewNetServiceWithDomainTypeName(domain string, type_ string, name string) N
 // This method is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetService/init(domain:type:name:port:)
-func NewNetServiceWithDomainTypeNamePort(domain string, type_ string, name string, port int32) NetService {
+func NewNSNetServiceWithDomainTypeNamePort(domain string, type_ string, name string, port int32) NetService {
 	instance := getNetServiceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDomain:type:name:port:"), objc.String(domain), objc.String(type_), objc.String(name), port)
 	return NetServiceFromID(rv)
 }
+
+// Deprecated: use NewNSNetServiceWithDomainTypeNamePort instead.
+var NewNetServiceWithDomainTypeNamePort = NewNSNetServiceWithDomainTypeNamePort
 
 // A read-only array containing [NSData] objects, each of which contains a
 // socket address for the service.

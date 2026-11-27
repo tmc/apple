@@ -81,10 +81,58 @@ func registerSymbol(dst *uintptr, errDst *error, handle uintptr, name, introduce
 	*errDst = nil
 }
 
-var _nSAllHashTableObjects func(table *NSHashTable) NSArray
+// SymbolAddress returns the address of name in Foundation, whether or not
+// this package generated a binding for it.
+//
+// What is generated is bounded by what is documented, and for a private
+// framework that is whatever a manifest happened to enumerate. The dylib
+// usually exports far more. Without this, a symbol nobody wrote down is
+// unreachable from a package that has already loaded the image holding it, and
+// the generated surface becomes a ceiling instead of a floor.
+//
+// The lookup is scoped to this framework's handle, not RTLD_DEFAULT, so a
+// symbol some other loaded image exports is not reported as this one's.
+func SymbolAddress(name string) (uintptr, error) {
+	if frameworkHandle == 0 {
+		return 0, fmt.Errorf("Foundation: symbol %s unavailable because the framework could not be loaded", name)
+	}
+	sym, err := purego.Dlsym(frameworkHandle, name)
+	if err != nil || sym == 0 {
+		return 0, missingSymbolError(name, "", err)
+	}
+	return sym, nil
+}
+
+// BindFunc binds the Foundation symbol name into fptr, which must be a
+// pointer to a func variable.
+//
+// The caller supplies the signature, and nothing checks it. A dylib records no
+// argument count or types for a C symbol, so a wrong signature here is not a
+// type error: it is the wrong number of machine words moved on a live stack,
+// and the failure surfaces somewhere else entirely. Prefer a generated binding,
+// whose signature carries recorded evidence, and reach for this only for a
+// symbol that has none.
+// purego.RegisterFunc panics on a signature it cannot lower; that is recovered
+// and returned, because an escape hatch that takes down the process on a
+// mistyped experiment is not one anybody can experiment with.
+func BindFunc(fptr any, name string) (err error) {
+	sym, err := SymbolAddress(name)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("Foundation: bind symbol %s: %v", name, r)
+		}
+	}()
+	purego.RegisterFunc(fptr, sym)
+	return nil
+}
+
+var _nSAllHashTableObjects func(table NSHashTable) NSArray
 var _nSAllHashTableObjectsErr error
 
-func tryNSAllHashTableObjects(table *NSHashTable) (NSArray, error) {
+func tryNSAllHashTableObjects(table NSHashTable) (NSArray, error) {
 	if _nSAllHashTableObjects == nil {
 		return NSArray{}, symbolCallError("NSAllHashTableObjects", "10.0", _nSAllHashTableObjectsErr)
 	}
@@ -94,7 +142,7 @@ func tryNSAllHashTableObjects(table *NSHashTable) (NSArray, error) {
 // NSAllHashTableObjects returns all of the elements in the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAllHashTableObjects(_:)
-func NSAllHashTableObjects(table *NSHashTable) NSArray {
+func NSAllHashTableObjects(table NSHashTable) NSArray {
 	result, callErr := tryNSAllHashTableObjects(table)
 	if callErr != nil {
 		panic(callErr)
@@ -102,10 +150,10 @@ func NSAllHashTableObjects(table *NSHashTable) NSArray {
 	return result
 }
 
-var _nSAllMapTableKeys func(table *NSMapTable) NSArray
+var _nSAllMapTableKeys func(table NSMapTable) NSArray
 var _nSAllMapTableKeysErr error
 
-func tryNSAllMapTableKeys(table *NSMapTable) (NSArray, error) {
+func tryNSAllMapTableKeys(table NSMapTable) (NSArray, error) {
 	if _nSAllMapTableKeys == nil {
 		return NSArray{}, symbolCallError("NSAllMapTableKeys", "10.0", _nSAllMapTableKeysErr)
 	}
@@ -115,7 +163,7 @@ func tryNSAllMapTableKeys(table *NSMapTable) (NSArray, error) {
 // NSAllMapTableKeys returns all of the keys in the specified map table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAllMapTableKeys(_:)
-func NSAllMapTableKeys(table *NSMapTable) NSArray {
+func NSAllMapTableKeys(table NSMapTable) NSArray {
 	result, callErr := tryNSAllMapTableKeys(table)
 	if callErr != nil {
 		panic(callErr)
@@ -123,10 +171,10 @@ func NSAllMapTableKeys(table *NSMapTable) NSArray {
 	return result
 }
 
-var _nSAllMapTableValues func(table *NSMapTable) NSArray
+var _nSAllMapTableValues func(table NSMapTable) NSArray
 var _nSAllMapTableValuesErr error
 
-func tryNSAllMapTableValues(table *NSMapTable) (NSArray, error) {
+func tryNSAllMapTableValues(table NSMapTable) (NSArray, error) {
 	if _nSAllMapTableValues == nil {
 		return NSArray{}, symbolCallError("NSAllMapTableValues", "10.0", _nSAllMapTableValuesErr)
 	}
@@ -136,7 +184,7 @@ func tryNSAllMapTableValues(table *NSMapTable) (NSArray, error) {
 // NSAllMapTableValues returns all of the values in the specified table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAllMapTableValues(_:)
-func NSAllMapTableValues(table *NSMapTable) NSArray {
+func NSAllMapTableValues(table NSMapTable) NSArray {
 	result, callErr := tryNSAllMapTableValues(table)
 	if callErr != nil {
 		panic(callErr)
@@ -230,10 +278,10 @@ func NSClassFromString(aClassName NSString) objc.Class {
 	return result
 }
 
-var _nSCompareHashTables func(table1 *NSHashTable, table2 *NSHashTable) bool
+var _nSCompareHashTables func(table1 NSHashTable, table2 NSHashTable) bool
 var _nSCompareHashTablesErr error
 
-func tryNSCompareHashTables(table1 *NSHashTable, table2 *NSHashTable) (bool, error) {
+func tryNSCompareHashTables(table1 NSHashTable, table2 NSHashTable) (bool, error) {
 	if _nSCompareHashTables == nil {
 		return false, symbolCallError("NSCompareHashTables", "10.0", _nSCompareHashTablesErr)
 	}
@@ -243,7 +291,7 @@ func tryNSCompareHashTables(table1 *NSHashTable, table2 *NSHashTable) (bool, err
 // NSCompareHashTables returns a Boolean value that indicates whether the elements of two hash tables are equal.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCompareHashTables(_:_:)
-func NSCompareHashTables(table1 *NSHashTable, table2 *NSHashTable) bool {
+func NSCompareHashTables(table1 NSHashTable, table2 NSHashTable) bool {
 	result, callErr := tryNSCompareHashTables(table1, table2)
 	if callErr != nil {
 		panic(callErr)
@@ -251,10 +299,10 @@ func NSCompareHashTables(table1 *NSHashTable, table2 *NSHashTable) bool {
 	return result
 }
 
-var _nSCompareMapTables func(table1 *NSMapTable, table2 *NSMapTable) bool
+var _nSCompareMapTables func(table1 NSMapTable, table2 NSMapTable) bool
 var _nSCompareMapTablesErr error
 
-func tryNSCompareMapTables(table1 *NSMapTable, table2 *NSMapTable) (bool, error) {
+func tryNSCompareMapTables(table1 NSMapTable, table2 NSMapTable) (bool, error) {
 	if _nSCompareMapTables == nil {
 		return false, symbolCallError("NSCompareMapTables", "10.0", _nSCompareMapTablesErr)
 	}
@@ -264,7 +312,7 @@ func tryNSCompareMapTables(table1 *NSMapTable, table2 *NSMapTable) (bool, error)
 // NSCompareMapTables compares the elements of two map tables for equality.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCompareMapTables(_:_:)
-func NSCompareMapTables(table1 *NSMapTable, table2 *NSMapTable) bool {
+func NSCompareMapTables(table1 NSMapTable, table2 NSMapTable) bool {
 	result, callErr := tryNSCompareMapTables(table1, table2)
 	if callErr != nil {
 		panic(callErr)
@@ -279,12 +327,12 @@ func NSContainsRect(aRect corefoundation.CGRect, bRect corefoundation.CGRect) bo
 	return nsContainsRect(aRect, bRect)
 }
 
-var _nSCopyHashTableWithZone func(table *NSHashTable, zone *NSZone) *NSHashTable
+var _nSCopyHashTableWithZone func(table NSHashTable, zone *NSZone) NSHashTable
 var _nSCopyHashTableWithZoneErr error
 
-func tryNSCopyHashTableWithZone(table *NSHashTable, zone *NSZone) (*NSHashTable, error) {
+func tryNSCopyHashTableWithZone(table NSHashTable, zone *NSZone) (NSHashTable, error) {
 	if _nSCopyHashTableWithZone == nil {
-		return nil, symbolCallError("NSCopyHashTableWithZone", "10.0", _nSCopyHashTableWithZoneErr)
+		return NSHashTable{}, symbolCallError("NSCopyHashTableWithZone", "10.0", _nSCopyHashTableWithZoneErr)
 	}
 	return _nSCopyHashTableWithZone(table, zone), nil
 }
@@ -292,7 +340,7 @@ func tryNSCopyHashTableWithZone(table *NSHashTable, zone *NSZone) (*NSHashTable,
 // NSCopyHashTableWithZone performs a shallow copy of the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCopyHashTableWithZone(_:_:)
-func NSCopyHashTableWithZone(table *NSHashTable, zone *NSZone) *NSHashTable {
+func NSCopyHashTableWithZone(table NSHashTable, zone *NSZone) NSHashTable {
 	result, callErr := tryNSCopyHashTableWithZone(table, zone)
 	if callErr != nil {
 		panic(callErr)
@@ -300,12 +348,12 @@ func NSCopyHashTableWithZone(table *NSHashTable, zone *NSZone) *NSHashTable {
 	return result
 }
 
-var _nSCopyMapTableWithZone func(table *NSMapTable, zone *NSZone) *NSMapTable
+var _nSCopyMapTableWithZone func(table NSMapTable, zone *NSZone) NSMapTable
 var _nSCopyMapTableWithZoneErr error
 
-func tryNSCopyMapTableWithZone(table *NSMapTable, zone *NSZone) (*NSMapTable, error) {
+func tryNSCopyMapTableWithZone(table NSMapTable, zone *NSZone) (NSMapTable, error) {
 	if _nSCopyMapTableWithZone == nil {
-		return nil, symbolCallError("NSCopyMapTableWithZone", "10.0", _nSCopyMapTableWithZoneErr)
+		return NSMapTable{}, symbolCallError("NSCopyMapTableWithZone", "10.0", _nSCopyMapTableWithZoneErr)
 	}
 	return _nSCopyMapTableWithZone(table, zone), nil
 }
@@ -313,7 +361,7 @@ func tryNSCopyMapTableWithZone(table *NSMapTable, zone *NSZone) (*NSMapTable, er
 // NSCopyMapTableWithZone performs a shallow copy of the specified map table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCopyMapTableWithZone(_:_:)
-func NSCopyMapTableWithZone(table *NSMapTable, zone *NSZone) *NSMapTable {
+func NSCopyMapTableWithZone(table NSMapTable, zone *NSZone) NSMapTable {
 	result, callErr := tryNSCopyMapTableWithZone(table, zone)
 	if callErr != nil {
 		panic(callErr)
@@ -341,29 +389,6 @@ func NSCopyMemoryPages(source unsafe.Pointer, dest unsafe.Pointer, bytes uint) {
 	}
 }
 
-var _nSCopyObject func(object objectivec.Object, extraBytes uint, zone *NSZone) objectivec.Object
-var _nSCopyObjectErr error
-
-func tryNSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) (objectivec.Object, error) {
-	if _nSCopyObject == nil {
-		return objectivec.Object{}, symbolCallError("NSCopyObject", "10.0", _nSCopyObjectErr)
-	}
-	return _nSCopyObject(object, extraBytes, zone), nil
-}
-
-// NSCopyObject creates an exact copy of an object.
-//
-// Deprecated: Deprecated since macOS 10.8.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSCopyObject
-func NSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) objectivec.Object {
-	result, callErr := tryNSCopyObject(object, extraBytes, zone)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _nSCountFrames func() uint
 var _nSCountFramesErr error
 
@@ -385,10 +410,10 @@ func NSCountFrames() uint {
 	return result
 }
 
-var _nSCountHashTable func(table *NSHashTable) uint
+var _nSCountHashTable func(table NSHashTable) uint
 var _nSCountHashTableErr error
 
-func tryNSCountHashTable(table *NSHashTable) (uint, error) {
+func tryNSCountHashTable(table NSHashTable) (uint, error) {
 	if _nSCountHashTable == nil {
 		return 0, symbolCallError("NSCountHashTable", "10.0", _nSCountHashTableErr)
 	}
@@ -398,7 +423,7 @@ func tryNSCountHashTable(table *NSHashTable) (uint, error) {
 // NSCountHashTable returns the number of elements in a hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCountHashTable(_:)
-func NSCountHashTable(table *NSHashTable) uint {
+func NSCountHashTable(table NSHashTable) uint {
 	result, callErr := tryNSCountHashTable(table)
 	if callErr != nil {
 		panic(callErr)
@@ -406,10 +431,10 @@ func NSCountHashTable(table *NSHashTable) uint {
 	return result
 }
 
-var _nSCountMapTable func(table *NSMapTable) uint
+var _nSCountMapTable func(table NSMapTable) uint
 var _nSCountMapTableErr error
 
-func tryNSCountMapTable(table *NSMapTable) (uint, error) {
+func tryNSCountMapTable(table NSMapTable) (uint, error) {
 	if _nSCountMapTable == nil {
 		return 0, symbolCallError("NSCountMapTable", "10.0", _nSCountMapTableErr)
 	}
@@ -419,7 +444,7 @@ func tryNSCountMapTable(table *NSMapTable) (uint, error) {
 // NSCountMapTable returns the number of elements in a map table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCountMapTable(_:)
-func NSCountMapTable(table *NSMapTable) uint {
+func NSCountMapTable(table NSMapTable) uint {
 	result, callErr := tryNSCountMapTable(table)
 	if callErr != nil {
 		panic(callErr)
@@ -427,12 +452,12 @@ func NSCountMapTable(table *NSMapTable) uint {
 	return result
 }
 
-var _nSCreateHashTable func(callBacks NSHashTableCallBacks, capacity uint) *NSHashTable
+var _nSCreateHashTable func(callBacks NSHashTableCallBacks, capacity uint) NSHashTable
 var _nSCreateHashTableErr error
 
-func tryNSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) (*NSHashTable, error) {
+func tryNSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) (NSHashTable, error) {
 	if _nSCreateHashTable == nil {
-		return nil, symbolCallError("NSCreateHashTable", "10.0", _nSCreateHashTableErr)
+		return NSHashTable{}, symbolCallError("NSCreateHashTable", "10.0", _nSCreateHashTableErr)
 	}
 	return _nSCreateHashTable(callBacks, capacity), nil
 }
@@ -440,7 +465,7 @@ func tryNSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) (*NSHas
 // NSCreateHashTable creates and returns a new hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCreateHashTable(_:_:)
-func NSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) *NSHashTable {
+func NSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) NSHashTable {
 	result, callErr := tryNSCreateHashTable(callBacks, capacity)
 	if callErr != nil {
 		panic(callErr)
@@ -448,12 +473,12 @@ func NSCreateHashTable(callBacks NSHashTableCallBacks, capacity uint) *NSHashTab
 	return result
 }
 
-var _nSCreateHashTableWithZone func(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) *NSHashTable
+var _nSCreateHashTableWithZone func(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) NSHashTable
 var _nSCreateHashTableWithZoneErr error
 
-func tryNSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) (*NSHashTable, error) {
+func tryNSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) (NSHashTable, error) {
 	if _nSCreateHashTableWithZone == nil {
-		return nil, symbolCallError("NSCreateHashTableWithZone", "10.0", _nSCreateHashTableWithZoneErr)
+		return NSHashTable{}, symbolCallError("NSCreateHashTableWithZone", "10.0", _nSCreateHashTableWithZoneErr)
 	}
 	return _nSCreateHashTableWithZone(callBacks, capacity, zone), nil
 }
@@ -461,7 +486,7 @@ func tryNSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint,
 // NSCreateHashTableWithZone creates a new hash table in a given zone.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCreateHashTableWithZone(_:_:_:)
-func NSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) *NSHashTable {
+func NSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zone *NSZone) NSHashTable {
 	result, callErr := tryNSCreateHashTableWithZone(callBacks, capacity, zone)
 	if callErr != nil {
 		panic(callErr)
@@ -469,12 +494,12 @@ func NSCreateHashTableWithZone(callBacks NSHashTableCallBacks, capacity uint, zo
 	return result
 }
 
-var _nSCreateMapTable func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) *NSMapTable
+var _nSCreateMapTable func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) NSMapTable
 var _nSCreateMapTableErr error
 
-func tryNSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) (*NSMapTable, error) {
+func tryNSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) (NSMapTable, error) {
 	if _nSCreateMapTable == nil {
-		return nil, symbolCallError("NSCreateMapTable", "10.0", _nSCreateMapTableErr)
+		return NSMapTable{}, symbolCallError("NSCreateMapTable", "10.0", _nSCreateMapTableErr)
 	}
 	return _nSCreateMapTable(keyCallBacks, valueCallBacks, capacity), nil
 }
@@ -482,7 +507,7 @@ func tryNSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSM
 // NSCreateMapTable creates a new map table in the default zone.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCreateMapTable(_:_:_:)
-func NSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) *NSMapTable {
+func NSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint) NSMapTable {
 	result, callErr := tryNSCreateMapTable(keyCallBacks, valueCallBacks, capacity)
 	if callErr != nil {
 		panic(callErr)
@@ -490,12 +515,12 @@ func NSCreateMapTable(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapT
 	return result
 }
 
-var _nSCreateMapTableWithZone func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) *NSMapTable
+var _nSCreateMapTableWithZone func(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) NSMapTable
 var _nSCreateMapTableWithZoneErr error
 
-func tryNSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) (*NSMapTable, error) {
+func tryNSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) (NSMapTable, error) {
 	if _nSCreateMapTableWithZone == nil {
-		return nil, symbolCallError("NSCreateMapTableWithZone", "10.0", _nSCreateMapTableWithZoneErr)
+		return NSMapTable{}, symbolCallError("NSCreateMapTableWithZone", "10.0", _nSCreateMapTableWithZoneErr)
 	}
 	return _nSCreateMapTableWithZone(keyCallBacks, valueCallBacks, capacity, zone), nil
 }
@@ -503,7 +528,7 @@ func tryNSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallB
 // NSCreateMapTableWithZone creates a new map table in the specified zone.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCreateMapTableWithZone(_:_:_:_:)
-func NSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) *NSMapTable {
+func NSCreateMapTableWithZone(keyCallBacks NSMapTableKeyCallBacks, valueCallBacks NSMapTableValueCallBacks, capacity uint, zone *NSZone) NSMapTable {
 	result, callErr := tryNSCreateMapTableWithZone(keyCallBacks, valueCallBacks, capacity, zone)
 	if callErr != nil {
 		panic(callErr)
@@ -921,10 +946,10 @@ func NSEndMapTableEnumeration(enumerator *NSMapEnumerator) {
 	}
 }
 
-var _nSEnumerateHashTable func(table *NSHashTable) NSHashEnumerator
+var _nSEnumerateHashTable func(table NSHashTable) NSHashEnumerator
 var _nSEnumerateHashTableErr error
 
-func tryNSEnumerateHashTable(table *NSHashTable) (NSHashEnumerator, error) {
+func tryNSEnumerateHashTable(table NSHashTable) (NSHashEnumerator, error) {
 	if _nSEnumerateHashTable == nil {
 		return NSHashEnumerator{}, symbolCallError("NSEnumerateHashTable", "10.0", _nSEnumerateHashTableErr)
 	}
@@ -934,7 +959,7 @@ func tryNSEnumerateHashTable(table *NSHashTable) (NSHashEnumerator, error) {
 // NSEnumerateHashTable creates an enumerator for the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSEnumerateHashTable(_:)
-func NSEnumerateHashTable(table *NSHashTable) NSHashEnumerator {
+func NSEnumerateHashTable(table NSHashTable) NSHashEnumerator {
 	result, callErr := tryNSEnumerateHashTable(table)
 	if callErr != nil {
 		panic(callErr)
@@ -942,10 +967,10 @@ func NSEnumerateHashTable(table *NSHashTable) NSHashEnumerator {
 	return result
 }
 
-var _nSEnumerateMapTable func(table *NSMapTable) NSMapEnumerator
+var _nSEnumerateMapTable func(table NSMapTable) NSMapEnumerator
 var _nSEnumerateMapTableErr error
 
-func tryNSEnumerateMapTable(table *NSMapTable) (NSMapEnumerator, error) {
+func tryNSEnumerateMapTable(table NSMapTable) (NSMapEnumerator, error) {
 	if _nSEnumerateMapTable == nil {
 		return NSMapEnumerator{}, symbolCallError("NSEnumerateMapTable", "10.0", _nSEnumerateMapTableErr)
 	}
@@ -955,7 +980,7 @@ func tryNSEnumerateMapTable(table *NSMapTable) (NSMapEnumerator, error) {
 // NSEnumerateMapTable creates an enumerator for the specified map table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSEnumerateMapTable(_:)
-func NSEnumerateMapTable(table *NSMapTable) NSMapEnumerator {
+func NSEnumerateMapTable(table NSMapTable) NSMapEnumerator {
 	result, callErr := tryNSEnumerateMapTable(table)
 	if callErr != nil {
 		panic(callErr)
@@ -1047,10 +1072,10 @@ func NSFrameAddress(frame uint) unsafe.Pointer {
 	return result
 }
 
-var _nSFreeHashTable func(table *NSHashTable)
+var _nSFreeHashTable func(table NSHashTable)
 var _nSFreeHashTableErr error
 
-func tryNSFreeHashTable(table *NSHashTable) error {
+func tryNSFreeHashTable(table NSHashTable) error {
 	if _nSFreeHashTable == nil {
 		return symbolCallError("NSFreeHashTable", "10.0", _nSFreeHashTableErr)
 	}
@@ -1061,16 +1086,16 @@ func tryNSFreeHashTable(table *NSHashTable) error {
 // NSFreeHashTable deletes the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFreeHashTable(_:)
-func NSFreeHashTable(table *NSHashTable) {
+func NSFreeHashTable(table NSHashTable) {
 	if callErr := tryNSFreeHashTable(table); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSFreeMapTable func(table *NSMapTable)
+var _nSFreeMapTable func(table NSMapTable)
 var _nSFreeMapTableErr error
 
-func tryNSFreeMapTable(table *NSMapTable) error {
+func tryNSFreeMapTable(table NSMapTable) error {
 	if _nSFreeMapTable == nil {
 		return symbolCallError("NSFreeMapTable", "10.0", _nSFreeMapTableErr)
 	}
@@ -1081,7 +1106,7 @@ func tryNSFreeMapTable(table *NSMapTable) error {
 // NSFreeMapTable deletes the specified map table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFreeMapTable(_:)
-func NSFreeMapTable(table *NSMapTable) {
+func NSFreeMapTable(table NSMapTable) {
 	if callErr := tryNSFreeMapTable(table); callErr != nil {
 		panic(callErr)
 	}
@@ -1192,10 +1217,10 @@ func NSHFSTypeOfFile(fullFilePath NSString) NSString {
 	return result
 }
 
-var _nSHashGet func(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
+var _nSHashGet func(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
 var _nSHashGetErr error
 
-func tryNSHashGet(table *NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
+func tryNSHashGet(table NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSHashGet == nil {
 		return nil, symbolCallError("NSHashGet", "10.0", _nSHashGetErr)
 	}
@@ -1205,7 +1230,7 @@ func tryNSHashGet(table *NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, e
 // NSHashGet returns an element of the hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashGet(_:_:)
-func NSHashGet(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
+func NSHashGet(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
 	result, callErr := tryNSHashGet(table, pointer)
 	if callErr != nil {
 		panic(callErr)
@@ -1213,10 +1238,10 @@ func NSHashGet(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _nSHashInsert func(table *NSHashTable, pointer unsafe.Pointer)
+var _nSHashInsert func(table NSHashTable, pointer unsafe.Pointer)
 var _nSHashInsertErr error
 
-func tryNSHashInsert(table *NSHashTable, pointer unsafe.Pointer) error {
+func tryNSHashInsert(table NSHashTable, pointer unsafe.Pointer) error {
 	if _nSHashInsert == nil {
 		return symbolCallError("NSHashInsert", "10.0", _nSHashInsertErr)
 	}
@@ -1227,16 +1252,16 @@ func tryNSHashInsert(table *NSHashTable, pointer unsafe.Pointer) error {
 // NSHashInsert adds an element to the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashInsert(_:_:)
-func NSHashInsert(table *NSHashTable, pointer unsafe.Pointer) {
+func NSHashInsert(table NSHashTable, pointer unsafe.Pointer) {
 	if callErr := tryNSHashInsert(table, pointer); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSHashInsertIfAbsent func(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
+var _nSHashInsertIfAbsent func(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer
 var _nSHashInsertIfAbsentErr error
 
-func tryNSHashInsertIfAbsent(table *NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
+func tryNSHashInsertIfAbsent(table NSHashTable, pointer unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSHashInsertIfAbsent == nil {
 		return nil, symbolCallError("NSHashInsertIfAbsent", "10.0", _nSHashInsertIfAbsentErr)
 	}
@@ -1246,7 +1271,7 @@ func tryNSHashInsertIfAbsent(table *NSHashTable, pointer unsafe.Pointer) (unsafe
 // NSHashInsertIfAbsent adds an element to the specified hash table only if the table does not already contain the element.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashInsertIfAbsent(_:_:)
-func NSHashInsertIfAbsent(table *NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
+func NSHashInsertIfAbsent(table NSHashTable, pointer unsafe.Pointer) unsafe.Pointer {
 	result, callErr := tryNSHashInsertIfAbsent(table, pointer)
 	if callErr != nil {
 		panic(callErr)
@@ -1254,10 +1279,10 @@ func NSHashInsertIfAbsent(table *NSHashTable, pointer unsafe.Pointer) unsafe.Poi
 	return result
 }
 
-var _nSHashInsertKnownAbsent func(table *NSHashTable, pointer unsafe.Pointer)
+var _nSHashInsertKnownAbsent func(table NSHashTable, pointer unsafe.Pointer)
 var _nSHashInsertKnownAbsentErr error
 
-func tryNSHashInsertKnownAbsent(table *NSHashTable, pointer unsafe.Pointer) error {
+func tryNSHashInsertKnownAbsent(table NSHashTable, pointer unsafe.Pointer) error {
 	if _nSHashInsertKnownAbsent == nil {
 		return symbolCallError("NSHashInsertKnownAbsent", "10.0", _nSHashInsertKnownAbsentErr)
 	}
@@ -1268,16 +1293,16 @@ func tryNSHashInsertKnownAbsent(table *NSHashTable, pointer unsafe.Pointer) erro
 // NSHashInsertKnownAbsent adds an element to the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashInsertKnownAbsent(_:_:)
-func NSHashInsertKnownAbsent(table *NSHashTable, pointer unsafe.Pointer) {
+func NSHashInsertKnownAbsent(table NSHashTable, pointer unsafe.Pointer) {
 	if callErr := tryNSHashInsertKnownAbsent(table, pointer); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSHashRemove func(table *NSHashTable, pointer unsafe.Pointer)
+var _nSHashRemove func(table NSHashTable, pointer unsafe.Pointer)
 var _nSHashRemoveErr error
 
-func tryNSHashRemove(table *NSHashTable, pointer unsafe.Pointer) error {
+func tryNSHashRemove(table NSHashTable, pointer unsafe.Pointer) error {
 	if _nSHashRemove == nil {
 		return symbolCallError("NSHashRemove", "10.0", _nSHashRemoveErr)
 	}
@@ -1288,7 +1313,7 @@ func tryNSHashRemove(table *NSHashTable, pointer unsafe.Pointer) error {
 // NSHashRemove removes an element from the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashRemove(_:_:)
-func NSHashRemove(table *NSHashTable, pointer unsafe.Pointer) {
+func NSHashRemove(table NSHashTable, pointer unsafe.Pointer) {
 	if callErr := tryNSHashRemove(table, pointer); callErr != nil {
 		panic(callErr)
 	}
@@ -1487,10 +1512,10 @@ func NSLogv(format NSString, args kernel.Va_list) {
 	}
 }
 
-var _nSMapGet func(table *NSMapTable, key unsafe.Pointer) unsafe.Pointer
+var _nSMapGet func(table NSMapTable, key unsafe.Pointer) unsafe.Pointer
 var _nSMapGetErr error
 
-func tryNSMapGet(table *NSMapTable, key unsafe.Pointer) (unsafe.Pointer, error) {
+func tryNSMapGet(table NSMapTable, key unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSMapGet == nil {
 		return nil, symbolCallError("NSMapGet", "10.0", _nSMapGetErr)
 	}
@@ -1500,7 +1525,7 @@ func tryNSMapGet(table *NSMapTable, key unsafe.Pointer) (unsafe.Pointer, error) 
 // NSMapGet returns a map table value for the specified key.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapGet(_:_:)
-func NSMapGet(table *NSMapTable, key unsafe.Pointer) unsafe.Pointer {
+func NSMapGet(table NSMapTable, key unsafe.Pointer) unsafe.Pointer {
 	result, callErr := tryNSMapGet(table, key)
 	if callErr != nil {
 		panic(callErr)
@@ -1508,10 +1533,10 @@ func NSMapGet(table *NSMapTable, key unsafe.Pointer) unsafe.Pointer {
 	return result
 }
 
-var _nSMapInsert func(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
+var _nSMapInsert func(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
 var _nSMapInsertErr error
 
-func tryNSMapInsert(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
+func tryNSMapInsert(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
 	if _nSMapInsert == nil {
 		return symbolCallError("NSMapInsert", "10.0", _nSMapInsertErr)
 	}
@@ -1522,16 +1547,16 @@ func tryNSMapInsert(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
 // NSMapInsert inserts a key-value pair into the specified table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapInsert(_:_:_:)
-func NSMapInsert(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
+func NSMapInsert(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
 	if callErr := tryNSMapInsert(table, key, value); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSMapInsertIfAbsent func(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer
+var _nSMapInsertIfAbsent func(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer
 var _nSMapInsertIfAbsentErr error
 
-func tryNSMapInsertIfAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) (unsafe.Pointer, error) {
+func tryNSMapInsertIfAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) (unsafe.Pointer, error) {
 	if _nSMapInsertIfAbsent == nil {
 		return nil, symbolCallError("NSMapInsertIfAbsent", "10.0", _nSMapInsertIfAbsentErr)
 	}
@@ -1541,7 +1566,7 @@ func tryNSMapInsertIfAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.
 // NSMapInsertIfAbsent inserts a key-value pair into the specified table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapInsertIfAbsent(_:_:_:)
-func NSMapInsertIfAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer {
+func NSMapInsertIfAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) unsafe.Pointer {
 	result, callErr := tryNSMapInsertIfAbsent(table, key, value)
 	if callErr != nil {
 		panic(callErr)
@@ -1549,10 +1574,10 @@ func NSMapInsertIfAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Poi
 	return result
 }
 
-var _nSMapInsertKnownAbsent func(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
+var _nSMapInsertKnownAbsent func(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer)
 var _nSMapInsertKnownAbsentErr error
 
-func tryNSMapInsertKnownAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
+func tryNSMapInsertKnownAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) error {
 	if _nSMapInsertKnownAbsent == nil {
 		return symbolCallError("NSMapInsertKnownAbsent", "10.0", _nSMapInsertKnownAbsentErr)
 	}
@@ -1563,16 +1588,16 @@ func tryNSMapInsertKnownAbsent(table *NSMapTable, key unsafe.Pointer, value unsa
 // NSMapInsertKnownAbsent inserts a key-value pair into the specified table if the pair had not been previously added.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapInsertKnownAbsent(_:_:_:)
-func NSMapInsertKnownAbsent(table *NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
+func NSMapInsertKnownAbsent(table NSMapTable, key unsafe.Pointer, value unsafe.Pointer) {
 	if callErr := tryNSMapInsertKnownAbsent(table, key, value); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSMapMember func(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool
+var _nSMapMember func(table NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool
 var _nSMapMemberErr error
 
-func tryNSMapMember(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) (bool, error) {
+func tryNSMapMember(table NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) (bool, error) {
 	if _nSMapMember == nil {
 		return false, symbolCallError("NSMapMember", "10.0", _nSMapMemberErr)
 	}
@@ -1582,7 +1607,7 @@ func tryNSMapMember(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Po
 // NSMapMember indicates whether a given table contains a given key.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapMember(_:_:_:_:)
-func NSMapMember(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool {
+func NSMapMember(table NSMapTable, key unsafe.Pointer, originalKey unsafe.Pointer, value unsafe.Pointer) bool {
 	result, callErr := tryNSMapMember(table, key, originalKey, value)
 	if callErr != nil {
 		panic(callErr)
@@ -1590,10 +1615,10 @@ func NSMapMember(table *NSMapTable, key unsafe.Pointer, originalKey unsafe.Point
 	return result
 }
 
-var _nSMapRemove func(table *NSMapTable, key unsafe.Pointer)
+var _nSMapRemove func(table NSMapTable, key unsafe.Pointer)
 var _nSMapRemoveErr error
 
-func tryNSMapRemove(table *NSMapTable, key unsafe.Pointer) error {
+func tryNSMapRemove(table NSMapTable, key unsafe.Pointer) error {
 	if _nSMapRemove == nil {
 		return symbolCallError("NSMapRemove", "10.0", _nSMapRemoveErr)
 	}
@@ -1604,7 +1629,7 @@ func tryNSMapRemove(table *NSMapTable, key unsafe.Pointer) error {
 // NSMapRemove removes a key and corresponding value from the specified table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapRemove(_:_:)
-func NSMapRemove(table *NSMapTable, key unsafe.Pointer) {
+func NSMapRemove(table NSMapTable, key unsafe.Pointer) {
 	if callErr := tryNSMapRemove(table, key); callErr != nil {
 		panic(callErr)
 	}
@@ -1864,10 +1889,10 @@ func NSRecycleZone(zone *NSZone) {
 	}
 }
 
-var _nSResetHashTable func(table *NSHashTable)
+var _nSResetHashTable func(table NSHashTable)
 var _nSResetHashTableErr error
 
-func tryNSResetHashTable(table *NSHashTable) error {
+func tryNSResetHashTable(table NSHashTable) error {
 	if _nSResetHashTable == nil {
 		return symbolCallError("NSResetHashTable", "10.0", _nSResetHashTableErr)
 	}
@@ -1878,16 +1903,16 @@ func tryNSResetHashTable(table *NSHashTable) error {
 // NSResetHashTable deletes the elements of the specified hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSResetHashTable(_:)
-func NSResetHashTable(table *NSHashTable) {
+func NSResetHashTable(table NSHashTable) {
 	if callErr := tryNSResetHashTable(table); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _nSResetMapTable func(table *NSMapTable)
+var _nSResetMapTable func(table NSMapTable)
 var _nSResetMapTableErr error
 
-func tryNSResetMapTable(table *NSMapTable) error {
+func tryNSResetMapTable(table NSMapTable) error {
 	if _nSResetMapTable == nil {
 		return symbolCallError("NSResetMapTable", "10.0", _nSResetMapTableErr)
 	}
@@ -1898,7 +1923,7 @@ func tryNSResetMapTable(table *NSMapTable) error {
 // NSResetMapTable deletes the elements of the specified map table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSResetMapTable(_:)
-func NSResetMapTable(table *NSMapTable) {
+func NSResetMapTable(table NSMapTable) {
 	if callErr := tryNSResetMapTable(table); callErr != nil {
 		panic(callErr)
 	}
@@ -2114,10 +2139,10 @@ func NSStringFromClass(aClass objc.Class) NSString {
 	return result
 }
 
-var _nSStringFromHashTable func(table *NSHashTable) NSString
+var _nSStringFromHashTable func(table NSHashTable) NSString
 var _nSStringFromHashTableErr error
 
-func tryNSStringFromHashTable(table *NSHashTable) (NSString, error) {
+func tryNSStringFromHashTable(table NSHashTable) (NSString, error) {
 	if _nSStringFromHashTable == nil {
 		return NSString{}, symbolCallError("NSStringFromHashTable", "10.0", _nSStringFromHashTableErr)
 	}
@@ -2127,7 +2152,7 @@ func tryNSStringFromHashTable(table *NSHashTable) (NSString, error) {
 // NSStringFromHashTable returns a string describing the hash table’s contents.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromHashTable(_:)
-func NSStringFromHashTable(table *NSHashTable) NSString {
+func NSStringFromHashTable(table NSHashTable) NSString {
 	result, callErr := tryNSStringFromHashTable(table)
 	if callErr != nil {
 		panic(callErr)
@@ -2135,10 +2160,10 @@ func NSStringFromHashTable(table *NSHashTable) NSString {
 	return result
 }
 
-var _nSStringFromMapTable func(table *NSMapTable) NSString
+var _nSStringFromMapTable func(table NSMapTable) NSString
 var _nSStringFromMapTableErr error
 
-func tryNSStringFromMapTable(table *NSMapTable) (NSString, error) {
+func tryNSStringFromMapTable(table NSMapTable) (NSString, error) {
 	if _nSStringFromMapTable == nil {
 		return NSString{}, symbolCallError("NSStringFromMapTable", "10.0", _nSStringFromMapTableErr)
 	}
@@ -2148,7 +2173,7 @@ func tryNSStringFromMapTable(table *NSMapTable) (NSString, error) {
 // NSStringFromMapTable returns a string describing the map table’s contents.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSStringFromMapTable(_:)
-func NSStringFromMapTable(table *NSMapTable) NSString {
+func NSStringFromMapTable(table NSMapTable) NSString {
 	result, callErr := tryNSStringFromMapTable(table)
 	if callErr != nil {
 		panic(callErr)
@@ -2475,29 +2500,6 @@ func NSZoneRealloc(zone *NSZone, ptr unsafe.Pointer, size uint) unsafe.Pointer {
 	return result
 }
 
-var _nXReadNSObjectFromCoder func(decoder *NSCoder) objectivec.Object
-var _nXReadNSObjectFromCoderErr error
-
-func tryNXReadNSObjectFromCoder(decoder *NSCoder) (objectivec.Object, error) {
-	if _nXReadNSObjectFromCoder == nil {
-		return objectivec.Object{}, symbolCallError("NXReadNSObjectFromCoder", "10.0", _nXReadNSObjectFromCoderErr)
-	}
-	return _nXReadNSObjectFromCoder(decoder), nil
-}
-
-// NXReadNSObjectFromCoder returns the next object from the coder.
-//
-// Deprecated: Deprecated since macOS 10.5.
-//
-// See: https://developer.apple.com/documentation/Foundation/NXReadNSObjectFromCoder
-func NXReadNSObjectFromCoder(decoder *NSCoder) objectivec.Object {
-	result, callErr := tryNXReadNSObjectFromCoder(decoder)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 func init() {
 	if frameworkHandle == 0 {
 		return
@@ -2514,7 +2516,6 @@ func init() {
 	registerFunc(&_nSCopyHashTableWithZone, &_nSCopyHashTableWithZoneErr, frameworkHandle, "NSCopyHashTableWithZone", "10.0")
 	registerFunc(&_nSCopyMapTableWithZone, &_nSCopyMapTableWithZoneErr, frameworkHandle, "NSCopyMapTableWithZone", "10.0")
 	registerFunc(&_nSCopyMemoryPages, &_nSCopyMemoryPagesErr, frameworkHandle, "NSCopyMemoryPages", "10.0")
-	registerFunc(&_nSCopyObject, &_nSCopyObjectErr, frameworkHandle, "NSCopyObject", "10.0")
 	registerFunc(&_nSCountFrames, &_nSCountFramesErr, frameworkHandle, "NSCountFrames", "10.0")
 	registerFunc(&_nSCountHashTable, &_nSCountHashTableErr, frameworkHandle, "NSCountHashTable", "10.0")
 	registerFunc(&_nSCountMapTable, &_nSCountMapTableErr, frameworkHandle, "NSCountMapTable", "10.0")
@@ -2610,5 +2611,4 @@ func init() {
 	registerFunc(&_nSZoneMalloc, &_nSZoneMallocErr, frameworkHandle, "NSZoneMalloc", "10.0")
 	registerFunc(&_nSZoneName, &_nSZoneNameErr, frameworkHandle, "NSZoneName", "10.0")
 	registerFunc(&_nSZoneRealloc, &_nSZoneReallocErr, frameworkHandle, "NSZoneRealloc", "10.0")
-	registerFunc(&_nXReadNSObjectFromCoder, &_nXReadNSObjectFromCoderErr, frameworkHandle, "NXReadNSObjectFromCoder", "10.0")
 }

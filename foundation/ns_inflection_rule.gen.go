@@ -111,6 +111,9 @@ func NewNSInflectionRule() NSInflectionRule {
 	return rv
 }
 
+// Deprecated: use NewNSInflectionRule instead.
+var NewInflectionRule = NewNSInflectionRule
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (i NSInflectionRule) InitWithCoder(coder INSCoder) NSInflectionRule {
 	rv := objc.Send[NSInflectionRule](i.ID, objc.Sel("initWithCoder:"), coder)
@@ -123,7 +126,7 @@ func (i NSInflectionRule) InitWithCoder(coder INSCoder) NSInflectionRule {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (i NSInflectionRule) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a Boolean value that indicates whether the rule can inflect a given

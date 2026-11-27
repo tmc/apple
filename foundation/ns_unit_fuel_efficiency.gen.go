@@ -107,11 +107,14 @@ func NewUnitFuelEfficiency() UnitFuelEfficiency {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitFuelEfficiencyWithCoder(coder INSCoder) UnitFuelEfficiency {
+func NewNSUnitFuelEfficiencyWithCoder(coder INSCoder) UnitFuelEfficiency {
 	instance := getUnitFuelEfficiencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitFuelEfficiencyFromID(rv)
 }
+
+// Deprecated: use NewNSUnitFuelEfficiencyWithCoder instead.
+var NewUnitFuelEfficiencyWithCoder = NewNSUnitFuelEfficiencyWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -122,11 +125,14 @@ func NewUnitFuelEfficiencyWithCoder(coder INSCoder) UnitFuelEfficiency {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitFuelEfficiencyWithSymbol(symbol string) UnitFuelEfficiency {
+func NewNSUnitFuelEfficiencyWithSymbol(symbol string) UnitFuelEfficiency {
 	instance := getUnitFuelEfficiencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitFuelEfficiencyFromID(rv)
 }
+
+// Deprecated: use NewNSUnitFuelEfficiencyWithSymbol instead.
+var NewUnitFuelEfficiencyWithSymbol = NewNSUnitFuelEfficiencyWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -145,11 +151,14 @@ func NewUnitFuelEfficiencyWithSymbol(symbol string) UnitFuelEfficiency {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitFuelEfficiencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFuelEfficiency {
+func NewNSUnitFuelEfficiencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFuelEfficiency {
 	instance := getUnitFuelEfficiencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitFuelEfficiencyFromID(rv)
 }
+
+// Deprecated: use NewNSUnitFuelEfficiencyWithSymbolConverter instead.
+var NewUnitFuelEfficiencyWithSymbolConverter = NewNSUnitFuelEfficiencyWithSymbolConverter
 
 // The miles per imperial gallon unit of fuel efficiency.
 //

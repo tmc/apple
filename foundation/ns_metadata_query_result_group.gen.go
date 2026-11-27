@@ -120,6 +120,9 @@ func NewNSMetadataQueryResultGroup() NSMetadataQueryResultGroup {
 	return rv
 }
 
+// Deprecated: use NewNSMetadataQueryResultGroup instead.
+var NewMetadataQueryResultGroup = NewNSMetadataQueryResultGroup
+
 // Returns the query result at a specific index.
 //
 // idx: The index of the desired result.

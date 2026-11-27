@@ -126,12 +126,18 @@ func NewNSRelativeSpecifier() NSRelativeSpecifier {
 	return rv
 }
 
+// Deprecated: use NewNSRelativeSpecifier instead.
+var NewRelativeSpecifier = NewNSRelativeSpecifier
+
 // See: https://developer.apple.com/documentation/Foundation/NSRelativeSpecifier/init(coder:)
-func NewRelativeSpecifierWithCoder(inCoder INSCoder) NSRelativeSpecifier {
+func NewNSRelativeSpecifierWithCoder(inCoder INSCoder) NSRelativeSpecifier {
 	instance := getNSRelativeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSRelativeSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSRelativeSpecifierWithCoder instead.
+var NewRelativeSpecifierWithCoder = NewNSRelativeSpecifierWithCoder
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -150,11 +156,14 @@ func NewRelativeSpecifierWithCoder(inCoder INSCoder) NSRelativeSpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRelativeSpecifier {
+func NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRelativeSpecifier {
 	instance := getNSRelativeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSRelativeSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
+var NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey
 
 // Invokes the super class’s
 // [NSWhoseSpecifier.InitWithContainerClassDescriptionContainerSpecifierKey]
@@ -162,11 +171,14 @@ func NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKey(clas
 // and `baseSpecifier`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSRelativeSpecifier/init(containerClassDescription:containerSpecifier:key:relativePosition:baseSpecifier:)
-func NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, relPos NSRelativePosition, baseSpecifier INSScriptObjectSpecifier) NSRelativeSpecifier {
+func NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, relPos NSRelativePosition, baseSpecifier INSScriptObjectSpecifier) NSRelativeSpecifier {
 	instance := getNSRelativeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:relativePosition:baseSpecifier:"), classDesc, container, objc.String(property), relPos, baseSpecifier)
 	return NSRelativeSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier instead.
+var NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier = NewNSRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -181,11 +193,14 @@ func NewRelativeSpecifierWithContainerClassDescriptionContainerSpecifierKeyRelat
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewRelativeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRelativeSpecifier {
+func NewNSRelativeSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRelativeSpecifier {
 	instance := getNSRelativeSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSRelativeSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSRelativeSpecifierWithContainerSpecifierKey instead.
+var NewRelativeSpecifierWithContainerSpecifierKey = NewNSRelativeSpecifierWithContainerSpecifierKey
 
 // Invokes the super class’s
 // [NSWhoseSpecifier.InitWithContainerClassDescriptionContainerSpecifierKey]

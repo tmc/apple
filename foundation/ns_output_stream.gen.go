@@ -191,11 +191,14 @@ func NewOutputStream() OutputStream {
 // stream’s [NSStream.StreamStatus] will return [NSStreamStatusAtEnd].
 //
 // See: https://developer.apple.com/documentation/Foundation/OutputStream/init(toBuffer:capacity:)
-func NewOutputStreamToBufferCapacity(buffer *uint8, capacity uint) OutputStream {
+func NewNSOutputStreamToBufferCapacity(buffer *uint8, capacity uint) OutputStream {
 	instance := getOutputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initToBuffer:capacity:"), unsafe.Pointer(buffer), capacity)
 	return OutputStreamFromID(rv)
 }
+
+// Deprecated: use NewNSOutputStreamToBufferCapacity instead.
+var NewOutputStreamToBufferCapacity = NewNSOutputStreamToBufferCapacity
 
 // Returns an initialized output stream for writing to a specified file.
 //
@@ -213,11 +216,14 @@ func NewOutputStreamToBufferCapacity(buffer *uint8, capacity uint) OutputStream 
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/OutputStream/init(toFileAtPath:append:)
-func NewOutputStreamToFileAtPathAppend(path string, shouldAppend bool) OutputStream {
+func NewNSOutputStreamToFileAtPathAppend(path string, shouldAppend bool) OutputStream {
 	instance := getOutputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initToFileAtPath:append:"), objc.String(path), shouldAppend)
 	return OutputStreamFromID(rv)
 }
+
+// Deprecated: use NewNSOutputStreamToFileAtPathAppend instead.
+var NewOutputStreamToFileAtPathAppend = NewNSOutputStreamToFileAtPathAppend
 
 // Returns an initialized output stream that will write to memory.
 //
@@ -233,11 +239,14 @@ func NewOutputStreamToFileAtPathAppend(path string, shouldAppend bool) OutputStr
 // [NSStreamDataWrittenToMemoryStreamKey] to [NSStream.PropertyForKey].
 //
 // See: https://developer.apple.com/documentation/Foundation/OutputStream/init(toMemory:)
-func NewOutputStreamToMemory() OutputStream {
+func NewNSOutputStreamToMemory() OutputStream {
 	instance := getOutputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initToMemory"))
 	return OutputStreamFromID(rv)
 }
+
+// Deprecated: use NewNSOutputStreamToMemory instead.
+var NewOutputStreamToMemory = NewNSOutputStreamToMemory
 
 // Returns an initialized output stream for writing to a specified URL.
 //
@@ -255,11 +264,14 @@ func NewOutputStreamToMemory() OutputStream {
 // The stream must be opened before it can be used.
 //
 // See: https://developer.apple.com/documentation/Foundation/OutputStream/init(url:append:)
-func NewOutputStreamWithURLAppend(url INSURL, shouldAppend bool) OutputStream {
+func NewNSOutputStreamWithURLAppend(url INSURL, shouldAppend bool) OutputStream {
 	instance := getOutputStreamClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:append:"), url, shouldAppend)
 	return OutputStreamFromID(rv)
 }
+
+// Deprecated: use NewNSOutputStreamWithURLAppend instead.
+var NewOutputStreamWithURLAppend = NewNSOutputStreamWithURLAppend
 
 // Returns an initialized output stream that will write to memory.
 //

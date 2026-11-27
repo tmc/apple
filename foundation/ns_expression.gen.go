@@ -131,10 +131,6 @@ func (nc NSExpressionClass) Alloc() NSExpression {
 //   - [NSExpression.FalseExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to false.
 //   - [NSExpression.TrueExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to true.
 //
-// # Accessing the Expression Block
-//
-//   - [NSExpression.ExpressionBlock]: The block that executes to evaluate the expression.
-//
 // See: https://developer.apple.com/documentation/Foundation/NSExpression
 type NSExpression struct {
 	objectivec.Object
@@ -177,10 +173,6 @@ func NSExpressionFromID(id objc.ID) NSExpression {
 //   - [INSExpression.AllowEvaluation]: Forces a securely decoded expression to allow evaluation.
 //   - [INSExpression.FalseExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to false.
 //   - [INSExpression.TrueExpression]: An expression to evalutate if a conditional expression’s predicate evaluates to true.
-//
-// # Accessing the Expression Block
-//
-//   - [INSExpression.ExpressionBlock]: The block that executes to evaluate the expression.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression
 type INSExpression interface {
@@ -229,11 +221,6 @@ type INSExpression interface {
 	// An expression to evalutate if a conditional expression’s predicate evaluates to true.
 	TrueExpression() INSExpression
 
-	// Topic: Accessing the Expression Block
-
-	// The block that executes to evaluate the expression.
-	ExpressionBlock() IObjectIObjectHandler
-
 	// Encodes the receiver using a given archiver.
 	EncodeWithCoder(coder INSCoder)
 }
@@ -257,6 +244,9 @@ func NewNSExpression() NSExpression {
 	return rv
 }
 
+// Deprecated: use NewNSExpression instead.
+var NewExpression = NewNSExpression
+
 // Creates an aggregate expression for a specified collection.
 //
 // subexpressions: A collection object (an instance of [NSArray], [NSSet], or [NSDictionary])
@@ -267,10 +257,13 @@ func NewNSExpression() NSExpression {
 // A new expression that contains the expressions in `collection`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forAggregate:)
-func NewExpressionForAggregate(subexpressions []NSExpression) NSExpression {
+func NewNSExpressionForAggregate(subexpressions []NSExpression) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForAggregate:"), objectivec.IObjectSliceToNSArray(subexpressions))
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForAggregate instead.
+var NewExpressionForAggregate = NewNSExpressionForAggregate
 
 // Creates an expression that returns a result, depending on the value of
 // predicate.
@@ -283,10 +276,13 @@ func NewExpressionForAggregate(subexpressions []NSExpression) NSExpression {
 // falseExpression: The expression for evaluation when the predicate evaluates to `false`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forConditional:trueExpression:falseExpression:)
-func NewExpressionForConditionalTrueExpressionFalseExpression(predicate INSPredicate, trueExpression INSExpression, falseExpression INSExpression) NSExpression {
+func NewNSExpressionForConditionalTrueExpressionFalseExpression(predicate INSPredicate, trueExpression INSExpression, falseExpression INSExpression) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForConditional:trueExpression:falseExpression:"), predicate, trueExpression, falseExpression)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForConditionalTrueExpressionFalseExpression instead.
+var NewExpressionForConditionalTrueExpressionFalseExpression = NewNSExpressionForConditionalTrueExpressionFalseExpression
 
 // Creates an expression that represents a specified constant value.
 //
@@ -297,10 +293,13 @@ func NewExpressionForConditionalTrueExpressionFalseExpression(predicate INSPredi
 // A new expression that represents the constant value, `obj`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forConstantValue:)
-func NewExpressionForConstantValue(obj objectivec.IObject) NSExpression {
+func NewNSExpressionForConstantValue(obj objectivec.IObject) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForConstantValue:"), obj)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForConstantValue instead.
+var NewExpressionForConstantValue = NewNSExpressionForConstantValue
 
 // Creates an expression that invokes one of the predefined functions.
 //
@@ -342,10 +341,13 @@ func NewExpressionForConstantValue(obj objectivec.IObject) NSExpression {
 // throws at runtime if the parameters are incorrect.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forFunction:arguments:)
-func NewExpressionForFunctionArguments(name string, parameters INSArray) NSExpression {
+func NewNSExpressionForFunctionArguments(name string, parameters INSArray) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForFunction:arguments:"), objc.String(name), parameters)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForFunctionArguments instead.
+var NewExpressionForFunctionArguments = NewNSExpressionForFunctionArguments
 
 // Creates an expression that returns the result of invoking a selector with a
 // specified name using specified arguments.
@@ -379,10 +381,13 @@ func NewExpressionForFunctionArguments(name string, parameters INSArray) NSExpre
 // implications of this type of evaluation.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forFunction:selectorName:arguments:)
-func NewExpressionForFunctionSelectorNameArguments(target INSExpression, name string, parameters INSArray) NSExpression {
+func NewNSExpressionForFunctionSelectorNameArguments(target INSExpression, name string, parameters INSArray) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForFunction:selectorName:arguments:"), target, objc.String(name), parameters)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForFunctionSelectorNameArguments instead.
+var NewExpressionForFunctionSelectorNameArguments = NewNSExpressionForFunctionSelectorNameArguments
 
 // Creates an expression object that represents the intersection of a
 // specified set and collection.
@@ -398,10 +403,13 @@ func NewExpressionForFunctionSelectorNameArguments(target INSExpression, name st
 // `right`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forIntersectSet:with:)
-func NewExpressionForIntersectSetWith(left INSExpression, right INSExpression) NSExpression {
+func NewNSExpressionForIntersectSetWith(left INSExpression, right INSExpression) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForIntersectSet:with:"), left, right)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForIntersectSetWith instead.
+var NewExpressionForIntersectSetWith = NewNSExpressionForIntersectSetWith
 
 // Creates an expression that invokes the value function with a specified key
 // path.
@@ -415,10 +423,13 @@ func NewExpressionForIntersectSetWith(left INSExpression, right INSExpression) N
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forKeyPath:)-1aqf5
 //
 // [value(forKeyPath:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/value(forKeyPath:)
-func NewExpressionForKeyPath(keyPath string) NSExpression {
+func NewNSExpressionForKeyPath(keyPath string) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForKeyPath:"), objc.String(keyPath))
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForKeyPath instead.
+var NewExpressionForKeyPath = NewNSExpressionForKeyPath
 
 // Creates an expression object that represents the subtraction of a specified
 // collection from a specified set.
@@ -434,10 +445,13 @@ func NewExpressionForKeyPath(keyPath string) NSExpression {
 // `left`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forMinusSet:with:)
-func NewExpressionForMinusSetWith(left INSExpression, right INSExpression) NSExpression {
+func NewNSExpressionForMinusSetWith(left INSExpression, right INSExpression) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForMinusSet:with:"), left, right)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForMinusSetWith instead.
+var NewExpressionForMinusSetWith = NewNSExpressionForMinusSetWith
 
 // Creates an expression that filters a collection by storing elements in the
 // collection in a specified variable and keeping the elements that the
@@ -496,10 +510,13 @@ func NewExpressionForMinusSetWith(left INSExpression, right INSExpression) NSExp
 // or
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forSubquery:usingIteratorVariable:predicate:)
-func NewExpressionForSubqueryUsingIteratorVariablePredicate(expression INSExpression, variable string, predicate INSPredicate) NSExpression {
+func NewNSExpressionForSubqueryUsingIteratorVariablePredicate(expression INSExpression, variable string, predicate INSPredicate) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForSubquery:usingIteratorVariable:predicate:"), expression, objc.String(variable), predicate)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForSubqueryUsingIteratorVariablePredicate instead.
+var NewExpressionForSubqueryUsingIteratorVariablePredicate = NewNSExpressionForSubqueryUsingIteratorVariablePredicate
 
 // Creates an expression object that represents the union of a specified set
 // and collection.
@@ -515,10 +532,13 @@ func NewExpressionForSubqueryUsingIteratorVariablePredicate(expression INSExpres
 // `right`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forUnionSet:with:)
-func NewExpressionForUnionSetWith(left INSExpression, right INSExpression) NSExpression {
+func NewNSExpressionForUnionSetWith(left INSExpression, right INSExpression) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForUnionSet:with:"), left, right)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForUnionSetWith instead.
+var NewExpressionForUnionSetWith = NewNSExpressionForUnionSetWith
 
 // Creates an expression that extracts a value from the variable bindings
 // dictionary for a specified key.
@@ -531,21 +551,27 @@ func NewExpressionForUnionSetWith(left INSExpression, right INSExpression) NSExp
 // value for the key `string`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(forVariable:)
-func NewExpressionForVariable(string_ string) NSExpression {
+func NewNSExpressionForVariable(string_ string) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionForVariable:"), objc.String(string_))
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionForVariable instead.
+var NewExpressionForVariable = NewNSExpressionForVariable
 
 // Creates an expression by decoding from the coder you specify.
 //
 // coder: The coder to read data from.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(coder:)
-func NewExpressionWithCoder(coder INSCoder) NSExpression {
+func NewNSExpressionWithCoder(coder INSCoder) NSExpression {
 	instance := getNSExpressionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionWithCoder instead.
+var NewExpressionWithCoder = NewNSExpressionWithCoder
 
 // Creates the expression with the specified expression type.
 //
@@ -563,11 +589,14 @@ func NewExpressionWithCoder(coder INSCoder) NSExpression {
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(expressionType:)
 //
 // [NSExpression.ExpressionType]: https://developer.apple.com/documentation/Foundation/NSExpression/ExpressionType-swift.enum
-func NewExpressionWithExpressionType(type_ NSExpressionType) NSExpression {
+func NewNSExpressionWithExpressionType(type_ NSExpressionType) NSExpression {
 	instance := getNSExpressionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithExpressionType:"), type_)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionWithExpressionType instead.
+var NewExpressionWithExpressionType = NewNSExpressionWithExpressionType
 
 // Creates the expression with the specified expression format and array of
 // arguments.
@@ -581,10 +610,13 @@ func NewExpressionWithExpressionType(type_ NSExpressionType) NSExpression {
 // An initialized [NSExpression] object with the specified arguments.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(format:argumentArray:)
-func NewExpressionWithFormatArgumentArray(expressionFormat string, arguments INSArray) NSExpression {
+func NewNSExpressionWithFormatArgumentArray(expressionFormat string, arguments INSArray) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionWithFormat:argumentArray:"), objc.String(expressionFormat), arguments)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionWithFormatArgumentArray instead.
+var NewExpressionWithFormatArgumentArray = NewNSExpressionWithFormatArgumentArray
 
 // Creates the expression with the specified expression format and arguments
 // list.
@@ -599,10 +631,13 @@ func NewExpressionWithFormatArgumentArray(expressionFormat string, arguments INS
 // An initialized [NSExpression] object with the specified arguments.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(format:arguments:)
-func NewExpressionWithFormatArguments(expressionFormat string, argList kernel.VaList) NSExpression {
+func NewNSExpressionWithFormatArguments(expressionFormat string, argList kernel.VaList) NSExpression {
 	rv := objc.Send[objc.ID](objc.ID(getNSExpressionClass().class), objc.Sel("expressionWithFormat:arguments:"), objc.String(expressionFormat), argList)
 	return NSExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSExpressionWithFormatArguments instead.
+var NewExpressionWithFormatArguments = NewNSExpressionWithFormatArguments
 
 // Creates the expression with the specified expression type.
 //
@@ -671,7 +706,7 @@ func (e NSExpression) ExpressionValueWithObjectContext(object objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/allowEvaluation()
 func (e NSExpression) AllowEvaluation() {
-	objc.Send[objc.ID](e.ID, objc.Sel("allowEvaluation"))
+	objc.Send[struct{}](e.ID, objc.Sel("allowEvaluation"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -680,7 +715,7 @@ func (e NSExpression) AllowEvaluation() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSExpression) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates an expression that represents the object you’re evaluating.
@@ -746,7 +781,8 @@ func (_NSExpressionClass NSExpressionClass) ExpressionForAnyKey() NSExpression {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/init(block:arguments:)
 func (_NSExpressionClass NSExpressionClass) ExpressionForBlockArguments(block IObjectIObjectHandler, arguments []NSExpression) NSExpression {
-	_block0, _ := NewIObjectIObjectBlock(block)
+	_block0, _cleanup0 := NewIObjectIObjectBlock(block)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](objc.ID(_NSExpressionClass.class), objc.Sel("expressionForBlock:arguments:"), _block0, arguments)
 	return NSExpressionFromID(rv)
 }
@@ -949,15 +985,6 @@ func (e NSExpression) FalseExpression() INSExpression {
 func (e NSExpression) TrueExpression() INSExpression {
 	rv := objc.Send[objc.ID](e.ID, objc.Sel("trueExpression"))
 	return NSExpressionFromID(objc.ID(rv))
-}
-
-// The block that executes to evaluate the expression.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSExpression/expressionBlock
-func (e NSExpression) ExpressionBlock() IObjectIObjectHandler {
-	rv := objc.Send[objc.ID](e.ID, objc.Sel("expressionBlock"))
-	_ = rv
-	return nil
 }
 
 // Protocol methods for NSCopying

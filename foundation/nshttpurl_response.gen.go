@@ -141,11 +141,14 @@ func NewHTTPURLResponse() HTTPURLResponse {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewHTTPURLResponseWithCoder(coder INSCoder) HTTPURLResponse {
+func NewNSHTTPURLResponseWithCoder(coder INSCoder) HTTPURLResponse {
 	instance := getHTTPURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return HTTPURLResponseFromID(rv)
 }
+
+// Deprecated: use NewNSHTTPURLResponseWithCoder instead.
+var NewHTTPURLResponseWithCoder = NewNSHTTPURLResponseWithCoder
 
 // Creates an initialized [NSURLResponse] object with the URL, MIME type,
 // length, and text encoding set to given values.
@@ -168,11 +171,14 @@ func NewHTTPURLResponseWithCoder(coder INSCoder) HTTPURLResponse {
 // This is the designated initializer for [NSURLResponse].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLResponse/init(url:mimeType:expectedContentLength:textEncodingName:)
-func NewHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) HTTPURLResponse {
+func NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) HTTPURLResponse {
 	instance := getHTTPURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:MIMEType:expectedContentLength:textEncodingName:"), URL, objc.String(MIMEType), length, objc.String(name))
 	return HTTPURLResponseFromID(rv)
 }
+
+// Deprecated: use NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName instead.
+var NewHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName = NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName
 
 // Initializes an HTTP URL response object with a status code, protocol
 // version, and response headers.
@@ -196,11 +202,14 @@ func NewHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL 
 // See: https://developer.apple.com/documentation/Foundation/HTTPURLResponse/init(url:statusCode:httpVersion:headerFields:)
 //
 // [RFC 2616]: http://www.ietf.org/rfc/rfc2616.txt
-func NewHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url INSURL, statusCode int, HTTPVersion string, headerFields INSDictionary) HTTPURLResponse {
+func NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url INSURL, statusCode int, HTTPVersion string, headerFields INSDictionary) HTTPURLResponse {
 	instance := getHTTPURLResponseClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:statusCode:HTTPVersion:headerFields:"), url, statusCode, objc.String(HTTPVersion), headerFields)
 	return HTTPURLResponseFromID(rv)
 }
+
+// Deprecated: use NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields instead.
+var NewHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields = NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields
 
 // Initializes an HTTP URL response object with a status code, protocol
 // version, and response headers.

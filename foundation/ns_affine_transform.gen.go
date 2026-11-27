@@ -82,11 +82,6 @@ func (nc NSAffineTransformClass) Alloc() NSAffineTransform {
 //   - [NSAffineTransform.TransformSize]: Applies the receiver’s transform to the specified size and returns the results.
 //   - [NSAffineTransform.TransformBezierPath]: Creates and returns a new Bézier path object with each point in the given path transformed by the receiver.
 //
-// # Accessing the Transformation Matrix
-//
-//   - [NSAffineTransform.TransformStruct]: The matrix coefficients stored as the transformation matrix.
-//   - [NSAffineTransform.SetTransformStruct]
-//
 // # Setting and Building the Current Transformation Matrix
 //
 //   - [NSAffineTransform.Set]: Sets the current transformation matrix to the receiver’s transformation matrix.
@@ -133,11 +128,6 @@ func NSAffineTransformFromID(id objc.ID) NSAffineTransform {
 //   - [INSAffineTransform.TransformSize]: Applies the receiver’s transform to the specified size and returns the results.
 //   - [INSAffineTransform.TransformBezierPath]: Creates and returns a new Bézier path object with each point in the given path transformed by the receiver.
 //
-// # Accessing the Transformation Matrix
-//
-//   - [INSAffineTransform.TransformStruct]: The matrix coefficients stored as the transformation matrix.
-//   - [INSAffineTransform.SetTransformStruct]
-//
 // # Setting and Building the Current Transformation Matrix
 //
 //   - [INSAffineTransform.Set]: Sets the current transformation matrix to the receiver’s transformation matrix.
@@ -180,12 +170,6 @@ type INSAffineTransform interface {
 	// Creates and returns a new Bézier path object with each point in the given path transformed by the receiver.
 	TransformBezierPath(path objectivec.IObject) objectivec.IObject
 
-	// Topic: Accessing the Transformation Matrix
-
-	// The matrix coefficients stored as the transformation matrix.
-	TransformStruct() NSAffineTransformStruct
-	SetTransformStruct(value NSAffineTransformStruct)
-
 	// Topic: Setting and Building the Current Transformation Matrix
 
 	// Sets the current transformation matrix to the receiver’s transformation matrix.
@@ -217,12 +201,18 @@ func NewNSAffineTransform() NSAffineTransform {
 	return rv
 }
 
+// Deprecated: use NewNSAffineTransform instead.
+var NewAffineTransform = NewNSAffineTransform
+
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/init(coder:)
-func NewAffineTransformWithCoder(coder INSCoder) NSAffineTransform {
+func NewNSAffineTransformWithCoder(coder INSCoder) NSAffineTransform {
 	instance := getNSAffineTransformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSAffineTransformFromID(rv)
 }
+
+// Deprecated: use NewNSAffineTransformWithCoder instead.
+var NewAffineTransformWithCoder = NewNSAffineTransformWithCoder
 
 // Initializes the receiver’s matrix using another transform object.
 //
@@ -233,11 +223,14 @@ func NewAffineTransformWithCoder(coder INSCoder) NSAffineTransform {
 // A new transform object initialized with the matrix values of `aTransform`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/init(transform:)
-func NewAffineTransformWithTransform(transform INSAffineTransform) NSAffineTransform {
+func NewNSAffineTransformWithTransform(transform INSAffineTransform) NSAffineTransform {
 	instance := getNSAffineTransformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTransform:"), transform)
 	return NSAffineTransformFromID(rv)
 }
+
+// Deprecated: use NewNSAffineTransformWithTransform instead.
+var NewAffineTransformWithTransform = NewNSAffineTransformWithTransform
 
 // Initializes the receiver’s matrix using another transform object.
 //
@@ -266,7 +259,7 @@ func (a NSAffineTransform) InitWithTransform(transform INSAffineTransform) NSAff
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/rotate(byDegrees:)
 func (a NSAffineTransform) RotateByDegrees(angle float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("rotateByDegrees:"), angle)
+	objc.Send[struct{}](a.ID, objc.Sel("rotateByDegrees:"), angle)
 }
 
 // Applies a rotation factor (measured in radians) to the receiver’s
@@ -282,7 +275,7 @@ func (a NSAffineTransform) RotateByDegrees(angle float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/rotate(byRadians:)
 func (a NSAffineTransform) RotateByRadians(angle float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("rotateByRadians:"), angle)
+	objc.Send[struct{}](a.ID, objc.Sel("rotateByRadians:"), angle)
 }
 
 // Applies the specified scaling factor along both x and y axes to the
@@ -300,7 +293,7 @@ func (a NSAffineTransform) RotateByRadians(angle float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/scale(by:)
 func (a NSAffineTransform) ScaleBy(scale float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("scaleBy:"), scale)
+	objc.Send[struct{}](a.ID, objc.Sel("scaleBy:"), scale)
 }
 
 // Applies scaling factors to each axis of the receiver’s transformation
@@ -320,7 +313,7 @@ func (a NSAffineTransform) ScaleBy(scale float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/scaleX(by:yBy:)
 func (a NSAffineTransform) ScaleXByYBy(scaleX float64, scaleY float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("scaleXBy:yBy:"), scaleX, scaleY)
+	objc.Send[struct{}](a.ID, objc.Sel("scaleXBy:yBy:"), scaleX, scaleY)
 }
 
 // Applies the specified translation factors to the receiver’s
@@ -339,7 +332,7 @@ func (a NSAffineTransform) ScaleXByYBy(scaleX float64, scaleY float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/translateX(by:yBy:)
 func (a NSAffineTransform) TranslateXByYBy(deltaX float64, deltaY float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("translateXBy:yBy:"), deltaX, deltaY)
+	objc.Send[struct{}](a.ID, objc.Sel("translateXBy:yBy:"), deltaX, deltaY)
 }
 
 // Appends the specified matrix to the receiver’s matrix.
@@ -355,7 +348,7 @@ func (a NSAffineTransform) TranslateXByYBy(deltaX float64, deltaY float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/append(_:)
 func (a NSAffineTransform) AppendTransform(transform INSAffineTransform) {
-	objc.Send[objc.ID](a.ID, objc.Sel("appendTransform:"), transform)
+	objc.Send[struct{}](a.ID, objc.Sel("appendTransform:"), transform)
 }
 
 // Prepends the specified matrix to the receiver’s matrix.
@@ -371,7 +364,7 @@ func (a NSAffineTransform) AppendTransform(transform INSAffineTransform) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/prepend(_:)
 func (a NSAffineTransform) PrependTransform(transform INSAffineTransform) {
-	objc.Send[objc.ID](a.ID, objc.Sel("prependTransform:"), transform)
+	objc.Send[struct{}](a.ID, objc.Sel("prependTransform:"), transform)
 }
 
 // Replaces the receiver’s matrix with its inverse matrix.
@@ -389,7 +382,7 @@ func (a NSAffineTransform) PrependTransform(transform INSAffineTransform) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/invert()
 func (a NSAffineTransform) Invert() {
-	objc.Send[objc.ID](a.ID, objc.Sel("invert"))
+	objc.Send[struct{}](a.ID, objc.Sel("invert"))
 }
 
 // Applies the receiver’s transform to the specified point and returns the
@@ -466,7 +459,7 @@ func (a NSAffineTransform) TransformBezierPath(path objectivec.IObject) objectiv
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/set()
 func (a NSAffineTransform) Set() {
-	objc.Send[objc.ID](a.ID, objc.Sel("set"))
+	objc.Send[struct{}](a.ID, objc.Sel("set"))
 }
 
 // Appends the receiver’s matrix to the current transformation matrix stored
@@ -490,7 +483,7 @@ func (a NSAffineTransform) Set() {
 //
 // [draw(_:)]: https://developer.apple.com/documentation/AppKit/NSView/draw(_:)
 func (a NSAffineTransform) Concat() {
-	objc.Send[objc.ID](a.ID, objc.Sel("concat"))
+	objc.Send[struct{}](a.ID, objc.Sel("concat"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -499,7 +492,7 @@ func (a NSAffineTransform) Concat() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSAffineTransform) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/init(coder:)
@@ -519,29 +512,6 @@ func (a NSAffineTransform) InitWithCoder(coder INSCoder) NSAffineTransform {
 func (_NSAffineTransformClass NSAffineTransformClass) Transform() NSAffineTransform {
 	rv := objc.Send[objc.ID](objc.ID(_NSAffineTransformClass.class), objc.Sel("transform"))
 	return NSAffineTransformFromID(rv)
-}
-
-// The matrix coefficients stored as the transformation matrix.
-//
-// # Discussion
-//
-// The matrix is of the form shown in [Transform Mathematics], and the
-// six-element structure defined by the [NSAffineTransformStruct] structure is
-// of the form:
-//
-// The [NSAffineTransformStruct] structure is an alternate representation of a
-// transformation matrix that can be used to specify matrix values directly.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/transformStruct
-//
-// [NSAffineTransformStruct]: https://developer.apple.com/documentation/Foundation/NSAffineTransformStruct
-// [Transform Mathematics]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CocoaDrawingGuide/Transforms/Transforms.html#//apple_ref/doc/uid/TP40003290-CH204-BCIIICJI
-func (a NSAffineTransform) TransformStruct() NSAffineTransformStruct {
-	rv := objc.Send[NSAffineTransformStruct](a.ID, objc.Sel("transformStruct"))
-	return NSAffineTransformStruct(rv)
-}
-func (a NSAffineTransform) SetTransformStruct(value NSAffineTransformStruct) {
-	objc.Send[struct{}](a.ID, objc.Sel("setTransformStruct:"), value)
 }
 
 // Protocol methods for NSCopying

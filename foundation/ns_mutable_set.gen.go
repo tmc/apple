@@ -186,6 +186,9 @@ func NewNSMutableSet() NSMutableSet {
 	return rv
 }
 
+// Deprecated: use NewNSMutableSet instead.
+var NewMutableSet = NewNSMutableSet
+
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
 //
@@ -201,11 +204,14 @@ func NewNSMutableSet() NSMutableSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(array:)
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewMutableSetWithArray(array []objectivec.IObject) NSMutableSet {
+func NewNSMutableSetWithArray(array []objectivec.IObject) NSMutableSet {
 	instance := getNSMutableSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSMutableSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableSetWithArray instead.
+var NewMutableSetWithArray = NewNSMutableSetWithArray
 
 // Returns an initialized mutable set with a given initial capacity.
 //
@@ -224,30 +230,42 @@ func NewMutableSetWithArray(array []objectivec.IObject) NSMutableSet {
 // This method is a designated initializer for [NSMutableSet].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/init(capacity:)
-func NewMutableSetWithCapacity(numItems uint) NSMutableSet {
+func NewNSMutableSetWithCapacity(numItems uint) NSMutableSet {
 	instance := getNSMutableSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return NSMutableSetFromID(rv)
 }
 
+// Deprecated: use NewNSMutableSetWithCapacity instead.
+var NewMutableSetWithCapacity = NewNSMutableSetWithCapacity
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/init(coder:)
-func NewMutableSetWithCoder(coder INSCoder) NSMutableSet {
+func NewNSMutableSetWithCoder(coder INSCoder) NSMutableSet {
 	instance := getNSMutableSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableSetFromID(rv)
 }
 
+// Deprecated: use NewNSMutableSetWithCoder instead.
+var NewMutableSetWithCoder = NewNSMutableSetWithCoder
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPath:)
-func NewMutableSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSMutableSet {
+func NewNSMutableSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSMutableSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableSetClass().class), objc.Sel("setWithCollectionViewIndexPath:"), indexPath)
 	return NSMutableSetFromID(rv)
 }
 
+// Deprecated: use NewNSMutableSetWithCollectionViewIndexPath instead.
+var NewMutableSetWithCollectionViewIndexPath = NewNSMutableSetWithCollectionViewIndexPath
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPaths:)
-func NewMutableSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) NSMutableSet {
-	rv := objc.Send[objc.ID](objc.ID(getNSMutableSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IObjectSliceToNSArray(indexPaths))
+func NewNSMutableSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSMutableSet {
+	rv := objc.Send[objc.ID](objc.ID(getNSMutableSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IDSliceToNSArray(indexPaths))
 	return NSMutableSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableSetWithCollectionViewIndexPaths instead.
+var NewMutableSetWithCollectionViewIndexPaths = NewNSMutableSetWithCollectionViewIndexPaths
 
 // Creates and returns a set that contains a single given object.
 //
@@ -261,10 +279,13 @@ func NewMutableSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) 
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(object:)
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewMutableSetWithObject(object objectivec.IObject) NSMutableSet {
+func NewNSMutableSetWithObject(object objectivec.IObject) NSMutableSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableSetClass().class), objc.Sel("setWithObject:"), object)
 	return NSMutableSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableSetWithObject instead.
+var NewMutableSetWithObject = NewNSMutableSetWithObject
 
 // Initializes a newly allocated set with members taken from the specified
 // list of objects.
@@ -287,11 +308,14 @@ func NewMutableSetWithObject(object objectivec.IObject) NSMutableSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/initWithObjects:
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewMutableSetWithObjects(firstObj objectivec.IObject) NSMutableSet {
+func NewNSMutableSetWithObjects(firstObj objectivec.IObject) NSMutableSet {
 	instance := getNSMutableSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSMutableSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableSetWithObjects instead.
+var NewMutableSetWithObjects = NewNSMutableSetWithObjects
 
 // Initializes a newly allocated set and adds to it objects from another given
 // set.
@@ -305,11 +329,14 @@ func NewMutableSetWithObjects(firstObj objectivec.IObject) NSMutableSet {
 // set might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(set:)-1xovx
-func NewMutableSetWithSet(set INSSet) NSMutableSet {
+func NewNSMutableSetWithSet(set INSSet) NSMutableSet {
 	instance := getNSMutableSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:"), set)
 	return NSMutableSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableSetWithSet instead.
+var NewMutableSetWithSet = NewNSMutableSetWithSet
 
 // Initializes a newly allocated set and adds to it members of another given
 // set.
@@ -344,11 +371,14 @@ func NewMutableSetWithSet(set INSSet) NSMutableSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(set:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewMutableSetWithSetCopyItems(set INSSet, flag bool) NSMutableSet {
+func NewNSMutableSetWithSetCopyItems(set INSSet, flag bool) NSMutableSet {
 	instance := getNSMutableSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:copyItems:"), set, flag)
 	return NSMutableSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableSetWithSetCopyItems instead.
+var NewMutableSetWithSetCopyItems = NewNSMutableSetWithSetCopyItems
 
 // Returns an initialized mutable set with a given initial capacity.
 //
@@ -378,7 +408,7 @@ func (m NSMutableSet) InitWithCapacity(numItems uint) NSMutableSet {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/add(_:)
 func (m NSMutableSet) AddObject(object objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("addObject:"), object)
 }
 
 // Evaluates a given predicate against the set’s content and removes from
@@ -392,7 +422,7 @@ func (m NSMutableSet) AddObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/filter(using:)
 func (m NSMutableSet) FilterUsingPredicate(predicate INSPredicate) {
-	objc.Send[objc.ID](m.ID, objc.Sel("filterUsingPredicate:"), predicate)
+	objc.Send[struct{}](m.ID, objc.Sel("filterUsingPredicate:"), predicate)
 }
 
 // Removes a given object from the set.
@@ -401,14 +431,14 @@ func (m NSMutableSet) FilterUsingPredicate(predicate INSPredicate) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/remove(_:)
 func (m NSMutableSet) RemoveObject(object objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObject:"), object)
 }
 
 // Empties the set of all of its members.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/removeAllObjects()
 func (m NSMutableSet) RemoveAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllObjects"))
 }
 
 // Adds to the set each object contained in a given array that is not already
@@ -418,7 +448,7 @@ func (m NSMutableSet) RemoveAllObjects() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/addObjects(from:)
 func (m NSMutableSet) AddObjectsFromArray(array []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(array))
+	objc.Send[struct{}](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(array))
 }
 
 // Adds each object in another given set to the receiving set, if not present.
@@ -427,7 +457,7 @@ func (m NSMutableSet) AddObjectsFromArray(array []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/union(_:)
 func (m NSMutableSet) UnionSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("unionSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("unionSet:"), otherSet)
 }
 
 // Removes each object in another given set from the receiving set, if
@@ -437,7 +467,7 @@ func (m NSMutableSet) UnionSet(otherSet INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/minus(_:)
 func (m NSMutableSet) MinusSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("minusSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("minusSet:"), otherSet)
 }
 
 // Removes from the receiving set each object that isn’t a member of another
@@ -447,7 +477,7 @@ func (m NSMutableSet) MinusSet(otherSet INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/intersect(_:)
 func (m NSMutableSet) IntersectSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("intersectSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("intersectSet:"), otherSet)
 }
 
 // Empties the receiving set, then adds each object contained in another given
@@ -457,7 +487,7 @@ func (m NSMutableSet) IntersectSet(otherSet INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/setSet(_:)
 func (m NSMutableSet) SetSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("setSet:"), otherSet)
 }
 
 // Creates and returns a mutable set with a given initial capacity.

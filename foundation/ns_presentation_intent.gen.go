@@ -197,6 +197,9 @@ func NewNSPresentationIntent() NSPresentationIntent {
 	return rv
 }
 
+// Deprecated: use NewNSPresentationIntent instead.
+var NewPresentationIntent = NewNSPresentationIntent
+
 // Returns a Boolean value that indicates whether the current intent is
 // equivalent to the specified intent.
 //
@@ -231,7 +234,7 @@ func (p NSPresentationIntent) InitWithCoder(coder INSCoder) NSPresentationIntent
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (p NSPresentationIntent) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a paragraph intent with the provided information.

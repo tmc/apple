@@ -249,11 +249,14 @@ func NewHTTPCookie() HTTPCookie {
 // [originURL]: https://developer.apple.com/documentation/Foundation/HTTPCookiePropertyKey/originURL
 // [path]: https://developer.apple.com/documentation/Foundation/HTTPCookiePropertyKey/path
 // [value]: https://developer.apple.com/documentation/Foundation/HTTPCookiePropertyKey/value
-func NewHTTPCookieWithProperties(properties INSDictionary) HTTPCookie {
+func NewNSHTTPCookieWithProperties(properties INSDictionary) HTTPCookie {
 	instance := getHTTPCookieClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithProperties:"), properties)
 	return HTTPCookieFromID(rv)
 }
+
+// Deprecated: use NewNSHTTPCookieWithProperties instead.
+var NewHTTPCookieWithProperties = NewNSHTTPCookieWithProperties
 
 // Initializes an HTTP cookie object with the given cookie properties.
 //

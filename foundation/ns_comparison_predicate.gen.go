@@ -6,7 +6,6 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [NSComparisonPredicate] class.
@@ -114,7 +113,7 @@ type INSComparisonPredicate interface {
 	// The comparison predicate modifier for the receiver.
 	ComparisonPredicateModifier() NSComparisonPredicateModifier
 	// The selector for the receiver.
-	CustomSelector() objectivec.SEL
+	CustomSelector() objc.SEL
 	// The right expression for the receiver.
 	RightExpression() INSExpression
 	// The left expression for the receiver.
@@ -144,16 +143,22 @@ func NewNSComparisonPredicate() NSComparisonPredicate {
 	return rv
 }
 
+// Deprecated: use NewNSComparisonPredicate instead.
+var NewComparisonPredicate = NewNSComparisonPredicate
+
 // Creates a predicate by decoding from the coder you specify.
 //
 // coder: The coder to read data from.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSComparisonPredicate/init(coder:)
-func NewComparisonPredicateWithCoder(coder INSCoder) NSComparisonPredicate {
+func NewNSComparisonPredicateWithCoder(coder INSCoder) NSComparisonPredicate {
 	instance := getNSComparisonPredicateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSComparisonPredicateFromID(rv)
 }
+
+// Deprecated: use NewNSComparisonPredicateWithCoder instead.
+var NewComparisonPredicateWithCoder = NewNSComparisonPredicateWithCoder
 
 // Creates a predicate that you form by combining specified left and right
 // expressions using a specified selector.
@@ -171,11 +176,14 @@ func NewComparisonPredicateWithCoder(coder INSCoder) NSComparisonPredicate {
 // `selector`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSComparisonPredicate/init(leftExpression:rightExpression:customSelector:)
-func NewComparisonPredicateWithLeftExpressionRightExpressionCustomSelector(lhs INSExpression, rhs INSExpression, selector objc.SEL) NSComparisonPredicate {
+func NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector(lhs INSExpression, rhs INSExpression, selector objc.SEL) NSComparisonPredicate {
 	instance := getNSComparisonPredicateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftExpression:rightExpression:customSelector:"), lhs, rhs, selector)
 	return NSComparisonPredicateFromID(rv)
 }
+
+// Deprecated: use NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector instead.
+var NewComparisonPredicateWithLeftExpressionRightExpressionCustomSelector = NewNSComparisonPredicateWithLeftExpressionRightExpressionCustomSelector
 
 // Creates a predicate to a specified type that you form by combining
 // specified left and right expressions using a specified modifier and
@@ -200,11 +208,14 @@ func NewComparisonPredicateWithLeftExpressionRightExpressionCustomSelector(lhs I
 // See: https://developer.apple.com/documentation/Foundation/NSComparisonPredicate/init(leftExpression:rightExpression:modifier:type:options:)
 //
 // [NSComparisonPredicate.Options]: https://developer.apple.com/documentation/Foundation/NSComparisonPredicate/Options-swift.struct
-func NewComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions(lhs INSExpression, rhs INSExpression, modifier NSComparisonPredicateModifier, type_ NSPredicateOperatorType, options NSComparisonPredicateOptions) NSComparisonPredicate {
+func NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions(lhs INSExpression, rhs INSExpression, modifier NSComparisonPredicateModifier, type_ NSPredicateOperatorType, options NSComparisonPredicateOptions) NSComparisonPredicate {
 	instance := getNSComparisonPredicateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLeftExpression:rightExpression:modifier:type:options:"), lhs, rhs, modifier, type_, options)
 	return NSComparisonPredicateFromID(rv)
 }
+
+// Deprecated: use NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions instead.
+var NewComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions = NewNSComparisonPredicateWithLeftExpressionRightExpressionModifierTypeOptions
 
 // Creates a predicate that you form by combining specified left and right
 // expressions using a specified selector.
@@ -322,9 +333,9 @@ func (c NSComparisonPredicate) ComparisonPredicateModifier() NSComparisonPredica
 // [NULL] if there is none.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSComparisonPredicate/customSelector
-func (c NSComparisonPredicate) CustomSelector() objectivec.SEL {
+func (c NSComparisonPredicate) CustomSelector() objc.SEL {
 	rv := objc.Send[objc.SEL](c.ID, objc.Sel("customSelector"))
-	return objectivec.SEL(rv)
+	return rv
 }
 
 // The right expression for the receiver.

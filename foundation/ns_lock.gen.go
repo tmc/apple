@@ -140,6 +140,9 @@ func NewNSLock() NSLock {
 	return rv
 }
 
+// Deprecated: use NewNSLock instead.
+var NewLock = NewNSLock
+
 // Attempts to acquire a lock before a given time and returns a Boolean value
 // indicating whether the attempt was successful.
 //
@@ -184,14 +187,14 @@ func (l NSLock) TryLock() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/lock()
 func (l NSLock) Lock() {
-	objc.Send[objc.ID](l.ID, objc.Sel("lock"))
+	objc.Send[struct{}](l.ID, objc.Sel("lock"))
 }
 
 // Relinquishes a previously acquired lock.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/unlock()
 func (l NSLock) Unlock() {
-	objc.Send[objc.ID](l.ID, objc.Sel("unlock"))
+	objc.Send[struct{}](l.ID, objc.Sel("unlock"))
 }
 
 // The name associated with the receiver.

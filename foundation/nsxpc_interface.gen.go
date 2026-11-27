@@ -4,6 +4,7 @@ package foundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -104,8 +105,8 @@ type INSXPCInterface interface {
 	// Topic: Instance Properties
 
 	// The Objective-C protocol that this interface is based on.
-	Protocol() objectivec.Protocol
-	SetProtocol(value objectivec.Protocol)
+	Protocol() *objectivec.Protocol
+	SetProtocol(value *objectivec.Protocol)
 
 	// Topic: Instance Methods
 
@@ -140,6 +141,9 @@ func NewNSXPCInterface() NSXPCInterface {
 	return rv
 }
 
+// Deprecated: use NewNSXPCInterface instead.
+var NewXPCInterface = NewNSXPCInterface
+
 // Returns an NSXPCInterface instance for a given protocol.
 //
 // # Discussion
@@ -149,10 +153,13 @@ func NewNSXPCInterface() NSXPCInterface {
 // the other methods in this class.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/init(with:)
-func NewXPCInterfaceWithProtocol(protocol_ *objectivec.Protocol) NSXPCInterface {
-	rv := objc.Send[objc.ID](objc.ID(getNSXPCInterfaceClass().class), objc.Sel("interfaceWithProtocol:"), protocol_.ID)
+func NewNSXPCInterfaceWithProtocol(protocol_ *objectivec.Protocol) NSXPCInterface {
+	rv := objc.Send[objc.ID](objc.ID(getNSXPCInterfaceClass().class), objc.Sel("interfaceWithProtocol:"), unsafe.Pointer(protocol_))
 	return NSXPCInterfaceFromID(rv)
 }
+
+// Deprecated: use NewNSXPCInterfaceWithProtocol instead.
+var NewXPCInterfaceWithProtocol = NewNSXPCInterfaceWithProtocol
 
 // Returns the current list of allowed classes that can appear within the
 // specified collection object argument to the specified method.
@@ -228,7 +235,7 @@ func (x NSXPCInterface) InterfaceForSelectorArgumentIndexOfReply(sel objc.SEL, a
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/setClasses(_:for:argumentIndex:ofReply:)
 func (x NSXPCInterface) SetClassesForSelectorArgumentIndexOfReply(classes INSSet, sel objc.SEL, arg uint, ofReply bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setClasses:forSelector:argumentIndex:ofReply:"), classes, sel, arg, ofReply)
+	objc.Send[struct{}](x.ID, objc.Sel("setClasses:forSelector:argumentIndex:ofReply:"), classes, sel, arg, ofReply)
 }
 
 // Configures a specific parameter of a method to be sent as a proxy object
@@ -257,12 +264,12 @@ func (x NSXPCInterface) SetClassesForSelectorArgumentIndexOfReply(classes INSSet
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/setInterface(_:for:argumentIndex:ofReply:)
 func (x NSXPCInterface) SetInterfaceForSelectorArgumentIndexOfReply(ifc INSXPCInterface, sel objc.SEL, arg uint, ofReply bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setInterface:forSelector:argumentIndex:ofReply:"), ifc, sel, arg, ofReply)
+	objc.Send[struct{}](x.ID, objc.Sel("setInterface:forSelector:argumentIndex:ofReply:"), ifc, sel, arg, ofReply)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/setXPCType(_:for:argumentIndex:ofReply:)
 func (x NSXPCInterface) SetXPCTypeForSelectorArgumentIndexOfReply(type_ xpc.Xpc_type_t, sel objc.SEL, arg uint, ofReply bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setXPCType:forSelector:argumentIndex:ofReply:"), type_, sel, arg, ofReply)
+	objc.Send[struct{}](x.ID, objc.Sel("setXPCType:forSelector:argumentIndex:ofReply:"), type_, sel, arg, ofReply)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/xpcType(for:argumentIndex:ofReply:)
@@ -274,10 +281,10 @@ func (x NSXPCInterface) XPCTypeForSelectorArgumentIndexOfReply(sel objc.SEL, arg
 // The Objective-C protocol that this interface is based on.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/protocol
-func (x NSXPCInterface) Protocol() objectivec.Protocol {
+func (x NSXPCInterface) Protocol() *objectivec.Protocol {
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("protocol"))
 	return objectivec.ProtocolFromID(objc.ID(rv))
 }
-func (x NSXPCInterface) SetProtocol(value objectivec.Protocol) {
-	objc.Send[struct{}](x.ID, objc.Sel("setProtocol:"), value)
+func (x NSXPCInterface) SetProtocol(value *objectivec.Protocol) {
+	objc.Send[struct{}](x.ID, objc.Sel("setProtocol:"), unsafe.Pointer(value))
 }

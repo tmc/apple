@@ -90,12 +90,18 @@ func NewNSPropertySpecifier() NSPropertySpecifier {
 	return rv
 }
 
+// Deprecated: use NewNSPropertySpecifier instead.
+var NewPropertySpecifier = NewNSPropertySpecifier
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
-func NewPropertySpecifierWithCoder(inCoder INSCoder) NSPropertySpecifier {
+func NewNSPropertySpecifierWithCoder(inCoder INSCoder) NSPropertySpecifier {
 	instance := getNSPropertySpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSPropertySpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSPropertySpecifierWithCoder instead.
+var NewPropertySpecifierWithCoder = NewNSPropertySpecifierWithCoder
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -114,11 +120,14 @@ func NewPropertySpecifierWithCoder(inCoder INSCoder) NSPropertySpecifier {
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSPropertySpecifier {
+func NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSPropertySpecifier {
 	instance := getNSPropertySpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSPropertySpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
+var NewPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -133,8 +142,11 @@ func NewPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey(clas
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewPropertySpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSPropertySpecifier {
+func NewNSPropertySpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSPropertySpecifier {
 	instance := getNSPropertySpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSPropertySpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSPropertySpecifierWithContainerSpecifierKey instead.
+var NewPropertySpecifierWithContainerSpecifierKey = NewNSPropertySpecifierWithContainerSpecifierKey

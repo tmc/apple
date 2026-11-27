@@ -337,12 +337,18 @@ func NewNSDateComponents() NSDateComponents {
 	return rv
 }
 
+// Deprecated: use NewNSDateComponents instead.
+var NewDateComponents = NewNSDateComponents
+
 // See: https://developer.apple.com/documentation/Foundation/NSDateComponents/init(coder:)
-func NewDateComponentsWithCoder(coder INSCoder) NSDateComponents {
+func NewNSDateComponentsWithCoder(coder INSCoder) NSDateComponents {
 	instance := getNSDateComponentsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDateComponentsFromID(rv)
 }
+
+// Deprecated: use NewNSDateComponentsWithCoder instead.
+var NewDateComponentsWithCoder = NewNSDateComponentsWithCoder
 
 // Returns a Boolean value that indicates whether the current combination of
 // properties represents a date which exists in the specified calendar.
@@ -409,7 +415,7 @@ func (d NSDateComponents) ValueForComponent(unit NSCalendarUnit) int {
 //
 // [NSCalendar.Unit]: https://developer.apple.com/documentation/Foundation/NSCalendar/Unit
 func (d NSDateComponents) SetValueForComponent(value int, unit NSCalendarUnit) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setValue:forComponent:"), value, unit)
+	objc.Send[struct{}](d.ID, objc.Sel("setValue:forComponent:"), value, unit)
 }
 
 // Encodes the receiver using a given archiver.
@@ -418,7 +424,7 @@ func (d NSDateComponents) SetValueForComponent(value int, unit NSCalendarUnit) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDateComponents) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSDateComponents/init(coder:)

@@ -108,11 +108,14 @@ func NewUnitElectricCharge() UnitElectricCharge {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
+func NewNSUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
 	instance := getUnitElectricChargeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitElectricChargeFromID(rv)
 }
+
+// Deprecated: use NewNSUnitElectricChargeWithCoder instead.
+var NewUnitElectricChargeWithCoder = NewNSUnitElectricChargeWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -123,11 +126,14 @@ func NewUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
+func NewNSUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
 	instance := getUnitElectricChargeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitElectricChargeFromID(rv)
 }
+
+// Deprecated: use NewNSUnitElectricChargeWithSymbol instead.
+var NewUnitElectricChargeWithSymbol = NewNSUnitElectricChargeWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -146,11 +152,14 @@ func NewUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitElectricChargeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCharge {
+func NewNSUnitElectricChargeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCharge {
 	instance := getUnitElectricChargeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitElectricChargeFromID(rv)
 }
+
+// Deprecated: use NewNSUnitElectricChargeWithSymbolConverter instead.
+var NewUnitElectricChargeWithSymbolConverter = NewNSUnitElectricChargeWithSymbolConverter
 
 // The coulombs unit of electric charge.
 //

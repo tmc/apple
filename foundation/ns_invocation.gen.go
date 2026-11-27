@@ -155,8 +155,8 @@ type INSInvocation interface {
 	// Topic: Configuring an Invocation Object
 
 	// The receiver’s selector, or 0 if it hasn’t been set.
-	Selector() objectivec.SEL
-	SetSelector(value objectivec.SEL)
+	Selector() objc.SEL
+	SetSelector(value objc.SEL)
 	// The receiver’s target, or `nil` if the receiver has no target.
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
@@ -209,6 +209,9 @@ func NewNSInvocation() NSInvocation {
 	return rv
 }
 
+// Deprecated: use NewNSInvocation instead.
+var NewInvocation = NewNSInvocation
+
 // Sets an argument of the receiver.
 //
 // argumentLocation: An untyped buffer containing an argument to be assigned to the receiver.
@@ -234,7 +237,7 @@ func NewNSInvocation() NSInvocation {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/setArgument:atIndex:
 func (i NSInvocation) SetArgumentAtIndex(argumentLocation unsafe.Pointer, idx int) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setArgument:atIndex:"), argumentLocation, idx)
+	objc.Send[struct{}](i.ID, objc.Sel("setArgument:atIndex:"), argumentLocation, idx)
 }
 
 // Returns by indirection the receiver’s argument at a specified index.
@@ -270,7 +273,7 @@ func (i NSInvocation) SetArgumentAtIndex(argumentLocation unsafe.Pointer, idx in
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 func (i NSInvocation) GetArgumentAtIndex(argumentLocation unsafe.Pointer, idx int) {
-	objc.Send[objc.ID](i.ID, objc.Sel("getArgument:atIndex:"), argumentLocation, idx)
+	objc.Send[struct{}](i.ID, objc.Sel("getArgument:atIndex:"), argumentLocation, idx)
 }
 
 // If the receiver hasn’t already done so, retains the target and all object
@@ -292,7 +295,7 @@ func (i NSInvocation) GetArgumentAtIndex(argumentLocation unsafe.Pointer, idx in
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/retainArguments
 func (i NSInvocation) RetainArguments() {
-	objc.Send[objc.ID](i.ID, objc.Sel("retainArguments"))
+	objc.Send[struct{}](i.ID, objc.Sel("retainArguments"))
 }
 
 // Sets the receiver’s return value.
@@ -307,7 +310,7 @@ func (i NSInvocation) RetainArguments() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/setReturnValue:
 func (i NSInvocation) SetReturnValue(retLoc unsafe.Pointer) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setReturnValue:"), retLoc)
+	objc.Send[struct{}](i.ID, objc.Sel("setReturnValue:"), retLoc)
 }
 
 // Gets the invocation’s return value.
@@ -335,7 +338,7 @@ func (i NSInvocation) SetReturnValue(retLoc unsafe.Pointer) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/getReturnValue:
 func (i NSInvocation) GetReturnValue(retLoc unsafe.Pointer) {
-	objc.Send[objc.ID](i.ID, objc.Sel("getReturnValue:"), retLoc)
+	objc.Send[struct{}](i.ID, objc.Sel("getReturnValue:"), retLoc)
 }
 
 // Sends the receiver’s message (with arguments) to its target and sets the
@@ -348,7 +351,7 @@ func (i NSInvocation) GetReturnValue(retLoc unsafe.Pointer) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/invoke
 func (i NSInvocation) Invoke() {
-	objc.Send[objc.ID](i.ID, objc.Sel("invoke"))
+	objc.Send[struct{}](i.ID, objc.Sel("invoke"))
 }
 
 // Sets the receiver’s target, sends the receiver’s message (with
@@ -363,12 +366,12 @@ func (i NSInvocation) Invoke() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/invokeWithTarget:
 func (i NSInvocation) InvokeWithTarget(target objectivec.IObject) {
-	objc.Send[objc.ID](i.ID, objc.Sel("invokeWithTarget:"), target)
+	objc.Send[struct{}](i.ID, objc.Sel("invokeWithTarget:"), target)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/invokeUsingIMP:
 func (i NSInvocation) InvokeUsingIMP(imp objectivec.IMP) {
-	objc.Send[objc.ID](i.ID, objc.Sel("invokeUsingIMP:"), imp)
+	objc.Send[struct{}](i.ID, objc.Sel("invokeUsingIMP:"), imp)
 }
 
 // Returns an [NSInvocation] object able to construct messages using a given
@@ -395,11 +398,11 @@ func (_NSInvocationClass NSInvocationClass) InvocationWithMethodSignature(sig IN
 // The receiver’s selector, or 0 if it hasn’t been set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocation/selector
-func (i NSInvocation) Selector() objectivec.SEL {
+func (i NSInvocation) Selector() objc.SEL {
 	rv := objc.Send[objc.SEL](i.ID, objc.Sel("selector"))
-	return objectivec.SEL(rv)
+	return rv
 }
-func (i NSInvocation) SetSelector(value objectivec.SEL) {
+func (i NSInvocation) SetSelector(value objc.SEL) {
 	objc.Send[struct{}](i.ID, objc.Sel("setSelector:"), value)
 }
 

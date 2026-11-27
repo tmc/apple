@@ -137,12 +137,18 @@ func NewNSExtensionItem() NSExtensionItem {
 	return rv
 }
 
+// Deprecated: use NewNSExtensionItem instead.
+var NewExtensionItem = NewNSExtensionItem
+
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionItem/init(coder:)
-func NewExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
+func NewNSExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
 	instance := getNSExtensionItemClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSExtensionItemFromID(rv)
 }
+
+// Deprecated: use NewNSExtensionItemWithCoder instead.
+var NewExtensionItemWithCoder = NewNSExtensionItemWithCoder
 
 // Encodes the receiver using a given archiver.
 //
@@ -150,7 +156,7 @@ func NewExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSExtensionItem) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionItem/init(coder:)

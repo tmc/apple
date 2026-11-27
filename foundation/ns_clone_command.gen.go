@@ -116,12 +116,18 @@ func NewNSCloneCommand() NSCloneCommand {
 	return rv
 }
 
+// Deprecated: use NewNSCloneCommand instead.
+var NewCloneCommand = NewNSCloneCommand
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewCloneCommandWithCoder(inCoder INSCoder) NSCloneCommand {
+func NewNSCloneCommandWithCoder(inCoder INSCoder) NSCloneCommand {
 	instance := getNSCloneCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSCloneCommandFromID(rv)
 }
+
+// Deprecated: use NewNSCloneCommandWithCoder instead.
+var NewCloneCommandWithCoder = NewNSCloneCommandWithCoder
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -138,11 +144,14 @@ func NewCloneCommandWithCoder(inCoder INSCoder) NSCloneCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewCloneCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCloneCommand {
+func NewNSCloneCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCloneCommand {
 	instance := getNSCloneCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSCloneCommandFromID(rv)
 }
+
+// Deprecated: use NewNSCloneCommandWithCommandDescription instead.
+var NewCloneCommandWithCommandDescription = NewNSCloneCommandWithCommandDescription
 
 // Returns a specifier for the object or objects to be cloned.
 //

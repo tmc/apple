@@ -202,14 +202,20 @@ func NewNSDateInterval() NSDateInterval {
 	return rv
 }
 
+// Deprecated: use NewNSDateInterval instead.
+var NewDateInterval = NewNSDateInterval
+
 // Returns a date interval initialized from data in the given unarchiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDateInterval/init(coder:)
-func NewDateIntervalWithCoder(coder INSCoder) NSDateInterval {
+func NewNSDateIntervalWithCoder(coder INSCoder) NSDateInterval {
 	instance := getNSDateIntervalClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDateIntervalFromID(rv)
 }
+
+// Deprecated: use NewNSDateIntervalWithCoder instead.
+var NewDateIntervalWithCoder = NewNSDateIntervalWithCoder
 
 // Initializes a date interval with a given start date and duration.
 //
@@ -222,11 +228,14 @@ func NewDateIntervalWithCoder(coder INSCoder) NSDateInterval {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDateInterval/init(start:duration:)
-func NewDateIntervalWithStartDateDuration(startDate INSDate, duration float64) NSDateInterval {
+func NewNSDateIntervalWithStartDateDuration(startDate INSDate, duration float64) NSDateInterval {
 	instance := getNSDateIntervalClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStartDate:duration:"), startDate, duration)
 	return NSDateIntervalFromID(rv)
 }
+
+// Deprecated: use NewNSDateIntervalWithStartDateDuration instead.
+var NewDateIntervalWithStartDateDuration = NewNSDateIntervalWithStartDateDuration
 
 // Initializes a date interval from a given start date and end date.
 //
@@ -235,11 +244,14 @@ func NewDateIntervalWithStartDateDuration(startDate INSDate, duration float64) N
 // endDate: The end date of the date interval.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDateInterval/init(start:end:)
-func NewDateIntervalWithStartDateEndDate(startDate INSDate, endDate INSDate) NSDateInterval {
+func NewNSDateIntervalWithStartDateEndDate(startDate INSDate, endDate INSDate) NSDateInterval {
 	instance := getNSDateIntervalClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithStartDate:endDate:"), startDate, endDate)
 	return NSDateIntervalFromID(rv)
 }
+
+// Deprecated: use NewNSDateIntervalWithStartDateEndDate instead.
+var NewDateIntervalWithStartDateEndDate = NewNSDateIntervalWithStartDateEndDate
 
 // Initializes a date interval with a given start date and duration.
 //
@@ -410,7 +422,7 @@ func (d NSDateInterval) ContainsDate(date INSDate) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDateInterval) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The start date of the date interval.

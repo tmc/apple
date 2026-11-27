@@ -213,12 +213,18 @@ func NewNSMapTable() NSMapTable {
 	return rv
 }
 
+// Deprecated: use NewNSMapTable instead.
+var NewMapTable = NewNSMapTable
+
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(coder:)
-func NewMapTableWithCoder(coder INSCoder) NSMapTable {
+func NewNSMapTableWithCoder(coder INSCoder) NSMapTable {
 	instance := getNSMapTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMapTableFromID(rv)
 }
+
+// Deprecated: use NewNSMapTableWithCoder instead.
+var NewMapTableWithCoder = NewNSMapTableWithCoder
 
 // Returns a map table, initialized with the given options.
 //
@@ -240,11 +246,14 @@ func NewMapTableWithCoder(coder INSCoder) NSMapTable {
 // `values` must contain entries at all the indexes specified in `keys`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(keyOptions:valueOptions:capacity:)
-func NewMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctionsOptions, valueOptions NSPointerFunctionsOptions, initialCapacity uint) NSMapTable {
+func NewNSMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctionsOptions, valueOptions NSPointerFunctionsOptions, initialCapacity uint) NSMapTable {
 	instance := getNSMapTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKeyOptions:valueOptions:capacity:"), keyOptions, valueOptions, initialCapacity)
 	return NSMapTableFromID(rv)
 }
+
+// Deprecated: use NewNSMapTableWithKeyOptionsValueOptionsCapacity instead.
+var NewMapTableWithKeyOptionsValueOptionsCapacity = NewNSMapTableWithKeyOptionsValueOptionsCapacity
 
 // Returns a map table, initialized with the given functions.
 //
@@ -260,11 +269,14 @@ func NewMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctions
 // A map table, initialized with the given functions.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(keyPointerFunctions:valuePointerFunctions:capacity:)
-func NewMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions INSPointerFunctions, valueFunctions INSPointerFunctions, initialCapacity uint) NSMapTable {
+func NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions INSPointerFunctions, valueFunctions INSPointerFunctions, initialCapacity uint) NSMapTable {
 	instance := getNSMapTableClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKeyPointerFunctions:valuePointerFunctions:capacity:"), keyFunctions, valueFunctions, initialCapacity)
 	return NSMapTableFromID(rv)
 }
+
+// Deprecated: use NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity instead.
+var NewMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity = NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity
 
 // Returns a map table, initialized with the given options.
 //
@@ -377,7 +389,7 @@ func (m NSMapTable) ObjectEnumerator() INSEnumerator {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/setObject(_:forKey:)
 func (m NSMapTable) SetObjectForKey(anObject objectivec.IObject, aKey objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:forKey:"), anObject, aKey)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:forKey:"), anObject, aKey)
 }
 
 // Removes a given key and its associated value from the map table.
@@ -390,14 +402,14 @@ func (m NSMapTable) SetObjectForKey(anObject objectivec.IObject, aKey objectivec
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/removeObject(forKey:)
 func (m NSMapTable) RemoveObjectForKey(aKey objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectForKey:"), aKey)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectForKey:"), aKey)
 }
 
 // Empties the map table of its entries.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/removeAllObjects()
 func (m NSMapTable) RemoveAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllObjects"))
 }
 
 // Returns a dictionary representation of the map table.
@@ -424,7 +436,7 @@ func (m NSMapTable) DictionaryRepresentation() INSDictionary {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMapTable) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(coder:)

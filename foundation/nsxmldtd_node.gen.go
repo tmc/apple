@@ -203,18 +203,24 @@ func NewXMLDTDNode() XMLDTDNode {
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/init(kind:)
 //
 // [XMLNode.Kind]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum
-func NewXMLDTDNodeWithKind(kind NSXMLNodeKind) XMLDTDNode {
+func NewNSXMLDTDNodeWithKind(kind NSXMLNodeKind) XMLDTDNode {
 	instance := getXMLDTDNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:"), kind)
 	return XMLDTDNodeFromID(rv)
 }
 
+// Deprecated: use NewNSXMLDTDNodeWithKind instead.
+var NewXMLDTDNodeWithKind = NewNSXMLDTDNodeWithKind
+
 // See: https://developer.apple.com/documentation/Foundation/XMLDTDNode/init(kind:options:)
-func NewXMLDTDNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDTDNode {
+func NewNSXMLDTDNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDTDNode {
 	instance := getXMLDTDNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithKind:options:"), kind, options)
 	return XMLDTDNodeFromID(rv)
 }
+
+// Deprecated: use NewNSXMLDTDNodeWithKindOptions instead.
+var NewXMLDTDNodeWithKindOptions = NewNSXMLDTDNodeWithKindOptions
 
 // Returns an [NSXMLDTDNode] object initialized with the DTD declaration in a
 // given string.
@@ -240,11 +246,14 @@ func NewXMLDTDNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) 
 // instances for attribute-list declarations.
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDTDNode/init(xmlString:)
-func NewXMLDTDNodeWithXMLString(string_ string) XMLDTDNode {
+func NewNSXMLDTDNodeWithXMLString(string_ string) XMLDTDNode {
 	instance := getXMLDTDNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithXMLString:"), objc.String(string_))
 	return XMLDTDNodeFromID(rv)
 }
+
+// Deprecated: use NewNSXMLDTDNodeWithXMLString instead.
+var NewXMLDTDNodeWithXMLString = NewNSXMLDTDNodeWithXMLString
 
 // Returns an [NSXMLDTDNode] object initialized with the DTD declaration in a
 // given string.

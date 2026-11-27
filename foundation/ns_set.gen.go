@@ -331,6 +331,9 @@ func NewNSSet() NSSet {
 	return rv
 }
 
+// Deprecated: use NewNSSet instead.
+var NewSet = NewNSSet
+
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
 //
@@ -346,30 +349,42 @@ func NewNSSet() NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(array:)
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewSetWithArray(array []objectivec.IObject) NSSet {
+func NewNSSetWithArray(array []objectivec.IObject) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSSetFromID(rv)
 }
 
+// Deprecated: use NewNSSetWithArray instead.
+var NewSetWithArray = NewNSSetWithArray
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(coder:)
-func NewSetWithCoder(coder INSCoder) NSSet {
+func NewNSSetWithCoder(coder INSCoder) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSSetFromID(rv)
 }
 
+// Deprecated: use NewNSSetWithCoder instead.
+var NewSetWithCoder = NewNSSetWithCoder
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPath:)
-func NewSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
+func NewNSSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithCollectionViewIndexPath:"), indexPath)
 	return NSSetFromID(rv)
 }
 
+// Deprecated: use NewNSSetWithCollectionViewIndexPath instead.
+var NewSetWithCollectionViewIndexPath = NewNSSetWithCollectionViewIndexPath
+
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPaths:)
-func NewSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) NSSet {
-	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IObjectSliceToNSArray(indexPaths))
+func NewNSSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSSet {
+	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithCollectionViewIndexPaths:"), objectivec.IDSliceToNSArray(indexPaths))
 	return NSSetFromID(rv)
 }
+
+// Deprecated: use NewNSSetWithCollectionViewIndexPaths instead.
+var NewSetWithCollectionViewIndexPaths = NewNSSetWithCollectionViewIndexPaths
 
 // Creates and returns a set that contains a single given object.
 //
@@ -383,10 +398,13 @@ func NewSetWithCollectionViewIndexPaths(indexPaths []objectivec.IObject) NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(object:)
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewSetWithObject(object objectivec.IObject) NSSet {
+func NewNSSetWithObject(object objectivec.IObject) NSSet {
 	rv := objc.Send[objc.ID](objc.ID(getNSSetClass().class), objc.Sel("setWithObject:"), object)
 	return NSSetFromID(rv)
 }
+
+// Deprecated: use NewNSSetWithObject instead.
+var NewSetWithObject = NewNSSetWithObject
 
 // Initializes a newly allocated set with members taken from the specified
 // list of objects.
@@ -409,11 +427,14 @@ func NewSetWithObject(object objectivec.IObject) NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/initWithObjects:
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
-func NewSetWithObjects(firstObj objectivec.IObject) NSSet {
+func NewNSSetWithObjects(firstObj objectivec.IObject) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSSetFromID(rv)
 }
+
+// Deprecated: use NewNSSetWithObjects instead.
+var NewSetWithObjects = NewNSSetWithObjects
 
 // Initializes a newly allocated set and adds to it objects from another given
 // set.
@@ -427,11 +448,14 @@ func NewSetWithObjects(firstObj objectivec.IObject) NSSet {
 // set might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(set:)-1xovx
-func NewSetWithSet(set INSSet) NSSet {
+func NewNSSetWithSet(set INSSet) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:"), set)
 	return NSSetFromID(rv)
 }
+
+// Deprecated: use NewNSSetWithSet instead.
+var NewSetWithSet = NewNSSetWithSet
 
 // Initializes a newly allocated set and adds to it members of another given
 // set.
@@ -466,11 +490,14 @@ func NewSetWithSet(set INSSet) NSSet {
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(set:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewSetWithSetCopyItems(set INSSet, flag bool) NSSet {
+func NewNSSetWithSetCopyItems(set INSSet, flag bool) NSSet {
 	instance := getNSSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:copyItems:"), set, flag)
 	return NSSetFromID(rv)
 }
+
+// Deprecated: use NewNSSetWithSetCopyItems instead.
+var NewSetWithSetCopyItems = NewNSSetWithSetCopyItems
 
 // Returns a new set formed by adding a given object to the receiving set.
 //
@@ -717,7 +744,7 @@ func (s NSSet) ObjectEnumerator() INSEnumerator {
 func (s NSSet) EnumerateObjectsUsingBlock(block IObjectBoolHandler) {
 	_block0, _cleanup0 := NewIObjectBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
 }
 
 // Executes a given block using each object in the set, using the specified
@@ -738,7 +765,7 @@ func (s NSSet) EnumerateObjectsUsingBlock(block IObjectBoolHandler) {
 func (s NSSet) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectBoolHandler) {
 	_block1, _cleanup1 := NewIObjectBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Returns a set of objects that pass a test in a given block.
@@ -918,7 +945,7 @@ func (s NSSet) InitWithCoder(coder INSCoder) NSSet {
 func (s NSSet) EnumerateIndexPathsWithOptionsUsingBlock(opts NSEnumerationOptions, block IndexPathBoolHandler) {
 	_block1, _cleanup1 := NewIndexPathBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateIndexPathsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateIndexPathsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Encodes the receiver using a given archiver.
@@ -927,7 +954,7 @@ func (s NSSet) EnumerateIndexPathsWithOptionsUsingBlock(opts NSEnumerationOption
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSSet) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated set with members taken from the specified
@@ -970,7 +997,7 @@ func (s NSSet) InitWithObjects(firstObj objectivec.IObject) NSSet {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSet/makeObjectsPerformSelector:
 func (s NSSet) MakeObjectsPerformSelector(aSelector objc.SEL) {
-	objc.Send[objc.ID](s.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
+	objc.Send[struct{}](s.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
 }
 
 // Sends a message specified by a given selector to each object in the set.
@@ -989,7 +1016,7 @@ func (s NSSet) MakeObjectsPerformSelector(aSelector objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSet/makeObjectsPerformSelector:withObject:
 func (s NSSet) MakeObjectsPerformSelectorWithObject(aSelector objc.SEL, argument objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
+	objc.Send[struct{}](s.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
 }
 
 // Creates and returns an empty set.

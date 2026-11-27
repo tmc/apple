@@ -158,12 +158,18 @@ func NewNSException() NSException {
 	return rv
 }
 
+// Deprecated: use NewNSException instead.
+var NewException = NewNSException
+
 // See: https://developer.apple.com/documentation/Foundation/NSException/init(coder:)
-func NewExceptionWithCoder(coder INSCoder) NSException {
+func NewNSExceptionWithCoder(coder INSCoder) NSException {
 	instance := getNSExceptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSExceptionFromID(rv)
 }
+
+// Deprecated: use NewNSExceptionWithCoder instead.
+var NewExceptionWithCoder = NewNSExceptionWithCoder
 
 // Initializes and returns a newly allocated exception object.
 //
@@ -183,11 +189,14 @@ func NewExceptionWithCoder(coder INSCoder) NSException {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/init(name:reason:userInfo:)
-func NewExceptionWithNameReasonUserInfo(aName NSExceptionName, aReason string, aUserInfo INSDictionary) NSException {
+func NewNSExceptionWithNameReasonUserInfo(aName NSExceptionName, aReason string, aUserInfo INSDictionary) NSException {
 	instance := getNSExceptionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:reason:userInfo:"), objc.String(string(aName)), objc.String(aReason), aUserInfo)
 	return NSExceptionFromID(rv)
 }
+
+// Deprecated: use NewNSExceptionWithNameReasonUserInfo instead.
+var NewExceptionWithNameReasonUserInfo = NewNSExceptionWithNameReasonUserInfo
 
 // Initializes and returns a newly allocated exception object.
 //
@@ -225,7 +234,7 @@ func (e NSException) InitWithNameReasonUserInfo(aName NSExceptionName, aReason s
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/raise()
 func (e NSException) Raise() {
-	objc.Send[objc.ID](e.ID, objc.Sel("raise"))
+	objc.Send[struct{}](e.ID, objc.Sel("raise"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -234,7 +243,7 @@ func (e NSException) Raise() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSException) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSException/init(coder:)
@@ -260,7 +269,7 @@ func (e NSException) InitWithCoder(coder INSCoder) NSException {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/raise(_:format:arguments:)
 func (_NSExceptionClass NSExceptionClass) RaiseFormatArguments(name NSExceptionName, format string, argList kernel.VaList) {
-	objc.Send[objc.ID](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:arguments:"), objc.String(string(name)), objc.String(format), argList)
+	objc.Send[struct{}](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:arguments:"), objc.String(string(name)), objc.String(format), argList)
 }
 
 // Creates and returns an exception object .
@@ -298,7 +307,7 @@ func (_NSExceptionClass NSExceptionClass) ExceptionWithNameReasonUserInfo(name N
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/raise:format:
 func (_NSExceptionClass NSExceptionClass) RaiseFormat(name NSExceptionName, format string) {
-	objc.Send[objc.ID](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:"), objc.String(string(name)), objc.String(format))
+	objc.Send[struct{}](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:"), objc.String(string(name)), objc.String(format))
 }
 
 // A string used to uniquely identify the receiver.

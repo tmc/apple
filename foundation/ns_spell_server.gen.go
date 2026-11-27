@@ -144,6 +144,9 @@ func NewNSSpellServer() NSSpellServer {
 	return rv
 }
 
+// Deprecated: use NewNSSpellServer instead.
+var NewSpellServer = NewNSSpellServer
+
 // Notifies the receiver of a language your spelling checker can check.
 //
 // language: A string specifying the English name of a language on Apple’s list of
@@ -179,7 +182,7 @@ func (s NSSpellServer) RegisterLanguageByVendor(language string, vendor string) 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSpellServer/run()
 func (s NSSpellServer) Run() {
-	objc.Send[objc.ID](s.ID, objc.Sel("run"))
+	objc.Send[struct{}](s.ID, objc.Sel("run"))
 }
 
 // Indicates whether a given word is in the user’s list of learned words or

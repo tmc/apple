@@ -292,12 +292,18 @@ func NewNSIndexSet() NSIndexSet {
 	return rv
 }
 
+// Deprecated: use NewNSIndexSet instead.
+var NewIndexSet = NewNSIndexSet
+
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(coder:)
-func NewIndexSetWithCoder(coder INSCoder) NSIndexSet {
+func NewNSIndexSetWithCoder(coder INSCoder) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSIndexSetFromID(rv)
 }
+
+// Deprecated: use NewNSIndexSetWithCoder instead.
+var NewIndexSetWithCoder = NewNSIndexSetWithCoder
 
 // Initializes an allocated [NSIndexSet] object with an index.
 //
@@ -308,11 +314,14 @@ func NewIndexSetWithCoder(coder INSCoder) NSIndexSet {
 // Initialized [NSIndexSet] object with `index`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(index:)
-func NewIndexSetWithIndex(value uint) NSIndexSet {
+func NewNSIndexSetWithIndex(value uint) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndex:"), value)
 	return NSIndexSetFromID(rv)
 }
+
+// Deprecated: use NewNSIndexSetWithIndex instead.
+var NewIndexSetWithIndex = NewNSIndexSetWithIndex
 
 // Initializes an allocated [NSIndexSet] object with an index set.
 //
@@ -327,11 +336,14 @@ func NewIndexSetWithIndex(value uint) NSIndexSet {
 // This method is a designated initializer for [NSIndexSet].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(indexSet:)
-func NewIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
+func NewNSIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndexSet:"), indexSet)
 	return NSIndexSetFromID(rv)
 }
+
+// Deprecated: use NewNSIndexSetWithIndexSet instead.
+var NewIndexSetWithIndexSet = NewNSIndexSetWithIndexSet
 
 // Initializes an allocated [NSIndexSet] object with an index range.
 //
@@ -356,11 +368,14 @@ func NewIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(indexesIn:)
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
-func NewIndexSetWithIndexesInRange(range_ NSRange) NSIndexSet {
+func NewNSIndexSetWithIndexesInRange(range_ NSRange) NSIndexSet {
 	instance := getNSIndexSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndexesInRange:"), range_)
 	return NSIndexSetFromID(rv)
 }
+
+// Deprecated: use NewNSIndexSetWithIndexesInRange instead.
+var NewIndexSetWithIndexesInRange = NewNSIndexSetWithIndexesInRange
 
 // Initializes an allocated [NSIndexSet] object with an index.
 //
@@ -721,7 +736,7 @@ func (i NSIndexSet) IndexesInRangeOptionsPassingTest(range_ NSRange, opts NSEnum
 func (i NSIndexSet) EnumerateRangesInRangeOptionsUsingBlock(range_ NSRange, opts NSEnumerationOptions, block NSRangeBoolHandler) {
 	_block2, _cleanup2 := NewNSRangeBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](i.ID, objc.Sel("enumerateRangesInRange:options:usingBlock:"), range_, opts, _block2)
+	objc.Send[struct{}](i.ID, objc.Sel("enumerateRangesInRange:options:usingBlock:"), range_, opts, _block2)
 }
 
 // Executes a given block using each object in the index set, in the specified
@@ -746,7 +761,7 @@ func (i NSIndexSet) EnumerateRangesInRangeOptionsUsingBlock(range_ NSRange, opts
 func (i NSIndexSet) EnumerateRangesUsingBlock(block NSRangeBoolHandler) {
 	_block0, _cleanup0 := NewNSRangeBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](i.ID, objc.Sel("enumerateRangesUsingBlock:"), _block0)
+	objc.Send[struct{}](i.ID, objc.Sel("enumerateRangesUsingBlock:"), _block0)
 }
 
 // Executes a given block using each object in the index set, in the specified
@@ -780,7 +795,7 @@ func (i NSIndexSet) EnumerateRangesUsingBlock(block NSRangeBoolHandler) {
 func (i NSIndexSet) EnumerateRangesWithOptionsUsingBlock(opts NSEnumerationOptions, block NSRangeBoolHandler) {
 	_block1, _cleanup1 := NewNSRangeBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](i.ID, objc.Sel("enumerateRangesWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](i.ID, objc.Sel("enumerateRangesWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Indicates whether the indexes in the receiving index set are the same
@@ -922,7 +937,7 @@ func (i NSIndexSet) GetIndexesMaxCountInIndexRange(indexBuffer *uint, bufferSize
 func (i NSIndexSet) EnumerateIndexesUsingBlock(block UintBoolHandler) {
 	_block0, _cleanup0 := NewUintBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](i.ID, objc.Sel("enumerateIndexesUsingBlock:"), _block0)
+	objc.Send[struct{}](i.ID, objc.Sel("enumerateIndexesUsingBlock:"), _block0)
 }
 
 // Executes a given Block over the index set’s indexes, using the specified
@@ -951,7 +966,7 @@ func (i NSIndexSet) EnumerateIndexesUsingBlock(block UintBoolHandler) {
 func (i NSIndexSet) EnumerateIndexesWithOptionsUsingBlock(opts NSEnumerationOptions, block UintBoolHandler) {
 	_block1, _cleanup1 := NewUintBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](i.ID, objc.Sel("enumerateIndexesWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](i.ID, objc.Sel("enumerateIndexesWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Executes a given Block using the indexes in the specified range, using the
@@ -982,7 +997,7 @@ func (i NSIndexSet) EnumerateIndexesWithOptionsUsingBlock(opts NSEnumerationOpti
 func (i NSIndexSet) EnumerateIndexesInRangeOptionsUsingBlock(range_ NSRange, opts NSEnumerationOptions, block UintBoolHandler) {
 	_block2, _cleanup2 := NewUintBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](i.ID, objc.Sel("enumerateIndexesInRange:options:usingBlock:"), range_, opts, _block2)
+	objc.Send[struct{}](i.ID, objc.Sel("enumerateIndexesInRange:options:usingBlock:"), range_, opts, _block2)
 }
 
 // Encodes the receiver using a given archiver.
@@ -991,7 +1006,7 @@ func (i NSIndexSet) EnumerateIndexesInRangeOptionsUsingBlock(range_ NSRange, opt
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (i NSIndexSet) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(coder:)

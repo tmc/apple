@@ -223,12 +223,18 @@ func NewNSError() NSError {
 	return rv
 }
 
+// Deprecated: use NewNSError instead.
+var NewError = NewNSError
+
 // See: https://developer.apple.com/documentation/Foundation/NSError/init(coder:)
-func NewErrorWithCoder(coder INSCoder) NSError {
+func NewNSErrorWithCoder(coder INSCoder) NSError {
 	instance := getNSErrorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSErrorFromID(rv)
 }
+
+// Deprecated: use NewNSErrorWithCoder instead.
+var NewErrorWithCoder = NewNSErrorWithCoder
 
 // Returns an [NSError] object initialized for a given domain and code with a
 // given `userInfo` dictionary.
@@ -251,11 +257,14 @@ func NewErrorWithCoder(coder INSCoder) NSError {
 // This is the designated initializer for [NSError].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSError/init(domain:code:userInfo:)
-func NewErrorWithDomainCodeUserInfo(domain NSErrorDomain, code int, dict INSDictionary) NSError {
+func NewNSErrorWithDomainCodeUserInfo(domain NSErrorDomain, code int, dict INSDictionary) NSError {
 	instance := getNSErrorClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDomain:code:userInfo:"), objc.String(string(domain)), code, dict)
 	return NSErrorFromID(rv)
 }
+
+// Deprecated: use NewNSErrorWithDomainCodeUserInfo instead.
+var NewErrorWithDomainCodeUserInfo = NewNSErrorWithDomainCodeUserInfo
 
 // Returns an [NSError] object initialized for a given domain and code with a
 // given `userInfo` dictionary.
@@ -289,7 +298,7 @@ func (e NSError) InitWithDomainCodeUserInfo(domain NSErrorDomain, code int, dict
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSError) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSError/init(coder:)
@@ -342,8 +351,9 @@ func (e NSError) InitWithCoder(coder INSCoder) NSError {
 //
 // [NSLocalizedDescriptionKey]: https://developer.apple.com/documentation/Foundation/NSLocalizedDescriptionKey
 func (_NSErrorClass NSErrorClass) SetUserInfoValueProviderForDomainProvider(errorDomain NSErrorDomain, provider IObjectErrorHandler) {
-	_block1, _ := NewIObjectErrorBlock(provider)
-	objc.Send[objc.ID](objc.ID(_NSErrorClass.class), objc.Sel("setUserInfoValueProviderForDomain:provider:"), objc.String(string(errorDomain)), _block1)
+	_block1, _cleanup1 := NewIObjectErrorBlock(provider)
+	defer _cleanup1()
+	objc.Send[struct{}](objc.ID(_NSErrorClass.class), objc.Sel("setUserInfoValueProviderForDomain:provider:"), objc.String(string(errorDomain)), _block1)
 }
 
 // Returns any user info provider specified for a given error domain.

@@ -5333,35 +5333,6 @@ func (e NSURLSessionDelayedRequestDisposition) String() string {
 	}
 }
 
-// See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/MultipathServiceType-swift.enum
-type NSURLSessionMultipathServiceType int
-
-const (
-	// NSURLSessionMultipathServiceTypeAggregate: A service that aggregates the capacities of other Multipath options in an attempt to increase throughput and minimize latency.
-	NSURLSessionMultipathServiceTypeAggregate NSURLSessionMultipathServiceType = 3
-	// NSURLSessionMultipathServiceTypeHandover: A Multipath TCP service that provides seamless handover between Wi-Fi and cellular in order to preserve the connection.
-	NSURLSessionMultipathServiceTypeHandover NSURLSessionMultipathServiceType = 1
-	// NSURLSessionMultipathServiceTypeInteractive: A service whereby Multipath TCP attempts to use the lowest-latency interface.
-	NSURLSessionMultipathServiceTypeInteractive NSURLSessionMultipathServiceType = 2
-	// NSURLSessionMultipathServiceTypeNone: The default service type indicating that Multipath TCP should not be used.
-	NSURLSessionMultipathServiceTypeNone NSURLSessionMultipathServiceType = 0
-)
-
-func (e NSURLSessionMultipathServiceType) String() string {
-	switch e {
-	case NSURLSessionMultipathServiceTypeAggregate:
-		return "NSURLSessionMultipathServiceTypeAggregate"
-	case NSURLSessionMultipathServiceTypeHandover:
-		return "NSURLSessionMultipathServiceTypeHandover"
-	case NSURLSessionMultipathServiceTypeInteractive:
-		return "NSURLSessionMultipathServiceTypeInteractive"
-	case NSURLSessionMultipathServiceTypeNone:
-		return "NSURLSessionMultipathServiceTypeNone"
-	default:
-		return fmt.Sprintf("NSURLSessionMultipathServiceType(%d)", e)
-	}
-}
-
 // See: https://developer.apple.com/documentation/Foundation/URLSession/ResponseDisposition
 type NSURLSessionResponseDisposition int
 
@@ -5593,39 +5564,6 @@ func (e NSUnknownbyteorder) String() string {
 		return "NS_UnknownByteOrder"
 	default:
 		return fmt.Sprintf("NSUnknownbyteorder(%d)", e)
-	}
-}
-
-// See: https://developer.apple.com/documentation/Foundation/NSUserNotification/ActivationType-swift.enum
-type NSUserNotificationActivationType int
-
-const (
-	// Deprecated.
-	NSUserNotificationActivationTypeActionButtonClicked NSUserNotificationActivationType = 2
-	// Deprecated.
-	NSUserNotificationActivationTypeAdditionalActionClicked NSUserNotificationActivationType = 4
-	// Deprecated.
-	NSUserNotificationActivationTypeContentsClicked NSUserNotificationActivationType = 1
-	// Deprecated.
-	NSUserNotificationActivationTypeNone NSUserNotificationActivationType = 0
-	// Deprecated.
-	NSUserNotificationActivationTypeReplied NSUserNotificationActivationType = 3
-)
-
-func (e NSUserNotificationActivationType) String() string {
-	switch e {
-	case NSUserNotificationActivationTypeActionButtonClicked:
-		return "NSUserNotificationActivationTypeActionButtonClicked"
-	case NSUserNotificationActivationTypeAdditionalActionClicked:
-		return "NSUserNotificationActivationTypeAdditionalActionClicked"
-	case NSUserNotificationActivationTypeContentsClicked:
-		return "NSUserNotificationActivationTypeContentsClicked"
-	case NSUserNotificationActivationTypeNone:
-		return "NSUserNotificationActivationTypeNone"
-	case NSUserNotificationActivationTypeReplied:
-		return "NSUserNotificationActivationTypeReplied"
-	default:
-		return fmt.Sprintf("NSUserNotificationActivationType(%d)", e)
 	}
 }
 
@@ -6425,8 +6363,3 @@ func (e NSXPCConnectionOptions) String() string {
 		return fmt.Sprintf("NSXPCConnectionOptions(%d)", e)
 	}
 }
-
-// See: https://developer.apple.com/documentation/Foundation/NSItemProvider/PreferredPresentationStyle-swift.enum
-type UIPreferredPresentationStyle int
-
-const ()

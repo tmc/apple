@@ -112,11 +112,14 @@ func NewUnitInformationStorage() UnitInformationStorage {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitInformationStorageWithCoder(coder INSCoder) UnitInformationStorage {
+func NewNSUnitInformationStorageWithCoder(coder INSCoder) UnitInformationStorage {
 	instance := getUnitInformationStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitInformationStorageFromID(rv)
 }
+
+// Deprecated: use NewNSUnitInformationStorageWithCoder instead.
+var NewUnitInformationStorageWithCoder = NewNSUnitInformationStorageWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -127,11 +130,14 @@ func NewUnitInformationStorageWithCoder(coder INSCoder) UnitInformationStorage {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitInformationStorageWithSymbol(symbol string) UnitInformationStorage {
+func NewNSUnitInformationStorageWithSymbol(symbol string) UnitInformationStorage {
 	instance := getUnitInformationStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitInformationStorageFromID(rv)
 }
+
+// Deprecated: use NewNSUnitInformationStorageWithSymbol instead.
+var NewUnitInformationStorageWithSymbol = NewNSUnitInformationStorageWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -150,11 +156,14 @@ func NewUnitInformationStorageWithSymbol(symbol string) UnitInformationStorage {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitInformationStorageWithSymbolConverter(symbol string, converter INSUnitConverter) UnitInformationStorage {
+func NewNSUnitInformationStorageWithSymbolConverter(symbol string, converter INSUnitConverter) UnitInformationStorage {
 	instance := getUnitInformationStorageClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitInformationStorageFromID(rv)
 }
+
+// Deprecated: use NewNSUnitInformationStorageWithSymbolConverter instead.
+var NewUnitInformationStorageWithSymbolConverter = NewNSUnitInformationStorageWithSymbolConverter
 
 // The bits unit of information.
 //

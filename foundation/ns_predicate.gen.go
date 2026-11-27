@@ -179,6 +179,9 @@ func NewNSPredicate() NSPredicate {
 	return rv
 }
 
+// Deprecated: use NewNSPredicate instead.
+var NewPredicate = NewNSPredicate
+
 // Creates a predicate with a metadata query string.
 //
 // queryString: A metadata query string.
@@ -191,17 +194,23 @@ func NewNSPredicate() NSPredicate {
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(fromMetadataQueryString:)
 //
 // [File Metadata Query Expression Syntax]: https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/SpotlightQuery/Concepts/QueryFormat.html#//apple_ref/doc/uid/TP40001849
-func NewPredicateFromMetadataQueryString(queryString string) NSPredicate {
+func NewNSPredicateFromMetadataQueryString(queryString string) NSPredicate {
 	rv := objc.Send[objc.ID](objc.ID(getNSPredicateClass().class), objc.Sel("predicateFromMetadataQueryString:"), objc.String(queryString))
 	return NSPredicateFromID(rv)
 }
 
+// Deprecated: use NewNSPredicateFromMetadataQueryString instead.
+var NewPredicateFromMetadataQueryString = NewNSPredicateFromMetadataQueryString
+
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(coder:)
-func NewPredicateWithCoder(coder INSCoder) NSPredicate {
+func NewNSPredicateWithCoder(coder INSCoder) NSPredicate {
 	instance := getNSPredicateClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPredicateFromID(rv)
 }
+
+// Deprecated: use NewNSPredicateWithCoder instead.
+var NewPredicateWithCoder = NewNSPredicateWithCoder
 
 // Creates a predicate by substituting the values in a specified array into a
 // format string and parsing the result.
@@ -224,10 +233,13 @@ func NewPredicateWithCoder(coder INSCoder) NSPredicate {
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(format:argumentArray:)
 //
 // [Predicate Format String Syntax]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html#//apple_ref/doc/uid/TP40001795
-func NewPredicateWithFormatArgumentArray(predicateFormat string, arguments INSArray) NSPredicate {
+func NewNSPredicateWithFormatArgumentArray(predicateFormat string, arguments INSArray) NSPredicate {
 	rv := objc.Send[objc.ID](objc.ID(getNSPredicateClass().class), objc.Sel("predicateWithFormat:argumentArray:"), objc.String(predicateFormat), arguments)
 	return NSPredicateFromID(rv)
 }
+
+// Deprecated: use NewNSPredicateWithFormatArgumentArray instead.
+var NewPredicateWithFormatArgumentArray = NewNSPredicateWithFormatArgumentArray
 
 // Creates a predicate by substituting the values in an argument list into a
 // format string and parsing the result.
@@ -250,10 +262,13 @@ func NewPredicateWithFormatArgumentArray(predicateFormat string, arguments INSAr
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(format:arguments:)
 //
 // [Predicate Format String Syntax]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html#//apple_ref/doc/uid/TP40001795
-func NewPredicateWithFormatArguments(predicateFormat string, argList kernel.VaList) NSPredicate {
+func NewNSPredicateWithFormatArguments(predicateFormat string, argList kernel.VaList) NSPredicate {
 	rv := objc.Send[objc.ID](objc.ID(getNSPredicateClass().class), objc.Sel("predicateWithFormat:arguments:"), objc.String(predicateFormat), argList)
 	return NSPredicateFromID(rv)
 }
+
+// Deprecated: use NewNSPredicateWithFormatArguments instead.
+var NewPredicateWithFormatArguments = NewNSPredicateWithFormatArguments
 
 // Creates and returns a predicate that always evaluates to a specified
 // Boolean value.
@@ -265,10 +280,13 @@ func NewPredicateWithFormatArguments(predicateFormat string, argList kernel.VaLi
 // A predicate that always evaluates to `value`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(value:)
-func NewPredicateWithValue(value bool) NSPredicate {
+func NewNSPredicateWithValue(value bool) NSPredicate {
 	rv := objc.Send[objc.ID](objc.ID(getNSPredicateClass().class), objc.Sel("predicateWithValue:"), value)
 	return NSPredicateFromID(rv)
 }
+
+// Deprecated: use NewNSPredicateWithValue instead.
+var NewPredicateWithValue = NewNSPredicateWithValue
 
 // Returns a copy of the predicate and substitutes the predicates variables
 // with specified values from a specified substitution variables dictionary.
@@ -353,7 +371,7 @@ func (p NSPredicate) EvaluateWithObjectSubstitutionVariables(object objectivec.I
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/allowEvaluation()
 func (p NSPredicate) AllowEvaluation() {
-	objc.Send[objc.ID](p.ID, objc.Sel("allowEvaluation"))
+	objc.Send[struct{}](p.ID, objc.Sel("allowEvaluation"))
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/allowEvaluation(validator:)
@@ -377,7 +395,7 @@ func (p NSPredicate) AllowEvaluationWithValidatorError(validator NSPredicateVali
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (p NSPredicate) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(coder:)
@@ -411,7 +429,8 @@ func (p NSPredicate) InitWithCoder(coder INSCoder) NSPredicate {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(block:)
 func (_NSPredicateClass NSPredicateClass) PredicateWithBlock(block BoolIObjectHandler) NSPredicate {
-	_block0, _ := NewBoolIObjectBlock(block)
+	_block0, _cleanup0 := NewBoolIObjectBlock(block)
+	defer _cleanup0()
 	rv := objc.Send[objc.ID](objc.ID(_NSPredicateClass.class), objc.Sel("predicateWithBlock:"), _block0)
 	return NSPredicateFromID(rv)
 }

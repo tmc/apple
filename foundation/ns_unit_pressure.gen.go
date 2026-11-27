@@ -106,11 +106,14 @@ func NewUnitPressure() UnitPressure {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitPressureWithCoder(coder INSCoder) UnitPressure {
+func NewNSUnitPressureWithCoder(coder INSCoder) UnitPressure {
 	instance := getUnitPressureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitPressureFromID(rv)
 }
+
+// Deprecated: use NewNSUnitPressureWithCoder instead.
+var NewUnitPressureWithCoder = NewNSUnitPressureWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -121,11 +124,14 @@ func NewUnitPressureWithCoder(coder INSCoder) UnitPressure {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitPressureWithSymbol(symbol string) UnitPressure {
+func NewNSUnitPressureWithSymbol(symbol string) UnitPressure {
 	instance := getUnitPressureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitPressureFromID(rv)
 }
+
+// Deprecated: use NewNSUnitPressureWithSymbol instead.
+var NewUnitPressureWithSymbol = NewNSUnitPressureWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -144,11 +150,14 @@ func NewUnitPressureWithSymbol(symbol string) UnitPressure {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitPressureWithSymbolConverter(symbol string, converter INSUnitConverter) UnitPressure {
+func NewNSUnitPressureWithSymbolConverter(symbol string, converter INSUnitConverter) UnitPressure {
 	instance := getUnitPressureClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitPressureFromID(rv)
 }
+
+// Deprecated: use NewNSUnitPressureWithSymbolConverter instead.
+var NewUnitPressureWithSymbolConverter = NewNSUnitPressureWithSymbolConverter
 
 // The gigapascals unit of pressure.
 //

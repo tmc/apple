@@ -162,6 +162,9 @@ func NewNSDistributedLock() NSDistributedLock {
 	return rv
 }
 
+// Deprecated: use NewNSDistributedLock instead.
+var NewDistributedLock = NewNSDistributedLock
+
 // Initializes an [NSDistributedLock] object to use as the lock the
 // file-system entry specified by a given path.
 //
@@ -180,11 +183,14 @@ func NewNSDistributedLock() NSDistributedLock {
 // writable by—all hosts on which the applications might be running.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistributedLock/init(path:)
-func NewDistributedLockWithPath(path string) NSDistributedLock {
+func NewNSDistributedLockWithPath(path string) NSDistributedLock {
 	instance := getNSDistributedLockClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPath:"), objc.String(path))
 	return NSDistributedLockFromID(rv)
 }
+
+// Deprecated: use NewNSDistributedLockWithPath instead.
+var NewDistributedLockWithPath = NewNSDistributedLockWithPath
 
 // Initializes an [NSDistributedLock] object to use as the lock the
 // file-system entry specified by a given path.
@@ -244,7 +250,7 @@ func (d NSDistributedLock) TryLock() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistributedLock/break()
 func (d NSDistributedLock) BreakLock() {
-	objc.Send[objc.ID](d.ID, objc.Sel("breakLock"))
+	objc.Send[struct{}](d.ID, objc.Sel("breakLock"))
 }
 
 // Relinquishes the receiver.
@@ -258,7 +264,7 @@ func (d NSDistributedLock) BreakLock() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistributedLock/unlock()
 func (d NSDistributedLock) Unlock() {
-	objc.Send[objc.ID](d.ID, objc.Sel("unlock"))
+	objc.Send[struct{}](d.ID, objc.Sel("unlock"))
 }
 
 // Returns an [NSDistributedLock] object initialized to use as the locking

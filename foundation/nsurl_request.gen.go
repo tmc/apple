@@ -312,12 +312,18 @@ func NewNSURLRequest() NSURLRequest {
 	return rv
 }
 
+// Deprecated: use NewNSURLRequest instead.
+var NewURLRequest = NewNSURLRequest
+
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewURLRequestWithCoder(coder INSCoder) NSURLRequest {
+func NewNSURLRequestWithCoder(coder INSCoder) NSURLRequest {
 	instance := getNSURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSURLRequestFromID(rv)
 }
+
+// Deprecated: use NewNSURLRequestWithCoder instead.
+var NewURLRequestWithCoder = NewNSURLRequestWithCoder
 
 // Creates a URL request for a specified URL.
 //
@@ -334,11 +340,14 @@ func NewURLRequestWithCoder(coder INSCoder) NSURLRequest {
 // (60 seconds).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLRequest/init(url:)
-func NewURLRequestWithURL(URL INSURL) NSURLRequest {
+func NewNSURLRequestWithURL(URL INSURL) NSURLRequest {
 	instance := getNSURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:"), URL)
 	return NSURLRequestFromID(rv)
 }
+
+// Deprecated: use NewNSURLRequestWithURL instead.
+var NewURLRequestWithURL = NewNSURLRequestWithURL
 
 // Creates a URL request with the specified URL, cache policy, and timeout
 // values.
@@ -358,11 +367,14 @@ func NewURLRequestWithURL(URL INSURL) NSURLRequest {
 // This is the designated initializer for [NSURLRequest].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLRequest/init(url:cachePolicy:timeoutInterval:)
-func NewURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSURLRequest {
+func NewNSURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSURLRequest {
 	instance := getNSURLRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:cachePolicy:timeoutInterval:"), URL, cachePolicy, timeoutInterval)
 	return NSURLRequestFromID(rv)
 }
+
+// Deprecated: use NewNSURLRequestWithURLCachePolicyTimeoutInterval instead.
+var NewURLRequestWithURLCachePolicyTimeoutInterval = NewNSURLRequestWithURLCachePolicyTimeoutInterval
 
 // Creates a URL request for a specified URL.
 //
@@ -429,7 +441,7 @@ func (u NSURLRequest) ValueForHTTPHeaderField(field string) string {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u NSURLRequest) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

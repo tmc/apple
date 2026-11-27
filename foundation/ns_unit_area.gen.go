@@ -106,11 +106,14 @@ func NewUnitArea() UnitArea {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitAreaWithCoder(coder INSCoder) UnitArea {
+func NewNSUnitAreaWithCoder(coder INSCoder) UnitArea {
 	instance := getUnitAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitAreaFromID(rv)
 }
+
+// Deprecated: use NewNSUnitAreaWithCoder instead.
+var NewUnitAreaWithCoder = NewNSUnitAreaWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -121,11 +124,14 @@ func NewUnitAreaWithCoder(coder INSCoder) UnitArea {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitAreaWithSymbol(symbol string) UnitArea {
+func NewNSUnitAreaWithSymbol(symbol string) UnitArea {
 	instance := getUnitAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitAreaFromID(rv)
 }
+
+// Deprecated: use NewNSUnitAreaWithSymbol instead.
+var NewUnitAreaWithSymbol = NewNSUnitAreaWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -144,11 +150,14 @@ func NewUnitAreaWithSymbol(symbol string) UnitArea {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitAreaWithSymbolConverter(symbol string, converter INSUnitConverter) UnitArea {
+func NewNSUnitAreaWithSymbolConverter(symbol string, converter INSUnitConverter) UnitArea {
 	instance := getUnitAreaClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitAreaFromID(rv)
 }
+
+// Deprecated: use NewNSUnitAreaWithSymbolConverter instead.
+var NewUnitAreaWithSymbolConverter = NewNSUnitAreaWithSymbolConverter
 
 // The square megameters unit of area.
 //

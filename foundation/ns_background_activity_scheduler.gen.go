@@ -267,6 +267,9 @@ func NewNSBackgroundActivityScheduler() NSBackgroundActivityScheduler {
 	return rv
 }
 
+// Deprecated: use NewNSBackgroundActivityScheduler instead.
+var NewBackgroundActivityScheduler = NewNSBackgroundActivityScheduler
+
 // Initializes a background activity scheduler object with a specified unique
 // identifier.
 //
@@ -288,11 +291,14 @@ func NewNSBackgroundActivityScheduler() NSBackgroundActivityScheduler {
 // [NSBackgroundActivityScheduler].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSBackgroundActivityScheduler/init(identifier:)
-func NewBackgroundActivitySchedulerWithIdentifier(identifier string) NSBackgroundActivityScheduler {
+func NewNSBackgroundActivitySchedulerWithIdentifier(identifier string) NSBackgroundActivityScheduler {
 	instance := getNSBackgroundActivitySchedulerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), objc.String(identifier))
 	return NSBackgroundActivitySchedulerFromID(rv)
 }
+
+// Deprecated: use NewNSBackgroundActivitySchedulerWithIdentifier instead.
+var NewBackgroundActivitySchedulerWithIdentifier = NewNSBackgroundActivitySchedulerWithIdentifier
 
 // Initializes a background activity scheduler object with a specified unique
 // identifier.
@@ -331,7 +337,7 @@ func (b NSBackgroundActivityScheduler) InitWithIdentifier(identifier string) NSB
 //
 // See: https://developer.apple.com/documentation/Foundation/NSBackgroundActivityScheduler/invalidate()
 func (b NSBackgroundActivityScheduler) Invalidate() {
-	objc.Send[objc.ID](b.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](b.ID, objc.Sel("invalidate"))
 }
 
 // A unique reverse DNS notation string, such as

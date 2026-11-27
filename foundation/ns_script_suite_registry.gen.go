@@ -224,6 +224,9 @@ func NewNSScriptSuiteRegistry() NSScriptSuiteRegistry {
 	return rv
 }
 
+// Deprecated: use NewNSScriptSuiteRegistry instead.
+var NewScriptSuiteRegistry = NewNSScriptSuiteRegistry
+
 // Returns the name of the suite definition associated with the given
 // four-character Apple event code, `code`.
 //
@@ -270,7 +273,7 @@ func (s NSScriptSuiteRegistry) ClassDescriptionWithAppleEventCode(appleEventCode
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptSuiteRegistry/register(_:)-9aplw
 func (s NSScriptSuiteRegistry) RegisterClassDescription(classDescription INSScriptClassDescription) {
-	objc.Send[objc.ID](s.ID, objc.Sel("registerClassDescription:"), classDescription)
+	objc.Send[struct{}](s.ID, objc.Sel("registerClassDescription:"), classDescription)
 }
 
 // Returns the command descriptions contained in the suite identified by
@@ -308,7 +311,7 @@ func (s NSScriptSuiteRegistry) CommandDescriptionWithAppleEventClassAndAppleEven
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptSuiteRegistry/register(_:)-5mq91
 func (s NSScriptSuiteRegistry) RegisterCommandDescription(commandDescription INSScriptCommandDescription) {
-	objc.Send[objc.ID](s.ID, objc.Sel("registerCommandDescription:"), commandDescription)
+	objc.Send[struct{}](s.ID, objc.Sel("registerCommandDescription:"), commandDescription)
 }
 
 // Returns an [NSData] object that contains data in `'aete'` resource format
@@ -374,7 +377,7 @@ func (s NSScriptSuiteRegistry) BundleForSuite(suiteName string) INSBundle {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptSuiteRegistry/loadSuite(with:from:)
 func (s NSScriptSuiteRegistry) LoadSuiteWithDictionaryFromBundle(suiteDeclaration INSDictionary, bundle INSBundle) {
-	objc.Send[objc.ID](s.ID, objc.Sel("loadSuiteWithDictionary:fromBundle:"), suiteDeclaration, bundle)
+	objc.Send[struct{}](s.ID, objc.Sel("loadSuiteWithDictionary:fromBundle:"), suiteDeclaration, bundle)
 }
 
 // Loads the suite definitions in bundle `aBundle`, invoking
@@ -388,14 +391,14 @@ func (s NSScriptSuiteRegistry) LoadSuiteWithDictionaryFromBundle(suiteDeclaratio
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptSuiteRegistry/loadSuites(from:)
 func (s NSScriptSuiteRegistry) LoadSuitesFromBundle(bundle INSBundle) {
-	objc.Send[objc.ID](s.ID, objc.Sel("loadSuitesFromBundle:"), bundle)
+	objc.Send[struct{}](s.ID, objc.Sel("loadSuitesFromBundle:"), bundle)
 }
 
 // Sets the single, shared instance of [NSScriptSuiteRegistry] to `registry`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptSuiteRegistry/setShared(_:)
 func (_NSScriptSuiteRegistryClass NSScriptSuiteRegistryClass) SetSharedScriptSuiteRegistry(registry INSScriptSuiteRegistry) {
-	objc.Send[objc.ID](objc.ID(_NSScriptSuiteRegistryClass.class), objc.Sel("setSharedScriptSuiteRegistry:"), registry)
+	objc.Send[struct{}](objc.ID(_NSScriptSuiteRegistryClass.class), objc.Sel("setSharedScriptSuiteRegistry:"), registry)
 }
 
 // Returns the single, shared instance of [NSScriptSuiteRegistry], creating it

@@ -163,11 +163,14 @@ func NewRelativeDateTimeFormatter() RelativeDateTimeFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewRelativeDateTimeFormatterWithCoder(coder INSCoder) RelativeDateTimeFormatter {
+func NewNSRelativeDateTimeFormatterWithCoder(coder INSCoder) RelativeDateTimeFormatter {
 	instance := getRelativeDateTimeFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return RelativeDateTimeFormatterFromID(rv)
 }
+
+// Deprecated: use NewNSRelativeDateTimeFormatterWithCoder instead.
+var NewRelativeDateTimeFormatterWithCoder = NewNSRelativeDateTimeFormatterWithCoder
 
 // Formats the date interval from the reference date to the specified date
 // using the formatter’s calendar.

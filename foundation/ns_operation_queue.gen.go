@@ -285,7 +285,7 @@ func NewOperationQueue() OperationQueue {
 //
 // See: https://developer.apple.com/documentation/Foundation/OperationQueue/addOperation(_:)-64o8a
 func (o OperationQueue) AddOperation(op INSOperation) {
-	objc.Send[objc.ID](o.ID, objc.Sel("addOperation:"), op)
+	objc.Send[struct{}](o.ID, objc.Sel("addOperation:"), op)
 }
 
 // Adds the specified operations to the queue.
@@ -308,7 +308,7 @@ func (o OperationQueue) AddOperation(op INSOperation) {
 //
 // See: https://developer.apple.com/documentation/Foundation/OperationQueue/addOperations(_:waitUntilFinished:)
 func (o OperationQueue) AddOperationsWaitUntilFinished(ops []NSOperation, wait bool) {
-	objc.Send[objc.ID](o.ID, objc.Sel("addOperations:waitUntilFinished:"), objectivec.IObjectSliceToNSArray(ops), wait)
+	objc.Send[struct{}](o.ID, objc.Sel("addOperations:waitUntilFinished:"), objectivec.IObjectSliceToNSArray(ops), wait)
 }
 
 // Wraps the specified block in an operation and adds it to the receiver.
@@ -324,8 +324,9 @@ func (o OperationQueue) AddOperationsWaitUntilFinished(ops []NSOperation, wait b
 //
 // See: https://developer.apple.com/documentation/Foundation/OperationQueue/addOperation(_:)-5s294
 func (o OperationQueue) AddOperationWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](o.ID, objc.Sel("addOperationWithBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.Send[struct{}](o.ID, objc.Sel("addOperationWithBlock:"), _block0)
 }
 
 // Invokes a block when the queue finishes all enqueued operations, and
@@ -343,8 +344,9 @@ func (o OperationQueue) AddOperationWithBlock(block VoidHandler) {
 //
 // [dispatch_barrier_async]: https://developer.apple.com/documentation/Dispatch/dispatch_barrier_async
 func (o OperationQueue) AddBarrierBlock(barrier VoidHandler) {
-	_block0, _ := NewVoidBlock(barrier)
-	objc.Send[objc.ID](o.ID, objc.Sel("addBarrierBlock:"), _block0)
+	_block0, _cleanup0 := NewVoidBlock(barrier)
+	defer _cleanup0()
+	objc.Send[struct{}](o.ID, objc.Sel("addBarrierBlock:"), _block0)
 }
 
 // Cancels all queued and executing operations.
@@ -366,7 +368,7 @@ func (o OperationQueue) AddBarrierBlock(barrier VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/Foundation/OperationQueue/cancelAllOperations()
 func (o OperationQueue) CancelAllOperations() {
-	objc.Send[objc.ID](o.ID, objc.Sel("cancelAllOperations"))
+	objc.Send[struct{}](o.ID, objc.Sel("cancelAllOperations"))
 }
 
 // Blocks the current thread until all the receiver’s queued and executing
@@ -385,7 +387,7 @@ func (o OperationQueue) CancelAllOperations() {
 //
 // See: https://developer.apple.com/documentation/Foundation/OperationQueue/waitUntilAllOperationsAreFinished()
 func (o OperationQueue) WaitUntilAllOperationsAreFinished() {
-	objc.Send[objc.ID](o.ID, objc.Sel("waitUntilAllOperationsAreFinished"))
+	objc.Send[struct{}](o.ID, objc.Sel("waitUntilAllOperationsAreFinished"))
 }
 
 // The operations currently in the queue.

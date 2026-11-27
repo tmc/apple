@@ -388,12 +388,18 @@ func NewNSRegularExpression() NSRegularExpression {
 	return rv
 }
 
+// Deprecated: use NewNSRegularExpression instead.
+var NewRegularExpression = NewNSRegularExpression
+
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(coder:)
-func NewRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
+func NewNSRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
 	instance := getNSRegularExpressionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSRegularExpressionFromID(rv)
 }
+
+// Deprecated: use NewNSRegularExpressionWithCoder instead.
+var NewRegularExpressionWithCoder = NewNSRegularExpressionWithCoder
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.
@@ -413,7 +419,7 @@ func NewRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(pattern:options:)
 //
 // [NSRegularExpression.Options]: https://developer.apple.com/documentation/Foundation/NSRegularExpression/Options-swift.struct
-func NewRegularExpressionWithPatternOptionsError(pattern string, options NSRegularExpressionOptions) (NSRegularExpression, error) {
+func NewNSRegularExpressionWithPatternOptionsError(pattern string, options NSRegularExpressionOptions) (NSRegularExpression, error) {
 	var errorPtr objc.ID
 	instance := getNSRegularExpressionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPattern:options:error:"), objc.String(pattern), options, unsafe.Pointer(&errorPtr))
@@ -426,6 +432,9 @@ func NewRegularExpressionWithPatternOptionsError(pattern string, options NSRegul
 	}
 	return NSRegularExpressionFromID(rv), nil
 }
+
+// Deprecated: use NewNSRegularExpressionWithPatternOptionsError instead.
+var NewRegularExpressionWithPatternOptionsError = NewNSRegularExpressionWithPatternOptionsError
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.
@@ -579,7 +588,7 @@ func (r NSRegularExpression) NumberOfMatchesInStringOptionsRange(string_ string,
 func (r NSRegularExpression) EnumerateMatchesInStringOptionsRangeUsingBlock(string_ string, options NSMatchingOptions, range_ NSRange, block TextCheckingResultNSMatchingFlagsBoolHandler) {
 	_block3, _cleanup3 := NewTextCheckingResultNSMatchingFlagsBoolBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](r.ID, objc.Sel("enumerateMatchesInString:options:range:usingBlock:"), objc.String(string_), options, range_, _block3)
+	objc.Send[struct{}](r.ID, objc.Sel("enumerateMatchesInString:options:range:usingBlock:"), objc.String(string_), options, range_, _block3)
 }
 
 // Returns an array containing all the matches of the regular expression in
@@ -772,7 +781,7 @@ func (r NSRegularExpression) ReplacementStringForResultInStringOffsetTemplate(re
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (r NSRegularExpression) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(coder:)

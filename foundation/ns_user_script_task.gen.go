@@ -128,6 +128,9 @@ func NewNSUserScriptTask() NSUserScriptTask {
 	return rv
 }
 
+// Deprecated: use NewNSUserScriptTask instead.
+var NewUserScriptTask = NewNSUserScriptTask
+
 // Return a user script task instance given a URL for a script file.
 //
 // url: The script URL.
@@ -146,7 +149,7 @@ func NewNSUserScriptTask() NSUserScriptTask {
 // If invoked from a subclass, the result will be that class or `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/init(url:)
-func NewUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
+func NewNSUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
 	var errorPtr objc.ID
 	instance := getNSUserScriptTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -159,6 +162,9 @@ func NewUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
 	}
 	return NSUserScriptTaskFromID(rv), nil
 }
+
+// Deprecated: use NewNSUserScriptTaskWithURLError instead.
+var NewUserScriptTaskWithURLError = NewNSUserScriptTaskWithURLError
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -204,8 +210,9 @@ func (u NSUserScriptTask) InitWithURLError(url INSURL) (NSUserScriptTask, error)
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/execute(completionHandler:)
 func (u NSUserScriptTask) ExecuteWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithCompletionHandler:"), _block0)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithCompletionHandler:"), _block0)
 }
 
 // The URL of the script file.

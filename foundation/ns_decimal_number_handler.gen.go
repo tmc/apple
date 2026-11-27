@@ -121,12 +121,18 @@ func NewNSDecimalNumberHandler() NSDecimalNumberHandler {
 	return rv
 }
 
+// Deprecated: use NewNSDecimalNumberHandler instead.
+var NewDecimalNumberHandler = NewNSDecimalNumberHandler
+
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNumberHandler/init(coder:)
-func NewDecimalNumberHandlerWithCoder(coder INSCoder) NSDecimalNumberHandler {
+func NewNSDecimalNumberHandlerWithCoder(coder INSCoder) NSDecimalNumberHandler {
 	instance := getNSDecimalNumberHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSDecimalNumberHandlerFromID(rv)
 }
+
+// Deprecated: use NewNSDecimalNumberHandlerWithCoder instead.
+var NewDecimalNumberHandlerWithCoder = NewNSDecimalNumberHandlerWithCoder
 
 // Returns an [NSDecimalNumberHandler] object initialized so it behaves as
 // specified by the method’s arguments.
@@ -164,11 +170,14 @@ func NewDecimalNumberHandlerWithCoder(coder INSCoder) NSDecimalNumberHandler {
 // explanation of the possible behaviors.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalNumberHandler/init(roundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:)
-func NewDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(roundingMode NSRoundingMode, scale int16, exact bool, overflow bool, underflow bool, divideByZero bool) NSDecimalNumberHandler {
+func NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(roundingMode NSRoundingMode, scale int16, exact bool, overflow bool, underflow bool, divideByZero bool) NSDecimalNumberHandler {
 	instance := getNSDecimalNumberHandlerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRoundingMode:scale:raiseOnExactness:raiseOnOverflow:raiseOnUnderflow:raiseOnDivideByZero:"), roundingMode, scale, exact, overflow, underflow, divideByZero)
 	return NSDecimalNumberHandlerFromID(rv)
 }
+
+// Deprecated: use NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero instead.
+var NewDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero = NewNSDecimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero
 
 // Returns an [NSDecimalNumberHandler] object initialized so it behaves as
 // specified by the method’s arguments.
@@ -217,7 +226,7 @@ func (d NSDecimalNumberHandler) InitWithRoundingModeScaleRaiseOnExactnessRaiseOn
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDecimalNumberHandler) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Specifies what an [NSDecimalNumber] object will do when it encounters an

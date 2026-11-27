@@ -473,11 +473,14 @@ func NewUserDefaults() UserDefaults {
 // [globalDomain]: https://developer.apple.com/documentation/Foundation/UserDefaults/globalDomain
 // [App Sandbox]: https://developer.apple.com/documentation/Security/app-sandbox
 // [Preferences Utilities]: https://developer.apple.com/documentation/CoreFoundation/preferences-utilities
-func NewUserDefaultsWithSuiteName(suitename string) UserDefaults {
+func NewNSUserDefaultsWithSuiteName(suitename string) UserDefaults {
 	instance := getUserDefaultsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSuiteName:"), objc.String(suitename))
 	return UserDefaultsFromID(rv)
 }
+
+// Deprecated: use NewNSUserDefaultsWithSuiteName instead.
+var NewUserDefaultsWithSuiteName = NewNSUserDefaultsWithSuiteName
 
 // Creates a user defaults object initialized with the defaults for the
 // specified user account.
@@ -508,11 +511,14 @@ func NewUserDefaultsWithSuiteName(suitename string) UserDefaults {
 // for the current user.
 //
 // See: https://developer.apple.com/documentation/Foundation/UserDefaults/init(user:)
-func NewUserDefaultsWithUser(username string) UserDefaults {
+func NewNSUserDefaultsWithUser(username string) UserDefaults {
 	instance := getUserDefaultsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUser:"), objc.String(username))
 	return UserDefaultsFromID(rv)
 }
+
+// Deprecated: use NewNSUserDefaultsWithUser instead.
+var NewUserDefaultsWithUser = NewNSUserDefaultsWithUser
 
 // Creates a new defaults object and initializes it with the settings from the
 // specified database.
@@ -570,7 +576,7 @@ func (u UserDefaults) InitWithSuiteName(suitename string) UserDefaults {
 //
 // See: https://developer.apple.com/documentation/Foundation/UserDefaults/register(defaults:)
 func (u UserDefaults) RegisterDefaults(registrationDictionary INSDictionary) {
-	objc.Send[objc.ID](u.ID, objc.Sel("registerDefaults:"), registrationDictionary)
+	objc.Send[struct{}](u.ID, objc.Sel("registerDefaults:"), registrationDictionary)
 }
 
 // Returns the Boolean value associated with the specified key.
@@ -864,7 +870,7 @@ func (u UserDefaults) DictionaryRepresentation() INSDictionary {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetBoolForKey(value bool, defaultName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setBool:forKey:"), value, objc.String(defaultName))
+	objc.Send[struct{}](u.ID, objc.Sel("setBool:forKey:"), value, objc.String(defaultName))
 }
 
 // Sets the value of the specified key to an integer.
@@ -883,7 +889,7 @@ func (u UserDefaults) SetBoolForKey(value bool, defaultName string) {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetIntegerForKey(value int, defaultName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setInteger:forKey:"), value, objc.String(defaultName))
+	objc.Send[struct{}](u.ID, objc.Sel("setInteger:forKey:"), value, objc.String(defaultName))
 }
 
 // Sets the value of the specified key to a floating-point number.
@@ -903,7 +909,7 @@ func (u UserDefaults) SetIntegerForKey(value int, defaultName string) {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetFloatForKey(value float32, defaultName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setFloat:forKey:"), value, objc.String(defaultName))
+	objc.Send[struct{}](u.ID, objc.Sel("setFloat:forKey:"), value, objc.String(defaultName))
 }
 
 // Sets the value of the specified key to a double.
@@ -922,7 +928,7 @@ func (u UserDefaults) SetFloatForKey(value float32, defaultName string) {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetDoubleForKey(value float64, defaultName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDouble:forKey:"), value, objc.String(defaultName))
+	objc.Send[struct{}](u.ID, objc.Sel("setDouble:forKey:"), value, objc.String(defaultName))
 }
 
 // Sets the value of the specified key to a URL.
@@ -954,7 +960,7 @@ func (u UserDefaults) SetDoubleForKey(value float64, defaultName string) {
 // [Data]: https://developer.apple.com/documentation/Foundation/Data
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetURLForKey(url INSURL, defaultName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setURL:forKey:"), url, objc.String(defaultName))
+	objc.Send[struct{}](u.ID, objc.Sel("setURL:forKey:"), url, objc.String(defaultName))
 }
 
 // Sets the value of the specified key to a property list object.
@@ -980,7 +986,7 @@ func (u UserDefaults) SetURLForKey(url INSURL, defaultName string) {
 // [Data]: https://developer.apple.com/documentation/Foundation/Data
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetObjectForKey(value objectivec.IObject, defaultName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setObject:forKey:"), value, objc.String(defaultName))
+	objc.Send[struct{}](u.ID, objc.Sel("setObject:forKey:"), value, objc.String(defaultName))
 }
 
 // Removes the value for the specified key from the defaults database.
@@ -1003,7 +1009,7 @@ func (u UserDefaults) SetObjectForKey(value objectivec.IObject, defaultName stri
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) RemoveObjectForKey(defaultName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeObjectForKey:"), objc.String(defaultName))
+	objc.Send[struct{}](u.ID, objc.Sel("removeObjectForKey:"), objc.String(defaultName))
 }
 
 // Inserts settings for the specified domain into the search list of the
@@ -1033,7 +1039,7 @@ func (u UserDefaults) RemoveObjectForKey(defaultName string) {
 //
 // [globalDomain]: https://developer.apple.com/documentation/Foundation/UserDefaults/globalDomain
 func (u UserDefaults) AddSuiteNamed(suiteName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("addSuiteNamed:"), objc.String(suiteName))
+	objc.Send[struct{}](u.ID, objc.Sel("addSuiteNamed:"), objc.String(suiteName))
 }
 
 // Removes the specified domain from the search list of the current object.
@@ -1043,7 +1049,7 @@ func (u UserDefaults) AddSuiteNamed(suiteName string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/UserDefaults/removeSuite(named:)
 func (u UserDefaults) RemoveSuiteNamed(suiteName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeSuiteNamed:"), objc.String(suiteName))
+	objc.Send[struct{}](u.ID, objc.Sel("removeSuiteNamed:"), objc.String(suiteName))
 }
 
 // Retrieves the settings from the specified persistent domain.
@@ -1089,7 +1095,7 @@ func (u UserDefaults) PersistentDomainForName(domainName string) INSDictionary {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetPersistentDomainForName(domain INSDictionary, domainName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setPersistentDomain:forName:"), domain, objc.String(domainName))
+	objc.Send[struct{}](u.ID, objc.Sel("setPersistentDomain:forName:"), domain, objc.String(domainName))
 }
 
 // Retrieves the settings from the specified volatile domain.
@@ -1133,7 +1139,7 @@ func (u UserDefaults) VolatileDomainForName(domainName string) INSDictionary {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) SetVolatileDomainForName(domain INSDictionary, domainName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setVolatileDomain:forName:"), domain, objc.String(domainName))
+	objc.Send[struct{}](u.ID, objc.Sel("setVolatileDomain:forName:"), domain, objc.String(domainName))
 }
 
 // Removes the keys and values from the specified persistent domain.
@@ -1151,7 +1157,7 @@ func (u UserDefaults) SetVolatileDomainForName(domain INSDictionary, domainName 
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) RemovePersistentDomainForName(domainName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removePersistentDomainForName:"), objc.String(domainName))
+	objc.Send[struct{}](u.ID, objc.Sel("removePersistentDomainForName:"), objc.String(domainName))
 }
 
 // Removes the keys and values from the specified volatile domain.
@@ -1168,7 +1174,7 @@ func (u UserDefaults) RemovePersistentDomainForName(domainName string) {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/Foundation/UserDefaults/didChangeNotification
 func (u UserDefaults) RemoveVolatileDomainForName(domainName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeVolatileDomainForName:"), objc.String(domainName))
+	objc.Send[struct{}](u.ID, objc.Sel("removeVolatileDomainForName:"), objc.String(domainName))
 }
 
 // Returns a Boolean value that indicates whether an administrator provided
@@ -1233,7 +1239,7 @@ func (u UserDefaults) Synchronize() bool {
 
 // Sets the value of the property identified by the given key. [Full Topic]
 func (u UserDefaults) SetValueForKey(value objectivec.IObject, key string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](u.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
 }
 
 // Returns the value of the property identified by the given key. [Full Topic]
@@ -1246,7 +1252,7 @@ func (u UserDefaults) ValueForKey(key string) objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/Foundation/UserDefaults/resetStandardUserDefaults()
 func (_UserDefaultsClass UserDefaultsClass) ResetStandardUserDefaults() {
-	objc.Send[objc.ID](objc.ID(_UserDefaultsClass.class), objc.Sel("resetStandardUserDefaults"))
+	objc.Send[struct{}](objc.ID(_UserDefaultsClass.class), objc.Sel("resetStandardUserDefaults"))
 }
 
 // An array of identifiers for the volatile domains associated with the

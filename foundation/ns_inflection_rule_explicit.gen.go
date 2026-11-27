@@ -112,6 +112,9 @@ func NewNSInflectionRuleExplicit() NSInflectionRuleExplicit {
 	return rv
 }
 
+// Deprecated: use NewNSInflectionRuleExplicit instead.
+var NewInflectionRuleExplicit = NewNSInflectionRuleExplicit
+
 // Creates an inflection rule with the given morphology.
 //
 // morphology: The morphology this rule applies when inflecting.
@@ -121,11 +124,14 @@ func NewNSInflectionRuleExplicit() NSInflectionRuleExplicit {
 // An inflection rule that uses the given morphology.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInflectionRuleExplicit/initWithMorphology:
-func NewInflectionRuleExplicitWithMorphology(morphology INSMorphology) NSInflectionRuleExplicit {
+func NewNSInflectionRuleExplicitWithMorphology(morphology INSMorphology) NSInflectionRuleExplicit {
 	instance := getNSInflectionRuleExplicitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMorphology:"), morphology)
 	return NSInflectionRuleExplicitFromID(rv)
 }
+
+// Deprecated: use NewNSInflectionRuleExplicitWithMorphology instead.
+var NewInflectionRuleExplicitWithMorphology = NewNSInflectionRuleExplicitWithMorphology
 
 // Creates an inflection rule with the given morphology.
 //

@@ -117,6 +117,9 @@ func NewNSMetadataQueryAttributeValueTuple() NSMetadataQueryAttributeValueTuple 
 	return rv
 }
 
+// Deprecated: use NewNSMetadataQueryAttributeValueTuple instead.
+var NewMetadataQueryAttributeValueTuple = NewNSMetadataQueryAttributeValueTuple
+
 // The attribute name for the tuple’s value.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMetadataQueryAttributeValueTuple/attribute

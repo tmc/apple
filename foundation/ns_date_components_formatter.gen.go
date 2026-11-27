@@ -224,11 +224,14 @@ func NewDateComponentsFormatter() DateComponentsFormatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewDateComponentsFormatterWithCoder(coder INSCoder) DateComponentsFormatter {
+func NewNSDateComponentsFormatterWithCoder(coder INSCoder) DateComponentsFormatter {
 	instance := getDateComponentsFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DateComponentsFormatterFromID(rv)
 }
+
+// Deprecated: use NewNSDateComponentsFormatterWithCoder instead.
+var NewDateComponentsFormatterWithCoder = NewNSDateComponentsFormatterWithCoder
 
 // Returns a formatted string based on the specified date component
 // information.

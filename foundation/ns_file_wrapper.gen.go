@@ -278,8 +278,8 @@ type IFileWrapper interface {
 	// Topic: Working with Icons
 
 	// The icon that represents the file wrapper.
-	Icon() objectivec.IObject
-	SetIcon(value objectivec.IObject)
+	Icon() objc.ID
+	SetIcon(value objc.ID)
 
 	// Topic: Initializers
 
@@ -338,11 +338,14 @@ func NewFileWrapper() FileWrapper {
 //
 // [Accessing File Wrapper Identities]: https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileWrappers/FileWrappers.html#//apple_ref/doc/uid/TP40010672-CH13-SW1
 // [File System Programming Guide]: https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40010672
-func NewFileWrapperDirectoryWithFileWrappers(childrenByPreferredName INSDictionary) FileWrapper {
+func NewNSFileWrapperDirectoryWithFileWrappers(childrenByPreferredName INSDictionary) FileWrapper {
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initDirectoryWithFileWrappers:"), childrenByPreferredName)
 	return FileWrapperFromID(rv)
 }
+
+// Deprecated: use NewNSFileWrapperDirectoryWithFileWrappers instead.
+var NewFileWrapperDirectoryWithFileWrappers = NewNSFileWrapperDirectoryWithFileWrappers
 
 // Initializes the receiver as a regular-file file wrapper.
 //
@@ -362,11 +365,14 @@ func NewFileWrapperDirectoryWithFileWrappers(childrenByPreferredName INSDictiona
 // or read the file wrapper.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/init(regularFileWithContents:)
-func NewFileWrapperRegularFileWithContents(contents INSData) FileWrapper {
+func NewNSFileWrapperRegularFileWithContents(contents INSData) FileWrapper {
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initRegularFileWithContents:"), contents)
 	return FileWrapperFromID(rv)
 }
+
+// Deprecated: use NewNSFileWrapperRegularFileWithContents instead.
+var NewFileWrapperRegularFileWithContents = NewNSFileWrapperRegularFileWithContents
 
 // Initializes the receiver as a symbolic-link file wrapper that links to a
 // specified file.
@@ -386,18 +392,24 @@ func NewFileWrapperRegularFileWithContents(contents INSData) FileWrapper {
 // read the file reference. .
 //
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/init(symbolicLinkWithDestinationURL:)
-func NewFileWrapperSymbolicLinkWithDestinationURL(url INSURL) FileWrapper {
+func NewNSFileWrapperSymbolicLinkWithDestinationURL(url INSURL) FileWrapper {
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initSymbolicLinkWithDestinationURL:"), url)
 	return FileWrapperFromID(rv)
 }
 
+// Deprecated: use NewNSFileWrapperSymbolicLinkWithDestinationURL instead.
+var NewFileWrapperSymbolicLinkWithDestinationURL = NewNSFileWrapperSymbolicLinkWithDestinationURL
+
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/init(coder:)
-func NewFileWrapperWithCoder(inCoder INSCoder) FileWrapper {
+func NewNSFileWrapperWithCoder(inCoder INSCoder) FileWrapper {
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return FileWrapperFromID(rv)
 }
+
+// Deprecated: use NewNSFileWrapperWithCoder instead.
+var NewFileWrapperWithCoder = NewNSFileWrapperWithCoder
 
 // Initializes the receiver as a regular-file file wrapper from given
 // serialized data.
@@ -418,11 +430,14 @@ func NewFileWrapperWithCoder(inCoder INSCoder) FileWrapper {
 // it using [NSFileWrapper.WriteToURLOptionsOriginalContentsURLError].
 //
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/init(serializedRepresentation:)
-func NewFileWrapperWithSerializedRepresentation(serializeRepresentation INSData) FileWrapper {
+func NewNSFileWrapperWithSerializedRepresentation(serializeRepresentation INSData) FileWrapper {
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSerializedRepresentation:"), serializeRepresentation)
 	return FileWrapperFromID(rv)
 }
+
+// Deprecated: use NewNSFileWrapperWithSerializedRepresentation instead.
+var NewFileWrapperWithSerializedRepresentation = NewNSFileWrapperWithSerializedRepresentation
 
 // Initializes a file wrapper instance whose kind is determined by the type of
 // file-system node located by the URL.
@@ -447,7 +462,7 @@ func NewFileWrapperWithSerializedRepresentation(serializeRepresentation INSData)
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/init(url:options:)
 //
 // [FileWrapper.ReadingOptions]: https://developer.apple.com/documentation/Foundation/FileWrapper/ReadingOptions
-func NewFileWrapperWithURLOptionsError(url INSURL, options NSFileWrapperReadingOptions) (FileWrapper, error) {
+func NewNSFileWrapperWithURLOptionsError(url INSURL, options NSFileWrapperReadingOptions) (FileWrapper, error) {
 	var errorPtr objc.ID
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
@@ -460,6 +475,9 @@ func NewFileWrapperWithURLOptionsError(url INSURL, options NSFileWrapperReadingO
 	}
 	return FileWrapperFromID(rv), nil
 }
+
+// Deprecated: use NewNSFileWrapperWithURLOptionsError instead.
+var NewFileWrapperWithURLOptionsError = NewNSFileWrapperWithURLOptionsError
 
 // Initializes a file wrapper instance whose kind is determined by the type of
 // file-system node located by the URL.
@@ -652,7 +670,7 @@ func (f FileWrapper) AddFileWrapper(child INSFileWrapper) string {
 //
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/removeFileWrapper(_:)
 func (f FileWrapper) RemoveFileWrapper(child INSFileWrapper) {
-	objc.Send[objc.ID](f.ID, objc.Sel("removeFileWrapper:"), child)
+	objc.Send[struct{}](f.ID, objc.Sel("removeFileWrapper:"), child)
 }
 
 // Creates a regular-file file wrapper with the given contents and adds it to
@@ -848,7 +866,7 @@ func (f FileWrapper) InitWithCoder(inCoder INSCoder) FileWrapper {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (f FileWrapper) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // This property contains a boolean value that indicates whether the file
@@ -1086,11 +1104,11 @@ func (f FileWrapper) RegularFileContents() INSData {
 // returned object, make a copy first and mutate the copy instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/icon
-func (f FileWrapper) Icon() objectivec.IObject {
+func (f FileWrapper) Icon() objc.ID {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("icon"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
-func (f FileWrapper) SetIcon(value objectivec.IObject) {
+func (f FileWrapper) SetIcon(value objc.ID) {
 	objc.Send[struct{}](f.ID, objc.Sel("setIcon:"), value)
 }
 

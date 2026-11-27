@@ -229,11 +229,14 @@ func NewScanner() Scanner {
 // returned object might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/Scanner/init(string:)
-func NewScannerWithString(string_ string) Scanner {
+func NewNSScannerWithString(string_ string) Scanner {
 	instance := getScannerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(string_))
 	return ScannerFromID(rv)
 }
+
+// Deprecated: use NewNSScannerWithString instead.
+var NewScannerWithString = NewNSScannerWithString
 
 // Returns an [NSScanner] object initialized to scan a given string.
 //

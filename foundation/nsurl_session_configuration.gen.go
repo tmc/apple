@@ -379,8 +379,8 @@ type IURLSessionConfiguration interface {
 	// Topic: Supporting custom protocols
 
 	// An array of extra protocol subclasses that handle requests in a session.
-	ProtocolClasses() []objectivec.Class
-	SetProtocolClasses(value []objectivec.Class)
+	ProtocolClasses() []objc.Class
+	SetProtocolClasses(value []objc.Class)
 
 	// Topic: Setting HTTP policy and proxy properties
 
@@ -989,13 +989,13 @@ func (u URLSessionConfiguration) SetShouldUseExtendedBackgroundIdleMode(value bo
 // The default value is an empty array.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/protocolClasses
-func (u URLSessionConfiguration) ProtocolClasses() []objectivec.Class {
+func (u URLSessionConfiguration) ProtocolClasses() []objc.Class {
 	rv := objc.Send[[]objc.ID](u.ID, objc.Sel("protocolClasses"))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.Class {
-		return objectivec.Class(id)
+	return objc.ConvertSlice(rv, func(id objc.ID) objc.Class {
+		return objc.Class(id)
 	})
 }
-func (u URLSessionConfiguration) SetProtocolClasses(value []objectivec.Class) {
+func (u URLSessionConfiguration) SetProtocolClasses(value []objc.Class) {
 	objc.Send[struct{}](u.ID, objc.Sel("setProtocolClasses:"), objectivec.ClassSliceToNSArray(value))
 }
 

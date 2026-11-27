@@ -18,7 +18,7 @@ func retainCount(id objc.ID) uint {
 // block callbacks keeps the object alive after autorelease pool drain.
 func TestBlockRetainPreventsUseAfterFree(t *testing.T) {
 	// Create an NSString that we'll pass through a block callback.
-	str := NewStringWithCString("hello-block-test")
+	str := NewNSStringWithCString("hello-block-test")
 	strID := str.ID
 
 	// Baseline: object is alive and has a reasonable retain count.
@@ -133,7 +133,7 @@ func TestSafeErrorFromSemantics(t *testing.T) {
 
 	t.Run("non_NSError_object", func(t *testing.T) {
 		// Pass an NSString as the error ID — SafeErrorFrom should handle gracefully.
-		str := NewStringWithCString("not-an-error")
+		str := NewNSStringWithCString("not-an-error")
 		err := SafeErrorFrom(str.ID)
 		if err == nil {
 			t.Fatal("expected non-nil error for non-NSError object")
@@ -159,7 +159,7 @@ func TestBlockRetainStress(t *testing.T) {
 			defer wg.Done()
 
 			// Create a fresh NSString for each iteration.
-			s := NewStringWithCString("stress-test")
+			s := NewNSStringWithCString("stress-test")
 
 			block := objc.NewBlock(func(_ objc.Block, resultID objc.ID) {
 				if resultID != 0 {
@@ -269,7 +269,7 @@ func TestErrorBlockWithSafeErrorFrom(t *testing.T) {
 // BenchmarkBlockCreateAndInvoke measures the overhead of creating and
 // invoking blocks with the retain pattern.
 func BenchmarkBlockCreateAndInvoke(b *testing.B) {
-	str := NewStringWithCString("bench")
+	str := NewNSStringWithCString("bench")
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {

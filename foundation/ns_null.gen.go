@@ -100,12 +100,18 @@ func NewNSNull() NSNull {
 	return rv
 }
 
+// Deprecated: use NewNSNull instead.
+var NewNull = NewNSNull
+
 // See: https://developer.apple.com/documentation/Foundation/NSNull/init(coder:)
-func NewNullWithCoder(coder INSCoder) NSNull {
+func NewNSNullWithCoder(coder INSCoder) NSNull {
 	instance := getNSNullClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSNullFromID(rv)
 }
+
+// Deprecated: use NewNSNullWithCoder instead.
+var NewNullWithCoder = NewNSNullWithCoder
 
 // Encodes the receiver using a given archiver.
 //
@@ -113,7 +119,7 @@ func NewNullWithCoder(coder INSCoder) NSNull {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (n NSNull) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSNull/init(coder:)

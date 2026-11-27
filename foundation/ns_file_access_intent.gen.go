@@ -104,6 +104,9 @@ func NewNSFileAccessIntent() NSFileAccessIntent {
 	return rv
 }
 
+// Deprecated: use NewNSFileAccessIntent instead.
+var NewFileAccessIntent = NewNSFileAccessIntent
+
 // Returns a file access intent object for reading the given URL with the
 // provided options.
 //

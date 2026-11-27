@@ -192,12 +192,18 @@ func NewNSPointerArray() NSPointerArray {
 	return rv
 }
 
+// Deprecated: use NewNSPointerArray instead.
+var NewPointerArray = NewNSPointerArray
+
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(coder:)
-func NewPointerArrayWithCoder(coder INSCoder) NSPointerArray {
+func NewNSPointerArrayWithCoder(coder INSCoder) NSPointerArray {
 	instance := getNSPointerArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSPointerArrayFromID(rv)
 }
+
+// Deprecated: use NewNSPointerArrayWithCoder instead.
+var NewPointerArrayWithCoder = NewNSPointerArrayWithCoder
 
 // Initializes the receiver to use the given options.
 //
@@ -208,11 +214,14 @@ func NewPointerArrayWithCoder(coder INSCoder) NSPointerArray {
 // The receiver, initialized to use the given options.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(options:)
-func NewPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArray {
+func NewNSPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArray {
 	instance := getNSPointerArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return NSPointerArrayFromID(rv)
 }
+
+// Deprecated: use NewNSPointerArrayWithOptions instead.
+var NewPointerArrayWithOptions = NewNSPointerArrayWithOptions
 
 // Initializes the receiver to use the given functions.
 //
@@ -223,11 +232,14 @@ func NewPointerArrayWithOptions(options NSPointerFunctionsOptions) NSPointerArra
 // The receiver, initialized to use the given functions.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(pointerFunctions:)
-func NewPointerArrayWithPointerFunctions(functions INSPointerFunctions) NSPointerArray {
+func NewNSPointerArrayWithPointerFunctions(functions INSPointerFunctions) NSPointerArray {
 	instance := getNSPointerArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPointerFunctions:"), functions)
 	return NSPointerArrayFromID(rv)
 }
+
+// Deprecated: use NewNSPointerArrayWithPointerFunctions instead.
+var NewPointerArrayWithPointerFunctions = NewNSPointerArrayWithPointerFunctions
 
 // Initializes the receiver to use the given options.
 //
@@ -286,7 +298,7 @@ func (p NSPointerArray) PointerAtIndex(index uint) unsafe.Pointer {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/addPointer(_:)
 func (p NSPointerArray) AddPointer(pointer unsafe.Pointer) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addPointer:"), pointer)
+	objc.Send[struct{}](p.ID, objc.Sel("addPointer:"), pointer)
 }
 
 // Removes the pointer at a given index.
@@ -300,7 +312,7 @@ func (p NSPointerArray) AddPointer(pointer unsafe.Pointer) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/removePointer(at:)
 func (p NSPointerArray) RemovePointerAtIndex(index uint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removePointerAtIndex:"), index)
+	objc.Send[struct{}](p.ID, objc.Sel("removePointerAtIndex:"), index)
 }
 
 // Inserts a pointer at a given index.
@@ -316,7 +328,7 @@ func (p NSPointerArray) RemovePointerAtIndex(index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/insertPointer(_:at:)
 func (p NSPointerArray) InsertPointerAtIndex(item unsafe.Pointer, index uint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("insertPointer:atIndex:"), item, index)
+	objc.Send[struct{}](p.ID, objc.Sel("insertPointer:atIndex:"), item, index)
 }
 
 // Replaces the pointer at a given index.
@@ -329,14 +341,14 @@ func (p NSPointerArray) InsertPointerAtIndex(item unsafe.Pointer, index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/replacePointer(at:withPointer:)
 func (p NSPointerArray) ReplacePointerAtIndexWithPointer(index uint, item unsafe.Pointer) {
-	objc.Send[objc.ID](p.ID, objc.Sel("replacePointerAtIndex:withPointer:"), index, item)
+	objc.Send[struct{}](p.ID, objc.Sel("replacePointerAtIndex:withPointer:"), index, item)
 }
 
 // Removes [NULL] values from the receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/compact()
 func (p NSPointerArray) Compact() {
-	objc.Send[objc.ID](p.ID, objc.Sel("compact"))
+	objc.Send[struct{}](p.ID, objc.Sel("compact"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -345,7 +357,7 @@ func (p NSPointerArray) Compact() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (p NSPointerArray) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSPointerArray/init(coder:)

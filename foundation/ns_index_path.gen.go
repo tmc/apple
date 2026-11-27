@@ -159,9 +159,9 @@ type INSIndexPath interface {
 	// Topic: Adding and Removing Nodes
 
 	// Returns an index path containing the nodes in the receiving index path plus another given index.
-	IndexPathByAddingIndex(index uint) objectivec.IObject
+	IndexPathByAddingIndex(index uint) objc.ID
 	// Returns an index path with the nodes in the receiving index path, excluding the last one.
-	IndexPathByRemovingLastIndex() objectivec.IObject
+	IndexPathByRemovingLastIndex() objc.ID
 
 	// Topic: Comparing Index Paths
 
@@ -199,6 +199,9 @@ func NewNSIndexPath() NSIndexPath {
 	return rv
 }
 
+// Deprecated: use NewNSIndexPath instead.
+var NewIndexPath = NewNSIndexPath
+
 // Initializes an index path with the indexes of a specific item and section
 // in a collection view.
 //
@@ -216,10 +219,13 @@ func NewNSIndexPath() NSIndexPath {
 // [UICollectionView]: https://developer.apple.com/documentation/UIKit/UICollectionView
 //
 // [UICollectionView]: https://developer.apple.com/documentation/UIKit/UICollectionView
-func NewIndexPathForItemInSection(item int, section int) NSIndexPath {
+func NewNSIndexPathForItemInSection(item int, section int) NSIndexPath {
 	rv := objc.Send[objc.ID](objc.ID(getNSIndexPathClass().class), objc.Sel("indexPathForItem:inSection:"), item, section)
 	return NSIndexPathFromID(rv)
 }
+
+// Deprecated: use NewNSIndexPathForItemInSection instead.
+var NewIndexPathForItemInSection = NewNSIndexPathForItemInSection
 
 // Initializes an index path with the indexes of a specific row and section in
 // a table view.
@@ -238,17 +244,23 @@ func NewIndexPathForItemInSection(item int, section int) NSIndexPath {
 // [UITableView]: https://developer.apple.com/documentation/UIKit/UITableView
 //
 // [UITableView]: https://developer.apple.com/documentation/UIKit/UITableView
-func NewIndexPathForRowInSection(row int, section int) NSIndexPath {
+func NewNSIndexPathForRowInSection(row int, section int) NSIndexPath {
 	rv := objc.Send[objc.ID](objc.ID(getNSIndexPathClass().class), objc.Sel("indexPathForRow:inSection:"), row, section)
 	return NSIndexPathFromID(rv)
 }
 
+// Deprecated: use NewNSIndexPathForRowInSection instead.
+var NewIndexPathForRowInSection = NewNSIndexPathForRowInSection
+
 // See: https://developer.apple.com/documentation/Foundation/NSIndexPath/init(coder:)
-func NewIndexPathWithCoder(coder INSCoder) NSIndexPath {
+func NewNSIndexPathWithCoder(coder INSCoder) NSIndexPath {
 	instance := getNSIndexPathClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSIndexPathFromID(rv)
 }
+
+// Deprecated: use NewNSIndexPathWithCoder instead.
+var NewIndexPathWithCoder = NewNSIndexPathWithCoder
 
 // Initializes an index path with a single node.
 //
@@ -260,11 +272,14 @@ func NewIndexPathWithCoder(coder INSCoder) NSIndexPath {
 // `index`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexPath/init(index:)
-func NewIndexPathWithIndex(index uint) NSIndexPath {
+func NewNSIndexPathWithIndex(index uint) NSIndexPath {
 	instance := getNSIndexPathClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndex:"), index)
 	return NSIndexPathFromID(rv)
 }
+
+// Deprecated: use NewNSIndexPathWithIndex instead.
+var NewIndexPathWithIndex = NewNSIndexPathWithIndex
 
 // Initializes an index path with the given nodes and length.
 //
@@ -281,11 +296,14 @@ func NewIndexPathWithIndex(index uint) NSIndexPath {
 // This method is a designated initializer of [NSIndexPath].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexPath/init(indexes:length:)
-func NewIndexPathWithIndexesLength(indexes uint, length uint) NSIndexPath {
+func NewNSIndexPathWithIndexesLength(indexes uint, length uint) NSIndexPath {
 	instance := getNSIndexPathClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithIndexes:length:"), indexes, length)
 	return NSIndexPathFromID(rv)
 }
+
+// Deprecated: use NewNSIndexPathWithIndexesLength instead.
+var NewIndexPathWithIndexesLength = NewNSIndexPathWithIndexesLength
 
 // Initializes an index path with a single node.
 //
@@ -333,9 +351,9 @@ func (i NSIndexPath) InitWithIndexesLength(indexes uint, length uint) NSIndexPat
 // `index`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexPath/adding(_:)
-func (i NSIndexPath) IndexPathByAddingIndex(index uint) objectivec.IObject {
+func (i NSIndexPath) IndexPathByAddingIndex(index uint) objc.ID {
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("indexPathByAddingIndex:"), index)
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // Returns an index path with the nodes in the receiving index path, excluding
@@ -358,9 +376,9 @@ func (i NSIndexPath) IndexPathByAddingIndex(index uint) objectivec.IObject {
 // returns `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIndexPath/removingLastIndex()
-func (i NSIndexPath) IndexPathByRemovingLastIndex() objectivec.IObject {
+func (i NSIndexPath) IndexPathByRemovingLastIndex() objc.ID {
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("indexPathByRemovingLastIndex"))
-	return objectivec.Object{ID: rv}
+	return rv
 }
 
 // Indicates the depth-first traversal order of the receiving index path and
@@ -370,8 +388,6 @@ func (i NSIndexPath) IndexPathByRemovingLastIndex() objectivec.IObject {
 //
 // This value must not be `nil`. If the value is `nil`, the behavior is
 // undefined.
-//
-// otherObject is a [*foundation.NSIndexPath].
 //
 // # Return Value
 //
@@ -426,7 +442,7 @@ func (i NSIndexPath) IndexAtPosition(position uint) uint {
 // [NSUInteger]: https://developer.apple.com/documentation/ObjectiveC/NSUInteger
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (i NSIndexPath) GetIndexesRange(indexes *uint, positionRange NSRange) {
-	objc.Send[objc.ID](i.ID, objc.Sel("getIndexes:range:"), unsafe.Pointer(indexes), positionRange)
+	objc.Send[struct{}](i.ID, objc.Sel("getIndexes:range:"), unsafe.Pointer(indexes), positionRange)
 }
 
 // Encodes the receiver using a given archiver.
@@ -435,7 +451,7 @@ func (i NSIndexPath) GetIndexesRange(indexes *uint, positionRange NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (i NSIndexPath) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSIndexPath/init(coder:)

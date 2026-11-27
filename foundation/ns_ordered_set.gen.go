@@ -373,6 +373,9 @@ func NewNSOrderedSet() NSOrderedSet {
 	return rv
 }
 
+// Deprecated: use NewNSOrderedSet instead.
+var NewOrderedSet = NewNSOrderedSet
+
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
 //
@@ -387,11 +390,14 @@ func NewNSOrderedSet() NSOrderedSet {
 // set might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:)
-func NewOrderedSetWithArray(array []objectivec.IObject) NSOrderedSet {
+func NewNSOrderedSetWithArray(array []objectivec.IObject) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithArray instead.
+var NewOrderedSetWithArray = NewNSOrderedSetWithArray
 
 // Initializes a newly allocated set with the objects that are contained in a
 // given array, optionally copying the items.
@@ -409,11 +415,14 @@ func NewOrderedSetWithArray(array []objectivec.IObject) NSOrderedSet {
 // contained in the array.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:copyItems:)
-func NewOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSOrderedSet {
+func NewNSOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:copyItems:"), objectivec.IObjectSliceToNSArray(set), flag)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithArrayCopyItems instead.
+var NewOrderedSetWithArrayCopyItems = NewNSOrderedSetWithArrayCopyItems
 
 // Initializes a newly allocated set with the objects that are contained in
 // the specified range of an array, optionally copying the items.
@@ -433,18 +442,24 @@ func NewOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSOrde
 // contained in specified range of the array.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:range:copyItems:)
-func NewOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSOrderedSet {
+func NewNSOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:range:copyItems:"), objectivec.IObjectSliceToNSArray(set), range_, flag)
 	return NSOrderedSetFromID(rv)
 }
 
+// Deprecated: use NewNSOrderedSetWithArrayRangeCopyItems instead.
+var NewOrderedSetWithArrayRangeCopyItems = NewNSOrderedSetWithArrayRangeCopyItems
+
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(coder:)
-func NewOrderedSetWithCoder(coder INSCoder) NSOrderedSet {
+func NewNSOrderedSetWithCoder(coder INSCoder) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithCoder instead.
+var NewOrderedSetWithCoder = NewNSOrderedSetWithCoder
 
 // Initializes a new ordered set with the object.
 //
@@ -455,11 +470,14 @@ func NewOrderedSetWithCoder(coder INSCoder) NSOrderedSet {
 // A new ordered set that contains a single member, `object`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(object:)
-func NewOrderedSetWithObject(object objectivec.IObject) NSOrderedSet {
+func NewNSOrderedSetWithObject(object objectivec.IObject) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithObject instead.
+var NewOrderedSetWithObject = NewNSOrderedSetWithObject
 
 // Initializes a newly allocated set with members taken from the specified
 // list of objects.
@@ -478,11 +496,14 @@ func NewOrderedSetWithObject(object objectivec.IObject) NSOrderedSet {
 // of trailing variadic arguments, ending with `nil`,
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/initWithObjects:
-func NewOrderedSetWithObjects(firstObj objectivec.IObject) NSOrderedSet {
+func NewNSOrderedSetWithObjects(firstObj objectivec.IObject) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithObjects instead.
+var NewOrderedSetWithObjects = NewNSOrderedSetWithObjects
 
 // Initializes a new ordered set with the contents of a set.
 //
@@ -493,11 +514,14 @@ func NewOrderedSetWithObjects(firstObj objectivec.IObject) NSOrderedSet {
 // An initialized ordered set containing references to the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:)
-func NewOrderedSetWithOrderedSet(set INSOrderedSet) NSOrderedSet {
+func NewNSOrderedSetWithOrderedSet(set INSOrderedSet) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:"), set)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithOrderedSet instead.
+var NewOrderedSetWithOrderedSet = NewNSOrderedSetWithOrderedSet
 
 // Initializes a new ordered set with the contents of a set, optionally
 // copying the items.
@@ -511,11 +535,14 @@ func NewOrderedSetWithOrderedSet(set INSOrderedSet) NSOrderedSet {
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:copyItems:)
-func NewOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSOrderedSet {
+func NewNSOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:copyItems:"), set, flag)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithOrderedSetCopyItems instead.
+var NewOrderedSetWithOrderedSetCopyItems = NewNSOrderedSetWithOrderedSetCopyItems
 
 // Initializes a new ordered set with the contents of an ordered set,
 // optionally copying the items.
@@ -531,11 +558,14 @@ func NewOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSOrdere
 // An initialized ordered set containing the objects in the ordered set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:range:copyItems:)
-func NewOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSOrderedSet {
+func NewNSOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:range:copyItems:"), set, range_, flag)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithOrderedSetRangeCopyItems instead.
+var NewOrderedSetWithOrderedSetRangeCopyItems = NewNSOrderedSetWithOrderedSetRangeCopyItems
 
 // Initializes a new ordered set with the contents of a set.
 //
@@ -546,11 +576,14 @@ func NewOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(set:)
-func NewOrderedSetWithSet(set INSSet) NSOrderedSet {
+func NewNSOrderedSetWithSet(set INSSet) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:"), set)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithSet instead.
+var NewOrderedSetWithSet = NewNSOrderedSetWithSet
 
 // Initializes a new ordered set with the contents of a set, optionally
 // copying the objects in the set.
@@ -564,11 +597,14 @@ func NewOrderedSetWithSet(set INSSet) NSOrderedSet {
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(set:copyItems:)
-func NewOrderedSetWithSetCopyItems(set INSSet, flag bool) NSOrderedSet {
+func NewNSOrderedSetWithSetCopyItems(set INSSet, flag bool) NSOrderedSet {
 	instance := getNSOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:copyItems:"), set, flag)
 	return NSOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSOrderedSetWithSetCopyItems instead.
+var NewOrderedSetWithSetCopyItems = NewNSOrderedSetWithSetCopyItems
 
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
@@ -773,7 +809,7 @@ func (o NSOrderedSet) ContainsObject(object objectivec.IObject) bool {
 func (o NSOrderedSet) EnumerateObjectsAtIndexesOptionsUsingBlock(s INSIndexSet, opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block2, _cleanup2 := NewIObjectUintBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](o.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
+	objc.Send[struct{}](o.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
 }
 
 // Executes a given block using each object in the ordered set.
@@ -794,7 +830,7 @@ func (o NSOrderedSet) EnumerateObjectsAtIndexesOptionsUsingBlock(s INSIndexSet, 
 func (o NSOrderedSet) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 	_block0, _cleanup0 := NewIObjectUintBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](o.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](o.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
 }
 
 // Executes a given block using each object in the set, using the specified
@@ -820,7 +856,7 @@ func (o NSOrderedSet) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 func (o NSOrderedSet) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block1, _cleanup1 := NewIObjectUintBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](o.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](o.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Returns the object at the specified index of the set.
@@ -1546,7 +1582,7 @@ func (o NSOrderedSet) DifferenceFromOrderedSetWithOptionsUsingEquivalenceTest(ot
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (o NSOrderedSet) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated set with members taken from the specified

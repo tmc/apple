@@ -205,6 +205,9 @@ func NewNSURLConnection() NSURLConnection {
 	return rv
 }
 
+// Deprecated: use NewNSURLConnection instead.
+var NewURLConnection = NewNSURLConnection
+
 // Causes the connection to begin loading data, if it has not already.
 //
 // # Discussion
@@ -219,7 +222,7 @@ func NewNSURLConnection() NSURLConnection {
 //
 // [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) Start() {
-	objc.Send[objc.ID](u.ID, objc.Sel("start"))
+	objc.Send[struct{}](u.ID, objc.Sel("start"))
 }
 
 // Cancels an asynchronous load of a request.
@@ -232,7 +235,7 @@ func (u NSURLConnection) Start() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/cancel()
 func (u NSURLConnection) Cancel() {
-	objc.Send[objc.ID](u.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](u.ID, objc.Sel("cancel"))
 }
 
 // Determines the run loop and mode that the connection uses to call methods
@@ -261,7 +264,7 @@ func (u NSURLConnection) Cancel() {
 //
 // [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](u.ID, objc.Sel("scheduleInRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
+	objc.Send[struct{}](u.ID, objc.Sel("scheduleInRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }
 
 // Determines the operation queue that is used to call methods on the
@@ -286,7 +289,7 @@ func (u NSURLConnection) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRu
 //
 // [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) SetDelegateQueue(queue INSOperationQueue) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDelegateQueue:"), queue)
+	objc.Send[struct{}](u.ID, objc.Sel("setDelegateQueue:"), queue)
 }
 
 // Causes the connection to stop calling delegate methods in the specified run
@@ -315,7 +318,7 @@ func (u NSURLConnection) SetDelegateQueue(queue INSOperationQueue) {
 //
 // [init(request:delegate:startImmediately:)]: https://developer.apple.com/documentation/Foundation/NSURLConnection/init(request:delegate:startImmediately:)
 func (u NSURLConnection) UnscheduleFromRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](u.ID, objc.Sel("unscheduleFromRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
+	objc.Send[struct{}](u.ID, objc.Sel("unscheduleFromRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }
 
 // Returns whether a request can be handled based on a preflight evaluation.

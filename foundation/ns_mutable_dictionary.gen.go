@@ -255,6 +255,9 @@ func NewNSMutableDictionary() NSMutableDictionary {
 	return rv
 }
 
+// Deprecated: use NewNSMutableDictionary instead.
+var NewMutableDictionary = NewNSMutableDictionary
+
 // Initializes a newly allocated mutable dictionary, allocating enough memory
 // to hold `numItems` entries.
 //
@@ -273,18 +276,24 @@ func NewNSMutableDictionary() NSMutableDictionary {
 // This method is a designated initializer of [NSMutableDictionary].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/init(capacity:)
-func NewMutableDictionaryWithCapacity(numItems uint) NSMutableDictionary {
+func NewNSMutableDictionaryWithCapacity(numItems uint) NSMutableDictionary {
 	instance := getNSMutableDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return NSMutableDictionaryFromID(rv)
 }
 
+// Deprecated: use NewNSMutableDictionaryWithCapacity instead.
+var NewMutableDictionaryWithCapacity = NewNSMutableDictionaryWithCapacity
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/init(coder:)
-func NewMutableDictionaryWithCoder(coder INSCoder) NSMutableDictionary {
+func NewNSMutableDictionaryWithCoder(coder INSCoder) NSMutableDictionary {
 	instance := getNSMutableDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSMutableDictionaryWithCoder instead.
+var NewMutableDictionaryWithCoder = NewNSMutableDictionaryWithCoder
 
 // Initializes a newly allocated dictionary using the keys and values found at
 // a given URL.
@@ -315,7 +324,7 @@ func NewMutableDictionaryWithCoder(coder INSCoder) NSMutableDictionary {
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(contentsOfURL:error:)
 //
 // [Property List Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/PropertyLists/Introduction/Introduction.html#//apple_ref/doc/uid/10000048i
-func NewMutableDictionaryWithContentsOfURLError(url INSURL) (NSMutableDictionary, error) {
+func NewNSMutableDictionaryWithContentsOfURLError(url INSURL) (NSMutableDictionary, error) {
 	var errorPtr objc.ID
 	instance := getNSMutableDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -329,6 +338,9 @@ func NewMutableDictionaryWithContentsOfURLError(url INSURL) (NSMutableDictionary
 	return NSMutableDictionaryFromID(rv), nil
 }
 
+// Deprecated: use NewNSMutableDictionaryWithContentsOfURLError instead.
+var NewMutableDictionaryWithContentsOfURLError = NewNSMutableDictionaryWithContentsOfURLError
+
 // Initializes a newly allocated dictionary by placing in it the keys and
 // values contained in another given dictionary.
 //
@@ -341,11 +353,14 @@ func NewMutableDictionaryWithContentsOfURLError(url INSURL) (NSMutableDictionary
 // receiver—containing the keys and values found in `otherDictionary`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(dictionary:)-9fw1u
-func NewMutableDictionaryWithDictionary(otherDictionary INSDictionary) NSMutableDictionary {
+func NewNSMutableDictionaryWithDictionary(otherDictionary INSDictionary) NSMutableDictionary {
 	instance := getNSMutableDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), otherDictionary)
 	return NSMutableDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSMutableDictionaryWithDictionary instead.
+var NewMutableDictionaryWithDictionary = NewNSMutableDictionaryWithDictionary
 
 // Initializes a newly allocated dictionary using the objects contained in
 // another given dictionary.
@@ -382,23 +397,32 @@ func NewMutableDictionaryWithDictionary(otherDictionary INSDictionary) NSMutable
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(dictionary:copyItems:)
 //
 // [copyWithZone:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/copyWithZone:
-func NewMutableDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag bool) NSMutableDictionary {
+func NewNSMutableDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag bool) NSMutableDictionary {
 	instance := getNSMutableDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:copyItems:"), otherDictionary, flag)
 	return NSMutableDictionaryFromID(rv)
 }
 
+// Deprecated: use NewNSMutableDictionaryWithDictionaryCopyItems instead.
+var NewMutableDictionaryWithDictionaryCopyItems = NewNSMutableDictionaryWithDictionaryCopyItems
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/init(OBEXHeadersData:)
-func NewMutableDictionaryWithOBEXHeadersData(inHeadersData INSData) NSMutableDictionary {
+func NewNSMutableDictionaryWithOBEXHeadersData(inHeadersData INSData) NSMutableDictionary {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableDictionaryClass().class), objc.Sel("dictionaryWithOBEXHeadersData:"), inHeadersData)
 	return NSMutableDictionaryFromID(rv)
 }
 
+// Deprecated: use NewNSMutableDictionaryWithOBEXHeadersData instead.
+var NewMutableDictionaryWithOBEXHeadersData = NewNSMutableDictionaryWithOBEXHeadersData
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/init(OBEXHeadersData:headersDataSize:)
-func NewMutableDictionaryWithOBEXHeadersDataHeadersDataSize(inHeadersData unsafe.Pointer, inDataSize uintptr) NSMutableDictionary {
+func NewNSMutableDictionaryWithOBEXHeadersDataHeadersDataSize(inHeadersData unsafe.Pointer, inDataSize uintptr) NSMutableDictionary {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableDictionaryClass().class), objc.Sel("dictionaryWithOBEXHeadersData:headersDataSize:"), inHeadersData, inDataSize)
 	return NSMutableDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSMutableDictionaryWithOBEXHeadersDataHeadersDataSize instead.
+var NewMutableDictionaryWithOBEXHeadersDataHeadersDataSize = NewNSMutableDictionaryWithOBEXHeadersDataHeadersDataSize
 
 // Creates a dictionary containing a given key and value.
 //
@@ -420,10 +444,13 @@ func NewMutableDictionaryWithOBEXHeadersDataHeadersDataSize(inHeadersData unsafe
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-func NewMutableDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) NSMutableDictionary {
+func NewNSMutableDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) NSMutableDictionary {
 	rv := objc.Send[objc.ID](objc.ID(getNSMutableDictionaryClass().class), objc.Sel("dictionaryWithObject:forKey:"), object, key)
 	return NSMutableDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSMutableDictionaryWithObjectForKey instead.
+var NewMutableDictionaryWithObjectForKey = NewNSMutableDictionaryWithObjectForKey
 
 // Initializes a newly allocated dictionary with entries constructed from the
 // specified set of values and keys.
@@ -444,11 +471,14 @@ func NewMutableDictionaryWithObjectForKey(object objectivec.IObject, key NSCopyi
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/initWithObjectsAndKeys:
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
-func NewMutableDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSMutableDictionary {
+func NewNSMutableDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSMutableDictionary {
 	instance := getNSMutableDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjectsAndKeys:"), firstObject)
 	return NSMutableDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSMutableDictionaryWithObjectsAndKeys instead.
+var NewMutableDictionaryWithObjectsAndKeys = NewNSMutableDictionaryWithObjectsAndKeys
 
 // Initializes a newly allocated dictionary with key-value pairs constructed
 // from the provided arrays of keys and objects.
@@ -466,11 +496,14 @@ func NewMutableDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSMu
 // if the objects and keys arrays do not have the same number of elements.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDictionary/init(objects:forKeys:)
-func NewMutableDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []objectivec.IObject) NSMutableDictionary {
+func NewNSMutableDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []objectivec.IObject) NSMutableDictionary {
 	instance := getNSMutableDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:forKeys:"), objectivec.IObjectSliceToNSArray(objects), objectivec.IObjectSliceToNSArray(keys))
 	return NSMutableDictionaryFromID(rv)
 }
+
+// Deprecated: use NewNSMutableDictionaryWithObjectsForKeys instead.
+var NewMutableDictionaryWithObjectsForKeys = NewNSMutableDictionaryWithObjectsForKeys
 
 // Initializes a newly allocated mutable dictionary, allocating enough memory
 // to hold `numItems` entries.
@@ -506,7 +539,7 @@ func (m NSMutableDictionary) InitWithCapacity(numItems uint) NSMutableDictionary
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/setObject(_:forKey:)
 func (m NSMutableDictionary) SetObjectForKey(anObject objectivec.IObject, aKey NSCopying) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:forKey:"), anObject, aKey)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:forKey:"), anObject, aKey)
 }
 
 // Adds to the receiving dictionary the entries from another dictionary.
@@ -528,7 +561,7 @@ func (m NSMutableDictionary) SetObjectForKey(anObject objectivec.IObject, aKey N
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
 func (m NSMutableDictionary) AddEntriesFromDictionary(otherDictionary INSDictionary) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addEntriesFromDictionary:"), otherDictionary)
+	objc.Send[struct{}](m.ID, objc.Sel("addEntriesFromDictionary:"), otherDictionary)
 }
 
 // Sets the contents of the receiving dictionary to entries in a given
@@ -544,7 +577,7 @@ func (m NSMutableDictionary) AddEntriesFromDictionary(otherDictionary INSDiction
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/setDictionary(_:)
 func (m NSMutableDictionary) SetDictionary(otherDictionary INSDictionary) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setDictionary:"), otherDictionary)
+	objc.Send[struct{}](m.ID, objc.Sel("setDictionary:"), otherDictionary)
 }
 
 // Removes a given key and its associated value from the dictionary.
@@ -561,7 +594,7 @@ func (m NSMutableDictionary) SetDictionary(otherDictionary INSDictionary) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/removeObject(forKey:)
 func (m NSMutableDictionary) RemoveObjectForKey(aKey objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectForKey:"), aKey)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectForKey:"), aKey)
 }
 
 // Empties the dictionary of its entries.
@@ -574,7 +607,7 @@ func (m NSMutableDictionary) RemoveObjectForKey(aKey objectivec.IObject) {
 //
 // [release]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/release
 func (m NSMutableDictionary) RemoveAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllObjects"))
 }
 
 // Removes from the dictionary entries specified by elements in a given array.
@@ -587,7 +620,7 @@ func (m NSMutableDictionary) RemoveAllObjects() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/removeObjects(forKeys:)
 func (m NSMutableDictionary) RemoveObjectsForKeys(keyArray []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsForKeys:"), objectivec.IObjectSliceToNSArray(keyArray))
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsForKeys:"), objectivec.IObjectSliceToNSArray(keyArray))
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/addApplicationParameterHeader(_:length:)
@@ -738,7 +771,7 @@ func (m NSMutableDictionary) GetHeaderBytes() INSMutableData {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/setObject:forKeyedSubscript:
 func (m NSMutableDictionary) SetObjectForKeyedSubscript(obj objectivec.IObject, key NSCopying) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, key)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, key)
 }
 
 // Creates a mutable dictionary which is optimized for dealing with a known

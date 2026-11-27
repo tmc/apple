@@ -127,9 +127,9 @@ type IFormatter interface {
 	// Topic: Validating Partial Strings
 
 	// Returns a Boolean value that indicates whether a partial string is valid.
-	IsPartialStringValidNewEditingStringErrorDescription(partialString string, newString *NSString, error_ *NSString) bool
+	IsPartialStringValidNewEditingStringErrorDescription(partialString string, newString *objc.ID, error_ *objc.ID) bool
 	// This method should be implemented in subclasses that want to validate user changes to a string in a field, where the user changes are not necessarily at the end of the string, and preserve the selection (or set a different one, such as selecting the erroneous part of the string the user has typed).
-	IsPartialStringValidProposedSelectedRangeOriginalStringOriginalSelectedRangeErrorDescription(partialStringPtr *NSString, proposedSelRangePtr NSRangePointer, origString string, origSelRange NSRange, error_ *NSString) bool
+	IsPartialStringValidProposedSelectedRangeOriginalStringOriginalSelectedRangeErrorDescription(partialStringPtr *objc.ID, proposedSelRangePtr NSRangePointer, origString string, origSelRange NSRange, error_ *objc.ID) bool
 
 	// Encodes the receiver using a given archiver.
 	EncodeWithCoder(coder INSCoder)
@@ -156,11 +156,14 @@ func NewFormatter() Formatter {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewFormatterWithCoder(coder INSCoder) Formatter {
+func NewNSFormatterWithCoder(coder INSCoder) Formatter {
 	instance := getFormatterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FormatterFromID(rv)
 }
+
+// Deprecated: use NewNSFormatterWithCoder instead.
+var NewFormatterWithCoder = NewNSFormatterWithCoder
 
 // The default implementation of this method raises an exception.
 //
@@ -290,7 +293,7 @@ func (f Formatter) EditingStringForObjectValue(obj objectivec.IObject) string {
 // just calls this one by default).
 //
 // See: https://developer.apple.com/documentation/Foundation/Formatter/isPartialStringValid(_:newEditingString:errorDescription:)
-func (f Formatter) IsPartialStringValidNewEditingStringErrorDescription(partialString string, newString *NSString, error_ *NSString) bool {
+func (f Formatter) IsPartialStringValidNewEditingStringErrorDescription(partialString string, newString *objc.ID, error_ *objc.ID) bool {
 	rv := objc.Send[bool](f.ID, objc.Sel("isPartialStringValid:newEditingString:errorDescription:"), objc.String(partialString), unsafe.Pointer(newString), unsafe.Pointer(error_))
 	return rv
 }
@@ -335,7 +338,7 @@ func (f Formatter) IsPartialStringValidNewEditingStringErrorDescription(partialS
 // control:didFailToValidatePartialString:errorDescription:.
 //
 // See: https://developer.apple.com/documentation/Foundation/Formatter/isPartialStringValid(_:proposedSelectedRange:originalString:originalSelectedRange:errorDescription:)
-func (f Formatter) IsPartialStringValidProposedSelectedRangeOriginalStringOriginalSelectedRangeErrorDescription(partialStringPtr *NSString, proposedSelRangePtr NSRangePointer, origString string, origSelRange NSRange, error_ *NSString) bool {
+func (f Formatter) IsPartialStringValidProposedSelectedRangeOriginalStringOriginalSelectedRangeErrorDescription(partialStringPtr *objc.ID, proposedSelRangePtr NSRangePointer, origString string, origSelRange NSRange, error_ *objc.ID) bool {
 	rv := objc.Send[bool](f.ID, objc.Sel("isPartialStringValid:proposedSelectedRange:originalString:originalSelectedRange:errorDescription:"), unsafe.Pointer(partialStringPtr), proposedSelRangePtr, objc.String(origString), origSelRange, unsafe.Pointer(error_))
 	return rv
 }
@@ -346,7 +349,7 @@ func (f Formatter) IsPartialStringValidProposedSelectedRangeOriginalStringOrigin
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (f Formatter) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

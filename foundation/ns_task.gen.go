@@ -104,8 +104,7 @@ func (nc NSTaskClass) Alloc() NSTask {
 //
 // # Termination Handler
 //
-//   - [NSTask.TerminationHandler]: A completion block the system invokes when the task completes.
-//   - [NSTask.SetTerminationHandler]
+//   - [NSTask.SetTerminationHandler]: A completion block the system invokes when the task completes.
 //
 // # Deprecated
 //
@@ -176,8 +175,7 @@ func NSTaskFromID(id objc.ID) NSTask {
 //
 // # Termination Handler
 //
-//   - [INSTask.TerminationHandler]: A completion block the system invokes when the task completes.
-//   - [INSTask.SetTerminationHandler]
+//   - [INSTask.SetTerminationHandler]: A completion block the system invokes when the task completes.
 //
 // # Deprecated
 //
@@ -254,7 +252,6 @@ type INSTask interface {
 	// Topic: Termination Handler
 
 	// A completion block the system invokes when the task completes.
-	TerminationHandler() TaskHandler
 	SetTerminationHandler(value TaskHandler)
 
 	// Topic: Deprecated
@@ -291,6 +288,9 @@ func NewNSTask() NSTask {
 	return rv
 }
 
+// Deprecated: use NewNSTask instead.
+var NewTask = NewNSTask
+
 // Runs the process with the current environment.
 //
 // See: https://developer.apple.com/documentation/Foundation/Process/run()
@@ -326,7 +326,7 @@ func (t NSTask) LaunchAndReturnError() (bool, error) {
 //
 // [didTerminateNotification]: https://developer.apple.com/documentation/Foundation/Process/didTerminateNotification
 func (t NSTask) Interrupt() {
-	objc.Send[objc.ID](t.ID, objc.Sel("interrupt"))
+	objc.Send[struct{}](t.ID, objc.Sel("interrupt"))
 }
 
 // Resumes execution of a suspended task.
@@ -383,7 +383,7 @@ func (t NSTask) Suspend() bool {
 //
 // [didTerminateNotification]: https://developer.apple.com/documentation/Foundation/Process/didTerminateNotification
 func (t NSTask) Terminate() {
-	objc.Send[objc.ID](t.ID, objc.Sel("terminate"))
+	objc.Send[struct{}](t.ID, objc.Sel("terminate"))
 }
 
 // Blocks the process until the receiver is finished.
@@ -400,7 +400,7 @@ func (t NSTask) Terminate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Process/waitUntilExit()
 func (t NSTask) WaitUntilExit() {
-	objc.Send[objc.ID](t.ID, objc.Sel("waitUntilExit"))
+	objc.Send[struct{}](t.ID, objc.Sel("waitUntilExit"))
 }
 
 // Creates and runs a task with a specified executable and arguments.
@@ -417,8 +417,9 @@ func (t NSTask) WaitUntilExit() {
 // An initialized [NSTask] object with the environment of the current process.
 //
 // See: https://developer.apple.com/documentation/Foundation/Process/run(_:arguments:terminationHandler:)
-func (_NSTaskClass NSTaskClass) LaunchedTaskWithExecutableURLArgumentsErrorTerminationHandler(url INSURL, arguments []string, error_ INSError, terminationHandler TaskHandler) NSTask {
-	_block3, _ := NewTaskBlock(terminationHandler)
+func (_NSTaskClass NSTaskClass) LaunchedTaskWithExecutableURLArgumentsErrorTerminationHandler(url INSURL, arguments []string, error_ *objc.ID, terminationHandler TaskHandler) NSTask {
+	_block3, _cleanup3 := NewTaskBlock(terminationHandler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](objc.ID(_NSTaskClass.class), objc.Sel("launchedTaskWithExecutableURL:arguments:error:terminationHandler:"), url, arguments, error_, _block3)
 	return NSTaskFromID(rv)
 }
@@ -632,11 +633,6 @@ func (t NSTask) SetStandardOutput(value objectivec.IObject) {
 // [NSTask.WaitUntilExit] returning.
 //
 // See: https://developer.apple.com/documentation/Foundation/Process/terminationHandler
-func (t NSTask) TerminationHandler() TaskHandler {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("terminationHandler"))
-	_ = rv
-	return nil
-}
 func (t NSTask) SetTerminationHandler(value TaskHandler) {
 	block, cleanup := NewTaskBlock(value)
 	defer cleanup()

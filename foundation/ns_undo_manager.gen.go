@@ -414,7 +414,7 @@ func NewUndoManager() UndoManager {
 //
 // [Selectors]: https://developer.apple.com/library/archive/documentation/Swift/Conceptual/BuildingCocoaApps/InteractingWithObjective-CAPIs.html#//apple_ref/doc/uid/TP40014216-CH4-ID59
 func (u UndoManager) RegisterUndoWithTargetSelectorObject(target objectivec.IObject, selector objc.SEL, object objectivec.IObject) {
-	objc.Send[objc.ID](u.ID, objc.Sel("registerUndoWithTarget:selector:object:"), target, selector, object)
+	objc.Send[struct{}](u.ID, objc.Sel("registerUndoWithTarget:selector:object:"), target, selector, object)
 }
 
 // Prepares the undo manager for invocation-based undo with the given target
@@ -453,7 +453,7 @@ func (u UndoManager) PrepareWithInvocationTarget(target objectivec.IObject) obje
 //
 // [NSUndoManagerCheckpoint]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerCheckpoint
 func (u UndoManager) Undo() {
-	objc.Send[objc.ID](u.ID, objc.Sel("undo"))
+	objc.Send[struct{}](u.ID, objc.Sel("undo"))
 }
 
 // Performs the undo operations in the last undo group (whether top-level or
@@ -475,7 +475,7 @@ func (u UndoManager) Undo() {
 // [NSUndoManagerDidUndoChange]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidUndoChange
 // [NSUndoManagerWillUndoChange]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillUndoChange
 func (u UndoManager) UndoNestedGroup() {
-	objc.Send[objc.ID](u.ID, objc.Sel("undoNestedGroup"))
+	objc.Send[struct{}](u.ID, objc.Sel("undoNestedGroup"))
 }
 
 // Performs the operations in the last group on the redo stack, if there are
@@ -498,7 +498,7 @@ func (u UndoManager) UndoNestedGroup() {
 // [NSUndoManagerWillRedoChange]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillRedoChange
 // [internalInconsistencyException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/internalInconsistencyException
 func (u UndoManager) Redo() {
-	objc.Send[objc.ID](u.ID, objc.Sel("redo"))
+	objc.Send[struct{}](u.ID, objc.Sel("redo"))
 }
 
 // Marks the beginning of an undo group.
@@ -520,7 +520,7 @@ func (u UndoManager) Redo() {
 // [NSUndoManagerCheckpoint]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerCheckpoint
 // [NSUndoManagerDidOpenUndoGroup]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidOpenUndoGroup
 func (u UndoManager) BeginUndoGrouping() {
-	objc.Send[objc.ID](u.ID, objc.Sel("beginUndoGrouping"))
+	objc.Send[struct{}](u.ID, objc.Sel("beginUndoGrouping"))
 }
 
 // Marks the end of an undo group.
@@ -542,7 +542,7 @@ func (u UndoManager) BeginUndoGrouping() {
 // [NSUndoManagerCheckpoint]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerCheckpoint
 // [NSUndoManagerDidCloseUndoGroup]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerDidCloseUndoGroup
 func (u UndoManager) EndUndoGrouping() {
-	objc.Send[objc.ID](u.ID, objc.Sel("endUndoGrouping"))
+	objc.Send[struct{}](u.ID, objc.Sel("endUndoGrouping"))
 }
 
 // Disables the recording of undo operations.
@@ -559,7 +559,7 @@ func (u UndoManager) EndUndoGrouping() {
 //
 // See: https://developer.apple.com/documentation/Foundation/UndoManager/disableUndoRegistration()
 func (u UndoManager) DisableUndoRegistration() {
-	objc.Send[objc.ID](u.ID, objc.Sel("disableUndoRegistration"))
+	objc.Send[struct{}](u.ID, objc.Sel("disableUndoRegistration"))
 }
 
 // Enables the recording of undo operations.
@@ -575,14 +575,14 @@ func (u UndoManager) DisableUndoRegistration() {
 //
 // See: https://developer.apple.com/documentation/Foundation/UndoManager/enableUndoRegistration()
 func (u UndoManager) EnableUndoRegistration() {
-	objc.Send[objc.ID](u.ID, objc.Sel("enableUndoRegistration"))
+	objc.Send[struct{}](u.ID, objc.Sel("enableUndoRegistration"))
 }
 
 // Clears the undo and redo stacks and reenables the manager.
 //
 // See: https://developer.apple.com/documentation/Foundation/UndoManager/removeAllActions()
 func (u UndoManager) RemoveAllActions() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllActions"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllActions"))
 }
 
 // Clears the undo and redo stacks of all operations involving the specified
@@ -596,7 +596,7 @@ func (u UndoManager) RemoveAllActions() {
 //
 // See: https://developer.apple.com/documentation/Foundation/UndoManager/removeAllActions(withTarget:)
 func (u UndoManager) RemoveAllActionsWithTarget(target objectivec.IObject) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllActionsWithTarget:"), target)
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllActionsWithTarget:"), target)
 }
 
 // Sets the name of the action associated with the Undo or Redo command.
@@ -610,7 +610,7 @@ func (u UndoManager) RemoveAllActionsWithTarget(target objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/UndoManager/setActionName(_:)-8lzip
 func (u UndoManager) SetActionName(actionName string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setActionName:"), objc.String(actionName))
+	objc.Send[struct{}](u.ID, objc.Sel("setActionName:"), objc.String(actionName))
 }
 
 // Returns the localized title of the Undo menu command for the identified
@@ -676,7 +676,7 @@ func (u UndoManager) RedoMenuTitleForUndoActionName(actionName string) string {
 //
 // See: https://developer.apple.com/documentation/Foundation/UndoManager/setActionUserInfoValue(_:forKey:)
 func (u UndoManager) SetActionUserInfoValueForKey(info objectivec.IObject, key NSUndoManagerUserInfoKey) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setActionUserInfoValue:forKey:"), info, objc.String(string(key)))
+	objc.Send[struct{}](u.ID, objc.Sel("setActionUserInfoValue:forKey:"), info, objc.String(string(key)))
 }
 
 // Retrieves the undo action’s user info value for the given key.
@@ -748,7 +748,7 @@ func (u UndoManager) RedoActionUserInfoValueForKey(key NSUndoManagerUserInfoKey)
 //
 // [NSUndoManagerWillCloseUndoGroup]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSUndoManagerWillCloseUndoGroup
 func (u UndoManager) SetActionIsDiscardable(discardable bool) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setActionIsDiscardable:"), discardable)
+	objc.Send[struct{}](u.ID, objc.Sel("setActionIsDiscardable:"), discardable)
 }
 
 // Records a single undo operation for a given target so that when the manager
@@ -762,8 +762,9 @@ func (u UndoManager) SetActionIsDiscardable(discardable bool) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUndoManager/registerUndoWithTarget:handler:
 func (u UndoManager) RegisterUndoWithTargetHandler(target objectivec.IObject, undoHandler ObjectHandler) {
-	_block1, _ := NewObjectBlock(undoHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("registerUndoWithTarget:handler:"), target, _block1)
+	_block1, _cleanup1 := NewObjectBlock(undoHandler)
+	defer _cleanup1()
+	objc.Send[struct{}](u.ID, objc.Sel("registerUndoWithTarget:handler:"), target, _block1)
 }
 
 // A Boolean value that indicates whether the manager has any actions to undo.

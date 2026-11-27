@@ -105,11 +105,14 @@ func NewUnitDispersion() UnitDispersion {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
+func NewNSUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
 	instance := getUnitDispersionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitDispersionFromID(rv)
 }
+
+// Deprecated: use NewNSUnitDispersionWithCoder instead.
+var NewUnitDispersionWithCoder = NewNSUnitDispersionWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -120,11 +123,14 @@ func NewUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitDispersionWithSymbol(symbol string) UnitDispersion {
+func NewNSUnitDispersionWithSymbol(symbol string) UnitDispersion {
 	instance := getUnitDispersionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitDispersionFromID(rv)
 }
+
+// Deprecated: use NewNSUnitDispersionWithSymbol instead.
+var NewUnitDispersionWithSymbol = NewNSUnitDispersionWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -143,11 +149,14 @@ func NewUnitDispersionWithSymbol(symbol string) UnitDispersion {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitDispersionWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDispersion {
+func NewNSUnitDispersionWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDispersion {
 	instance := getUnitDispersionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitDispersionFromID(rv)
 }
+
+// Deprecated: use NewNSUnitDispersionWithSymbolConverter instead.
+var NewUnitDispersionWithSymbolConverter = NewNSUnitDispersionWithSymbolConverter
 
 // The parts per million unit.
 //

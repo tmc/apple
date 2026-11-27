@@ -153,6 +153,9 @@ func NewNSClassDescription() NSClassDescription {
 	return rv
 }
 
+// Deprecated: use NewNSClassDescription instead.
+var NewClassDescription = NewNSClassDescription
+
 // Returns the class description for a given class.
 //
 // aClass: The class for which to return a class description. See note below for
@@ -177,10 +180,13 @@ func NewNSClassDescription() NSClassDescription {
 // See: https://developer.apple.com/documentation/Foundation/NSClassDescription/init(for:)
 //
 // [classDescription]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/classDescription
-func NewClassDescriptionForClass(aClass objectivec.Class) NSClassDescription {
+func NewNSClassDescriptionForClass(aClass objc.Class) NSClassDescription {
 	rv := objc.Send[objc.ID](objc.ID(getNSClassDescriptionClass().class), objc.Sel("classDescriptionForClass:"), aClass)
 	return NSClassDescriptionFromID(rv)
 }
+
+// Deprecated: use NewNSClassDescriptionForClass instead.
+var NewClassDescriptionForClass = NewNSClassDescriptionForClass
 
 // Overridden by subclasses to return the name of the inverse relationship
 // from a relationship specified by a given key.
@@ -223,7 +229,7 @@ func (c NSClassDescription) InverseForRelationshipKey(relationshipKey objectivec
 //
 // See: https://developer.apple.com/documentation/Foundation/NSClassDescription/invalidateClassDescriptionCache()
 func (_NSClassDescriptionClass NSClassDescriptionClass) InvalidateClassDescriptionCache() {
-	objc.Send[objc.ID](objc.ID(_NSClassDescriptionClass.class), objc.Sel("invalidateClassDescriptionCache"))
+	objc.Send[struct{}](objc.ID(_NSClassDescriptionClass.class), objc.Sel("invalidateClassDescriptionCache"))
 }
 
 // Registers an [NSClassDescription] object for a given class in the
@@ -238,8 +244,8 @@ func (_NSClassDescriptionClass NSClassDescriptionClass) InvalidateClassDescripti
 // You should rarely need to directly invoke this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSClassDescription/register(_:for:)
-func (_NSClassDescriptionClass NSClassDescriptionClass) RegisterClassDescriptionForClass(description INSClassDescription, aClass objectivec.Class) {
-	objc.Send[objc.ID](objc.ID(_NSClassDescriptionClass.class), objc.Sel("registerClassDescription:forClass:"), description, aClass)
+func (_NSClassDescriptionClass NSClassDescriptionClass) RegisterClassDescriptionForClass(description INSClassDescription, aClass objc.Class) {
+	objc.Send[struct{}](objc.ID(_NSClassDescriptionClass.class), objc.Sel("registerClassDescription:forClass:"), description, aClass)
 }
 
 // Overridden by subclasses to return the names of attributes of instances of

@@ -572,12 +572,18 @@ func NewNSURL() NSURL {
 	return rv
 }
 
+// Deprecated: use NewNSURL instead.
+var NewURL = NewNSURL
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(absoluteURLWithDataRepresentation:relativeTo:)
-func NewURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+func NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initAbsoluteURLWithDataRepresentation:relativeToURL:"), data, baseURL)
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL instead.
+var NewURLAbsoluteURLWithDataRepresentationRelativeToURL = NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL
 
 // Returns a new URL made by resolving the alias file at `url`.
 //
@@ -606,7 +612,7 @@ func NewURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL 
 // optional error argument is populated.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(resolvingAliasFileAt:options:)
-func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookmarkResolutionOptions) (NSURL, error) {
+func NewNSURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookmarkResolutionOptions) (NSURL, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNSURLClass().class), objc.Sel("URLByResolvingAliasFileAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -618,6 +624,9 @@ func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookma
 	}
 	return NSURLFromID(rv), nil
 }
+
+// Deprecated: use NewNSURLByResolvingAliasFileAtURLOptionsError instead.
+var NewURLByResolvingAliasFileAtURLOptionsError = NewNSURLByResolvingAliasFileAtURLOptionsError
 
 // Initializes a newly created NSURL that points to a location specified by
 // resolving bookmark data.
@@ -637,7 +646,7 @@ func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookma
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(resolvingBookmarkData:options:relativeTo:bookmarkDataIsStale:)
-func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData INSData, options NSURLBookmarkResolutionOptions, relativeURL INSURL, isStale *bool) (NSURL, error) {
+func NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData INSData, options NSURLBookmarkResolutionOptions, relativeURL INSURL, isStale *bool) (NSURL, error) {
 	var errorPtr objc.ID
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:"), bookmarkData, options, relativeURL, isStale, unsafe.Pointer(&errorPtr))
@@ -650,6 +659,9 @@ func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(b
 	}
 	return NSURLFromID(rv), nil
 }
+
+// Deprecated: use NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError instead.
+var NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError = NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError
 
 // Initializes a URL object with a C string representing a local file system
 // path.
@@ -673,11 +685,14 @@ func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(b
 // Fonts.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)
-func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+func NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithFileSystemRepresentation:isDirectory:relativeToURL:"), unsafe.Pointer(unsafe.StringData(path+"\x00")), isDir, baseURL)
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL instead.
+var NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL = NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL
 
 // Initializes a newly created NSURL referencing the local file or directory
 // at `path`.
@@ -712,11 +727,14 @@ func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path stri
 //
 // [NSURLFileScheme]: https://developer.apple.com/documentation/Foundation/NSURLFileScheme
 // [init(scheme:host:path:)]: https://developer.apple.com/documentation/Foundation/NSURL/init(scheme:host:path:)
-func NewURLFileURLWithPath(path string) NSURL {
+func NewNSURLFileURLWithPath(path string) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:"), objc.String(path))
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLFileURLWithPath instead.
+var NewURLFileURLWithPath = NewNSURLFileURLWithPath
 
 // Initializes a newly created NSURL referencing the local file or directory
 // at `path`.
@@ -744,25 +762,34 @@ func NewURLFileURLWithPath(path string) NSURL {
 //
 // [NSURLFileScheme]: https://developer.apple.com/documentation/Foundation/NSURLFileScheme
 // [init(scheme:host:path:)]: https://developer.apple.com/documentation/Foundation/NSURL/init(scheme:host:path:)
-func NewURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
+func NewNSURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:isDirectory:"), objc.String(path), isDir)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: use NewNSURLFileURLWithPathIsDirectory instead.
+var NewURLFileURLWithPathIsDirectory = NewNSURLFileURLWithPathIsDirectory
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:isDirectory:relativeTo:)
-func NewURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+func NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:isDirectory:relativeToURL:"), objc.String(path), isDir, baseURL)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: use NewNSURLFileURLWithPathIsDirectoryRelativeToURL instead.
+var NewURLFileURLWithPathIsDirectoryRelativeToURL = NewNSURLFileURLWithPathIsDirectoryRelativeToURL
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:relativeTo:)
-func NewURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
+func NewNSURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initFileURLWithPath:relativeToURL:"), objc.String(path), baseURL)
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLFileURLWithPathRelativeToURL instead.
+var NewURLFileURLWithPathRelativeToURL = NewNSURLFileURLWithPathRelativeToURL
 
 // Reads an NSURL object off of the specified pasteboard.
 //
@@ -774,31 +801,43 @@ func NewURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
 // [NSURLPboardType] data.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fromPasteboard:)
-func NewURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
+func NewNSURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
 	rv := objc.Send[objc.ID](objc.ID(getNSURLClass().class), objc.Sel("URLFromPasteboard:"), pasteBoard)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: use NewNSURLFromPasteboard instead.
+var NewURLFromPasteboard = NewNSURLFromPasteboard
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(coder:)
-func NewURLWithCoder(coder INSCoder) NSURL {
+func NewNSURLWithCoder(coder INSCoder) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: use NewNSURLWithCoder instead.
+var NewURLWithCoder = NewNSURLWithCoder
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(dataRepresentation:relativeTo:)
-func NewURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+func NewNSURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDataRepresentation:relativeToURL:"), data, baseURL)
 	return NSURLFromID(rv)
 }
 
+// Deprecated: use NewNSURLWithDataRepresentationRelativeToURL instead.
+var NewURLWithDataRepresentationRelativeToURL = NewNSURLWithDataRepresentationRelativeToURL
+
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(pasteboardPropertyList:ofType:)
-func NewURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
+func NewNSURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPasteboardPropertyList:ofType:"), propertyList, type_)
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLWithPasteboardPropertyListOfType instead.
+var NewURLWithPasteboardPropertyListOfType = NewNSURLWithPasteboardPropertyListOfType
 
 // Initializes an NSURL object with a provided URL string.
 //
@@ -825,11 +864,14 @@ func NewURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, typ
 // are interpreted using UTF-8 encoding.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(string:)
-func NewURLWithString(URLString string) NSURL {
+func NewNSURLWithString(URLString string) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(URLString))
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLWithString instead.
+var NewURLWithString = NewNSURLWithString
 
 // Creates an instance from the provided string, optionally IDNA- and
 // percent-encoding any invalid characters.
@@ -846,11 +888,14 @@ func NewURLWithString(URLString string) NSURL {
 // encoding, the initializer returns `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(string:encodingInvalidCharacters:)
-func NewURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURL {
+func NewNSURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:encodingInvalidCharacters:"), objc.String(URLString), encodingInvalidCharacters)
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLWithStringEncodingInvalidCharacters instead.
+var NewURLWithStringEncodingInvalidCharacters = NewNSURLWithStringEncodingInvalidCharacters
 
 // Initializes an NSURL object with a base URL and a relative string.
 //
@@ -888,11 +933,14 @@ func NewURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalid
 // NSURL.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(string:relativeTo:)
-func NewURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
+func NewNSURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:relativeToURL:"), objc.String(URLString), baseURL)
 	return NSURLFromID(rv)
 }
+
+// Deprecated: use NewNSURLWithStringRelativeToURL instead.
+var NewURLWithStringRelativeToURL = NewNSURLWithStringRelativeToURL
 
 // Initializes an NSURL object with a provided URL string.
 //
@@ -1326,7 +1374,7 @@ func (u NSURL) SetResourceValuesError(keyedValues INSDictionary) (bool, error) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/removeAllCachedResourceValues()
 func (u NSURL) RemoveAllCachedResourceValues() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllCachedResourceValues"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllCachedResourceValues"))
 }
 
 // Removes the cached resource value identified by a given key from the URL
@@ -1345,7 +1393,7 @@ func (u NSURL) RemoveAllCachedResourceValues() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/removeCachedResourceValue(forKey:)
 func (u NSURL) RemoveCachedResourceValueForKey(key NSURLResourceKey) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCachedResourceValueForKey:"), objc.String(string(key)))
+	objc.Send[struct{}](u.ID, objc.Sel("removeCachedResourceValueForKey:"), objc.String(string(key)))
 }
 
 // Sets a temporary resource value on the URL object.
@@ -1373,7 +1421,7 @@ func (u NSURL) RemoveCachedResourceValueForKey(key NSURLResourceKey) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/setTemporaryResourceValue(_:forKey:)
 func (u NSURL) SetTemporaryResourceValueForKey(value objectivec.IObject, key NSURLResourceKey) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setTemporaryResourceValue:forKey:"), value, objc.String(string(key)))
+	objc.Send[struct{}](u.ID, objc.Sel("setTemporaryResourceValue:forKey:"), value, objc.String(string(key)))
 }
 
 // Returns a new file reference URL that points to the same resource as the
@@ -1694,7 +1742,7 @@ func (u NSURL) StartAccessingSecurityScopedResource() bool {
 //
 // [CFURLStopAccessingSecurityScopedResource(_:)]: https://developer.apple.com/documentation/CoreFoundation/CFURLStopAccessingSecurityScopedResource(_:)
 func (u NSURL) StopAccessingSecurityScopedResource() {
-	objc.Send[objc.ID](u.ID, objc.Sel("stopAccessingSecurityScopedResource"))
+	objc.Send[struct{}](u.ID, objc.Sel("stopAccessingSecurityScopedResource"))
 }
 
 // Returns whether the promised item can be reached.
@@ -1810,7 +1858,7 @@ func (u NSURL) PromisedItemResourceValuesForKeysError(keys []string) (INSDiction
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/write(to:)
 func (u NSURL) WriteToPasteboard(pasteBoard objectivec.IObject) {
-	objc.Send[objc.ID](u.ID, objc.Sel("writeToPasteboard:"), pasteBoard)
+	objc.Send[struct{}](u.ID, objc.Sel("writeToPasteboard:"), pasteBoard)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(pasteboardPropertyList:ofType:)
@@ -1825,7 +1873,7 @@ func (u NSURL) InitWithPasteboardPropertyListOfType(propertyList objectivec.IObj
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u NSURL) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(coder:)
@@ -1866,7 +1914,8 @@ func (u NSURL) ItemProviderVisibilityForRepresentationWithTypeIdentifier(typeIde
 //
 // See: https://developer.apple.com/documentation/Foundation/NSItemProviderWriting/loadData(withTypeIdentifier:forItemProviderCompletionHandler:)
 func (u NSURL) LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier string, completionHandler DataErrorHandler) INSProgress {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("loadDataWithTypeIdentifier:forItemProviderCompletionHandler:"), objc.String(typeIdentifier), _block1)
 	return NSProgressFromID(rv)
 }

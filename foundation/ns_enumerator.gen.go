@@ -126,6 +126,9 @@ func NewNSEnumerator() NSEnumerator {
 	return rv
 }
 
+// Deprecated: use NewNSEnumerator instead.
+var NewEnumerator = NewNSEnumerator
+
 // Returns the next object from the collection being enumerated.
 //
 // # Return Value

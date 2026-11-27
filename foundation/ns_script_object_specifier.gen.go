@@ -290,12 +290,18 @@ func NewNSScriptObjectSpecifier() NSScriptObjectSpecifier {
 	return rv
 }
 
+// Deprecated: use NewNSScriptObjectSpecifier instead.
+var NewScriptObjectSpecifier = NewNSScriptObjectSpecifier
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
-func NewScriptObjectSpecifierWithCoder(inCoder INSCoder) NSScriptObjectSpecifier {
+func NewNSScriptObjectSpecifierWithCoder(inCoder INSCoder) NSScriptObjectSpecifier {
 	instance := getNSScriptObjectSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSScriptObjectSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSScriptObjectSpecifierWithCoder instead.
+var NewScriptObjectSpecifierWithCoder = NewNSScriptObjectSpecifierWithCoder
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -314,11 +320,14 @@ func NewScriptObjectSpecifierWithCoder(inCoder INSCoder) NSScriptObjectSpecifier
 // This is the designated initializer for [NSScriptObjectSpecifier].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerClassDescription:containerSpecifier:key:)
-func NewScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSScriptObjectSpecifier {
+func NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSScriptObjectSpecifier {
 	instance := getNSScriptObjectSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerClassDescription:containerSpecifier:key:"), classDesc, container, objc.String(property))
 	return NSScriptObjectSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
+var NewScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -333,11 +342,14 @@ func NewScriptObjectSpecifierWithContainerClassDescriptionContainerSpecifierKey(
 // The class description of the container is set automatically.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(containerSpecifier:key:)
-func NewScriptObjectSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSScriptObjectSpecifier {
+func NewNSScriptObjectSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSScriptObjectSpecifier {
 	instance := getNSScriptObjectSpecifierClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContainerSpecifier:key:"), container, objc.String(property))
 	return NSScriptObjectSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSScriptObjectSpecifierWithContainerSpecifierKey instead.
+var NewScriptObjectSpecifierWithContainerSpecifierKey = NewNSScriptObjectSpecifierWithContainerSpecifierKey
 
 // Returns a new object specifier for an Apple event descriptor.
 //
@@ -355,10 +367,13 @@ func NewScriptObjectSpecifierWithContainerSpecifierKey(container INSScriptObject
 // `[NSScriptCommand currentCommand]`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(descriptor:)
-func NewScriptObjectSpecifierWithDescriptor(descriptor INSAppleEventDescriptor) NSScriptObjectSpecifier {
+func NewNSScriptObjectSpecifierWithDescriptor(descriptor INSAppleEventDescriptor) NSScriptObjectSpecifier {
 	rv := objc.Send[objc.ID](objc.ID(getNSScriptObjectSpecifierClass().class), objc.Sel("objectSpecifierWithDescriptor:"), descriptor)
 	return NSScriptObjectSpecifierFromID(rv)
 }
+
+// Deprecated: use NewNSScriptObjectSpecifierWithDescriptor instead.
+var NewScriptObjectSpecifierWithDescriptor = NewNSScriptObjectSpecifierWithDescriptor
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -463,7 +478,7 @@ func (s NSScriptObjectSpecifier) InitWithCoder(inCoder INSCoder) NSScriptObjectS
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSScriptObjectSpecifier) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the actual object represented by the nested series of object

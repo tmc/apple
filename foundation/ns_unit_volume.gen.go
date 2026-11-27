@@ -107,11 +107,14 @@ func NewUnitVolume() UnitVolume {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitVolumeWithCoder(coder INSCoder) UnitVolume {
+func NewNSUnitVolumeWithCoder(coder INSCoder) UnitVolume {
 	instance := getUnitVolumeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitVolumeFromID(rv)
 }
+
+// Deprecated: use NewNSUnitVolumeWithCoder instead.
+var NewUnitVolumeWithCoder = NewNSUnitVolumeWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -122,11 +125,14 @@ func NewUnitVolumeWithCoder(coder INSCoder) UnitVolume {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitVolumeWithSymbol(symbol string) UnitVolume {
+func NewNSUnitVolumeWithSymbol(symbol string) UnitVolume {
 	instance := getUnitVolumeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitVolumeFromID(rv)
 }
+
+// Deprecated: use NewNSUnitVolumeWithSymbol instead.
+var NewUnitVolumeWithSymbol = NewNSUnitVolumeWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -145,11 +151,14 @@ func NewUnitVolumeWithSymbol(symbol string) UnitVolume {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitVolumeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitVolume {
+func NewNSUnitVolumeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitVolume {
 	instance := getUnitVolumeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitVolumeFromID(rv)
 }
+
+// Deprecated: use NewNSUnitVolumeWithSymbolConverter instead.
+var NewUnitVolumeWithSymbolConverter = NewNSUnitVolumeWithSymbolConverter
 
 // The megaliters unit of volume.
 //

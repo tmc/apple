@@ -25,5 +25,5 @@ import (
 //
 // [Network Extension]: https://developer.apple.com/documentation/NetworkExtension
 func (m NSMutableURLRequest) BindToHotspotHelperCommand(command *uintptr) {
-	objc.Send[objc.ID](m.ID, objc.Sel("bindToHotspotHelperCommand:"), command)
+	objc.Send[struct{}](m.ID, objc.Sel("bindToHotspotHelperCommand:"), command)
 }

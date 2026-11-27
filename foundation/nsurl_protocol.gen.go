@@ -215,11 +215,14 @@ func NewURLProtocol() URLProtocol {
 // This is the designated initializer for [NSURLProtocol].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/init(request:cachedResponse:client:)
-func NewURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
+func NewNSURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
 	instance := getURLProtocolClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithRequest:cachedResponse:client:"), request, cachedResponse, client)
 	return URLProtocolFromID(rv)
 }
+
+// Deprecated: use NewNSURLProtocolWithRequestCachedResponseClient instead.
+var NewURLProtocolWithRequestCachedResponseClient = NewNSURLProtocolWithRequestCachedResponseClient
 
 // Creates a URL protocol instance to handle the task.
 //
@@ -246,11 +249,14 @@ func NewURLProtocolWithRequestCachedResponseClient(request INSURLRequest, cached
 // [NSURLProtocol.InitWithRequestCachedResponseClient].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/init(task:cachedResponse:client:)
-func NewURLProtocolWithTaskCachedResponseClient(task INSURLSessionTask, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
+func NewNSURLProtocolWithTaskCachedResponseClient(task INSURLSessionTask, cachedResponse INSCachedURLResponse, client NSURLProtocolClient) URLProtocol {
 	instance := getURLProtocolClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTask:cachedResponse:client:"), task, cachedResponse, client)
 	return URLProtocolFromID(rv)
 }
+
+// Deprecated: use NewNSURLProtocolWithTaskCachedResponseClient instead.
+var NewURLProtocolWithTaskCachedResponseClient = NewNSURLProtocolWithTaskCachedResponseClient
 
 // Creates a URL protocol instance to handle the request.
 //
@@ -323,7 +329,7 @@ func (u URLProtocol) InitWithTaskCachedResponseClient(task INSURLSessionTask, ca
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/startLoading()
 func (u URLProtocol) StartLoading() {
-	objc.Send[objc.ID](u.ID, objc.Sel("startLoading"))
+	objc.Send[struct{}](u.ID, objc.Sel("startLoading"))
 }
 
 // Stops protocol-specific loading of the request.
@@ -340,7 +346,7 @@ func (u URLProtocol) StartLoading() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/stopLoading()
 func (u URLProtocol) StopLoading() {
-	objc.Send[objc.ID](u.ID, objc.Sel("stopLoading"))
+	objc.Send[struct{}](u.ID, objc.Sel("stopLoading"))
 }
 
 // Attempts to register a subclass of [NSURLProtocol], making it visible to
@@ -368,7 +374,7 @@ func (u URLProtocol) StopLoading() {
 // [NSURLProtocolClass.CanonicalRequestForRequest].
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/registerClass(_:)
-func (_URLProtocolClass URLProtocolClass) RegisterClass(protocolClass objectivec.Class) bool {
+func (_URLProtocolClass URLProtocolClass) RegisterClass(protocolClass objc.Class) bool {
 	rv := objc.Send[bool](objc.ID(_URLProtocolClass.class), objc.Sel("registerClass:"), protocolClass)
 	return rv
 }
@@ -383,8 +389,8 @@ func (_URLProtocolClass URLProtocolClass) RegisterClass(protocolClass objectivec
 // URL loading system.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLProtocol/unregisterClass(_:)
-func (_URLProtocolClass URLProtocolClass) UnregisterClass(protocolClass objectivec.Class) {
-	objc.Send[objc.ID](objc.ID(_URLProtocolClass.class), objc.Sel("unregisterClass:"), protocolClass)
+func (_URLProtocolClass URLProtocolClass) UnregisterClass(protocolClass objc.Class) {
+	objc.Send[struct{}](objc.ID(_URLProtocolClass.class), objc.Sel("unregisterClass:"), protocolClass)
 }
 
 // Determines whether the protocol subclass can handle the specified request.
@@ -469,7 +475,7 @@ func (_URLProtocolClass URLProtocolClass) PropertyForKeyInRequest(key string, re
 //
 // [URLRequest]: https://developer.apple.com/documentation/Foundation/URLRequest
 func (_URLProtocolClass URLProtocolClass) SetPropertyForKeyInRequest(value objectivec.IObject, key string, request INSMutableURLRequest) {
-	objc.Send[objc.ID](objc.ID(_URLProtocolClass.class), objc.Sel("setProperty:forKey:inRequest:"), value, objc.String(key), request)
+	objc.Send[struct{}](objc.ID(_URLProtocolClass.class), objc.Sel("setProperty:forKey:inRequest:"), value, objc.String(key), request)
 }
 
 // Removes the property associated with the specified key in the specified
@@ -489,7 +495,7 @@ func (_URLProtocolClass URLProtocolClass) SetPropertyForKeyInRequest(value objec
 //
 // [URLRequest]: https://developer.apple.com/documentation/Foundation/URLRequest
 func (_URLProtocolClass URLProtocolClass) RemovePropertyForKeyInRequest(key string, request INSMutableURLRequest) {
-	objc.Send[objc.ID](objc.ID(_URLProtocolClass.class), objc.Sel("removePropertyForKey:inRequest:"), objc.String(key), request)
+	objc.Send[struct{}](objc.ID(_URLProtocolClass.class), objc.Sel("removePropertyForKey:inRequest:"), objc.String(key), request)
 }
 
 // Returns a canonical version of the specified request.

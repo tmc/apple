@@ -106,11 +106,14 @@ func NewUnitFrequency() UnitFrequency {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
+func NewNSUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
 	instance := getUnitFrequencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitFrequencyFromID(rv)
 }
+
+// Deprecated: use NewNSUnitFrequencyWithCoder instead.
+var NewUnitFrequencyWithCoder = NewNSUnitFrequencyWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -121,11 +124,14 @@ func NewUnitFrequencyWithCoder(coder INSCoder) UnitFrequency {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitFrequencyWithSymbol(symbol string) UnitFrequency {
+func NewNSUnitFrequencyWithSymbol(symbol string) UnitFrequency {
 	instance := getUnitFrequencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitFrequencyFromID(rv)
 }
+
+// Deprecated: use NewNSUnitFrequencyWithSymbol instead.
+var NewUnitFrequencyWithSymbol = NewNSUnitFrequencyWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -144,11 +150,14 @@ func NewUnitFrequencyWithSymbol(symbol string) UnitFrequency {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitFrequencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFrequency {
+func NewNSUnitFrequencyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitFrequency {
 	instance := getUnitFrequencyClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitFrequencyFromID(rv)
 }
+
+// Deprecated: use NewNSUnitFrequencyWithSymbolConverter instead.
+var NewUnitFrequencyWithSymbolConverter = NewNSUnitFrequencyWithSymbolConverter
 
 // The terahertz unit of frequency.
 //

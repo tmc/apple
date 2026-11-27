@@ -160,11 +160,14 @@ func NewUnitConverterLinear() UnitConverterLinear {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitConverterLinearWithCoder(coder INSCoder) UnitConverterLinear {
+func NewNSUnitConverterLinearWithCoder(coder INSCoder) UnitConverterLinear {
 	instance := getUnitConverterLinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitConverterLinearFromID(rv)
 }
+
+// Deprecated: use NewNSUnitConverterLinearWithCoder instead.
+var NewUnitConverterLinearWithCoder = NewNSUnitConverterLinearWithCoder
 
 // Initializes the unit converter with the coefficient you specify.
 //
@@ -181,11 +184,14 @@ func NewUnitConverterLinearWithCoder(coder INSCoder) UnitConverterLinear {
 // `constant` parameter.
 //
 // See: https://developer.apple.com/documentation/Foundation/UnitConverterLinear/init(coefficient:)
-func NewUnitConverterLinearWithCoefficient(coefficient float64) UnitConverterLinear {
+func NewNSUnitConverterLinearWithCoefficient(coefficient float64) UnitConverterLinear {
 	instance := getUnitConverterLinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoefficient:"), coefficient)
 	return UnitConverterLinearFromID(rv)
 }
+
+// Deprecated: use NewNSUnitConverterLinearWithCoefficient instead.
+var NewUnitConverterLinearWithCoefficient = NewNSUnitConverterLinearWithCoefficient
 
 // Creates a unit converter with the coefficient and constant you specify.
 //
@@ -194,11 +200,14 @@ func NewUnitConverterLinearWithCoefficient(coefficient float64) UnitConverterLin
 // constant: The constant used in the linear unit conversion calculation.
 //
 // See: https://developer.apple.com/documentation/Foundation/UnitConverterLinear/init(coefficient:constant:)
-func NewUnitConverterLinearWithCoefficientConstant(coefficient float64, constant float64) UnitConverterLinear {
+func NewNSUnitConverterLinearWithCoefficientConstant(coefficient float64, constant float64) UnitConverterLinear {
 	instance := getUnitConverterLinearClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoefficient:constant:"), coefficient, constant)
 	return UnitConverterLinearFromID(rv)
 }
+
+// Deprecated: use NewNSUnitConverterLinearWithCoefficientConstant instead.
+var NewUnitConverterLinearWithCoefficientConstant = NewNSUnitConverterLinearWithCoefficientConstant
 
 // Initializes the unit converter with the coefficient you specify.
 //

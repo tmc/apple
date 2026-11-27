@@ -123,7 +123,6 @@ func (nc NSNumberClass) Alloc() NSNumber {
 //
 //   - [NSNumber.BoolValue]: The number object’s value expressed as a Boolean value.
 //   - [NSNumber.CharValue]: The number object’s value expressed as a `char`.
-//   - [NSNumber.DecimalValue]: The number object’s value expressed as an [Decimal](<https://developer.apple.com/documentation/Foundation/Decimal>) structure.
 //   - [NSNumber.DoubleValue]: The number object’s value expressed as a `double`, converted as necessary.
 //   - [NSNumber.FloatValue]: The number object’s value expressed as a `float`, converted as necessary.
 //   - [NSNumber.IntValue]: The number object’s value expressed as an `int`, converted as necessary.
@@ -187,7 +186,6 @@ func NSNumberFromID(id objc.ID) NSNumber {
 //
 //   - [INSNumber.BoolValue]: The number object’s value expressed as a Boolean value.
 //   - [INSNumber.CharValue]: The number object’s value expressed as a `char`.
-//   - [INSNumber.DecimalValue]: The number object’s value expressed as an [Decimal](<https://developer.apple.com/documentation/Foundation/Decimal>) structure.
 //   - [INSNumber.DoubleValue]: The number object’s value expressed as a `double`, converted as necessary.
 //   - [INSNumber.FloatValue]: The number object’s value expressed as a `float`, converted as necessary.
 //   - [INSNumber.IntValue]: The number object’s value expressed as an `int`, converted as necessary.
@@ -249,8 +247,6 @@ type INSNumber interface {
 	BoolValue() bool
 	// The number object’s value expressed as a `char`.
 	CharValue() int8
-	// The number object’s value expressed as an [Decimal](<https://developer.apple.com/documentation/Foundation/Decimal>) structure.
-	DecimalValue() NSDecimal
 	// The number object’s value expressed as a `double`, converted as necessary.
 	DoubleValue() float64
 	// The number object’s value expressed as a `float`, converted as necessary.
@@ -317,11 +313,17 @@ func NewNSNumber() NSNumber {
 	return rv
 }
 
+// Deprecated: use NewNSNumber instead.
+var NewNumber = NewNSNumber
+
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(GCPoint2:)
-func NewNumberValueWithGCPoint2(point unsafe.Pointer) NSNumber {
+func NewNSNumberValueWithGCPoint2(point unsafe.Pointer) NSNumber {
 	rv := objc.Send[objc.ID](objc.ID(getNSNumberClass().class), objc.Sel("valueWithGCPoint2:"), point)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberValueWithGCPoint2 instead.
+var NewNumberValueWithGCPoint2 = NewNSNumberValueWithGCPoint2
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a [BOOL].
@@ -333,11 +335,14 @@ func NewNumberValueWithGCPoint2(point unsafe.Pointer) NSNumber {
 // An [NSNumber] object containing `value`, treating it as a [BOOL].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-1ojz2
-func NewNumberWithBool(value bool) NSNumber {
+func NewNSNumberWithBool(value bool) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBool:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithBool instead.
+var NewNumberWithBool = NewNSNumberWithBool
 
 // Initializes a value object to contain the specified value, interpreted with
 // the specified Objective-C type.
@@ -363,11 +368,14 @@ func NewNumberWithBool(value bool) NSNumber {
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(bytes:objCType:)
 //
 // [Number and Value Programming Topics]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/NumbersandValues/NumbersandValues.html#//apple_ref/doc/uid/10000038i
-func NewNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSNumber {
+func NewNSNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithBytes:objCType:"), value, unsafe.Pointer(unsafe.StringData(type_+"\x00")))
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithBytesObjCType instead.
+var NewNumberWithBytesObjCType = NewNSNumberWithBytesObjCType
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `char`.
@@ -379,18 +387,24 @@ func NewNumberWithBytesObjCType(value unsafe.Pointer, type_ string) NSNumber {
 // An [NSNumber] object containing `value`, treating it as a signed `char`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-8krjs
-func NewNumberWithChar(value int8) NSNumber {
+func NewNSNumberWithChar(value int8) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithChar:"), value)
 	return NSNumberFromID(rv)
 }
 
+// Deprecated: use NewNSNumberWithChar instead.
+var NewNumberWithChar = NewNSNumberWithChar
+
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(coder:)
-func NewNumberWithCoder(coder INSCoder) NSNumber {
+func NewNSNumberWithCoder(coder INSCoder) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithCoder instead.
+var NewNumberWithCoder = NewNSNumberWithCoder
 
 // Returns an [NSNumber] object initialized to contain `value`, treated as a
 // `double`.
@@ -402,11 +416,14 @@ func NewNumberWithCoder(coder INSCoder) NSNumber {
 // An [NSNumber] object containing `value`, treating it as a `double`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-15chk
-func NewNumberWithDouble(value float64) NSNumber {
+func NewNSNumberWithDouble(value float64) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDouble:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithDouble instead.
+var NewNumberWithDouble = NewNSNumberWithDouble
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a `float`.
@@ -418,11 +435,14 @@ func NewNumberWithDouble(value float64) NSNumber {
 // An [NSNumber] object containing `value`, treating it as a `float`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-2vlwk
-func NewNumberWithFloat(value float32) NSNumber {
+func NewNSNumberWithFloat(value float32) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFloat:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithFloat instead.
+var NewNumberWithFloat = NewNSNumberWithFloat
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `int`.
@@ -434,11 +454,14 @@ func NewNumberWithFloat(value float32) NSNumber {
 // An [NSNumber] object containing `value`, treating it as a signed `int`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-7jvmg
-func NewNumberWithInt(value int32) NSNumber {
+func NewNSNumberWithInt(value int32) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInt:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithInt instead.
+var NewNumberWithInt = NewNSNumberWithInt
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an [NSInteger].
@@ -450,11 +473,14 @@ func NewNumberWithInt(value int32) NSNumber {
 // An [NSNumber] object containing `value`, treating it as an [NSInteger].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-5jcjl
-func NewNumberWithInteger(value int) NSNumber {
+func NewNSNumberWithInteger(value int) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInteger:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithInteger instead.
+var NewNumberWithInteger = NewNSNumberWithInteger
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `long`.
@@ -466,11 +492,14 @@ func NewNumberWithInteger(value int) NSNumber {
 // An [NSNumber] object containing `value`, treating it as a signed `long`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/initWithLong:
-func NewNumberWithLong(value int) NSNumber {
+func NewNSNumberWithLong(value int) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLong:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithLong instead.
+var NewNumberWithLong = NewNSNumberWithLong
 
 // Returns an [NSNumber] object initialized to contain `value`, treated as a
 // signed `long long`.
@@ -483,11 +512,14 @@ func NewNumberWithLong(value int) NSNumber {
 // long`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-40ad0
-func NewNumberWithLongLong(value int64) NSNumber {
+func NewNSNumberWithLongLong(value int64) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithLongLong:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithLongLong instead.
+var NewNumberWithLongLong = NewNSNumberWithLongLong
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a signed `short`.
@@ -499,11 +531,14 @@ func NewNumberWithLongLong(value int64) NSNumber {
 // An [NSNumber] object containing `value`, treating it as a signed `short`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-16drx
-func NewNumberWithShort(value int16) NSNumber {
+func NewNSNumberWithShort(value int16) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShort:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithShort instead.
+var NewNumberWithShort = NewNSNumberWithShort
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned char`.
@@ -515,11 +550,14 @@ func NewNumberWithShort(value int16) NSNumber {
 // An [NSNumber] object containing `value`, treating it as an `unsigned char`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-8se67
-func NewNumberWithUnsignedChar(value byte) NSNumber {
+func NewNSNumberWithUnsignedChar(value byte) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUnsignedChar:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithUnsignedChar instead.
+var NewNumberWithUnsignedChar = NewNSNumberWithUnsignedChar
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned int`.
@@ -531,11 +569,14 @@ func NewNumberWithUnsignedChar(value byte) NSNumber {
 // An [NSNumber] object containing `value`, treating it as an `unsigned int`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-47coa
-func NewNumberWithUnsignedInt(value uint32) NSNumber {
+func NewNSNumberWithUnsignedInt(value uint32) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUnsignedInt:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithUnsignedInt instead.
+var NewNumberWithUnsignedInt = NewNSNumberWithUnsignedInt
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an [NSUInteger].
@@ -547,11 +588,14 @@ func NewNumberWithUnsignedInt(value uint32) NSNumber {
 // An [NSNumber] object containing `value`, treating it as an [NSUInteger].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-3l4ek
-func NewNumberWithUnsignedInteger(value uint) NSNumber {
+func NewNSNumberWithUnsignedInteger(value uint) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUnsignedInteger:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithUnsignedInteger instead.
+var NewNumberWithUnsignedInteger = NewNSNumberWithUnsignedInteger
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned long`.
@@ -563,11 +607,14 @@ func NewNumberWithUnsignedInteger(value uint) NSNumber {
 // An [NSNumber] object containing `value`, treating it as an `unsigned long`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/initWithUnsignedLong:
-func NewNumberWithUnsignedLong(value uint64) NSNumber {
+func NewNSNumberWithUnsignedLong(value uint64) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUnsignedLong:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithUnsignedLong instead.
+var NewNumberWithUnsignedLong = NewNSNumberWithUnsignedLong
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned long long`.
@@ -580,11 +627,14 @@ func NewNumberWithUnsignedLong(value uint64) NSNumber {
 // long`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-43lc7
-func NewNumberWithUnsignedLongLong(value uint64) NSNumber {
+func NewNSNumberWithUnsignedLongLong(value uint64) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUnsignedLongLong:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithUnsignedLongLong instead.
+var NewNumberWithUnsignedLongLong = NewNSNumberWithUnsignedLongLong
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as an `unsigned short`.
@@ -597,11 +647,14 @@ func NewNumberWithUnsignedLongLong(value uint64) NSNumber {
 // short`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSNumber/init(value:)-87y9m
-func NewNumberWithUnsignedShort(value uint16) NSNumber {
+func NewNSNumberWithUnsignedShort(value uint16) NSNumber {
 	instance := getNSNumberClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUnsignedShort:"), value)
 	return NSNumberFromID(rv)
 }
+
+// Deprecated: use NewNSNumberWithUnsignedShort instead.
+var NewNumberWithUnsignedShort = NewNSNumberWithUnsignedShort
 
 // Returns an [NSNumber] object initialized to contain a given value, treated
 // as a [BOOL].
@@ -1160,23 +1213,6 @@ func (n NSNumber) BoolValue() bool {
 func (n NSNumber) CharValue() int8 {
 	rv := objc.Send[int8](n.ID, objc.Sel("charValue"))
 	return rv
-}
-
-// The number object’s value expressed as an [Decimal] structure.
-//
-// # Discussion
-//
-// The [Decimal] value isn’t guaranteed to be exact for `float` and `double`
-// values.
-//
-// See: https://developer.apple.com/documentation/Foundation/NSNumber/decimalValue
-//
-// [Decimal]: https://developer.apple.com/documentation/Foundation/Decimal
-//
-// [Decimal]: https://developer.apple.com/documentation/Foundation/Decimal
-func (n NSNumber) DecimalValue() NSDecimal {
-	rv := objc.Send[NSDecimal](n.ID, objc.Sel("decimalValue"))
-	return NSDecimal(rv)
 }
 
 // The number object’s value expressed as a `double`, converted as

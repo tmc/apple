@@ -110,11 +110,14 @@ func NewUnitElectricResistance() UnitElectricResistance {
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
-func NewUnitElectricResistanceWithCoder(coder INSCoder) UnitElectricResistance {
+func NewNSUnitElectricResistanceWithCoder(coder INSCoder) UnitElectricResistance {
 	instance := getUnitElectricResistanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return UnitElectricResistanceFromID(rv)
 }
+
+// Deprecated: use NewNSUnitElectricResistanceWithCoder instead.
+var NewUnitElectricResistanceWithCoder = NewNSUnitElectricResistanceWithCoder
 
 // Initializes a new unit with the specified symbol.
 //
@@ -125,11 +128,14 @@ func NewUnitElectricResistanceWithCoder(coder INSCoder) UnitElectricResistance {
 // A new unit with the specified symbol.
 //
 // See: https://developer.apple.com/documentation/Foundation/Unit/init(symbol:)
-func NewUnitElectricResistanceWithSymbol(symbol string) UnitElectricResistance {
+func NewNSUnitElectricResistanceWithSymbol(symbol string) UnitElectricResistance {
 	instance := getUnitElectricResistanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:"), objc.String(symbol))
 	return UnitElectricResistanceFromID(rv)
 }
+
+// Deprecated: use NewNSUnitElectricResistanceWithSymbol instead.
+var NewUnitElectricResistanceWithSymbol = NewNSUnitElectricResistanceWithSymbol
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -148,11 +154,14 @@ func NewUnitElectricResistanceWithSymbol(symbol string) UnitElectricResistance {
 // This is the designated initializer.
 //
 // See: https://developer.apple.com/documentation/Foundation/Dimension/init(symbol:converter:)
-func NewUnitElectricResistanceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricResistance {
+func NewNSUnitElectricResistanceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricResistance {
 	instance := getUnitElectricResistanceClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSymbol:converter:"), objc.String(symbol), converter)
 	return UnitElectricResistanceFromID(rv)
 }
+
+// Deprecated: use NewNSUnitElectricResistanceWithSymbolConverter instead.
+var NewUnitElectricResistanceWithSymbolConverter = NewNSUnitElectricResistanceWithSymbolConverter
 
 // The megaohms unit of electric resistance.
 //

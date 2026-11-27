@@ -133,6 +133,9 @@ func NewNSScriptExecutionContext() NSScriptExecutionContext {
 	return rv
 }
 
+// Deprecated: use NewNSScriptExecutionContext instead.
+var NewScriptExecutionContext = NewNSScriptExecutionContext
+
 // Returns the shared [NSScriptExecutionContext] instance.
 //
 // # Return Value

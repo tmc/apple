@@ -244,6 +244,9 @@ func NewNSMutableOrderedSet() NSMutableOrderedSet {
 	return rv
 }
 
+// Deprecated: use NewNSMutableOrderedSet instead.
+var NewMutableOrderedSet = NewNSMutableOrderedSet
+
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
 //
@@ -258,11 +261,14 @@ func NewNSMutableOrderedSet() NSMutableOrderedSet {
 // set might be different than the original receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:)
-func NewMutableOrderedSetWithArray(array []objectivec.IObject) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithArray(array []objectivec.IObject) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:"), objectivec.IObjectSliceToNSArray(array))
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithArray instead.
+var NewMutableOrderedSetWithArray = NewNSMutableOrderedSetWithArray
 
 // Initializes a newly allocated set with the objects that are contained in a
 // given array, optionally copying the items.
@@ -280,11 +286,14 @@ func NewMutableOrderedSetWithArray(array []objectivec.IObject) NSMutableOrderedS
 // contained in the array.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:copyItems:)
-func NewMutableOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:copyItems:"), objectivec.IObjectSliceToNSArray(set), flag)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithArrayCopyItems instead.
+var NewMutableOrderedSetWithArrayCopyItems = NewNSMutableOrderedSetWithArrayCopyItems
 
 // Initializes a newly allocated set with the objects that are contained in
 // the specified range of an array, optionally copying the items.
@@ -304,11 +313,14 @@ func NewMutableOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool)
 // contained in specified range of the array.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(array:range:copyItems:)
-func NewMutableOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithArray:range:copyItems:"), objectivec.IObjectSliceToNSArray(set), range_, flag)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithArrayRangeCopyItems instead.
+var NewMutableOrderedSetWithArrayRangeCopyItems = NewNSMutableOrderedSetWithArrayRangeCopyItems
 
 // Returns an initialized mutable ordered set with a given initial capacity.
 //
@@ -327,18 +339,24 @@ func NewMutableOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range
 // This method is a designated initializer of [NSMutableOrderedSet].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/init(capacity:)
-func NewMutableOrderedSetWithCapacity(numItems uint) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithCapacity(numItems uint) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), numItems)
 	return NSMutableOrderedSetFromID(rv)
 }
 
+// Deprecated: use NewNSMutableOrderedSetWithCapacity instead.
+var NewMutableOrderedSetWithCapacity = NewNSMutableOrderedSetWithCapacity
+
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/init(coder:)
-func NewMutableOrderedSetWithCoder(coder INSCoder) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithCoder(coder INSCoder) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithCoder instead.
+var NewMutableOrderedSetWithCoder = NewNSMutableOrderedSetWithCoder
 
 // Initializes a new ordered set with the object.
 //
@@ -349,11 +367,14 @@ func NewMutableOrderedSetWithCoder(coder INSCoder) NSMutableOrderedSet {
 // A new ordered set that contains a single member, `object`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(object:)
-func NewMutableOrderedSetWithObject(object objectivec.IObject) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithObject(object objectivec.IObject) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithObject instead.
+var NewMutableOrderedSetWithObject = NewNSMutableOrderedSetWithObject
 
 // Initializes a newly allocated set with members taken from the specified
 // list of objects.
@@ -372,11 +393,14 @@ func NewMutableOrderedSetWithObject(object objectivec.IObject) NSMutableOrderedS
 // of trailing variadic arguments, ending with `nil`,
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/initWithObjects:
-func NewMutableOrderedSetWithObjects(firstObj objectivec.IObject) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithObjects(firstObj objectivec.IObject) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithObjects:"), firstObj)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithObjects instead.
+var NewMutableOrderedSetWithObjects = NewNSMutableOrderedSetWithObjects
 
 // Initializes a new ordered set with the contents of a set.
 //
@@ -387,11 +411,14 @@ func NewMutableOrderedSetWithObjects(firstObj objectivec.IObject) NSMutableOrder
 // An initialized ordered set containing references to the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:)
-func NewMutableOrderedSetWithOrderedSet(set INSOrderedSet) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithOrderedSet(set INSOrderedSet) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:"), set)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithOrderedSet instead.
+var NewMutableOrderedSetWithOrderedSet = NewNSMutableOrderedSetWithOrderedSet
 
 // Initializes a new ordered set with the contents of a set, optionally
 // copying the items.
@@ -405,11 +432,14 @@ func NewMutableOrderedSetWithOrderedSet(set INSOrderedSet) NSMutableOrderedSet {
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:copyItems:)
-func NewMutableOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:copyItems:"), set, flag)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithOrderedSetCopyItems instead.
+var NewMutableOrderedSetWithOrderedSetCopyItems = NewNSMutableOrderedSetWithOrderedSetCopyItems
 
 // Initializes a new ordered set with the contents of an ordered set,
 // optionally copying the items.
@@ -425,11 +455,14 @@ func NewMutableOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) N
 // An initialized ordered set containing the objects in the ordered set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(orderedSet:range:copyItems:)
-func NewMutableOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOrderedSet:range:copyItems:"), set, range_, flag)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithOrderedSetRangeCopyItems instead.
+var NewMutableOrderedSetWithOrderedSetRangeCopyItems = NewNSMutableOrderedSetWithOrderedSetRangeCopyItems
 
 // Initializes a new ordered set with the contents of a set.
 //
@@ -440,11 +473,14 @@ func NewMutableOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ 
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(set:)
-func NewMutableOrderedSetWithSet(set INSSet) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithSet(set INSSet) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:"), set)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithSet instead.
+var NewMutableOrderedSetWithSet = NewNSMutableOrderedSetWithSet
 
 // Initializes a new ordered set with the contents of a set, optionally
 // copying the objects in the set.
@@ -458,11 +494,14 @@ func NewMutableOrderedSetWithSet(set INSSet) NSMutableOrderedSet {
 // An initialized ordered set containing the objects in the set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(set:copyItems:)
-func NewMutableOrderedSetWithSetCopyItems(set INSSet, flag bool) NSMutableOrderedSet {
+func NewNSMutableOrderedSetWithSetCopyItems(set INSSet, flag bool) NSMutableOrderedSet {
 	instance := getNSMutableOrderedSetClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSet:copyItems:"), set, flag)
 	return NSMutableOrderedSetFromID(rv)
 }
+
+// Deprecated: use NewNSMutableOrderedSetWithSetCopyItems instead.
+var NewMutableOrderedSetWithSetCopyItems = NewNSMutableOrderedSetWithSetCopyItems
 
 // Returns an initialized mutable ordered set with a given initial capacity.
 //
@@ -493,7 +532,7 @@ func (m NSMutableOrderedSet) InitWithCapacity(numItems uint) NSMutableOrderedSet
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/add(_:)
 func (m NSMutableOrderedSet) AddObject(object objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("addObject:"), object)
 }
 
 // Appends to the end of the mutable ordered set each object contained in a
@@ -503,7 +542,7 @@ func (m NSMutableOrderedSet) AddObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/addObjects(from:)
 func (m NSMutableOrderedSet) AddObjectsFromArray(array []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(array))
+	objc.Send[struct{}](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(array))
 }
 
 // Inserts the given object at the specified index of the mutable ordered set,
@@ -523,7 +562,7 @@ func (m NSMutableOrderedSet) AddObjectsFromArray(array []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/insert(_:at:)-7qg51
 func (m NSMutableOrderedSet) InsertObjectAtIndex(object objectivec.IObject, idx uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertObject:atIndex:"), object, idx)
+	objc.Send[struct{}](m.ID, objc.Sel("insertObject:atIndex:"), object, idx)
 }
 
 // Inserts the objects in the array at the specified indexes.
@@ -541,7 +580,7 @@ func (m NSMutableOrderedSet) InsertObjectAtIndex(object objectivec.IObject, idx 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/insert(_:at:)-3ncnm
 func (m NSMutableOrderedSet) InsertObjectsAtIndexes(objects []objectivec.IObject, indexes INSIndexSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertObjects:atIndexes:"), objectivec.IObjectSliceToNSArray(objects), indexes)
+	objc.Send[struct{}](m.ID, objc.Sel("insertObjects:atIndexes:"), objectivec.IObjectSliceToNSArray(objects), indexes)
 }
 
 // Removes a given object from the mutable ordered set.
@@ -550,7 +589,7 @@ func (m NSMutableOrderedSet) InsertObjectsAtIndexes(objects []objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/remove(_:)
 func (m NSMutableOrderedSet) RemoveObject(object objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObject:"), object)
 }
 
 // Removes a the object at the specified index from the mutable ordered set.
@@ -565,7 +604,7 @@ func (m NSMutableOrderedSet) RemoveObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/removeObject(at:)
 func (m NSMutableOrderedSet) RemoveObjectAtIndex(idx uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectAtIndex:"), idx)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectAtIndex:"), idx)
 }
 
 // Removes the objects at the specified indexes from the mutable ordered set.
@@ -581,7 +620,7 @@ func (m NSMutableOrderedSet) RemoveObjectAtIndex(idx uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/removeObjects(at:)
 func (m NSMutableOrderedSet) RemoveObjectsAtIndexes(indexes INSIndexSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsAtIndexes:"), indexes)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsAtIndexes:"), indexes)
 }
 
 // Removes the objects in the array from the mutable ordered set.
@@ -605,7 +644,7 @@ func (m NSMutableOrderedSet) RemoveObjectsAtIndexes(indexes INSIndexSet) {
 // [hash]: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/hash
 // [isEqual(_:)]: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/isEqual(_:)
 func (m NSMutableOrderedSet) RemoveObjectsInArray(array []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsInArray:"), objectivec.IObjectSliceToNSArray(array))
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsInArray:"), objectivec.IObjectSliceToNSArray(array))
 }
 
 // Removes from the mutable ordered set each of the objects within a given
@@ -619,14 +658,14 @@ func (m NSMutableOrderedSet) RemoveObjectsInArray(array []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/removeObjects(in:)-9jkis
 func (m NSMutableOrderedSet) RemoveObjectsInRange(range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsInRange:"), range_)
 }
 
 // Removes all the objects from the mutable ordered set.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/removeAllObjects()
 func (m NSMutableOrderedSet) RemoveAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllObjects"))
 }
 
 // Replaces the object at the specified index with the new object.
@@ -639,7 +678,7 @@ func (m NSMutableOrderedSet) RemoveAllObjects() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/replaceObject(at:with:)
 func (m NSMutableOrderedSet) ReplaceObjectAtIndexWithObject(idx uint, object objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceObjectAtIndex:withObject:"), idx, object)
+	objc.Send[struct{}](m.ID, objc.Sel("replaceObjectAtIndex:withObject:"), idx, object)
 }
 
 // Replaces the objects at the specified indexes with the new objects.
@@ -658,7 +697,7 @@ func (m NSMutableOrderedSet) ReplaceObjectAtIndexWithObject(idx uint, object obj
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/replaceObjects(at:with:)
 func (m NSMutableOrderedSet) ReplaceObjectsAtIndexesWithObjects(indexes INSIndexSet, objects []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceObjectsAtIndexes:withObjects:"), indexes, objectivec.IObjectSliceToNSArray(objects))
+	objc.Send[struct{}](m.ID, objc.Sel("replaceObjectsAtIndexes:withObjects:"), indexes, objectivec.IObjectSliceToNSArray(objects))
 }
 
 // Appends or replaces the object at the specified index.
@@ -671,7 +710,7 @@ func (m NSMutableOrderedSet) ReplaceObjectsAtIndexesWithObjects(indexes INSIndex
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/setObject(_:at:)
 func (m NSMutableOrderedSet) SetObjectAtIndex(obj objectivec.IObject, idx uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:atIndex:"), obj, idx)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:atIndex:"), obj, idx)
 }
 
 // Moves the objects at the specified indexes to the new location.
@@ -689,7 +728,7 @@ func (m NSMutableOrderedSet) SetObjectAtIndex(obj objectivec.IObject, idx uint) 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/moveObjects(at:to:)
 func (m NSMutableOrderedSet) MoveObjectsAtIndexesToIndex(indexes INSIndexSet, idx uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("moveObjectsAtIndexes:toIndex:"), indexes, idx)
+	objc.Send[struct{}](m.ID, objc.Sel("moveObjectsAtIndexes:toIndex:"), indexes, idx)
 }
 
 // Exchanges the object at the specified index with the object at the other
@@ -701,7 +740,7 @@ func (m NSMutableOrderedSet) MoveObjectsAtIndexesToIndex(indexes INSIndexSet, id
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/exchangeObject(at:withObjectAt:)
 func (m NSMutableOrderedSet) ExchangeObjectAtIndexWithObjectAtIndex(idx1 uint, idx2 uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("exchangeObjectAtIndex:withObjectAtIndex:"), idx1, idx2)
+	objc.Send[struct{}](m.ID, objc.Sel("exchangeObjectAtIndex:withObjectAtIndex:"), idx1, idx2)
 }
 
 // Evaluates a given predicate against the mutable ordered set’s content and
@@ -711,7 +750,7 @@ func (m NSMutableOrderedSet) ExchangeObjectAtIndexWithObjectAtIndex(idx1 uint, i
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/filter(using:)
 func (m NSMutableOrderedSet) FilterUsingPredicate(p INSPredicate) {
-	objc.Send[objc.ID](m.ID, objc.Sel("filterUsingPredicate:"), p)
+	objc.Send[struct{}](m.ID, objc.Sel("filterUsingPredicate:"), p)
 }
 
 // Sorts the receiving ordered set using a given array of sort descriptors.
@@ -725,7 +764,7 @@ func (m NSMutableOrderedSet) FilterUsingPredicate(p INSPredicate) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/sort(using:)
 func (m NSMutableOrderedSet) SortUsingDescriptors(sortDescriptors []NSSortDescriptor) {
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingDescriptors:"), objectivec.IObjectSliceToNSArray(sortDescriptors))
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingDescriptors:"), objectivec.IObjectSliceToNSArray(sortDescriptors))
 }
 
 // Sorts the mutable ordered set using the comparison method specified by the
@@ -737,7 +776,7 @@ func (m NSMutableOrderedSet) SortUsingDescriptors(sortDescriptors []NSSortDescri
 func (m NSMutableOrderedSet) SortUsingComparator(cmptr NSComparisonResultIObjectHandler) {
 	_block0, _cleanup0 := NewNSComparisonResultIObjectBlock(cmptr)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingComparator:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingComparator:"), _block0)
 }
 
 // Sorts the mutable ordered set using the specified options and the
@@ -752,7 +791,7 @@ func (m NSMutableOrderedSet) SortUsingComparator(cmptr NSComparisonResultIObject
 func (m NSMutableOrderedSet) SortWithOptionsUsingComparator(opts NSSortOptions, cmptr NSComparisonResultIObjectHandler) {
 	_block1, _cleanup1 := NewNSComparisonResultIObjectBlock(cmptr)
 	defer _cleanup1()
-	objc.Send[objc.ID](m.ID, objc.Sel("sortWithOptions:usingComparator:"), opts, _block1)
+	objc.Send[struct{}](m.ID, objc.Sel("sortWithOptions:usingComparator:"), opts, _block1)
 }
 
 // Sorts the specified range of the mutable ordered set using the specified
@@ -769,7 +808,7 @@ func (m NSMutableOrderedSet) SortWithOptionsUsingComparator(opts NSSortOptions, 
 func (m NSMutableOrderedSet) SortRangeOptionsUsingComparator(range_ NSRange, opts NSSortOptions, cmptr NSComparisonResultIObjectHandler) {
 	_block2, _cleanup2 := NewNSComparisonResultIObjectBlock(cmptr)
 	defer _cleanup2()
-	objc.Send[objc.ID](m.ID, objc.Sel("sortRange:options:usingComparator:"), range_, opts, _block2)
+	objc.Send[struct{}](m.ID, objc.Sel("sortRange:options:usingComparator:"), range_, opts, _block2)
 }
 
 // Removes from the receiving ordered set each object that isn’t a member of
@@ -779,7 +818,7 @@ func (m NSMutableOrderedSet) SortRangeOptionsUsingComparator(range_ NSRange, opt
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/intersect(_:)
 func (m NSMutableOrderedSet) IntersectOrderedSet(other INSOrderedSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("intersectOrderedSet:"), other)
+	objc.Send[struct{}](m.ID, objc.Sel("intersectOrderedSet:"), other)
 }
 
 // Removes from the receiving ordered set each object that isn’t a member of
@@ -789,7 +828,7 @@ func (m NSMutableOrderedSet) IntersectOrderedSet(other INSOrderedSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/intersectSet(_:)
 func (m NSMutableOrderedSet) IntersectSet(other INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("intersectSet:"), other)
+	objc.Send[struct{}](m.ID, objc.Sel("intersectSet:"), other)
 }
 
 // Removes each object in another given ordered set from the receiving mutable
@@ -799,7 +838,7 @@ func (m NSMutableOrderedSet) IntersectSet(other INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/minus(_:)
 func (m NSMutableOrderedSet) MinusOrderedSet(other INSOrderedSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("minusOrderedSet:"), other)
+	objc.Send[struct{}](m.ID, objc.Sel("minusOrderedSet:"), other)
 }
 
 // Removes each object in another given set from the receiving mutable ordered
@@ -809,7 +848,7 @@ func (m NSMutableOrderedSet) MinusOrderedSet(other INSOrderedSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/minusSet(_:)
 func (m NSMutableOrderedSet) MinusSet(other INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("minusSet:"), other)
+	objc.Send[struct{}](m.ID, objc.Sel("minusSet:"), other)
 }
 
 // Adds each object in another given ordered set to the receiving mutable
@@ -819,7 +858,7 @@ func (m NSMutableOrderedSet) MinusSet(other INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/union(_:)
 func (m NSMutableOrderedSet) UnionOrderedSet(other INSOrderedSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("unionOrderedSet:"), other)
+	objc.Send[struct{}](m.ID, objc.Sel("unionOrderedSet:"), other)
 }
 
 // Adds each object in another given set to the receiving mutable ordered set,
@@ -829,12 +868,12 @@ func (m NSMutableOrderedSet) UnionOrderedSet(other INSOrderedSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/unionSet(_:)
 func (m NSMutableOrderedSet) UnionSet(other INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("unionSet:"), other)
+	objc.Send[struct{}](m.ID, objc.Sel("unionSet:"), other)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/applyDifference:
 func (m NSMutableOrderedSet) ApplyDifference(difference INSOrderedCollectionDifference) {
-	objc.Send[objc.ID](m.ID, objc.Sel("applyDifference:"), difference)
+	objc.Send[struct{}](m.ID, objc.Sel("applyDifference:"), difference)
 }
 
 // Replaces the given object at the specified index of the mutable ordered
@@ -854,7 +893,7 @@ func (m NSMutableOrderedSet) ApplyDifference(difference INSOrderedCollectionDiff
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableOrderedSet/setObject:atIndexedSubscript:
 func (m NSMutableOrderedSet) SetObjectAtIndexedSubscript(obj objectivec.IObject, idx uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:atIndexedSubscript:"), obj, idx)
 }
 
 // Creates and returns an mutable ordered set with a given initial capacity.

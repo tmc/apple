@@ -328,6 +328,9 @@ func NewNSURLComponents() NSURLComponents {
 	return rv
 }
 
+// Deprecated: use NewNSURLComponents instead.
+var NewURLComponents = NewNSURLComponents
+
 // Creates a URL components object by parsing a URL in string form.
 //
 // URLString: The URL string to parse.
@@ -338,11 +341,14 @@ func NewNSURLComponents() NSURLComponents {
 // could not be parsed.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLComponents/init(string:)
-func NewURLComponentsWithString(URLString string) NSURLComponents {
+func NewNSURLComponentsWithString(URLString string) NSURLComponents {
 	instance := getNSURLComponentsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:"), objc.String(URLString))
 	return NSURLComponentsFromID(rv)
 }
+
+// Deprecated: use NewNSURLComponentsWithString instead.
+var NewURLComponentsWithString = NewNSURLComponentsWithString
 
 // Creates a URL components instance from the provided string, optionally
 // IDNA- and percent-encoding any invalid characters.
@@ -359,11 +365,14 @@ func NewURLComponentsWithString(URLString string) NSURLComponents {
 // encoding, the initializer returns `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLComponents/init(string:encodingInvalidCharacters:)
-func NewURLComponentsWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURLComponents {
+func NewNSURLComponentsWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURLComponents {
 	instance := getNSURLComponentsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:encodingInvalidCharacters:"), objc.String(URLString), encodingInvalidCharacters)
 	return NSURLComponentsFromID(rv)
 }
+
+// Deprecated: use NewNSURLComponentsWithStringEncodingInvalidCharacters instead.
+var NewURLComponentsWithStringEncodingInvalidCharacters = NewNSURLComponentsWithStringEncodingInvalidCharacters
 
 // Creates a URL components object by parsing the URL from an [NSURL] object.
 //
@@ -381,11 +390,14 @@ func NewURLComponentsWithStringEncodingInvalidCharacters(URLString string, encod
 // not be parsed.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLComponents/init(url:resolvingAgainstBaseURL:)
-func NewURLComponentsWithURLResolvingAgainstBaseURL(url INSURL, resolve bool) NSURLComponents {
+func NewNSURLComponentsWithURLResolvingAgainstBaseURL(url INSURL, resolve bool) NSURLComponents {
 	instance := getNSURLComponentsClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:resolvingAgainstBaseURL:"), url, resolve)
 	return NSURLComponentsFromID(rv)
 }
+
+// Deprecated: use NewNSURLComponentsWithURLResolvingAgainstBaseURL instead.
+var NewURLComponentsWithURLResolvingAgainstBaseURL = NewNSURLComponentsWithURLResolvingAgainstBaseURL
 
 // Creates a URL components object by parsing a URL in string form.
 //

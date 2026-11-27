@@ -157,10 +157,13 @@ func NewValueTransformer() ValueTransformer {
 // and then automatically registered with `name`.
 //
 // See: https://developer.apple.com/documentation/Foundation/ValueTransformer/init(forName:)
-func NewValueTransformerForName(name NSValueTransformerName) ValueTransformer {
+func NewNSValueTransformerForName(name NSValueTransformerName) ValueTransformer {
 	rv := objc.Send[objc.ID](objc.ID(getValueTransformerClass().class), objc.Sel("valueTransformerForName:"), objc.String(string(name)))
 	return ValueTransformerFromID(rv)
 }
+
+// Deprecated: use NewNSValueTransformerForName instead.
+var NewValueTransformerForName = NewNSValueTransformerForName
 
 // Returns the result of transforming a given value.
 //
@@ -218,7 +221,7 @@ func (v ValueTransformer) ReverseTransformedValue(value objectivec.IObject) obje
 //
 // See: https://developer.apple.com/documentation/Foundation/ValueTransformer/setValueTransformer(_:forName:)
 func (_ValueTransformerClass ValueTransformerClass) SetValueTransformerForName(transformer INSValueTransformer, name NSValueTransformerName) {
-	objc.Send[objc.ID](objc.ID(_ValueTransformerClass.class), objc.Sel("setValueTransformer:forName:"), transformer, objc.String(string(name)))
+	objc.Send[struct{}](objc.ID(_ValueTransformerClass.class), objc.Sel("setValueTransformer:forName:"), transformer, objc.String(string(name)))
 }
 
 // Returns an array of all the registered value transformers.
@@ -267,7 +270,7 @@ func (_ValueTransformerClass ValueTransformerClass) AllowsReverseTransformation(
 // A subclass should override this method to return the appropriate class.
 //
 // See: https://developer.apple.com/documentation/Foundation/ValueTransformer/transformedValueClass()
-func (_ValueTransformerClass ValueTransformerClass) TransformedValueClass() objectivec.Class {
-	rv := objc.Send[objectivec.Class](objc.ID(_ValueTransformerClass.class), objc.Sel("transformedValueClass"))
-	return objectivec.Class(rv)
+func (_ValueTransformerClass ValueTransformerClass) TransformedValueClass() objc.Class {
+	rv := objc.Send[objc.Class](objc.ID(_ValueTransformerClass.class), objc.Sel("transformedValueClass"))
+	return rv
 }

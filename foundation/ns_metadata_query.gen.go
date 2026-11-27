@@ -267,6 +267,9 @@ func NewNSMetadataQuery() NSMetadataQuery {
 	return rv
 }
 
+// Deprecated: use NewNSMetadataQuery instead.
+var NewMetadataQuery = NewNSMetadataQuery
+
 // Attempts to start the query.
 //
 // # Return Value
@@ -305,7 +308,7 @@ func (m NSMetadataQuery) StartQuery() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMetadataQuery/stop()
 func (m NSMetadataQuery) StopQuery() {
-	objc.Send[objc.ID](m.ID, objc.Sel("stopQuery"))
+	objc.Send[struct{}](m.ID, objc.Sel("stopQuery"))
 }
 
 // Returns the query result at a specific index.
@@ -360,7 +363,7 @@ func (m NSMetadataQuery) IndexOfResult(result objectivec.IObject) uint {
 func (m NSMetadataQuery) EnumerateResultsUsingBlock(block IObjectUintBoolHandler) {
 	_block0, _cleanup0 := NewIObjectUintBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("enumerateResultsUsingBlock:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("enumerateResultsUsingBlock:"), _block0)
 }
 
 // Enumerates the current set of results using the given options and block.
@@ -381,7 +384,7 @@ func (m NSMetadataQuery) EnumerateResultsUsingBlock(block IObjectUintBoolHandler
 func (m NSMetadataQuery) EnumerateResultsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block1, _cleanup1 := NewIObjectUintBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](m.ID, objc.Sel("enumerateResultsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](m.ID, objc.Sel("enumerateResultsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Returns the value for the attribute name `attrName` at the index in the
@@ -415,7 +418,7 @@ func (m NSMetadataQuery) ValueOfAttributeForResultAtIndex(attrName string, idx u
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMetadataQuery/enableUpdates()
 func (m NSMetadataQuery) EnableUpdates() {
-	objc.Send[objc.ID](m.ID, objc.Sel("enableUpdates"))
+	objc.Send[struct{}](m.ID, objc.Sel("enableUpdates"))
 }
 
 // Disables updates to the query results.
@@ -429,7 +432,7 @@ func (m NSMetadataQuery) EnableUpdates() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMetadataQuery/disableUpdates()
 func (m NSMetadataQuery) DisableUpdates() {
-	objc.Send[objc.ID](m.ID, objc.Sel("disableUpdates"))
+	objc.Send[struct{}](m.ID, objc.Sel("disableUpdates"))
 }
 
 // An array containing the search scopes.

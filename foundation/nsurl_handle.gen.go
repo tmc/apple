@@ -96,3 +96,6 @@ func NewNSURLHandle() NSURLHandle {
 	rv := objc.Send[NSURLHandle](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }
+
+// Deprecated: use NewNSURLHandle instead.
+var NewURLHandle = NewNSURLHandle

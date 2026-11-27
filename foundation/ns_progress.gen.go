@@ -187,13 +187,11 @@ func (pc ProgressClass) Alloc() Progress {
 //   - [Progress.IsCancellable]: A Boolean value that indicates whether the receiver is tracking work that you can cancel.
 //   - [Progress.SetCancellable]
 //   - [Progress.IsCancelled]: A Boolean value that Indicates whether the receiver is tracking canceled work.
-//   - [Progress.CancellationHandler]: The block to invoke when canceling progress.
-//   - [Progress.SetCancellationHandler]
+//   - [Progress.SetCancellationHandler]: The block to invoke when canceling progress.
 //   - [Progress.IsPausable]: A Boolean value that indicates whether the receiver is tracking work that you can pause.
 //   - [Progress.SetPausable]
 //   - [Progress.IsPaused]: A Boolean value that indicates whether the receiver is tracking paused work.
-//   - [Progress.PausingHandler]: The block to invoke when pausing progress.
-//   - [Progress.SetPausingHandler]
+//   - [Progress.SetPausingHandler]: The block to invoke when pausing progress.
 //
 // # Observing Progress
 //
@@ -206,8 +204,7 @@ func (pc ProgressClass) Alloc() Progress {
 //   - [Progress.Cancel]: Cancels progress tracking.
 //   - [Progress.Pause]: Pauses progress tracking.
 //   - [Progress.Resume]: Resumes progress tracking.
-//   - [Progress.ResumingHandler]: The block to invoke when progress resumes.
-//   - [Progress.SetResumingHandler]
+//   - [Progress.SetResumingHandler]: The block to invoke when progress resumes.
 //
 // # Inspecting Progress Information
 //
@@ -275,13 +272,11 @@ func NSProgressFromID(id objc.ID) Progress { return ProgressFromID(id) }
 //   - [IProgress.IsCancellable]: A Boolean value that indicates whether the receiver is tracking work that you can cancel.
 //   - [IProgress.SetCancellable]
 //   - [IProgress.IsCancelled]: A Boolean value that Indicates whether the receiver is tracking canceled work.
-//   - [IProgress.CancellationHandler]: The block to invoke when canceling progress.
-//   - [IProgress.SetCancellationHandler]
+//   - [IProgress.SetCancellationHandler]: The block to invoke when canceling progress.
 //   - [IProgress.IsPausable]: A Boolean value that indicates whether the receiver is tracking work that you can pause.
 //   - [IProgress.SetPausable]
 //   - [IProgress.IsPaused]: A Boolean value that indicates whether the receiver is tracking paused work.
-//   - [IProgress.PausingHandler]: The block to invoke when pausing progress.
-//   - [IProgress.SetPausingHandler]
+//   - [IProgress.SetPausingHandler]: The block to invoke when pausing progress.
 //
 // # Observing Progress
 //
@@ -294,8 +289,7 @@ func NSProgressFromID(id objc.ID) Progress { return ProgressFromID(id) }
 //   - [IProgress.Cancel]: Cancels progress tracking.
 //   - [IProgress.Pause]: Pauses progress tracking.
 //   - [IProgress.Resume]: Resumes progress tracking.
-//   - [IProgress.ResumingHandler]: The block to invoke when progress resumes.
-//   - [IProgress.SetResumingHandler]
+//   - [IProgress.SetResumingHandler]: The block to invoke when progress resumes.
 //
 // # Inspecting Progress Information
 //
@@ -358,7 +352,6 @@ type IProgress interface {
 	// A Boolean value that Indicates whether the receiver is tracking canceled work.
 	IsCancelled() bool
 	// The block to invoke when canceling progress.
-	CancellationHandler() VoidHandler
 	SetCancellationHandler(value VoidHandler)
 	// A Boolean value that indicates whether the receiver is tracking work that you can pause.
 	IsPausable() bool
@@ -366,7 +359,6 @@ type IProgress interface {
 	// A Boolean value that indicates whether the receiver is tracking paused work.
 	IsPaused() bool
 	// The block to invoke when pausing progress.
-	PausingHandler() VoidHandler
 	SetPausingHandler(value VoidHandler)
 
 	// Topic: Observing Progress
@@ -387,7 +379,6 @@ type IProgress interface {
 	// Resumes progress tracking.
 	Resume()
 	// The block to invoke when progress resumes.
-	ResumingHandler() VoidHandler
 	SetResumingHandler(value VoidHandler)
 
 	// Topic: Inspecting Progress Information
@@ -470,11 +461,14 @@ func NewProgress() Progress {
 // This is the designated initializer for the [NSProgress] class.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/init(parent:userInfo:)
-func NewProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNil INSDictionary) Progress {
+func NewNSProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNil INSDictionary) Progress {
 	instance := getProgressClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithParent:userInfo:"), parentProgressOrNil, userInfoOrNil)
 	return ProgressFromID(rv)
 }
+
+// Deprecated: use NewNSProgressWithParentUserInfo instead.
+var NewProgressWithParentUserInfo = NewNSProgressWithParentUserInfo
 
 // Creates and returns a progress instance.
 //
@@ -501,10 +495,13 @@ func NewProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNi
 // See: https://developer.apple.com/documentation/Foundation/Progress/init(totalUnitCount:)
 //
 // [dispatch_async]: https://developer.apple.com/documentation/Dispatch/dispatch_async
-func NewProgressWithTotalUnitCount(unitCount int64) Progress {
+func NewNSProgressWithTotalUnitCount(unitCount int64) Progress {
 	rv := objc.Send[objc.ID](objc.ID(getProgressClass().class), objc.Sel("progressWithTotalUnitCount:"), unitCount)
 	return ProgressFromID(rv)
 }
+
+// Deprecated: use NewNSProgressWithTotalUnitCount instead.
+var NewProgressWithTotalUnitCount = NewNSProgressWithTotalUnitCount
 
 // Creates a progress instance for the specified progress object with a unit
 // count that’s a portion of the containing object’s total unit count.
@@ -536,10 +533,13 @@ func NewProgressWithTotalUnitCount(unitCount int64) Progress {
 // See: https://developer.apple.com/documentation/Foundation/Progress/init(totalUnitCount:parent:pendingUnitCount:)
 //
 // [dispatch_async]: https://developer.apple.com/documentation/Dispatch/dispatch_async
-func NewProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, parent INSProgress, portionOfParentTotalUnitCount int64) Progress {
+func NewNSProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, parent INSProgress, portionOfParentTotalUnitCount int64) Progress {
 	rv := objc.Send[objc.ID](objc.ID(getProgressClass().class), objc.Sel("progressWithTotalUnitCount:parent:pendingUnitCount:"), unitCount, parent, portionOfParentTotalUnitCount)
 	return ProgressFromID(rv)
 }
+
+// Deprecated: use NewNSProgressWithTotalUnitCountParentPendingUnitCount instead.
+var NewProgressWithTotalUnitCountParentPendingUnitCount = NewNSProgressWithTotalUnitCountParentPendingUnitCount
 
 // Creates a new progress instance.
 //
@@ -581,7 +581,7 @@ func (p Progress) InitWithParentUserInfo(parentProgressOrNil INSProgress, userIn
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/becomeCurrent(withPendingUnitCount:)
 func (p Progress) BecomeCurrentWithPendingUnitCount(unitCount int64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("becomeCurrentWithPendingUnitCount:"), unitCount)
+	objc.Send[struct{}](p.ID, objc.Sel("becomeCurrentWithPendingUnitCount:"), unitCount)
 }
 
 // Adds a process object as a suboperation of a progress tree.
@@ -597,7 +597,7 @@ func (p Progress) BecomeCurrentWithPendingUnitCount(unitCount int64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/addChild(_:withPendingUnitCount:)
 func (p Progress) AddChildWithPendingUnitCount(child INSProgress, inUnitCount int64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addChild:withPendingUnitCount:"), child, inUnitCount)
+	objc.Send[struct{}](p.ID, objc.Sel("addChild:withPendingUnitCount:"), child, inUnitCount)
 }
 
 // Restores the previous progress object to become the current progress object
@@ -613,7 +613,7 @@ func (p Progress) AddChildWithPendingUnitCount(child INSProgress, inUnitCount in
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/resignCurrent()
 func (p Progress) ResignCurrent() {
-	objc.Send[objc.ID](p.ID, objc.Sel("resignCurrent"))
+	objc.Send[struct{}](p.ID, objc.Sel("resignCurrent"))
 }
 
 // Cancels progress tracking.
@@ -629,7 +629,7 @@ func (p Progress) ResignCurrent() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/cancel()
 func (p Progress) Cancel() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancel"))
 }
 
 // Pauses progress tracking.
@@ -645,7 +645,7 @@ func (p Progress) Cancel() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/pause()
 func (p Progress) Pause() {
-	objc.Send[objc.ID](p.ID, objc.Sel("pause"))
+	objc.Send[struct{}](p.ID, objc.Sel("pause"))
 }
 
 // Resumes progress tracking.
@@ -661,7 +661,7 @@ func (p Progress) Pause() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/resume()
 func (p Progress) Resume() {
-	objc.Send[objc.ID](p.ID, objc.Sel("resume"))
+	objc.Send[struct{}](p.ID, objc.Sel("resume"))
 }
 
 // Sets a value in the user info dictionary.
@@ -683,7 +683,7 @@ func (p Progress) Resume() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/setUserInfoObject(_:forKey:)
 func (p Progress) SetUserInfoObjectForKey(objectOrNil objectivec.IObject, key NSProgressUserInfoKey) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setUserInfoObject:forKey:"), objectOrNil, objc.String(string(key)))
+	objc.Send[struct{}](p.ID, objc.Sel("setUserInfoObject:forKey:"), objectOrNil, objc.String(string(key)))
 }
 
 // Publishes the progress object for other processes to observe it.
@@ -720,7 +720,7 @@ func (p Progress) SetUserInfoObjectForKey(objectOrNil objectivec.IObject, key NS
 // [fileURLKey]: https://developer.apple.com/documentation/Foundation/ProgressUserInfoKey/fileURLKey
 // [file]: https://developer.apple.com/documentation/Foundation/ProgressKind/file
 func (p Progress) Publish() {
-	objc.Send[objc.ID](p.ID, objc.Sel("publish"))
+	objc.Send[struct{}](p.ID, objc.Sel("publish"))
 }
 
 // Removes a progress object from publication, making it unobservable by other
@@ -728,7 +728,7 @@ func (p Progress) Publish() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/unpublish()
 func (p Progress) Unpublish() {
-	objc.Send[objc.ID](p.ID, objc.Sel("unpublish"))
+	objc.Send[struct{}](p.ID, objc.Sel("unpublish"))
 }
 
 // Retrieves the current thread’s progress object, executes the specified
@@ -748,7 +748,7 @@ func (p Progress) Unpublish() {
 func (p Progress) PerformAsCurrentWithPendingUnitCountUsingBlock(unitCount int64, work VoidHandler) {
 	_block1, _cleanup1 := NewVoidBlock(work)
 	defer _cleanup1()
-	objc.Send[objc.ID](p.ID, objc.Sel("performAsCurrentWithPendingUnitCount:usingBlock:"), unitCount, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("performAsCurrentWithPendingUnitCount:usingBlock:"), unitCount, _block1)
 }
 
 // Creates and returns a progress instance with the specified unit count that
@@ -838,7 +838,8 @@ func (_ProgressClass ProgressClass) CurrentProgress() NSProgress {
 //
 // [fileURLKey]: https://developer.apple.com/documentation/Foundation/ProgressUserInfoKey/fileURLKey
 func (_ProgressClass ProgressClass) AddSubscriberForFileURLWithPublishingHandler(url INSURL, publishingHandler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(publishingHandler)
+	_block1, _cleanup1 := NewErrorBlock(publishingHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](objc.ID(_ProgressClass.class), objc.Sel("addSubscriberForFileURL:withPublishingHandler:"), url, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -856,7 +857,7 @@ func (_ProgressClass ProgressClass) AddSubscriberForFileURLWithPublishingHandler
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/removeSubscriber(_:)
 func (_ProgressClass ProgressClass) RemoveSubscriber(subscriber objectivec.IObject) {
-	objc.Send[objc.ID](objc.ID(_ProgressClass.class), objc.Sel("removeSubscriber:"), subscriber)
+	objc.Send[struct{}](objc.ID(_ProgressClass.class), objc.Sel("removeSubscriber:"), subscriber)
 }
 
 // The total number of tracked units of work for the current progress.
@@ -1039,11 +1040,6 @@ func (p Progress) IsCancelled() bool {
 // handler block.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/cancellationHandler
-func (p Progress) CancellationHandler() VoidHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("cancellationHandler"))
-	_ = rv
-	return nil
-}
 func (p Progress) SetCancellationHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()
@@ -1115,11 +1111,6 @@ func (p Progress) IsPaused() bool {
 // block.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/pausingHandler
-func (p Progress) PausingHandler() VoidHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("pausingHandler"))
-	_ = rv
-	return nil
-}
 func (p Progress) SetPausingHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()
@@ -1208,11 +1199,6 @@ func (p Progress) IsFinished() bool {
 // block.
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/resumingHandler
-func (p Progress) ResumingHandler() VoidHandler {
-	rv := objc.Send[objc.ID](p.ID, objc.Sel("resumingHandler"))
-	_ = rv
-	return nil
-}
 func (p Progress) SetResumingHandler(value VoidHandler) {
 	block, cleanup := NewVoidBlock(value)
 	defer cleanup()

@@ -96,12 +96,18 @@ func NewNSCountCommand() NSCountCommand {
 	return rv
 }
 
+// Deprecated: use NewNSCountCommand instead.
+var NewCountCommand = NewNSCountCommand
+
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
-func NewCountCommandWithCoder(inCoder INSCoder) NSCountCommand {
+func NewNSCountCommandWithCoder(inCoder INSCoder) NSCountCommand {
 	instance := getNSCountCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), inCoder)
 	return NSCountCommandFromID(rv)
 }
+
+// Deprecated: use NewNSCountCommandWithCoder instead.
+var NewCountCommandWithCoder = NewNSCountCommandWithCoder
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -118,8 +124,11 @@ func NewCountCommandWithCoder(inCoder INSCoder) NSCountCommand {
 // arguments (if any) after invoking this method.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(commandDescription:)
-func NewCountCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCountCommand {
+func NewNSCountCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCountCommand {
 	instance := getNSCountCommandClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCommandDescription:"), commandDef)
 	return NSCountCommandFromID(rv)
 }
+
+// Deprecated: use NewNSCountCommandWithCommandDescription instead.
+var NewCountCommandWithCommandDescription = NewNSCountCommandWithCommandDescription

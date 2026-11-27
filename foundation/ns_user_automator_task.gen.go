@@ -126,6 +126,9 @@ func NewNSUserAutomatorTask() NSUserAutomatorTask {
 	return rv
 }
 
+// Deprecated: use NewNSUserAutomatorTask instead.
+var NewUserAutomatorTask = NewNSUserAutomatorTask
+
 // Return a user script task instance given a URL for a script file.
 //
 // url: The script URL.
@@ -144,7 +147,7 @@ func NewNSUserAutomatorTask() NSUserAutomatorTask {
 // If invoked from a subclass, the result will be that class or `nil`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/init(url:)
-func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
+func NewNSUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
 	var errorPtr objc.ID
 	instance := getNSUserAutomatorTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
@@ -157,6 +160,9 @@ func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
 	}
 	return NSUserAutomatorTaskFromID(rv), nil
 }
+
+// Deprecated: use NewNSUserAutomatorTaskWithURLError instead.
+var NewUserAutomatorTaskWithURLError = NewNSUserAutomatorTaskWithURLError
 
 // Execute the Automator workflow by providing it as securely coded input.
 //
@@ -178,8 +184,9 @@ func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserAutomatorTask/execute(withInput:completionHandler:)
 func (u NSUserAutomatorTask) ExecuteWithInputCompletionHandler(input NSSecureCoding, handler ObjectErrorHandler) {
-	_block1, _ := NewObjectErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithInput:completionHandler:"), input, _block1)
+	_block1, _cleanup1 := NewObjectErrorBlock(handler)
+	defer _cleanup1()
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithInput:completionHandler:"), input, _block1)
 }
 
 // The variables required by the Automator workflow.

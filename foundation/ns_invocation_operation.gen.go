@@ -130,6 +130,9 @@ func NewNSInvocationOperation() NSInvocationOperation {
 	return rv
 }
 
+// Deprecated: use NewNSInvocationOperation instead.
+var NewInvocationOperation = NewNSInvocationOperation
+
 // Returns an [NSInvocationOperation] object initialized with the specified
 // invocation object.
 //
@@ -147,11 +150,14 @@ func NewNSInvocationOperation() NSInvocationOperation {
 // invocation object to retain its arguments.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocationOperation/initWithInvocation:
-func NewInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperation {
+func NewNSInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperation {
 	instance := getNSInvocationOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithInvocation:"), inv)
 	return NSInvocationOperationFromID(rv)
 }
+
+// Deprecated: use NewNSInvocationOperationWithInvocation instead.
+var NewInvocationOperationWithInvocation = NewNSInvocationOperationWithInvocation
 
 // Returns an [NSInvocationOperation] object initialized with the specified
 // target and selector.
@@ -179,11 +185,14 @@ func NewInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperati
 // retain its arguments.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSInvocationOperation/initWithTarget:selector:object:
-func NewInvocationOperationWithTargetSelectorObject(target objectivec.IObject, sel objc.SEL, arg objectivec.IObject) NSInvocationOperation {
+func NewNSInvocationOperationWithTargetSelectorObject(target objectivec.IObject, sel objc.SEL, arg objectivec.IObject) NSInvocationOperation {
 	instance := getNSInvocationOperationClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithTarget:selector:object:"), target, sel, arg)
 	return NSInvocationOperationFromID(rv)
 }
+
+// Deprecated: use NewNSInvocationOperationWithTargetSelectorObject instead.
+var NewInvocationOperationWithTargetSelectorObject = NewNSInvocationOperationWithTargetSelectorObject
 
 // Returns an [NSInvocationOperation] object initialized with the specified
 // target and selector.
