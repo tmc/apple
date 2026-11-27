@@ -34,7 +34,15 @@
 //	slot.End()
 //	_ = ctx.CommitAndWait(slot, metal4.DefaultTimeout)
 //
-// The zero values of [AllocatorPool] and [CommandContext] are not usable;
-// construct them with [NewAllocatorPool] and [NewCommandContext], and release
-// residency resources with Close when finished.
+// Use [NewTensor] to allocate resident [metal.MTLTensor] resources (standalone
+// or buffer-backed), and [CommandContext.NewMLPipelineFromURL] /
+// [CommandContext.NewMLPipeline] with [Slot.NewMLEncoder] or
+// [CommandContext.DispatchML] to compile and execute Metal 4 machine learning
+// networks via [metal.MTL4MachineLearningCommandEncoder]. On macOS 26.6.2,
+// Metal loads compiled .mtlpackage directories produced from Core ML
+// .mlpackage inputs by [BuildMLPackage] (xcrun metal-package-builder -ml).
+//
+// The zero values of [AllocatorPool], [CommandContext], [Tensor], and
+// [MLPipeline] are not usable; construct them with their New functions, and
+// release residency resources with Close when finished.
 package metal4
