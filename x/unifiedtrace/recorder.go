@@ -43,9 +43,12 @@ type GPUEvent struct {
 }
 
 // SignpostSpan represents an in-flight signpost interval started by
-// [Recorder.BeginSignpost]. Call [SignpostSpan.End] when the interval completes.
+// [Recorder.BeginSignpost] or [Ring.BeginSignpost]. Call [SignpostSpan.End]
+// when the interval completes.
 type SignpostSpan struct {
-	rec     *Recorder
+	clk     *MachClock
+	sp      *signpost.Logger
+	record  func(SignpostEvent)
 	name    string
 	id      signpost.ID
 	startNS uint64
@@ -62,10 +65,10 @@ func (s *SignpostSpan) StartNS() uint64 {
 // [SignpostEvent] onto the recorder's timeline. Calling End more than once is
 // a no-op and returns the previously recorded event.
 func (s *SignpostSpan) End() SignpostEvent {
-	endNS := s.rec.clk.AbsoluteNowNS()
+	endNS := s.clk.AbsoluteNowNS()
 	if !s.ended {
 		s.ended = true
-		s.rec.sp.IntervalEnd(s.id, s.name)
+		s.sp.IntervalEnd(s.id, s.name)
 		ev := SignpostEvent{
 			Name:    s.name,
 			ID:      s.id,
@@ -73,7 +76,7 @@ func (s *SignpostSpan) End() SignpostEvent {
 			EndNS:   endNS,
 			Args:    cloneArgs(s.args),
 		}
-		s.rec.RecordSignpost(ev)
+		s.record(ev)
 		return ev
 	}
 	return SignpostEvent{
@@ -106,6 +109,9 @@ type Recorder struct {
 	traceBuf           bytes.Buffer
 	signposts          []SignpostEvent
 	gpuEvents          []GPUEvent
+	counters           []CounterSample
+	markers            []MarkerEvent
+	spans              []SpanEvent
 }
 
 // NewRecorder creates a Recorder for an optional Metal device and optional
@@ -186,7 +192,9 @@ func (r *Recorder) BeginSignpost(name string, args map[string]any) *SignpostSpan
 	r.sp.IntervalBegin(id, name)
 	startNS := r.clk.AbsoluteNowNS()
 	return &SignpostSpan{
-		rec:     r,
+		clk:     r.clk,
+		sp:      r.sp,
+		record:  r.RecordSignpost,
 		name:    name,
 		id:      id,
 		startNS: startNS,
@@ -222,6 +230,51 @@ func (r *Recorder) RecordCommandBuffer(name string, commitNS uint64, cb metal.MT
 func (r *Recorder) RecordGPUEvent(ev GPUEvent) {
 	r.mu.Lock()
 	r.gpuEvents = append(r.gpuEvents, ev)
+	r.mu.Unlock()
+}
+
+// RecordCounter appends a counter sample at tsNS (or current mach_absolute_time
+// if tsNS is 0). It is rendered as a Chrome Trace "C" counter event.
+func (r *Recorder) RecordCounter(name string, tsNS uint64, values map[string]float64) {
+	if tsNS == 0 {
+		tsNS = r.clk.AbsoluteNowNS()
+	}
+	r.mu.Lock()
+	r.counters = append(r.counters, CounterSample{
+		Name:   name,
+		TSNS:   tsNS,
+		Values: cloneFloatMap(values),
+	})
+	r.mu.Unlock()
+}
+
+// RecordMarker appends a global instant marker at tsNS (or current
+// mach_absolute_time if tsNS is 0). It is rendered as a Chrome Trace "i" event
+// with scope "g".
+func (r *Recorder) RecordMarker(name string, tsNS uint64, args map[string]any) {
+	if tsNS == 0 {
+		tsNS = r.clk.AbsoluteNowNS()
+	}
+	r.mu.Lock()
+	r.markers = append(r.markers, MarkerEvent{
+		Name: name,
+		TSNS: tsNS,
+		Args: cloneArgs(args),
+	})
+	r.mu.Unlock()
+}
+
+// RecordSpan appends a generic duration span on a named track. It is rendered
+// as a Chrome Trace "X" complete event.
+func (r *Recorder) RecordSpan(track, name string, startNS, endNS uint64, args map[string]any) {
+	r.mu.Lock()
+	r.spans = append(r.spans, SpanEvent{
+		Track:   track,
+		Name:    name,
+		StartNS: startNS,
+		EndNS:   endNS,
+		Args:    cloneArgs(args),
+	})
 	r.mu.Unlock()
 }
 
@@ -263,6 +316,9 @@ func (r *Recorder) Stop() (*Timeline, error) {
 	r.mu.Lock()
 	signposts := append([]SignpostEvent(nil), r.signposts...)
 	gpuEvents := append([]GPUEvent(nil), r.gpuEvents...)
+	counters := append([]CounterSample(nil), r.counters...)
+	markers := append([]MarkerEvent(nil), r.markers...)
+	spans := append([]SpanEvent(nil), r.spans...)
 	tl := &Timeline{
 		DeviceName:         r.deviceName,
 		StartNS:            r.startNS,
@@ -273,6 +329,9 @@ func (r *Recorder) Stop() (*Timeline, error) {
 		RawGoTrace:         rawTrace,
 		Signposts:          signposts,
 		GPUEvents:          gpuEvents,
+		Counters:           counters,
+		Markers:            markers,
+		Spans:              spans,
 	}
 	r.mu.Unlock()
 	return tl, nil
@@ -283,6 +342,15 @@ func cloneArgs(src map[string]any) map[string]any {
 		return nil
 	}
 	dst := make(map[string]any, len(src))
+	maps.Copy(dst, src)
+	return dst
+}
+
+func cloneFloatMap(src map[string]float64) map[string]float64 {
+	if len(src) == 0 {
+		return nil
+	}
+	dst := make(map[string]float64, len(src))
 	maps.Copy(dst, src)
 	return dst
 }

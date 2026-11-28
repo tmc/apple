@@ -120,21 +120,27 @@ type ClockSample struct {
 	MachContNS uint64 // Bracketed mach_continuous_time in nanoseconds
 }
 
+// sleepDiscontinuityThresholdNS is the |Δ(MachContNS - MachAbsNS)| threshold
+// (1 ms) above which Calibration.SleepDiscontinuity is flagged.
+const sleepDiscontinuityThresholdNS = 1_000_000
+
 // Calibration summarizes the ordinary least squares linear fit mapping GPU
 // timestamps onto the CPU monotonic clock:
 //
 //	cpuNS ≈ Slope*(gpuNS - RefGPUNS) + RefCPUNS + InterceptNS
 type Calibration struct {
-	Samples       []ClockSample
-	RefGPUNS      uint64
-	RefCPUNS      uint64
-	Slope         float64 // dimensionless; 1.0 indicates zero relative drift
-	InterceptNS   float64 // residual intercept at RefGPUNS in nanoseconds
-	DriftPPM      float64 // (Slope - 1) * 1e6
-	MaxResidualNS float64 // max |actual - predicted| across all samples
-	RMSResidualNS float64 // RMS residual across all samples
-	MonotonicCPU  bool
-	MonotonicGPU  bool
+	Samples              []ClockSample
+	RefGPUNS             uint64
+	RefCPUNS             uint64
+	Slope                float64 // dimensionless; 1.0 indicates zero relative drift
+	InterceptNS          float64 // residual intercept at RefGPUNS in nanoseconds
+	DriftPPM             float64 // (Slope - 1) * 1e6
+	MaxResidualNS        float64 // max |actual - predicted| across all samples
+	RMSResidualNS        float64 // RMS residual across all samples
+	MonotonicCPU         bool
+	MonotonicGPU         bool
+	SleepDiscontinuity   bool  // true when |Δ(MachContNS - MachAbsNS)| > 1ms across samples
+	ClockDiscontinuityNS int64 // largest signed Δ(MachContNS - MachAbsNS) relative to the first sample
 }
 
 // GPUToCPUNS maps a raw GPU timestamp (ns) onto the CPU monotonic clock (ns).
@@ -168,6 +174,8 @@ func FitCalibration(samples []ClockSample) (Calibration, error) {
 			cal.MonotonicGPU = false
 		}
 	}
+
+	cal.SleepDiscontinuity, cal.ClockDiscontinuityNS = detectSleepDiscontinuity(copied)
 
 	// Center around the first sample so float64 retains full nanosecond precision.
 	n := float64(len(copied))
@@ -286,4 +294,37 @@ func (c *Calibrator) Samples() []ClockSample {
 // Fit computes the linear [Calibration] over all samples collected so far.
 func (c *Calibrator) Fit() (Calibration, error) {
 	return FitCalibration(c.Samples())
+}
+
+// detectSleepDiscontinuity inspects (MachContNS - MachAbsNS) across samples.
+// Because mach_continuous_time advances across system sleep while
+// mach_absolute_time pauses, a jump with |Δ| > 1ms indicates sleep occurred.
+func detectSleepDiscontinuity(samples []ClockSample) (bool, int64) {
+	var (
+		hasBase   bool
+		baseOff   int64
+		maxSigned int64
+		maxAbs    uint64
+	)
+	for _, s := range samples {
+		if s.MachAbsNS == 0 && s.MachContNS == 0 {
+			continue
+		}
+		off := int64(s.MachContNS) - int64(s.MachAbsNS)
+		if !hasBase {
+			baseOff = off
+			hasBase = true
+			continue
+		}
+		delta := off - baseOff
+		absDelta := uint64(delta)
+		if delta < 0 {
+			absDelta = uint64(-delta)
+		}
+		if absDelta > maxAbs {
+			maxAbs = absDelta
+			maxSigned = delta
+		}
+	}
+	return maxAbs > sleepDiscontinuityThresholdNS, maxSigned
 }

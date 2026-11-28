@@ -81,3 +81,15 @@ func ExampleTimeline_WriteChromeTrace() {
 	// Output:
 	// unit=ns events=15
 }
+
+func ExampleTimeline_RecordSpan() {
+	tl := &unifiedtrace.Timeline{StartNS: 1_000, EndNS: 5_000}
+	tl.RecordCounter("thermal", 1_500, map[string]float64{"level": 1})
+	tl.RecordMarker("trigger", 2_000, map[string]any{"reason": "p99_spike"})
+	tl.RecordSpan("ane", "eval", 2_500, 4_000, map[string]any{"layer": 0})
+
+	sum := tl.Summarize()
+	fmt.Printf("counters=%d markers=%d spans=%d\n", sum.CounterCount, sum.MarkerCount, sum.SpanCount)
+	// Output:
+	// counters=1 markers=1 spans=1
+}

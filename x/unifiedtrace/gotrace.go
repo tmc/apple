@@ -147,15 +147,19 @@ type ClockAnchor struct {
 
 // GoTrace holds correlated intervals extracted from a runtime/trace buffer.
 type GoTrace struct {
-	Header      string
-	FreqHz      uint64
-	Anchors     []ClockAnchor
-	STWPauses   []TraceInterval
-	GCCycles    []TraceInterval
-	LockWaits   []TraceInterval
-	UserRegions []TraceInterval
-	UserTasks   []TraceInterval
-	TotalEvents int
+	Header        string
+	FreqHz        uint64
+	MinMonoNS     uint64
+	MaxMonoNS     uint64
+	Anchors       []ClockAnchor
+	STWPauses     []TraceInterval
+	GCCycles      []TraceInterval
+	GCMarkAssists []TraceInterval
+	LockWaits     []TraceInterval
+	UserRegions   []TraceInterval
+	UserTasks     []TraceInterval
+	HeapCounters  []CounterSample
+	TotalEvents   int
 }
 
 type rawTimedEv struct {
@@ -181,7 +185,11 @@ func ParseGoTrace(data []byte) (*GoTrace, error) {
 
 	out := &GoTrace{Header: header}
 	genStrings := make(map[uint64]map[uint64]string)
-	var events []rawTimedEv
+	var (
+		events []rawTimedEv
+		minTS  uint64
+		maxTS  uint64
+	)
 
 	r := bufio.NewReader(bytes.NewReader(data[16:]))
 	for {
@@ -203,7 +211,7 @@ func ParseGoTrace(data []byte) (*GoTrace, error) {
 			if _, err := io.ReadFull(r, payload); err != nil {
 				return nil, fmt.Errorf("unifiedtrace: read EventBatch payload (%d bytes): %w", size, err)
 			}
-			if err := parseBatch(gen, mID, batchTS, payload, out, genStrings, &events); err != nil {
+			if err := parseBatch(gen, mID, batchTS, payload, out, genStrings, &events, &minTS, &maxTS); err != nil {
 				return nil, err
 			}
 		case evExperimentalBatch:
@@ -263,13 +271,35 @@ func ParseGoTrace(data []byte) (*GoTrace, error) {
 		return fmt.Sprintf("str#%d", id)
 	}
 
+	updateMonoBounds := func(ns uint64) {
+		if ns == 0 {
+			return
+		}
+		if out.MinMonoNS == 0 || ns < out.MinMonoNS {
+			out.MinMonoNS = ns
+		}
+		if ns > out.MaxMonoNS {
+			out.MaxMonoNS = ns
+		}
+	}
+	if minTS > 0 {
+		updateMonoBounds(toMonoNS(minTS))
+	}
+	if maxTS > 0 {
+		updateMonoBounds(toMonoNS(maxTS))
+	}
+	for _, a := range out.Anchors {
+		updateMonoBounds(a.MonoNS)
+	}
+
 	var (
-		stwOpen   = make(map[uint64]rawTimedEv)
-		gcActive  bool
-		gcStartTS uint64
-		blkOpen   = make(map[uint64]rawTimedEv)
-		regStack  = make(map[uint64][]rawTimedEv)
-		taskOpen  = make(map[uint64]rawTimedEv)
+		stwOpen        = make(map[uint64]rawTimedEv)
+		gcActive       bool
+		gcStartTS      uint64
+		markAssistOpen = make(map[uint64]rawTimedEv)
+		blkOpen        = make(map[uint64]rawTimedEv)
+		regStack       = make(map[uint64][]rawTimedEv)
+		taskOpen       = make(map[uint64]rawTimedEv)
 	)
 
 	for _, e := range events {
@@ -290,6 +320,11 @@ func ParseGoTrace(data []byte) (*GoTrace, error) {
 					})
 				}
 			}
+		case evGCActive:
+			if !gcActive {
+				gcActive = true
+				gcStartTS = e.ts
+			}
 		case evGCBegin:
 			gcActive = true
 			gcStartTS = e.ts
@@ -306,6 +341,43 @@ func ParseGoTrace(data []byte) (*GoTrace, error) {
 					})
 				}
 			}
+		case evGCMarkAssistAct:
+			g := e.args[1]
+			if g != 0 {
+				if _, ok := markAssistOpen[g]; !ok {
+					markAssistOpen[g] = e
+				}
+			}
+		case evGCMarkAssistBegin:
+			if e.g != 0 {
+				markAssistOpen[e.g] = e
+			}
+		case evGCMarkAssistEnd:
+			if start, ok := markAssistOpen[e.g]; ok {
+				delete(markAssistOpen, e.g)
+				sNS, eNS := toMonoNS(start.ts), toMonoNS(e.ts)
+				if eNS >= sNS {
+					out.GCMarkAssists = append(out.GCMarkAssists, TraceInterval{
+						Kind:    "gc-mark-assist",
+						Name:    "GC Mark Assist",
+						G:       e.g,
+						StartNS: sNS,
+						EndNS:   eNS,
+					})
+				}
+			}
+		case evHeapAlloc:
+			out.HeapCounters = append(out.HeapCounters, CounterSample{
+				Name:   "Go Heap Alloc",
+				TSNS:   toMonoNS(e.ts),
+				Values: map[string]float64{"bytes": float64(e.args[1])},
+			})
+		case evHeapGoal:
+			out.HeapCounters = append(out.HeapCounters, CounterSample{
+				Name:   "Go Heap Goal",
+				TSNS:   toMonoNS(e.ts),
+				Values: map[string]float64{"bytes": float64(e.args[1])},
+			})
 		case evGoBlock:
 			if e.g != 0 {
 				reason := lookupStr(e.gen, e.args[1])
@@ -369,10 +441,23 @@ func ParseGoTrace(data []byte) (*GoTrace, error) {
 		}
 	}
 
+	// Preserve a GC cycle still in progress at the end of a FlightRecorder snapshot.
+	if gcActive && maxTS >= gcStartTS {
+		sNS, eNS := toMonoNS(gcStartTS), toMonoNS(maxTS)
+		if eNS >= sNS {
+			out.GCCycles = append(out.GCCycles, TraceInterval{
+				Kind:    "gc",
+				Name:    fmt.Sprintf("GC#%d", len(out.GCCycles)+1),
+				StartNS: sNS,
+				EndNS:   eNS,
+			})
+		}
+	}
+
 	return out, nil
 }
 
-func parseBatch(gen, mID, batchTS uint64, payload []byte, out *GoTrace, genStrings map[uint64]map[uint64]string, events *[]rawTimedEv) error {
+func parseBatch(gen, mID, batchTS uint64, payload []byte, out *GoTrace, genStrings map[uint64]map[uint64]string, events *[]rawTimedEv, minTS, maxTS *uint64) error {
 	br := bufio.NewReader(bytes.NewReader(payload))
 	first, err := br.ReadByte()
 	if errors.Is(err, io.EOF) {
@@ -488,6 +573,14 @@ func parseBatch(gen, mID, batchTS uint64, payload []byte, out *GoTrace, genStrin
 		if argc > 0 {
 			curTS += args[0]
 		}
+		if curTS > 0 {
+			if *minTS == 0 || curTS < *minTS {
+				*minTS = curTS
+			}
+			if curTS > *maxTS {
+				*maxTS = curTS
+			}
+		}
 		out.TotalEvents++
 
 		switch b {
@@ -500,7 +593,10 @@ func parseBatch(gen, mID, batchTS uint64, payload []byte, out *GoTrace, genStrin
 		}
 
 		switch b {
-		case evSTWBegin, evSTWEnd, evGCBegin, evGCEnd,
+		case evSTWBegin, evSTWEnd,
+			evGCActive, evGCBegin, evGCEnd,
+			evGCMarkAssistAct, evGCMarkAssistBegin, evGCMarkAssistEnd,
+			evHeapAlloc, evHeapGoal,
 			evGoBlock, evGoStart,
 			evUserRegionBegin, evUserRegionEnd,
 			evUserTaskBegin, evUserTaskEnd:
