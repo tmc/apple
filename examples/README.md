@@ -76,7 +76,7 @@ or install with `go build -o ...` until they are aliased or migrated.
 ### System, Kernel, Virtualization & IPC
 | Domain | Highlights |
 | --- | --- |
-| [`kernel/`](kernel/) | `apfs-cow-timemachine`, `apfs-weight-clone`, `kv-vm-snapshot`, `machexc`, `machportkevent`, `purgeable-kv-pool`, `searchfs`, `vmremap` |
+| [`kernel/`](kernel/) | `apfs-cow-sandbox`, `apfs-cow-timemachine`, `apfs-extent-xray`, `apfs-sync-bench`, `apfs-weight-checkpoint`, `apfs-weight-clone`, `kv-vm-snapshot`, `machexc`, `machportkevent`, `purgeable-kv-pool`, `searchfs`, `vmremap` |
 | [`mach/`](mach/) | `modelservice` |
 | [`hypervisor/`](hypervisor/) | `hvinfo` |
 | [`virtualization/`](virtualization/) | `agent-microvm`, `vminfo` |
