@@ -45,13 +45,13 @@ func (sc SignpostSupportUniquePIDFilterClass) Alloc() SignpostSupportUniquePIDFi
 
 // # Methods
 //
+//   - [SignpostSupportUniquePIDFilter._compoundPredicateType]
+//   - [SignpostSupportUniquePIDFilter._wantsNotEqual]
 //   - [SignpostSupportUniquePIDFilter.AddUniquePIDNumber]
 //   - [SignpostSupportUniquePIDFilter.AddUniquePIDNumberSet]
 //   - [SignpostSupportUniquePIDFilter.PassesUniquePIDNumber]
-//   - [SignpostSupportUniquePIDFilter._compoundPredicateType]
-//   - [SignpostSupportUniquePIDFilter._wantsNotEqual]
-//   - [SignpostSupportUniquePIDFilter.UniquePidSet]
 //   - [SignpostSupportUniquePIDFilter.PredicateEquivalent]
+//   - [SignpostSupportUniquePIDFilter.UniquePidSet]
 type SignpostSupportUniquePIDFilter struct {
 	objectivec.Object
 }
@@ -68,25 +68,25 @@ var _ ISignpostSupportUniquePIDFilter = SignpostSupportUniquePIDFilter{}
 //
 // # Methods
 //
+//   - [ISignpostSupportUniquePIDFilter._compoundPredicateType]
+//   - [ISignpostSupportUniquePIDFilter._wantsNotEqual]
 //   - [ISignpostSupportUniquePIDFilter.AddUniquePIDNumber]
 //   - [ISignpostSupportUniquePIDFilter.AddUniquePIDNumberSet]
 //   - [ISignpostSupportUniquePIDFilter.PassesUniquePIDNumber]
-//   - [ISignpostSupportUniquePIDFilter._compoundPredicateType]
-//   - [ISignpostSupportUniquePIDFilter._wantsNotEqual]
-//   - [ISignpostSupportUniquePIDFilter.UniquePidSet]
 //   - [ISignpostSupportUniquePIDFilter.PredicateEquivalent]
+//   - [ISignpostSupportUniquePIDFilter.UniquePidSet]
 type ISignpostSupportUniquePIDFilter interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AddUniquePIDNumber(pidnumber objectivec.IObject)
-	AddUniquePIDNumberSet(set objectivec.IObject)
-	PassesUniquePIDNumber(pidnumber objectivec.IObject) bool
 	_compoundPredicateType() uint64
 	_wantsNotEqual() bool
-	UniquePidSet() foundation.INSSet
+	AddUniquePIDNumber(pIDNumber objectivec.IObject)
+	AddUniquePIDNumberSet(set objectivec.IObject)
+	PassesUniquePIDNumber(pIDNumber objectivec.IObject) bool
 	PredicateEquivalent() foundation.NSPredicate
+	UniquePidSet() foundation.INSSet
 }
 
 // Init initializes the instance.
@@ -108,14 +108,14 @@ func NewSignpostSupportUniquePIDFilter() SignpostSupportUniquePIDFilter {
 	return rv
 }
 
-func (s SignpostSupportUniquePIDFilter) AddUniquePIDNumber(pidnumber objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addUniquePIDNumber:"), pidnumber)
+func (s SignpostSupportUniquePIDFilter) AddUniquePIDNumber(pIDNumber objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addUniquePIDNumber:"), pIDNumber)
 }
 func (s SignpostSupportUniquePIDFilter) AddUniquePIDNumberSet(set objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addUniquePIDNumberSet:"), set)
 }
-func (s SignpostSupportUniquePIDFilter) PassesUniquePIDNumber(pidnumber objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesUniquePIDNumber:"), pidnumber)
+func (s SignpostSupportUniquePIDFilter) PassesUniquePIDNumber(pIDNumber objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesUniquePIDNumber:"), pIDNumber)
 	return rv
 }
 
@@ -153,11 +153,11 @@ func (s SignpostSupportUniquePIDFilter) WantsNotEqual() (bool, error) {
 	}
 	return s._wantsNotEqual(), nil
 }
-func (s SignpostSupportUniquePIDFilter) UniquePidSet() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("uniquePidSet"))
-	return foundation.NSSetFromID(objc.ID(rv))
-}
 func (s SignpostSupportUniquePIDFilter) PredicateEquivalent() foundation.NSPredicate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("predicateEquivalent"))
 	return foundation.NSPredicateFromID(objc.ID(rv))
+}
+func (s SignpostSupportUniquePIDFilter) UniquePidSet() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("uniquePidSet"))
+	return foundation.NSSetFromID(objc.ID(rv))
 }

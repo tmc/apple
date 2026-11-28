@@ -13,11 +13,14 @@ import (
 type MTLDeserializerDecoder interface {
 	objectivec.IObject
 
+	// DecodeWithHeaderWithIterator protocol.
+	DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject)
+
 	// Fault protocol.
 	Fault()
 
-	// DecodeWithHeaderWithIterator protocol.
-	DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject)
+	// Type protocol.
+	Type() byte
 }
 
 // MTLDeserializerDecoderObject wraps an existing Objective-C object that conforms to the MTLDeserializerDecoder protocol.
@@ -37,9 +40,13 @@ func MTLDeserializerDecoderObjectFromID(id objc.ID) MTLDeserializerDecoderObject
 	}
 }
 
+func (o MTLDeserializerDecoderObject) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
+}
 func (o MTLDeserializerDecoderObject) Fault() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("fault"))
 }
-func (o MTLDeserializerDecoderObject) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
+func (o MTLDeserializerDecoderObject) Type() byte {
+	rv := objc.SendIfResponds[byte](o.ID, objc.Sel("type"))
+	return rv
 }

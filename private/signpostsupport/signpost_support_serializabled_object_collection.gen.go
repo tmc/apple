@@ -46,13 +46,13 @@ func (sc SignpostSupportSerializabledObjectCollectionClass) Alloc() SignpostSupp
 
 // # Methods
 //
-//   - [SignpostSupportSerializabledObjectCollection.NewSerializedCollection]
-//   - [SignpostSupportSerializabledObjectCollection.InitWithDataErrorOut]
-//   - [SignpostSupportSerializabledObjectCollection.InitWithSerializeableObjectArray]
-//   - [SignpostSupportSerializabledObjectCollection.ObjectArray]
 //   - [SignpostSupportSerializabledObjectCollection.FormatVersion]
 //   - [SignpostSupportSerializabledObjectCollection.MachContinuousTimeFirst]
 //   - [SignpostSupportSerializabledObjectCollection.MachContinuousTimeLast]
+//   - [SignpostSupportSerializabledObjectCollection.NewSerializedCollection]
+//   - [SignpostSupportSerializabledObjectCollection.ObjectArray]
+//   - [SignpostSupportSerializabledObjectCollection.InitWithDataErrorOut]
+//   - [SignpostSupportSerializabledObjectCollection.InitWithSerializeableObjectArray]
 type SignpostSupportSerializabledObjectCollection struct {
 	objectivec.Object
 }
@@ -69,25 +69,25 @@ var _ ISignpostSupportSerializabledObjectCollection = SignpostSupportSerializabl
 //
 // # Methods
 //
-//   - [ISignpostSupportSerializabledObjectCollection.NewSerializedCollection]
-//   - [ISignpostSupportSerializabledObjectCollection.InitWithDataErrorOut]
-//   - [ISignpostSupportSerializabledObjectCollection.InitWithSerializeableObjectArray]
-//   - [ISignpostSupportSerializabledObjectCollection.ObjectArray]
 //   - [ISignpostSupportSerializabledObjectCollection.FormatVersion]
 //   - [ISignpostSupportSerializabledObjectCollection.MachContinuousTimeFirst]
 //   - [ISignpostSupportSerializabledObjectCollection.MachContinuousTimeLast]
+//   - [ISignpostSupportSerializabledObjectCollection.NewSerializedCollection]
+//   - [ISignpostSupportSerializabledObjectCollection.ObjectArray]
+//   - [ISignpostSupportSerializabledObjectCollection.InitWithDataErrorOut]
+//   - [ISignpostSupportSerializabledObjectCollection.InitWithSerializeableObjectArray]
 type ISignpostSupportSerializabledObjectCollection interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	NewSerializedCollection(collection bool) objectivec.IObject
-	InitWithDataErrorOut(data objectivec.IObject, out []objectivec.IObject) SignpostSupportSerializabledObjectCollection
-	InitWithSerializeableObjectArray(array objectivec.IObject) SignpostSupportSerializabledObjectCollection
-	ObjectArray() foundation.INSArray
 	FormatVersion() foundation.NSNumber
 	MachContinuousTimeFirst() uint64
 	MachContinuousTimeLast() uint64
+	NewSerializedCollection(collection bool) objectivec.IObject
+	ObjectArray() foundation.INSArray
+	InitWithDataErrorOut(data objectivec.IObject, out []objectivec.IObject) SignpostSupportSerializabledObjectCollection
+	InitWithSerializeableObjectArray(array objectivec.IObject) SignpostSupportSerializabledObjectCollection
 }
 
 // Init initializes the instance.
@@ -152,13 +152,14 @@ func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializ
 func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) CanDeserializedDictionaryForDataErrorOut() bool {
 	return objc.RespondsToSelector(objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_deserializedDictionaryForData:errorOut:"))
 }
-func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) _enumerateSignpostObjectsInDeserializedCollectionDictionaryProcessingBlockErrorOut(dictionary objectivec.IObject, block unsafe.Pointer, out []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_enumerateSignpostObjectsInDeserializedCollectionDictionary:processingBlock:errorOut:"), dictionary, block, objectivec.IObjectSliceToNSArray(out))
+func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) _enumerateSignpostObjectsInDeserializedCollectionDictionaryProcessingBlockErrorOut(dictionary objectivec.IObject, block VoidHandler, out []objectivec.IObject) bool {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_enumerateSignpostObjectsInDeserializedCollectionDictionary:processingBlock:errorOut:"), dictionary, _block1, out)
 	return rv
 }
 
 // EnumerateSignpostObjectsInDeserializedCollectionDictionaryProcessingBlockErrorOut is an exported wrapper for the private method _enumerateSignpostObjectsInDeserializedCollectionDictionaryProcessingBlockErrorOut.
-func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) EnumerateSignpostObjectsInDeserializedCollectionDictionaryProcessingBlockErrorOut(dictionary objectivec.IObject, block unsafe.Pointer, out []objectivec.IObject) (bool, error) {
+func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) EnumerateSignpostObjectsInDeserializedCollectionDictionaryProcessingBlockErrorOut(dictionary objectivec.IObject, block VoidHandler, out []objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_enumerateSignpostObjectsInDeserializedCollectionDictionary:processingBlock:errorOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_enumerateSignpostObjectsInDeserializedCollectionDictionary:processingBlock:errorOut:"}
 		return false, err
@@ -188,19 +189,18 @@ func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializ
 func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) CanVersionIsSupported() bool {
 	return objc.RespondsToSelector(objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_versionIsSupported:"))
 }
-func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) EnumerateSignpostSupportObjectsInSerializedCollectionProcessingBlockErrorOut(collection objectivec.IObject, block unsafe.Pointer, out []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("enumerateSignpostSupportObjectsInSerializedCollection:processingBlock:errorOut:"), collection, block, objectivec.IObjectSliceToNSArray(out))
+func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) EnumerateSignpostSupportObjectsInSerializedCollectionProcessingBlockErrorOut(collection objectivec.IObject, block VoidHandler, out []objectivec.IObject) bool {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("enumerateSignpostSupportObjectsInSerializedCollection:processingBlock:errorOut:"), collection, _block1, out)
 	return rv
 }
-func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) TimeRangeForSerializedCollectionContinuousTimeFirstOutContinuousTimeLastOutErrorOut(collection objectivec.IObject, out *uint64, out2 *uint64, out3 []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("timeRangeForSerializedCollection:continuousTimeFirstOut:continuousTimeLastOut:errorOut:"), collection, unsafe.Pointer(out), unsafe.Pointer(out2), objectivec.IObjectSliceToNSArray(out3))
-	return rv
+func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) TimeRangeForSerializedCollectionContinuousTimeFirstOutContinuousTimeLastOutErrorOut(collection objectivec.IObject, out3 []objectivec.IObject) (uint64, uint64, bool) {
+	var out uint64
+	var out2 uint64
+	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("timeRangeForSerializedCollection:continuousTimeFirstOut:continuousTimeLastOut:errorOut:"), collection, unsafe.Pointer(&out), unsafe.Pointer(&out2), out3)
+	return out, out2, rv
 }
 
-func (s SignpostSupportSerializabledObjectCollection) ObjectArray() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("objectArray"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
 func (s SignpostSupportSerializabledObjectCollection) FormatVersion() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("formatVersion"))
 	return foundation.NSNumberFromID(objc.ID(rv))
@@ -212,4 +212,8 @@ func (s SignpostSupportSerializabledObjectCollection) MachContinuousTimeFirst() 
 func (s SignpostSupportSerializabledObjectCollection) MachContinuousTimeLast() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("machContinuousTimeLast"))
 	return rv
+}
+func (s SignpostSupportSerializabledObjectCollection) ObjectArray() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("objectArray"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }

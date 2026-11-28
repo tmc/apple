@@ -3,8 +3,6 @@
 package gputoolstransport
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -20,13 +18,13 @@ type GTLaunchService interface {
 	LaunchReplayServiceError(service objectivec.IObject) (bool, error)
 
 	// ProcessStateForServiceCompletionHandler protocol.
-	ProcessStateForServiceCompletionHandler(service uint64, handler unsafe.Pointer)
+	ProcessStateForServiceCompletionHandler(service uint64, handler GTProcessStateErrorHandler)
 
 	// ResumeServiceError protocol.
 	ResumeServiceError(service uint64) (bool, error)
 
 	// SymbolicatorForServiceCompletionHandler protocol.
-	SymbolicatorForServiceCompletionHandler(service uint64, handler unsafe.Pointer)
+	SymbolicatorForServiceCompletionHandler(service uint64, handler DataHandler)
 }
 
 // GTLaunchServiceObject wraps an existing Objective-C object that conforms to the GTLaunchService protocol.
@@ -60,8 +58,9 @@ func (o GTLaunchServiceObject) LaunchReplayServiceError(service objectivec.IObje
 	}
 	return rv, nil
 }
-func (o GTLaunchServiceObject) ProcessStateForServiceCompletionHandler(service uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("processStateForService:completionHandler:"), service, handler)
+func (o GTLaunchServiceObject) ProcessStateForServiceCompletionHandler(service uint64, handler GTProcessStateErrorHandler) {
+	_block1, _ := NewGTProcessStateErrorBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("processStateForService:completionHandler:"), service, _block1)
 }
 func (o GTLaunchServiceObject) ResumeServiceError(service uint64) (bool, error) {
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("resumeService:error:"), service)
@@ -70,6 +69,7 @@ func (o GTLaunchServiceObject) ResumeServiceError(service uint64) (bool, error) 
 	}
 	return rv, nil
 }
-func (o GTLaunchServiceObject) SymbolicatorForServiceCompletionHandler(service uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, handler)
+func (o GTLaunchServiceObject) SymbolicatorForServiceCompletionHandler(service uint64, handler DataHandler) {
+	_block1, _ := NewDataBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, _block1)
 }

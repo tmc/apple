@@ -45,10 +45,9 @@ func (gc GPURawCounterSelectClass) Alloc() GPURawCounterSelect {
 
 // # Methods
 //
-//   - [GPURawCounterSelect.Dealloc]
-//   - [GPURawCounterSelect.InitWithNameOptions]
 //   - [GPURawCounterSelect.Name]
 //   - [GPURawCounterSelect.Options]
+//   - [GPURawCounterSelect.InitWithNameOptions]
 type GPURawCounterSelect struct {
 	objectivec.Object
 }
@@ -65,19 +64,17 @@ var _ IGPURawCounterSelect = GPURawCounterSelect{}
 //
 // # Methods
 //
-//   - [IGPURawCounterSelect.Dealloc]
-//   - [IGPURawCounterSelect.InitWithNameOptions]
 //   - [IGPURawCounterSelect.Name]
 //   - [IGPURawCounterSelect.Options]
+//   - [IGPURawCounterSelect.InitWithNameOptions]
 type IGPURawCounterSelect interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	InitWithNameOptions(name objectivec.IObject, options objectivec.IObject) GPURawCounterSelect
 	Name() string
 	Options() foundation.INSDictionary
+	InitWithNameOptions(name objectivec.IObject, options objectivec.IObject) GPURawCounterSelect
 }
 
 // Init initializes the instance.
@@ -105,9 +102,6 @@ func NewGPURawCounterSelectWithNameOptions(name objectivec.IObject, options obje
 	return GPURawCounterSelectFromID(rv)
 }
 
-func (g GPURawCounterSelect) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GPURawCounterSelect) InitWithNameOptions(name objectivec.IObject, options objectivec.IObject) GPURawCounterSelect {
 	rv := objc.SendIfResponds[GPURawCounterSelect](g.ID, objc.Sel("initWithName:options:"), name, options)
 	return rv

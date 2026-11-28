@@ -4,7 +4,6 @@ package glkit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -212,8 +211,8 @@ type IGLKBaseEffect interface {
 	LightingType() GLKLightingType
 	SetLightingType(value GLKLightingType)
 	// A Boolean value that indicates whether lighting is calculated for both sides of a primitive.
-	LightModelTwoSided() unsafe.Pointer
-	SetLightModelTwoSided(value unsafe.Pointer)
+	LightModelTwoSided() uint8
+	SetLightModelTwoSided(value uint8)
 	// The material properties used when calculating the light values for a rendered primitive.
 	Material() IGLKEffectPropertyMaterial
 	// The ambient color applied to all primitives rendered by the effect.
@@ -244,11 +243,11 @@ type IGLKBaseEffect interface {
 	// Topic: Configuring Color Information
 
 	// A Boolean value that indicates whether or not to use the color vertex attribute when calculating the light’s interaction with the material.
-	ColorMaterialEnabled() unsafe.Pointer
-	SetColorMaterialEnabled(value unsafe.Pointer)
+	ColorMaterialEnabled() uint8
+	SetColorMaterialEnabled(value uint8)
 	// A Boolean value that indicates whether or not to use the constant color.
-	UseConstantColor() unsafe.Pointer
-	SetUseConstantColor(value unsafe.Pointer)
+	UseConstantColor() uint8
+	SetUseConstantColor(value uint8)
 	// A constant color, used when per-vertex color data is not provided.
 	ConstantColor() GLKVector4
 	SetConstantColor(value GLKVector4)
@@ -346,11 +345,11 @@ func (g GLKBaseEffect) SetLightingType(value GLKLightingType) {
 // theoretically be visible to the camera.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect/lightModelTwoSided
-func (g GLKBaseEffect) LightModelTwoSided() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("lightModelTwoSided"))
+func (g GLKBaseEffect) LightModelTwoSided() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("lightModelTwoSided"))
 	return rv
 }
-func (g GLKBaseEffect) SetLightModelTwoSided(value unsafe.Pointer) {
+func (g GLKBaseEffect) SetLightModelTwoSided(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setLightModelTwoSided:"), value)
 }
 
@@ -458,11 +457,11 @@ func (g GLKBaseEffect) Fog() IGLKEffectPropertyFog {
 // default value is `GL_FALSE`.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect/colorMaterialEnabled
-func (g GLKBaseEffect) ColorMaterialEnabled() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("colorMaterialEnabled"))
+func (g GLKBaseEffect) ColorMaterialEnabled() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("colorMaterialEnabled"))
 	return rv
 }
-func (g GLKBaseEffect) SetColorMaterialEnabled(value unsafe.Pointer) {
+func (g GLKBaseEffect) SetColorMaterialEnabled(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setColorMaterialEnabled:"), value)
 }
 
@@ -479,11 +478,11 @@ func (g GLKBaseEffect) SetColorMaterialEnabled(value unsafe.Pointer) {
 // See: https://developer.apple.com/documentation/GLKit/GLKBaseEffect/useConstantColor
 //
 // [GLKVertexAttrib.color]: https://developer.apple.com/documentation/GLKit/GLKVertexAttrib/color
-func (g GLKBaseEffect) UseConstantColor() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("useConstantColor"))
+func (g GLKBaseEffect) UseConstantColor() uint8 {
+	rv := objc.Send[uint8](g.ID, objc.Sel("useConstantColor"))
 	return rv
 }
-func (g GLKBaseEffect) SetUseConstantColor(value unsafe.Pointer) {
+func (g GLKBaseEffect) SetUseConstantColor(value uint8) {
 	objc.Send[struct{}](g.ID, objc.Sel("setUseConstantColor:"), value)
 }
 

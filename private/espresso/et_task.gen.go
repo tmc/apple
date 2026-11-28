@@ -228,10 +228,10 @@ func (e ETTask) RunInferenceOutputNamesBatchCallback(inference objectivec.IObjec
 	return rv
 }
 func (e ETTask) SaveNetwork(network objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("saveNetwork:"), network)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("saveNetwork:"), network)
 }
 func (e ETTask) SaveNetworkRevertToInferenceMode(network objectivec.IObject, mode bool) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("saveNetwork:revertToInferenceMode:"), network, mode)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("saveNetwork:revertToInferenceMode:"), network, mode)
 }
 func (e ETTask) InitWithModelDefOptimizerDefExtractor(def objectivec.IObject, def2 objectivec.IObject, extractor objectivec.IObject) ETTask {
 	rv := objc.SendIfResponds[ETTask](e.ID, objc.Sel("initWithModelDef:optimizerDef:extractor:"), def, def2, extractor)

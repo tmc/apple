@@ -47,10 +47,10 @@ func (sc SignpostStreamEventClass) Alloc() SignpostStreamEvent {
 //
 //   - [SignpostStreamEvent._totalFrameCount]
 //   - [SignpostStreamEvent.Set_totalFrameCount]
-//   - [SignpostStreamEvent.TimeoutSource]
-//   - [SignpostStreamEvent.SetTimeoutSource]
 //   - [SignpostStreamEvent.SerialNumber]
 //   - [SignpostStreamEvent.SetSerialNumber]
+//   - [SignpostStreamEvent.TimeoutSource]
+//   - [SignpostStreamEvent.SetTimeoutSource]
 type SignpostStreamEvent struct {
 	SignpostEvent
 }
@@ -69,10 +69,10 @@ var _ ISignpostStreamEvent = SignpostStreamEvent{}
 //
 //   - [ISignpostStreamEvent._totalFrameCount]
 //   - [ISignpostStreamEvent.Set_totalFrameCount]
-//   - [ISignpostStreamEvent.TimeoutSource]
-//   - [ISignpostStreamEvent.SetTimeoutSource]
 //   - [ISignpostStreamEvent.SerialNumber]
 //   - [ISignpostStreamEvent.SetSerialNumber]
+//   - [ISignpostStreamEvent.TimeoutSource]
+//   - [ISignpostStreamEvent.SetTimeoutSource]
 type ISignpostStreamEvent interface {
 	ISignpostEvent
 
@@ -80,10 +80,10 @@ type ISignpostStreamEvent interface {
 
 	_totalFrameCount() uint64
 	Set_totalFrameCount(value uint64)
-	TimeoutSource() objectivec.Object
-	SetTimeoutSource(value objectivec.Object)
 	SerialNumber() uint64
 	SetSerialNumber(value uint64)
+	TimeoutSource() objectivec.Object
+	SetTimeoutSource(value objectivec.Object)
 }
 
 // Init initializes the instance.
@@ -129,9 +129,9 @@ func NewSignpostStreamEventWithSubsystemCategoryTimebaseRatio(subsystem objectiv
 	return SignpostStreamEventFromID(rv)
 }
 
-func NewSignpostStreamEventWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date unsafe.Pointer, zone unsafe.Pointer, frames objectivec.IObject) SignpostStreamEvent {
+func NewSignpostStreamEventWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone, frames objectivec.IObject) SignpostStreamEvent {
 	instance := getSignpostStreamEventClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, date, zone, frames)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone), frames)
 	return SignpostStreamEventFromID(rv)
 }
 
@@ -155,17 +155,17 @@ func (s SignpostStreamEvent) TotalFrameCount() (uint64, error) {
 func (s SignpostStreamEvent) Set_totalFrameCount(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_totalFrameCount:"), value)
 }
-func (s SignpostStreamEvent) TimeoutSource() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("timeoutSource"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (s SignpostStreamEvent) SetTimeoutSource(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTimeoutSource:"), value)
-}
 func (s SignpostStreamEvent) SerialNumber() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("serialNumber"))
 	return rv
 }
 func (s SignpostStreamEvent) SetSerialNumber(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerialNumber:"), value)
+}
+func (s SignpostStreamEvent) TimeoutSource() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("timeoutSource"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (s SignpostStreamEvent) SetTimeoutSource(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTimeoutSource:"), value)
 }

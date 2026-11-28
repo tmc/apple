@@ -257,7 +257,7 @@ type INSPrintOperation interface {
 	// The current page number being printed.
 	CurrentPage() int
 	// The range of pages associated with the print operation.
-	PageRange() foundation.Range
+	PageRange() foundation.NSRange
 	// The print order for the pages of the operation.
 	PageOrder() NSPrintingPageOrder
 	SetPageOrder(value NSPrintingPageOrder)
@@ -827,9 +827,9 @@ func (p NSPrintOperation) CurrentPage() int {
 // count may be set to [NSIntegerMax].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/pageRange
-func (p NSPrintOperation) PageRange() foundation.Range {
+func (p NSPrintOperation) PageRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](p.ID, objc.Sel("pageRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // The print order for the pages of the operation.

@@ -44,9 +44,13 @@ func (dc DYShaderAnalyzerClass) Alloc() DYShaderAnalyzer {
 
 // # Methods
 //
-//   - [DYShaderAnalyzer.SetupForAnalysis]
+//   - [DYShaderAnalyzer.AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData]
+//   - [DYShaderAnalyzer.AnalyzeFragmentBinaryUscSamplesTargetIndex]
+//   - [DYShaderAnalyzer.AnalyzeVertexBinaryUscSamplesTargetIndex]
+//   - [DYShaderAnalyzer.AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath]
 //   - [DYShaderAnalyzer.DisassembleBinary]
 //   - [DYShaderAnalyzer.PlatformShaderAnalyzer]
+//   - [DYShaderAnalyzer.SetupForAnalysis]
 //   - [DYShaderAnalyzer.InitWithDelegate]
 type DYShaderAnalyzer struct {
 	objectivec.Object
@@ -64,18 +68,26 @@ var _ IDYShaderAnalyzer = DYShaderAnalyzer{}
 //
 // # Methods
 //
-//   - [IDYShaderAnalyzer.SetupForAnalysis]
+//   - [IDYShaderAnalyzer.AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData]
+//   - [IDYShaderAnalyzer.AnalyzeFragmentBinaryUscSamplesTargetIndex]
+//   - [IDYShaderAnalyzer.AnalyzeVertexBinaryUscSamplesTargetIndex]
+//   - [IDYShaderAnalyzer.AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath]
 //   - [IDYShaderAnalyzer.DisassembleBinary]
 //   - [IDYShaderAnalyzer.PlatformShaderAnalyzer]
+//   - [IDYShaderAnalyzer.SetupForAnalysis]
 //   - [IDYShaderAnalyzer.InitWithDelegate]
 type IDYShaderAnalyzer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetupForAnalysis()
+	AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData(binary objectivec.IObject, samples objectivec.IObject, index int32, segment objectivec.IObject, key objectivec.IObject, path objectivec.IObject, master uint32, data objectivec.IObject) objectivec.IObject
+	AnalyzeFragmentBinaryUscSamplesTargetIndex(binary objectivec.IObject, samples objectivec.IObject, index int32) objectivec.IObject
+	AnalyzeVertexBinaryUscSamplesTargetIndex(binary objectivec.IObject, samples objectivec.IObject, index int32) objectivec.IObject
+	AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath(binary objectivec.IObject, samples objectivec.IObject, index int32, key objectivec.IObject, path objectivec.IObject) objectivec.IObject
 	DisassembleBinary(binary objectivec.IObject) objectivec.IObject
 	PlatformShaderAnalyzer() objectivec.IObject
+	SetupForAnalysis()
 	InitWithDelegate(delegate objectivec.IObject) DYShaderAnalyzer
 }
 
@@ -104,8 +116,21 @@ func NewDYShaderAnalyzerWithDelegate(delegate objectivec.IObject) DYShaderAnalyz
 	return DYShaderAnalyzerFromID(rv)
 }
 
-func (d DYShaderAnalyzer) SetupForAnalysis() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupForAnalysis"))
+func (d DYShaderAnalyzer) AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData(binary objectivec.IObject, samples objectivec.IObject, index int32, segment objectivec.IObject, key objectivec.IObject, path objectivec.IObject, master uint32, data objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analyzeBinary:uscSamples:targetIndex:withTextSegment:withKey:withShaderSourcePath:forDataMaster:withPerDrawLimiterData:"), binary, samples, index, segment, key, path, master, data)
+	return objectivec.Object{ID: rv}
+}
+func (d DYShaderAnalyzer) AnalyzeFragmentBinaryUscSamplesTargetIndex(binary objectivec.IObject, samples objectivec.IObject, index int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analyzeFragmentBinary:uscSamples:targetIndex:"), binary, samples, index)
+	return objectivec.Object{ID: rv}
+}
+func (d DYShaderAnalyzer) AnalyzeVertexBinaryUscSamplesTargetIndex(binary objectivec.IObject, samples objectivec.IObject, index int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analyzeVertexBinary:uscSamples:targetIndex:"), binary, samples, index)
+	return objectivec.Object{ID: rv}
+}
+func (d DYShaderAnalyzer) AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath(binary objectivec.IObject, samples objectivec.IObject, index int32, key objectivec.IObject, path objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analyzedBinary:processedUscSamples:targetIndex:withKey:withShaderSourcePath:"), binary, samples, index, key, path)
+	return objectivec.Object{ID: rv}
 }
 func (d DYShaderAnalyzer) DisassembleBinary(binary objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("disassembleBinary:"), binary)
@@ -115,16 +140,19 @@ func (d DYShaderAnalyzer) PlatformShaderAnalyzer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("platformShaderAnalyzer"))
 	return objectivec.Object{ID: rv}
 }
+func (d DYShaderAnalyzer) SetupForAnalysis() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupForAnalysis"))
+}
 func (d DYShaderAnalyzer) InitWithDelegate(delegate objectivec.IObject) DYShaderAnalyzer {
 	rv := objc.SendIfResponds[DYShaderAnalyzer](d.ID, objc.Sel("initWithDelegate:"), delegate)
 	return rv
 }
 
-func (_DYShaderAnalyzerClass DYShaderAnalyzerClass) SupportRendererType(rendererType int) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderAnalyzerClass.class), objc.Sel("supportRendererType:"), rendererType)
-	return rv
-}
 func (_DYShaderAnalyzerClass DYShaderAnalyzerClass) IsDisassemblerAvailable() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderAnalyzerClass.class), objc.Sel("isDisassemblerAvailable"))
+	return rv
+}
+func (_DYShaderAnalyzerClass DYShaderAnalyzerClass) SupportRendererType(type_ int32) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderAnalyzerClass.class), objc.Sel("supportRendererType:"), type_)
 	return rv
 }

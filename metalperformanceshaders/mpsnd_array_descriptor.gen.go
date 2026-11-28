@@ -4,7 +4,6 @@ package metalperformanceshaders
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -155,7 +154,7 @@ func NewNDArrayDescriptor() MPSNDArrayDescriptor {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/init(dataType:dimensionCount:dimensionSizes:)
 func NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MPSDataType, numberOfDimensions uint, dimensionSizes *uint) MPSNDArrayDescriptor {
-	rv := objc.Send[objc.ID](objc.ID(getMPSNDArrayDescriptorClass().class), objc.Sel("descriptorWithDataType:dimensionCount:dimensionSizes:"), dataType, numberOfDimensions, unsafe.Pointer(dimensionSizes))
+	rv := objc.Send[objc.ID](objc.ID(getMPSNDArrayDescriptorClass().class), objc.Sel("descriptorWithDataType:dimensionCount:dimensionSizes:"), dataType, numberOfDimensions, dimensionSizes)
 	return MPSNDArrayDescriptorFromID(rv)
 }
 
@@ -201,12 +200,12 @@ func (n MPSNDArrayDescriptor) LengthOfDimension(dimensionIndex uint) uint {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/permute(withDimensionOrder:)
 func (n MPSNDArrayDescriptor) PermuteWithDimensionOrder(dimensionOrder *uint) {
-	objc.Send[objc.ID](n.ID, objc.Sel("permuteWithDimensionOrder:"), unsafe.Pointer(dimensionOrder))
+	objc.Send[objc.ID](n.ID, objc.Sel("permuteWithDimensionOrder:"), dimensionOrder)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/reshape(withDimensionCount:dimensionSizes:)
 func (n MPSNDArrayDescriptor) ReshapeWithDimensionCountDimensionSizes(numberOfDimensions uint, dimensionSizes *uint) {
-	objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithDimensionCount:dimensionSizes:"), numberOfDimensions, unsafe.Pointer(dimensionSizes))
+	objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithDimensionCount:dimensionSizes:"), numberOfDimensions, dimensionSizes)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/reshape(withShape:)

@@ -133,7 +133,7 @@ func (s MLSequenceConstraint) InitWithCoder(coder foundation.INSCoder) MLSequenc
 	return rv
 }
 func (s MLSequenceConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The description that all sequence elements must match.

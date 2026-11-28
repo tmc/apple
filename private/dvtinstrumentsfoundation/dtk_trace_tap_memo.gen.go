@@ -131,8 +131,8 @@ func NewDTKTraceTapMemo() DTKTraceTapMemo {
 }
 
 func (d DTKTraceTapMemo) Containers() foundation.NSValue {
-	rv := objc.SendIfResponds[foundation.NSValue](d.ID, objc.Sel("containers"))
-	return foundation.NSValue(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("containers"))
+	return foundation.NSValueFromID(objc.ID(rv))
 }
 func (d DTKTraceTapMemo) SetContainers(value foundation.NSValue) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setContainers:"), value)
@@ -173,8 +173,8 @@ func (d DTKTraceTapMemo) SetTriggerCount(value uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTriggerCount:"), value)
 }
 func (d DTKTraceTapMemo) TriggerIDs() foundation.NSData {
-	rv := objc.SendIfResponds[foundation.NSData](d.ID, objc.Sel("triggerIDs"))
-	return foundation.NSData(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("triggerIDs"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (d DTKTraceTapMemo) SetTriggerIDs(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTriggerIDs:"), value)

@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,13 +46,12 @@ func (gc GTTelemetryRequestBatchClass) Alloc() GTTelemetryRequestBatch {
 
 // # Methods
 //
-//   - [GTTelemetryRequestBatch.InitNoRequestID]
 //   - [GTTelemetryRequestBatch.RequestID]
 //   - [GTTelemetryRequestBatch.SetRequestID]
 //   - [GTTelemetryRequestBatch.Requests]
 //   - [GTTelemetryRequestBatch.SetRequests]
-//   - [GTTelemetryRequestBatch.CompletionHandler]
 //   - [GTTelemetryRequestBatch.SetCompletionHandler]
+//   - [GTTelemetryRequestBatch.InitNoRequestID]
 type GTTelemetryRequestBatch struct {
 	objectivec.Object
 }
@@ -69,25 +68,23 @@ var _ IGTTelemetryRequestBatch = GTTelemetryRequestBatch{}
 //
 // # Methods
 //
-//   - [IGTTelemetryRequestBatch.InitNoRequestID]
 //   - [IGTTelemetryRequestBatch.RequestID]
 //   - [IGTTelemetryRequestBatch.SetRequestID]
 //   - [IGTTelemetryRequestBatch.Requests]
 //   - [IGTTelemetryRequestBatch.SetRequests]
-//   - [IGTTelemetryRequestBatch.CompletionHandler]
 //   - [IGTTelemetryRequestBatch.SetCompletionHandler]
+//   - [IGTTelemetryRequestBatch.InitNoRequestID]
 type IGTTelemetryRequestBatch interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitNoRequestID() GTTelemetryRequestBatch
 	RequestID() uint64
 	SetRequestID(value uint64)
 	Requests() foundation.INSArray
 	SetRequests(value foundation.INSArray)
-	CompletionHandler() unsafe.Pointer
-	SetCompletionHandler(value unsafe.Pointer)
+	SetCompletionHandler(handler ErrorHandler)
+	InitNoRequestID() GTTelemetryRequestBatch
 }
 
 // Init initializes the instance.
@@ -115,6 +112,10 @@ func NewGTTelemetryRequestBatchNoRequestID() GTTelemetryRequestBatch {
 	return GTTelemetryRequestBatchFromID(rv)
 }
 
+func (g GTTelemetryRequestBatch) SetCompletionHandler(handler ErrorHandler) {
+	_block0, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCompletionHandler:"), _block0)
+}
 func (g GTTelemetryRequestBatch) InitNoRequestID() GTTelemetryRequestBatch {
 	rv := objc.SendIfResponds[GTTelemetryRequestBatch](g.ID, objc.Sel("initNoRequestID"))
 	return rv
@@ -134,10 +135,18 @@ func (g GTTelemetryRequestBatch) Requests() foundation.INSArray {
 func (g GTTelemetryRequestBatch) SetRequests(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequests:"), value)
 }
-func (g GTTelemetryRequestBatch) CompletionHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("completionHandler"))
-	return rv
-}
-func (g GTTelemetryRequestBatch) SetCompletionHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), value)
+
+// Set is a synchronous wrapper around [GTTelemetryRequestBatch.SetCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTTelemetryRequestBatch) Set(ctx context.Context) error {
+	done := make(chan error, 1)
+	g.SetCompletionHandler(func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

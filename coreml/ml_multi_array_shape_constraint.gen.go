@@ -139,7 +139,7 @@ func (m MLMultiArrayShapeConstraint) InitWithCoder(coder foundation.INSCoder) ML
 	return rv
 }
 func (m MLMultiArrayShapeConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Array of allowed shapes for a multiarray feature.

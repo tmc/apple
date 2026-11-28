@@ -204,6 +204,10 @@ type Element struct {
 	Write_buffers       IoVector
 }
 
+// Event
+type Event struct {
+}
+
 // FileDescriptor
 type FileDescriptor struct {
 	Field1 [1]uint32
@@ -323,6 +327,10 @@ type MmapedMemory struct {
 // Mutex
 type Mutex struct {
 	_unfair_lock OSUnfairLockS
+}
+
+// NSZone
+type NSZone struct {
 }
 
 // Nat

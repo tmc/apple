@@ -476,7 +476,7 @@ func (g GTMioTraceTimelineData) ArchivedData(data []objectivec.IObject) objectiv
 }
 func (g GTMioTraceTimelineData) ArchivedDataWithCompressionOriginalSizeError(compression int64, size *uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedDataWithCompression:originalSize:error:"), compression, unsafe.Pointer(size), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedDataWithCompression:originalSize:error:"), compression, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

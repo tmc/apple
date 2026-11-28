@@ -45,23 +45,23 @@ func (sc SSCAMetalLayerFrameStatsClass) Alloc() SSCAMetalLayerFrameStats {
 
 // # Methods
 //
-//   - [SSCAMetalLayerFrameStats.DictionaryRepresentation]
-//   - [SSCAMetalLayerFrameStats.JsonDescription]
-//   - [SSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
-//   - [SSCAMetalLayerFrameStats.ParentIntervalStats]
-//   - [SSCAMetalLayerFrameStats.FrameCount]
-//   - [SSCAMetalLayerFrameStats.FramesPerSecond]
-//   - [SSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
-//   - [SSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
-//   - [SSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
-//   - [SSCAMetalLayerFrameStats.OnGPUWalltimeStats]
-//   - [SSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
 //   - [SSCAMetalLayerFrameStats.CommandBufferCount]
 //   - [SSCAMetalLayerFrameStats.CommandBuffersPerSecond]
+//   - [SSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.DictionaryRepresentation]
+//   - [SSCAMetalLayerFrameStats.FrameCount]
+//   - [SSCAMetalLayerFrameStats.FramesPerSecond]
+//   - [SSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.JsonDescription]
+//   - [SSCAMetalLayerFrameStats.OnGPUWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.ParentIntervalStats]
+//   - [SSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
+//   - [SSCAMetalLayerFrameStats.DebugDescription]
+//   - [SSCAMetalLayerFrameStats.Description]
 //   - [SSCAMetalLayerFrameStats.Hash]
 //   - [SSCAMetalLayerFrameStats.Superclass]
-//   - [SSCAMetalLayerFrameStats.Description]
-//   - [SSCAMetalLayerFrameStats.DebugDescription]
 type SSCAMetalLayerFrameStats struct {
 	objectivec.Object
 }
@@ -78,45 +78,45 @@ var _ ISSCAMetalLayerFrameStats = SSCAMetalLayerFrameStats{}
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerFrameStats.DictionaryRepresentation]
-//   - [ISSCAMetalLayerFrameStats.JsonDescription]
-//   - [ISSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
-//   - [ISSCAMetalLayerFrameStats.ParentIntervalStats]
-//   - [ISSCAMetalLayerFrameStats.FrameCount]
-//   - [ISSCAMetalLayerFrameStats.FramesPerSecond]
-//   - [ISSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
-//   - [ISSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
-//   - [ISSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
-//   - [ISSCAMetalLayerFrameStats.OnGPUWalltimeStats]
-//   - [ISSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
 //   - [ISSCAMetalLayerFrameStats.CommandBufferCount]
 //   - [ISSCAMetalLayerFrameStats.CommandBuffersPerSecond]
+//   - [ISSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.DictionaryRepresentation]
+//   - [ISSCAMetalLayerFrameStats.FrameCount]
+//   - [ISSCAMetalLayerFrameStats.FramesPerSecond]
+//   - [ISSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.JsonDescription]
+//   - [ISSCAMetalLayerFrameStats.OnGPUWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.ParentIntervalStats]
+//   - [ISSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
+//   - [ISSCAMetalLayerFrameStats.DebugDescription]
+//   - [ISSCAMetalLayerFrameStats.Description]
 //   - [ISSCAMetalLayerFrameStats.Hash]
 //   - [ISSCAMetalLayerFrameStats.Superclass]
-//   - [ISSCAMetalLayerFrameStats.Description]
-//   - [ISSCAMetalLayerFrameStats.DebugDescription]
 type ISSCAMetalLayerFrameStats interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DictionaryRepresentation() objectivec.IObject
-	JsonDescription(description uint64) objectivec.IObject
-	InitWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats
-	ParentIntervalStats() ISSCAMetalLayerStats
-	FrameCount() uint64
-	FramesPerSecond() float64
-	TotalEndToEndWalltimeStats() ISSCAMLDurationStats
-	CpuEndToEndWalltimeStats() ISSCAMLDurationStats
-	GpuEndToEndWalltimeStats() ISSCAMLDurationStats
-	OnGPUWalltimeStats() ISSCAMLDurationStats
-	GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats
 	CommandBufferCount() uint64
 	CommandBuffersPerSecond() float64
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	CpuEndToEndWalltimeStats() ISSCAMLDurationStats
+	DictionaryRepresentation() objectivec.IObject
+	FrameCount() uint64
+	FramesPerSecond() float64
+	GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats
+	GpuEndToEndWalltimeStats() ISSCAMLDurationStats
+	JsonDescription(description uint64) objectivec.IObject
+	OnGPUWalltimeStats() ISSCAMLDurationStats
+	ParentIntervalStats() ISSCAMetalLayerStats
+	TotalEndToEndWalltimeStats() ISSCAMLDurationStats
+	InitWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -157,9 +157,25 @@ func (s SSCAMetalLayerFrameStats) InitWithSignpostAggregationParentIntervalStats
 	return rv
 }
 
-func (s SSCAMetalLayerFrameStats) ParentIntervalStats() ISSCAMetalLayerStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentIntervalStats"))
-	return SSCAMetalLayerStatsFromID(objc.ID(rv))
+func (s SSCAMetalLayerFrameStats) CommandBufferCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("commandBufferCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) CommandBuffersPerSecond() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("commandBuffersPerSecond"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) CpuEndToEndWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cpuEndToEndWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerFrameStats) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SSCAMetalLayerFrameStats) FrameCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("frameCount"))
@@ -169,47 +185,31 @@ func (s SSCAMetalLayerFrameStats) FramesPerSecond() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("framesPerSecond"))
 	return rv
 }
-func (s SSCAMetalLayerFrameStats) TotalEndToEndWalltimeStats() ISSCAMLDurationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalEndToEndWalltimeStats"))
-	return SSCAMLDurationStatsFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerFrameStats) CpuEndToEndWalltimeStats() ISSCAMLDurationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cpuEndToEndWalltimeStats"))
+func (s SSCAMetalLayerFrameStats) GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuDoneToCompletedWalltimeStats"))
 	return SSCAMLDurationStatsFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerFrameStats) GpuEndToEndWalltimeStats() ISSCAMLDurationStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuEndToEndWalltimeStats"))
 	return SSCAMLDurationStatsFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerFrameStats) OnGPUWalltimeStats() ISSCAMLDurationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onGPUWalltimeStats"))
-	return SSCAMLDurationStatsFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerFrameStats) GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuDoneToCompletedWalltimeStats"))
-	return SSCAMLDurationStatsFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerFrameStats) CommandBufferCount() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("commandBufferCount"))
-	return rv
-}
-func (s SSCAMetalLayerFrameStats) CommandBuffersPerSecond() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("commandBuffersPerSecond"))
-	return rv
-}
 func (s SSCAMetalLayerFrameStats) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
-func (s SSCAMetalLayerFrameStats) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SSCAMetalLayerFrameStats) OnGPUWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onGPUWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerFrameStats) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMetalLayerFrameStats) ParentIntervalStats() ISSCAMetalLayerStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentIntervalStats"))
+	return SSCAMetalLayerStatsFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerFrameStats) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMetalLayerFrameStats) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) TotalEndToEndWalltimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalEndToEndWalltimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
 }

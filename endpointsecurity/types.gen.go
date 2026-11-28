@@ -2261,6 +2261,18 @@ func (u *EsEvents) Tcc_modify() **EsEventTccModify {
 	return (**EsEventTccModify)(unsafe.Pointer(u))
 }
 
+// Bootstrap_check_in returns the union interpreted as *unsafe.Pointer.
+// The returned pointer aliases the receiver's memory.
+func (u *EsEvents) Bootstrap_check_in() *unsafe.Pointer {
+	return (*unsafe.Pointer)(unsafe.Pointer(u))
+}
+
+// Bootstrap_look_up returns the union interpreted as *unsafe.Pointer.
+// The returned pointer aliases the receiver's memory.
+func (u *EsEvents) Bootstrap_look_up() *unsafe.Pointer {
+	return (*unsafe.Pointer)(unsafe.Pointer(u))
+}
+
 // Es_events_t is a type alias for EsEvents for use in objc.Send[T] calls.
 type Es_events_t = EsEvents
 
@@ -2417,7 +2429,8 @@ type EsProcess struct {
 	Responsible_audit_token [32]byte               // The audit token of the process responsible for this process.
 	Parent_audit_token      [32]byte               // The audit token of the parent process.
 	Cs_validation_category  EsCsValidationCategory // es_cs_validation_category
-
+	Reserved                [16]uint8
+	Cdhash_full             EsToken
 }
 
 // Es_process_t is a type alias for EsProcess for use in objc.Send[T] calls.

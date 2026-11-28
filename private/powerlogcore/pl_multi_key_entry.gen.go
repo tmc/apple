@@ -45,10 +45,10 @@ func (pc PLMultiKeyEntryClass) Alloc() PLMultiKeyEntry {
 
 // # Methods
 //
-//   - [PLMultiKeyEntry.ObjectsForSubKeyOfSubKeyType]
 //   - [PLMultiKeyEntry.KeysForSubKeyOfSubKeyType]
 //   - [PLMultiKeyEntry.MultiKeys]
 //   - [PLMultiKeyEntry.SetMultiKeys]
+//   - [PLMultiKeyEntry.ObjectsForSubKeyOfSubKeyType]
 type PLMultiKeyEntry struct {
 	PLEntry
 }
@@ -65,19 +65,19 @@ var _ IPLMultiKeyEntry = PLMultiKeyEntry{}
 //
 // # Methods
 //
-//   - [IPLMultiKeyEntry.ObjectsForSubKeyOfSubKeyType]
 //   - [IPLMultiKeyEntry.KeysForSubKeyOfSubKeyType]
 //   - [IPLMultiKeyEntry.MultiKeys]
 //   - [IPLMultiKeyEntry.SetMultiKeys]
+//   - [IPLMultiKeyEntry.ObjectsForSubKeyOfSubKeyType]
 type IPLMultiKeyEntry interface {
 	IPLEntry
 
 	// Topic: Methods
 
-	ObjectsForSubKeyOfSubKeyType(key objectivec.IObject, type_ objectivec.IObject) objectivec.IObject
 	KeysForSubKeyOfSubKeyType(key objectivec.IObject, type_ objectivec.IObject) objectivec.IObject
 	MultiKeys() foundation.INSDictionary
 	SetMultiKeys(value foundation.INSDictionary)
+	ObjectsForSubKeyOfSubKeyType(key objectivec.IObject, type_ objectivec.IObject) objectivec.IObject
 }
 
 // Init initializes the instance.
@@ -141,12 +141,12 @@ func NewPLMultiKeyEntryWithEntryKeyWithRawData(key objectivec.IObject, data obje
 	return PLMultiKeyEntryFromID(rv)
 }
 
-func (p PLMultiKeyEntry) ObjectsForSubKeyOfSubKeyType(key objectivec.IObject, type_ objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("objectsForSubKey:ofSubKeyType:"), key, type_)
-	return objectivec.Object{ID: rv}
-}
 func (p PLMultiKeyEntry) KeysForSubKeyOfSubKeyType(key objectivec.IObject, type_ objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("keysForSubKey:ofSubKeyType:"), key, type_)
+	return objectivec.Object{ID: rv}
+}
+func (p PLMultiKeyEntry) ObjectsForSubKeyOfSubKeyType(key objectivec.IObject, type_ objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("objectsForSubKey:ofSubKeyType:"), key, type_)
 	return objectivec.Object{ID: rv}
 }
 

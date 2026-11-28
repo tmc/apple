@@ -151,10 +151,59 @@ func NewAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(med
 	return NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType, segmentConfigurations, trackID)
 }
 
+// NewAVAssetVideoTrackPlanChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAssetVideoTrackPlanChecked() (AVAssetVideoTrackPlan, error) {
+	if getAVAssetVideoTrackPlanClass().class == 0 {
+		return AVAssetVideoTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAssetVideoTrackPlanClass().class), objc.Sel("new")) {
+		return AVAssetVideoTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVAssetVideoTrackPlanClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVAssetVideoTrackPlan{}, objc.ErrInitFailed
+	}
+	return AVAssetVideoTrackPlanFromID(rv), nil
+}
+
+// NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackIDChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackIDChecked(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) (AVAssetVideoTrackPlan, error) {
+	if getAVAssetVideoTrackPlanClass().class == 0 {
+		return AVAssetVideoTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "initWithMediaType:segmentConfigurations:assemblyTrackID:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAssetVideoTrackPlanClass().class), objc.Sel("alloc")) {
+		return AVAssetVideoTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVAssetVideoTrackPlanClass().Alloc()
+	if instance.ID == 0 {
+		return AVAssetVideoTrackPlan{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMediaType:segmentConfigurations:assemblyTrackID:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVAssetVideoTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "initWithMediaType:segmentConfigurations:assemblyTrackID:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMediaType:segmentConfigurations:assemblyTrackID:"), objc.String(string(mediaType)), objectivec.IObjectSliceToNSArray(segmentConfigurations), trackID)
+	if rv == 0 {
+		return AVAssetVideoTrackPlan{}, objc.ErrInitFailed
+	}
+	return AVAssetVideoTrackPlanFromID(rv), nil
+}
+
 // Video codec type of this track
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVideoTrackPlan/videoCodecType
 func (a AVAssetVideoTrackPlan) VideoCodecType() AVVideoCodecType {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("videoCodecType"))
 	return AVVideoCodecType(foundation.NSStringFromID(rv).String())
+}
+
+// VideoCodecTypeChecked calls VideoCodecType if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetVideoTrackPlan) VideoCodecTypeChecked() (AVVideoCodecType, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("videoCodecType")) {
+		return *new(AVVideoCodecType), &objc.UnrecognizedSelectorError{Selector: "videoCodecType"}
+	}
+	return a.VideoCodecType(), nil
 }

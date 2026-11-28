@@ -110,5 +110,5 @@ func (i IOGPUMetalResourceStateCommandEncoder) UpdateTextureMappingModeIndirectB
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:"), mapping, mode, buffer, offset)
 }
 func (i IOGPUMetalResourceStateCommandEncoder) UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions(mappings objectivec.IObject, mode uint64, regions unsafe.Pointer, levels *uint64, slices *uint64, regions2 uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateTextureMappings:mode:regions:mipLevels:slices:numRegions:"), mappings, mode, regions, unsafe.Pointer(levels), unsafe.Pointer(slices), regions2)
+	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateTextureMappings:mode:regions:mipLevels:slices:numRegions:"), mappings, mode, regions, levels, slices, regions2)
 }

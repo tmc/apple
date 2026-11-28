@@ -95,7 +95,7 @@ func NewDvtVMUDominatorRoots() DvtVMUDominatorRoots {
 	return rv
 }
 
-func NewDVT_VMUDominatorRootsWithDominatorGraph(graph objectivec.IObject) DvtVMUDominatorRoots {
+func NewDvtVMUDominatorRootsWithDominatorGraph(graph objectivec.IObject) DvtVMUDominatorRoots {
 	instance := getDvtVMUDominatorRootsClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDominatorGraph:"), graph)
 	return DvtVMUDominatorRootsFromID(rv)

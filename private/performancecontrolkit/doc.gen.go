@@ -5,12 +5,12 @@
 // # Key Types
 //
 //   - [CLPCUserClient]
+//   - [CLPCReportingSchemaColumn]
 //   - [CLPCReportingClient]
 //   - [CLPCReportingStatSelection]
-//   - [CLPCReportingSchemaColumn]
 //   - [CLPCPolicyClient]
-//   - [CLPCReportingReadResult]
 //   - [CLPCReportingRows]
+//   - [CLPCReportingReadResult]
 //   - [CLPCReportingSchema]
 //   - [CLPCPolicyInterface]
 //   - [CLPCReportingInterface]

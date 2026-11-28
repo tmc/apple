@@ -293,6 +293,104 @@ func NewFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSource
 	return NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device, start, end, name, sourceRange, options)
 }
 
+// NewMPSFColorConversionChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSFColorConversionChecked() (MPSFColorConversion, error) {
+	if getMPSFColorConversionClass().class == 0 {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSFColorConversionClass().class), objc.Sel("new")) {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMPSFColorConversionClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return MPSFColorConversion{}, objc.ErrInitFailed
+	}
+	return MPSFColorConversionFromID(rv), nil
+}
+
+// NewMPSFColorConversionWithCoderChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSFColorConversionWithCoderChecked(aDecoder foundation.INSCoder) (MPSFColorConversion, error) {
+	if getMPSFColorConversionClass().class == 0 {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "initWithCoder:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSFColorConversionClass().class), objc.Sel("alloc")) {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getMPSFColorConversionClass().Alloc()
+	if instance.ID == 0 {
+		return MPSFColorConversion{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "initWithCoder:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
+	if rv == 0 {
+		return MPSFColorConversion{}, objc.ErrInitFailed
+	}
+	return MPSFColorConversionFromID(rv), nil
+}
+
+// NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsErrorChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSFColorConversionWithDeviceConversionFunctionNameSourceRangeOptionsErrorChecked(device metal.MTLDevice, conversion coregraphics.CGColorConversionInfoRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	if getMPSFColorConversionClass().class == 0 {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "initWithDevice:conversion:functionName:sourceRange:options:error:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSFColorConversionClass().class), objc.Sel("alloc")) {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getMPSFColorConversionClass().Alloc()
+	if instance.ID == 0 {
+		return MPSFColorConversion{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:conversion:functionName:sourceRange:options:error:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "initWithDevice:conversion:functionName:sourceRange:options:error:"}
+	}
+	var errorPtr objc.ID
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:conversion:functionName:sourceRange:options:error:"), device, conversion, objc.String(name), unsafe.Pointer(sourceRange), options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return MPSFColorConversion{}, foundation.NSErrorFrom(errorPtr)
+	}
+	if rv == 0 {
+		return MPSFColorConversion{}, objc.ErrInitFailed
+	}
+	return MPSFColorConversionFromID(rv), nil
+}
+
+// NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsErrorChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSFColorConversionWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsErrorChecked(device metal.MTLDevice, start coregraphics.CGColorSpaceRef, end coregraphics.CGColorSpaceRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	if getMPSFColorConversionClass().class == 0 {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSFColorConversionClass().class), objc.Sel("alloc")) {
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getMPSFColorConversionClass().Alloc()
+	if instance.ID == 0 {
+		return MPSFColorConversion{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return MPSFColorConversion{}, &objc.UnrecognizedSelectorError{Selector: "initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:"}
+	}
+	var errorPtr objc.ID
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:"), device, start, end, objc.String(name), unsafe.Pointer(sourceRange), options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return MPSFColorConversion{}, foundation.NSErrorFrom(errorPtr)
+	}
+	if rv == 0 {
+		return MPSFColorConversion{}, objc.ErrInitFailed
+	}
+	return MPSFColorConversionFromID(rv), nil
+}
+
 // device: A valid MTLDevice where the conversion will be used
 //
 // conversion: A CGColorConversionInfoRef to represent the conversion. If NULL, a
@@ -344,6 +442,16 @@ func (f MPSFColorConversion) InitWithDeviceConversionFunctionNameSourceRangeOpti
 
 }
 
+// InitWithDeviceConversionFunctionNameSourceRangeOptionsErrorChecked calls InitWithDeviceConversionFunctionNameSourceRangeOptionsError if the receiver responds to initWithDevice:conversion:functionName:sourceRange:options:error:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) InitWithDeviceConversionFunctionNameSourceRangeOptionsErrorChecked(device metal.MTLDevice, conversion coregraphics.CGColorConversionInfoRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("initWithDevice:conversion:functionName:sourceRange:options:error:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithDevice:conversion:functionName:sourceRange:options:error:"}
+		return MPSFColorConversion{}, err
+	}
+	return f.InitWithDeviceConversionFunctionNameSourceRangeOptionsError(device, conversion, name, sourceRange, options)
+}
+
 // device: A valid MTLDevice where the conversion will be used
 //
 // start: The CGColorSpaceRef for the input data to the conversion
@@ -389,6 +497,16 @@ func (f MPSFColorConversion) InitWithDeviceStartColorSpaceEndColorSpaceFunctionN
 
 }
 
+// InitWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsErrorChecked calls InitWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError if the receiver responds to initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) InitWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsErrorChecked(device metal.MTLDevice, start coregraphics.CGColorSpaceRef, end coregraphics.CGColorSpaceRef, name string, sourceRange *MPSFunctions_AABB, options MPSFColorConversionOptions) (MPSFColorConversion, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithDevice:startColorSpace:endColorSpace:functionName:sourceRange:options:error:"}
+		return MPSFColorConversion{}, err
+	}
+	return f.InitWithDeviceStartColorSpaceEndColorSpaceFunctionNameSourceRangeOptionsError(device, start, end, name, sourceRange, options)
+}
+
 // # Discussion
 //
 // A descriptor for mhdr_conversion_data_t.tex1d_1
@@ -397,6 +515,16 @@ func (f MPSFColorConversion) InitWithDeviceStartColorSpaceEndColorSpaceFunctionN
 func (f MPSFColorConversion) DescriptorFor1DTexture1() metal.MTLTextureDescriptor {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("descriptorFor1DTexture1"))
 	return metal.MTLTextureDescriptorFromID(rv)
+}
+
+// DescriptorFor1DTexture1Checked calls DescriptorFor1DTexture1 if the receiver responds to descriptorFor1DTexture1.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) DescriptorFor1DTexture1Checked() (metal.MTLTextureDescriptor, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("descriptorFor1DTexture1")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "descriptorFor1DTexture1"}
+		return metal.MTLTextureDescriptor{}, err
+	}
+	return f.DescriptorFor1DTexture1(), nil
 }
 
 // # Discussion
@@ -409,6 +537,16 @@ func (f MPSFColorConversion) DescriptorFor3DTexture1() metal.MTLTextureDescripto
 	return metal.MTLTextureDescriptorFromID(rv)
 }
 
+// DescriptorFor3DTexture1Checked calls DescriptorFor3DTexture1 if the receiver responds to descriptorFor3DTexture1.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) DescriptorFor3DTexture1Checked() (metal.MTLTextureDescriptor, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("descriptorFor3DTexture1")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "descriptorFor3DTexture1"}
+		return metal.MTLTextureDescriptor{}, err
+	}
+	return f.DescriptorFor3DTexture1(), nil
+}
+
 // # Discussion
 //
 // A descriptor for mhdr_conversion_data_t.tex3d_2
@@ -417,6 +555,16 @@ func (f MPSFColorConversion) DescriptorFor3DTexture1() metal.MTLTextureDescripto
 func (f MPSFColorConversion) DescriptorFor3DTexture2() metal.MTLTextureDescriptor {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("descriptorFor3DTexture2"))
 	return metal.MTLTextureDescriptorFromID(rv)
+}
+
+// DescriptorFor3DTexture2Checked calls DescriptorFor3DTexture2 if the receiver responds to descriptorFor3DTexture2.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) DescriptorFor3DTexture2Checked() (metal.MTLTextureDescriptor, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("descriptorFor3DTexture2")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "descriptorFor3DTexture2"}
+		return metal.MTLTextureDescriptor{}, err
+	}
+	return f.DescriptorFor3DTexture2(), nil
 }
 
 // # Discussion
@@ -429,6 +577,16 @@ func (f MPSFColorConversion) EffectiveRange(inputRange MPSFunctions_AABB) MPSFun
 	return MPSFunctions_AABB(rv)
 }
 
+// EffectiveRangeChecked calls EffectiveRange if the receiver responds to effectiveRange:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) EffectiveRangeChecked(inputRange MPSFunctions_AABB) (MPSFunctions_AABB, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("effectiveRange:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "effectiveRange:"}
+		return MPSFunctions_AABB{}, err
+	}
+	return f.EffectiveRange(inputRange), nil
+}
+
 // # Discussion
 //
 // Overwrite tex1d_1 will the LUT data needed for the conversion
@@ -436,6 +594,17 @@ func (f MPSFColorConversion) EffectiveRange(inputRange MPSFunctions_AABB) MPSFun
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize1DTexture1(_:)
 func (f MPSFColorConversion) Initialize1DTexture1(tex metal.MTLTexture) {
 	objc.Send[objc.ID](f.ID, objc.Sel("initialize1DTexture1:"), tex)
+}
+
+// Initialize1DTexture1Checked calls Initialize1DTexture1 if the receiver responds to initialize1DTexture1:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) Initialize1DTexture1Checked(tex metal.MTLTexture) error {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("initialize1DTexture1:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initialize1DTexture1:"}
+		return err
+	}
+	f.Initialize1DTexture1(tex)
+	return nil
 }
 
 // # Discussion
@@ -447,6 +616,17 @@ func (f MPSFColorConversion) Initialize3DTexture1(tex metal.MTLTexture) {
 	objc.Send[objc.ID](f.ID, objc.Sel("initialize3DTexture1:"), tex)
 }
 
+// Initialize3DTexture1Checked calls Initialize3DTexture1 if the receiver responds to initialize3DTexture1:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) Initialize3DTexture1Checked(tex metal.MTLTexture) error {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("initialize3DTexture1:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initialize3DTexture1:"}
+		return err
+	}
+	f.Initialize3DTexture1(tex)
+	return nil
+}
+
 // # Discussion
 //
 // Overwrite tex3d_2 will the LUT data needed for the conversion
@@ -454,6 +634,17 @@ func (f MPSFColorConversion) Initialize3DTexture1(tex metal.MTLTexture) {
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize3DTexture2(_:)
 func (f MPSFColorConversion) Initialize3DTexture2(tex metal.MTLTexture) {
 	objc.Send[objc.ID](f.ID, objc.Sel("initialize3DTexture2:"), tex)
+}
+
+// Initialize3DTexture2Checked calls Initialize3DTexture2 if the receiver responds to initialize3DTexture2:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) Initialize3DTexture2Checked(tex metal.MTLTexture) error {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("initialize3DTexture2:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initialize3DTexture2:"}
+		return err
+	}
+	f.Initialize3DTexture2(tex)
+	return nil
 }
 
 // # Discussion
@@ -469,6 +660,15 @@ func (f MPSFColorConversion) InputColorChannels() uint {
 	return rv
 }
 
+// InputColorChannelsChecked calls InputColorChannels if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) InputColorChannelsChecked() (uint, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("inputColorChannels")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "inputColorChannels"}
+	}
+	return f.InputColorChannels(), nil
+}
+
 // # Discussion
 //
 // # The options used when creating the object
@@ -477,6 +677,15 @@ func (f MPSFColorConversion) InputColorChannels() uint {
 func (f MPSFColorConversion) Options() MPSFColorConversionOptions {
 	rv := objc.Send[MPSFColorConversionOptions](f.ID, objc.Sel("options"))
 	return MPSFColorConversionOptions(rv)
+}
+
+// OptionsChecked calls Options if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) OptionsChecked() (MPSFColorConversionOptions, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("options")) {
+		return *new(MPSFColorConversionOptions), &objc.UnrecognizedSelectorError{Selector: "options"}
+	}
+	return f.Options(), nil
 }
 
 // # Discussion
@@ -490,4 +699,13 @@ func (f MPSFColorConversion) Options() MPSFColorConversionOptions {
 func (f MPSFColorConversion) OutputColorChannels() uint {
 	rv := objc.Send[uint](f.ID, objc.Sel("outputColorChannels"))
 	return rv
+}
+
+// OutputColorChannelsChecked calls OutputColorChannels if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFColorConversion) OutputColorChannelsChecked() (uint, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("outputColorChannels")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "outputColorChannels"}
+	}
+	return f.OutputColorChannels(), nil
 }

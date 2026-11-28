@@ -152,7 +152,7 @@ func (x XRGPUAGXShaderTimelineSignposts) EnumerateKickIds(ids VoidHandler) {
 	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("enumerateKickIds:"), _block0)
 }
 func (x XRGPUAGXShaderTimelineSignposts) GetShadersCount(shaders []XRGPUAGXShaderTimelineSignpostProcessRef, count *uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("getShaders:count:"), objc.CArray(shaders), unsafe.Pointer(count))
+	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("getShaders:count:"), objc.CArray(shaders), count)
 }
 func (x XRGPUAGXShaderTimelineSignposts) Load(load objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("load:"), load)

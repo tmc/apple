@@ -44,9 +44,6 @@ func (tc TextToSpeechTTSMagicFirstPartyAudioUnitClass) Alloc() TextToSpeechTTSMa
 	return rv
 }
 
-// # Methods
-//
-//   - [TextToSpeechTTSMagicFirstPartyAudioUnit.InitWithComponentDescriptionOptionsError]
 type TextToSpeechTTSMagicFirstPartyAudioUnit struct {
 	TTSFirstPartyAudioUnit
 }
@@ -60,16 +57,8 @@ func TextToSpeechTTSMagicFirstPartyAudioUnitFromID(id objc.ID) TextToSpeechTTSMa
 var _ ITextToSpeechTTSMagicFirstPartyAudioUnit = TextToSpeechTTSMagicFirstPartyAudioUnit{}
 
 // An interface definition for the [TextToSpeechTTSMagicFirstPartyAudioUnit] class.
-//
-// # Methods
-//
-//   - [ITextToSpeechTTSMagicFirstPartyAudioUnit.InitWithComponentDescriptionOptionsError]
 type ITextToSpeechTTSMagicFirstPartyAudioUnit interface {
 	ITTSFirstPartyAudioUnit
-
-	// Topic: Methods
-
-	InitWithComponentDescriptionOptionsError(description audiotoolbox.AudioComponentDescription, options uint32) (TextToSpeechTTSMagicFirstPartyAudioUnit, error)
 }
 
 // Init initializes the instance.
@@ -103,15 +92,4 @@ func NewTextToSpeechTTSMagicFirstPartyAudioUnitWithComponentDescriptionOptionsEr
 		return TextToSpeechTTSMagicFirstPartyAudioUnit{}, objc.ErrInitFailed
 	}
 	return TextToSpeechTTSMagicFirstPartyAudioUnitFromID(rv), nil
-}
-
-func (t TextToSpeechTTSMagicFirstPartyAudioUnit) InitWithComponentDescriptionOptionsError(description audiotoolbox.AudioComponentDescription, options uint32) (TextToSpeechTTSMagicFirstPartyAudioUnit, error) {
-	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("initWithComponentDescription:options:error:"), description, options, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return *new(TextToSpeechTTSMagicFirstPartyAudioUnit), foundation.NSErrorFrom(errorPtr)
-	}
-	return TextToSpeechTTSMagicFirstPartyAudioUnitFromID(rv), nil
-
 }

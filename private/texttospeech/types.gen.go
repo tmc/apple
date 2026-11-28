@@ -4,6 +4,10 @@ package texttospeech
 
 // C struct types
 
+// NSZone
+type NSZone struct {
+}
+
 // OpaqueATAudioProcessingNode
 type OpaqueATAudioProcessingNode struct {
 }

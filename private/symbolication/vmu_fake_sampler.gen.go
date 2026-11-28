@@ -89,25 +89,25 @@ func NewVMUFakeSampler() VMUFakeSampler {
 	return rv
 }
 
-func NewVMUFakeSamplerWithPID(pid int) VMUFakeSampler {
+func NewVMUFakeSamplerWithPID(pid int32) VMUFakeSampler {
 	instance := getVMUFakeSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:"), pid)
 	return VMUFakeSamplerFromID(rv)
 }
 
-func NewVMUFakeSamplerWithPIDOptions(pid int, options uint64) VMUFakeSampler {
+func NewVMUFakeSamplerWithPIDOptions(pid int32, options uint64) VMUFakeSampler {
 	instance := getVMUFakeSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:options:"), pid, options)
 	return VMUFakeSamplerFromID(rv)
 }
 
-func NewVMUFakeSamplerWithPIDOrTaskOptions(pid int, task uint32, options uint64) VMUFakeSampler {
+func NewVMUFakeSamplerWithPIDOrTaskOptions(pid int32, task uint32, options uint64) VMUFakeSampler {
 	instance := getVMUFakeSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:orTask:options:"), pid, task, options)
 	return VMUFakeSamplerFromID(rv)
 }
 
-func NewVMUFakeSamplerWithPIDTaskProcessNameIs64BitOptions(pid int, task uint32, name objectivec.IObject, bit bool, options uint64) VMUFakeSampler {
+func NewVMUFakeSamplerWithPIDTaskProcessNameIs64BitOptions(pid int32, task uint32, name objectivec.IObject, bit bool, options uint64) VMUFakeSampler {
 	instance := getVMUFakeSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:"), pid, task, name, bit, options)
 	return VMUFakeSamplerFromID(rv)

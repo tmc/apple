@@ -51,29 +51,16 @@ func SignalWaiterFromID(id objc.ID) SignalWaiter {
 	return SignalWaiter{objectivec.Object{ID: id}}
 }
 
-// NOTE: SignalWaiter struct embeds objectivec.Object (parent type unavailable) but
-// ISignalWaiter embeds the parent interface; skip compile-time assertion.
+// Ensure SignalWaiter implements ISignalWaiter.
+var _ ISignalWaiter = SignalWaiter{}
 
 // An interface definition for the [SignalWaiter] class.
 type ISignalWaiter interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (s SignalWaiter) Init() SignalWaiter {
-	rv := objc.SendIfResponds[SignalWaiter](s.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (s SignalWaiter) Autorelease() SignalWaiter {
 	rv := objc.SendIfResponds[SignalWaiter](s.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewSignalWaiter creates a new SignalWaiter instance.
-func NewSignalWaiter() SignalWaiter {
-	class := getSignalWaiterClass()
-	rv := objc.SendIfResponds[SignalWaiter](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

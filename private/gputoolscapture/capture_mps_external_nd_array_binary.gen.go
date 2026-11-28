@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -42,6 +43,9 @@ func (cc CaptureMPSExternalNDArrayBinaryClass) Alloc() CaptureMPSExternalNDArray
 	return rv
 }
 
+// # Methods
+//
+//   - [CaptureMPSExternalNDArrayBinary.EncodeToCommandBufferEncoderOptionsPluginOptionsPrimaryBufferPrimaryInfoSecondaryBufferSecondaryInfoDestinationBufferDestinationInfoPredicationBufferPredicationOffset]
 type CaptureMPSExternalNDArrayBinary struct {
 	CaptureMPSExternalPluginBase
 }
@@ -55,8 +59,16 @@ func CaptureMPSExternalNDArrayBinaryFromID(id objc.ID) CaptureMPSExternalNDArray
 var _ ICaptureMPSExternalNDArrayBinary = CaptureMPSExternalNDArrayBinary{}
 
 // An interface definition for the [CaptureMPSExternalNDArrayBinary] class.
+//
+// # Methods
+//
+//   - [ICaptureMPSExternalNDArrayBinary.EncodeToCommandBufferEncoderOptionsPluginOptionsPrimaryBufferPrimaryInfoSecondaryBufferSecondaryInfoDestinationBufferDestinationInfoPredicationBufferPredicationOffset]
 type ICaptureMPSExternalNDArrayBinary interface {
 	ICaptureMPSExternalPluginBase
+
+	// Topic: Methods
+
+	EncodeToCommandBufferEncoderOptionsPluginOptionsPrimaryBufferPrimaryInfoSecondaryBufferSecondaryInfoDestinationBufferDestinationInfoPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, options2 uint64, buffer2 objectivec.IObject, info unsafe.Pointer, buffer3 objectivec.IObject, info2 unsafe.Pointer, buffer4 objectivec.IObject, info3 unsafe.Pointer, buffer5 objectivec.IObject, offset uint64) uint64
 }
 
 // Init initializes the instance.
@@ -82,4 +94,9 @@ func NewCaptureMPSExternalNDArrayBinaryWithBaseObjectCaptureDevice(object object
 	instance := getCaptureMPSExternalNDArrayBinaryClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalNDArrayBinaryFromID(rv)
+}
+
+func (c CaptureMPSExternalNDArrayBinary) EncodeToCommandBufferEncoderOptionsPluginOptionsPrimaryBufferPrimaryInfoSecondaryBufferSecondaryInfoDestinationBufferDestinationInfoPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, options2 uint64, buffer2 objectivec.IObject, info unsafe.Pointer, buffer3 objectivec.IObject, info2 unsafe.Pointer, buffer4 objectivec.IObject, info3 unsafe.Pointer, buffer5 objectivec.IObject, offset uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeToCommandBuffer:encoder:options:pluginOptions:primaryBuffer:primaryInfo:secondaryBuffer:secondaryInfo:destinationBuffer:destinationInfo:predicationBuffer:predicationOffset:"), buffer, encoder, options, options2, buffer2, info, buffer3, info2, buffer4, info3, buffer5, offset)
+	return rv
 }

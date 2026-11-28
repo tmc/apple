@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayDecodeICBClass) Alloc() GTReplayDecodeICB {
 
 // # Methods
 //
-//   - [GTReplayDecodeICB.DispatchUID]
-//   - [GTReplayDecodeICB.SetDispatchUID]
 //   - [GTReplayDecodeICB.StreamRef]
 //   - [GTReplayDecodeICB.SetStreamRef]
 type GTReplayDecodeICB struct {
@@ -65,8 +62,6 @@ var _ IGTReplayDecodeICB = GTReplayDecodeICB{}
 //
 // # Methods
 //
-//   - [IGTReplayDecodeICB.DispatchUID]
-//   - [IGTReplayDecodeICB.SetDispatchUID]
 //   - [IGTReplayDecodeICB.StreamRef]
 //   - [IGTReplayDecodeICB.SetStreamRef]
 type IGTReplayDecodeICB interface {
@@ -74,8 +69,6 @@ type IGTReplayDecodeICB interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
 }
@@ -111,13 +104,6 @@ func NewGTReplayDecodeICBWithCoder(coder objectivec.IObject) GTReplayDecodeICB {
 	return GTReplayDecodeICBFromID(rv)
 }
 
-func (g GTReplayDecodeICB) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayDecodeICB) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayDecodeICB) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
 	return rv

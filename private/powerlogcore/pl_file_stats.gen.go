@@ -78,13 +78,13 @@ func NewPLFileStats() PLFileStats {
 	return rv
 }
 
-func (_PLFileStatsClass PLFileStatsClass) FileSizeAtPath(path objectivec.IObject) int64 {
-	rv := objc.SendIfResponds[int64](objc.ID(_PLFileStatsClass.class), objc.Sel("fileSizeAtPath:"), path)
-	return rv
-}
 func (_PLFileStatsClass PLFileStatsClass) CpuTimeForProcess(process objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLFileStatsClass.class), objc.Sel("cpuTimeForProcess:"), process)
 	return objectivec.Object{ID: rv}
+}
+func (_PLFileStatsClass PLFileStatsClass) FileSizeAtPath(path objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](objc.ID(_PLFileStatsClass.class), objc.Sel("fileSizeAtPath:"), path)
+	return rv
 }
 func (_PLFileStatsClass PLFileStatsClass) LogEndDate() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLFileStatsClass.class), objc.Sel("logEndDate"))

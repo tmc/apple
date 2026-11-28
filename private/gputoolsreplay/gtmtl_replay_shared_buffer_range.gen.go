@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,9 +48,9 @@ func (gc GTMTLReplaySharedBufferRangeClass) Alloc() GTMTLReplaySharedBufferRange
 //
 //   - [GTMTLReplaySharedBufferRange.Contents]
 //   - [GTMTLReplaySharedBufferRange.Data]
-//   - [GTMTLReplaySharedBufferRange.Length]
 //   - [GTMTLReplaySharedBufferRange.HeapBuffer]
 //   - [GTMTLReplaySharedBufferRange.HeapLocation]
+//   - [GTMTLReplaySharedBufferRange.Length]
 //   - [GTMTLReplaySharedBufferRange.TensorAlias]
 //   - [GTMTLReplaySharedBufferRange.InitWithBuffer]
 //   - [GTMTLReplaySharedBufferRange.InitWithHeapRange]
@@ -71,9 +72,9 @@ var _ IGTMTLReplaySharedBufferRange = GTMTLReplaySharedBufferRange{}
 //
 //   - [IGTMTLReplaySharedBufferRange.Contents]
 //   - [IGTMTLReplaySharedBufferRange.Data]
-//   - [IGTMTLReplaySharedBufferRange.Length]
 //   - [IGTMTLReplaySharedBufferRange.HeapBuffer]
 //   - [IGTMTLReplaySharedBufferRange.HeapLocation]
+//   - [IGTMTLReplaySharedBufferRange.Length]
 //   - [IGTMTLReplaySharedBufferRange.TensorAlias]
 //   - [IGTMTLReplaySharedBufferRange.InitWithBuffer]
 //   - [IGTMTLReplaySharedBufferRange.InitWithHeapRange]
@@ -84,12 +85,12 @@ type IGTMTLReplaySharedBufferRange interface {
 
 	Contents() unsafe.Pointer
 	Data() objectivec.IObject
-	Length() uint64
 	HeapBuffer() objectivec.IObject
 	HeapLocation() uint64
+	Length() uint64
 	TensorAlias(alias objectivec.IObject) objectivec.IObject
 	InitWithBuffer(buffer objectivec.IObject) GTMTLReplaySharedBufferRange
-	InitWithHeapRange(heap objectivec.IObject, range_ unsafe.Pointer) GTMTLReplaySharedBufferRange
+	InitWithHeapRange(heap objectivec.IObject, range_ foundation.NSRange) GTMTLReplaySharedBufferRange
 }
 
 // Init initializes the instance.
@@ -117,7 +118,7 @@ func NewGTMTLReplaySharedBufferRangeWithBuffer(buffer objectivec.IObject) GTMTLR
 	return GTMTLReplaySharedBufferRangeFromID(rv)
 }
 
-func NewGTMTLReplaySharedBufferRangeWithHeapRange(heap objectivec.IObject, range_ unsafe.Pointer) GTMTLReplaySharedBufferRange {
+func NewGTMTLReplaySharedBufferRangeWithHeapRange(heap objectivec.IObject, range_ foundation.NSRange) GTMTLReplaySharedBufferRange {
 	instance := getGTMTLReplaySharedBufferRangeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithHeap:range:"), heap, range_)
 	return GTMTLReplaySharedBufferRangeFromID(rv)
@@ -131,16 +132,16 @@ func (g GTMTLReplaySharedBufferRange) Data() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("data"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplaySharedBufferRange) Length() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("length"))
-	return rv
-}
 func (g GTMTLReplaySharedBufferRange) HeapBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("heapBuffer"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplaySharedBufferRange) HeapLocation() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("heapLocation"))
+	return rv
+}
+func (g GTMTLReplaySharedBufferRange) Length() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("length"))
 	return rv
 }
 func (g GTMTLReplaySharedBufferRange) TensorAlias(alias objectivec.IObject) objectivec.IObject {
@@ -151,7 +152,7 @@ func (g GTMTLReplaySharedBufferRange) InitWithBuffer(buffer objectivec.IObject) 
 	rv := objc.SendIfResponds[GTMTLReplaySharedBufferRange](g.ID, objc.Sel("initWithBuffer:"), buffer)
 	return rv
 }
-func (g GTMTLReplaySharedBufferRange) InitWithHeapRange(heap objectivec.IObject, range_ unsafe.Pointer) GTMTLReplaySharedBufferRange {
+func (g GTMTLReplaySharedBufferRange) InitWithHeapRange(heap objectivec.IObject, range_ foundation.NSRange) GTMTLReplaySharedBufferRange {
 	rv := objc.SendIfResponds[GTMTLReplaySharedBufferRange](g.ID, objc.Sel("initWithHeap:range:"), heap, range_)
 	return rv
 }

@@ -4,6 +4,7 @@ package gputoolsshaderprofiler
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,10 +45,13 @@ func (dc DYShaderProfilerClass) Alloc() DYShaderProfiler {
 
 // # Methods
 //
-//   - [DYShaderProfiler.InitializeShaderAnalyzer]
-//   - [DYShaderProfiler.ProfileFrameAtConsistentState]
 //   - [DYShaderProfiler.CalculateFrameTimeResult]
 //   - [DYShaderProfiler.CalculateUtilizationsResult]
+//   - [DYShaderProfiler.CollectBatchFilteredDataForShaderProfilerResult]
+//   - [DYShaderProfiler.Delegate]
+//   - [DYShaderProfiler.InitializeShaderAnalyzer]
+//   - [DYShaderProfiler.ProfileFrameAtConsistentState]
+//   - [DYShaderProfiler.ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled]
 //   - [DYShaderProfiler.InitWithDelegate]
 type DYShaderProfiler struct {
 	objectivec.Object
@@ -65,20 +69,26 @@ var _ IDYShaderProfiler = DYShaderProfiler{}
 //
 // # Methods
 //
-//   - [IDYShaderProfiler.InitializeShaderAnalyzer]
-//   - [IDYShaderProfiler.ProfileFrameAtConsistentState]
 //   - [IDYShaderProfiler.CalculateFrameTimeResult]
 //   - [IDYShaderProfiler.CalculateUtilizationsResult]
+//   - [IDYShaderProfiler.CollectBatchFilteredDataForShaderProfilerResult]
+//   - [IDYShaderProfiler.Delegate]
+//   - [IDYShaderProfiler.InitializeShaderAnalyzer]
+//   - [IDYShaderProfiler.ProfileFrameAtConsistentState]
+//   - [IDYShaderProfiler.ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled]
 //   - [IDYShaderProfiler.InitWithDelegate]
 type IDYShaderProfiler interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitializeShaderAnalyzer() DYShaderProfiler
-	ProfileFrameAtConsistentState(state uint32) objectivec.IObject
-	CalculateFrameTimeResult(frameTime objectivec.IObject, result objectivec.IObject)
+	CalculateFrameTimeResult(time objectivec.IObject, result objectivec.IObject)
 	CalculateUtilizationsResult(utilizations objectivec.IObject, result objectivec.IObject)
+	CollectBatchFilteredDataForShaderProfilerResult(result objectivec.IObject)
+	Delegate() unsafe.Pointer
+	InitializeShaderAnalyzer()
+	ProfileFrameAtConsistentState(state uint32) objectivec.IObject
+	ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled(shader objectivec.IObject, gather objectivec.IObject, state uint32, enabled bool) objectivec.IObject
 	InitWithDelegate(delegate objectivec.IObject) DYShaderProfiler
 }
 
@@ -107,41 +117,64 @@ func NewDYShaderProfilerWithDelegate(delegate objectivec.IObject) DYShaderProfil
 	return DYShaderProfilerFromID(rv)
 }
 
-func (d DYShaderProfiler) InitializeShaderAnalyzer() DYShaderProfiler {
-	rv := objc.SendIfResponds[DYShaderProfiler](d.ID, objc.Sel("initializeShaderAnalyzer"))
-	return rv
+func (d DYShaderProfiler) CalculateFrameTimeResult(time objectivec.IObject, result objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateFrameTime:result:"), time, result)
+}
+func (d DYShaderProfiler) CalculateUtilizationsResult(utilizations objectivec.IObject, result objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateUtilizations:result:"), utilizations, result)
+}
+func (d DYShaderProfiler) CollectBatchFilteredDataForShaderProfilerResult(result objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResult:"), result)
+}
+func (d DYShaderProfiler) InitializeShaderAnalyzer() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initializeShaderAnalyzer"))
 }
 func (d DYShaderProfiler) ProfileFrameAtConsistentState(state uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profileFrameAtConsistentState:"), state)
 	return objectivec.Object{ID: rv}
 }
-func (d DYShaderProfiler) CalculateFrameTimeResult(frameTime objectivec.IObject, result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateFrameTime:result:"), frameTime, result)
-}
-func (d DYShaderProfiler) CalculateUtilizationsResult(utilizations objectivec.IObject, result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateUtilizations:result:"), utilizations, result)
+func (d DYShaderProfiler) ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled(shader objectivec.IObject, gather objectivec.IObject, state uint32, enabled bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profileShader:afterGPUTimelineGather:atConsistentState:withOverlappingEnabled:"), shader, gather, state, enabled)
+	return objectivec.Object{ID: rv}
 }
 func (d DYShaderProfiler) InitWithDelegate(delegate objectivec.IObject) DYShaderProfiler {
 	rv := objc.SendIfResponds[DYShaderProfiler](d.ID, objc.Sel("initWithDelegate:"), delegate)
 	return rv
 }
 
-func (_DYShaderProfilerClass DYShaderProfilerClass) NewShaderProfilerWithDelegate(delegate objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("newShaderProfilerWithDelegate:"), delegate)
+func (_DYShaderProfilerClass DYShaderProfilerClass) ExtractShaderBinaryTextSegment(segment objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("extractShaderBinaryTextSegment:"), segment)
 	return objectivec.Object{ID: rv}
 }
 func (_DYShaderProfilerClass DYShaderProfilerClass) IsDisassemblerAvailable() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderProfilerClass.class), objc.Sel("isDisassemblerAvailable"))
 	return rv
 }
-func (_DYShaderProfilerClass DYShaderProfilerClass) ExtractShaderBinaryTextSegment(segment objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("extractShaderBinaryTextSegment:"), segment)
+func (_DYShaderProfilerClass DYShaderProfilerClass) IsFramebufferFetchWithEventsType(events unsafe.Pointer, type_ uint32) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderProfilerClass.class), objc.Sel("isFramebufferFetchWithEvents:type:"), events, type_)
+	return rv
+}
+func (_DYShaderProfilerClass DYShaderProfilerClass) IsRenderBeginWithEventsType(events unsafe.Pointer, type_ uint32) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderProfilerClass.class), objc.Sel("isRenderBeginWithEvents:type:"), events, type_)
+	return rv
+}
+func (_DYShaderProfilerClass DYShaderProfilerClass) IsRenderEndWithEventsType(events unsafe.Pointer, type_ uint32) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderProfilerClass.class), objc.Sel("isRenderEndWithEvents:type:"), events, type_)
+	return rv
+}
+func (_DYShaderProfilerClass DYShaderProfilerClass) NewShaderProfilerWithDelegate(delegate objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("newShaderProfilerWithDelegate:"), delegate)
 	return objectivec.Object{ID: rv}
+}
+func (_DYShaderProfilerClass DYShaderProfilerClass) RemoveTemporaryDirectory() {
+	objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("removeTemporaryDirectory"))
 }
 func (_DYShaderProfilerClass DYShaderProfilerClass) TemporaryDirectory() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("temporaryDirectory"))
 	return objectivec.Object{ID: rv}
 }
-func (_DYShaderProfilerClass DYShaderProfilerClass) RemoveTemporaryDirectory() {
-	objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("removeTemporaryDirectory"))
+
+func (d DYShaderProfiler) Delegate() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("delegate"))
+	return rv
 }

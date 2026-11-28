@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -81,11 +81,11 @@ type IGTURLAccessProviderXPCProxy interface {
 
 	// Topic: Methods
 
-	CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer)
-	CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler unsafe.Pointer)
+	CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler)
+	CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler ErrorHandler)
 	MakeURL(url foundation.NSURL) objectivec.IObject
-	SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler unsafe.Pointer)
-	TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer)
+	SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler ErrorHandler)
+	TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler)
 	UrlForPath(path objectivec.IObject) objectivec.IObject
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTURLAccessProviderXPCProxy
 }
@@ -115,21 +115,25 @@ func NewGTURLAccessProviderXPCProxyWithConnectionRemoteProperties(connection obj
 	return GTURLAccessProviderXPCProxyFromID(rv)
 }
 
-func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, handler)
+func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler) {
+	_block2, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
-func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, handler)
+func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler ErrorHandler) {
+	_block3, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, _block3)
 }
 func (g GTURLAccessProviderXPCProxy) MakeURL(url foundation.NSURL) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("makeURL:"), url)
 	return objectivec.Object{ID: rv}
 }
-func (g GTURLAccessProviderXPCProxy) SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, handler)
+func (g GTURLAccessProviderXPCProxy) SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler ErrorHandler) {
+	_block1, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, _block1)
 }
-func (g GTURLAccessProviderXPCProxy) TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, handler)
+func (g GTURLAccessProviderXPCProxy) TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler) {
+	_block2, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (g GTURLAccessProviderXPCProxy) UrlForPath(path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("urlForPath:"), path)
@@ -138,4 +142,64 @@ func (g GTURLAccessProviderXPCProxy) UrlForPath(path objectivec.IObject) objecti
 func (g GTURLAccessProviderXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTURLAccessProviderXPCProxy {
 	rv := objc.SendIfResponds[GTURLAccessProviderXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return rv
+}
+
+// CopyIdentifierToDevice is a synchronous wrapper around [GTURLAccessProviderXPCProxy.CopyIdentifierToDeviceCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDevice(ctx context.Context, identifier objectivec.IObject, device objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.CopyIdentifierToDeviceCompletionHandler(identifier, device, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// CopyIdentifierToDeviceDirectory is a synchronous wrapper around [GTURLAccessProviderXPCProxy.CopyIdentifierToDeviceDirectoryCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceDirectory(ctx context.Context, identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.CopyIdentifierToDeviceDirectoryCompletionHandler(identifier, device, directory, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SecurityScopedURLFromSandboxID is a synchronous wrapper around [GTURLAccessProviderXPCProxy.SecurityScopedURLFromSandboxIDCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTURLAccessProviderXPCProxy) SecurityScopedURLFromSandboxID(ctx context.Context, id objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.SecurityScopedURLFromSandboxIDCompletionHandler(id, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// TransferIdentifierToDevice is a synchronous wrapper around [GTURLAccessProviderXPCProxy.TransferIdentifierToDeviceCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTURLAccessProviderXPCProxy) TransferIdentifierToDevice(ctx context.Context, identifier objectivec.IObject, device objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.TransferIdentifierToDeviceCompletionHandler(identifier, device, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

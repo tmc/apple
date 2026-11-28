@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,32 +45,30 @@ func (dc DYGTDeviceInfoClass) Alloc() DYGTDeviceInfo {
 
 // # Methods
 //
-//   - [DYGTDeviceInfo.EncodeWithCoder]
-//   - [DYGTDeviceInfo.InitWithCoder]
-//   - [DYGTDeviceInfo.Platform]
-//   - [DYGTDeviceInfo.SetPlatform]
-//   - [DYGTDeviceInfo.RuntimeIdentifier]
-//   - [DYGTDeviceInfo.SetRuntimeIdentifier]
-//   - [DYGTDeviceInfo.PermanentIdentifier]
-//   - [DYGTDeviceInfo.SetPermanentIdentifier]
-//   - [DYGTDeviceInfo.Name]
-//   - [DYGTDeviceInfo.SetName]
-//   - [DYGTDeviceInfo.ProductType]
-//   - [DYGTDeviceInfo.SetProductType]
-//   - [DYGTDeviceInfo.Version]
-//   - [DYGTDeviceInfo.SetVersion]
 //   - [DYGTDeviceInfo.Build]
 //   - [DYGTDeviceInfo.SetBuild]
-//   - [DYGTDeviceInfo.MetalVersion]
-//   - [DYGTDeviceInfo.SetMetalVersion]
-//   - [DYGTDeviceInfo.NativePointerSize]
-//   - [DYGTDeviceInfo.SetNativePointerSize]
+//   - [DYGTDeviceInfo.EncodeWithCoder]
 //   - [DYGTDeviceInfo.GputoolsVersionInfo]
 //   - [DYGTDeviceInfo.SetGputoolsVersionInfo]
-//   - [DYGTDeviceInfo.MainScreenDescriptor]
-//   - [DYGTDeviceInfo.SetMainScreenDescriptor]
+//   - [DYGTDeviceInfo.MetalVersion]
+//   - [DYGTDeviceInfo.SetMetalVersion]
+//   - [DYGTDeviceInfo.Name]
+//   - [DYGTDeviceInfo.SetName]
+//   - [DYGTDeviceInfo.NativePointerSize]
+//   - [DYGTDeviceInfo.SetNativePointerSize]
+//   - [DYGTDeviceInfo.PermanentIdentifier]
+//   - [DYGTDeviceInfo.SetPermanentIdentifier]
+//   - [DYGTDeviceInfo.Platform]
+//   - [DYGTDeviceInfo.SetPlatform]
+//   - [DYGTDeviceInfo.ProductType]
+//   - [DYGTDeviceInfo.SetProductType]
 //   - [DYGTDeviceInfo.Profiles]
 //   - [DYGTDeviceInfo.SetProfiles]
+//   - [DYGTDeviceInfo.RuntimeIdentifier]
+//   - [DYGTDeviceInfo.SetRuntimeIdentifier]
+//   - [DYGTDeviceInfo.InitWithCoder]
+//   - [DYGTDeviceInfo.Version]
+//   - [DYGTDeviceInfo.SetVersion]
 type DYGTDeviceInfo struct {
 	objectivec.Object
 }
@@ -88,63 +85,59 @@ var _ IDYGTDeviceInfo = DYGTDeviceInfo{}
 //
 // # Methods
 //
-//   - [IDYGTDeviceInfo.EncodeWithCoder]
-//   - [IDYGTDeviceInfo.InitWithCoder]
-//   - [IDYGTDeviceInfo.Platform]
-//   - [IDYGTDeviceInfo.SetPlatform]
-//   - [IDYGTDeviceInfo.RuntimeIdentifier]
-//   - [IDYGTDeviceInfo.SetRuntimeIdentifier]
-//   - [IDYGTDeviceInfo.PermanentIdentifier]
-//   - [IDYGTDeviceInfo.SetPermanentIdentifier]
-//   - [IDYGTDeviceInfo.Name]
-//   - [IDYGTDeviceInfo.SetName]
-//   - [IDYGTDeviceInfo.ProductType]
-//   - [IDYGTDeviceInfo.SetProductType]
-//   - [IDYGTDeviceInfo.Version]
-//   - [IDYGTDeviceInfo.SetVersion]
 //   - [IDYGTDeviceInfo.Build]
 //   - [IDYGTDeviceInfo.SetBuild]
-//   - [IDYGTDeviceInfo.MetalVersion]
-//   - [IDYGTDeviceInfo.SetMetalVersion]
-//   - [IDYGTDeviceInfo.NativePointerSize]
-//   - [IDYGTDeviceInfo.SetNativePointerSize]
+//   - [IDYGTDeviceInfo.EncodeWithCoder]
 //   - [IDYGTDeviceInfo.GputoolsVersionInfo]
 //   - [IDYGTDeviceInfo.SetGputoolsVersionInfo]
-//   - [IDYGTDeviceInfo.MainScreenDescriptor]
-//   - [IDYGTDeviceInfo.SetMainScreenDescriptor]
+//   - [IDYGTDeviceInfo.MetalVersion]
+//   - [IDYGTDeviceInfo.SetMetalVersion]
+//   - [IDYGTDeviceInfo.Name]
+//   - [IDYGTDeviceInfo.SetName]
+//   - [IDYGTDeviceInfo.NativePointerSize]
+//   - [IDYGTDeviceInfo.SetNativePointerSize]
+//   - [IDYGTDeviceInfo.PermanentIdentifier]
+//   - [IDYGTDeviceInfo.SetPermanentIdentifier]
+//   - [IDYGTDeviceInfo.Platform]
+//   - [IDYGTDeviceInfo.SetPlatform]
+//   - [IDYGTDeviceInfo.ProductType]
+//   - [IDYGTDeviceInfo.SetProductType]
 //   - [IDYGTDeviceInfo.Profiles]
 //   - [IDYGTDeviceInfo.SetProfiles]
+//   - [IDYGTDeviceInfo.RuntimeIdentifier]
+//   - [IDYGTDeviceInfo.SetRuntimeIdentifier]
+//   - [IDYGTDeviceInfo.InitWithCoder]
+//   - [IDYGTDeviceInfo.Version]
+//   - [IDYGTDeviceInfo.SetVersion]
 type IDYGTDeviceInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) DYGTDeviceInfo
-	Platform() int
-	SetPlatform(value int)
-	RuntimeIdentifier() uint64
-	SetRuntimeIdentifier(value uint64)
-	PermanentIdentifier() string
-	SetPermanentIdentifier(value string)
-	Name() string
-	SetName(value string)
-	ProductType() string
-	SetProductType(value string)
-	Version() string
-	SetVersion(value string)
 	Build() string
 	SetBuild(value string)
-	MetalVersion() string
-	SetMetalVersion(value string)
-	NativePointerSize() uint32
-	SetNativePointerSize(value uint32)
+	EncodeWithCoder(coder foundation.INSCoder)
 	GputoolsVersionInfo() IDYGTGPUToolsVersionInfo
 	SetGputoolsVersionInfo(value IDYGTGPUToolsVersionInfo)
-	MainScreenDescriptor() unsafe.Pointer
-	SetMainScreenDescriptor(value unsafe.Pointer)
+	MetalVersion() string
+	SetMetalVersion(value string)
+	Name() string
+	SetName(value string)
+	NativePointerSize() uint32
+	SetNativePointerSize(value uint32)
+	PermanentIdentifier() string
+	SetPermanentIdentifier(value string)
+	Platform() int32
+	SetPlatform(value int32)
+	ProductType() string
+	SetProductType(value string)
 	Profiles() foundation.INSArray
 	SetProfiles(value foundation.INSArray)
+	RuntimeIdentifier() uint64
+	SetRuntimeIdentifier(value uint64)
+	InitWithCoder(coder foundation.INSCoder) DYGTDeviceInfo
+	Version() string
+	SetVersion(value string)
 }
 
 // Init initializes the instance.
@@ -185,68 +178,12 @@ func (_DYGTDeviceInfoClass DYGTDeviceInfoClass) SupportsSecureCoding() bool {
 	return rv
 }
 
-func (d DYGTDeviceInfo) Platform() int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("platform"))
-	return rv
-}
-func (d DYGTDeviceInfo) SetPlatform(value int) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPlatform:"), value)
-}
-func (d DYGTDeviceInfo) RuntimeIdentifier() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("runtimeIdentifier"))
-	return rv
-}
-func (d DYGTDeviceInfo) SetRuntimeIdentifier(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRuntimeIdentifier:"), value)
-}
-func (d DYGTDeviceInfo) PermanentIdentifier() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("permanentIdentifier"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DYGTDeviceInfo) SetPermanentIdentifier(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPermanentIdentifier:"), objc.String(value))
-}
-func (d DYGTDeviceInfo) Name() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DYGTDeviceInfo) SetName(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setName:"), objc.String(value))
-}
-func (d DYGTDeviceInfo) ProductType() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("productType"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DYGTDeviceInfo) SetProductType(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProductType:"), objc.String(value))
-}
-func (d DYGTDeviceInfo) Version() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("version"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DYGTDeviceInfo) SetVersion(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setVersion:"), objc.String(value))
-}
 func (d DYGTDeviceInfo) Build() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("build"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (d DYGTDeviceInfo) SetBuild(value string) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBuild:"), objc.String(value))
-}
-func (d DYGTDeviceInfo) MetalVersion() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("metalVersion"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DYGTDeviceInfo) SetMetalVersion(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMetalVersion:"), objc.String(value))
-}
-func (d DYGTDeviceInfo) NativePointerSize() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nativePointerSize"))
-	return rv
-}
-func (d DYGTDeviceInfo) SetNativePointerSize(value uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNativePointerSize:"), value)
 }
 func (d DYGTDeviceInfo) GputoolsVersionInfo() IDYGTGPUToolsVersionInfo {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("gputoolsVersionInfo"))
@@ -255,12 +192,47 @@ func (d DYGTDeviceInfo) GputoolsVersionInfo() IDYGTGPUToolsVersionInfo {
 func (d DYGTDeviceInfo) SetGputoolsVersionInfo(value IDYGTGPUToolsVersionInfo) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setGputoolsVersionInfo:"), value)
 }
-func (d DYGTDeviceInfo) MainScreenDescriptor() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("mainScreenDescriptor"))
+func (d DYGTDeviceInfo) MetalVersion() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("metalVersion"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYGTDeviceInfo) SetMetalVersion(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMetalVersion:"), objc.String(value))
+}
+func (d DYGTDeviceInfo) Name() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYGTDeviceInfo) SetName(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setName:"), objc.String(value))
+}
+func (d DYGTDeviceInfo) NativePointerSize() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nativePointerSize"))
 	return rv
 }
-func (d DYGTDeviceInfo) SetMainScreenDescriptor(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMainScreenDescriptor:"), value)
+func (d DYGTDeviceInfo) SetNativePointerSize(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNativePointerSize:"), value)
+}
+func (d DYGTDeviceInfo) PermanentIdentifier() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("permanentIdentifier"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYGTDeviceInfo) SetPermanentIdentifier(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPermanentIdentifier:"), objc.String(value))
+}
+func (d DYGTDeviceInfo) Platform() int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("platform"))
+	return rv
+}
+func (d DYGTDeviceInfo) SetPlatform(value int32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPlatform:"), value)
+}
+func (d DYGTDeviceInfo) ProductType() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("productType"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYGTDeviceInfo) SetProductType(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProductType:"), objc.String(value))
 }
 func (d DYGTDeviceInfo) Profiles() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profiles"))
@@ -268,4 +240,18 @@ func (d DYGTDeviceInfo) Profiles() foundation.INSArray {
 }
 func (d DYGTDeviceInfo) SetProfiles(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProfiles:"), value)
+}
+func (d DYGTDeviceInfo) RuntimeIdentifier() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("runtimeIdentifier"))
+	return rv
+}
+func (d DYGTDeviceInfo) SetRuntimeIdentifier(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRuntimeIdentifier:"), value)
+}
+func (d DYGTDeviceInfo) Version() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("version"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYGTDeviceInfo) SetVersion(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setVersion:"), objc.String(value))
 }

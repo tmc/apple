@@ -44,8 +44,8 @@ func (dc DvtVMUAttributeGraphTypeIdentifierClass) Alloc() DvtVMUAttributeGraphTy
 
 // # Methods
 //
-//   - [DvtVMUAttributeGraphTypeIdentifier.MetadataPointerForAllocation]
 //   - [DvtVMUAttributeGraphTypeIdentifier.ClassInfoForAttributeGraphValueWithMetadata]
+//   - [DvtVMUAttributeGraphTypeIdentifier.MetadataPointerForAllocation]
 //   - [DvtVMUAttributeGraphTypeIdentifier.InitWithObjectIdentifier]
 type DvtVMUAttributeGraphTypeIdentifier struct {
 	objectivec.Object
@@ -68,16 +68,16 @@ var _ IDvtVMUAttributeGraphTypeIdentifier = DvtVMUAttributeGraphTypeIdentifier{}
 //
 // # Methods
 //
-//   - [IDvtVMUAttributeGraphTypeIdentifier.MetadataPointerForAllocation]
 //   - [IDvtVMUAttributeGraphTypeIdentifier.ClassInfoForAttributeGraphValueWithMetadata]
+//   - [IDvtVMUAttributeGraphTypeIdentifier.MetadataPointerForAllocation]
 //   - [IDvtVMUAttributeGraphTypeIdentifier.InitWithObjectIdentifier]
 type IDvtVMUAttributeGraphTypeIdentifier interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	MetadataPointerForAllocation(allocation uint64) uint64
 	ClassInfoForAttributeGraphValueWithMetadata(metadata uint64) objectivec.IObject
+	MetadataPointerForAllocation(allocation uint64) uint64
 	InitWithObjectIdentifier(identifier objectivec.IObject) DvtVMUAttributeGraphTypeIdentifier
 }
 
@@ -100,19 +100,19 @@ func NewDvtVMUAttributeGraphTypeIdentifier() DvtVMUAttributeGraphTypeIdentifier 
 	return rv
 }
 
-func NewDVT_VMUAttributeGraphTypeIdentifierWithObjectIdentifier(identifier objectivec.IObject) DvtVMUAttributeGraphTypeIdentifier {
+func NewDvtVMUAttributeGraphTypeIdentifierWithObjectIdentifier(identifier objectivec.IObject) DvtVMUAttributeGraphTypeIdentifier {
 	instance := getDvtVMUAttributeGraphTypeIdentifierClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectIdentifier:"), identifier)
 	return DvtVMUAttributeGraphTypeIdentifierFromID(rv)
 }
 
-func (d DvtVMUAttributeGraphTypeIdentifier) MetadataPointerForAllocation(allocation uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("metadataPointerForAllocation:"), allocation)
-	return rv
-}
 func (d DvtVMUAttributeGraphTypeIdentifier) ClassInfoForAttributeGraphValueWithMetadata(metadata uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForAttributeGraphValueWithMetadata:"), metadata)
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUAttributeGraphTypeIdentifier) MetadataPointerForAllocation(allocation uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("metadataPointerForAllocation:"), allocation)
+	return rv
 }
 func (d DvtVMUAttributeGraphTypeIdentifier) InitWithObjectIdentifier(identifier objectivec.IObject) DvtVMUAttributeGraphTypeIdentifier {
 	rv := objc.SendIfResponds[DvtVMUAttributeGraphTypeIdentifier](d.ID, objc.Sel("initWithObjectIdentifier:"), identifier)

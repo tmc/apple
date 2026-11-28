@@ -144,7 +144,7 @@ func (w WSEventProcessor) AnnotateAnnotationParams(annotate *SLSEventRecord, par
 	return rv
 }
 func (w WSEventProcessor) Annotate_internalAnnotationParamsWindowConnEventRegionIDIsCapturedDefaultWindowOverrideCaptureCid(annotate_internal *SLSEventRecord, params objectivec.IObject, conn uint32, id *uint64, captured bool, window bool, cid *bool) int32 {
-	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("annotate_internal:annotationParams:windowConn:eventRegionID:isCaptured:defaultWindow:overrideCaptureCid:"), unsafe.Pointer(annotate_internal), params, conn, unsafe.Pointer(id), captured, window, cid)
+	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("annotate_internal:annotationParams:windowConn:eventRegionID:isCaptured:defaultWindow:overrideCaptureCid:"), unsafe.Pointer(annotate_internal), params, conn, id, captured, window, cid)
 	return rv
 }
 func (w WSEventProcessor) Can_handle(can_handle *SLSEventRecord) bool {

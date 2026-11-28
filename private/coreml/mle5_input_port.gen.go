@@ -170,7 +170,7 @@ func (m MLE5InputPort) PrepareForFeatureValueError(value objectivec.IObject) (bo
 
 }
 func (m MLE5InputPort) Reset() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("reset"))
 }
 func (m MLE5InputPort) ReusableForFeatureValueWillBindDirectly(value objectivec.IObject) (bool, bool) {
 	var directly bool

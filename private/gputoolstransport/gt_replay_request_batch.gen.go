@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,15 +46,14 @@ func (gc GTReplayRequestBatchClass) Alloc() GTReplayRequestBatch {
 
 // # Methods
 //
-//   - [GTReplayRequestBatch.InitNoRequestID]
-//   - [GTReplayRequestBatch.RequestID]
-//   - [GTReplayRequestBatch.SetRequestID]
 //   - [GTReplayRequestBatch.Priority]
 //   - [GTReplayRequestBatch.SetPriority]
+//   - [GTReplayRequestBatch.RequestID]
+//   - [GTReplayRequestBatch.SetRequestID]
 //   - [GTReplayRequestBatch.Requests]
 //   - [GTReplayRequestBatch.SetRequests]
-//   - [GTReplayRequestBatch.CompletionHandler]
 //   - [GTReplayRequestBatch.SetCompletionHandler]
+//   - [GTReplayRequestBatch.InitNoRequestID]
 type GTReplayRequestBatch struct {
 	objectivec.Object
 }
@@ -71,29 +70,27 @@ var _ IGTReplayRequestBatch = GTReplayRequestBatch{}
 //
 // # Methods
 //
-//   - [IGTReplayRequestBatch.InitNoRequestID]
-//   - [IGTReplayRequestBatch.RequestID]
-//   - [IGTReplayRequestBatch.SetRequestID]
 //   - [IGTReplayRequestBatch.Priority]
 //   - [IGTReplayRequestBatch.SetPriority]
+//   - [IGTReplayRequestBatch.RequestID]
+//   - [IGTReplayRequestBatch.SetRequestID]
 //   - [IGTReplayRequestBatch.Requests]
 //   - [IGTReplayRequestBatch.SetRequests]
-//   - [IGTReplayRequestBatch.CompletionHandler]
 //   - [IGTReplayRequestBatch.SetCompletionHandler]
+//   - [IGTReplayRequestBatch.InitNoRequestID]
 type IGTReplayRequestBatch interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitNoRequestID() GTReplayRequestBatch
-	RequestID() uint64
-	SetRequestID(value uint64)
 	Priority() uint32
 	SetPriority(value uint32)
+	RequestID() uint64
+	SetRequestID(value uint64)
 	Requests() foundation.INSArray
 	SetRequests(value foundation.INSArray)
-	CompletionHandler() unsafe.Pointer
-	SetCompletionHandler(value unsafe.Pointer)
+	SetCompletionHandler(handler ErrorHandler)
+	InitNoRequestID() GTReplayRequestBatch
 }
 
 // Init initializes the instance.
@@ -121,24 +118,28 @@ func NewGTReplayRequestBatchNoRequestID() GTReplayRequestBatch {
 	return GTReplayRequestBatchFromID(rv)
 }
 
+func (g GTReplayRequestBatch) SetCompletionHandler(handler ErrorHandler) {
+	_block0, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCompletionHandler:"), _block0)
+}
 func (g GTReplayRequestBatch) InitNoRequestID() GTReplayRequestBatch {
 	rv := objc.SendIfResponds[GTReplayRequestBatch](g.ID, objc.Sel("initNoRequestID"))
 	return rv
 }
 
-func (g GTReplayRequestBatch) RequestID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
-	return rv
-}
-func (g GTReplayRequestBatch) SetRequestID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
-}
 func (g GTReplayRequestBatch) Priority() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("priority"))
 	return rv
 }
 func (g GTReplayRequestBatch) SetPriority(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPriority:"), value)
+}
+func (g GTReplayRequestBatch) RequestID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
+	return rv
+}
+func (g GTReplayRequestBatch) SetRequestID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
 }
 func (g GTReplayRequestBatch) Requests() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("requests"))
@@ -147,10 +148,18 @@ func (g GTReplayRequestBatch) Requests() foundation.INSArray {
 func (g GTReplayRequestBatch) SetRequests(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequests:"), value)
 }
-func (g GTReplayRequestBatch) CompletionHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("completionHandler"))
-	return rv
-}
-func (g GTReplayRequestBatch) SetCompletionHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), value)
+
+// Set is a synchronous wrapper around [GTReplayRequestBatch.SetCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTReplayRequestBatch) Set(ctx context.Context) error {
+	done := make(chan error, 1)
+	g.SetCompletionHandler(func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

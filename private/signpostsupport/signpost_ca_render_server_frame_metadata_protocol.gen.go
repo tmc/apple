@@ -10,6 +10,9 @@ import (
 // SignpostCARenderServerFrameMetadata protocol.
 type SignpostCARenderServerFrameMetadata interface {
 	objectivec.IObject
+
+	// FrameSeed protocol.
+	FrameSeed() uint32
 }
 
 // SignpostCARenderServerFrameMetadataObject wraps an existing Objective-C object that conforms to the SignpostCARenderServerFrameMetadata protocol.
@@ -27,4 +30,9 @@ func SignpostCARenderServerFrameMetadataObjectFromID(id objc.ID) SignpostCARende
 	return SignpostCARenderServerFrameMetadataObject{
 		Object: objectivec.ObjectFromID(id),
 	}
+}
+
+func (o SignpostCARenderServerFrameMetadataObject) FrameSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("frameSeed"))
+	return rv
 }

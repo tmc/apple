@@ -45,14 +45,14 @@ func (dc DvtVMUTraceTreeAnalyzerResultClass) Alloc() DvtVMUTraceTreeAnalyzerResu
 
 // # Methods
 //
-//   - [DvtVMUTraceTreeAnalyzerResult.TraceTreeRoot]
-//   - [DvtVMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
-//   - [DvtVMUTraceTreeAnalyzerResult.TraceListString]
-//   - [DvtVMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [DvtVMUTraceTreeAnalyzerResult.RootsCount]
 //   - [DvtVMUTraceTreeAnalyzerResult.SetRootsCount]
+//   - [DvtVMUTraceTreeAnalyzerResult.TraceListString]
+//   - [DvtVMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [DvtVMUTraceTreeAnalyzerResult.TraceNodeDescription]
 //   - [DvtVMUTraceTreeAnalyzerResult.SetTraceNodeDescription]
+//   - [DvtVMUTraceTreeAnalyzerResult.TraceTreeRoot]
+//   - [DvtVMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
 type DvtVMUTraceTreeAnalyzerResult struct {
 	objectivec.Object
 }
@@ -74,27 +74,27 @@ var _ IDvtVMUTraceTreeAnalyzerResult = DvtVMUTraceTreeAnalyzerResult{}
 //
 // # Methods
 //
-//   - [IDvtVMUTraceTreeAnalyzerResult.TraceTreeRoot]
-//   - [IDvtVMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
-//   - [IDvtVMUTraceTreeAnalyzerResult.TraceListString]
-//   - [IDvtVMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [IDvtVMUTraceTreeAnalyzerResult.RootsCount]
 //   - [IDvtVMUTraceTreeAnalyzerResult.SetRootsCount]
+//   - [IDvtVMUTraceTreeAnalyzerResult.TraceListString]
+//   - [IDvtVMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [IDvtVMUTraceTreeAnalyzerResult.TraceNodeDescription]
 //   - [IDvtVMUTraceTreeAnalyzerResult.SetTraceNodeDescription]
+//   - [IDvtVMUTraceTreeAnalyzerResult.TraceTreeRoot]
+//   - [IDvtVMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
 type IDvtVMUTraceTreeAnalyzerResult interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	TraceTreeRoot() IDvtVMUCallTreeNode
-	SetTraceTreeRoot(value IDvtVMUCallTreeNode)
-	TraceListString() string
-	SetTraceListString(value string)
 	RootsCount() uint32
 	SetRootsCount(value uint32)
+	TraceListString() string
+	SetTraceListString(value string)
 	TraceNodeDescription() string
 	SetTraceNodeDescription(value string)
+	TraceTreeRoot() IDvtVMUCallTreeNode
+	SetTraceTreeRoot(value IDvtVMUCallTreeNode)
 }
 
 // Init initializes the instance.
@@ -116,12 +116,12 @@ func NewDvtVMUTraceTreeAnalyzerResult() DvtVMUTraceTreeAnalyzerResult {
 	return rv
 }
 
-func (d DvtVMUTraceTreeAnalyzerResult) TraceTreeRoot() IDvtVMUCallTreeNode {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("traceTreeRoot"))
-	return DvtVMUCallTreeNodeFromID(objc.ID(rv))
+func (d DvtVMUTraceTreeAnalyzerResult) RootsCount() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("rootsCount"))
+	return rv
 }
-func (d DvtVMUTraceTreeAnalyzerResult) SetTraceTreeRoot(value IDvtVMUCallTreeNode) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTraceTreeRoot:"), value)
+func (d DvtVMUTraceTreeAnalyzerResult) SetRootsCount(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRootsCount:"), value)
 }
 func (d DvtVMUTraceTreeAnalyzerResult) TraceListString() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("traceListString"))
@@ -130,17 +130,17 @@ func (d DvtVMUTraceTreeAnalyzerResult) TraceListString() string {
 func (d DvtVMUTraceTreeAnalyzerResult) SetTraceListString(value string) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTraceListString:"), objc.String(value))
 }
-func (d DvtVMUTraceTreeAnalyzerResult) RootsCount() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("rootsCount"))
-	return rv
-}
-func (d DvtVMUTraceTreeAnalyzerResult) SetRootsCount(value uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRootsCount:"), value)
-}
 func (d DvtVMUTraceTreeAnalyzerResult) TraceNodeDescription() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("traceNodeDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (d DvtVMUTraceTreeAnalyzerResult) SetTraceNodeDescription(value string) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTraceNodeDescription:"), objc.String(value))
+}
+func (d DvtVMUTraceTreeAnalyzerResult) TraceTreeRoot() IDvtVMUCallTreeNode {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("traceTreeRoot"))
+	return DvtVMUCallTreeNodeFromID(objc.ID(rv))
+}
+func (d DvtVMUTraceTreeAnalyzerResult) SetTraceTreeRoot(value IDvtVMUCallTreeNode) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTraceTreeRoot:"), value)
 }

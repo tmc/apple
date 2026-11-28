@@ -46,79 +46,83 @@ func (sc SignpostEventClass) Alloc() SignpostEvent {
 
 // # Methods
 //
-//   - [SignpostEvent._nameStringFromSegment]
-//   - [SignpostEvent._populateMetrics]
 //   - [SignpostEvent._adjustTimeStructAsBegin]
 //   - [SignpostEvent._argumentObjectWithName]
 //   - [SignpostEvent._argumentObjectWithNameExpectedClass]
 //   - [SignpostEvent._dataArgumentWithName]
 //   - [SignpostEvent._debugDescription]
-//   - [SignpostEvent._numberArgumentWithName]
-//   - [SignpostEvent._resolvedBeginTime]
-//   - [SignpostEvent._resolvedEndTime]
-//   - [SignpostEvent._stringArgumentWithName]
-//   - [SignpostEvent.CopyWithTypeMachContinuousTime]
-//   - [SignpostEvent.MetadataSegmentsWithPlaceholderToken]
-//   - [SignpostEvent.MetadataSegmentsWithPlaceholderTokenKeyValue]
-//   - [SignpostEvent.OppositeEventForIntervalWithDeltaSeconds]
-//   - [SignpostEvent.PlaceholderTokenValueDictForTokenKey]
-//   - [SignpostEvent.InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames]
-//   - [SignpostEvent.InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent]
 //   - [SignpostEvent._hasTotalSkyLightCompositeCount]
 //   - [SignpostEvent.Set_hasTotalSkyLightCompositeCount]
-//   - [SignpostEvent._totalSkyLightCompositeCount]
-//   - [SignpostEvent.Set_totalSkyLightCompositeCount]
-//   - [SignpostEvent.IsAnimationStart]
-//   - [SignpostEvent.SetIsAnimationStart]
+//   - [SignpostEvent._key]
 //   - [SignpostEvent._machContinuousTimestamp]
 //   - [SignpostEvent.Set_machContinuousTimestamp]
-//   - [SignpostEvent.ProcessID]
-//   - [SignpostEvent.SetProcessID]
-//   - [SignpostEvent.ProcessUniqueID]
-//   - [SignpostEvent.SetProcessUniqueID]
-//   - [SignpostEvent.ThreadID]
-//   - [SignpostEvent.SetThreadID]
-//   - [SignpostEvent.ProcessImageUUID]
-//   - [SignpostEvent.SetProcessImageUUID]
-//   - [SignpostEvent.ProcessImagePath]
-//   - [SignpostEvent.SetProcessImagePath]
-//   - [SignpostEvent.ProcessName]
-//   - [SignpostEvent.SetProcessName]
-//   - [SignpostEvent.SenderImageUUID]
-//   - [SignpostEvent.SetSenderImageUUID]
-//   - [SignpostEvent.SenderImagePath]
-//   - [SignpostEvent.SetSenderImagePath]
+//   - [SignpostEvent._nameStringFromSegment]
+//   - [SignpostEvent._numberArgumentWithName]
+//   - [SignpostEvent._overridesOwnTime]
+//   - [SignpostEvent._populateMetrics]
+//   - [SignpostEvent._resolvedBeginTime]
+//   - [SignpostEvent._resolvedEndTime]
+//   - [SignpostEvent._resolvedEventType]
+//   - [SignpostEvent._stringArgumentWithName]
+//   - [SignpostEvent._totalSkyLightCompositeCount]
+//   - [SignpostEvent.Set_totalSkyLightCompositeCount]
+//   - [SignpostEvent.CopyWithTypeMachContinuousTime]
+//   - [SignpostEvent.EventType]
+//   - [SignpostEvent.SetEventType]
+//   - [SignpostEvent.IsAnimationStart]
+//   - [SignpostEvent.SetIsAnimationStart]
+//   - [SignpostEvent.IsGenerated]
+//   - [SignpostEvent.SetIsGenerated]
+//   - [SignpostEvent.IsGenerator]
+//   - [SignpostEvent.IsSyntheticIntervalEvent]
 //   - [SignpostEvent.Metadata]
 //   - [SignpostEvent.SetMetadata]
 //   - [SignpostEvent.MetadataSegments]
 //   - [SignpostEvent.SetMetadataSegments]
-//   - [SignpostEvent.EventType]
-//   - [SignpostEvent.SetEventType]
-//   - [SignpostEvent._resolvedEventType]
-//   - [SignpostEvent._key]
+//   - [SignpostEvent.MetadataSegmentsWithPlaceholderToken]
+//   - [SignpostEvent.MetadataSegmentsWithPlaceholderTokenKeyValue]
+//   - [SignpostEvent.Metrics]
+//   - [SignpostEvent.OppositeEventForIntervalWithDeltaSeconds]
+//   - [SignpostEvent.OverridesBeginTime]
+//   - [SignpostEvent.OverridesEmitTime]
+//   - [SignpostEvent.OverridesEndTime]
 //   - [SignpostEvent.OverridesTime]
-//   - [SignpostEvent._overridesOwnTime]
 //   - [SignpostEvent.OverridingBeginMachContinuousTime]
 //   - [SignpostEvent.SetOverridingBeginMachContinuousTime]
-//   - [SignpostEvent.OverridingEndMachContinuousTime]
-//   - [SignpostEvent.SetOverridingEndMachContinuousTime]
+//   - [SignpostEvent.OverridingBeginNanoseconds]
 //   - [SignpostEvent.OverridingEmitMachContinuousTime]
 //   - [SignpostEvent.SetOverridingEmitMachContinuousTime]
+//   - [SignpostEvent.OverridingEmitNanoseconds]
+//   - [SignpostEvent.OverridingEndMachContinuousTime]
+//   - [SignpostEvent.SetOverridingEndMachContinuousTime]
+//   - [SignpostEvent.OverridingEndNanoseconds]
+//   - [SignpostEvent.PlaceholderTokenValueDictForTokenKey]
+//   - [SignpostEvent.ProcessID]
+//   - [SignpostEvent.SetProcessID]
+//   - [SignpostEvent.ProcessImagePath]
+//   - [SignpostEvent.SetProcessImagePath]
+//   - [SignpostEvent.ProcessImageUUID]
+//   - [SignpostEvent.SetProcessImageUUID]
+//   - [SignpostEvent.ProcessName]
+//   - [SignpostEvent.SetProcessName]
+//   - [SignpostEvent.ProcessUniqueID]
+//   - [SignpostEvent.SetProcessUniqueID]
+//   - [SignpostEvent.SenderImagePath]
+//   - [SignpostEvent.SetSenderImagePath]
+//   - [SignpostEvent.SenderImageUUID]
+//   - [SignpostEvent.SetSenderImageUUID]
 //   - [SignpostEvent.StackFrames]
 //   - [SignpostEvent.SetStackFrames]
-//   - [SignpostEvent.IsGenerator]
-//   - [SignpostEvent.IsGenerated]
-//   - [SignpostEvent.SetIsGenerated]
+//   - [SignpostEvent.ThreadID]
+//   - [SignpostEvent.SetThreadID]
 //   - [SignpostEvent.TimeRecordedMachContinuousTime]
 //   - [SignpostEvent.TimeRecordedNanoseconds]
-//   - [SignpostEvent.OverridesBeginTime]
-//   - [SignpostEvent.OverridesEndTime]
-//   - [SignpostEvent.OverridesEmitTime]
-//   - [SignpostEvent.OverridingBeginNanoseconds]
-//   - [SignpostEvent.OverridingEndNanoseconds]
-//   - [SignpostEvent.OverridingEmitNanoseconds]
-//   - [SignpostEvent.Metrics]
-//   - [SignpostEvent.IsSyntheticIntervalEvent]
+//   - [SignpostEvent.SetTv_sec]
+//   - [SignpostEvent.SetTv_usec]
+//   - [SignpostEvent.SetTz_dsttime]
+//   - [SignpostEvent.SetTz_minuteswest]
+//   - [SignpostEvent.InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent]
+//   - [SignpostEvent.InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames]
 type SignpostEvent struct {
 	SignpostObject
 }
@@ -135,157 +139,165 @@ var _ ISignpostEvent = SignpostEvent{}
 //
 // # Methods
 //
-//   - [ISignpostEvent._nameStringFromSegment]
-//   - [ISignpostEvent._populateMetrics]
 //   - [ISignpostEvent._adjustTimeStructAsBegin]
 //   - [ISignpostEvent._argumentObjectWithName]
 //   - [ISignpostEvent._argumentObjectWithNameExpectedClass]
 //   - [ISignpostEvent._dataArgumentWithName]
 //   - [ISignpostEvent._debugDescription]
-//   - [ISignpostEvent._numberArgumentWithName]
-//   - [ISignpostEvent._resolvedBeginTime]
-//   - [ISignpostEvent._resolvedEndTime]
-//   - [ISignpostEvent._stringArgumentWithName]
-//   - [ISignpostEvent.CopyWithTypeMachContinuousTime]
-//   - [ISignpostEvent.MetadataSegmentsWithPlaceholderToken]
-//   - [ISignpostEvent.MetadataSegmentsWithPlaceholderTokenKeyValue]
-//   - [ISignpostEvent.OppositeEventForIntervalWithDeltaSeconds]
-//   - [ISignpostEvent.PlaceholderTokenValueDictForTokenKey]
-//   - [ISignpostEvent.InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames]
-//   - [ISignpostEvent.InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent]
 //   - [ISignpostEvent._hasTotalSkyLightCompositeCount]
 //   - [ISignpostEvent.Set_hasTotalSkyLightCompositeCount]
-//   - [ISignpostEvent._totalSkyLightCompositeCount]
-//   - [ISignpostEvent.Set_totalSkyLightCompositeCount]
-//   - [ISignpostEvent.IsAnimationStart]
-//   - [ISignpostEvent.SetIsAnimationStart]
+//   - [ISignpostEvent._key]
 //   - [ISignpostEvent._machContinuousTimestamp]
 //   - [ISignpostEvent.Set_machContinuousTimestamp]
-//   - [ISignpostEvent.ProcessID]
-//   - [ISignpostEvent.SetProcessID]
-//   - [ISignpostEvent.ProcessUniqueID]
-//   - [ISignpostEvent.SetProcessUniqueID]
-//   - [ISignpostEvent.ThreadID]
-//   - [ISignpostEvent.SetThreadID]
-//   - [ISignpostEvent.ProcessImageUUID]
-//   - [ISignpostEvent.SetProcessImageUUID]
-//   - [ISignpostEvent.ProcessImagePath]
-//   - [ISignpostEvent.SetProcessImagePath]
-//   - [ISignpostEvent.ProcessName]
-//   - [ISignpostEvent.SetProcessName]
-//   - [ISignpostEvent.SenderImageUUID]
-//   - [ISignpostEvent.SetSenderImageUUID]
-//   - [ISignpostEvent.SenderImagePath]
-//   - [ISignpostEvent.SetSenderImagePath]
+//   - [ISignpostEvent._nameStringFromSegment]
+//   - [ISignpostEvent._numberArgumentWithName]
+//   - [ISignpostEvent._overridesOwnTime]
+//   - [ISignpostEvent._populateMetrics]
+//   - [ISignpostEvent._resolvedBeginTime]
+//   - [ISignpostEvent._resolvedEndTime]
+//   - [ISignpostEvent._resolvedEventType]
+//   - [ISignpostEvent._stringArgumentWithName]
+//   - [ISignpostEvent._totalSkyLightCompositeCount]
+//   - [ISignpostEvent.Set_totalSkyLightCompositeCount]
+//   - [ISignpostEvent.CopyWithTypeMachContinuousTime]
+//   - [ISignpostEvent.EventType]
+//   - [ISignpostEvent.SetEventType]
+//   - [ISignpostEvent.IsAnimationStart]
+//   - [ISignpostEvent.SetIsAnimationStart]
+//   - [ISignpostEvent.IsGenerated]
+//   - [ISignpostEvent.SetIsGenerated]
+//   - [ISignpostEvent.IsGenerator]
+//   - [ISignpostEvent.IsSyntheticIntervalEvent]
 //   - [ISignpostEvent.Metadata]
 //   - [ISignpostEvent.SetMetadata]
 //   - [ISignpostEvent.MetadataSegments]
 //   - [ISignpostEvent.SetMetadataSegments]
-//   - [ISignpostEvent.EventType]
-//   - [ISignpostEvent.SetEventType]
-//   - [ISignpostEvent._resolvedEventType]
-//   - [ISignpostEvent._key]
+//   - [ISignpostEvent.MetadataSegmentsWithPlaceholderToken]
+//   - [ISignpostEvent.MetadataSegmentsWithPlaceholderTokenKeyValue]
+//   - [ISignpostEvent.Metrics]
+//   - [ISignpostEvent.OppositeEventForIntervalWithDeltaSeconds]
+//   - [ISignpostEvent.OverridesBeginTime]
+//   - [ISignpostEvent.OverridesEmitTime]
+//   - [ISignpostEvent.OverridesEndTime]
 //   - [ISignpostEvent.OverridesTime]
-//   - [ISignpostEvent._overridesOwnTime]
 //   - [ISignpostEvent.OverridingBeginMachContinuousTime]
 //   - [ISignpostEvent.SetOverridingBeginMachContinuousTime]
-//   - [ISignpostEvent.OverridingEndMachContinuousTime]
-//   - [ISignpostEvent.SetOverridingEndMachContinuousTime]
+//   - [ISignpostEvent.OverridingBeginNanoseconds]
 //   - [ISignpostEvent.OverridingEmitMachContinuousTime]
 //   - [ISignpostEvent.SetOverridingEmitMachContinuousTime]
+//   - [ISignpostEvent.OverridingEmitNanoseconds]
+//   - [ISignpostEvent.OverridingEndMachContinuousTime]
+//   - [ISignpostEvent.SetOverridingEndMachContinuousTime]
+//   - [ISignpostEvent.OverridingEndNanoseconds]
+//   - [ISignpostEvent.PlaceholderTokenValueDictForTokenKey]
+//   - [ISignpostEvent.ProcessID]
+//   - [ISignpostEvent.SetProcessID]
+//   - [ISignpostEvent.ProcessImagePath]
+//   - [ISignpostEvent.SetProcessImagePath]
+//   - [ISignpostEvent.ProcessImageUUID]
+//   - [ISignpostEvent.SetProcessImageUUID]
+//   - [ISignpostEvent.ProcessName]
+//   - [ISignpostEvent.SetProcessName]
+//   - [ISignpostEvent.ProcessUniqueID]
+//   - [ISignpostEvent.SetProcessUniqueID]
+//   - [ISignpostEvent.SenderImagePath]
+//   - [ISignpostEvent.SetSenderImagePath]
+//   - [ISignpostEvent.SenderImageUUID]
+//   - [ISignpostEvent.SetSenderImageUUID]
 //   - [ISignpostEvent.StackFrames]
 //   - [ISignpostEvent.SetStackFrames]
-//   - [ISignpostEvent.IsGenerator]
-//   - [ISignpostEvent.IsGenerated]
-//   - [ISignpostEvent.SetIsGenerated]
+//   - [ISignpostEvent.ThreadID]
+//   - [ISignpostEvent.SetThreadID]
 //   - [ISignpostEvent.TimeRecordedMachContinuousTime]
 //   - [ISignpostEvent.TimeRecordedNanoseconds]
-//   - [ISignpostEvent.OverridesBeginTime]
-//   - [ISignpostEvent.OverridesEndTime]
-//   - [ISignpostEvent.OverridesEmitTime]
-//   - [ISignpostEvent.OverridingBeginNanoseconds]
-//   - [ISignpostEvent.OverridingEndNanoseconds]
-//   - [ISignpostEvent.OverridingEmitNanoseconds]
-//   - [ISignpostEvent.Metrics]
-//   - [ISignpostEvent.IsSyntheticIntervalEvent]
+//   - [ISignpostEvent.SetTv_sec]
+//   - [ISignpostEvent.SetTv_usec]
+//   - [ISignpostEvent.SetTz_dsttime]
+//   - [ISignpostEvent.SetTz_minuteswest]
+//   - [ISignpostEvent.InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent]
+//   - [ISignpostEvent.InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames]
 type ISignpostEvent interface {
 	ISignpostObject
 
 	// Topic: Methods
 
-	_nameStringFromSegment(segment objectivec.IObject) objectivec.IObject
-	_populateMetrics()
-	_adjustTimeStructAsBegin(_struct unsafe.Pointer, begin bool)
+	_adjustTimeStructAsBegin(struct_ *Timeval, begin bool)
 	_argumentObjectWithName(name objectivec.IObject) objectivec.IObject
-	_argumentObjectWithNameExpectedClass(name objectivec.IObject, _class objectivec.Class) objectivec.IObject
+	_argumentObjectWithNameExpectedClass(name objectivec.IObject, class objc.Class) objectivec.IObject
 	_dataArgumentWithName(name objectivec.IObject) objectivec.IObject
 	_debugDescription(description bool) objectivec.IObject
-	_numberArgumentWithName(name objectivec.IObject) objectivec.IObject
-	_resolvedBeginTime() uint64
-	_resolvedEndTime() uint64
-	_stringArgumentWithName(name objectivec.IObject) objectivec.IObject
-	CopyWithTypeMachContinuousTime(type_ uint64, time uint64) objectivec.IObject
-	MetadataSegmentsWithPlaceholderToken(token objectivec.IObject) objectivec.IObject
-	MetadataSegmentsWithPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) objectivec.IObject
-	OppositeEventForIntervalWithDeltaSeconds(seconds float64) objectivec.IObject
-	PlaceholderTokenValueDictForTokenKey(key objectivec.IObject) objectivec.IObject
-	InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date unsafe.Pointer, zone unsafe.Pointer, frames objectivec.IObject) SignpostEvent
-	InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent(name objectivec.IObject, mct uint64, mct2 uint64, mct3 uint64, id uint64, event objectivec.IObject) SignpostEvent
 	_hasTotalSkyLightCompositeCount() bool
 	Set_hasTotalSkyLightCompositeCount(value bool)
-	_totalSkyLightCompositeCount() uint64
-	Set_totalSkyLightCompositeCount(value uint64)
-	IsAnimationStart() bool
-	SetIsAnimationStart(value bool)
+	_key() string
 	_machContinuousTimestamp() uint64
 	Set_machContinuousTimestamp(value uint64)
-	ProcessID() int
-	SetProcessID(value int)
-	ProcessUniqueID() uint64
-	SetProcessUniqueID(value uint64)
-	ThreadID() uint64
-	SetThreadID(value uint64)
-	ProcessImageUUID() foundation.NSUUID
-	SetProcessImageUUID(value foundation.NSUUID)
-	ProcessImagePath() string
-	SetProcessImagePath(value string)
-	ProcessName() string
-	SetProcessName(value string)
-	SenderImageUUID() foundation.NSUUID
-	SetSenderImageUUID(value foundation.NSUUID)
-	SenderImagePath() string
-	SetSenderImagePath(value string)
+	_nameStringFromSegment(segment objectivec.IObject) objectivec.IObject
+	_numberArgumentWithName(name objectivec.IObject) objectivec.IObject
+	_overridesOwnTime() bool
+	_populateMetrics()
+	_resolvedBeginTime() uint64
+	_resolvedEndTime() uint64
+	_resolvedEventType() uint64
+	_stringArgumentWithName(name objectivec.IObject) objectivec.IObject
+	_totalSkyLightCompositeCount() uint64
+	Set_totalSkyLightCompositeCount(value uint64)
+	CopyWithTypeMachContinuousTime(type_ uint64, time uint64) objectivec.IObject
+	EventType() uint64
+	SetEventType(value uint64)
+	IsAnimationStart() bool
+	SetIsAnimationStart(value bool)
+	IsGenerated() bool
+	SetIsGenerated(value bool)
+	IsGenerator() bool
+	IsSyntheticIntervalEvent() bool
 	Metadata() string
 	SetMetadata(value string)
 	MetadataSegments() foundation.INSArray
 	SetMetadataSegments(value foundation.INSArray)
-	EventType() uint64
-	SetEventType(value uint64)
-	_resolvedEventType() uint64
-	_key() string
+	MetadataSegmentsWithPlaceholderToken(token objectivec.IObject) objectivec.IObject
+	MetadataSegmentsWithPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) objectivec.IObject
+	Metrics() ISignpostMetrics
+	OppositeEventForIntervalWithDeltaSeconds(seconds float64) objectivec.IObject
+	OverridesBeginTime() bool
+	OverridesEmitTime() bool
+	OverridesEndTime() bool
 	OverridesTime() bool
-	_overridesOwnTime() bool
 	OverridingBeginMachContinuousTime() uint64
 	SetOverridingBeginMachContinuousTime(value uint64)
-	OverridingEndMachContinuousTime() uint64
-	SetOverridingEndMachContinuousTime(value uint64)
+	OverridingBeginNanoseconds() uint64
 	OverridingEmitMachContinuousTime() uint64
 	SetOverridingEmitMachContinuousTime(value uint64)
+	OverridingEmitNanoseconds() uint64
+	OverridingEndMachContinuousTime() uint64
+	SetOverridingEndMachContinuousTime(value uint64)
+	OverridingEndNanoseconds() uint64
+	PlaceholderTokenValueDictForTokenKey(key objectivec.IObject) objectivec.IObject
+	ProcessID() int32
+	SetProcessID(value int32)
+	ProcessImagePath() string
+	SetProcessImagePath(value string)
+	ProcessImageUUID() foundation.NSUUID
+	SetProcessImageUUID(value foundation.NSUUID)
+	ProcessName() string
+	SetProcessName(value string)
+	ProcessUniqueID() uint64
+	SetProcessUniqueID(value uint64)
+	SenderImagePath() string
+	SetSenderImagePath(value string)
+	SenderImageUUID() foundation.NSUUID
+	SetSenderImageUUID(value foundation.NSUUID)
 	StackFrames() foundation.INSArray
 	SetStackFrames(value foundation.INSArray)
-	IsGenerator() bool
-	IsGenerated() bool
-	SetIsGenerated(value bool)
+	ThreadID() uint64
+	SetThreadID(value uint64)
 	TimeRecordedMachContinuousTime() uint64
 	TimeRecordedNanoseconds() uint64
-	OverridesBeginTime() bool
-	OverridesEndTime() bool
-	OverridesEmitTime() bool
-	OverridingBeginNanoseconds() uint64
-	OverridingEndNanoseconds() uint64
-	OverridingEmitNanoseconds() uint64
-	Metrics() ISignpostMetrics
-	IsSyntheticIntervalEvent() bool
+	SetTv_sec(value int64)
+	SetTv_usec(value int32)
+	SetTz_dsttime(value int32)
+	SetTz_minuteswest(value int32)
+	InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent(name objectivec.IObject, mct uint64, mct2 uint64, mct3 uint64, id uint64, event objectivec.IObject) SignpostEvent
+	InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone, frames objectivec.IObject) SignpostEvent
 }
 
 // Init initializes the instance.
@@ -331,59 +343,23 @@ func NewSignpostEventWithSubsystemCategoryTimebaseRatio(subsystem objectivec.IOb
 	return SignpostEventFromID(rv)
 }
 
-func NewSignpostEventWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date unsafe.Pointer, zone unsafe.Pointer, frames objectivec.IObject) SignpostEvent {
+func NewSignpostEventWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone, frames objectivec.IObject) SignpostEvent {
 	instance := getSignpostEventClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, date, zone, frames)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone), frames)
 	return SignpostEventFromID(rv)
 }
 
-func (s SignpostEvent) _nameStringFromSegment(segment objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_nameStringFromSegment:"), segment)
-	return objectivec.Object{ID: rv}
-}
-
-// NameStringFromSegment is an exported wrapper for the private method _nameStringFromSegment.
-func (s SignpostEvent) NameStringFromSegment(segment objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_nameStringFromSegment:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_nameStringFromSegment:"}
-		return nil, err
-	}
-	return s._nameStringFromSegment(segment), nil
-}
-
-// CanNameStringFromSegment reports whether the receiver responds to the private selector _nameStringFromSegment:.
-func (s SignpostEvent) CanNameStringFromSegment() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_nameStringFromSegment:"))
-}
-func (s SignpostEvent) _populateMetrics() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_populateMetrics"))
-}
-
-// PopulateMetrics is an exported wrapper for the private method _populateMetrics.
-func (s SignpostEvent) PopulateMetrics() error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_populateMetrics")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_populateMetrics"}
-		return err
-	}
-	s._populateMetrics()
-	return nil
-}
-
-// CanPopulateMetrics reports whether the receiver responds to the private selector _populateMetrics.
-func (s SignpostEvent) CanPopulateMetrics() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_populateMetrics"))
-}
-func (s SignpostEvent) _adjustTimeStructAsBegin(_struct unsafe.Pointer, begin bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_adjustTimeStruct:asBegin:"), _struct, begin)
+func (s SignpostEvent) _adjustTimeStructAsBegin(struct_ *Timeval, begin bool) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_adjustTimeStruct:asBegin:"), unsafe.Pointer(struct_), begin)
 }
 
 // AdjustTimeStructAsBegin is an exported wrapper for the private method _adjustTimeStructAsBegin.
-func (s SignpostEvent) AdjustTimeStructAsBegin(_struct unsafe.Pointer, begin bool) error {
+func (s SignpostEvent) AdjustTimeStructAsBegin(struct_ *Timeval, begin bool) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_adjustTimeStruct:asBegin:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_adjustTimeStruct:asBegin:"}
 		return err
 	}
-	s._adjustTimeStructAsBegin(_struct, begin)
+	s._adjustTimeStructAsBegin(struct_, begin)
 	return nil
 }
 
@@ -409,18 +385,18 @@ func (s SignpostEvent) ArgumentObjectWithName(name objectivec.IObject) (objectiv
 func (s SignpostEvent) CanArgumentObjectWithName() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_argumentObjectWithName:"))
 }
-func (s SignpostEvent) _argumentObjectWithNameExpectedClass(name objectivec.IObject, _class objectivec.Class) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_argumentObjectWithName:expectedClass:"), name, _class)
+func (s SignpostEvent) _argumentObjectWithNameExpectedClass(name objectivec.IObject, class objc.Class) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_argumentObjectWithName:expectedClass:"), name, class)
 	return objectivec.Object{ID: rv}
 }
 
 // ArgumentObjectWithNameExpectedClass is an exported wrapper for the private method _argumentObjectWithNameExpectedClass.
-func (s SignpostEvent) ArgumentObjectWithNameExpectedClass(name objectivec.IObject, _class objectivec.Class) (objectivec.IObject, error) {
+func (s SignpostEvent) ArgumentObjectWithNameExpectedClass(name objectivec.IObject, class objc.Class) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_argumentObjectWithName:expectedClass:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_argumentObjectWithName:expectedClass:"}
 		return nil, err
 	}
-	return s._argumentObjectWithNameExpectedClass(name, _class), nil
+	return s._argumentObjectWithNameExpectedClass(name, class), nil
 }
 
 // CanArgumentObjectWithNameExpectedClass reports whether the receiver responds to the private selector _argumentObjectWithName:expectedClass:.
@@ -449,6 +425,24 @@ func (s SignpostEvent) _debugDescription(description bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_debugDescription:"), description)
 	return objectivec.Object{ID: rv}
 }
+func (s SignpostEvent) _nameStringFromSegment(segment objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_nameStringFromSegment:"), segment)
+	return objectivec.Object{ID: rv}
+}
+
+// NameStringFromSegment is an exported wrapper for the private method _nameStringFromSegment.
+func (s SignpostEvent) NameStringFromSegment(segment objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_nameStringFromSegment:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_nameStringFromSegment:"}
+		return nil, err
+	}
+	return s._nameStringFromSegment(segment), nil
+}
+
+// CanNameStringFromSegment reports whether the receiver responds to the private selector _nameStringFromSegment:.
+func (s SignpostEvent) CanNameStringFromSegment() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_nameStringFromSegment:"))
+}
 func (s SignpostEvent) _numberArgumentWithName(name objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_numberArgumentWithName:"), name)
 	return objectivec.Object{ID: rv}
@@ -466,6 +460,24 @@ func (s SignpostEvent) NumberArgumentWithName(name objectivec.IObject) (objectiv
 // CanNumberArgumentWithName reports whether the receiver responds to the private selector _numberArgumentWithName:.
 func (s SignpostEvent) CanNumberArgumentWithName() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_numberArgumentWithName:"))
+}
+func (s SignpostEvent) _populateMetrics() {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_populateMetrics"))
+}
+
+// PopulateMetrics is an exported wrapper for the private method _populateMetrics.
+func (s SignpostEvent) PopulateMetrics() error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_populateMetrics")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_populateMetrics"}
+		return err
+	}
+	s._populateMetrics()
+	return nil
+}
+
+// CanPopulateMetrics reports whether the receiver responds to the private selector _populateMetrics.
+func (s SignpostEvent) CanPopulateMetrics() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_populateMetrics"))
 }
 func (s SignpostEvent) _resolvedBeginTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_resolvedBeginTime"))
@@ -541,12 +553,12 @@ func (s SignpostEvent) PlaceholderTokenValueDictForTokenKey(key objectivec.IObje
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("placeholderTokenValueDictForTokenKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (s SignpostEvent) InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date unsafe.Pointer, zone unsafe.Pointer, frames objectivec.IObject) SignpostEvent {
-	rv := objc.SendIfResponds[SignpostEvent](s.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, date, zone, frames)
-	return rv
-}
 func (s SignpostEvent) InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent(name objectivec.IObject, mct uint64, mct2 uint64, mct3 uint64, id uint64, event objectivec.IObject) SignpostEvent {
 	rv := objc.SendIfResponds[SignpostEvent](s.ID, objc.Sel("initWithName:beginMct:endMct:emitMct:signpostId:generatorEvent:"), name, mct, mct2, mct3, id, event)
+	return rv
+}
+func (s SignpostEvent) InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone, frames objectivec.IObject) SignpostEvent {
+	rv := objc.SendIfResponds[SignpostEvent](s.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone), frames)
 	return rv
 }
 
@@ -643,32 +655,22 @@ func (s SignpostEvent) HasTotalSkyLightCompositeCount() (bool, error) {
 func (s SignpostEvent) Set_hasTotalSkyLightCompositeCount(value bool) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_hasTotalSkyLightCompositeCount:"), value)
 }
-func (s SignpostEvent) _totalSkyLightCompositeCount() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_totalSkyLightCompositeCount"))
-	return rv
+func (s SignpostEvent) _key() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_key"))
+	return foundation.NSStringFromID(rv).String()
 }
 
-// CanTotalSkyLightCompositeCount reports whether the receiver responds to the private selector _totalSkyLightCompositeCount.
-func (s SignpostEvent) CanTotalSkyLightCompositeCount() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_totalSkyLightCompositeCount"))
+// CanKey reports whether the receiver responds to the private selector _key.
+func (s SignpostEvent) CanKey() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_key"))
 }
 
-// TotalSkyLightCompositeCount is an exported wrapper for the private property _totalSkyLightCompositeCount.
-func (s SignpostEvent) TotalSkyLightCompositeCount() (uint64, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_totalSkyLightCompositeCount")) {
-		return 0, &objc.UnrecognizedSelectorError{Selector: "_totalSkyLightCompositeCount"}
+// Key is an exported wrapper for the private property _key.
+func (s SignpostEvent) Key() (string, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_key")) {
+		return "", &objc.UnrecognizedSelectorError{Selector: "_key"}
 	}
-	return s._totalSkyLightCompositeCount(), nil
-}
-func (s SignpostEvent) Set_totalSkyLightCompositeCount(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_totalSkyLightCompositeCount:"), value)
-}
-func (s SignpostEvent) IsAnimationStart() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isAnimationStart"))
-	return rv
-}
-func (s SignpostEvent) SetIsAnimationStart(value bool) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsAnimationStart:"), value)
+	return s._key(), nil
 }
 func (s SignpostEvent) _machContinuousTimestamp() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_machContinuousTimestamp"))
@@ -690,82 +692,22 @@ func (s SignpostEvent) MachContinuousTimestamp() (uint64, error) {
 func (s SignpostEvent) Set_machContinuousTimestamp(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_machContinuousTimestamp:"), value)
 }
-func (s SignpostEvent) ProcessID() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("processID"))
+func (s SignpostEvent) _overridesOwnTime() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_overridesOwnTime"))
 	return rv
 }
-func (s SignpostEvent) SetProcessID(value int) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessID:"), value)
+
+// CanOverridesOwnTime reports whether the receiver responds to the private selector _overridesOwnTime.
+func (s SignpostEvent) CanOverridesOwnTime() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_overridesOwnTime"))
 }
-func (s SignpostEvent) ProcessUniqueID() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("processUniqueID"))
-	return rv
-}
-func (s SignpostEvent) SetProcessUniqueID(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessUniqueID:"), value)
-}
-func (s SignpostEvent) ThreadID() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("threadID"))
-	return rv
-}
-func (s SignpostEvent) SetThreadID(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setThreadID:"), value)
-}
-func (s SignpostEvent) ProcessImageUUID() foundation.NSUUID {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processImageUUID"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
-}
-func (s SignpostEvent) SetProcessImageUUID(value foundation.NSUUID) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessImageUUID:"), value)
-}
-func (s SignpostEvent) ProcessImagePath() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processImagePath"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostEvent) SetProcessImagePath(value string) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessImagePath:"), objc.String(value))
-}
-func (s SignpostEvent) ProcessName() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostEvent) SetProcessName(value string) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessName:"), objc.String(value))
-}
-func (s SignpostEvent) SenderImageUUID() foundation.NSUUID {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("senderImageUUID"))
-	return foundation.NSUUIDFromID(objc.ID(rv))
-}
-func (s SignpostEvent) SetSenderImageUUID(value foundation.NSUUID) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSenderImageUUID:"), value)
-}
-func (s SignpostEvent) SenderImagePath() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("senderImagePath"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostEvent) SetSenderImagePath(value string) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSenderImagePath:"), objc.String(value))
-}
-func (s SignpostEvent) Metadata() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metadata"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostEvent) SetMetadata(value string) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMetadata:"), objc.String(value))
-}
-func (s SignpostEvent) MetadataSegments() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metadataSegments"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostEvent) SetMetadataSegments(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMetadataSegments:"), value)
-}
-func (s SignpostEvent) EventType() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("eventType"))
-	return rv
-}
-func (s SignpostEvent) SetEventType(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEventType:"), value)
+
+// OverridesOwnTime is an exported wrapper for the private property _overridesOwnTime.
+func (s SignpostEvent) OverridesOwnTime() (bool, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_overridesOwnTime")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "_overridesOwnTime"}
+	}
+	return s._overridesOwnTime(), nil
 }
 func (s SignpostEvent) _resolvedEventType() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_resolvedEventType"))
@@ -784,43 +726,88 @@ func (s SignpostEvent) ResolvedEventType() (uint64, error) {
 	}
 	return s._resolvedEventType(), nil
 }
-func (s SignpostEvent) _key() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_key"))
+func (s SignpostEvent) _totalSkyLightCompositeCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_totalSkyLightCompositeCount"))
+	return rv
+}
+
+// CanTotalSkyLightCompositeCount reports whether the receiver responds to the private selector _totalSkyLightCompositeCount.
+func (s SignpostEvent) CanTotalSkyLightCompositeCount() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_totalSkyLightCompositeCount"))
+}
+
+// TotalSkyLightCompositeCount is an exported wrapper for the private property _totalSkyLightCompositeCount.
+func (s SignpostEvent) TotalSkyLightCompositeCount() (uint64, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_totalSkyLightCompositeCount")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "_totalSkyLightCompositeCount"}
+	}
+	return s._totalSkyLightCompositeCount(), nil
+}
+func (s SignpostEvent) Set_totalSkyLightCompositeCount(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_totalSkyLightCompositeCount:"), value)
+}
+func (s SignpostEvent) EventType() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("eventType"))
+	return rv
+}
+func (s SignpostEvent) SetEventType(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEventType:"), value)
+}
+func (s SignpostEvent) IsAnimationStart() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isAnimationStart"))
+	return rv
+}
+func (s SignpostEvent) SetIsAnimationStart(value bool) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsAnimationStart:"), value)
+}
+func (s SignpostEvent) IsGenerated() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGenerated"))
+	return rv
+}
+func (s SignpostEvent) SetIsGenerated(value bool) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsGenerated:"), value)
+}
+func (s SignpostEvent) IsGenerator() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGenerator"))
+	return rv
+}
+func (s SignpostEvent) IsSyntheticIntervalEvent() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isSyntheticIntervalEvent"))
+	return rv
+}
+func (s SignpostEvent) Metadata() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metadata"))
 	return foundation.NSStringFromID(rv).String()
 }
-
-// CanKey reports whether the receiver responds to the private selector _key.
-func (s SignpostEvent) CanKey() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_key"))
+func (s SignpostEvent) SetMetadata(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMetadata:"), objc.String(value))
 }
-
-// Key is an exported wrapper for the private property _key.
-func (s SignpostEvent) Key() (string, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_key")) {
-		return "", &objc.UnrecognizedSelectorError{Selector: "_key"}
-	}
-	return s._key(), nil
+func (s SignpostEvent) MetadataSegments() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metadataSegments"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostEvent) SetMetadataSegments(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMetadataSegments:"), value)
+}
+func (s SignpostEvent) Metrics() ISignpostMetrics {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metrics"))
+	return SignpostMetricsFromID(objc.ID(rv))
+}
+func (s SignpostEvent) OverridesBeginTime() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesBeginTime"))
+	return rv
+}
+func (s SignpostEvent) OverridesEmitTime() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesEmitTime"))
+	return rv
+}
+func (s SignpostEvent) OverridesEndTime() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesEndTime"))
+	return rv
 }
 func (s SignpostEvent) OverridesTime() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesTime"))
 	return rv
-}
-func (s SignpostEvent) _overridesOwnTime() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_overridesOwnTime"))
-	return rv
-}
-
-// CanOverridesOwnTime reports whether the receiver responds to the private selector _overridesOwnTime.
-func (s SignpostEvent) CanOverridesOwnTime() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_overridesOwnTime"))
-}
-
-// OverridesOwnTime is an exported wrapper for the private property _overridesOwnTime.
-func (s SignpostEvent) OverridesOwnTime() (bool, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_overridesOwnTime")) {
-		return false, &objc.UnrecognizedSelectorError{Selector: "_overridesOwnTime"}
-	}
-	return s._overridesOwnTime(), nil
 }
 func (s SignpostEvent) OverridingBeginMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingBeginMachContinuousTime"))
@@ -829,12 +816,9 @@ func (s SignpostEvent) OverridingBeginMachContinuousTime() uint64 {
 func (s SignpostEvent) SetOverridingBeginMachContinuousTime(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverridingBeginMachContinuousTime:"), value)
 }
-func (s SignpostEvent) OverridingEndMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingEndMachContinuousTime"))
+func (s SignpostEvent) OverridingBeginNanoseconds() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingBeginNanoseconds"))
 	return rv
-}
-func (s SignpostEvent) SetOverridingEndMachContinuousTime(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverridingEndMachContinuousTime:"), value)
 }
 func (s SignpostEvent) OverridingEmitMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingEmitMachContinuousTime"))
@@ -843,6 +827,70 @@ func (s SignpostEvent) OverridingEmitMachContinuousTime() uint64 {
 func (s SignpostEvent) SetOverridingEmitMachContinuousTime(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverridingEmitMachContinuousTime:"), value)
 }
+func (s SignpostEvent) OverridingEmitNanoseconds() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingEmitNanoseconds"))
+	return rv
+}
+func (s SignpostEvent) OverridingEndMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingEndMachContinuousTime"))
+	return rv
+}
+func (s SignpostEvent) SetOverridingEndMachContinuousTime(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverridingEndMachContinuousTime:"), value)
+}
+func (s SignpostEvent) OverridingEndNanoseconds() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingEndNanoseconds"))
+	return rv
+}
+func (s SignpostEvent) ProcessID() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("processID"))
+	return rv
+}
+func (s SignpostEvent) SetProcessID(value int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessID:"), value)
+}
+func (s SignpostEvent) ProcessImagePath() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processImagePath"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostEvent) SetProcessImagePath(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessImagePath:"), objc.String(value))
+}
+func (s SignpostEvent) ProcessImageUUID() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processImageUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
+}
+func (s SignpostEvent) SetProcessImageUUID(value foundation.NSUUID) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessImageUUID:"), value)
+}
+func (s SignpostEvent) ProcessName() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostEvent) SetProcessName(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessName:"), objc.String(value))
+}
+func (s SignpostEvent) ProcessUniqueID() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("processUniqueID"))
+	return rv
+}
+func (s SignpostEvent) SetProcessUniqueID(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessUniqueID:"), value)
+}
+func (s SignpostEvent) SenderImagePath() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("senderImagePath"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostEvent) SetSenderImagePath(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSenderImagePath:"), objc.String(value))
+}
+func (s SignpostEvent) SenderImageUUID() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("senderImageUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
+}
+func (s SignpostEvent) SetSenderImageUUID(value foundation.NSUUID) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSenderImageUUID:"), value)
+}
 func (s SignpostEvent) StackFrames() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stackFrames"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -850,16 +898,12 @@ func (s SignpostEvent) StackFrames() foundation.INSArray {
 func (s SignpostEvent) SetStackFrames(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStackFrames:"), value)
 }
-func (s SignpostEvent) IsGenerator() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGenerator"))
+func (s SignpostEvent) ThreadID() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("threadID"))
 	return rv
 }
-func (s SignpostEvent) IsGenerated() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGenerated"))
-	return rv
-}
-func (s SignpostEvent) SetIsGenerated(value bool) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsGenerated:"), value)
+func (s SignpostEvent) SetThreadID(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setThreadID:"), value)
 }
 func (s SignpostEvent) TimeRecordedMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("timeRecordedMachContinuousTime"))
@@ -869,35 +913,31 @@ func (s SignpostEvent) TimeRecordedNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("timeRecordedNanoseconds"))
 	return rv
 }
-func (s SignpostEvent) OverridesBeginTime() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesBeginTime"))
-	return rv
+
+// SetTv_sec sets the tv_sec property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SignpostSupport/SignpostEvent/tv_sec
+func (s SignpostEvent) SetTv_sec(value int64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTv_sec:"), value)
 }
-func (s SignpostEvent) OverridesEndTime() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesEndTime"))
-	return rv
+
+// SetTv_usec sets the tv_usec property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SignpostSupport/SignpostEvent/tv_usec
+func (s SignpostEvent) SetTv_usec(value int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTv_usec:"), value)
 }
-func (s SignpostEvent) OverridesEmitTime() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesEmitTime"))
-	return rv
+
+// SetTz_dsttime sets the tz_dsttime property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SignpostSupport/SignpostEvent/tz_dsttime
+func (s SignpostEvent) SetTz_dsttime(value int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTz_dsttime:"), value)
 }
-func (s SignpostEvent) OverridingBeginNanoseconds() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingBeginNanoseconds"))
-	return rv
-}
-func (s SignpostEvent) OverridingEndNanoseconds() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingEndNanoseconds"))
-	return rv
-}
-func (s SignpostEvent) OverridingEmitNanoseconds() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overridingEmitNanoseconds"))
-	return rv
-}
-func (s SignpostEvent) Metrics() ISignpostMetrics {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metrics"))
-	return SignpostMetricsFromID(objc.ID(rv))
-}
-func (s SignpostEvent) IsSyntheticIntervalEvent() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isSyntheticIntervalEvent"))
-	return rv
+
+// SetTz_minuteswest sets the tz_minuteswest property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SignpostSupport/SignpostEvent/tz_minuteswest
+func (s SignpostEvent) SetTz_minuteswest(value int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTz_minuteswest:"), value)
 }

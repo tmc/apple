@@ -166,6 +166,46 @@ func NewFunctionWithCoder(aDecoder foundation.INSCoder) MPSFunction {
 	return NewMPSFunctionWithCoder(aDecoder)
 }
 
+// NewMPSFunctionChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSFunctionChecked() (MPSFunction, error) {
+	if getMPSFunctionClass().class == 0 {
+		return MPSFunction{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSFunctionClass().class), objc.Sel("new")) {
+		return MPSFunction{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMPSFunctionClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return MPSFunction{}, objc.ErrInitFailed
+	}
+	return MPSFunctionFromID(rv), nil
+}
+
+// NewMPSFunctionWithCoderChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSFunctionWithCoderChecked(aDecoder foundation.INSCoder) (MPSFunction, error) {
+	if getMPSFunctionClass().class == 0 {
+		return MPSFunction{}, &objc.UnrecognizedSelectorError{Selector: "initWithCoder:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSFunctionClass().class), objc.Sel("alloc")) {
+		return MPSFunction{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getMPSFunctionClass().Alloc()
+	if instance.ID == 0 {
+		return MPSFunction{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return MPSFunction{}, &objc.UnrecognizedSelectorError{Selector: "initWithCoder:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), aDecoder)
+	if rv == 0 {
+		return MPSFunction{}, objc.ErrInitFailed
+	}
+	return MPSFunctionFromID(rv), nil
+}
+
 // # Discussion
 //
 // # Called by NSCoder to decode MPSKernels
@@ -179,6 +219,16 @@ func NewFunctionWithCoder(aDecoder foundation.INSCoder) MPSFunction {
 func (f MPSFunction) InitWithCoder(aDecoder foundation.INSCoder) MPSFunction {
 	rv := objc.Send[MPSFunction](f.ID, objc.Sel("initWithCoder:"), aDecoder)
 	return rv
+}
+
+// InitWithCoderChecked calls InitWithCoder if the receiver responds to initWithCoder:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) InitWithCoderChecked(aDecoder foundation.INSCoder) (MPSFunction, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("initWithCoder:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithCoder:"}
+		return MPSFunction{}, err
+	}
+	return f.InitWithCoder(aDecoder), nil
 }
 
 // zone: The NSZone in which to allocate the object
@@ -205,6 +255,16 @@ func (f MPSFunction) CopyWithZoneDevice(zone unsafe.Pointer, device metal.MTLDev
 	return MPSFunctionFromID(rv)
 }
 
+// CopyWithZoneDeviceChecked calls CopyWithZoneDevice if the receiver responds to copyWithZone:device:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) CopyWithZoneDeviceChecked(zone unsafe.Pointer, device metal.MTLDevice) (IMPSFunction, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("copyWithZone:device:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "copyWithZone:device:"}
+		return nil, err
+	}
+	return f.CopyWithZoneDevice(zone, device), nil
+}
+
 // # Discussion
 //
 // # Get a source level representation of the function prototype
@@ -218,8 +278,29 @@ func (f MPSFunction) FunctionPrototype() string {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("functionPrototype"))
 	return foundation.NSStringFromID(rv).String()
 }
+
+// FunctionPrototypeChecked calls FunctionPrototype if the receiver responds to functionPrototype.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) FunctionPrototypeChecked() (string, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("functionPrototype")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "functionPrototype"}
+		return "", err
+	}
+	return f.FunctionPrototype(), nil
+}
 func (f MPSFunction) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+
+// EncodeWithCoderChecked calls EncodeWithCoder if the receiver responds to encodeWithCoder:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) EncodeWithCoderChecked(coder foundation.INSCoder) error {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("encodeWithCoder:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "encodeWithCoder:"}
+		return err
+	}
+	f.EncodeWithCoder(coder)
+	return nil
 }
 
 // # Discussion
@@ -232,6 +313,16 @@ func (_MPSFunctionClass MPSFunctionClass) SupportsSecureCoding() bool {
 	return rv
 }
 
+// SupportsSecureCodingChecked calls SupportsSecureCoding if the receiver responds to supportsSecureCoding.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_MPSFunctionClass MPSFunctionClass) SupportsSecureCodingChecked() (bool, error) {
+	if !objc.RespondsToSelector(objc.ID(_MPSFunctionClass.class), objc.Sel("supportsSecureCoding")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "supportsSecureCoding"}
+		return false, err
+	}
+	return _MPSFunctionClass.SupportsSecureCoding(), nil
+}
+
 // # Discussion
 //
 // # The device where the Metal Shading Language function will run
@@ -242,12 +333,30 @@ func (f MPSFunction) Device() metal.MTLDevice {
 	return metal.MTLDeviceObjectFromID(rv)
 }
 
+// DeviceChecked calls Device if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) DeviceChecked() (metal.MTLDevice, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("device")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "device"}
+	}
+	return f.Device(), nil
+}
+
 // The error produced when attempting to build the function
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFunction/error
 func (f MPSFunction) Error() foundation.NSError {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("error"))
 	return foundation.NSErrorFromID(objc.ID(rv))
+}
+
+// ErrorChecked calls Error if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) ErrorChecked() (foundation.NSError, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("error")) {
+		return foundation.NSError{}, &objc.UnrecognizedSelectorError{Selector: "error"}
+	}
+	return f.Error(), nil
 }
 
 // A MTLFunction that you can link into your shader
@@ -258,6 +367,15 @@ func (f MPSFunction) Function() metal.MTLFunction {
 	return metal.MTLFunctionObjectFromID(rv)
 }
 
+// FunctionChecked calls Function if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) FunctionChecked() (metal.MTLFunction, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("function")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "function"}
+	}
+	return f.Function(), nil
+}
+
 // # Discussion
 //
 // # The name of the Metal Shading Language function built by this object
@@ -266,4 +384,13 @@ func (f MPSFunction) Function() metal.MTLFunction {
 func (f MPSFunction) Name() string {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// NameChecked calls Name if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (f MPSFunction) NameChecked() (string, error) {
+	if !objc.RespondsToSelector(f.ID, objc.Sel("name")) {
+		return "", &objc.UnrecognizedSelectorError{Selector: "name"}
+	}
+	return f.Name(), nil
 }

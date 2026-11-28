@@ -51,29 +51,16 @@ func RequestBufferHandleFromID(id objc.ID) RequestBufferHandle {
 	return RequestBufferHandle{objectivec.Object{ID: id}}
 }
 
-// NOTE: RequestBufferHandle struct embeds objectivec.Object (parent type unavailable) but
-// IRequestBufferHandle embeds the parent interface; skip compile-time assertion.
+// Ensure RequestBufferHandle implements IRequestBufferHandle.
+var _ IRequestBufferHandle = RequestBufferHandle{}
 
 // An interface definition for the [RequestBufferHandle] class.
 type IRequestBufferHandle interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (r RequestBufferHandle) Init() RequestBufferHandle {
-	rv := objc.SendIfResponds[RequestBufferHandle](r.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (r RequestBufferHandle) Autorelease() RequestBufferHandle {
 	rv := objc.SendIfResponds[RequestBufferHandle](r.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewRequestBufferHandle creates a new RequestBufferHandle instance.
-func NewRequestBufferHandle() RequestBufferHandle {
-	class := getRequestBufferHandleClass()
-	rv := objc.SendIfResponds[RequestBufferHandle](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

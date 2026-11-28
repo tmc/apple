@@ -47,22 +47,22 @@ func (sc SSCAMetalLayerClientResourceUsageSnapshotClass) Alloc() SSCAMetalLayerC
 //
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.DictionaryRepresentation]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.JsonDescription]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.TimebaseRatio]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.MemoryLimitHeadroomMiB]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.PeakPhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.PhysicalFootprintMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.SnapshotDate]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.SnapshotMCT]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.PhysicalFootprintMiB]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.PeakPhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TimebaseRatio]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalDiskLogicalWritesMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalDiskReadsMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalDiskWritesMiB]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalDiskLogicalWritesMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalInstructionCount]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalPcoreInstructionCount]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.MemoryLimitHeadroomMiB]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.DebugDescription]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.Description]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.Hash]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.Superclass]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.Description]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.DebugDescription]
 type SSCAMetalLayerClientResourceUsageSnapshot struct {
 	objectivec.Object
 }
@@ -81,22 +81,22 @@ var _ ISSCAMetalLayerClientResourceUsageSnapshot = SSCAMetalLayerClientResourceU
 //
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.DictionaryRepresentation]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.JsonDescription]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TimebaseRatio]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.MemoryLimitHeadroomMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.PeakPhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.PhysicalFootprintMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.SnapshotDate]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.SnapshotMCT]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.PhysicalFootprintMiB]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.PeakPhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TimebaseRatio]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalDiskLogicalWritesMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalDiskReadsMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalDiskWritesMiB]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalDiskLogicalWritesMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalInstructionCount]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalPcoreInstructionCount]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.MemoryLimitHeadroomMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.DebugDescription]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.Description]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.Hash]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.Superclass]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.Description]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.DebugDescription]
 type ISSCAMetalLayerClientResourceUsageSnapshot interface {
 	objectivec.IObject
 
@@ -104,22 +104,22 @@ type ISSCAMetalLayerClientResourceUsageSnapshot interface {
 
 	DictionaryRepresentation() objectivec.IObject
 	JsonDescription(description uint64) objectivec.IObject
-	InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot
-	TimebaseRatio() float64
+	MemoryLimitHeadroomMiB() foundation.NSNumber
+	PeakPhysicalFootprintMiB() float64
+	PhysicalFootprintMiB() float64
 	SnapshotDate() foundation.NSDate
 	SnapshotMCT() uint64
-	PhysicalFootprintMiB() float64
-	PeakPhysicalFootprintMiB() float64
+	TimebaseRatio() float64
+	TotalDiskLogicalWritesMiB() float64
 	TotalDiskReadsMiB() float64
 	TotalDiskWritesMiB() float64
-	TotalDiskLogicalWritesMiB() float64
 	TotalInstructionCount() uint64
 	TotalPcoreInstructionCount() uint64
-	MemoryLimitHeadroomMiB() foundation.NSNumber
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -165,8 +165,28 @@ func (_SSCAMetalLayerClientResourceUsageSnapshotClass SSCAMetalLayerClientResour
 	return objectivec.Object{ID: rv}
 }
 
-func (s SSCAMetalLayerClientResourceUsageSnapshot) TimebaseRatio() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+func (s SSCAMetalLayerClientResourceUsageSnapshot) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) MemoryLimitHeadroomMiB() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("memoryLimitHeadroomMiB"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) PeakPhysicalFootprintMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("peakPhysicalFootprintMiB"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) PhysicalFootprintMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("physicalFootprintMiB"))
 	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageSnapshot) SnapshotDate() foundation.NSDate {
@@ -177,12 +197,16 @@ func (s SSCAMetalLayerClientResourceUsageSnapshot) SnapshotMCT() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("snapshotMCT"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageSnapshot) PhysicalFootprintMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("physicalFootprintMiB"))
+func (s SSCAMetalLayerClientResourceUsageSnapshot) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageSnapshot) PeakPhysicalFootprintMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("peakPhysicalFootprintMiB"))
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TimebaseRatio() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalDiskLogicalWritesMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDiskLogicalWritesMiB"))
 	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalDiskReadsMiB() float64 {
@@ -193,10 +217,6 @@ func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalDiskWritesMiB() float64 
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDiskWritesMiB"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalDiskLogicalWritesMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDiskLogicalWritesMiB"))
-	return rv
-}
 func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalInstructionCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("totalInstructionCount"))
 	return rv
@@ -204,24 +224,4 @@ func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalInstructionCount() uint6
 func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalPcoreInstructionCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("totalPcoreInstructionCount"))
 	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageSnapshot) MemoryLimitHeadroomMiB() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("memoryLimitHeadroomMiB"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SSCAMetalLayerClientResourceUsageSnapshot) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageSnapshot) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSCAMetalLayerClientResourceUsageSnapshot) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSCAMetalLayerClientResourceUsageSnapshot) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

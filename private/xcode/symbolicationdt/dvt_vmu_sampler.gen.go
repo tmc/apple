@@ -4,7 +4,6 @@ package symbolicationdt
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,55 +44,54 @@ func (dc DvtVMUSamplerClass) Alloc() DvtVMUSampler {
 
 // # Methods
 //
-//   - [DvtVMUSampler.Dealloc]
-//   - [DvtVMUSampler.InitializeSamplingContextWithOptions]
 //   - [DvtVMUSampler._checkDispatchThreadLimits]
-//   - [DvtVMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
 //   - [DvtVMUSampler._fixupStacks]
 //   - [DvtVMUSampler._runSamplingThread]
+//   - [DvtVMUSampler.Delegate]
+//   - [DvtVMUSampler.DispatchQueueNameForSerialNumber]
+//   - [DvtVMUSampler.DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId]
+//   - [DvtVMUSampler.FlushData]
+//   - [DvtVMUSampler.ForceStop]
+//   - [DvtVMUSampler.FormatFrameShowBinaryImage]
+//   - [DvtVMUSampler.InitializeSamplingContextWithOptions]
+//   - [DvtVMUSampler.MainThread]
+//   - [DvtVMUSampler.OutputString]
+//   - [DvtVMUSampler.Pid]
+//   - [DvtVMUSampler.PreloadSymbols]
+//   - [DvtVMUSampler.PrintRecursiveBacktraceThreadIndex]
+//   - [DvtVMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
 //   - [DvtVMUSampler.SampleAllThreadsOnce]
+//   - [DvtVMUSampler.SampleCount]
+//   - [DvtVMUSampler.SampleForDurationInterval]
+//   - [DvtVMUSampler.SampleLimit]
 //   - [DvtVMUSampler.SampleThread]
 //   - [DvtVMUSampler.SampleThreadWithOptions]
+//   - [DvtVMUSampler.Samples]
+//   - [DvtVMUSampler.SamplingInterval]
+//   - [DvtVMUSampler.SetDelegate]
+//   - [DvtVMUSampler.SetRecordThreadStates]
+//   - [DvtVMUSampler.SetSampleLimit]
+//   - [DvtVMUSampler.SetSamplingInterval]
+//   - [DvtVMUSampler.SetSymbolicator]
+//   - [DvtVMUSampler.SetTimeLimit]
+//   - [DvtVMUSampler.SetUpForFormatFrame]
 //   - [DvtVMUSampler.Start]
 //   - [DvtVMUSampler.Stop]
-//   - [DvtVMUSampler.WaitUntilDone]
-//   - [DvtVMUSampler.SetSamplingInterval]
-//   - [DvtVMUSampler.SamplingInterval]
-//   - [DvtVMUSampler.SetTimeLimit]
-//   - [DvtVMUSampler.TimeLimit]
-//   - [DvtVMUSampler.SetSampleLimit]
-//   - [DvtVMUSampler.SampleLimit]
-//   - [DvtVMUSampler.SetRecordThreadStates]
-//   - [DvtVMUSampler.SetSymbolicator]
-//   - [DvtVMUSampler.Symbolicator]
-//   - [DvtVMUSampler.Pid]
-//   - [DvtVMUSampler.Samples]
-//   - [DvtVMUSampler.SampleCount]
-//   - [DvtVMUSampler.FlushData]
-//   - [DvtVMUSampler.MainThread]
-//   - [DvtVMUSampler.ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum]
-//   - [DvtVMUSampler.ThreadNameForThread]
-//   - [DvtVMUSampler.DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId]
-//   - [DvtVMUSampler.DispatchQueueNameForSerialNumber]
-//   - [DvtVMUSampler.ThreadDescriptionStringForBacktraceReturnedAddress]
-//   - [DvtVMUSampler.SetDelegate]
-//   - [DvtVMUSampler.Delegate]
-//   - [DvtVMUSampler.PreloadSymbols]
-//   - [DvtVMUSampler.SampleForDurationInterval]
 //   - [DvtVMUSampler.StopSampling]
-//   - [DvtVMUSampler.ForceStop]
 //   - [DvtVMUSampler.StopSamplingAndReturnCallNode]
-//   - [DvtVMUSampler.OutputString]
-//   - [DvtVMUSampler.WriteOutputAppend]
-//   - [DvtVMUSampler.SetUpForFormatFrame]
-//   - [DvtVMUSampler.FormatFrameShowBinaryImage]
+//   - [DvtVMUSampler.Symbolicator]
+//   - [DvtVMUSampler.ThreadDescriptionStringForBacktraceReturnedAddress]
+//   - [DvtVMUSampler.ThreadNameForThread]
+//   - [DvtVMUSampler.ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum]
+//   - [DvtVMUSampler.TimeLimit]
+//   - [DvtVMUSampler.WaitUntilDone]
 //   - [DvtVMUSampler.WasAllRecursionPreviouslyPrinted]
-//   - [DvtVMUSampler.PrintRecursiveBacktraceThreadIndex]
-//   - [DvtVMUSampler.InitWithPIDTaskProcessNameIs64BitOptions]
-//   - [DvtVMUSampler.InitWithPIDOrTaskOptions]
+//   - [DvtVMUSampler.WriteOutputAppend]
 //   - [DvtVMUSampler.InitWithPID]
-//   - [DvtVMUSampler.InitWithTask]
 //   - [DvtVMUSampler.InitWithPIDOptions]
+//   - [DvtVMUSampler.InitWithPIDOrTaskOptions]
+//   - [DvtVMUSampler.InitWithPIDTaskProcessNameIs64BitOptions]
+//   - [DvtVMUSampler.InitWithTask]
 //   - [DvtVMUSampler.InitWithTaskOptions]
 type DvtVMUSampler struct {
 	objectivec.Object
@@ -114,110 +112,108 @@ var _ IDvtVMUSampler = DvtVMUSampler{}
 //
 // # Methods
 //
-//   - [IDvtVMUSampler.Dealloc]
-//   - [IDvtVMUSampler.InitializeSamplingContextWithOptions]
 //   - [IDvtVMUSampler._checkDispatchThreadLimits]
-//   - [IDvtVMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
 //   - [IDvtVMUSampler._fixupStacks]
 //   - [IDvtVMUSampler._runSamplingThread]
+//   - [IDvtVMUSampler.Delegate]
+//   - [IDvtVMUSampler.DispatchQueueNameForSerialNumber]
+//   - [IDvtVMUSampler.DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId]
+//   - [IDvtVMUSampler.FlushData]
+//   - [IDvtVMUSampler.ForceStop]
+//   - [IDvtVMUSampler.FormatFrameShowBinaryImage]
+//   - [IDvtVMUSampler.InitializeSamplingContextWithOptions]
+//   - [IDvtVMUSampler.MainThread]
+//   - [IDvtVMUSampler.OutputString]
+//   - [IDvtVMUSampler.Pid]
+//   - [IDvtVMUSampler.PreloadSymbols]
+//   - [IDvtVMUSampler.PrintRecursiveBacktraceThreadIndex]
+//   - [IDvtVMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
 //   - [IDvtVMUSampler.SampleAllThreadsOnce]
+//   - [IDvtVMUSampler.SampleCount]
+//   - [IDvtVMUSampler.SampleForDurationInterval]
+//   - [IDvtVMUSampler.SampleLimit]
 //   - [IDvtVMUSampler.SampleThread]
 //   - [IDvtVMUSampler.SampleThreadWithOptions]
+//   - [IDvtVMUSampler.Samples]
+//   - [IDvtVMUSampler.SamplingInterval]
+//   - [IDvtVMUSampler.SetDelegate]
+//   - [IDvtVMUSampler.SetRecordThreadStates]
+//   - [IDvtVMUSampler.SetSampleLimit]
+//   - [IDvtVMUSampler.SetSamplingInterval]
+//   - [IDvtVMUSampler.SetSymbolicator]
+//   - [IDvtVMUSampler.SetTimeLimit]
+//   - [IDvtVMUSampler.SetUpForFormatFrame]
 //   - [IDvtVMUSampler.Start]
 //   - [IDvtVMUSampler.Stop]
-//   - [IDvtVMUSampler.WaitUntilDone]
-//   - [IDvtVMUSampler.SetSamplingInterval]
-//   - [IDvtVMUSampler.SamplingInterval]
-//   - [IDvtVMUSampler.SetTimeLimit]
-//   - [IDvtVMUSampler.TimeLimit]
-//   - [IDvtVMUSampler.SetSampleLimit]
-//   - [IDvtVMUSampler.SampleLimit]
-//   - [IDvtVMUSampler.SetRecordThreadStates]
-//   - [IDvtVMUSampler.SetSymbolicator]
-//   - [IDvtVMUSampler.Symbolicator]
-//   - [IDvtVMUSampler.Pid]
-//   - [IDvtVMUSampler.Samples]
-//   - [IDvtVMUSampler.SampleCount]
-//   - [IDvtVMUSampler.FlushData]
-//   - [IDvtVMUSampler.MainThread]
-//   - [IDvtVMUSampler.ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum]
-//   - [IDvtVMUSampler.ThreadNameForThread]
-//   - [IDvtVMUSampler.DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId]
-//   - [IDvtVMUSampler.DispatchQueueNameForSerialNumber]
-//   - [IDvtVMUSampler.ThreadDescriptionStringForBacktraceReturnedAddress]
-//   - [IDvtVMUSampler.SetDelegate]
-//   - [IDvtVMUSampler.Delegate]
-//   - [IDvtVMUSampler.PreloadSymbols]
-//   - [IDvtVMUSampler.SampleForDurationInterval]
 //   - [IDvtVMUSampler.StopSampling]
-//   - [IDvtVMUSampler.ForceStop]
 //   - [IDvtVMUSampler.StopSamplingAndReturnCallNode]
-//   - [IDvtVMUSampler.OutputString]
-//   - [IDvtVMUSampler.WriteOutputAppend]
-//   - [IDvtVMUSampler.SetUpForFormatFrame]
-//   - [IDvtVMUSampler.FormatFrameShowBinaryImage]
+//   - [IDvtVMUSampler.Symbolicator]
+//   - [IDvtVMUSampler.ThreadDescriptionStringForBacktraceReturnedAddress]
+//   - [IDvtVMUSampler.ThreadNameForThread]
+//   - [IDvtVMUSampler.ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum]
+//   - [IDvtVMUSampler.TimeLimit]
+//   - [IDvtVMUSampler.WaitUntilDone]
 //   - [IDvtVMUSampler.WasAllRecursionPreviouslyPrinted]
-//   - [IDvtVMUSampler.PrintRecursiveBacktraceThreadIndex]
-//   - [IDvtVMUSampler.InitWithPIDTaskProcessNameIs64BitOptions]
-//   - [IDvtVMUSampler.InitWithPIDOrTaskOptions]
+//   - [IDvtVMUSampler.WriteOutputAppend]
 //   - [IDvtVMUSampler.InitWithPID]
-//   - [IDvtVMUSampler.InitWithTask]
 //   - [IDvtVMUSampler.InitWithPIDOptions]
+//   - [IDvtVMUSampler.InitWithPIDOrTaskOptions]
+//   - [IDvtVMUSampler.InitWithPIDTaskProcessNameIs64BitOptions]
+//   - [IDvtVMUSampler.InitWithTask]
 //   - [IDvtVMUSampler.InitWithTaskOptions]
 type IDvtVMUSampler interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	InitializeSamplingContextWithOptions(options int) DvtVMUSampler
 	_checkDispatchThreadLimits()
-	RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64
 	_fixupStacks(stacks objectivec.IObject)
 	_runSamplingThread()
+	Delegate() objectivec.IObject
+	DispatchQueueNameForSerialNumber(number uint64) objectivec.IObject
+	DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId(number uint64, flag *bool, id *uint64) objectivec.IObject
+	FlushData()
+	ForceStop()
+	FormatFrameShowBinaryImage(frame uint64, image bool) objectivec.IObject
+	InitializeSamplingContextWithOptions(options int32)
+	MainThread() uint32
+	OutputString() objectivec.IObject
+	Pid() int32
+	PreloadSymbols()
+	PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32)
+	RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64
 	SampleAllThreadsOnce() objectivec.IObject
+	SampleCount() uint32
+	SampleForDurationInterval(duration uint32, interval uint32)
+	SampleLimit() uint32
 	SampleThread(thread uint32) objectivec.IObject
-	SampleThreadWithOptions(thread uint32, options int) objectivec.IObject
+	SampleThreadWithOptions(thread uint32, options int32) objectivec.IObject
+	Samples() objectivec.IObject
+	SamplingInterval() float64
+	SetDelegate(delegate objectivec.IObject)
+	SetRecordThreadStates(states bool)
+	SetSampleLimit(limit uint32)
+	SetSamplingInterval(interval float64)
+	SetSymbolicator(symbolicator CSTypeRef)
+	SetTimeLimit(limit float64)
+	SetUpForFormatFrame(frame uint64) objectivec.IObject
 	Start() bool
 	Stop() bool
-	WaitUntilDone() bool
-	SetSamplingInterval(interval float64)
-	SamplingInterval() float64
-	SetTimeLimit(limit float64)
-	TimeLimit() float64
-	SetSampleLimit(limit uint32)
-	SampleLimit() uint32
-	SetRecordThreadStates(states bool)
-	SetSymbolicator(symbolicator unsafe.Pointer)
-	Symbolicator() unsafe.Pointer
-	Pid() int
-	Samples() objectivec.IObject
-	SampleCount() uint32
-	FlushData()
-	MainThread() uint32
-	ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum(thread uint32, id *uint64, num *uint64) objectivec.IObject
-	ThreadNameForThread(thread uint32) objectivec.IObject
-	DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId(number uint64, flag *bool, id *uint64) objectivec.IObject
-	DispatchQueueNameForSerialNumber(number uint64) objectivec.IObject
-	ThreadDescriptionStringForBacktraceReturnedAddress(backtrace objectivec.IObject, address *uint64) objectivec.IObject
-	SetDelegate(delegate objectivec.IObject)
-	Delegate() objectivec.IObject
-	PreloadSymbols()
-	SampleForDurationInterval(duration uint32, interval uint32)
 	StopSampling()
-	ForceStop()
 	StopSamplingAndReturnCallNode() objectivec.IObject
-	OutputString() objectivec.IObject
-	WriteOutputAppend(output objectivec.IObject, append_ bool)
-	SetUpForFormatFrame(frame uint64) objectivec.IObject
-	FormatFrameShowBinaryImage(frame uint64, image bool) objectivec.IObject
+	Symbolicator() CSTypeRef
+	ThreadDescriptionStringForBacktraceReturnedAddress(backtrace objectivec.IObject, address *uint64) objectivec.IObject
+	ThreadNameForThread(thread uint32) objectivec.IObject
+	ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum(thread uint32, id *uint64, num *uint64) objectivec.IObject
+	TimeLimit() float64
+	WaitUntilDone() bool
 	WasAllRecursionPreviouslyPrinted(printed objectivec.IObject) bool
-	PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32)
-	InitWithPIDTaskProcessNameIs64BitOptions(pid int, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUSampler
-	InitWithPIDOrTaskOptions(pid int, task uint32, options uint64) DvtVMUSampler
-	InitWithPID(pid int) DvtVMUSampler
+	WriteOutputAppend(output objectivec.IObject, append_ bool)
+	InitWithPID(pid int32) DvtVMUSampler
+	InitWithPIDOptions(pid int32, options uint64) DvtVMUSampler
+	InitWithPIDOrTaskOptions(pid int32, task uint32, options uint64) DvtVMUSampler
+	InitWithPIDTaskProcessNameIs64BitOptions(pid int32, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUSampler
 	InitWithTask(task uint32) DvtVMUSampler
-	InitWithPIDOptions(pid int, options uint64) DvtVMUSampler
 	InitWithTaskOptions(task uint32, options uint64) DvtVMUSampler
 }
 
@@ -240,49 +236,42 @@ func NewDvtVMUSampler() DvtVMUSampler {
 	return rv
 }
 
-func NewDVT_VMUSamplerWithPID(pid int) DvtVMUSampler {
+func NewDvtVMUSamplerWithPID(pid int32) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:"), pid)
 	return DvtVMUSamplerFromID(rv)
 }
 
-func NewDVT_VMUSamplerWithPIDOptions(pid int, options uint64) DvtVMUSampler {
+func NewDvtVMUSamplerWithPIDOptions(pid int32, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:options:"), pid, options)
 	return DvtVMUSamplerFromID(rv)
 }
 
-func NewDVT_VMUSamplerWithPIDOrTaskOptions(pid int, task uint32, options uint64) DvtVMUSampler {
+func NewDvtVMUSamplerWithPIDOrTaskOptions(pid int32, task uint32, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:orTask:options:"), pid, task, options)
 	return DvtVMUSamplerFromID(rv)
 }
 
-func NewDVT_VMUSamplerWithPIDTaskProcessNameIs64BitOptions(pid int, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUSampler {
+func NewDvtVMUSamplerWithPIDTaskProcessNameIs64BitOptions(pid int32, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:"), pid, task, name, bit, options)
 	return DvtVMUSamplerFromID(rv)
 }
 
-func NewDVT_VMUSamplerWithTask(task uint32) DvtVMUSampler {
+func NewDvtVMUSamplerWithTask(task uint32) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return DvtVMUSamplerFromID(rv)
 }
 
-func NewDVT_VMUSamplerWithTaskOptions(task uint32, options uint64) DvtVMUSampler {
+func NewDvtVMUSamplerWithTaskOptions(task uint32, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:options:"), task, options)
 	return DvtVMUSamplerFromID(rv)
 }
 
-func (d DvtVMUSampler) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUSampler) InitializeSamplingContextWithOptions(options int) DvtVMUSampler {
-	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initializeSamplingContextWithOptions:"), options)
-	return rv
-}
 func (d DvtVMUSampler) _checkDispatchThreadLimits() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_checkDispatchThreadLimits"))
 }
@@ -300,10 +289,6 @@ func (d DvtVMUSampler) CheckDispatchThreadLimits() error {
 // CanCheckDispatchThreadLimits reports whether the receiver responds to the private selector _checkDispatchThreadLimits.
 func (d DvtVMUSampler) CanCheckDispatchThreadLimits() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_checkDispatchThreadLimits"))
-}
-func (d DvtVMUSampler) RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("recordSampleTo:timestamp:thread:clearMemoryCache:"), to, timestamp, thread, cache)
-	return rv
 }
 func (d DvtVMUSampler) _fixupStacks(stacks objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fixupStacks:"), stacks)
@@ -341,16 +326,104 @@ func (d DvtVMUSampler) RunSamplingThread() error {
 func (d DvtVMUSampler) CanRunSamplingThread() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_runSamplingThread"))
 }
+func (d DvtVMUSampler) Delegate() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("delegate"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) DispatchQueueNameForSerialNumber(number uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dispatchQueueNameForSerialNumber:"), number)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId(number uint64, flag *bool, id *uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dispatchQueueNameForSerialNumber:returnedConcurrentFlag:returnedThreadId:"), number, flag, id)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) FlushData() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("flushData"))
+}
+func (d DvtVMUSampler) ForceStop() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("forceStop"))
+}
+func (d DvtVMUSampler) FormatFrameShowBinaryImage(frame uint64, image bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("formatFrame:showBinaryImage:"), frame, image)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) InitializeSamplingContextWithOptions(options int32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initializeSamplingContextWithOptions:"), options)
+}
+func (d DvtVMUSampler) MainThread() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("mainThread"))
+	return rv
+}
+func (d DvtVMUSampler) OutputString() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("outputString"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) Pid() int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("pid"))
+	return rv
+}
+func (d DvtVMUSampler) PreloadSymbols() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("preloadSymbols"))
+}
+func (d DvtVMUSampler) PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printRecursiveBacktrace:threadIndex:"), backtrace, index)
+}
+func (d DvtVMUSampler) RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("recordSampleTo:timestamp:thread:clearMemoryCache:"), to, timestamp, thread, cache)
+	return rv
+}
 func (d DvtVMUSampler) SampleAllThreadsOnce() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleAllThreadsOnce"))
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) SampleCount() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("sampleCount"))
+	return rv
+}
+func (d DvtVMUSampler) SampleForDurationInterval(duration uint32, interval uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleForDuration:interval:"), duration, interval)
+}
+func (d DvtVMUSampler) SampleLimit() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("sampleLimit"))
+	return rv
 }
 func (d DvtVMUSampler) SampleThread(thread uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleThread:"), thread)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUSampler) SampleThreadWithOptions(thread uint32, options int) objectivec.IObject {
+func (d DvtVMUSampler) SampleThreadWithOptions(thread uint32, options int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleThread:withOptions:"), thread, options)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) Samples() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("samples"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSampler) SamplingInterval() float64 {
+	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("samplingInterval"))
+	return rv
+}
+func (d DvtVMUSampler) SetDelegate(delegate objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setDelegate:"), delegate)
+}
+func (d DvtVMUSampler) SetRecordThreadStates(states bool) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRecordThreadStates:"), states)
+}
+func (d DvtVMUSampler) SetSampleLimit(limit uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSampleLimit:"), limit)
+}
+func (d DvtVMUSampler) SetSamplingInterval(interval float64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSamplingInterval:"), interval)
+}
+func (d DvtVMUSampler) SetSymbolicator(symbolicator CSTypeRef) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSymbolicator:"), symbolicator)
+}
+func (d DvtVMUSampler) SetTimeLimit(limit float64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTimeLimit:"), limit)
+}
+func (d DvtVMUSampler) SetUpForFormatFrame(frame uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setUpForFormatFrame:"), frame)
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) Start() bool {
@@ -361,143 +434,62 @@ func (d DvtVMUSampler) Stop() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("stop"))
 	return rv
 }
-func (d DvtVMUSampler) WaitUntilDone() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("waitUntilDone"))
-	return rv
+func (d DvtVMUSampler) StopSampling() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSampling"))
 }
-func (d DvtVMUSampler) SetSamplingInterval(interval float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSamplingInterval:"), interval)
-}
-func (d DvtVMUSampler) SamplingInterval() float64 {
-	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("samplingInterval"))
-	return rv
-}
-func (d DvtVMUSampler) SetTimeLimit(limit float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTimeLimit:"), limit)
-}
-func (d DvtVMUSampler) TimeLimit() float64 {
-	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("timeLimit"))
-	return rv
-}
-func (d DvtVMUSampler) SetSampleLimit(limit uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSampleLimit:"), limit)
-}
-func (d DvtVMUSampler) SampleLimit() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("sampleLimit"))
-	return rv
-}
-func (d DvtVMUSampler) SetRecordThreadStates(states bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRecordThreadStates:"), states)
-}
-func (d DvtVMUSampler) SetSymbolicator(symbolicator unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSymbolicator:"), symbolicator)
-}
-func (d DvtVMUSampler) Symbolicator() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("symbolicator"))
-	return rv
-}
-func (d DvtVMUSampler) Pid() int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("pid"))
-	return rv
-}
-func (d DvtVMUSampler) Samples() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("samples"))
+func (d DvtVMUSampler) StopSamplingAndReturnCallNode() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSamplingAndReturnCallNode"))
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUSampler) SampleCount() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("sampleCount"))
-	return rv
+func (d DvtVMUSampler) Symbolicator() CSTypeRef {
+	rv := objc.SendIfResponds[CSTypeRef](d.ID, objc.Sel("symbolicator"))
+	return CSTypeRef(rv)
 }
-func (d DvtVMUSampler) FlushData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("flushData"))
-}
-func (d DvtVMUSampler) MainThread() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("mainThread"))
-	return rv
-}
-func (d DvtVMUSampler) ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum(thread uint32, id *uint64, num *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadNameForThread:returnedThreadId:returnedDispatchQueueSerialNum:"), thread, unsafe.Pointer(id), unsafe.Pointer(num))
+func (d DvtVMUSampler) ThreadDescriptionStringForBacktraceReturnedAddress(backtrace objectivec.IObject, address *uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadDescriptionStringForBacktrace:returnedAddress:"), backtrace, address)
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) ThreadNameForThread(thread uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadNameForThread:"), thread)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUSampler) DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId(number uint64, flag *bool, id *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dispatchQueueNameForSerialNumber:returnedConcurrentFlag:returnedThreadId:"), number, flag, unsafe.Pointer(id))
+func (d DvtVMUSampler) ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum(thread uint32, id *uint64, num *uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadNameForThread:returnedThreadId:returnedDispatchQueueSerialNum:"), thread, id, num)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUSampler) DispatchQueueNameForSerialNumber(number uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dispatchQueueNameForSerialNumber:"), number)
-	return objectivec.Object{ID: rv}
+func (d DvtVMUSampler) TimeLimit() float64 {
+	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("timeLimit"))
+	return rv
 }
-func (d DvtVMUSampler) ThreadDescriptionStringForBacktraceReturnedAddress(backtrace objectivec.IObject, address *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadDescriptionStringForBacktrace:returnedAddress:"), backtrace, unsafe.Pointer(address))
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUSampler) SetDelegate(delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setDelegate:"), delegate)
-}
-func (d DvtVMUSampler) Delegate() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("delegate"))
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUSampler) PreloadSymbols() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("preloadSymbols"))
-}
-func (d DvtVMUSampler) SampleForDurationInterval(duration uint32, interval uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleForDuration:interval:"), duration, interval)
-}
-func (d DvtVMUSampler) StopSampling() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSampling"))
-}
-func (d DvtVMUSampler) ForceStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("forceStop"))
-}
-func (d DvtVMUSampler) StopSamplingAndReturnCallNode() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSamplingAndReturnCallNode"))
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUSampler) OutputString() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("outputString"))
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUSampler) WriteOutputAppend(output objectivec.IObject, append_ bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("writeOutput:append:"), output, append_)
-}
-func (d DvtVMUSampler) SetUpForFormatFrame(frame uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setUpForFormatFrame:"), frame)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUSampler) FormatFrameShowBinaryImage(frame uint64, image bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("formatFrame:showBinaryImage:"), frame, image)
-	return objectivec.Object{ID: rv}
+func (d DvtVMUSampler) WaitUntilDone() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("waitUntilDone"))
+	return rv
 }
 func (d DvtVMUSampler) WasAllRecursionPreviouslyPrinted(printed objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("wasAllRecursionPreviouslyPrinted:"), printed)
 	return rv
 }
-func (d DvtVMUSampler) PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printRecursiveBacktrace:threadIndex:"), backtrace, index)
+func (d DvtVMUSampler) WriteOutputAppend(output objectivec.IObject, append_ bool) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("writeOutput:append:"), output, append_)
 }
-func (d DvtVMUSampler) InitWithPIDTaskProcessNameIs64BitOptions(pid int, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUSampler {
-	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:"), pid, task, name, bit, options)
+func (d DvtVMUSampler) InitWithPID(pid int32) DvtVMUSampler {
+	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:"), pid)
 	return rv
 }
-func (d DvtVMUSampler) InitWithPIDOrTaskOptions(pid int, task uint32, options uint64) DvtVMUSampler {
+func (d DvtVMUSampler) InitWithPIDOptions(pid int32, options uint64) DvtVMUSampler {
+	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:options:"), pid, options)
+	return rv
+}
+func (d DvtVMUSampler) InitWithPIDOrTaskOptions(pid int32, task uint32, options uint64) DvtVMUSampler {
 	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:orTask:options:"), pid, task, options)
 	return rv
 }
-func (d DvtVMUSampler) InitWithPID(pid int) DvtVMUSampler {
-	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:"), pid)
+func (d DvtVMUSampler) InitWithPIDTaskProcessNameIs64BitOptions(pid int32, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUSampler {
+	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:"), pid, task, name, bit, options)
 	return rv
 }
 func (d DvtVMUSampler) InitWithTask(task uint32) DvtVMUSampler {
 	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithTask:"), task)
-	return rv
-}
-func (d DvtVMUSampler) InitWithPIDOptions(pid int, options uint64) DvtVMUSampler {
-	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:options:"), pid, options)
 	return rv
 }
 func (d DvtVMUSampler) InitWithTaskOptions(task uint32, options uint64) DvtVMUSampler {
@@ -505,7 +497,7 @@ func (d DvtVMUSampler) InitWithTaskOptions(task uint32, options uint64) DvtVMUSa
 	return rv
 }
 
-func (_DvtVMUSamplerClass DvtVMUSamplerClass) SampleAllThreadsOfPID(pid int) objectivec.IObject {
+func (_DvtVMUSamplerClass DvtVMUSamplerClass) SampleAllThreadsOfPID(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUSamplerClass.class), objc.Sel("sampleAllThreadsOfPID:"), pid)
 	return objectivec.Object{ID: rv}
 }

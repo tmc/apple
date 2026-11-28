@@ -47,10 +47,10 @@ func (gc GTDisplayUpdateWindowConfigurationRequestClass) Alloc() GTDisplayUpdate
 //
 //   - [GTDisplayUpdateWindowConfigurationRequest.Orientation]
 //   - [GTDisplayUpdateWindowConfigurationRequest.SetOrientation]
-//   - [GTDisplayUpdateWindowConfigurationRequest.WindowTitle]
-//   - [GTDisplayUpdateWindowConfigurationRequest.SetWindowTitle]
 //   - [GTDisplayUpdateWindowConfigurationRequest.Visible]
 //   - [GTDisplayUpdateWindowConfigurationRequest.SetVisible]
+//   - [GTDisplayUpdateWindowConfigurationRequest.WindowTitle]
+//   - [GTDisplayUpdateWindowConfigurationRequest.SetWindowTitle]
 type GTDisplayUpdateWindowConfigurationRequest struct {
 	GTDisplayUpdateRequest
 }
@@ -69,10 +69,10 @@ var _ IGTDisplayUpdateWindowConfigurationRequest = GTDisplayUpdateWindowConfigur
 //
 //   - [IGTDisplayUpdateWindowConfigurationRequest.Orientation]
 //   - [IGTDisplayUpdateWindowConfigurationRequest.SetOrientation]
-//   - [IGTDisplayUpdateWindowConfigurationRequest.WindowTitle]
-//   - [IGTDisplayUpdateWindowConfigurationRequest.SetWindowTitle]
 //   - [IGTDisplayUpdateWindowConfigurationRequest.Visible]
 //   - [IGTDisplayUpdateWindowConfigurationRequest.SetVisible]
+//   - [IGTDisplayUpdateWindowConfigurationRequest.WindowTitle]
+//   - [IGTDisplayUpdateWindowConfigurationRequest.SetWindowTitle]
 type IGTDisplayUpdateWindowConfigurationRequest interface {
 	IGTDisplayUpdateRequest
 
@@ -80,10 +80,10 @@ type IGTDisplayUpdateWindowConfigurationRequest interface {
 
 	Orientation() int64
 	SetOrientation(value int64)
-	WindowTitle() string
-	SetWindowTitle(value string)
 	Visible() bool
 	SetVisible(value bool)
+	WindowTitle() string
+	SetWindowTitle(value string)
 }
 
 // Init initializes the instance.
@@ -118,17 +118,17 @@ func (g GTDisplayUpdateWindowConfigurationRequest) Orientation() int64 {
 func (g GTDisplayUpdateWindowConfigurationRequest) SetOrientation(value int64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOrientation:"), value)
 }
-func (g GTDisplayUpdateWindowConfigurationRequest) WindowTitle() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowTitle"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTDisplayUpdateWindowConfigurationRequest) SetWindowTitle(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWindowTitle:"), objc.String(value))
-}
 func (g GTDisplayUpdateWindowConfigurationRequest) Visible() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("visible"))
 	return rv
 }
 func (g GTDisplayUpdateWindowConfigurationRequest) SetVisible(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVisible:"), value)
+}
+func (g GTDisplayUpdateWindowConfigurationRequest) WindowTitle() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowTitle"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTDisplayUpdateWindowConfigurationRequest) SetWindowTitle(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWindowTitle:"), objc.String(value))
 }

@@ -4264,19 +4264,19 @@ func EspressoBufferGetRank(a0 uintptr) (uintptr, error) {
 	return tryEspressoBufferGetRank(a0)
 }
 
-var _espressoBufferGetSize func(a0 uintptr) uintptr
+var _espressoBufferGetSize func(buf *EspressoBuffer, out *uint64) int32
 var _espressoBufferGetSizeErr error
 
-func tryEspressoBufferGetSize(a0 uintptr) (uintptr, error) {
+func tryEspressoBufferGetSize(buf *EspressoBuffer, out *uint64) (int32, error) {
 	if _espressoBufferGetSize == nil {
 		return 0, symbolCallError("espresso_buffer_get_size", "", _espressoBufferGetSizeErr)
 	}
-	return _espressoBufferGetSize(a0), nil
+	return _espressoBufferGetSize(buf, out), nil
 }
 
-// EspressoBufferGetSize signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; machine code returns a negative W-register status from espresso_buffer_get_size#entry+0xf4 at espresso_buffer_get_size#entry+0x134, conflicting with recovered result uint64 at /Users/tmc/go/src/github.com/electricapp/ane-bridge-rs/c/include/espresso.h:216 function result.
-func EspressoBufferGetSize(a0 uintptr) (uintptr, error) {
-	return tryEspressoBufferGetSize(a0)
+// EspressoBufferGetSize signature constrained, not determined, by disassembly and runtime verification on macOS 26.6.2 arm64: takes (espresso_buffer_t *buf, uint64_t *out), writes the byte size of buf into *out, and returns int32 status (0 on success, -1 on error).
+func EspressoBufferGetSize(buf *EspressoBuffer, out *uint64) (int32, error) {
+	return tryEspressoBufferGetSize(buf, out)
 }
 
 var _espressoBufferPackTensorShape func(a0 uintptr, a1 uint64, a2 uintptr) uintptr
@@ -4881,10 +4881,10 @@ func EspressoNetworkGetVersion(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) (
 	return tryEspressoNetworkGetVersion(a0, a1, a2, a3)
 }
 
-var _espressoNetworkQueryBlobDimensions func(a0 uintptr, a1 uintptr, a2 uintptr, out *uintptr) int32
+var _espressoNetworkQueryBlobDimensions func(a0 uintptr, a1 uintptr, a2 uintptr, out *[4]uint64) int32
 var _espressoNetworkQueryBlobDimensionsErr error
 
-func tryEspressoNetworkQueryBlobDimensions(a0 uintptr, a1 uintptr, a2 uintptr, out *uintptr) (int32, error) {
+func tryEspressoNetworkQueryBlobDimensions(a0 uintptr, a1 uintptr, a2 uintptr, out *[4]uint64) (int32, error) {
 	if _espressoNetworkQueryBlobDimensions == nil {
 		return 0, symbolCallError("espresso_network_query_blob_dimensions", "", _espressoNetworkQueryBlobDimensionsErr)
 	}
@@ -4892,7 +4892,7 @@ func tryEspressoNetworkQueryBlobDimensions(a0 uintptr, a1 uintptr, a2 uintptr, o
 }
 
 // EspressoNetworkQueryBlobDimensions signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated) says 4; 25 of 34 compiled call sites in AVConference, AXMediaUtilities, CVNLP and 3 more say 1; the larger is taken, since a surplus argument register is ignored and a missing one is read as whatever it held; caller by-address claim at argument 3 withdrawn: only 1 of 9 covering call sites support it and no independent declaration confirms it; argument 3 is an output according to the reviewed C declaration at freedomtan_espresso_dimensions: /Users/tmc/go/src/github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:16 reviewed output direction (the paired caller source in espresso/espresso_dims.c passes a dimensions-array address through the declared uint64_t carrier); the independent C declaration at freedomtan_espresso_dimensions: /Users/tmc/go/src/github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:16 C function declaration (the paired caller source in espresso/espresso_dims.c passes a dimensions-array address through the declared uint64_t carrier) also says 4; return type constrained as int64 by the recovered C declaration at freedomtan_espresso_dimensions: /Users/tmc/go/src/github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:16 function result (the paired caller source in espresso/espresso_dims.c passes a dimensions-array address through the declared uint64_t carrier), replacing the family fallback uintptr; return type int32 constrained by a negative W-register status written at espresso_network_query_blob_dimensions#entry+0xa8 reaching the normal return at espresso_network_query_blob_dimensions#entry+0xc8, corroborated by the independent C declaration at /Users/tmc/go/src/github.com/electricapp/ane-bridge-rs/c/include/espresso.h:147 function result.
-func EspressoNetworkQueryBlobDimensions(a0 uintptr, a1 uintptr, a2 uintptr, out *uintptr) (int32, error) {
+func EspressoNetworkQueryBlobDimensions(a0 uintptr, a1 uintptr, a2 uintptr, out *[4]uint64) (int32, error) {
 	return tryEspressoNetworkQueryBlobDimensions(a0, a1, a2, out)
 }
 
@@ -5001,10 +5001,10 @@ func EspressoNetworkUnbindBuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr)
 	return tryEspressoNetworkUnbindBuffer(a0, a1, a2, a3)
 }
 
-var _espressoPlanAddNetwork func(a0 uintptr, a1 *byte, a2 uint64, out *uint64) int32
+var _espressoPlanAddNetwork func(a0 uintptr, a1 *byte, a2 uint64, out *EspressoNetworkCStruct) int32
 var _espressoPlanAddNetworkErr error
 
-func tryEspressoPlanAddNetwork(a0 uintptr, a1 *byte, a2 uint64, out *uint64) (int32, error) {
+func tryEspressoPlanAddNetwork(a0 uintptr, a1 *byte, a2 uint64, out *EspressoNetworkCStruct) (int32, error) {
 	if _espressoPlanAddNetwork == nil {
 		return 0, symbolCallError("espresso_plan_add_network", "", _espressoPlanAddNetworkErr)
 	}
@@ -5012,7 +5012,7 @@ func tryEspressoPlanAddNetwork(a0 uintptr, a1 *byte, a2 uint64, out *uint64) (in
 }
 
 // EspressoPlanAddNetwork signature constrained, not determined, by the shim prologue and 21 of 21 compiled call sites in ANECompilerService, AVConference, AXMediaUtilities and 13 more independently say 4; argument 3 receives the address of a caller stack slot in 8 of 21 call sites; the independent C declaration at freedomtan_espresso: /Users/tmc/go/src/github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:11 C function declaration (the paired caller source in espresso/espresso_dims.c passes these declared arguments and consumes their results) also says 4; return type constrained as int32 by the recovered C declaration at freedomtan_espresso: /Users/tmc/go/src/github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:11 function result (the paired caller source in espresso/espresso_dims.c passes these declared arguments and consumes their results), replacing the family fallback uintptr; parameter types constrained by the recovered C declaration at freedomtan_espresso: /Users/tmc/go/src/github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:11 C function declaration (the paired caller source in espresso/espresso_dims.c passes these declared arguments and consumes their results).
-func EspressoPlanAddNetwork(a0 uintptr, a1 *byte, a2 uint64, out *uint64) (int32, error) {
+func EspressoPlanAddNetwork(a0 uintptr, a1 *byte, a2 uint64, out *EspressoNetworkCStruct) (int32, error) {
 	return tryEspressoPlanAddNetwork(a0, a1, a2, out)
 }
 
@@ -5137,18 +5137,18 @@ func EspressoPlanFinishProfiling(a0 uintptr) (uintptr, error) {
 	return tryEspressoPlanFinishProfiling(a0)
 }
 
-var _espressoPlanGetErrorInfo func(a0 uintptr) uintptr
+var _espressoPlanGetErrorInfo func(a0 uintptr) EspressoErrorInfo
 var _espressoPlanGetErrorInfoErr error
 
-func tryEspressoPlanGetErrorInfo(a0 uintptr) (uintptr, error) {
+func tryEspressoPlanGetErrorInfo(a0 uintptr) (EspressoErrorInfo, error) {
 	if _espressoPlanGetErrorInfo == nil {
-		return 0, symbolCallError("espresso_plan_get_error_info", "", _espressoPlanGetErrorInfoErr)
+		return EspressoErrorInfo{}, symbolCallError("espresso_plan_get_error_info", "", _espressoPlanGetErrorInfoErr)
 	}
 	return _espressoPlanGetErrorInfo(a0), nil
 }
 
 // EspressoPlanGetErrorInfo signature derived from the shim prologue and 123 of 123 compiled call sites in ANECompilerService, AVConference, CVNLP and 3 more independently say 1; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
-func EspressoPlanGetErrorInfo(a0 uintptr) (uintptr, error) {
+func EspressoPlanGetErrorInfo(a0 uintptr) (EspressoErrorInfo, error) {
 	return tryEspressoPlanGetErrorInfo(a0)
 }
 

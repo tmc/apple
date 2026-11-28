@@ -191,6 +191,22 @@ func (a *ANESurface) MatchesIOSurface(ref coregraphics.IOSurfaceRef) bool {
 	return a.s.CheckIfMatchesIOSurface(iosurface.IOSurfaceRef(ref))
 }
 
+// AliasingMem returns the external storage blob used for aliasing memory.
+//
+// The underlying EspressoANEIOSurface property returns a C++ std::shared_ptr
+// by value, which cannot be marshalled across purego's C ABI; this method
+// returns nil rather than corrupting registers.
+func (a *ANESurface) AliasingMem() objectivec.IObject {
+	return nil
+}
+
+// SetAliasingMem sets the external storage blob for aliasing memory.
+//
+// The underlying EspressoANEIOSurface setter takes a C++ std::shared_ptr by
+// value, which cannot be marshalled across purego's C ABI; this method is a
+// safe no-op.
+func (a *ANESurface) SetAliasingMem(_ objectivec.IObject) {}
+
 // WriteFrame writes raw bytes to the IOSurface backing the given frame.
 func (a *ANESurface) WriteFrame(frame uint64, data []byte) error {
 	ref := a.s.IoSurfaceForMultiBufferFrame(frame)
@@ -245,6 +261,10 @@ func (a *ANESurface) Cleanup() {
 		return
 	}
 	a.closed = true
-	a.s.Cleanup()
+	if a.s.GetID() != 0 {
+		a.s.Cleanup()
+		objc.Send[struct{}](a.s.GetID(), objc.Sel("release"))
+		a.s = pe.EspressoANEIOSurface{}
+	}
 	runtime.SetFinalizer(a, nil)
 }

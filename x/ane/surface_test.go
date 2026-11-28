@@ -6,8 +6,6 @@ import (
 	"math"
 	"testing"
 	"unsafe"
-
-	"github.com/tmc/apple/corefoundation"
 )
 
 func TestStridedFP16SurfaceLayoutIO(t *testing.T) {
@@ -23,7 +21,7 @@ func TestStridedFP16SurfaceLayoutIO(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(surf))
+	defer cfRelease(uintptr(surf))
 
 	if err := writeSurface(surf, make([]byte, layout.AllocSize())); err != nil {
 		t.Fatal(err)
@@ -85,7 +83,7 @@ func TestStridedFP16SurfaceChannelIO(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(surf))
+	defer cfRelease(uintptr(surf))
 
 	if err := writeSurface(surf, make([]byte, layout.AllocSize())); err != nil {
 		t.Fatal(err)
@@ -139,7 +137,7 @@ func TestStridedF32SurfaceLayoutIO(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(surf))
+	defer cfRelease(uintptr(surf))
 
 	input := []float32{
 		0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5,

@@ -45,18 +45,18 @@ func (pc PPSCoreStorageClass) Alloc() PPSCoreStorage {
 
 // # Methods
 //
-//   - [PPSCoreStorage.StartStorage]
-//   - [PPSCoreStorage.SetupStorage]
-//   - [PPSCoreStorage.StartAllStorage]
+//   - [PPSCoreStorage.FlatStorage]
+//   - [PPSCoreStorage.SetFlatStorage]
 //   - [PPSCoreStorage.MergePreUnlockDBFiles]
 //   - [PPSCoreStorage.SetupEntryObjects]
 //   - [PPSCoreStorage.SetupMetadataStorage]
-//   - [PPSCoreStorage.StorageClassForKey]
-//   - [PPSCoreStorage.StorageClassForType]
+//   - [PPSCoreStorage.SetupStorage]
 //   - [PPSCoreStorage.SqlStorage]
 //   - [PPSCoreStorage.SetSqlStorage]
-//   - [PPSCoreStorage.FlatStorage]
-//   - [PPSCoreStorage.SetFlatStorage]
+//   - [PPSCoreStorage.StartAllStorage]
+//   - [PPSCoreStorage.StartStorage]
+//   - [PPSCoreStorage.StorageClassForKey]
+//   - [PPSCoreStorage.StorageClassForType]
 //   - [PPSCoreStorage.StorageMap]
 //   - [PPSCoreStorage.SetStorageMap]
 type PPSCoreStorage struct {
@@ -75,18 +75,18 @@ var _ IPPSCoreStorage = PPSCoreStorage{}
 //
 // # Methods
 //
-//   - [IPPSCoreStorage.StartStorage]
-//   - [IPPSCoreStorage.SetupStorage]
-//   - [IPPSCoreStorage.StartAllStorage]
+//   - [IPPSCoreStorage.FlatStorage]
+//   - [IPPSCoreStorage.SetFlatStorage]
 //   - [IPPSCoreStorage.MergePreUnlockDBFiles]
 //   - [IPPSCoreStorage.SetupEntryObjects]
 //   - [IPPSCoreStorage.SetupMetadataStorage]
-//   - [IPPSCoreStorage.StorageClassForKey]
-//   - [IPPSCoreStorage.StorageClassForType]
+//   - [IPPSCoreStorage.SetupStorage]
 //   - [IPPSCoreStorage.SqlStorage]
 //   - [IPPSCoreStorage.SetSqlStorage]
-//   - [IPPSCoreStorage.FlatStorage]
-//   - [IPPSCoreStorage.SetFlatStorage]
+//   - [IPPSCoreStorage.StartAllStorage]
+//   - [IPPSCoreStorage.StartStorage]
+//   - [IPPSCoreStorage.StorageClassForKey]
+//   - [IPPSCoreStorage.StorageClassForType]
 //   - [IPPSCoreStorage.StorageMap]
 //   - [IPPSCoreStorage.SetStorageMap]
 type IPPSCoreStorage interface {
@@ -94,18 +94,18 @@ type IPPSCoreStorage interface {
 
 	// Topic: Methods
 
-	StartStorage()
-	SetupStorage()
-	StartAllStorage()
+	FlatStorage() IPPSFlatStorage
+	SetFlatStorage(value IPPSFlatStorage)
 	MergePreUnlockDBFiles() bool
 	SetupEntryObjects()
 	SetupMetadataStorage()
-	StorageClassForKey(key objectivec.IObject) objectivec.IObject
-	StorageClassForType(type_ int) objectivec.IObject
+	SetupStorage()
 	SqlStorage() IPPSSQLStorage
 	SetSqlStorage(value IPPSSQLStorage)
-	FlatStorage() IPPSFlatStorage
-	SetFlatStorage(value IPPSFlatStorage)
+	StartAllStorage()
+	StartStorage()
+	StorageClassForKey(key objectivec.IObject) objectivec.IObject
+	StorageClassForType(type_ int32) objectivec.IObject
 	StorageMap() foundation.INSDictionary
 	SetStorageMap(value foundation.INSDictionary)
 }
@@ -129,15 +129,6 @@ func NewPPSCoreStorage() PPSCoreStorage {
 	return rv
 }
 
-func (p PPSCoreStorage) StartStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startStorage"))
-}
-func (p PPSCoreStorage) SetupStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorage"))
-}
-func (p PPSCoreStorage) StartAllStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startAllStorage"))
-}
 func (p PPSCoreStorage) MergePreUnlockDBFiles() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("mergePreUnlockDBFiles"))
 	return rv
@@ -148,11 +139,20 @@ func (p PPSCoreStorage) SetupEntryObjects() {
 func (p PPSCoreStorage) SetupMetadataStorage() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupMetadataStorage"))
 }
+func (p PPSCoreStorage) SetupStorage() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorage"))
+}
+func (p PPSCoreStorage) StartAllStorage() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startAllStorage"))
+}
+func (p PPSCoreStorage) StartStorage() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startStorage"))
+}
 func (p PPSCoreStorage) StorageClassForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageClassForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (p PPSCoreStorage) StorageClassForType(type_ int) objectivec.IObject {
+func (p PPSCoreStorage) StorageClassForType(type_ int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageClassForType:"), type_)
 	return objectivec.Object{ID: rv}
 }
@@ -166,19 +166,19 @@ func (_PPSCoreStorageClass PPSCoreStorageClass) SharedSQLStorage() PPSCoreStorag
 	return PPSCoreStorageFromID(rv)
 }
 
-func (p PPSCoreStorage) SqlStorage() IPPSSQLStorage {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("sqlStorage"))
-	return PPSSQLStorageFromID(objc.ID(rv))
-}
-func (p PPSCoreStorage) SetSqlStorage(value IPPSSQLStorage) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSqlStorage:"), value)
-}
 func (p PPSCoreStorage) FlatStorage() IPPSFlatStorage {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flatStorage"))
 	return PPSFlatStorageFromID(objc.ID(rv))
 }
 func (p PPSCoreStorage) SetFlatStorage(value IPPSFlatStorage) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFlatStorage:"), value)
+}
+func (p PPSCoreStorage) SqlStorage() IPPSSQLStorage {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("sqlStorage"))
+	return PPSSQLStorageFromID(objc.ID(rv))
+}
+func (p PPSCoreStorage) SetSqlStorage(value IPPSSQLStorage) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSqlStorage:"), value)
 }
 func (p PPSCoreStorage) StorageMap() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageMap"))

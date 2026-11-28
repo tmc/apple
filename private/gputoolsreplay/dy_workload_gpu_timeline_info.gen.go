@@ -3,8 +3,8 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,40 +46,40 @@ func (dc DYWorkloadGPUTimelineInfoClass) Alloc() DYWorkloadGPUTimelineInfo {
 
 // # Methods
 //
-//   - [DYWorkloadGPUTimelineInfo.EncodeWithCoder]
-//   - [DYWorkloadGPUTimelineInfo.CreateCounterGroup]
-//   - [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedData]
-//   - [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedDataAtIndexWithBlock]
-//   - [DYWorkloadGPUTimelineInfo.IsMio]
-//   - [DYWorkloadGPUTimelineInfo.MGPUTimelineInfoAtIndex]
-//   - [DYWorkloadGPUTimelineInfo.MetalFXCallDuration]
-//   - [DYWorkloadGPUTimelineInfo.InitWithCoder]
-//   - [DYWorkloadGPUTimelineInfo.Version]
-//   - [DYWorkloadGPUTimelineInfo.SetVersion]
-//   - [DYWorkloadGPUTimelineInfo.TimeBaseNumerator]
-//   - [DYWorkloadGPUTimelineInfo.SetTimeBaseNumerator]
-//   - [DYWorkloadGPUTimelineInfo.TimeBaseDenominator]
-//   - [DYWorkloadGPUTimelineInfo.SetTimeBaseDenominator]
-//   - [DYWorkloadGPUTimelineInfo.MGPUTimelineInfos]
-//   - [DYWorkloadGPUTimelineInfo.SetMGPUTimelineInfos]
 //   - [DYWorkloadGPUTimelineInfo.AggregatedGPUTimelineInfo]
 //   - [DYWorkloadGPUTimelineInfo.SetAggregatedGPUTimelineInfo]
-//   - [DYWorkloadGPUTimelineInfo.PerRingSampledDerivedCounters]
-//   - [DYWorkloadGPUTimelineInfo.SetPerRingSampledDerivedCounters]
+//   - [DYWorkloadGPUTimelineInfo.CoalescedEncoderInfo]
+//   - [DYWorkloadGPUTimelineInfo.SetCoalescedEncoderInfo]
+//   - [DYWorkloadGPUTimelineInfo.ConsistentStateAchieved]
+//   - [DYWorkloadGPUTimelineInfo.SetConsistentStateAchieved]
 //   - [DYWorkloadGPUTimelineInfo.CoreCounts]
 //   - [DYWorkloadGPUTimelineInfo.SetCoreCounts]
 //   - [DYWorkloadGPUTimelineInfo.CounterGroups]
 //   - [DYWorkloadGPUTimelineInfo.SetCounterGroups]
+//   - [DYWorkloadGPUTimelineInfo.CreateCounterGroup]
 //   - [DYWorkloadGPUTimelineInfo.DerivedEncoderCounterInfo]
 //   - [DYWorkloadGPUTimelineInfo.SetDerivedEncoderCounterInfo]
+//   - [DYWorkloadGPUTimelineInfo.EncodeWithCoder]
+//   - [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedData]
+//   - [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedDataAtIndexWithBlock]
+//   - [DYWorkloadGPUTimelineInfo.IsMio]
+//   - [DYWorkloadGPUTimelineInfo.MGPUTimelineInfoAtIndex]
+//   - [DYWorkloadGPUTimelineInfo.MGPUTimelineInfos]
+//   - [DYWorkloadGPUTimelineInfo.SetMGPUTimelineInfos]
+//   - [DYWorkloadGPUTimelineInfo.MetalFXCallDuration]
+//   - [DYWorkloadGPUTimelineInfo.PerRingSampledDerivedCounters]
+//   - [DYWorkloadGPUTimelineInfo.SetPerRingSampledDerivedCounters]
 //   - [DYWorkloadGPUTimelineInfo.ProfiledState]
 //   - [DYWorkloadGPUTimelineInfo.SetProfiledState]
-//   - [DYWorkloadGPUTimelineInfo.ConsistentStateAchieved]
-//   - [DYWorkloadGPUTimelineInfo.SetConsistentStateAchieved]
 //   - [DYWorkloadGPUTimelineInfo.RestoreTimestamps]
 //   - [DYWorkloadGPUTimelineInfo.SetRestoreTimestamps]
-//   - [DYWorkloadGPUTimelineInfo.CoalescedEncoderInfo]
-//   - [DYWorkloadGPUTimelineInfo.SetCoalescedEncoderInfo]
+//   - [DYWorkloadGPUTimelineInfo.TimeBaseDenominator]
+//   - [DYWorkloadGPUTimelineInfo.SetTimeBaseDenominator]
+//   - [DYWorkloadGPUTimelineInfo.TimeBaseNumerator]
+//   - [DYWorkloadGPUTimelineInfo.SetTimeBaseNumerator]
+//   - [DYWorkloadGPUTimelineInfo.InitWithCoder]
+//   - [DYWorkloadGPUTimelineInfo.Version]
+//   - [DYWorkloadGPUTimelineInfo.SetVersion]
 type DYWorkloadGPUTimelineInfo struct {
 	objectivec.Object
 }
@@ -96,79 +96,79 @@ var _ IDYWorkloadGPUTimelineInfo = DYWorkloadGPUTimelineInfo{}
 //
 // # Methods
 //
-//   - [IDYWorkloadGPUTimelineInfo.EncodeWithCoder]
-//   - [IDYWorkloadGPUTimelineInfo.CreateCounterGroup]
-//   - [IDYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedData]
-//   - [IDYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedDataAtIndexWithBlock]
-//   - [IDYWorkloadGPUTimelineInfo.IsMio]
-//   - [IDYWorkloadGPUTimelineInfo.MGPUTimelineInfoAtIndex]
-//   - [IDYWorkloadGPUTimelineInfo.MetalFXCallDuration]
-//   - [IDYWorkloadGPUTimelineInfo.InitWithCoder]
-//   - [IDYWorkloadGPUTimelineInfo.Version]
-//   - [IDYWorkloadGPUTimelineInfo.SetVersion]
-//   - [IDYWorkloadGPUTimelineInfo.TimeBaseNumerator]
-//   - [IDYWorkloadGPUTimelineInfo.SetTimeBaseNumerator]
-//   - [IDYWorkloadGPUTimelineInfo.TimeBaseDenominator]
-//   - [IDYWorkloadGPUTimelineInfo.SetTimeBaseDenominator]
-//   - [IDYWorkloadGPUTimelineInfo.MGPUTimelineInfos]
-//   - [IDYWorkloadGPUTimelineInfo.SetMGPUTimelineInfos]
 //   - [IDYWorkloadGPUTimelineInfo.AggregatedGPUTimelineInfo]
 //   - [IDYWorkloadGPUTimelineInfo.SetAggregatedGPUTimelineInfo]
-//   - [IDYWorkloadGPUTimelineInfo.PerRingSampledDerivedCounters]
-//   - [IDYWorkloadGPUTimelineInfo.SetPerRingSampledDerivedCounters]
+//   - [IDYWorkloadGPUTimelineInfo.CoalescedEncoderInfo]
+//   - [IDYWorkloadGPUTimelineInfo.SetCoalescedEncoderInfo]
+//   - [IDYWorkloadGPUTimelineInfo.ConsistentStateAchieved]
+//   - [IDYWorkloadGPUTimelineInfo.SetConsistentStateAchieved]
 //   - [IDYWorkloadGPUTimelineInfo.CoreCounts]
 //   - [IDYWorkloadGPUTimelineInfo.SetCoreCounts]
 //   - [IDYWorkloadGPUTimelineInfo.CounterGroups]
 //   - [IDYWorkloadGPUTimelineInfo.SetCounterGroups]
+//   - [IDYWorkloadGPUTimelineInfo.CreateCounterGroup]
 //   - [IDYWorkloadGPUTimelineInfo.DerivedEncoderCounterInfo]
 //   - [IDYWorkloadGPUTimelineInfo.SetDerivedEncoderCounterInfo]
+//   - [IDYWorkloadGPUTimelineInfo.EncodeWithCoder]
+//   - [IDYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedData]
+//   - [IDYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedDataAtIndexWithBlock]
+//   - [IDYWorkloadGPUTimelineInfo.IsMio]
+//   - [IDYWorkloadGPUTimelineInfo.MGPUTimelineInfoAtIndex]
+//   - [IDYWorkloadGPUTimelineInfo.MGPUTimelineInfos]
+//   - [IDYWorkloadGPUTimelineInfo.SetMGPUTimelineInfos]
+//   - [IDYWorkloadGPUTimelineInfo.MetalFXCallDuration]
+//   - [IDYWorkloadGPUTimelineInfo.PerRingSampledDerivedCounters]
+//   - [IDYWorkloadGPUTimelineInfo.SetPerRingSampledDerivedCounters]
 //   - [IDYWorkloadGPUTimelineInfo.ProfiledState]
 //   - [IDYWorkloadGPUTimelineInfo.SetProfiledState]
-//   - [IDYWorkloadGPUTimelineInfo.ConsistentStateAchieved]
-//   - [IDYWorkloadGPUTimelineInfo.SetConsistentStateAchieved]
 //   - [IDYWorkloadGPUTimelineInfo.RestoreTimestamps]
 //   - [IDYWorkloadGPUTimelineInfo.SetRestoreTimestamps]
-//   - [IDYWorkloadGPUTimelineInfo.CoalescedEncoderInfo]
-//   - [IDYWorkloadGPUTimelineInfo.SetCoalescedEncoderInfo]
+//   - [IDYWorkloadGPUTimelineInfo.TimeBaseDenominator]
+//   - [IDYWorkloadGPUTimelineInfo.SetTimeBaseDenominator]
+//   - [IDYWorkloadGPUTimelineInfo.TimeBaseNumerator]
+//   - [IDYWorkloadGPUTimelineInfo.SetTimeBaseNumerator]
+//   - [IDYWorkloadGPUTimelineInfo.InitWithCoder]
+//   - [IDYWorkloadGPUTimelineInfo.Version]
+//   - [IDYWorkloadGPUTimelineInfo.SetVersion]
 type IDYWorkloadGPUTimelineInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	CreateCounterGroup() objectivec.IObject
-	EnumerateEncoderDerivedData(data unsafe.Pointer)
-	EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block unsafe.Pointer)
-	IsMio() bool
-	MGPUTimelineInfoAtIndex(index uint64) objectivec.IObject
-	MetalFXCallDuration(duration uint64) uint64
-	InitWithCoder(coder foundation.INSCoder) DYWorkloadGPUTimelineInfo
-	Version() uint32
-	SetVersion(value uint32)
-	TimeBaseNumerator() uint32
-	SetTimeBaseNumerator(value uint32)
-	TimeBaseDenominator() uint32
-	SetTimeBaseDenominator(value uint32)
-	MGPUTimelineInfos() foundation.INSArray
-	SetMGPUTimelineInfos(value foundation.INSArray)
 	AggregatedGPUTimelineInfo() IDYGPUTimelineInfo
 	SetAggregatedGPUTimelineInfo(value IDYGPUTimelineInfo)
-	PerRingSampledDerivedCounters() foundation.INSArray
-	SetPerRingSampledDerivedCounters(value foundation.INSArray)
+	CoalescedEncoderInfo() foundation.INSDictionary
+	SetCoalescedEncoderInfo(value foundation.INSDictionary)
+	ConsistentStateAchieved() bool
+	SetConsistentStateAchieved(value bool)
 	CoreCounts() foundation.INSArray
 	SetCoreCounts(value foundation.INSArray)
 	CounterGroups() foundation.INSArray
 	SetCounterGroups(value foundation.INSArray)
+	CreateCounterGroup() objectivec.IObject
 	DerivedEncoderCounterInfo() IDYGPUDerivedEncoderCounterInfo
 	SetDerivedEncoderCounterInfo(value IDYGPUDerivedEncoderCounterInfo)
+	EncodeWithCoder(coder foundation.INSCoder)
+	EnumerateEncoderDerivedData(data VoidHandler)
+	EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler)
+	IsMio() bool
+	MGPUTimelineInfoAtIndex(index uint64) objectivec.IObject
+	MGPUTimelineInfos() foundation.INSArray
+	SetMGPUTimelineInfos(value foundation.INSArray)
+	MetalFXCallDuration(duration uint64) uint64
+	PerRingSampledDerivedCounters() foundation.INSArray
+	SetPerRingSampledDerivedCounters(value foundation.INSArray)
 	ProfiledState() uint32
 	SetProfiledState(value uint32)
-	ConsistentStateAchieved() bool
-	SetConsistentStateAchieved(value bool)
 	RestoreTimestamps() foundation.INSArray
 	SetRestoreTimestamps(value foundation.INSArray)
-	CoalescedEncoderInfo() foundation.INSDictionary
-	SetCoalescedEncoderInfo(value foundation.INSDictionary)
+	TimeBaseDenominator() uint32
+	SetTimeBaseDenominator(value uint32)
+	TimeBaseNumerator() uint32
+	SetTimeBaseNumerator(value uint32)
+	InitWithCoder(coder foundation.INSCoder) DYWorkloadGPUTimelineInfo
+	Version() uint32
+	SetVersion(value uint32)
 }
 
 // Init initializes the instance.
@@ -196,18 +196,20 @@ func NewDYWorkloadGPUTimelineInfoWithCoder(coder objectivec.IObject) DYWorkloadG
 	return DYWorkloadGPUTimelineInfoFromID(rv)
 }
 
-func (d DYWorkloadGPUTimelineInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
-}
 func (d DYWorkloadGPUTimelineInfo) CreateCounterGroup() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createCounterGroup"))
 	return objectivec.Object{ID: rv}
 }
-func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedData(data unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateEncoderDerivedData:"), data)
+func (d DYWorkloadGPUTimelineInfo) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
-func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateEncoderDerivedDataAtIndex:withBlock:"), index, block)
+func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedData(data VoidHandler) {
+	_block0, _ := NewVoidBlock(data)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateEncoderDerivedData:"), _block0)
+}
+func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateEncoderDerivedDataAtIndex:withBlock:"), index, _block1)
 }
 func (d DYWorkloadGPUTimelineInfo) IsMio() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMio"))
@@ -231,34 +233,6 @@ func (_DYWorkloadGPUTimelineInfoClass DYWorkloadGPUTimelineInfoClass) SupportsSe
 	return rv
 }
 
-func (d DYWorkloadGPUTimelineInfo) Version() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("version"))
-	return rv
-}
-func (d DYWorkloadGPUTimelineInfo) SetVersion(value uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setVersion:"), value)
-}
-func (d DYWorkloadGPUTimelineInfo) TimeBaseNumerator() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("timeBaseNumerator"))
-	return rv
-}
-func (d DYWorkloadGPUTimelineInfo) SetTimeBaseNumerator(value uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimeBaseNumerator:"), value)
-}
-func (d DYWorkloadGPUTimelineInfo) TimeBaseDenominator() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("timeBaseDenominator"))
-	return rv
-}
-func (d DYWorkloadGPUTimelineInfo) SetTimeBaseDenominator(value uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimeBaseDenominator:"), value)
-}
-func (d DYWorkloadGPUTimelineInfo) MGPUTimelineInfos() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mGPUTimelineInfos"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (d DYWorkloadGPUTimelineInfo) SetMGPUTimelineInfos(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMGPUTimelineInfos:"), value)
-}
 func (d DYWorkloadGPUTimelineInfo) AggregatedGPUTimelineInfo() IDYGPUTimelineInfo {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("aggregatedGPUTimelineInfo"))
 	return DYGPUTimelineInfoFromID(objc.ID(rv))
@@ -266,12 +240,19 @@ func (d DYWorkloadGPUTimelineInfo) AggregatedGPUTimelineInfo() IDYGPUTimelineInf
 func (d DYWorkloadGPUTimelineInfo) SetAggregatedGPUTimelineInfo(value IDYGPUTimelineInfo) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAggregatedGPUTimelineInfo:"), value)
 }
-func (d DYWorkloadGPUTimelineInfo) PerRingSampledDerivedCounters() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("perRingSampledDerivedCounters"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (d DYWorkloadGPUTimelineInfo) CoalescedEncoderInfo() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("coalescedEncoderInfo"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (d DYWorkloadGPUTimelineInfo) SetPerRingSampledDerivedCounters(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPerRingSampledDerivedCounters:"), value)
+func (d DYWorkloadGPUTimelineInfo) SetCoalescedEncoderInfo(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCoalescedEncoderInfo:"), value)
+}
+func (d DYWorkloadGPUTimelineInfo) ConsistentStateAchieved() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("consistentStateAchieved"))
+	return rv
+}
+func (d DYWorkloadGPUTimelineInfo) SetConsistentStateAchieved(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setConsistentStateAchieved:"), value)
 }
 func (d DYWorkloadGPUTimelineInfo) CoreCounts() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("coreCounts"))
@@ -294,19 +275,26 @@ func (d DYWorkloadGPUTimelineInfo) DerivedEncoderCounterInfo() IDYGPUDerivedEnco
 func (d DYWorkloadGPUTimelineInfo) SetDerivedEncoderCounterInfo(value IDYGPUDerivedEncoderCounterInfo) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDerivedEncoderCounterInfo:"), value)
 }
+func (d DYWorkloadGPUTimelineInfo) MGPUTimelineInfos() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mGPUTimelineInfos"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (d DYWorkloadGPUTimelineInfo) SetMGPUTimelineInfos(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMGPUTimelineInfos:"), value)
+}
+func (d DYWorkloadGPUTimelineInfo) PerRingSampledDerivedCounters() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("perRingSampledDerivedCounters"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (d DYWorkloadGPUTimelineInfo) SetPerRingSampledDerivedCounters(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPerRingSampledDerivedCounters:"), value)
+}
 func (d DYWorkloadGPUTimelineInfo) ProfiledState() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("profiledState"))
 	return rv
 }
 func (d DYWorkloadGPUTimelineInfo) SetProfiledState(value uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProfiledState:"), value)
-}
-func (d DYWorkloadGPUTimelineInfo) ConsistentStateAchieved() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("consistentStateAchieved"))
-	return rv
-}
-func (d DYWorkloadGPUTimelineInfo) SetConsistentStateAchieved(value bool) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setConsistentStateAchieved:"), value)
 }
 func (d DYWorkloadGPUTimelineInfo) RestoreTimestamps() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("restoreTimestamps"))
@@ -315,10 +303,54 @@ func (d DYWorkloadGPUTimelineInfo) RestoreTimestamps() foundation.INSArray {
 func (d DYWorkloadGPUTimelineInfo) SetRestoreTimestamps(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRestoreTimestamps:"), value)
 }
-func (d DYWorkloadGPUTimelineInfo) CoalescedEncoderInfo() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("coalescedEncoderInfo"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
+func (d DYWorkloadGPUTimelineInfo) TimeBaseDenominator() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("timeBaseDenominator"))
+	return rv
 }
-func (d DYWorkloadGPUTimelineInfo) SetCoalescedEncoderInfo(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCoalescedEncoderInfo:"), value)
+func (d DYWorkloadGPUTimelineInfo) SetTimeBaseDenominator(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimeBaseDenominator:"), value)
+}
+func (d DYWorkloadGPUTimelineInfo) TimeBaseNumerator() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("timeBaseNumerator"))
+	return rv
+}
+func (d DYWorkloadGPUTimelineInfo) SetTimeBaseNumerator(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimeBaseNumerator:"), value)
+}
+func (d DYWorkloadGPUTimelineInfo) Version() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("version"))
+	return rv
+}
+func (d DYWorkloadGPUTimelineInfo) SetVersion(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setVersion:"), value)
+}
+
+// EnumerateEncoderDerivedDataSync is a synchronous wrapper around [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedData].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateEncoderDerivedData(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateEncoderDerivedDataAtIndexWithBlockSync is a synchronous wrapper around [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedDataAtIndexWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataAtIndexWithBlockSync(ctx context.Context, index uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateEncoderDerivedDataAtIndexWithBlock(index, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

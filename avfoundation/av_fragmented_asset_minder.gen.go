@@ -112,8 +112,8 @@ type IAVFragmentedAssetMinder interface {
 	// Topic: Configuring the minding interval
 
 	// An interval that specifies when to perform a check for additional fragments.
-	MindingInterval() foundation.TimeInterval
-	SetMindingInterval(value foundation.TimeInterval)
+	MindingInterval() foundation.NSTimeInterval
+	SetMindingInterval(value foundation.NSTimeInterval)
 
 	// Topic: Inspecting a fragment asset
 
@@ -242,11 +242,11 @@ func (_AVFragmentedAssetMinderClass AVFragmentedAssetMinderClass) FragmentedAsse
 // The default interval in `10.0` seconds.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedAssetMinder/mindingInterval
-func (f AVFragmentedAssetMinder) MindingInterval() foundation.TimeInterval {
+func (f AVFragmentedAssetMinder) MindingInterval() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](f.ID, objc.Sel("mindingInterval"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (f AVFragmentedAssetMinder) SetMindingInterval(value foundation.TimeInterval) {
+func (f AVFragmentedAssetMinder) SetMindingInterval(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](f.ID, objc.Sel("setMindingInterval:"), value)
 }
 

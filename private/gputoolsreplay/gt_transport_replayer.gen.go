@@ -47,21 +47,28 @@ func (gc GTTransportReplayerClass) Alloc() GTTransportReplayer {
 
 // # Methods
 //
-//   - [GTTransportReplayer.SetTargetQueue]
-//   - [GTTransportReplayer._invalidate]
-//   - [GTTransportReplayer._dispatchMessage]
-//   - [GTTransportReplayer.Invalidate]
-//   - [GTTransportReplayer.Connect]
-//   - [GTTransportReplayer.Dealloc]
-//   - [GTTransportReplayer._sendMessageError]
 //   - [GTTransportReplayer._activateSource]
 //   - [GTTransportReplayer._cancelSource]
+//   - [GTTransportReplayer._dispatchMessage]
 //   - [GTTransportReplayer._handleReplyTimeoutCount]
+//   - [GTTransportReplayer._invalidate]
 //   - [GTTransportReplayer._nextMessageSerial]
 //   - [GTTransportReplayer._packMessageError]
 //   - [GTTransportReplayer._scheduleInvalidation]
+//   - [GTTransportReplayer._sendMessageError]
+//   - [GTTransportReplayer.Connect]
+//   - [GTTransportReplayer.Connected]
 //   - [GTTransportReplayer.DrainQueue]
+//   - [GTTransportReplayer.Error]
+//   - [GTTransportReplayer.Identifier]
+//   - [GTTransportReplayer.SetIdentifier]
+//   - [GTTransportReplayer.InterposerVersion]
+//   - [GTTransportReplayer.SetInterposerVersion]
+//   - [GTTransportReplayer.Invalid]
+//   - [GTTransportReplayer.Invalidate]
 //   - [GTTransportReplayer.NewSourceWithQueue]
+//   - [GTTransportReplayer.PrioritizeOutgoingMessages]
+//   - [GTTransportReplayer.SetPrioritizeOutgoingMessages]
 //   - [GTTransportReplayer.RelayMessageError]
 //   - [GTTransportReplayer.SendError]
 //   - [GTTransportReplayer.SendErrorReplyQueueTimeoutHandler]
@@ -69,18 +76,10 @@ func (gc GTTransportReplayerClass) Alloc() GTTransportReplayer {
 //   - [GTTransportReplayer.SendInReplyToErrorReplyQueueTimeoutHandler]
 //   - [GTTransportReplayer.SendNewMessageError]
 //   - [GTTransportReplayer.SendNewMessageErrorReplyQueueTimeoutHandler]
-//   - [GTTransportReplayer.Url]
-//   - [GTTransportReplayer.Connected]
-//   - [GTTransportReplayer.Invalid]
-//   - [GTTransportReplayer.Error]
-//   - [GTTransportReplayer.Identifier]
-//   - [GTTransportReplayer.SetIdentifier]
-//   - [GTTransportReplayer.PrioritizeOutgoingMessages]
-//   - [GTTransportReplayer.SetPrioritizeOutgoingMessages]
-//   - [GTTransportReplayer.InterposerVersion]
-//   - [GTTransportReplayer.SetInterposerVersion]
+//   - [GTTransportReplayer.SetTargetQueue]
 //   - [GTTransportReplayer.Synchronous]
 //   - [GTTransportReplayer.SetSynchronous]
+//   - [GTTransportReplayer.Url]
 type GTTransportReplayer struct {
 	objectivec.Object
 }
@@ -100,21 +99,28 @@ var _ IGTTransportReplayer = GTTransportReplayer{}
 //
 // # Methods
 //
-//   - [IGTTransportReplayer.SetTargetQueue]
-//   - [IGTTransportReplayer._invalidate]
-//   - [IGTTransportReplayer._dispatchMessage]
-//   - [IGTTransportReplayer.Invalidate]
-//   - [IGTTransportReplayer.Connect]
-//   - [IGTTransportReplayer.Dealloc]
-//   - [IGTTransportReplayer._sendMessageError]
 //   - [IGTTransportReplayer._activateSource]
 //   - [IGTTransportReplayer._cancelSource]
+//   - [IGTTransportReplayer._dispatchMessage]
 //   - [IGTTransportReplayer._handleReplyTimeoutCount]
+//   - [IGTTransportReplayer._invalidate]
 //   - [IGTTransportReplayer._nextMessageSerial]
 //   - [IGTTransportReplayer._packMessageError]
 //   - [IGTTransportReplayer._scheduleInvalidation]
+//   - [IGTTransportReplayer._sendMessageError]
+//   - [IGTTransportReplayer.Connect]
+//   - [IGTTransportReplayer.Connected]
 //   - [IGTTransportReplayer.DrainQueue]
+//   - [IGTTransportReplayer.Error]
+//   - [IGTTransportReplayer.Identifier]
+//   - [IGTTransportReplayer.SetIdentifier]
+//   - [IGTTransportReplayer.InterposerVersion]
+//   - [IGTTransportReplayer.SetInterposerVersion]
+//   - [IGTTransportReplayer.Invalid]
+//   - [IGTTransportReplayer.Invalidate]
 //   - [IGTTransportReplayer.NewSourceWithQueue]
+//   - [IGTTransportReplayer.PrioritizeOutgoingMessages]
+//   - [IGTTransportReplayer.SetPrioritizeOutgoingMessages]
 //   - [IGTTransportReplayer.RelayMessageError]
 //   - [IGTTransportReplayer.SendError]
 //   - [IGTTransportReplayer.SendErrorReplyQueueTimeoutHandler]
@@ -122,57 +128,48 @@ var _ IGTTransportReplayer = GTTransportReplayer{}
 //   - [IGTTransportReplayer.SendInReplyToErrorReplyQueueTimeoutHandler]
 //   - [IGTTransportReplayer.SendNewMessageError]
 //   - [IGTTransportReplayer.SendNewMessageErrorReplyQueueTimeoutHandler]
-//   - [IGTTransportReplayer.Url]
-//   - [IGTTransportReplayer.Connected]
-//   - [IGTTransportReplayer.Invalid]
-//   - [IGTTransportReplayer.Error]
-//   - [IGTTransportReplayer.Identifier]
-//   - [IGTTransportReplayer.SetIdentifier]
-//   - [IGTTransportReplayer.PrioritizeOutgoingMessages]
-//   - [IGTTransportReplayer.SetPrioritizeOutgoingMessages]
-//   - [IGTTransportReplayer.InterposerVersion]
-//   - [IGTTransportReplayer.SetInterposerVersion]
+//   - [IGTTransportReplayer.SetTargetQueue]
 //   - [IGTTransportReplayer.Synchronous]
 //   - [IGTTransportReplayer.SetSynchronous]
+//   - [IGTTransportReplayer.Url]
 type IGTTransportReplayer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetTargetQueue(queue objectivec.IObject)
-	_invalidate()
-	_dispatchMessage(message objectivec.IObject)
-	Invalidate()
-	Connect() objectivec.IObject
-	Dealloc()
-	_sendMessageError(message objectivec.IObject) (int64, error)
 	_activateSource(source objectivec.IObject) bool
 	_cancelSource(source objectivec.IObject)
+	_dispatchMessage(message objectivec.IObject)
 	_handleReplyTimeoutCount(timeout uint32, count uint32)
+	_invalidate()
 	_nextMessageSerial() uint32
 	_packMessageError(message objectivec.IObject) (bool, error)
 	_scheduleInvalidation(invalidation objectivec.IObject)
-	DrainQueue()
-	NewSourceWithQueue(queue objectivec.IObject) objectivec.IObject
-	RelayMessageError(message objectivec.IObject) (bool, error)
-	SendError(send objectivec.IObject) (bool, error)
-	SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler unsafe.Pointer) bool
-	SendInReplyToError(send objectivec.IObject, to objectivec.IObject) (bool, error)
-	SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler unsafe.Pointer) bool
-	SendNewMessageError(message int) (bool, error)
-	SendNewMessageErrorReplyQueueTimeoutHandler(message int, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler unsafe.Pointer) bool
-	Url() foundation.NSURL
+	_sendMessageError(message objectivec.IObject) (int64, error)
+	Connect() objectivec.IObject
 	Connected() bool
-	Invalid() bool
+	DrainQueue()
 	Error() foundation.NSError
 	Identifier() string
 	SetIdentifier(value string)
-	PrioritizeOutgoingMessages() bool
-	SetPrioritizeOutgoingMessages(value bool)
 	InterposerVersion() uint32
 	SetInterposerVersion(value uint32)
+	Invalid() bool
+	Invalidate()
+	NewSourceWithQueue(queue objectivec.IObject) objectivec.IObject
+	PrioritizeOutgoingMessages() bool
+	SetPrioritizeOutgoingMessages(value bool)
+	RelayMessageError(message objectivec.IObject) (bool, error)
+	SendError(send objectivec.IObject) (bool, error)
+	SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
+	SendInReplyToError(send objectivec.IObject, to objectivec.IObject) (bool, error)
+	SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
+	SendNewMessageError(message int32) (bool, error)
+	SendNewMessageErrorReplyQueueTimeoutHandler(message int32, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
+	SetTargetQueue(queue objectivec.IObject)
 	Synchronous() bool
 	SetSynchronous(value bool)
+	Url() foundation.NSURL
 }
 
 // Init initializes the instance.
@@ -194,64 +191,6 @@ func NewGTTransportReplayer() GTTransportReplayer {
 	return rv
 }
 
-func (g GTTransportReplayer) SetTargetQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTargetQueue:"), queue)
-}
-func (g GTTransportReplayer) _invalidate() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_invalidate"))
-}
-func (g GTTransportReplayer) _dispatchMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dispatchMessage:"), message)
-}
-
-// DispatchMessage is an exported wrapper for the private method _dispatchMessage.
-func (g GTTransportReplayer) DispatchMessage(message objectivec.IObject) error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_dispatchMessage:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_dispatchMessage:"}
-		return err
-	}
-	g._dispatchMessage(message)
-	return nil
-}
-
-// CanDispatchMessage reports whether the receiver responds to the private selector _dispatchMessage:.
-func (g GTTransportReplayer) CanDispatchMessage() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_dispatchMessage:"))
-}
-func (g GTTransportReplayer) Invalidate() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("invalidate"))
-}
-func (g GTTransportReplayer) Connect() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("connect"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTTransportReplayer) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
-func (g GTTransportReplayer) _sendMessageError(message objectivec.IObject) (int64, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[int64](g.ID, objc.Sel("_sendMessage:error:"), message, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return 0, foundation.NSErrorFrom(errorPtr)
-	}
-	return rv, nil
-
-}
-
-// SendMessageError is an exported wrapper for the private method _sendMessageError.
-func (g GTTransportReplayer) SendMessageError(message objectivec.IObject) (int64, error) {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_sendMessage:error:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_sendMessage:error:"}
-		return 0, err
-	}
-	return g._sendMessageError(message)
-}
-
-// CanSendMessageError reports whether the receiver responds to the private selector _sendMessage:error:.
-func (g GTTransportReplayer) CanSendMessageError() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_sendMessage:error:"))
-}
 func (g GTTransportReplayer) _activateSource(source objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_activateSource:"), source)
 	return rv
@@ -288,6 +227,24 @@ func (g GTTransportReplayer) CancelSource(source objectivec.IObject) error {
 func (g GTTransportReplayer) CanCancelSource() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_cancelSource:"))
 }
+func (g GTTransportReplayer) _dispatchMessage(message objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dispatchMessage:"), message)
+}
+
+// DispatchMessage is an exported wrapper for the private method _dispatchMessage.
+func (g GTTransportReplayer) DispatchMessage(message objectivec.IObject) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_dispatchMessage:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_dispatchMessage:"}
+		return err
+	}
+	g._dispatchMessage(message)
+	return nil
+}
+
+// CanDispatchMessage reports whether the receiver responds to the private selector _dispatchMessage:.
+func (g GTTransportReplayer) CanDispatchMessage() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_dispatchMessage:"))
+}
 func (g GTTransportReplayer) _handleReplyTimeoutCount(timeout uint32, count uint32) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_handleReplyTimeout:count:"), timeout, count)
 }
@@ -305,6 +262,9 @@ func (g GTTransportReplayer) HandleReplyTimeoutCount(timeout uint32, count uint3
 // CanHandleReplyTimeoutCount reports whether the receiver responds to the private selector _handleReplyTimeout:count:.
 func (g GTTransportReplayer) CanHandleReplyTimeoutCount() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_handleReplyTimeout:count:"))
+}
+func (g GTTransportReplayer) _invalidate() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_invalidate"))
 }
 func (g GTTransportReplayer) _nextMessageSerial() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("_nextMessageSerial"))
@@ -326,7 +286,7 @@ func (g GTTransportReplayer) CanNextMessageSerial() bool {
 }
 func (g GTTransportReplayer) _packMessageError(message objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("_packMessage:error:"), message, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_packMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -369,8 +329,39 @@ func (g GTTransportReplayer) ScheduleInvalidation(invalidation objectivec.IObjec
 func (g GTTransportReplayer) CanScheduleInvalidation() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_scheduleInvalidation:"))
 }
+func (g GTTransportReplayer) _sendMessageError(message objectivec.IObject) (int64, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("_sendMessage:error:"), message, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	return rv, nil
+
+}
+
+// SendMessageError is an exported wrapper for the private method _sendMessageError.
+func (g GTTransportReplayer) SendMessageError(message objectivec.IObject) (int64, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_sendMessage:error:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_sendMessage:error:"}
+		return 0, err
+	}
+	return g._sendMessageError(message)
+}
+
+// CanSendMessageError reports whether the receiver responds to the private selector _sendMessage:error:.
+func (g GTTransportReplayer) CanSendMessageError() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_sendMessage:error:"))
+}
+func (g GTTransportReplayer) Connect() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("connect"))
+	return objectivec.Object{ID: rv}
+}
 func (g GTTransportReplayer) DrainQueue() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drainQueue"))
+}
+func (g GTTransportReplayer) Invalidate() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("invalidate"))
 }
 func (g GTTransportReplayer) NewSourceWithQueue(queue objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("newSourceWithQueue:"), queue)
@@ -378,7 +369,7 @@ func (g GTTransportReplayer) NewSourceWithQueue(queue objectivec.IObject) object
 }
 func (g GTTransportReplayer) RelayMessageError(message objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("relayMessage:error:"), message, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("relayMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -391,7 +382,7 @@ func (g GTTransportReplayer) RelayMessageError(message objectivec.IObject) (bool
 }
 func (g GTTransportReplayer) SendError(send objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("send:error:"), send, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:error:"), send, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -402,13 +393,14 @@ func (g GTTransportReplayer) SendError(send objectivec.IObject) (bool, error) {
 	return rv, nil
 
 }
-func (g GTTransportReplayer) SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:error:replyQueue:timeout:handler:"), send, objectivec.IObjectSliceToNSArray(error_), queue, timeout, handler)
+func (g GTTransportReplayer) SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
+	_block4, _ := NewVoidBlock(handler)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:error:replyQueue:timeout:handler:"), send, error_, queue, timeout, _block4)
 	return rv
 }
 func (g GTTransportReplayer) SendInReplyToError(send objectivec.IObject, to objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("send:inReplyTo:error:"), send, to, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:inReplyTo:error:"), send, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -419,13 +411,14 @@ func (g GTTransportReplayer) SendInReplyToError(send objectivec.IObject, to obje
 	return rv, nil
 
 }
-func (g GTTransportReplayer) SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:inReplyTo:error:replyQueue:timeout:handler:"), send, to, objectivec.IObjectSliceToNSArray(error_), queue, timeout, handler)
+func (g GTTransportReplayer) SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
+	_block5, _ := NewVoidBlock(handler)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:inReplyTo:error:replyQueue:timeout:handler:"), send, to, error_, queue, timeout, _block5)
 	return rv
 }
-func (g GTTransportReplayer) SendNewMessageError(message int) (bool, error) {
+func (g GTTransportReplayer) SendNewMessageError(message int32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("sendNewMessage:error:"), message, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("sendNewMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -436,21 +429,17 @@ func (g GTTransportReplayer) SendNewMessageError(message int) (bool, error) {
 	return rv, nil
 
 }
-func (g GTTransportReplayer) SendNewMessageErrorReplyQueueTimeoutHandler(message int, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("sendNewMessage:error:replyQueue:timeout:handler:"), message, objectivec.IObjectSliceToNSArray(error_), queue, timeout, handler)
+func (g GTTransportReplayer) SendNewMessageErrorReplyQueueTimeoutHandler(message int32, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
+	_block4, _ := NewVoidBlock(handler)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("sendNewMessage:error:replyQueue:timeout:handler:"), message, error_, queue, timeout, _block4)
 	return rv
+}
+func (g GTTransportReplayer) SetTargetQueue(queue objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTargetQueue:"), queue)
 }
 
-func (g GTTransportReplayer) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("URL"))
-	return foundation.NSURLFromID(objc.ID(rv))
-}
 func (g GTTransportReplayer) Connected() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("connected"))
-	return rv
-}
-func (g GTTransportReplayer) Invalid() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("invalid"))
 	return rv
 }
 func (g GTTransportReplayer) Error() foundation.NSError {
@@ -464,13 +453,6 @@ func (g GTTransportReplayer) Identifier() string {
 func (g GTTransportReplayer) SetIdentifier(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIdentifier:"), objc.String(value))
 }
-func (g GTTransportReplayer) PrioritizeOutgoingMessages() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("prioritizeOutgoingMessages"))
-	return rv
-}
-func (g GTTransportReplayer) SetPrioritizeOutgoingMessages(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPrioritizeOutgoingMessages:"), value)
-}
 func (g GTTransportReplayer) InterposerVersion() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("interposerVersion"))
 	return rv
@@ -478,10 +460,25 @@ func (g GTTransportReplayer) InterposerVersion() uint32 {
 func (g GTTransportReplayer) SetInterposerVersion(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInterposerVersion:"), value)
 }
+func (g GTTransportReplayer) Invalid() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("invalid"))
+	return rv
+}
+func (g GTTransportReplayer) PrioritizeOutgoingMessages() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("prioritizeOutgoingMessages"))
+	return rv
+}
+func (g GTTransportReplayer) SetPrioritizeOutgoingMessages(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPrioritizeOutgoingMessages:"), value)
+}
 func (g GTTransportReplayer) Synchronous() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("synchronous"))
 	return rv
 }
 func (g GTTransportReplayer) SetSynchronous(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSynchronous:"), value)
+}
+func (g GTTransportReplayer) Url() foundation.NSURL {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("url"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }

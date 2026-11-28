@@ -211,8 +211,8 @@ type ILAContext interface {
 	// Topic: Reusing device unlock state
 
 	// The duration for which Touch ID authentication reuse is allowable.
-	TouchIDAuthenticationAllowableReuseDuration() foundation.TimeInterval
-	SetTouchIDAuthenticationAllowableReuseDuration(value foundation.TimeInterval)
+	TouchIDAuthenticationAllowableReuseDuration() foundation.NSTimeInterval
+	SetTouchIDAuthenticationAllowableReuseDuration(value foundation.NSTimeInterval)
 
 	// Topic: Managing credentials
 
@@ -616,11 +616,11 @@ func (c LAContext) SetLocalizedCancelTitle(value string) {
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAContext/touchIDAuthenticationAllowableReuseDuration
 //
 // [LATouchIDAuthenticationMaximumAllowableReuseDuration]: https://developer.apple.com/documentation/LocalAuthentication/LATouchIDAuthenticationMaximumAllowableReuseDuration
-func (c LAContext) TouchIDAuthenticationAllowableReuseDuration() foundation.TimeInterval {
+func (c LAContext) TouchIDAuthenticationAllowableReuseDuration() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("touchIDAuthenticationAllowableReuseDuration"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (c LAContext) SetTouchIDAuthenticationAllowableReuseDuration(value foundation.TimeInterval) {
+func (c LAContext) SetTouchIDAuthenticationAllowableReuseDuration(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTouchIDAuthenticationAllowableReuseDuration:"), value)
 }
 

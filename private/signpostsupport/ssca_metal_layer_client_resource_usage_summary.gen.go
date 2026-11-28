@@ -45,27 +45,27 @@ func (sc SSCAMetalLayerClientResourceUsageSummaryClass) Alloc() SSCAMetalLayerCl
 
 // # Methods
 //
-//   - [SSCAMetalLayerClientResourceUsageSummary.DictionaryRepresentation]
-//   - [SSCAMetalLayerClientResourceUsageSummary.JsonDescription]
-//   - [SSCAMetalLayerClientResourceUsageSummary.InitWithIntervals]
-//   - [SSCAMetalLayerClientResourceUsageSummary.PeakPhysicalFootprintMiB]
-//   - [SSCAMetalLayerClientResourceUsageSummary.AveragePhysicalFootprintMiB]
 //   - [SSCAMetalLayerClientResourceUsageSummary.AverageMemoryLimitHeadroomMiB]
+//   - [SSCAMetalLayerClientResourceUsageSummary.AveragePhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageSummary.DictionaryRepresentation]
+//   - [SSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiB]
+//   - [SSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiBPerSec]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DiskReadsMiB]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DiskReadsMiBPerSec]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DiskWritesMiB]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DiskWritesMiBPerSec]
-//   - [SSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiB]
-//   - [SSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiBPerSec]
 //   - [SSCAMetalLayerClientResourceUsageSummary.InstructionCount]
 //   - [SSCAMetalLayerClientResourceUsageSummary.InstructionCountPerSec]
+//   - [SSCAMetalLayerClientResourceUsageSummary.JsonDescription]
 //   - [SSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCount]
 //   - [SSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCountPerSec]
+//   - [SSCAMetalLayerClientResourceUsageSummary.PeakPhysicalFootprintMiB]
 //   - [SSCAMetalLayerClientResourceUsageSummary.TotalDurationSeconds]
+//   - [SSCAMetalLayerClientResourceUsageSummary.InitWithIntervals]
+//   - [SSCAMetalLayerClientResourceUsageSummary.DebugDescription]
+//   - [SSCAMetalLayerClientResourceUsageSummary.Description]
 //   - [SSCAMetalLayerClientResourceUsageSummary.Hash]
 //   - [SSCAMetalLayerClientResourceUsageSummary.Superclass]
-//   - [SSCAMetalLayerClientResourceUsageSummary.Description]
-//   - [SSCAMetalLayerClientResourceUsageSummary.DebugDescription]
 type SSCAMetalLayerClientResourceUsageSummary struct {
 	objectivec.Object
 }
@@ -82,53 +82,53 @@ var _ ISSCAMetalLayerClientResourceUsageSummary = SSCAMetalLayerClientResourceUs
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerClientResourceUsageSummary.DictionaryRepresentation]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.JsonDescription]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.InitWithIntervals]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.PeakPhysicalFootprintMiB]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.AveragePhysicalFootprintMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.AverageMemoryLimitHeadroomMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.AveragePhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.DictionaryRepresentation]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiBPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DiskReadsMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DiskReadsMiBPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DiskWritesMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DiskWritesMiBPerSec]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiB]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiBPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.InstructionCount]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.InstructionCountPerSec]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.JsonDescription]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCount]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCountPerSec]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.PeakPhysicalFootprintMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.TotalDurationSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.InitWithIntervals]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.DebugDescription]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.Description]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.Hash]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.Superclass]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.Description]
-//   - [ISSCAMetalLayerClientResourceUsageSummary.DebugDescription]
 type ISSCAMetalLayerClientResourceUsageSummary interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DictionaryRepresentation() objectivec.IObject
-	JsonDescription(description uint64) objectivec.IObject
-	InitWithIntervals(intervals objectivec.IObject) SSCAMetalLayerClientResourceUsageSummary
-	PeakPhysicalFootprintMiB() float64
-	AveragePhysicalFootprintMiB() float64
 	AverageMemoryLimitHeadroomMiB() foundation.NSNumber
+	AveragePhysicalFootprintMiB() float64
+	DictionaryRepresentation() objectivec.IObject
+	DiskLogicalWritesMiB() float64
+	DiskLogicalWritesMiBPerSec() float64
 	DiskReadsMiB() float64
 	DiskReadsMiBPerSec() float64
 	DiskWritesMiB() float64
 	DiskWritesMiBPerSec() float64
-	DiskLogicalWritesMiB() float64
-	DiskLogicalWritesMiBPerSec() float64
 	InstructionCount() uint64
 	InstructionCountPerSec() float64
+	JsonDescription(description uint64) objectivec.IObject
 	PCoreInstructionCount() uint64
 	PCoreInstructionCountPerSec() float64
+	PeakPhysicalFootprintMiB() float64
 	TotalDurationSeconds() float64
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithIntervals(intervals objectivec.IObject) SSCAMetalLayerClientResourceUsageSummary
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -169,17 +169,29 @@ func (s SSCAMetalLayerClientResourceUsageSummary) InitWithIntervals(intervals ob
 	return rv
 }
 
-func (s SSCAMetalLayerClientResourceUsageSummary) PeakPhysicalFootprintMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("peakPhysicalFootprintMiB"))
-	return rv
+func (s SSCAMetalLayerClientResourceUsageSummary) AverageMemoryLimitHeadroomMiB() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("averageMemoryLimitHeadroomMiB"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerClientResourceUsageSummary) AveragePhysicalFootprintMiB() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averagePhysicalFootprintMiB"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageSummary) AverageMemoryLimitHeadroomMiB() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("averageMemoryLimitHeadroomMiB"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+func (s SSCAMetalLayerClientResourceUsageSummary) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) DiskLogicalWritesMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiB"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) DiskLogicalWritesMiBPerSec() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiBPerSec"))
+	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageSummary) DiskReadsMiB() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskReadsMiB"))
@@ -197,12 +209,8 @@ func (s SSCAMetalLayerClientResourceUsageSummary) DiskWritesMiBPerSec() float64 
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskWritesMiBPerSec"))
 	return rv
 }
-func (s SSCAMetalLayerClientResourceUsageSummary) DiskLogicalWritesMiB() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiB"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageSummary) DiskLogicalWritesMiBPerSec() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("diskLogicalWritesMiBPerSec"))
+func (s SSCAMetalLayerClientResourceUsageSummary) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
 func (s SSCAMetalLayerClientResourceUsageSummary) InstructionCount() uint64 {
@@ -221,23 +229,15 @@ func (s SSCAMetalLayerClientResourceUsageSummary) PCoreInstructionCountPerSec() 
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("pCoreInstructionCountPerSec"))
 	return rv
 }
+func (s SSCAMetalLayerClientResourceUsageSummary) PeakPhysicalFootprintMiB() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("peakPhysicalFootprintMiB"))
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
 func (s SSCAMetalLayerClientResourceUsageSummary) TotalDurationSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationSeconds"))
 	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageSummary) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
-}
-func (s SSCAMetalLayerClientResourceUsageSummary) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSCAMetalLayerClientResourceUsageSummary) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSCAMetalLayerClientResourceUsageSummary) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

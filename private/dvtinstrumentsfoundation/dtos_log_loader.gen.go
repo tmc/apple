@@ -359,6 +359,6 @@ func (d DTOSLogLoader) SetDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDelegate:"), value)
 }
 func (d DTOSLogLoader) FailureReason() foundation.NSError {
-	rv := objc.SendIfResponds[foundation.NSError](d.ID, objc.Sel("failureReason"))
-	return foundation.NSError(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("failureReason"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }

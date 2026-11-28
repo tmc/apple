@@ -116,15 +116,15 @@ func (d DTFileTransferRecord) CloseFileTransfer() {
 }
 
 func (d DTFileTransferRecord) DestinationDirectoryURLToRemoveOnDealloc() foundation.NSURL {
-	rv := objc.SendIfResponds[foundation.NSURL](d.ID, objc.Sel("destinationDirectoryURLToRemoveOnDealloc"))
-	return foundation.NSURL(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("destinationDirectoryURLToRemoveOnDealloc"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d DTFileTransferRecord) SetDestinationDirectoryURLToRemoveOnDealloc(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDestinationDirectoryURLToRemoveOnDealloc:"), value)
 }
 func (d DTFileTransferRecord) DestinationURL() foundation.NSURL {
-	rv := objc.SendIfResponds[foundation.NSURL](d.ID, objc.Sel("destinationURL"))
-	return foundation.NSURL(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("destinationURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d DTFileTransferRecord) SetDestinationURL(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDestinationURL:"), value)

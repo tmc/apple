@@ -45,15 +45,15 @@ func (gc GTPMControllerClass) Alloc() GTPMController {
 
 // # Methods
 //
-//   - [GTPMController.TearDown]
 //   - [GTPMController._initGTPM]
 //   - [GTPMController.ClearStateOccupancy]
-//   - [GTPMController.GetStateOccupancy]
-//   - [GTPMController.SetPerfState]
-//   - [GTPMController.InitWithGPUFamily]
 //   - [GTPMController.ConnectionToService]
 //   - [GTPMController.SetConnectionToService]
+//   - [GTPMController.GetStateOccupancy]
 //   - [GTPMController.ServiceLaunched]
+//   - [GTPMController.SetPerfState]
+//   - [GTPMController.TearDown]
+//   - [GTPMController.InitWithGPUFamily]
 type GTPMController struct {
 	objectivec.Object
 }
@@ -70,29 +70,29 @@ var _ IGTPMController = GTPMController{}
 //
 // # Methods
 //
-//   - [IGTPMController.TearDown]
 //   - [IGTPMController._initGTPM]
 //   - [IGTPMController.ClearStateOccupancy]
-//   - [IGTPMController.GetStateOccupancy]
-//   - [IGTPMController.SetPerfState]
-//   - [IGTPMController.InitWithGPUFamily]
 //   - [IGTPMController.ConnectionToService]
 //   - [IGTPMController.SetConnectionToService]
+//   - [IGTPMController.GetStateOccupancy]
 //   - [IGTPMController.ServiceLaunched]
+//   - [IGTPMController.SetPerfState]
+//   - [IGTPMController.TearDown]
+//   - [IGTPMController.InitWithGPUFamily]
 type IGTPMController interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	TearDown()
 	_initGTPM()
 	ClearStateOccupancy()
-	GetStateOccupancy() float64
-	SetPerfState(state objectivec.IObject)
-	InitWithGPUFamily(gpufamily objectivec.IObject) GTPMController
 	ConnectionToService() foundation.NSXPCConnection
 	SetConnectionToService(value foundation.NSXPCConnection)
+	GetStateOccupancy() float64
 	ServiceLaunched() bool
+	SetPerfState(state objectivec.IObject)
+	TearDown()
+	InitWithGPUFamily(gPUFamily objectivec.IObject) GTPMController
 }
 
 // Init initializes the instance.
@@ -114,15 +114,12 @@ func NewGTPMController() GTPMController {
 	return rv
 }
 
-func NewGTPMControllerWithGPUFamily(gpufamily objectivec.IObject) GTPMController {
+func NewGTPMControllerWithGPUFamily(gPUFamily objectivec.IObject) GTPMController {
 	instance := getGTPMControllerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGPUFamily:"), gpufamily)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGPUFamily:"), gPUFamily)
 	return GTPMControllerFromID(rv)
 }
 
-func (g GTPMController) TearDown() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("tearDown"))
-}
 func (g GTPMController) _initGTPM() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_initGTPM"))
 }
@@ -151,8 +148,11 @@ func (g GTPMController) GetStateOccupancy() float64 {
 func (g GTPMController) SetPerfState(state objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setPerfState:"), state)
 }
-func (g GTPMController) InitWithGPUFamily(gpufamily objectivec.IObject) GTPMController {
-	rv := objc.SendIfResponds[GTPMController](g.ID, objc.Sel("initWithGPUFamily:"), gpufamily)
+func (g GTPMController) TearDown() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("tearDown"))
+}
+func (g GTPMController) InitWithGPUFamily(gPUFamily objectivec.IObject) GTPMController {
+	rv := objc.SendIfResponds[GTPMController](g.ID, objc.Sel("initWithGPUFamily:"), gPUFamily)
 	return rv
 }
 

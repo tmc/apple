@@ -243,8 +243,8 @@ func (a NEAppProxyFlow) IsBound() bool {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyFlow/networkInterface
 func (a NEAppProxyFlow) NetworkInterface() network.NWInterface {
-	rv := objc.Send[network.NWInterface](a.ID, objc.Sel("networkInterface"))
-	return network.NWInterface(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("networkInterface"))
+	return network.NWInterfaceFromID(objc.ID(rv))
 }
 func (a NEAppProxyFlow) SetNetworkInterface(value network.NWInterface) {
 	objc.Send[struct{}](a.ID, objc.Sel("setNetworkInterface:"), value)

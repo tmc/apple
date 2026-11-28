@@ -8,7 +8,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	coremlpriv "github.com/tmc/apple/private/coreml"
 )
 
 // The class instance for the [DTOSLogLoaderConfiguration] class.
@@ -112,12 +111,12 @@ type IDTOSLogLoaderConfiguration interface {
 	LoaderExclusions() uint64
 	LogSubsystemCategoryPairsToEnable() foundation.INSDictionary
 	MachContinuousStart() uint64
-	MachTimebase() coremlpriv.MachTimebaseInfo
+	MachTimebase() MachTimebaseInfo
 	Mode() uint64
 	SignpostConfig() uint64
 	SignpostSubsystemCategoryPairsToEnable() foundation.INSDictionary
 	TrackPidToExecNameMapping() bool
-	InitWithFilterPredicateSignpostConfigLoaderExclusionsColumnInclusionsModeEnableBacktraceReplacementMachTimebaseMachContinuousStartImportedFileURLImportForcedStartDateImportForcedEndDateTrackPidToExecNameMappingDynamicTracingEnabledSubsystemsLogSubsystemCategoryPairsToEnableSignpostSubsystemCategoryPairsToEnable(predicate objectivec.IObject, config uint64, exclusions uint64, inclusions uint64, mode uint64, replacement bool, timebase coremlpriv.MachTimebaseInfo, start uint64, url foundation.NSURL, date objectivec.IObject, date2 objectivec.IObject, mapping bool, subsystems objectivec.IObject, enable objectivec.IObject, enable2 objectivec.IObject) DTOSLogLoaderConfiguration
+	InitWithFilterPredicateSignpostConfigLoaderExclusionsColumnInclusionsModeEnableBacktraceReplacementMachTimebaseMachContinuousStartImportedFileURLImportForcedStartDateImportForcedEndDateTrackPidToExecNameMappingDynamicTracingEnabledSubsystemsLogSubsystemCategoryPairsToEnableSignpostSubsystemCategoryPairsToEnable(predicate objectivec.IObject, config uint64, exclusions uint64, inclusions uint64, mode uint64, replacement bool, timebase MachTimebaseInfo, start uint64, url foundation.NSURL, date objectivec.IObject, date2 objectivec.IObject, mapping bool, subsystems objectivec.IObject, enable objectivec.IObject, enable2 objectivec.IObject) DTOSLogLoaderConfiguration
 }
 
 // Init initializes the instance.
@@ -139,13 +138,13 @@ func NewDTOSLogLoaderConfiguration() DTOSLogLoaderConfiguration {
 	return rv
 }
 
-func NewDTOSLogLoaderConfigurationWithFilterPredicateSignpostConfigLoaderExclusionsColumnInclusionsModeEnableBacktraceReplacementMachTimebaseMachContinuousStartImportedFileURLImportForcedStartDateImportForcedEndDateTrackPidToExecNameMappingDynamicTracingEnabledSubsystemsLogSubsystemCategoryPairsToEnableSignpostSubsystemCategoryPairsToEnable(predicate objectivec.IObject, config uint64, exclusions uint64, inclusions uint64, mode uint64, replacement bool, timebase coremlpriv.MachTimebaseInfo, start uint64, url foundation.NSURL, date objectivec.IObject, date2 objectivec.IObject, mapping bool, subsystems objectivec.IObject, enable objectivec.IObject, enable2 objectivec.IObject) DTOSLogLoaderConfiguration {
+func NewDTOSLogLoaderConfigurationWithFilterPredicateSignpostConfigLoaderExclusionsColumnInclusionsModeEnableBacktraceReplacementMachTimebaseMachContinuousStartImportedFileURLImportForcedStartDateImportForcedEndDateTrackPidToExecNameMappingDynamicTracingEnabledSubsystemsLogSubsystemCategoryPairsToEnableSignpostSubsystemCategoryPairsToEnable(predicate objectivec.IObject, config uint64, exclusions uint64, inclusions uint64, mode uint64, replacement bool, timebase MachTimebaseInfo, start uint64, url foundation.NSURL, date objectivec.IObject, date2 objectivec.IObject, mapping bool, subsystems objectivec.IObject, enable objectivec.IObject, enable2 objectivec.IObject) DTOSLogLoaderConfiguration {
 	instance := getDTOSLogLoaderConfigurationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilterPredicate:signpostConfig:loaderExclusions:columnInclusions:mode:enableBacktraceReplacement:machTimebase:machContinuousStart:importedFileURL:importForcedStartDate:importForcedEndDate:trackPidToExecNameMapping:dynamicTracingEnabledSubsystems:logSubsystemCategoryPairsToEnable:signpostSubsystemCategoryPairsToEnable:"), predicate, config, exclusions, inclusions, mode, replacement, timebase, start, url, date, date2, mapping, subsystems, enable, enable2)
 	return DTOSLogLoaderConfigurationFromID(rv)
 }
 
-func (d DTOSLogLoaderConfiguration) InitWithFilterPredicateSignpostConfigLoaderExclusionsColumnInclusionsModeEnableBacktraceReplacementMachTimebaseMachContinuousStartImportedFileURLImportForcedStartDateImportForcedEndDateTrackPidToExecNameMappingDynamicTracingEnabledSubsystemsLogSubsystemCategoryPairsToEnableSignpostSubsystemCategoryPairsToEnable(predicate objectivec.IObject, config uint64, exclusions uint64, inclusions uint64, mode uint64, replacement bool, timebase coremlpriv.MachTimebaseInfo, start uint64, url foundation.NSURL, date objectivec.IObject, date2 objectivec.IObject, mapping bool, subsystems objectivec.IObject, enable objectivec.IObject, enable2 objectivec.IObject) DTOSLogLoaderConfiguration {
+func (d DTOSLogLoaderConfiguration) InitWithFilterPredicateSignpostConfigLoaderExclusionsColumnInclusionsModeEnableBacktraceReplacementMachTimebaseMachContinuousStartImportedFileURLImportForcedStartDateImportForcedEndDateTrackPidToExecNameMappingDynamicTracingEnabledSubsystemsLogSubsystemCategoryPairsToEnableSignpostSubsystemCategoryPairsToEnable(predicate objectivec.IObject, config uint64, exclusions uint64, inclusions uint64, mode uint64, replacement bool, timebase MachTimebaseInfo, start uint64, url foundation.NSURL, date objectivec.IObject, date2 objectivec.IObject, mapping bool, subsystems objectivec.IObject, enable objectivec.IObject, enable2 objectivec.IObject) DTOSLogLoaderConfiguration {
 	rv := objc.SendIfResponds[DTOSLogLoaderConfiguration](d.ID, objc.Sel("initWithFilterPredicate:signpostConfig:loaderExclusions:columnInclusions:mode:enableBacktraceReplacement:machTimebase:machContinuousStart:importedFileURL:importForcedStartDate:importForcedEndDate:trackPidToExecNameMapping:dynamicTracingEnabledSubsystems:logSubsystemCategoryPairsToEnable:signpostSubsystemCategoryPairsToEnable:"), predicate, config, exclusions, inclusions, mode, replacement, timebase, start, url, date, date2, mapping, subsystems, enable, enable2)
 	return rv
 }
@@ -163,23 +162,23 @@ func (d DTOSLogLoaderConfiguration) EnableBacktraceReplacement() bool {
 	return rv
 }
 func (d DTOSLogLoaderConfiguration) FilterPredicate() foundation.NSPredicate {
-	rv := objc.SendIfResponds[foundation.NSPredicate](d.ID, objc.Sel("filterPredicate"))
-	return foundation.NSPredicate(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("filterPredicate"))
+	return foundation.NSPredicateFromID(objc.ID(rv))
 }
 func (d DTOSLogLoaderConfiguration) SetFilterPredicate(value foundation.NSPredicate) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFilterPredicate:"), value)
 }
 func (d DTOSLogLoaderConfiguration) ImportForcedEndDate() foundation.NSDate {
-	rv := objc.SendIfResponds[foundation.NSDate](d.ID, objc.Sel("importForcedEndDate"))
-	return foundation.NSDate(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("importForcedEndDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d DTOSLogLoaderConfiguration) ImportForcedStartDate() foundation.NSDate {
-	rv := objc.SendIfResponds[foundation.NSDate](d.ID, objc.Sel("importForcedStartDate"))
-	return foundation.NSDate(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("importForcedStartDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (d DTOSLogLoaderConfiguration) ImportedFileURL() foundation.NSURL {
-	rv := objc.SendIfResponds[foundation.NSURL](d.ID, objc.Sel("importedFileURL"))
-	return foundation.NSURL(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("importedFileURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d DTOSLogLoaderConfiguration) LoaderExclusions() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("loaderExclusions"))
@@ -193,9 +192,9 @@ func (d DTOSLogLoaderConfiguration) MachContinuousStart() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("machContinuousStart"))
 	return rv
 }
-func (d DTOSLogLoaderConfiguration) MachTimebase() coremlpriv.MachTimebaseInfo {
-	rv := objc.SendIfResponds[coremlpriv.MachTimebaseInfo](d.ID, objc.Sel("machTimebase"))
-	return coremlpriv.MachTimebaseInfo(rv)
+func (d DTOSLogLoaderConfiguration) MachTimebase() MachTimebaseInfo {
+	rv := objc.SendIfResponds[MachTimebaseInfo](d.ID, objc.Sel("machTimebase"))
+	return MachTimebaseInfo(rv)
 }
 func (d DTOSLogLoaderConfiguration) Mode() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("mode"))

@@ -94,8 +94,8 @@ type IMLFeatureValue interface {
 	// Topic: Methods
 
 	DebugQuickLookObject() objectivec.IObject
-	GetFeatureSize(size []objectivec.IObject) objectivec.IObject
-	GetFeatureSizeNdArrayMode(size []objectivec.IObject, mode bool) objectivec.IObject
+	GetFeatureSize(size *objc.ID) objectivec.IObject
+	GetFeatureSizeNdArrayMode(size *objc.ID, mode bool) objectivec.IObject
 	InternalStateValue() objectivec.IObject
 	ObjectValue() objectivec.Object
 	SetObjectValue(value objectivec.Object)
@@ -142,12 +142,12 @@ func (m MLFeatureValue) DebugQuickLookObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugQuickLookObject"))
 	return objectivec.Object{ID: rv}
 }
-func (m MLFeatureValue) GetFeatureSize(size []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:"), objectivec.IObjectSliceToNSArray(size))
+func (m MLFeatureValue) GetFeatureSize(size *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:"), unsafe.Pointer(size))
 	return objectivec.Object{ID: rv}
 }
-func (m MLFeatureValue) GetFeatureSizeNdArrayMode(size []objectivec.IObject, mode bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:ndArrayMode:"), objectivec.IObjectSliceToNSArray(size), mode)
+func (m MLFeatureValue) GetFeatureSizeNdArrayMode(size *objc.ID, mode bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getFeatureSize:ndArrayMode:"), unsafe.Pointer(size), mode)
 	return objectivec.Object{ID: rv}
 }
 func (m MLFeatureValue) InternalStateValue() objectivec.IObject {

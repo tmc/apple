@@ -45,28 +45,28 @@ func (gc GTDiagnosticsIssueClass) Alloc() GTDiagnosticsIssue {
 
 // # Methods
 //
-//   - [GTDiagnosticsIssue.EncodeWithCoder]
-//   - [GTDiagnosticsIssue.InitWithCoder]
 //   - [GTDiagnosticsIssue.Callstack]
 //   - [GTDiagnosticsIssue.SetCallstack]
 //   - [GTDiagnosticsIssue.CpuCallstackData]
 //   - [GTDiagnosticsIssue.SetCpuCallstackData]
 //   - [GTDiagnosticsIssue.CpuCallstackFramesNum]
 //   - [GTDiagnosticsIssue.SetCpuCallstackFramesNum]
-//   - [GTDiagnosticsIssue.LibraryOnlineSource]
-//   - [GTDiagnosticsIssue.SetLibraryOnlineSource]
-//   - [GTDiagnosticsIssue.LibraryOfflineSource]
-//   - [GTDiagnosticsIssue.SetLibraryOfflineSource]
-//   - [GTDiagnosticsIssue.LibraryHash]
-//   - [GTDiagnosticsIssue.SetLibraryHash]
+//   - [GTDiagnosticsIssue.EncodeWithCoder]
 //   - [GTDiagnosticsIssue.IsDefaultLibrary]
 //   - [GTDiagnosticsIssue.SetIsDefaultLibrary]
-//   - [GTDiagnosticsIssue.MetalFunctionName]
-//   - [GTDiagnosticsIssue.SetMetalFunctionName]
+//   - [GTDiagnosticsIssue.LibraryHash]
+//   - [GTDiagnosticsIssue.SetLibraryHash]
+//   - [GTDiagnosticsIssue.LibraryOfflineSource]
+//   - [GTDiagnosticsIssue.SetLibraryOfflineSource]
+//   - [GTDiagnosticsIssue.LibraryOnlineSource]
+//   - [GTDiagnosticsIssue.SetLibraryOnlineSource]
 //   - [GTDiagnosticsIssue.MetalFunctionFile]
 //   - [GTDiagnosticsIssue.SetMetalFunctionFile]
+//   - [GTDiagnosticsIssue.MetalFunctionName]
+//   - [GTDiagnosticsIssue.SetMetalFunctionName]
 //   - [GTDiagnosticsIssue.MetalLogMessage]
 //   - [GTDiagnosticsIssue.SetMetalLogMessage]
+//   - [GTDiagnosticsIssue.InitWithCoder]
 type GTDiagnosticsIssue struct {
 	objectivec.Object
 }
@@ -83,55 +83,55 @@ var _ IGTDiagnosticsIssue = GTDiagnosticsIssue{}
 //
 // # Methods
 //
-//   - [IGTDiagnosticsIssue.EncodeWithCoder]
-//   - [IGTDiagnosticsIssue.InitWithCoder]
 //   - [IGTDiagnosticsIssue.Callstack]
 //   - [IGTDiagnosticsIssue.SetCallstack]
 //   - [IGTDiagnosticsIssue.CpuCallstackData]
 //   - [IGTDiagnosticsIssue.SetCpuCallstackData]
 //   - [IGTDiagnosticsIssue.CpuCallstackFramesNum]
 //   - [IGTDiagnosticsIssue.SetCpuCallstackFramesNum]
-//   - [IGTDiagnosticsIssue.LibraryOnlineSource]
-//   - [IGTDiagnosticsIssue.SetLibraryOnlineSource]
-//   - [IGTDiagnosticsIssue.LibraryOfflineSource]
-//   - [IGTDiagnosticsIssue.SetLibraryOfflineSource]
-//   - [IGTDiagnosticsIssue.LibraryHash]
-//   - [IGTDiagnosticsIssue.SetLibraryHash]
+//   - [IGTDiagnosticsIssue.EncodeWithCoder]
 //   - [IGTDiagnosticsIssue.IsDefaultLibrary]
 //   - [IGTDiagnosticsIssue.SetIsDefaultLibrary]
-//   - [IGTDiagnosticsIssue.MetalFunctionName]
-//   - [IGTDiagnosticsIssue.SetMetalFunctionName]
+//   - [IGTDiagnosticsIssue.LibraryHash]
+//   - [IGTDiagnosticsIssue.SetLibraryHash]
+//   - [IGTDiagnosticsIssue.LibraryOfflineSource]
+//   - [IGTDiagnosticsIssue.SetLibraryOfflineSource]
+//   - [IGTDiagnosticsIssue.LibraryOnlineSource]
+//   - [IGTDiagnosticsIssue.SetLibraryOnlineSource]
 //   - [IGTDiagnosticsIssue.MetalFunctionFile]
 //   - [IGTDiagnosticsIssue.SetMetalFunctionFile]
+//   - [IGTDiagnosticsIssue.MetalFunctionName]
+//   - [IGTDiagnosticsIssue.SetMetalFunctionName]
 //   - [IGTDiagnosticsIssue.MetalLogMessage]
 //   - [IGTDiagnosticsIssue.SetMetalLogMessage]
+//   - [IGTDiagnosticsIssue.InitWithCoder]
 type IGTDiagnosticsIssue interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTDiagnosticsIssue
 	Callstack() foundation.INSArray
 	SetCallstack(value foundation.INSArray)
 	CpuCallstackData() foundation.NSData
 	SetCpuCallstackData(value foundation.NSData)
 	CpuCallstackFramesNum() uint32
 	SetCpuCallstackFramesNum(value uint32)
-	LibraryOnlineSource() string
-	SetLibraryOnlineSource(value string)
-	LibraryOfflineSource() foundation.NSData
-	SetLibraryOfflineSource(value foundation.NSData)
-	LibraryHash() string
-	SetLibraryHash(value string)
+	EncodeWithCoder(coder foundation.INSCoder)
 	IsDefaultLibrary() bool
 	SetIsDefaultLibrary(value bool)
-	MetalFunctionName() string
-	SetMetalFunctionName(value string)
+	LibraryHash() string
+	SetLibraryHash(value string)
+	LibraryOfflineSource() foundation.NSData
+	SetLibraryOfflineSource(value foundation.NSData)
+	LibraryOnlineSource() string
+	SetLibraryOnlineSource(value string)
 	MetalFunctionFile() foundation.NSURL
 	SetMetalFunctionFile(value foundation.NSURL)
+	MetalFunctionName() string
+	SetMetalFunctionName(value string)
 	MetalLogMessage() string
 	SetMetalLogMessage(value string)
+	InitWithCoder(coder foundation.INSCoder) GTDiagnosticsIssue
 }
 
 // Init initializes the instance.
@@ -193,19 +193,12 @@ func (g GTDiagnosticsIssue) CpuCallstackFramesNum() uint32 {
 func (g GTDiagnosticsIssue) SetCpuCallstackFramesNum(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCpuCallstackFramesNum:"), value)
 }
-func (g GTDiagnosticsIssue) LibraryOnlineSource() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraryOnlineSource"))
-	return foundation.NSStringFromID(rv).String()
+func (g GTDiagnosticsIssue) IsDefaultLibrary() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isDefaultLibrary"))
+	return rv
 }
-func (g GTDiagnosticsIssue) SetLibraryOnlineSource(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLibraryOnlineSource:"), objc.String(value))
-}
-func (g GTDiagnosticsIssue) LibraryOfflineSource() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraryOfflineSource"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (g GTDiagnosticsIssue) SetLibraryOfflineSource(value foundation.NSData) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLibraryOfflineSource:"), value)
+func (g GTDiagnosticsIssue) SetIsDefaultLibrary(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIsDefaultLibrary:"), value)
 }
 func (g GTDiagnosticsIssue) LibraryHash() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraryHash"))
@@ -214,19 +207,19 @@ func (g GTDiagnosticsIssue) LibraryHash() string {
 func (g GTDiagnosticsIssue) SetLibraryHash(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLibraryHash:"), objc.String(value))
 }
-func (g GTDiagnosticsIssue) IsDefaultLibrary() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isDefaultLibrary"))
-	return rv
+func (g GTDiagnosticsIssue) LibraryOfflineSource() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraryOfflineSource"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
-func (g GTDiagnosticsIssue) SetIsDefaultLibrary(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIsDefaultLibrary:"), value)
+func (g GTDiagnosticsIssue) SetLibraryOfflineSource(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLibraryOfflineSource:"), value)
 }
-func (g GTDiagnosticsIssue) MetalFunctionName() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalFunctionName"))
+func (g GTDiagnosticsIssue) LibraryOnlineSource() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("libraryOnlineSource"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (g GTDiagnosticsIssue) SetMetalFunctionName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalFunctionName:"), objc.String(value))
+func (g GTDiagnosticsIssue) SetLibraryOnlineSource(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLibraryOnlineSource:"), objc.String(value))
 }
 func (g GTDiagnosticsIssue) MetalFunctionFile() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalFunctionFile"))
@@ -234,6 +227,13 @@ func (g GTDiagnosticsIssue) MetalFunctionFile() foundation.NSURL {
 }
 func (g GTDiagnosticsIssue) SetMetalFunctionFile(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalFunctionFile:"), value)
+}
+func (g GTDiagnosticsIssue) MetalFunctionName() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalFunctionName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTDiagnosticsIssue) SetMetalFunctionName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalFunctionName:"), objc.String(value))
 }
 func (g GTDiagnosticsIssue) MetalLogMessage() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalLogMessage"))

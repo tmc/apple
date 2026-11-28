@@ -3,6 +3,7 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,28 +47,27 @@ func (vc VMUObjectGraphClass) Alloc() VMUObjectGraph {
 
 // # Methods
 //
-//   - [VMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
-//   - [VMUObjectGraph.NodeDetails]
-//   - [VMUObjectGraph.EnumerateObjectsWithBlock]
-//   - [VMUObjectGraph.EnumerateMarkedObjectsWithBlock]
-//   - [VMUObjectGraph.EnumerateReferencesWithBlock]
-//   - [VMUObjectGraph.NodeForAddress]
-//   - [VMUObjectGraph.IsGroupNode]
 //   - [VMUObjectGraph._commonHighAddressBit]
 //   - [VMUObjectGraph._compareWithGraphAndMarkOnMatch]
 //   - [VMUObjectGraph._modifyDerivativeGraphCount]
-//   - [VMUObjectGraph._rawReferenceInfoWithName]
 //   - [VMUObjectGraph._refineTypesWithOverlay]
 //   - [VMUObjectGraph.AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset]
 //   - [VMUObjectGraph.CreateMapForIntersectGraph]
 //   - [VMUObjectGraph.CreateMapForMinusGraph]
+//   - [VMUObjectGraph.EnumerateMarkedObjectsWithBlock]
 //   - [VMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock]
 //   - [VMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock]
+//   - [VMUObjectGraph.EnumerateObjectsWithBlock]
 //   - [VMUObjectGraph.EnumerateReferencesOfNodeWithBlock]
+//   - [VMUObjectGraph.EnumerateReferencesWithBlock]
+//   - [VMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
+//   - [VMUObjectGraph.IndexedClassInfos]
+//   - [VMUObjectGraph.SetIndexedClassInfos]
 //   - [VMUObjectGraph.InternalizeNodes]
+//   - [VMUObjectGraph.IsGroupNode]
 //   - [VMUObjectGraph.IsRootNode]
+//   - [VMUObjectGraph.NodeForAddress]
 //   - [VMUObjectGraph.NodeReferencedFromSourceNodeByIvarWithName]
-//   - [VMUObjectGraph.ReferenceInfoWithName]
 //   - [VMUObjectGraph.ScanTypeOfReferenceWithName]
 //   - [VMUObjectGraph.SetClassInfoIndexForNode]
 //   - [VMUObjectGraph.StronglyConnectedComponentSearchWithRecorder]
@@ -75,8 +75,6 @@ func (vc VMUObjectGraphClass) Alloc() VMUObjectGraph {
 //   - [VMUObjectGraph.SubgraphWithUniquePathsFromNodeToNodes]
 //   - [VMUObjectGraph.InitWithNodeCountNodeProvider]
 //   - [VMUObjectGraph.InitWithNodesNoCopyNodeCount]
-//   - [VMUObjectGraph.IndexedClassInfos]
-//   - [VMUObjectGraph.SetIndexedClassInfos]
 type VMUObjectGraph struct {
 	VMUDirectedGraph
 }
@@ -93,28 +91,27 @@ var _ IVMUObjectGraph = VMUObjectGraph{}
 //
 // # Methods
 //
-//   - [IVMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
-//   - [IVMUObjectGraph.NodeDetails]
-//   - [IVMUObjectGraph.EnumerateObjectsWithBlock]
-//   - [IVMUObjectGraph.EnumerateMarkedObjectsWithBlock]
-//   - [IVMUObjectGraph.EnumerateReferencesWithBlock]
-//   - [IVMUObjectGraph.NodeForAddress]
-//   - [IVMUObjectGraph.IsGroupNode]
 //   - [IVMUObjectGraph._commonHighAddressBit]
 //   - [IVMUObjectGraph._compareWithGraphAndMarkOnMatch]
 //   - [IVMUObjectGraph._modifyDerivativeGraphCount]
-//   - [IVMUObjectGraph._rawReferenceInfoWithName]
 //   - [IVMUObjectGraph._refineTypesWithOverlay]
 //   - [IVMUObjectGraph.AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset]
 //   - [IVMUObjectGraph.CreateMapForIntersectGraph]
 //   - [IVMUObjectGraph.CreateMapForMinusGraph]
+//   - [IVMUObjectGraph.EnumerateMarkedObjectsWithBlock]
 //   - [IVMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock]
 //   - [IVMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock]
+//   - [IVMUObjectGraph.EnumerateObjectsWithBlock]
 //   - [IVMUObjectGraph.EnumerateReferencesOfNodeWithBlock]
+//   - [IVMUObjectGraph.EnumerateReferencesWithBlock]
+//   - [IVMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
+//   - [IVMUObjectGraph.IndexedClassInfos]
+//   - [IVMUObjectGraph.SetIndexedClassInfos]
 //   - [IVMUObjectGraph.InternalizeNodes]
+//   - [IVMUObjectGraph.IsGroupNode]
 //   - [IVMUObjectGraph.IsRootNode]
+//   - [IVMUObjectGraph.NodeForAddress]
 //   - [IVMUObjectGraph.NodeReferencedFromSourceNodeByIvarWithName]
-//   - [IVMUObjectGraph.ReferenceInfoWithName]
 //   - [IVMUObjectGraph.ScanTypeOfReferenceWithName]
 //   - [IVMUObjectGraph.SetClassInfoIndexForNode]
 //   - [IVMUObjectGraph.StronglyConnectedComponentSearchWithRecorder]
@@ -122,44 +119,39 @@ var _ IVMUObjectGraph = VMUObjectGraph{}
 //   - [IVMUObjectGraph.SubgraphWithUniquePathsFromNodeToNodes]
 //   - [IVMUObjectGraph.InitWithNodeCountNodeProvider]
 //   - [IVMUObjectGraph.InitWithNodesNoCopyNodeCount]
-//   - [IVMUObjectGraph.IndexedClassInfos]
-//   - [IVMUObjectGraph.SetIndexedClassInfos]
 type IVMUObjectGraph interface {
 	IVMUDirectedGraph
 
 	// Topic: Methods
 
-	HasClassInfosDerivedFromStackBacktraces() bool
-	NodeDetails(details uint32) unsafe.Pointer
-	EnumerateObjectsWithBlock(block unsafe.Pointer) uint32
-	EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block unsafe.Pointer) uint32
-	EnumerateReferencesWithBlock(block unsafe.Pointer) uint32
-	NodeForAddress(address uint64) uint32
-	IsGroupNode(node uint32) bool
 	_commonHighAddressBit() bool
 	_compareWithGraphAndMarkOnMatch(graph objectivec.IObject, match bool) unsafe.Pointer
-	_modifyDerivativeGraphCount(count int)
-	_rawReferenceInfoWithName(name uint32) unsafe.Pointer
+	_modifyDerivativeGraphCount(count int32)
 	_refineTypesWithOverlay(overlay objectivec.IObject)
 	AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset(node uint32, offset uint64, type_ uint32, node2 uint32, offset2 uint64) uint32
 	CreateMapForIntersectGraph(graph objectivec.IObject) unsafe.Pointer
 	CreateMapForMinusGraph(graph objectivec.IObject) unsafe.Pointer
-	EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block unsafe.Pointer) uint32
-	EnumerateObjectsOfGroupNodeWithBlock(node uint32, block unsafe.Pointer) uint32
-	EnumerateReferencesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32
-	InternalizeNodes()
-	IsRootNode(node uint32) bool
-	NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32
-	ReferenceInfoWithName(name uint32) unsafe.Pointer
-	ScanTypeOfReferenceWithName(name uint32) uint32
-	SetClassInfoIndexForNode(index uint32, node uint32)
-	StronglyConnectedComponentSearchWithRecorder(search uint32, recorder unsafe.Pointer)
-	SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
-	SubgraphWithUniquePathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
-	InitWithNodeCountNodeProvider(count uint32, provider unsafe.Pointer) VMUObjectGraph
-	InitWithNodesNoCopyNodeCount(copy_ *uintptr, count uint32) VMUObjectGraph
+	EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block VoidHandler) uint32
+	EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block VoidHandler) uint32
+	EnumerateObjectsOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32
+	EnumerateObjectsWithBlock(block VoidHandler) uint32
+	EnumerateReferencesOfNodeWithBlock(node uint32, block VoidHandler) uint32
+	EnumerateReferencesWithBlock(block VoidHandler) uint32
+	HasClassInfosDerivedFromStackBacktraces() bool
 	IndexedClassInfos() IVMUClassInfoMap
 	SetIndexedClassInfos(value IVMUClassInfoMap)
+	InternalizeNodes()
+	IsGroupNode(node uint32) bool
+	IsRootNode(node uint32) bool
+	NodeForAddress(address uint64) uint32
+	NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32
+	ScanTypeOfReferenceWithName(name uint32) uint32
+	SetClassInfoIndexForNode(index uint32, node uint32)
+	StronglyConnectedComponentSearchWithRecorder(search uint32, recorder VoidHandler)
+	SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
+	SubgraphWithUniquePathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
+	InitWithNodeCountNodeProvider(count uint32, provider VoidHandler) VMUObjectGraph
+	InitWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) VMUObjectGraph
 }
 
 // Init initializes the instance.
@@ -195,21 +187,15 @@ func NewVMUObjectGraphWithArchivedVersionOptionsDiskLogsError(archived objective
 	return VMUObjectGraphFromID(rv), nil
 }
 
-func NewVMUObjectGraphWithNodeCountNodeProvider(count uint32, provider unsafe.Pointer) VMUObjectGraph {
-	instance := getVMUObjectGraphClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodeCount:nodeProvider:"), count, provider)
-	return VMUObjectGraphFromID(rv)
-}
-
 func NewVMUObjectGraphWithNodes(nodes uint32) VMUObjectGraph {
 	instance := getVMUObjectGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodes:"), nodes)
 	return VMUObjectGraphFromID(rv)
 }
 
-func NewVMUObjectGraphWithNodesNoCopyNodeCount(copy_ *uintptr, count uint32) VMUObjectGraph {
+func NewVMUObjectGraphWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) VMUObjectGraph {
 	instance := getVMUObjectGraphClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), copy_, count)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), unsafe.Pointer(copy_), count)
 	return VMUObjectGraphFromID(rv)
 }
 
@@ -233,34 +219,6 @@ func NewVMUObjectGraphWithPlistRepresentationError(representation objectivec.IOb
 	return VMUObjectGraphFromID(rv), nil
 }
 
-func (v VMUObjectGraph) HasClassInfosDerivedFromStackBacktraces() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("hasClassInfosDerivedFromStackBacktraces"))
-	return rv
-}
-func (v VMUObjectGraph) NodeDetails(details uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("nodeDetails:"), details)
-	return rv
-}
-func (v VMUObjectGraph) EnumerateObjectsWithBlock(block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateObjectsWithBlock:"), block)
-	return rv
-}
-func (v VMUObjectGraph) EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateMarkedObjects:withBlock:"), objects, block)
-	return rv
-}
-func (v VMUObjectGraph) EnumerateReferencesWithBlock(block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateReferencesWithBlock:"), block)
-	return rv
-}
-func (v VMUObjectGraph) NodeForAddress(address uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("nodeForAddress:"), address)
-	return rv
-}
-func (v VMUObjectGraph) IsGroupNode(node uint32) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isGroupNode:"), node)
-	return rv
-}
 func (v VMUObjectGraph) _commonHighAddressBit() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_commonHighAddressBit"))
 	return rv
@@ -297,12 +255,12 @@ func (v VMUObjectGraph) CompareWithGraphAndMarkOnMatch(graph objectivec.IObject,
 func (v VMUObjectGraph) CanCompareWithGraphAndMarkOnMatch() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:"))
 }
-func (v VMUObjectGraph) _modifyDerivativeGraphCount(count int) {
+func (v VMUObjectGraph) _modifyDerivativeGraphCount(count int32) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_modifyDerivativeGraphCount:"), count)
 }
 
 // ModifyDerivativeGraphCount is an exported wrapper for the private method _modifyDerivativeGraphCount.
-func (v VMUObjectGraph) ModifyDerivativeGraphCount(count int) error {
+func (v VMUObjectGraph) ModifyDerivativeGraphCount(count int32) error {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_modifyDerivativeGraphCount:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_modifyDerivativeGraphCount:"}
 		return err
@@ -314,24 +272,6 @@ func (v VMUObjectGraph) ModifyDerivativeGraphCount(count int) error {
 // CanModifyDerivativeGraphCount reports whether the receiver responds to the private selector _modifyDerivativeGraphCount:.
 func (v VMUObjectGraph) CanModifyDerivativeGraphCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_modifyDerivativeGraphCount:"))
-}
-func (v VMUObjectGraph) _rawReferenceInfoWithName(name uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_rawReferenceInfoWithName:"), name)
-	return rv
-}
-
-// RawReferenceInfoWithName is an exported wrapper for the private method _rawReferenceInfoWithName.
-func (v VMUObjectGraph) RawReferenceInfoWithName(name uint32) (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_rawReferenceInfoWithName:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_rawReferenceInfoWithName:"}
-		return nil, err
-	}
-	return v._rawReferenceInfoWithName(name), nil
-}
-
-// CanRawReferenceInfoWithName reports whether the receiver responds to the private selector _rawReferenceInfoWithName:.
-func (v VMUObjectGraph) CanRawReferenceInfoWithName() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_rawReferenceInfoWithName:"))
 }
 func (v VMUObjectGraph) _refineTypesWithOverlay(overlay objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_refineTypesWithOverlay:"), overlay)
@@ -363,31 +303,57 @@ func (v VMUObjectGraph) CreateMapForMinusGraph(graph objectivec.IObject) unsafe.
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("createMapForMinusGraph:"), graph)
 	return rv
 }
-func (v VMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateObjectsContainedInCollection:withBlock:"), collection, block)
+func (v VMUObjectGraph) EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateMarkedObjects:withBlock:"), objects, _block1)
 	return rv
 }
-func (v VMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlock(node uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateObjectsOfGroupNode:withBlock:"), node, block)
+func (v VMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateObjectsContainedInCollection:withBlock:"), collection, _block1)
 	return rv
 }
-func (v VMUObjectGraph) EnumerateReferencesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateReferencesOfNode:withBlock:"), node, block)
+func (v VMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateObjectsOfGroupNode:withBlock:"), node, _block1)
+	return rv
+}
+func (v VMUObjectGraph) EnumerateObjectsWithBlock(block VoidHandler) uint32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateObjectsWithBlock:"), _block0)
+	return rv
+}
+func (v VMUObjectGraph) EnumerateReferencesOfNodeWithBlock(node uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateReferencesOfNode:withBlock:"), node, _block1)
+	return rv
+}
+func (v VMUObjectGraph) EnumerateReferencesWithBlock(block VoidHandler) uint32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateReferencesWithBlock:"), _block0)
+	return rv
+}
+func (v VMUObjectGraph) HasClassInfosDerivedFromStackBacktraces() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("hasClassInfosDerivedFromStackBacktraces"))
 	return rv
 }
 func (v VMUObjectGraph) InternalizeNodes() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("internalizeNodes"))
 }
+func (v VMUObjectGraph) IsGroupNode(node uint32) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isGroupNode:"), node)
+	return rv
+}
 func (v VMUObjectGraph) IsRootNode(node uint32) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isRootNode:"), node)
 	return rv
 }
-func (v VMUObjectGraph) NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("nodeReferencedFromSourceNode:byIvarWithName:"), node, name)
+func (v VMUObjectGraph) NodeForAddress(address uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("nodeForAddress:"), address)
 	return rv
 }
-func (v VMUObjectGraph) ReferenceInfoWithName(name uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("referenceInfoWithName:"), name)
+func (v VMUObjectGraph) NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("nodeReferencedFromSourceNode:byIvarWithName:"), node, name)
 	return rv
 }
 func (v VMUObjectGraph) ScanTypeOfReferenceWithName(name uint32) uint32 {
@@ -397,8 +363,9 @@ func (v VMUObjectGraph) ScanTypeOfReferenceWithName(name uint32) uint32 {
 func (v VMUObjectGraph) SetClassInfoIndexForNode(index uint32, node uint32) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setClassInfoIndex:forNode:"), index, node)
 }
-func (v VMUObjectGraph) StronglyConnectedComponentSearchWithRecorder(search uint32, recorder unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stronglyConnectedComponentSearch:withRecorder:"), search, recorder)
+func (v VMUObjectGraph) StronglyConnectedComponentSearchWithRecorder(search uint32, recorder VoidHandler) {
+	_block1, _ := NewVoidBlock(recorder)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stronglyConnectedComponentSearch:withRecorder:"), search, _block1)
 }
 func (v VMUObjectGraph) SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("subgraphWithShortestPathsFromNode:toNodes:"), node, nodes)
@@ -408,12 +375,13 @@ func (v VMUObjectGraph) SubgraphWithUniquePathsFromNodeToNodes(node uint32, node
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("subgraphWithUniquePathsFromNode:toNodes:"), node, nodes)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUObjectGraph) InitWithNodeCountNodeProvider(count uint32, provider unsafe.Pointer) VMUObjectGraph {
-	rv := objc.SendIfResponds[VMUObjectGraph](v.ID, objc.Sel("initWithNodeCount:nodeProvider:"), count, provider)
+func (v VMUObjectGraph) InitWithNodeCountNodeProvider(count uint32, provider VoidHandler) VMUObjectGraph {
+	_block1, _ := NewVoidBlock(provider)
+	rv := objc.SendIfResponds[VMUObjectGraph](v.ID, objc.Sel("initWithNodeCount:nodeProvider:"), count, _block1)
 	return rv
 }
-func (v VMUObjectGraph) InitWithNodesNoCopyNodeCount(copy_ *uintptr, count uint32) VMUObjectGraph {
-	rv := objc.SendIfResponds[VMUObjectGraph](v.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), copy_, count)
+func (v VMUObjectGraph) InitWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) VMUObjectGraph {
+	rv := objc.SendIfResponds[VMUObjectGraph](v.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), unsafe.Pointer(copy_), count)
 	return rv
 }
 
@@ -423,4 +391,124 @@ func (v VMUObjectGraph) IndexedClassInfos() IVMUClassInfoMap {
 }
 func (v VMUObjectGraph) SetIndexedClassInfos(value IVMUClassInfoMap) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setIndexedClassInfos:"), value)
+}
+
+// EnumerateMarkedObjectsWithBlockSync is a synchronous wrapper around [VMUObjectGraph.EnumerateMarkedObjectsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) EnumerateMarkedObjectsWithBlockSync(ctx context.Context, objects unsafe.Pointer) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateMarkedObjectsWithBlock(objects, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateObjectsContainedInCollectionWithBlockSync is a synchronous wrapper around [VMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlockSync(ctx context.Context, collection uint32) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateObjectsContainedInCollectionWithBlock(collection, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateObjectsOfGroupNodeWithBlockSync is a synchronous wrapper around [VMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateObjectsOfGroupNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateObjectsWithBlockSync is a synchronous wrapper around [VMUObjectGraph.EnumerateObjectsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) EnumerateObjectsWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateObjectsWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateReferencesOfNodeWithBlockSync is a synchronous wrapper around [VMUObjectGraph.EnumerateReferencesOfNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) EnumerateReferencesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateReferencesOfNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateReferencesWithBlockSync is a synchronous wrapper around [VMUObjectGraph.EnumerateReferencesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) EnumerateReferencesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateReferencesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// StronglyConnectedComponentSearchWithRecorderSync is a synchronous wrapper around [VMUObjectGraph.StronglyConnectedComponentSearchWithRecorder].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) StronglyConnectedComponentSearchWithRecorderSync(ctx context.Context, search uint32) error {
+	done := make(chan struct{}, 1)
+	v.StronglyConnectedComponentSearchWithRecorder(search, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitWithNodeCountNodeProviderSync is a synchronous wrapper around [VMUObjectGraph.InitWithNodeCountNodeProvider].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUObjectGraph) InitWithNodeCountNodeProviderSync(ctx context.Context, count uint32) error {
+	done := make(chan struct{}, 1)
+	v.InitWithNodeCountNodeProvider(count, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

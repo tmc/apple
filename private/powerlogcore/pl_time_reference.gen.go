@@ -46,26 +46,26 @@ func (pc PLTimeReferenceClass) Alloc() PLTimeReference {
 
 // # Methods
 //
-//   - [PLTimeReference.RegisterForDayChangedNotification]
-//   - [PLTimeReference.GetHourBucketOffset]
-//   - [PLTimeReference.RegisterForTimeZoneChangedNotification]
-//   - [PLTimeReference.CurrentTime]
-//   - [PLTimeReference.RemoveTimeOffsetFromReferenceTime]
-//   - [PLTimeReference.WriteOffsetToDefaults]
-//   - [PLTimeReference.InitializeOffsetWithEntries]
 //   - [PLTimeReference.AddTimeOffsetToMonotonicTime]
 //   - [PLTimeReference.ComputeHourBucketOffset]
-//   - [PLTimeReference.InitWithTimeManagerEntryDefinitionKeyTimeReferenceType]
+//   - [PLTimeReference.CurrentTime]
+//   - [PLTimeReference.EntryDefinitionKey]
+//   - [PLTimeReference.SetEntryDefinitionKey]
+//   - [PLTimeReference.GetHourBucketOffset]
 //   - [PLTimeReference.HourBucketOffset]
 //   - [PLTimeReference.SetHourBucketOffset]
+//   - [PLTimeReference.InitializeOffsetWithEntries]
 //   - [PLTimeReference.Offset]
 //   - [PLTimeReference.SetOffset]
+//   - [PLTimeReference.RegisterForDayChangedNotification]
+//   - [PLTimeReference.RegisterForTimeZoneChangedNotification]
+//   - [PLTimeReference.RemoveTimeOffsetFromReferenceTime]
 //   - [PLTimeReference.TimeManager]
 //   - [PLTimeReference.SetTimeManager]
 //   - [PLTimeReference.TimeReferenceType]
 //   - [PLTimeReference.SetTimeReferenceType]
-//   - [PLTimeReference.EntryDefinitionKey]
-//   - [PLTimeReference.SetEntryDefinitionKey]
+//   - [PLTimeReference.WriteOffsetToDefaults]
+//   - [PLTimeReference.InitWithTimeManagerEntryDefinitionKeyTimeReferenceType]
 type PLTimeReference struct {
 	objectivec.Object
 }
@@ -82,51 +82,51 @@ var _ IPLTimeReference = PLTimeReference{}
 //
 // # Methods
 //
-//   - [IPLTimeReference.RegisterForDayChangedNotification]
-//   - [IPLTimeReference.GetHourBucketOffset]
-//   - [IPLTimeReference.RegisterForTimeZoneChangedNotification]
-//   - [IPLTimeReference.CurrentTime]
-//   - [IPLTimeReference.RemoveTimeOffsetFromReferenceTime]
-//   - [IPLTimeReference.WriteOffsetToDefaults]
-//   - [IPLTimeReference.InitializeOffsetWithEntries]
 //   - [IPLTimeReference.AddTimeOffsetToMonotonicTime]
 //   - [IPLTimeReference.ComputeHourBucketOffset]
-//   - [IPLTimeReference.InitWithTimeManagerEntryDefinitionKeyTimeReferenceType]
+//   - [IPLTimeReference.CurrentTime]
+//   - [IPLTimeReference.EntryDefinitionKey]
+//   - [IPLTimeReference.SetEntryDefinitionKey]
+//   - [IPLTimeReference.GetHourBucketOffset]
 //   - [IPLTimeReference.HourBucketOffset]
 //   - [IPLTimeReference.SetHourBucketOffset]
+//   - [IPLTimeReference.InitializeOffsetWithEntries]
 //   - [IPLTimeReference.Offset]
 //   - [IPLTimeReference.SetOffset]
+//   - [IPLTimeReference.RegisterForDayChangedNotification]
+//   - [IPLTimeReference.RegisterForTimeZoneChangedNotification]
+//   - [IPLTimeReference.RemoveTimeOffsetFromReferenceTime]
 //   - [IPLTimeReference.TimeManager]
 //   - [IPLTimeReference.SetTimeManager]
 //   - [IPLTimeReference.TimeReferenceType]
 //   - [IPLTimeReference.SetTimeReferenceType]
-//   - [IPLTimeReference.EntryDefinitionKey]
-//   - [IPLTimeReference.SetEntryDefinitionKey]
+//   - [IPLTimeReference.WriteOffsetToDefaults]
+//   - [IPLTimeReference.InitWithTimeManagerEntryDefinitionKeyTimeReferenceType]
 type IPLTimeReference interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	RegisterForDayChangedNotification()
-	GetHourBucketOffset() float64
-	RegisterForTimeZoneChangedNotification()
-	CurrentTime() objectivec.IObject
-	RemoveTimeOffsetFromReferenceTime(time objectivec.IObject) objectivec.IObject
-	WriteOffsetToDefaults()
-	InitializeOffsetWithEntries(entries objectivec.IObject) PLTimeReference
 	AddTimeOffsetToMonotonicTime(time objectivec.IObject) objectivec.IObject
 	ComputeHourBucketOffset() float64
-	InitWithTimeManagerEntryDefinitionKeyTimeReferenceType(manager objectivec.IObject, key objectivec.IObject, type_ int64) PLTimeReference
+	CurrentTime() objectivec.IObject
+	EntryDefinitionKey() string
+	SetEntryDefinitionKey(value string)
+	GetHourBucketOffset() float64
 	HourBucketOffset() float64
 	SetHourBucketOffset(value float64)
+	InitializeOffsetWithEntries(entries objectivec.IObject)
 	Offset() float64
 	SetOffset(value float64)
+	RegisterForDayChangedNotification()
+	RegisterForTimeZoneChangedNotification()
+	RemoveTimeOffsetFromReferenceTime(time objectivec.IObject) objectivec.IObject
 	TimeManager() unsafe.Pointer
 	SetTimeManager(value unsafe.Pointer)
 	TimeReferenceType() int64
 	SetTimeReferenceType(value int64)
-	EntryDefinitionKey() string
-	SetEntryDefinitionKey(value string)
+	WriteOffsetToDefaults()
+	InitWithTimeManagerEntryDefinitionKeyTimeReferenceType(manager objectivec.IObject, key objectivec.IObject, type_ int64) PLTimeReference
 }
 
 // Init initializes the instance.
@@ -154,31 +154,6 @@ func NewPLTimeReferenceWithTimeManagerEntryDefinitionKeyTimeReferenceType(manage
 	return PLTimeReferenceFromID(rv)
 }
 
-func (p PLTimeReference) RegisterForDayChangedNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForDayChangedNotification"))
-}
-func (p PLTimeReference) GetHourBucketOffset() float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("getHourBucketOffset"))
-	return rv
-}
-func (p PLTimeReference) RegisterForTimeZoneChangedNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeZoneChangedNotification"))
-}
-func (p PLTimeReference) CurrentTime() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currentTime"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLTimeReference) RemoveTimeOffsetFromReferenceTime(time objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeTimeOffsetFromReferenceTime:"), time)
-	return objectivec.Object{ID: rv}
-}
-func (p PLTimeReference) WriteOffsetToDefaults() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeOffsetToDefaults"))
-}
-func (p PLTimeReference) InitializeOffsetWithEntries(entries objectivec.IObject) PLTimeReference {
-	rv := objc.SendIfResponds[PLTimeReference](p.ID, objc.Sel("initializeOffsetWithEntries:"), entries)
-	return rv
-}
 func (p PLTimeReference) AddTimeOffsetToMonotonicTime(time objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addTimeOffsetToMonotonicTime:"), time)
 	return objectivec.Object{ID: rv}
@@ -186,6 +161,30 @@ func (p PLTimeReference) AddTimeOffsetToMonotonicTime(time objectivec.IObject) o
 func (p PLTimeReference) ComputeHourBucketOffset() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("computeHourBucketOffset"))
 	return rv
+}
+func (p PLTimeReference) CurrentTime() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currentTime"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLTimeReference) GetHourBucketOffset() float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("getHourBucketOffset"))
+	return rv
+}
+func (p PLTimeReference) InitializeOffsetWithEntries(entries objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeOffsetWithEntries:"), entries)
+}
+func (p PLTimeReference) RegisterForDayChangedNotification() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForDayChangedNotification"))
+}
+func (p PLTimeReference) RegisterForTimeZoneChangedNotification() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeZoneChangedNotification"))
+}
+func (p PLTimeReference) RemoveTimeOffsetFromReferenceTime(time objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeTimeOffsetFromReferenceTime:"), time)
+	return objectivec.Object{ID: rv}
+}
+func (p PLTimeReference) WriteOffsetToDefaults() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeOffsetToDefaults"))
 }
 func (p PLTimeReference) InitWithTimeManagerEntryDefinitionKeyTimeReferenceType(manager objectivec.IObject, key objectivec.IObject, type_ int64) PLTimeReference {
 	rv := objc.SendIfResponds[PLTimeReference](p.ID, objc.Sel("initWithTimeManager:entryDefinitionKey:timeReferenceType:"), manager, key, type_)
@@ -201,6 +200,13 @@ func (_PLTimeReferenceClass PLTimeReferenceClass) HourBucketOffsetKeyFromEntryDe
 	return objectivec.Object{ID: rv}
 }
 
+func (p PLTimeReference) EntryDefinitionKey() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entryDefinitionKey"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PLTimeReference) SetEntryDefinitionKey(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEntryDefinitionKey:"), objc.String(value))
+}
 func (p PLTimeReference) HourBucketOffset() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("hourBucketOffset"))
 	return rv
@@ -228,11 +234,4 @@ func (p PLTimeReference) TimeReferenceType() int64 {
 }
 func (p PLTimeReference) SetTimeReferenceType(value int64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTimeReferenceType:"), value)
-}
-func (p PLTimeReference) EntryDefinitionKey() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entryDefinitionKey"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PLTimeReference) SetEntryDefinitionKey(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEntryDefinitionKey:"), objc.String(value))
 }

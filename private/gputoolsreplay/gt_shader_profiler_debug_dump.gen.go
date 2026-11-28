@@ -44,8 +44,8 @@ func (gc GTShaderProfilerDebugDumpClass) Alloc() GTShaderProfilerDebugDump {
 
 // # Methods
 //
-//   - [GTShaderProfilerDebugDump.SetDirectory]
 //   - [GTShaderProfilerDebugDump.FilePathFromFileName]
+//   - [GTShaderProfilerDebugDump.SetDirectory]
 //   - [GTShaderProfilerDebugDump.InitWithDirectory]
 type GTShaderProfilerDebugDump struct {
 	objectivec.Object
@@ -63,16 +63,16 @@ var _ IGTShaderProfilerDebugDump = GTShaderProfilerDebugDump{}
 //
 // # Methods
 //
-//   - [IGTShaderProfilerDebugDump.SetDirectory]
 //   - [IGTShaderProfilerDebugDump.FilePathFromFileName]
+//   - [IGTShaderProfilerDebugDump.SetDirectory]
 //   - [IGTShaderProfilerDebugDump.InitWithDirectory]
 type IGTShaderProfilerDebugDump interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetDirectory(directory objectivec.IObject)
 	FilePathFromFileName(name objectivec.IObject) objectivec.IObject
+	SetDirectory(directory objectivec.IObject)
 	InitWithDirectory(directory objectivec.IObject) GTShaderProfilerDebugDump
 }
 
@@ -101,12 +101,12 @@ func NewGTShaderProfilerDebugDumpWithDirectory(directory objectivec.IObject) GTS
 	return GTShaderProfilerDebugDumpFromID(rv)
 }
 
-func (g GTShaderProfilerDebugDump) SetDirectory(directory objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDirectory:"), directory)
-}
 func (g GTShaderProfilerDebugDump) FilePathFromFileName(name objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("filePathFromFileName:"), name)
 	return objectivec.Object{ID: rv}
+}
+func (g GTShaderProfilerDebugDump) SetDirectory(directory objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDirectory:"), directory)
 }
 func (g GTShaderProfilerDebugDump) InitWithDirectory(directory objectivec.IObject) GTShaderProfilerDebugDump {
 	rv := objc.SendIfResponds[GTShaderProfilerDebugDump](g.ID, objc.Sel("initWithDirectory:"), directory)

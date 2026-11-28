@@ -45,18 +45,18 @@ func (gc GTCaptureProgressClass) Alloc() GTCaptureProgress {
 
 // # Methods
 //
-//   - [GTCaptureProgress.EncodeWithCoder]
-//   - [GTCaptureProgress.InitWithCoder]
 //   - [GTCaptureProgress.CaptureState]
 //   - [GTCaptureProgress.SetCaptureState]
-//   - [GTCaptureProgress.Descriptor]
-//   - [GTCaptureProgress.SetDescriptor]
-//   - [GTCaptureProgress.CompletionState]
-//   - [GTCaptureProgress.SetCompletionState]
-//   - [GTCaptureProgress.Stats]
-//   - [GTCaptureProgress.SetStats]
 //   - [GTCaptureProgress.CapturedCommandsBuffers]
 //   - [GTCaptureProgress.SetCapturedCommandsBuffers]
+//   - [GTCaptureProgress.CompletionState]
+//   - [GTCaptureProgress.SetCompletionState]
+//   - [GTCaptureProgress.Descriptor]
+//   - [GTCaptureProgress.SetDescriptor]
+//   - [GTCaptureProgress.EncodeWithCoder]
+//   - [GTCaptureProgress.Stats]
+//   - [GTCaptureProgress.SetStats]
+//   - [GTCaptureProgress.InitWithCoder]
 type GTCaptureProgress struct {
 	objectivec.Object
 }
@@ -73,35 +73,35 @@ var _ IGTCaptureProgress = GTCaptureProgress{}
 //
 // # Methods
 //
-//   - [IGTCaptureProgress.EncodeWithCoder]
-//   - [IGTCaptureProgress.InitWithCoder]
 //   - [IGTCaptureProgress.CaptureState]
 //   - [IGTCaptureProgress.SetCaptureState]
-//   - [IGTCaptureProgress.Descriptor]
-//   - [IGTCaptureProgress.SetDescriptor]
-//   - [IGTCaptureProgress.CompletionState]
-//   - [IGTCaptureProgress.SetCompletionState]
-//   - [IGTCaptureProgress.Stats]
-//   - [IGTCaptureProgress.SetStats]
 //   - [IGTCaptureProgress.CapturedCommandsBuffers]
 //   - [IGTCaptureProgress.SetCapturedCommandsBuffers]
+//   - [IGTCaptureProgress.CompletionState]
+//   - [IGTCaptureProgress.SetCompletionState]
+//   - [IGTCaptureProgress.Descriptor]
+//   - [IGTCaptureProgress.SetDescriptor]
+//   - [IGTCaptureProgress.EncodeWithCoder]
+//   - [IGTCaptureProgress.Stats]
+//   - [IGTCaptureProgress.SetStats]
+//   - [IGTCaptureProgress.InitWithCoder]
 type IGTCaptureProgress interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureProgress
 	CaptureState() uint64
 	SetCaptureState(value uint64)
-	Descriptor() IGTCaptureDescriptor
-	SetDescriptor(value IGTCaptureDescriptor)
-	CompletionState() IGTCaptureCompletionState
-	SetCompletionState(value IGTCaptureCompletionState)
-	Stats() IGTCaptureProgressStatistics
-	SetStats(value IGTCaptureProgressStatistics)
 	CapturedCommandsBuffers() uint64
 	SetCapturedCommandsBuffers(value uint64)
+	CompletionState() IGTCaptureCompletionState
+	SetCompletionState(value IGTCaptureCompletionState)
+	Descriptor() IGTCaptureDescriptor
+	SetDescriptor(value IGTCaptureDescriptor)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Stats() IGTCaptureProgressStatistics
+	SetStats(value IGTCaptureProgressStatistics)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureProgress
 }
 
 // Init initializes the instance.
@@ -149,12 +149,12 @@ func (g GTCaptureProgress) CaptureState() uint64 {
 func (g GTCaptureProgress) SetCaptureState(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCaptureState:"), value)
 }
-func (g GTCaptureProgress) Descriptor() IGTCaptureDescriptor {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("descriptor"))
-	return GTCaptureDescriptorFromID(objc.ID(rv))
+func (g GTCaptureProgress) CapturedCommandsBuffers() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("capturedCommandsBuffers"))
+	return rv
 }
-func (g GTCaptureProgress) SetDescriptor(value IGTCaptureDescriptor) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDescriptor:"), value)
+func (g GTCaptureProgress) SetCapturedCommandsBuffers(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCapturedCommandsBuffers:"), value)
 }
 func (g GTCaptureProgress) CompletionState() IGTCaptureCompletionState {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completionState"))
@@ -163,17 +163,17 @@ func (g GTCaptureProgress) CompletionState() IGTCaptureCompletionState {
 func (g GTCaptureProgress) SetCompletionState(value IGTCaptureCompletionState) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionState:"), value)
 }
+func (g GTCaptureProgress) Descriptor() IGTCaptureDescriptor {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("descriptor"))
+	return GTCaptureDescriptorFromID(objc.ID(rv))
+}
+func (g GTCaptureProgress) SetDescriptor(value IGTCaptureDescriptor) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDescriptor:"), value)
+}
 func (g GTCaptureProgress) Stats() IGTCaptureProgressStatistics {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stats"))
 	return GTCaptureProgressStatisticsFromID(objc.ID(rv))
 }
 func (g GTCaptureProgress) SetStats(value IGTCaptureProgressStatistics) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStats:"), value)
-}
-func (g GTCaptureProgress) CapturedCommandsBuffers() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("capturedCommandsBuffers"))
-	return rv
-}
-func (g GTCaptureProgress) SetCapturedCommandsBuffers(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCapturedCommandsBuffers:"), value)
 }

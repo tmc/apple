@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,9 +46,9 @@ func (gc GTLoopbackReplyStreamClass) Alloc() GTLoopbackReplyStream {
 // # Methods
 //
 //   - [GTLoopbackReplyStream.DispatchMessageReplyConnection]
-//   - [GTLoopbackReplyStream.InitWithCallback]
 //   - [GTLoopbackReplyStream.DispatcherId]
 //   - [GTLoopbackReplyStream.SetDispatcherId]
+//   - [GTLoopbackReplyStream.InitWithCallback]
 type GTLoopbackReplyStream struct {
 	objectivec.Object
 }
@@ -66,18 +66,18 @@ var _ IGTLoopbackReplyStream = GTLoopbackReplyStream{}
 // # Methods
 //
 //   - [IGTLoopbackReplyStream.DispatchMessageReplyConnection]
-//   - [IGTLoopbackReplyStream.InitWithCallback]
 //   - [IGTLoopbackReplyStream.DispatcherId]
 //   - [IGTLoopbackReplyStream.SetDispatcherId]
+//   - [IGTLoopbackReplyStream.InitWithCallback]
 type IGTLoopbackReplyStream interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
-	InitWithCallback(callback unsafe.Pointer) GTLoopbackReplyStream
 	DispatcherId() uint64
 	SetDispatcherId(value uint64)
+	InitWithCallback(callback VoidHandler) GTLoopbackReplyStream
 }
 
 // Init initializes the instance.
@@ -99,17 +99,12 @@ func NewGTLoopbackReplyStream() GTLoopbackReplyStream {
 	return rv
 }
 
-func NewGTLoopbackReplyStreamWithCallback(callback unsafe.Pointer) GTLoopbackReplyStream {
-	instance := getGTLoopbackReplyStreamClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallback:"), callback)
-	return GTLoopbackReplyStreamFromID(rv)
-}
-
 func (g GTLoopbackReplyStream) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
-func (g GTLoopbackReplyStream) InitWithCallback(callback unsafe.Pointer) GTLoopbackReplyStream {
-	rv := objc.SendIfResponds[GTLoopbackReplyStream](g.ID, objc.Sel("initWithCallback:"), callback)
+func (g GTLoopbackReplyStream) InitWithCallback(callback VoidHandler) GTLoopbackReplyStream {
+	_block0, _ := NewVoidBlock(callback)
+	rv := objc.SendIfResponds[GTLoopbackReplyStream](g.ID, objc.Sel("initWithCallback:"), _block0)
 	return rv
 }
 
@@ -119,4 +114,19 @@ func (g GTLoopbackReplyStream) DispatcherId() uint64 {
 }
 func (g GTLoopbackReplyStream) SetDispatcherId(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatcherId:"), value)
+}
+
+// InitWithCallbackSync is a synchronous wrapper around [GTLoopbackReplyStream.InitWithCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLoopbackReplyStream) InitWithCallbackSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.InitWithCallback(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

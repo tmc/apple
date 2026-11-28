@@ -99,13 +99,13 @@ func NewDvtVMUCallTreeRootWithBacktrace() DvtVMUCallTreeRootWithBacktrace {
 	return rv
 }
 
-func NewDVT_VMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) DvtVMUCallTreeRootWithBacktrace {
+func NewDvtVMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) DvtVMUCallTreeRootWithBacktrace {
 	instance := getDvtVMUCallTreeRootWithBacktraceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2))
 	return DvtVMUCallTreeRootWithBacktraceFromID(rv)
 }
 
-func NewDVT_VMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (DvtVMUCallTreeRootWithBacktrace, error) {
+func NewDvtVMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (DvtVMUCallTreeRootWithBacktrace, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUCallTreeRootWithBacktraceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
@@ -119,13 +119,13 @@ func NewDVT_VMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsL
 	return DvtVMUCallTreeRootWithBacktraceFromID(rv), nil
 }
 
-func NewDVT_VMUCallTreeRootWithBacktraceWithNameAddressCountNumBytes(name objectivec.IObject, address []uint64, count uint32, bytes uint64) DvtVMUCallTreeRootWithBacktrace {
+func NewDvtVMUCallTreeRootWithBacktraceWithNameAddressCountNumBytes(name objectivec.IObject, address []uint64, count uint32, bytes uint64) DvtVMUCallTreeRootWithBacktrace {
 	instance := getDvtVMUCallTreeRootWithBacktraceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:address:count:numBytes:"), name, objc.CArray(address), count, bytes)
 	return DvtVMUCallTreeRootWithBacktraceFromID(rv)
 }
 
-func NewDVT_VMUCallTreeRootWithBacktraceWithSymbolicatorSamplerOptions(symbolicator unsafe.Pointer, sampler objectivec.IObject, options uint64) DvtVMUCallTreeRootWithBacktrace {
+func NewDvtVMUCallTreeRootWithBacktraceWithSymbolicatorSamplerOptions(symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) DvtVMUCallTreeRootWithBacktrace {
 	instance := getDvtVMUCallTreeRootWithBacktraceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:sampler:options:"), symbolicator, sampler, options)
 	return DvtVMUCallTreeRootWithBacktraceFromID(rv)

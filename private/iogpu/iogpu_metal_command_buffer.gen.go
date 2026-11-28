@@ -377,7 +377,7 @@ func (i IOGPUMetalCommandBuffer) GetSegmentListHeader() *IOGPUSegmentListHeader 
 	return (*IOGPUSegmentListHeader)(rv)
 }
 func (i IOGPUMetalCommandBuffer) GetSegmentListLockedPeerIndex(index *uint32) bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("getSegmentListLockedPeerIndex:"), unsafe.Pointer(index))
+	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("getSegmentListLockedPeerIndex:"), index)
 	return rv
 }
 func (i IOGPUMetalCommandBuffer) GetSegmentListPointerStartCurrentEnd(start unsafe.Pointer, current unsafe.Pointer, end unsafe.Pointer) {

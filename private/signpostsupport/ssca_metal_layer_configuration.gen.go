@@ -45,40 +45,40 @@ func (sc SSCAMetalLayerConfigurationClass) Alloc() SSCAMetalLayerConfiguration {
 
 // # Methods
 //
-//   - [SSCAMetalLayerConfiguration.DurationSeconds]
-//   - [SSCAMetalLayerConfiguration.DurationMachContinuousTime]
 //   - [SSCAMetalLayerConfiguration.DictionaryRepresentation]
+//   - [SSCAMetalLayerConfiguration.DurationMachContinuousTime]
 //   - [SSCAMetalLayerConfiguration.DurationMs]
-//   - [SSCAMetalLayerConfiguration.JsonDescription]
-//   - [SSCAMetalLayerConfiguration.StartMs]
 //   - [SSCAMetalLayerConfiguration.DurationNanoseconds]
+//   - [SSCAMetalLayerConfiguration.DurationSeconds]
+//   - [SSCAMetalLayerConfiguration.EndDate]
+//   - [SSCAMetalLayerConfiguration.SetEndDate]
+//   - [SSCAMetalLayerConfiguration.EndMachContinuousTime]
+//   - [SSCAMetalLayerConfiguration.SetEndMachContinuousTime]
 //   - [SSCAMetalLayerConfiguration.EndMs]
 //   - [SSCAMetalLayerConfiguration.EndNanoseconds]
 //   - [SSCAMetalLayerConfiguration.EndSeconds]
 //   - [SSCAMetalLayerConfiguration.HasEqualConfiguration]
+//   - [SSCAMetalLayerConfiguration.HeightPixels]
 //   - [SSCAMetalLayerConfiguration.IncludeTimelines]
-//   - [SSCAMetalLayerConfiguration.StartNanoseconds]
-//   - [SSCAMetalLayerConfiguration.StartSeconds]
-//   - [SSCAMetalLayerConfiguration.UpdateTimeRange]
-//   - [SSCAMetalLayerConfiguration.InitWithInterval]
-//   - [SSCAMetalLayerConfiguration.InitWithLayerNameHeightInPixelsWidthInPixelsMtlPixelFormatStartMachContinuousTimeStartDateEndMachContinuousTimeEndDateTimebaseRatio]
+//   - [SSCAMetalLayerConfiguration.JsonDescription]
+//   - [SSCAMetalLayerConfiguration.LayerName]
+//   - [SSCAMetalLayerConfiguration.MtlPixelFormat]
 //   - [SSCAMetalLayerConfiguration.StartDate]
 //   - [SSCAMetalLayerConfiguration.SetStartDate]
-//   - [SSCAMetalLayerConfiguration.EndDate]
-//   - [SSCAMetalLayerConfiguration.SetEndDate]
 //   - [SSCAMetalLayerConfiguration.StartMachContinuousTime]
 //   - [SSCAMetalLayerConfiguration.SetStartMachContinuousTime]
-//   - [SSCAMetalLayerConfiguration.EndMachContinuousTime]
-//   - [SSCAMetalLayerConfiguration.SetEndMachContinuousTime]
+//   - [SSCAMetalLayerConfiguration.StartMs]
+//   - [SSCAMetalLayerConfiguration.StartNanoseconds]
+//   - [SSCAMetalLayerConfiguration.StartSeconds]
 //   - [SSCAMetalLayerConfiguration.TimebaseRatio]
-//   - [SSCAMetalLayerConfiguration.LayerName]
-//   - [SSCAMetalLayerConfiguration.HeightPixels]
+//   - [SSCAMetalLayerConfiguration.UpdateTimeRange]
 //   - [SSCAMetalLayerConfiguration.WidthPixels]
-//   - [SSCAMetalLayerConfiguration.MtlPixelFormat]
+//   - [SSCAMetalLayerConfiguration.InitWithInterval]
+//   - [SSCAMetalLayerConfiguration.InitWithLayerNameHeightInPixelsWidthInPixelsMtlPixelFormatStartMachContinuousTimeStartDateEndMachContinuousTimeEndDateTimebaseRatio]
+//   - [SSCAMetalLayerConfiguration.DebugDescription]
+//   - [SSCAMetalLayerConfiguration.Description]
 //   - [SSCAMetalLayerConfiguration.Hash]
 //   - [SSCAMetalLayerConfiguration.Superclass]
-//   - [SSCAMetalLayerConfiguration.Description]
-//   - [SSCAMetalLayerConfiguration.DebugDescription]
 type SSCAMetalLayerConfiguration struct {
 	objectivec.Object
 }
@@ -95,79 +95,79 @@ var _ ISSCAMetalLayerConfiguration = SSCAMetalLayerConfiguration{}
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerConfiguration.DurationSeconds]
-//   - [ISSCAMetalLayerConfiguration.DurationMachContinuousTime]
 //   - [ISSCAMetalLayerConfiguration.DictionaryRepresentation]
+//   - [ISSCAMetalLayerConfiguration.DurationMachContinuousTime]
 //   - [ISSCAMetalLayerConfiguration.DurationMs]
-//   - [ISSCAMetalLayerConfiguration.JsonDescription]
-//   - [ISSCAMetalLayerConfiguration.StartMs]
 //   - [ISSCAMetalLayerConfiguration.DurationNanoseconds]
+//   - [ISSCAMetalLayerConfiguration.DurationSeconds]
+//   - [ISSCAMetalLayerConfiguration.EndDate]
+//   - [ISSCAMetalLayerConfiguration.SetEndDate]
+//   - [ISSCAMetalLayerConfiguration.EndMachContinuousTime]
+//   - [ISSCAMetalLayerConfiguration.SetEndMachContinuousTime]
 //   - [ISSCAMetalLayerConfiguration.EndMs]
 //   - [ISSCAMetalLayerConfiguration.EndNanoseconds]
 //   - [ISSCAMetalLayerConfiguration.EndSeconds]
 //   - [ISSCAMetalLayerConfiguration.HasEqualConfiguration]
+//   - [ISSCAMetalLayerConfiguration.HeightPixels]
 //   - [ISSCAMetalLayerConfiguration.IncludeTimelines]
-//   - [ISSCAMetalLayerConfiguration.StartNanoseconds]
-//   - [ISSCAMetalLayerConfiguration.StartSeconds]
-//   - [ISSCAMetalLayerConfiguration.UpdateTimeRange]
-//   - [ISSCAMetalLayerConfiguration.InitWithInterval]
-//   - [ISSCAMetalLayerConfiguration.InitWithLayerNameHeightInPixelsWidthInPixelsMtlPixelFormatStartMachContinuousTimeStartDateEndMachContinuousTimeEndDateTimebaseRatio]
+//   - [ISSCAMetalLayerConfiguration.JsonDescription]
+//   - [ISSCAMetalLayerConfiguration.LayerName]
+//   - [ISSCAMetalLayerConfiguration.MtlPixelFormat]
 //   - [ISSCAMetalLayerConfiguration.StartDate]
 //   - [ISSCAMetalLayerConfiguration.SetStartDate]
-//   - [ISSCAMetalLayerConfiguration.EndDate]
-//   - [ISSCAMetalLayerConfiguration.SetEndDate]
 //   - [ISSCAMetalLayerConfiguration.StartMachContinuousTime]
 //   - [ISSCAMetalLayerConfiguration.SetStartMachContinuousTime]
-//   - [ISSCAMetalLayerConfiguration.EndMachContinuousTime]
-//   - [ISSCAMetalLayerConfiguration.SetEndMachContinuousTime]
+//   - [ISSCAMetalLayerConfiguration.StartMs]
+//   - [ISSCAMetalLayerConfiguration.StartNanoseconds]
+//   - [ISSCAMetalLayerConfiguration.StartSeconds]
 //   - [ISSCAMetalLayerConfiguration.TimebaseRatio]
-//   - [ISSCAMetalLayerConfiguration.LayerName]
-//   - [ISSCAMetalLayerConfiguration.HeightPixels]
+//   - [ISSCAMetalLayerConfiguration.UpdateTimeRange]
 //   - [ISSCAMetalLayerConfiguration.WidthPixels]
-//   - [ISSCAMetalLayerConfiguration.MtlPixelFormat]
+//   - [ISSCAMetalLayerConfiguration.InitWithInterval]
+//   - [ISSCAMetalLayerConfiguration.InitWithLayerNameHeightInPixelsWidthInPixelsMtlPixelFormatStartMachContinuousTimeStartDateEndMachContinuousTimeEndDateTimebaseRatio]
+//   - [ISSCAMetalLayerConfiguration.DebugDescription]
+//   - [ISSCAMetalLayerConfiguration.Description]
 //   - [ISSCAMetalLayerConfiguration.Hash]
 //   - [ISSCAMetalLayerConfiguration.Superclass]
-//   - [ISSCAMetalLayerConfiguration.Description]
-//   - [ISSCAMetalLayerConfiguration.DebugDescription]
 type ISSCAMetalLayerConfiguration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DurationSeconds() float32
-	DurationMachContinuousTime() uint64
 	DictionaryRepresentation() objectivec.IObject
+	DurationMachContinuousTime() uint64
 	DurationMs() float64
-	JsonDescription(description uint64) objectivec.IObject
-	StartMs() float64
 	DurationNanoseconds() uint64
+	DurationSeconds() float32
+	EndDate() foundation.NSDate
+	SetEndDate(value foundation.NSDate)
+	EndMachContinuousTime() uint64
+	SetEndMachContinuousTime(value uint64)
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
 	HasEqualConfiguration(configuration objectivec.IObject) bool
+	HeightPixels() foundation.NSNumber
 	IncludeTimelines() bool
-	StartNanoseconds() uint64
-	StartSeconds() float64
-	UpdateTimeRange(range_ objectivec.IObject)
-	InitWithInterval(interval objectivec.IObject) SSCAMetalLayerConfiguration
-	InitWithLayerNameHeightInPixelsWidthInPixelsMtlPixelFormatStartMachContinuousTimeStartDateEndMachContinuousTimeEndDateTimebaseRatio(name objectivec.IObject, pixels objectivec.IObject, pixels2 objectivec.IObject, format objectivec.IObject, time uint64, date objectivec.IObject, time2 uint64, date2 objectivec.IObject, ratio float64) SSCAMetalLayerConfiguration
+	JsonDescription(description uint64) objectivec.IObject
+	LayerName() string
+	MtlPixelFormat() foundation.NSNumber
 	StartDate() foundation.NSDate
 	SetStartDate(value foundation.NSDate)
-	EndDate() foundation.NSDate
-	SetEndDate(value foundation.NSDate)
 	StartMachContinuousTime() uint64
 	SetStartMachContinuousTime(value uint64)
-	EndMachContinuousTime() uint64
-	SetEndMachContinuousTime(value uint64)
+	StartMs() float64
+	StartNanoseconds() uint64
+	StartSeconds() float64
 	TimebaseRatio() float64
-	LayerName() string
-	HeightPixels() foundation.NSNumber
+	UpdateTimeRange(range_ objectivec.IObject)
 	WidthPixels() foundation.NSNumber
-	MtlPixelFormat() foundation.NSNumber
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithInterval(interval objectivec.IObject) SSCAMetalLayerConfiguration
+	InitWithLayerNameHeightInPixelsWidthInPixelsMtlPixelFormatStartMachContinuousTimeStartDateEndMachContinuousTimeEndDateTimebaseRatio(name objectivec.IObject, pixels objectivec.IObject, pixels2 objectivec.IObject, format objectivec.IObject, time uint64, date objectivec.IObject, time2 uint64, date2 objectivec.IObject, ratio float64) SSCAMetalLayerConfiguration
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -201,32 +201,24 @@ func NewSSCAMetalLayerConfigurationWithLayerNameHeightInPixelsWidthInPixelsMtlPi
 	return SSCAMetalLayerConfigurationFromID(rv)
 }
 
-func (s SSCAMetalLayerConfiguration) DurationSeconds() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
-	return rv
+func (s SSCAMetalLayerConfiguration) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
 }
 func (s SSCAMetalLayerConfiguration) DurationMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
 	return rv
 }
-func (s SSCAMetalLayerConfiguration) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
 func (s SSCAMetalLayerConfiguration) DurationMs() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
 	return rv
 }
-func (s SSCAMetalLayerConfiguration) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMetalLayerConfiguration) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
-	return rv
-}
 func (s SSCAMetalLayerConfiguration) DurationNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
+	return rv
+}
+func (s SSCAMetalLayerConfiguration) DurationSeconds() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
 	return rv
 }
 func (s SSCAMetalLayerConfiguration) EndMs() float64 {
@@ -249,6 +241,14 @@ func (s SSCAMetalLayerConfiguration) IncludeTimelines() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
 	return rv
 }
+func (s SSCAMetalLayerConfiguration) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMetalLayerConfiguration) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
+	return rv
+}
 func (s SSCAMetalLayerConfiguration) StartNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startNanoseconds"))
 	return rv
@@ -269,12 +269,13 @@ func (s SSCAMetalLayerConfiguration) InitWithLayerNameHeightInPixelsWidthInPixel
 	return rv
 }
 
-func (s SSCAMetalLayerConfiguration) StartDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
+func (s SSCAMetalLayerConfiguration) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SSCAMetalLayerConfiguration) SetStartDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartDate:"), value)
+func (s SSCAMetalLayerConfiguration) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SSCAMetalLayerConfiguration) EndDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
@@ -283,13 +284,6 @@ func (s SSCAMetalLayerConfiguration) EndDate() foundation.NSDate {
 func (s SSCAMetalLayerConfiguration) SetEndDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndDate:"), value)
 }
-func (s SSCAMetalLayerConfiguration) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
-	return rv
-}
-func (s SSCAMetalLayerConfiguration) SetStartMachContinuousTime(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
-}
 func (s SSCAMetalLayerConfiguration) EndMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
 	return rv
@@ -297,39 +291,45 @@ func (s SSCAMetalLayerConfiguration) EndMachContinuousTime() uint64 {
 func (s SSCAMetalLayerConfiguration) SetEndMachContinuousTime(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndMachContinuousTime:"), value)
 }
-func (s SSCAMetalLayerConfiguration) TimebaseRatio() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+func (s SSCAMetalLayerConfiguration) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
-}
-func (s SSCAMetalLayerConfiguration) LayerName() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("layerName"))
-	return foundation.NSStringFromID(rv).String()
 }
 func (s SSCAMetalLayerConfiguration) HeightPixels() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("heightPixels"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerConfiguration) WidthPixels() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("widthPixels"))
-	return foundation.NSNumberFromID(objc.ID(rv))
+func (s SSCAMetalLayerConfiguration) LayerName() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("layerName"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SSCAMetalLayerConfiguration) MtlPixelFormat() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mtlPixelFormat"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
-func (s SSCAMetalLayerConfiguration) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+func (s SSCAMetalLayerConfiguration) StartDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerConfiguration) SetStartDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartDate:"), value)
+}
+func (s SSCAMetalLayerConfiguration) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
 	return rv
 }
-func (s SSCAMetalLayerConfiguration) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SSCAMetalLayerConfiguration) SetStartMachContinuousTime(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
 }
-func (s SSCAMetalLayerConfiguration) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMetalLayerConfiguration) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
-func (s SSCAMetalLayerConfiguration) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMetalLayerConfiguration) TimebaseRatio() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+	return rv
+}
+func (s SSCAMetalLayerConfiguration) WidthPixels() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("widthPixels"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }

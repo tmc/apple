@@ -44,11 +44,11 @@ func (pc PLCoreServiceClass) Alloc() PLCoreService {
 
 // # Methods
 //
-//   - [PLCoreService.StartPreUnlockServices]
-//   - [PLCoreService.StopServices]
-//   - [PLCoreService.StartServices]
 //   - [PLCoreService.Services]
 //   - [PLCoreService.SetServices]
+//   - [PLCoreService.StartPreUnlockServices]
+//   - [PLCoreService.StartServices]
+//   - [PLCoreService.StopServices]
 type PLCoreService struct {
 	PLCoreOperator
 }
@@ -65,21 +65,21 @@ var _ IPLCoreService = PLCoreService{}
 //
 // # Methods
 //
-//   - [IPLCoreService.StartPreUnlockServices]
-//   - [IPLCoreService.StopServices]
-//   - [IPLCoreService.StartServices]
 //   - [IPLCoreService.Services]
 //   - [IPLCoreService.SetServices]
+//   - [IPLCoreService.StartPreUnlockServices]
+//   - [IPLCoreService.StartServices]
+//   - [IPLCoreService.StopServices]
 type IPLCoreService interface {
 	IPLCoreOperator
 
 	// Topic: Methods
 
-	StartPreUnlockServices()
-	StopServices()
-	StartServices()
 	Services() foundation.INSDictionary
 	SetServices(value foundation.INSDictionary)
+	StartPreUnlockServices()
+	StartServices()
+	StopServices()
 }
 
 // Init initializes the instance.
@@ -104,11 +104,11 @@ func NewPLCoreService() PLCoreService {
 func (p PLCoreService) StartPreUnlockServices() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startPreUnlockServices"))
 }
-func (p PLCoreService) StopServices() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopServices"))
-}
 func (p PLCoreService) StartServices() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startServices"))
+}
+func (p PLCoreService) StopServices() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopServices"))
 }
 
 func (p PLCoreService) Services() foundation.INSDictionary {

@@ -105,7 +105,7 @@ func NewGTSimulatorDeviceBrowserXPCProxyWithConnectionRemoteProperties(connectio
 
 func (g GTSimulatorDeviceBrowserXPCProxy) DevicePropertiesError(properties objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("deviceProperties:error:"), properties, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceProperties:error:"), properties, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

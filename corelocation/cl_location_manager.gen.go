@@ -1431,8 +1431,27 @@ func (l CLLocationManager) HeadingBody() CLBodyIdentifiable {
 	rv := objc.Send[objc.ID](l.ID, objc.Sel("headingBody"))
 	return CLBodyIdentifiableObjectFromID(rv)
 }
+
+// HeadingBodyChecked calls HeadingBody if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (l CLLocationManager) HeadingBodyChecked() (CLBodyIdentifiable, error) {
+	if !objc.RespondsToSelector(l.ID, objc.Sel("headingBody")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "headingBody"}
+	}
+	return l.HeadingBody(), nil
+}
 func (l CLLocationManager) SetHeadingBody(value CLBodyIdentifiable) {
 	objc.Send[struct{}](l.ID, objc.Sel("setHeadingBody:"), value)
+}
+
+// SetHeadingBodyChecked calls SetHeadingBody if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (l CLLocationManager) SetHeadingBodyChecked(value CLBodyIdentifiable) error {
+	if !objc.RespondsToSelector(l.ID, objc.Sel("setHeadingBody:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setHeadingBody:"}
+	}
+	l.SetHeadingBody(value)
+	return nil
 }
 
 // A Boolean value indicating whether the location manager is able to generate

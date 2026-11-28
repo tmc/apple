@@ -212,6 +212,16 @@ func (_AVCaptionRendererClass AVCaptionRendererClass) CaptionPreviewForProfileID
 	return foundation.NSAttributedStringFromID(rv)
 }
 
+// CaptionPreviewForProfileIDExtendedLanguageTagRenderSizeChecked calls CaptionPreviewForProfileIDExtendedLanguageTagRenderSize if the receiver responds to captionPreviewForProfileID:extendedLanguageTag:renderSize:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_AVCaptionRendererClass AVCaptionRendererClass) CaptionPreviewForProfileIDExtendedLanguageTagRenderSizeChecked(profileID string, extendedLanguageTag string, renderSize corefoundation.CGSize) (foundation.NSAttributedString, error) {
+	if !objc.RespondsToSelector(objc.ID(_AVCaptionRendererClass.class), objc.Sel("captionPreviewForProfileID:extendedLanguageTag:renderSize:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "captionPreviewForProfileID:extendedLanguageTag:renderSize:"}
+		return foundation.NSAttributedString{}, err
+	}
+	return _AVCaptionRendererClass.CaptionPreviewForProfileIDExtendedLanguageTagRenderSize(profileID, extendedLanguageTag, renderSize), nil
+}
+
 // The captions to render.
 //
 // # Discussion

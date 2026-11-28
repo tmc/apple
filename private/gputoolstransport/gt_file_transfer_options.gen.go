@@ -45,12 +45,12 @@ func (gc GTFileTransferOptionsClass) Alloc() GTFileTransferOptions {
 
 // # Methods
 //
-//   - [GTFileTransferOptions.EncodeWithCoder]
-//   - [GTFileTransferOptions.InitWithCoder]
 //   - [GTFileTransferOptions.ChunkSize]
 //   - [GTFileTransferOptions.SetChunkSize]
 //   - [GTFileTransferOptions.CompressionAlgorithm]
 //   - [GTFileTransferOptions.SetCompressionAlgorithm]
+//   - [GTFileTransferOptions.EncodeWithCoder]
+//   - [GTFileTransferOptions.InitWithCoder]
 type GTFileTransferOptions struct {
 	objectivec.Object
 }
@@ -67,23 +67,23 @@ var _ IGTFileTransferOptions = GTFileTransferOptions{}
 //
 // # Methods
 //
-//   - [IGTFileTransferOptions.EncodeWithCoder]
-//   - [IGTFileTransferOptions.InitWithCoder]
 //   - [IGTFileTransferOptions.ChunkSize]
 //   - [IGTFileTransferOptions.SetChunkSize]
 //   - [IGTFileTransferOptions.CompressionAlgorithm]
 //   - [IGTFileTransferOptions.SetCompressionAlgorithm]
+//   - [IGTFileTransferOptions.EncodeWithCoder]
+//   - [IGTFileTransferOptions.InitWithCoder]
 type IGTFileTransferOptions interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTFileTransferOptions
 	ChunkSize() uint64
 	SetChunkSize(value uint64)
 	CompressionAlgorithm() int64
 	SetCompressionAlgorithm(value int64)
+	EncodeWithCoder(coder foundation.INSCoder)
+	InitWithCoder(coder foundation.INSCoder) GTFileTransferOptions
 }
 
 // Init initializes the instance.

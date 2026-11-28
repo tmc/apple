@@ -4,6 +4,7 @@ package speechobjects
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/coreaudiotypes"
 	"github.com/tmc/apple/objc"
@@ -80,10 +81,10 @@ func NewSOAudioFileUtilities() SOAudioFileUtilities {
 }
 
 func (_SOAudioFileUtilitiesClass SOAudioFileUtilitiesClass) SampleDataFromContentsOfFileStreamDescription(file objectivec.IObject, description *coreaudiotypes.AudioStreamBasicDescription) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SOAudioFileUtilitiesClass.class), objc.Sel("sampleDataFromContentsOfFile:streamDescription:"), file, description)
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SOAudioFileUtilitiesClass.class), objc.Sel("sampleDataFromContentsOfFile:streamDescription:"), file, unsafe.Pointer(description))
 	return objectivec.Object{ID: rv}
 }
 func (_SOAudioFileUtilitiesClass SOAudioFileUtilitiesClass) WriteSampleDataToFileDataStreamDescriptionFileStreamDescription(data objectivec.IObject, file objectivec.IObject, description *coreaudiotypes.AudioStreamBasicDescription, description2 *coreaudiotypes.AudioStreamBasicDescription) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_SOAudioFileUtilitiesClass.class), objc.Sel("writeSampleData:toFile:dataStreamDescription:fileStreamDescription:"), data, file, description, description2)
+	rv := objc.SendIfResponds[bool](objc.ID(_SOAudioFileUtilitiesClass.class), objc.Sel("writeSampleData:toFile:dataStreamDescription:fileStreamDescription:"), data, file, unsafe.Pointer(description), unsafe.Pointer(description2))
 	return rv
 }

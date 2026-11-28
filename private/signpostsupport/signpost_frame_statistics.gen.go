@@ -46,16 +46,16 @@ func (sc SignpostFrameStatisticsClass) Alloc() SignpostFrameStatistics {
 // # Methods
 //
 //   - [SignpostFrameStatistics.DictionaryRepresentation]
-//   - [SignpostFrameStatistics.JsonDescription]
-//   - [SignpostFrameStatistics.UpdateTime]
-//   - [SignpostFrameStatistics.RenderTime]
 //   - [SignpostFrameStatistics.GpuTime]
-//   - [SignpostFrameStatistics.RenderAndGPUTime]
+//   - [SignpostFrameStatistics.JsonDescription]
 //   - [SignpostFrameStatistics.OffscreenPassCount]
+//   - [SignpostFrameStatistics.RenderAndGPUTime]
+//   - [SignpostFrameStatistics.RenderTime]
+//   - [SignpostFrameStatistics.UpdateTime]
+//   - [SignpostFrameStatistics.DebugDescription]
+//   - [SignpostFrameStatistics.Description]
 //   - [SignpostFrameStatistics.Hash]
 //   - [SignpostFrameStatistics.Superclass]
-//   - [SignpostFrameStatistics.Description]
-//   - [SignpostFrameStatistics.DebugDescription]
 type SignpostFrameStatistics struct {
 	objectivec.Object
 }
@@ -73,32 +73,32 @@ var _ ISignpostFrameStatistics = SignpostFrameStatistics{}
 // # Methods
 //
 //   - [ISignpostFrameStatistics.DictionaryRepresentation]
-//   - [ISignpostFrameStatistics.JsonDescription]
-//   - [ISignpostFrameStatistics.UpdateTime]
-//   - [ISignpostFrameStatistics.RenderTime]
 //   - [ISignpostFrameStatistics.GpuTime]
-//   - [ISignpostFrameStatistics.RenderAndGPUTime]
+//   - [ISignpostFrameStatistics.JsonDescription]
 //   - [ISignpostFrameStatistics.OffscreenPassCount]
+//   - [ISignpostFrameStatistics.RenderAndGPUTime]
+//   - [ISignpostFrameStatistics.RenderTime]
+//   - [ISignpostFrameStatistics.UpdateTime]
+//   - [ISignpostFrameStatistics.DebugDescription]
+//   - [ISignpostFrameStatistics.Description]
 //   - [ISignpostFrameStatistics.Hash]
 //   - [ISignpostFrameStatistics.Superclass]
-//   - [ISignpostFrameStatistics.Description]
-//   - [ISignpostFrameStatistics.DebugDescription]
 type ISignpostFrameStatistics interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	DictionaryRepresentation() objectivec.IObject
-	JsonDescription(description uint64) objectivec.IObject
-	UpdateTime() ISignpostSupportValueStats
-	RenderTime() ISignpostSupportValueStats
 	GpuTime() ISignpostSupportValueStats
-	RenderAndGPUTime() ISignpostSupportValueStats
+	JsonDescription(description uint64) objectivec.IObject
 	OffscreenPassCount() ISignpostSupportValueStats
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	RenderAndGPUTime() ISignpostSupportValueStats
+	RenderTime() ISignpostSupportValueStats
+	UpdateTime() ISignpostSupportValueStats
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -129,39 +129,39 @@ func (s SignpostFrameStatistics) JsonDescription(description uint64) objectivec.
 	return objectivec.Object{ID: rv}
 }
 
-func (s SignpostFrameStatistics) UpdateTime() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateTime"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
+func (s SignpostFrameStatistics) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostFrameStatistics) RenderTime() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderTime"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
+func (s SignpostFrameStatistics) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostFrameStatistics) GpuTime() ISignpostSupportValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuTime"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
-}
-func (s SignpostFrameStatistics) RenderAndGPUTime() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderAndGPUTime"))
-	return SignpostSupportValueStatsFromID(objc.ID(rv))
-}
-func (s SignpostFrameStatistics) OffscreenPassCount() ISignpostSupportValueStats {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("offscreenPassCount"))
 	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
 func (s SignpostFrameStatistics) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
-func (s SignpostFrameStatistics) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SignpostFrameStatistics) OffscreenPassCount() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("offscreenPassCount"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
-func (s SignpostFrameStatistics) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostFrameStatistics) RenderAndGPUTime() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderAndGPUTime"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
-func (s SignpostFrameStatistics) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostFrameStatistics) RenderTime() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderTime"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SignpostFrameStatistics) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
+func (s SignpostFrameStatistics) UpdateTime() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateTime"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }

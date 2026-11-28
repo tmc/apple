@@ -71,8 +71,8 @@ type IMLMetalDeviceObserver interface {
 
 	// Topic: Methods
 
-	CopyAllMTLDevicesWithHandlerDeviceObserver(handler VoidHandler, observer []objectivec.IObject) objectivec.IObject
-	StartObservingWithBlockDeviceObserver(block VoidHandler, observer []objectivec.IObject) objectivec.IObject
+	CopyAllMTLDevicesWithHandlerDeviceObserver(handler VoidHandler, observer *objc.ID) objectivec.IObject
+	StartObservingWithBlockDeviceObserver(block VoidHandler, observer *objc.ID) objectivec.IObject
 	StopObserving(observing objectivec.IObject)
 }
 
@@ -95,16 +95,16 @@ func NewMLMetalDeviceObserver() MLMetalDeviceObserver {
 	return rv
 }
 
-func (m MLMetalDeviceObserver) CopyAllMTLDevicesWithHandlerDeviceObserver(handler VoidHandler, observer []objectivec.IObject) objectivec.IObject {
+func (m MLMetalDeviceObserver) CopyAllMTLDevicesWithHandlerDeviceObserver(handler VoidHandler, observer *objc.ID) objectivec.IObject {
 	_block0, _ := NewVoidBlock(handler)
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyAllMTLDevicesWithHandler:deviceObserver:"), _block0, observer)
 	return objectivec.Object{ID: rv}
 }
-func (m MLMetalDeviceObserver) StartObservingWithBlockDeviceObserver(block VoidHandler, observer []objectivec.IObject) objectivec.IObject {
+func (m MLMetalDeviceObserver) StartObservingWithBlockDeviceObserver(block VoidHandler, observer *objc.ID) objectivec.IObject {
 	_block0, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("startObservingWithBlock:deviceObserver:"), _block0, observer)
 	return objectivec.Object{ID: rv}
 }
 func (m MLMetalDeviceObserver) StopObserving(observing objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("stopObserving:"), observing)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("stopObserving:"), observing)
 }

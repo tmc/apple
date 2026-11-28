@@ -45,18 +45,16 @@ func (sc SignpostUpdateSequenceIntervalClass) Alloc() SignpostUpdateSequenceInte
 
 // # Methods
 //
-//   - [SignpostUpdateSequenceInterval.IsImplicit]
 //   - [SignpostUpdateSequenceInterval._durationRelativeToLifetimeAndPreviousUpdate]
-//   - [SignpostUpdateSequenceInterval.IsPotentiallyLong]
-//   - [SignpostUpdateSequenceInterval.InitWithIntervalIsLong]
+//   - [SignpostUpdateSequenceInterval.Commits]
+//   - [SignpostUpdateSequenceInterval.SetCommits]
 //   - [SignpostUpdateSequenceInterval.FrameLifetime]
 //   - [SignpostUpdateSequenceInterval.SetFrameLifetime]
 //   - [SignpostUpdateSequenceInterval.Pid]
 //   - [SignpostUpdateSequenceInterval.SetPid]
-//   - [SignpostUpdateSequenceInterval.Commits]
-//   - [SignpostUpdateSequenceInterval.SetCommits]
-//   - [SignpostUpdateSequenceInterval.Implicit]
-//   - [SignpostUpdateSequenceInterval.PotentiallyLong]
+//   - [SignpostUpdateSequenceInterval.InitWithIntervalIsLong]
+//   - [SignpostUpdateSequenceInterval.IsImplicit]
+//   - [SignpostUpdateSequenceInterval.IsPotentiallyLong]
 type SignpostUpdateSequenceInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -73,35 +71,31 @@ var _ ISignpostUpdateSequenceInterval = SignpostUpdateSequenceInterval{}
 //
 // # Methods
 //
-//   - [ISignpostUpdateSequenceInterval.IsImplicit]
 //   - [ISignpostUpdateSequenceInterval._durationRelativeToLifetimeAndPreviousUpdate]
-//   - [ISignpostUpdateSequenceInterval.IsPotentiallyLong]
-//   - [ISignpostUpdateSequenceInterval.InitWithIntervalIsLong]
+//   - [ISignpostUpdateSequenceInterval.Commits]
+//   - [ISignpostUpdateSequenceInterval.SetCommits]
 //   - [ISignpostUpdateSequenceInterval.FrameLifetime]
 //   - [ISignpostUpdateSequenceInterval.SetFrameLifetime]
 //   - [ISignpostUpdateSequenceInterval.Pid]
 //   - [ISignpostUpdateSequenceInterval.SetPid]
-//   - [ISignpostUpdateSequenceInterval.Commits]
-//   - [ISignpostUpdateSequenceInterval.SetCommits]
-//   - [ISignpostUpdateSequenceInterval.Implicit]
-//   - [ISignpostUpdateSequenceInterval.PotentiallyLong]
+//   - [ISignpostUpdateSequenceInterval.InitWithIntervalIsLong]
+//   - [ISignpostUpdateSequenceInterval.IsImplicit]
+//   - [ISignpostUpdateSequenceInterval.IsPotentiallyLong]
 type ISignpostUpdateSequenceInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	IsImplicit() bool
 	_durationRelativeToLifetimeAndPreviousUpdate() uint64
-	IsPotentiallyLong() bool
-	InitWithIntervalIsLong(interval objectivec.IObject, _long bool) SignpostUpdateSequenceInterval
-	FrameLifetime() ISignpostFrameLifetimeInterval
-	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
-	Pid() int
-	SetPid(value int)
 	Commits() foundation.INSArray
 	SetCommits(value foundation.INSArray)
-	Implicit() bool
-	PotentiallyLong() bool
+	FrameLifetime() ISignpostFrameLifetimeInterval
+	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
+	Pid() int32
+	SetPid(value int32)
+	InitWithIntervalIsLong(interval objectivec.IObject, long bool) SignpostUpdateSequenceInterval
+	IsImplicit() bool
+	IsPotentiallyLong() bool
 }
 
 // Init initializes the instance.
@@ -129,9 +123,9 @@ func NewSignpostUpdateSequenceIntervalWithInterval(interval objectivec.IObject) 
 	return SignpostUpdateSequenceIntervalFromID(rv)
 }
 
-func NewSignpostUpdateSequenceIntervalWithIntervalIsLong(interval objectivec.IObject, _long bool) SignpostUpdateSequenceInterval {
+func NewSignpostUpdateSequenceIntervalWithIntervalIsLong(interval objectivec.IObject, long bool) SignpostUpdateSequenceInterval {
 	instance := getSignpostUpdateSequenceIntervalClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:isLong:"), interval, _long)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:isLong:"), interval, long)
 	return SignpostUpdateSequenceIntervalFromID(rv)
 }
 
@@ -141,10 +135,6 @@ func NewSignpostUpdateSequenceIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64
 	return SignpostUpdateSequenceIntervalFromID(rv)
 }
 
-func (s SignpostUpdateSequenceInterval) IsImplicit() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isImplicit"))
-	return rv
-}
 func (s SignpostUpdateSequenceInterval) _durationRelativeToLifetimeAndPreviousUpdate() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_durationRelativeToLifetimeAndPreviousUpdate"))
 	return rv
@@ -163,29 +153,11 @@ func (s SignpostUpdateSequenceInterval) DurationRelativeToLifetimeAndPreviousUpd
 func (s SignpostUpdateSequenceInterval) CanDurationRelativeToLifetimeAndPreviousUpdate() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_durationRelativeToLifetimeAndPreviousUpdate"))
 }
-func (s SignpostUpdateSequenceInterval) IsPotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
-	return rv
-}
-func (s SignpostUpdateSequenceInterval) InitWithIntervalIsLong(interval objectivec.IObject, _long bool) SignpostUpdateSequenceInterval {
-	rv := objc.SendIfResponds[SignpostUpdateSequenceInterval](s.ID, objc.Sel("initWithInterval:isLong:"), interval, _long)
+func (s SignpostUpdateSequenceInterval) InitWithIntervalIsLong(interval objectivec.IObject, long bool) SignpostUpdateSequenceInterval {
+	rv := objc.SendIfResponds[SignpostUpdateSequenceInterval](s.ID, objc.Sel("initWithInterval:isLong:"), interval, long)
 	return rv
 }
 
-func (s SignpostUpdateSequenceInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
-	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
-}
-func (s SignpostUpdateSequenceInterval) SetFrameLifetime(value ISignpostFrameLifetimeInterval) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetime:"), value)
-}
-func (s SignpostUpdateSequenceInterval) Pid() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("pid"))
-	return rv
-}
-func (s SignpostUpdateSequenceInterval) SetPid(value int) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPid:"), value)
-}
 func (s SignpostUpdateSequenceInterval) Commits() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("commits"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -193,11 +165,25 @@ func (s SignpostUpdateSequenceInterval) Commits() foundation.INSArray {
 func (s SignpostUpdateSequenceInterval) SetCommits(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCommits:"), value)
 }
-func (s SignpostUpdateSequenceInterval) Implicit() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("implicit"))
+func (s SignpostUpdateSequenceInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
+	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
+}
+func (s SignpostUpdateSequenceInterval) SetFrameLifetime(value ISignpostFrameLifetimeInterval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetime:"), value)
+}
+func (s SignpostUpdateSequenceInterval) IsImplicit() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isImplicit"))
 	return rv
 }
-func (s SignpostUpdateSequenceInterval) PotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("potentiallyLong"))
+func (s SignpostUpdateSequenceInterval) Pid() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("pid"))
+	return rv
+}
+func (s SignpostUpdateSequenceInterval) SetPid(value int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPid:"), value)
+}
+func (s SignpostUpdateSequenceInterval) IsPotentiallyLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
 	return rv
 }

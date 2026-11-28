@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,14 +47,13 @@ func (dc DvtVMUNodeGroupClass) Alloc() DvtVMUNodeGroup {
 
 // # Methods
 //
-//   - [DvtVMUNodeGroup.Dealloc]
 //   - [DvtVMUNodeGroup._createGroup]
 //   - [DvtVMUNodeGroup.AddNode]
-//   - [DvtVMUNodeGroup.Nodes]
 //   - [DvtVMUNodeGroup.Count]
 //   - [DvtVMUNodeGroup.EnumerateNodesWithBlock]
-//   - [DvtVMUNodeGroup.InitWithNameGraph]
 //   - [DvtVMUNodeGroup.Name]
+//   - [DvtVMUNodeGroup.Nodes]
+//   - [DvtVMUNodeGroup.InitWithNameGraph]
 type DvtVMUNodeGroup struct {
 	objectivec.Object
 }
@@ -73,27 +73,25 @@ var _ IDvtVMUNodeGroup = DvtVMUNodeGroup{}
 //
 // # Methods
 //
-//   - [IDvtVMUNodeGroup.Dealloc]
 //   - [IDvtVMUNodeGroup._createGroup]
 //   - [IDvtVMUNodeGroup.AddNode]
-//   - [IDvtVMUNodeGroup.Nodes]
 //   - [IDvtVMUNodeGroup.Count]
 //   - [IDvtVMUNodeGroup.EnumerateNodesWithBlock]
-//   - [IDvtVMUNodeGroup.InitWithNameGraph]
 //   - [IDvtVMUNodeGroup.Name]
+//   - [IDvtVMUNodeGroup.Nodes]
+//   - [IDvtVMUNodeGroup.InitWithNameGraph]
 type IDvtVMUNodeGroup interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
 	_createGroup()
 	AddNode(node uint32)
-	Nodes() unsafe.Pointer
 	Count() int64
-	EnumerateNodesWithBlock(block unsafe.Pointer)
-	InitWithNameGraph(name objectivec.IObject, graph objectivec.IObject) DvtVMUNodeGroup
+	EnumerateNodesWithBlock(block VoidHandler)
 	Name() string
+	Nodes() unsafe.Pointer
+	InitWithNameGraph(name objectivec.IObject, graph objectivec.IObject) DvtVMUNodeGroup
 }
 
 // Init initializes the instance.
@@ -115,15 +113,12 @@ func NewDvtVMUNodeGroup() DvtVMUNodeGroup {
 	return rv
 }
 
-func NewDVT_VMUNodeGroupWithNameGraph(name objectivec.IObject, graph objectivec.IObject) DvtVMUNodeGroup {
+func NewDvtVMUNodeGroupWithNameGraph(name objectivec.IObject, graph objectivec.IObject) DvtVMUNodeGroup {
 	instance := getDvtVMUNodeGroupClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:graph:"), name, graph)
 	return DvtVMUNodeGroupFromID(rv)
 }
 
-func (d DvtVMUNodeGroup) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
 func (d DvtVMUNodeGroup) _createGroup() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_createGroup"))
 }
@@ -145,16 +140,17 @@ func (d DvtVMUNodeGroup) CanCreateGroup() bool {
 func (d DvtVMUNodeGroup) AddNode(node uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addNode:"), node)
 }
-func (d DvtVMUNodeGroup) Nodes() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("nodes"))
-	return rv
-}
 func (d DvtVMUNodeGroup) Count() int64 {
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("count"))
 	return rv
 }
-func (d DvtVMUNodeGroup) EnumerateNodesWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateNodesWithBlock:"), block)
+func (d DvtVMUNodeGroup) EnumerateNodesWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
+}
+func (d DvtVMUNodeGroup) Nodes() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("nodes"))
+	return rv
 }
 func (d DvtVMUNodeGroup) InitWithNameGraph(name objectivec.IObject, graph objectivec.IObject) DvtVMUNodeGroup {
 	rv := objc.SendIfResponds[DvtVMUNodeGroup](d.ID, objc.Sel("initWithName:graph:"), name, graph)
@@ -164,4 +160,19 @@ func (d DvtVMUNodeGroup) InitWithNameGraph(name objectivec.IObject, graph object
 func (d DvtVMUNodeGroup) Name() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
+}
+
+// EnumerateNodesWithBlockSync is a synchronous wrapper around [DvtVMUNodeGroup.EnumerateNodesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUNodeGroup) EnumerateNodesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateNodesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

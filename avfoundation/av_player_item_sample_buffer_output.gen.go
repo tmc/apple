@@ -152,6 +152,46 @@ func NewPlayerItemSampleBufferOutputWithConfiguration(configuration IAVPlayerIte
 	return NewAVPlayerItemSampleBufferOutputWithConfiguration(configuration)
 }
 
+// NewAVPlayerItemSampleBufferOutputChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlayerItemSampleBufferOutputChecked() (AVPlayerItemSampleBufferOutput, error) {
+	if getAVPlayerItemSampleBufferOutputClass().class == 0 {
+		return AVPlayerItemSampleBufferOutput{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlayerItemSampleBufferOutputClass().class), objc.Sel("new")) {
+		return AVPlayerItemSampleBufferOutput{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVPlayerItemSampleBufferOutputClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVPlayerItemSampleBufferOutput{}, objc.ErrInitFailed
+	}
+	return AVPlayerItemSampleBufferOutputFromID(rv), nil
+}
+
+// NewAVPlayerItemSampleBufferOutputWithConfigurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlayerItemSampleBufferOutputWithConfigurationChecked(configuration IAVPlayerItemSampleBufferOutputConfiguration) (AVPlayerItemSampleBufferOutput, error) {
+	if getAVPlayerItemSampleBufferOutputClass().class == 0 {
+		return AVPlayerItemSampleBufferOutput{}, &objc.UnrecognizedSelectorError{Selector: "initWithConfiguration:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlayerItemSampleBufferOutputClass().class), objc.Sel("alloc")) {
+		return AVPlayerItemSampleBufferOutput{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVPlayerItemSampleBufferOutputClass().Alloc()
+	if instance.ID == 0 {
+		return AVPlayerItemSampleBufferOutput{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVPlayerItemSampleBufferOutput{}, &objc.UnrecognizedSelectorError{Selector: "initWithConfiguration:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
+	if rv == 0 {
+		return AVPlayerItemSampleBufferOutput{}, objc.ErrInitFailed
+	}
+	return AVPlayerItemSampleBufferOutputFromID(rv), nil
+}
+
 // Initializes an instance of [AVPlayerItemSampleBufferOutput].
 //
 // configuration: Specifies the kind and format of media data to be delivered.
@@ -160,4 +200,14 @@ func NewPlayerItemSampleBufferOutputWithConfiguration(configuration IAVPlayerIte
 func (p AVPlayerItemSampleBufferOutput) InitWithConfiguration(configuration IAVPlayerItemSampleBufferOutputConfiguration) AVPlayerItemSampleBufferOutput {
 	rv := objc.Send[AVPlayerItemSampleBufferOutput](p.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return rv
+}
+
+// InitWithConfigurationChecked calls InitWithConfiguration if the receiver responds to initWithConfiguration:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayerItemSampleBufferOutput) InitWithConfigurationChecked(configuration IAVPlayerItemSampleBufferOutputConfiguration) (AVPlayerItemSampleBufferOutput, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("initWithConfiguration:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithConfiguration:"}
+		return AVPlayerItemSampleBufferOutput{}, err
+	}
+	return p.InitWithConfiguration(configuration), nil
 }

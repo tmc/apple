@@ -45,7 +45,6 @@ func (vc VMUDepthGraphClass) Alloc() VMUDepthGraph {
 
 // # Methods
 //
-//   - [VMUDepthGraph.Dealloc]
 //   - [VMUDepthGraph._buildDepthMap]
 //   - [VMUDepthGraph._buildNextDepthIntoDepth]
 //   - [VMUDepthGraph._processNodesWithDepth]
@@ -68,7 +67,6 @@ var _ IVMUDepthGraph = VMUDepthGraph{}
 //
 // # Methods
 //
-//   - [IVMUDepthGraph.Dealloc]
 //   - [IVMUDepthGraph._buildDepthMap]
 //   - [IVMUDepthGraph._buildNextDepthIntoDepth]
 //   - [IVMUDepthGraph._processNodesWithDepth]
@@ -80,7 +78,6 @@ type IVMUDepthGraph interface {
 
 	// Topic: Methods
 
-	Dealloc()
 	_buildDepthMap()
 	_buildNextDepthIntoDepth(depth objectivec.IObject, into objectivec.IObject, depth2 uint32)
 	_processNodesWithDepth(nodes unsafe.Pointer, depth uint32)
@@ -114,9 +111,6 @@ func NewVMUDepthGraphWithGraph(graph objectivec.IObject) VMUDepthGraph {
 	return VMUDepthGraphFromID(rv)
 }
 
-func (v VMUDepthGraph) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
 func (v VMUDepthGraph) _buildDepthMap() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_buildDepthMap"))
 }

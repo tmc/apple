@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,16 +46,15 @@ func (pc PLXPCResponderOperatorCompositionClass) Alloc() PLXPCResponderOperatorC
 
 // # Methods
 //
-//   - [PLXPCResponderOperatorComposition.RespondToRequestForClientIDWithProcessNameWithKeyWithPayload]
-//   - [PLXPCResponderOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
-//   - [PLXPCResponderOperatorComposition.InitWithWorkQueueWithRegistrationWithBlock]
 //   - [PLXPCResponderOperatorComposition.Operator]
 //   - [PLXPCResponderOperatorComposition.SetOperator]
+//   - [PLXPCResponderOperatorComposition.Registration]
+//   - [PLXPCResponderOperatorComposition.RespondToRequestForClientIDWithProcessNameWithKeyWithPayload]
+//   - [PLXPCResponderOperatorComposition.SetOperatorBlock]
 //   - [PLXPCResponderOperatorComposition.WorkQueue]
 //   - [PLXPCResponderOperatorComposition.SetWorkQueue]
-//   - [PLXPCResponderOperatorComposition.Registration]
-//   - [PLXPCResponderOperatorComposition.OperatorBlock]
-//   - [PLXPCResponderOperatorComposition.SetOperatorBlock]
+//   - [PLXPCResponderOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
+//   - [PLXPCResponderOperatorComposition.InitWithWorkQueueWithRegistrationWithBlock]
 type PLXPCResponderOperatorComposition struct {
 	objectivec.Object
 }
@@ -72,31 +71,29 @@ var _ IPLXPCResponderOperatorComposition = PLXPCResponderOperatorComposition{}
 //
 // # Methods
 //
-//   - [IPLXPCResponderOperatorComposition.RespondToRequestForClientIDWithProcessNameWithKeyWithPayload]
-//   - [IPLXPCResponderOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
-//   - [IPLXPCResponderOperatorComposition.InitWithWorkQueueWithRegistrationWithBlock]
 //   - [IPLXPCResponderOperatorComposition.Operator]
 //   - [IPLXPCResponderOperatorComposition.SetOperator]
+//   - [IPLXPCResponderOperatorComposition.Registration]
+//   - [IPLXPCResponderOperatorComposition.RespondToRequestForClientIDWithProcessNameWithKeyWithPayload]
+//   - [IPLXPCResponderOperatorComposition.SetOperatorBlock]
 //   - [IPLXPCResponderOperatorComposition.WorkQueue]
 //   - [IPLXPCResponderOperatorComposition.SetWorkQueue]
-//   - [IPLXPCResponderOperatorComposition.Registration]
-//   - [IPLXPCResponderOperatorComposition.OperatorBlock]
-//   - [IPLXPCResponderOperatorComposition.SetOperatorBlock]
+//   - [IPLXPCResponderOperatorComposition.InitWithOperatorWithRegistrationWithBlock]
+//   - [IPLXPCResponderOperatorComposition.InitWithWorkQueueWithRegistrationWithBlock]
 type IPLXPCResponderOperatorComposition interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	RespondToRequestForClientIDWithProcessNameWithKeyWithPayload(id int16, name objectivec.IObject, key objectivec.IObject, payload objectivec.IObject) objectivec.IObject
-	InitWithOperatorWithRegistrationWithBlock(_operator objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCResponderOperatorComposition
-	InitWithWorkQueueWithRegistrationWithBlock(queue objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCResponderOperatorComposition
 	Operator() IPLOperator
 	SetOperator(value IPLOperator)
+	Registration() foundation.INSDictionary
+	RespondToRequestForClientIDWithProcessNameWithKeyWithPayload(id int16, name objectivec.IObject, key objectivec.IObject, payload objectivec.IObject) objectivec.IObject
+	SetOperatorBlock(block VoidHandler)
 	WorkQueue() objectivec.Object
 	SetWorkQueue(value objectivec.Object)
-	Registration() foundation.INSDictionary
-	OperatorBlock() unsafe.Pointer
-	SetOperatorBlock(value unsafe.Pointer)
+	InitWithOperatorWithRegistrationWithBlock(operator objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCResponderOperatorComposition
+	InitWithWorkQueueWithRegistrationWithBlock(queue objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCResponderOperatorComposition
 }
 
 // Init initializes the instance.
@@ -118,28 +115,25 @@ func NewPLXPCResponderOperatorComposition() PLXPCResponderOperatorComposition {
 	return rv
 }
 
-func NewPLXPCResponderOperatorCompositionWithOperatorWithRegistrationWithBlock(_operator objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCResponderOperatorComposition {
-	instance := getPLXPCResponderOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:withRegistration:withBlock:"), _operator, registration, block)
-	return PLXPCResponderOperatorCompositionFromID(rv)
-}
-
-func NewPLXPCResponderOperatorCompositionWithWorkQueueWithRegistrationWithBlock(queue objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCResponderOperatorComposition {
-	instance := getPLXPCResponderOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWorkQueue:withRegistration:withBlock:"), queue, registration, block)
-	return PLXPCResponderOperatorCompositionFromID(rv)
-}
-
 func (p PLXPCResponderOperatorComposition) RespondToRequestForClientIDWithProcessNameWithKeyWithPayload(id int16, name objectivec.IObject, key objectivec.IObject, payload objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("respondToRequestForClientID:withProcessName:withKey:withPayload:"), id, name, key, payload)
 	return objectivec.Object{ID: rv}
 }
-func (p PLXPCResponderOperatorComposition) InitWithOperatorWithRegistrationWithBlock(_operator objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCResponderOperatorComposition {
-	rv := objc.SendIfResponds[PLXPCResponderOperatorComposition](p.ID, objc.Sel("initWithOperator:withRegistration:withBlock:"), _operator, registration, block)
+
+var _plxpcresponderoperatorcomposition_setoperatorblock_p0_key byte
+
+func (p PLXPCResponderOperatorComposition) SetOperatorBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+}
+func (p PLXPCResponderOperatorComposition) InitWithOperatorWithRegistrationWithBlock(operator objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCResponderOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLXPCResponderOperatorComposition](p.ID, objc.Sel("initWithOperator:withRegistration:withBlock:"), operator, registration, _block2)
 	return rv
 }
-func (p PLXPCResponderOperatorComposition) InitWithWorkQueueWithRegistrationWithBlock(queue objectivec.IObject, registration objectivec.IObject, block unsafe.Pointer) PLXPCResponderOperatorComposition {
-	rv := objc.SendIfResponds[PLXPCResponderOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:withRegistration:withBlock:"), queue, registration, block)
+func (p PLXPCResponderOperatorComposition) InitWithWorkQueueWithRegistrationWithBlock(queue objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCResponderOperatorComposition {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLXPCResponderOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:withRegistration:withBlock:"), queue, registration, _block2)
 	return rv
 }
 
@@ -150,6 +144,10 @@ func (p PLXPCResponderOperatorComposition) Operator() IPLOperator {
 func (p PLXPCResponderOperatorComposition) SetOperator(value IPLOperator) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperator:"), value)
 }
+func (p PLXPCResponderOperatorComposition) Registration() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registration"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
 func (p PLXPCResponderOperatorComposition) WorkQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("workQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
@@ -157,14 +155,48 @@ func (p PLXPCResponderOperatorComposition) WorkQueue() objectivec.Object {
 func (p PLXPCResponderOperatorComposition) SetWorkQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWorkQueue:"), value)
 }
-func (p PLXPCResponderOperatorComposition) Registration() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registration"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
+
+// SetOperatorBlockSync is a synchronous wrapper around [PLXPCResponderOperatorComposition.SetOperatorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLXPCResponderOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetOperatorBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLXPCResponderOperatorComposition) OperatorBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("operatorBlock"))
-	return rv
+
+// InitWithOperatorWithRegistrationWithBlockSync is a synchronous wrapper around [PLXPCResponderOperatorComposition.InitWithOperatorWithRegistrationWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLXPCResponderOperatorComposition) InitWithOperatorWithRegistrationWithBlockSync(ctx context.Context, operator objectivec.IObject, registration objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithOperatorWithRegistrationWithBlock(operator, registration, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLXPCResponderOperatorComposition) SetOperatorBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), value)
+
+// InitWithWorkQueueWithRegistrationWithBlockSync is a synchronous wrapper around [PLXPCResponderOperatorComposition.InitWithWorkQueueWithRegistrationWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLXPCResponderOperatorComposition) InitWithWorkQueueWithRegistrationWithBlockSync(ctx context.Context, queue objectivec.IObject, registration objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithWorkQueueWithRegistrationWithBlock(queue, registration, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

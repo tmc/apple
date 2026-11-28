@@ -47,17 +47,17 @@ func (sc SignpostAggregationAccumulatorEntryClass) Alloc() SignpostAggregationAc
 //
 //   - [SignpostAggregationAccumulatorEntry._handleInterval]
 //   - [SignpostAggregationAccumulatorEntry._initWithSubsystemCategoryNameAggregationDescriptionIncludeRawIntervals]
-//   - [SignpostAggregationAccumulatorEntry.MutableAggregationCreationErrorCounts]
-//   - [SignpostAggregationAccumulatorEntry.MutableAggregationAdditionErrorCounts]
-//   - [SignpostAggregationAccumulatorEntry.Subsystem]
-//   - [SignpostAggregationAccumulatorEntry.Category]
-//   - [SignpostAggregationAccumulatorEntry.Name]
+//   - [SignpostAggregationAccumulatorEntry.AccumulatedAggregation]
+//   - [SignpostAggregationAccumulatorEntry.AggregationAdditionErrorCounts]
+//   - [SignpostAggregationAccumulatorEntry.AggregationCreationErrorCounts]
 //   - [SignpostAggregationAccumulatorEntry.AggregationDescription]
 //   - [SignpostAggregationAccumulatorEntry.AggregationSignature]
+//   - [SignpostAggregationAccumulatorEntry.Category]
 //   - [SignpostAggregationAccumulatorEntry.IncludeRawIntervals]
-//   - [SignpostAggregationAccumulatorEntry.AggregationCreationErrorCounts]
-//   - [SignpostAggregationAccumulatorEntry.AggregationAdditionErrorCounts]
-//   - [SignpostAggregationAccumulatorEntry.AccumulatedAggregation]
+//   - [SignpostAggregationAccumulatorEntry.MutableAggregationAdditionErrorCounts]
+//   - [SignpostAggregationAccumulatorEntry.MutableAggregationCreationErrorCounts]
+//   - [SignpostAggregationAccumulatorEntry.Name]
+//   - [SignpostAggregationAccumulatorEntry.Subsystem]
 type SignpostAggregationAccumulatorEntry struct {
 	objectivec.Object
 }
@@ -76,17 +76,17 @@ var _ ISignpostAggregationAccumulatorEntry = SignpostAggregationAccumulatorEntry
 //
 //   - [ISignpostAggregationAccumulatorEntry._handleInterval]
 //   - [ISignpostAggregationAccumulatorEntry._initWithSubsystemCategoryNameAggregationDescriptionIncludeRawIntervals]
-//   - [ISignpostAggregationAccumulatorEntry.MutableAggregationCreationErrorCounts]
-//   - [ISignpostAggregationAccumulatorEntry.MutableAggregationAdditionErrorCounts]
-//   - [ISignpostAggregationAccumulatorEntry.Subsystem]
-//   - [ISignpostAggregationAccumulatorEntry.Category]
-//   - [ISignpostAggregationAccumulatorEntry.Name]
+//   - [ISignpostAggregationAccumulatorEntry.AccumulatedAggregation]
+//   - [ISignpostAggregationAccumulatorEntry.AggregationAdditionErrorCounts]
+//   - [ISignpostAggregationAccumulatorEntry.AggregationCreationErrorCounts]
 //   - [ISignpostAggregationAccumulatorEntry.AggregationDescription]
 //   - [ISignpostAggregationAccumulatorEntry.AggregationSignature]
+//   - [ISignpostAggregationAccumulatorEntry.Category]
 //   - [ISignpostAggregationAccumulatorEntry.IncludeRawIntervals]
-//   - [ISignpostAggregationAccumulatorEntry.AggregationCreationErrorCounts]
-//   - [ISignpostAggregationAccumulatorEntry.AggregationAdditionErrorCounts]
-//   - [ISignpostAggregationAccumulatorEntry.AccumulatedAggregation]
+//   - [ISignpostAggregationAccumulatorEntry.MutableAggregationAdditionErrorCounts]
+//   - [ISignpostAggregationAccumulatorEntry.MutableAggregationCreationErrorCounts]
+//   - [ISignpostAggregationAccumulatorEntry.Name]
+//   - [ISignpostAggregationAccumulatorEntry.Subsystem]
 type ISignpostAggregationAccumulatorEntry interface {
 	objectivec.IObject
 
@@ -94,17 +94,17 @@ type ISignpostAggregationAccumulatorEntry interface {
 
 	_handleInterval(interval objectivec.IObject)
 	_initWithSubsystemCategoryNameAggregationDescriptionIncludeRawIntervals(subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject, description objectivec.IObject, intervals bool) objectivec.IObject
-	MutableAggregationCreationErrorCounts() foundation.INSDictionary
-	MutableAggregationAdditionErrorCounts() foundation.INSDictionary
-	Subsystem() string
-	Category() string
-	Name() string
+	AccumulatedAggregation() ISignpostAggregation
+	AggregationAdditionErrorCounts() foundation.INSDictionary
+	AggregationCreationErrorCounts() foundation.INSDictionary
 	AggregationDescription() string
 	AggregationSignature() string
+	Category() string
 	IncludeRawIntervals() bool
-	AggregationCreationErrorCounts() foundation.INSDictionary
-	AggregationAdditionErrorCounts() foundation.INSDictionary
-	AccumulatedAggregation() ISignpostAggregation
+	MutableAggregationAdditionErrorCounts() foundation.INSDictionary
+	MutableAggregationCreationErrorCounts() foundation.INSDictionary
+	Name() string
+	Subsystem() string
 }
 
 // Init initializes the instance.
@@ -182,25 +182,17 @@ func (_SignpostAggregationAccumulatorEntryClass SignpostAggregationAccumulatorEn
 	return objc.RespondsToSelector(objc.ID(_SignpostAggregationAccumulatorEntryClass.class), objc.Sel("_bumpErrorCount:countDict:"))
 }
 
-func (s SignpostAggregationAccumulatorEntry) MutableAggregationCreationErrorCounts() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableAggregationCreationErrorCounts"))
+func (s SignpostAggregationAccumulatorEntry) AccumulatedAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("accumulatedAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SignpostAggregationAccumulatorEntry) AggregationAdditionErrorCounts() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationAdditionErrorCounts"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (s SignpostAggregationAccumulatorEntry) MutableAggregationAdditionErrorCounts() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableAggregationAdditionErrorCounts"))
+func (s SignpostAggregationAccumulatorEntry) AggregationCreationErrorCounts() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationCreationErrorCounts"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (s SignpostAggregationAccumulatorEntry) Subsystem() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationAccumulatorEntry) Category() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("category"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostAggregationAccumulatorEntry) Name() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostAggregationAccumulatorEntry) AggregationDescription() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationDescription"))
@@ -210,19 +202,27 @@ func (s SignpostAggregationAccumulatorEntry) AggregationSignature() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationSignature"))
 	return foundation.NSStringFromID(rv).String()
 }
+func (s SignpostAggregationAccumulatorEntry) Category() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("category"))
+	return foundation.NSStringFromID(rv).String()
+}
 func (s SignpostAggregationAccumulatorEntry) IncludeRawIntervals() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeRawIntervals"))
 	return rv
 }
-func (s SignpostAggregationAccumulatorEntry) AggregationCreationErrorCounts() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationCreationErrorCounts"))
+func (s SignpostAggregationAccumulatorEntry) MutableAggregationAdditionErrorCounts() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableAggregationAdditionErrorCounts"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (s SignpostAggregationAccumulatorEntry) AggregationAdditionErrorCounts() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("aggregationAdditionErrorCounts"))
+func (s SignpostAggregationAccumulatorEntry) MutableAggregationCreationErrorCounts() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableAggregationCreationErrorCounts"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (s SignpostAggregationAccumulatorEntry) AccumulatedAggregation() ISignpostAggregation {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("accumulatedAggregation"))
-	return SignpostAggregationFromID(objc.ID(rv))
+func (s SignpostAggregationAccumulatorEntry) Name() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostAggregationAccumulatorEntry) Subsystem() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
+	return foundation.NSStringFromID(rv).String()
 }

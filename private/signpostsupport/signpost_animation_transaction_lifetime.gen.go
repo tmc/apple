@@ -45,11 +45,11 @@ func (sc SignpostAnimationTransactionLifetimeClass) Alloc() SignpostAnimationTra
 
 // # Methods
 //
-//   - [SignpostAnimationTransactionLifetime.TransactionSeed]
-//   - [SignpostAnimationTransactionLifetime.SwapId]
+//   - [SignpostAnimationTransactionLifetime.ExecutablePath]
 //   - [SignpostAnimationTransactionLifetime.Pid]
 //   - [SignpostAnimationTransactionLifetime.ProcessName]
-//   - [SignpostAnimationTransactionLifetime.ExecutablePath]
+//   - [SignpostAnimationTransactionLifetime.SwapId]
+//   - [SignpostAnimationTransactionLifetime.TransactionSeed]
 type SignpostAnimationTransactionLifetime struct {
 	SignpostAnimationSubInterval
 }
@@ -66,21 +66,21 @@ var _ ISignpostAnimationTransactionLifetime = SignpostAnimationTransactionLifeti
 //
 // # Methods
 //
-//   - [ISignpostAnimationTransactionLifetime.TransactionSeed]
-//   - [ISignpostAnimationTransactionLifetime.SwapId]
+//   - [ISignpostAnimationTransactionLifetime.ExecutablePath]
 //   - [ISignpostAnimationTransactionLifetime.Pid]
 //   - [ISignpostAnimationTransactionLifetime.ProcessName]
-//   - [ISignpostAnimationTransactionLifetime.ExecutablePath]
+//   - [ISignpostAnimationTransactionLifetime.SwapId]
+//   - [ISignpostAnimationTransactionLifetime.TransactionSeed]
 type ISignpostAnimationTransactionLifetime interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	TransactionSeed() uint32
-	SwapId() uint32
-	Pid() int
-	ProcessName() string
 	ExecutablePath() string
+	Pid() int32
+	ProcessName() string
+	SwapId() uint32
+	TransactionSeed() uint32
 }
 
 // Init initializes the instance.
@@ -114,23 +114,23 @@ func NewSignpostAnimationTransactionLifetimeWithStartMCTEndMCTTimebaseRatio(mct 
 	return SignpostAnimationTransactionLifetimeFromID(rv)
 }
 
-func (s SignpostAnimationTransactionLifetime) TransactionSeed() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("transactionSeed"))
-	return rv
+func (s SignpostAnimationTransactionLifetime) ExecutablePath() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePath"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostAnimationTransactionLifetime) SwapId() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("swapId"))
-	return rv
-}
-func (s SignpostAnimationTransactionLifetime) Pid() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("pid"))
+func (s SignpostAnimationTransactionLifetime) Pid() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("pid"))
 	return rv
 }
 func (s SignpostAnimationTransactionLifetime) ProcessName() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostAnimationTransactionLifetime) ExecutablePath() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePath"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostAnimationTransactionLifetime) SwapId() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("swapId"))
+	return rv
+}
+func (s SignpostAnimationTransactionLifetime) TransactionSeed() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("transactionSeed"))
+	return rv
 }

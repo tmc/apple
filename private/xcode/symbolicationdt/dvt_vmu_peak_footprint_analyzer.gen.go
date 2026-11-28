@@ -83,7 +83,7 @@ func NewDvtVMUPeakFootprintAnalyzer() DvtVMUPeakFootprintAnalyzer {
 	return rv
 }
 
-func NewDVT_VMUPeakFootprintAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUPeakFootprintAnalyzer {
+func NewDvtVMUPeakFootprintAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUPeakFootprintAnalyzer {
 	instance := getDvtVMUPeakFootprintAnalyzerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUPeakFootprintAnalyzerFromID(rv)

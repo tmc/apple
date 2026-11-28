@@ -44,8 +44,8 @@ func (pc PLEnhancedTaskingAgentClass) Alloc() PLEnhancedTaskingAgent {
 
 // # Methods
 //
-//   - [PLEnhancedTaskingAgent.GetSignpostNameValueGroupTypeFor]
 //   - [PLEnhancedTaskingAgent.AggregatedSignpostDataWithEntryKeyWithStartDateWithEndDateWithSignpostNameWithProcessWithDataDict]
+//   - [PLEnhancedTaskingAgent.GetSignpostNameValueGroupTypeFor]
 //   - [PLEnhancedTaskingAgent.LogAggregatedDataFromSignpostWithPayloadWithStartDateWithEndDate]
 type PLEnhancedTaskingAgent struct {
 	PLAgent
@@ -63,16 +63,16 @@ var _ IPLEnhancedTaskingAgent = PLEnhancedTaskingAgent{}
 //
 // # Methods
 //
-//   - [IPLEnhancedTaskingAgent.GetSignpostNameValueGroupTypeFor]
 //   - [IPLEnhancedTaskingAgent.AggregatedSignpostDataWithEntryKeyWithStartDateWithEndDateWithSignpostNameWithProcessWithDataDict]
+//   - [IPLEnhancedTaskingAgent.GetSignpostNameValueGroupTypeFor]
 //   - [IPLEnhancedTaskingAgent.LogAggregatedDataFromSignpostWithPayloadWithStartDateWithEndDate]
 type IPLEnhancedTaskingAgent interface {
 	IPLAgent
 
 	// Topic: Methods
 
-	GetSignpostNameValueGroupTypeFor(_for objectivec.IObject) int
 	AggregatedSignpostDataWithEntryKeyWithStartDateWithEndDateWithSignpostNameWithProcessWithDataDict(key objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, name objectivec.IObject, process objectivec.IObject, dict objectivec.IObject) objectivec.IObject
+	GetSignpostNameValueGroupTypeFor(for_ objectivec.IObject) int32
 	LogAggregatedDataFromSignpostWithPayloadWithStartDateWithEndDate(payload objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject)
 }
 
@@ -101,36 +101,36 @@ func NewPLEnhancedTaskingAgentForTest() PLEnhancedTaskingAgent {
 	return PLEnhancedTaskingAgentFromID(rv)
 }
 
-func (p PLEnhancedTaskingAgent) GetSignpostNameValueGroupTypeFor(_for objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("getSignpostNameValueGroupTypeFor:"), _for)
-	return rv
-}
 func (p PLEnhancedTaskingAgent) AggregatedSignpostDataWithEntryKeyWithStartDateWithEndDateWithSignpostNameWithProcessWithDataDict(key objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, name objectivec.IObject, process objectivec.IObject, dict objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("aggregatedSignpostDataWithEntryKey:withStartDate:withEndDate:withSignpostName:withProcess:withDataDict:"), key, date, date2, name, process, dict)
 	return objectivec.Object{ID: rv}
+}
+func (p PLEnhancedTaskingAgent) GetSignpostNameValueGroupTypeFor(for_ objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("getSignpostNameValueGroupTypeFor:"), for_)
+	return rv
 }
 func (p PLEnhancedTaskingAgent) LogAggregatedDataFromSignpostWithPayloadWithStartDateWithEndDate(payload objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logAggregatedDataFromSignpostWithPayload:withStartDate:withEndDate:"), payload, date, date2)
 }
 
+func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) AllowlistForSignpostAggregatedData() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("allowlistForSignpostAggregatedData"))
+	return objectivec.Object{ID: rv}
+}
 func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) EntryEventIntervalDefinitionInProcessAnimation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("entryEventIntervalDefinitionInProcessAnimation"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) EntryEventIntervalDefinitionScrollView() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("entryEventIntervalDefinitionScrollView"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) EntryEventIntervalDefinitionUINavigationController() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("entryEventIntervalDefinitionUINavigationController"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) AllowlistForSignpostAggregatedData() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("allowlistForSignpostAggregatedData"))
-	return objectivec.Object{ID: rv}
-}
 func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) EntryEventNoneDefinitionAppSwitchTrigger() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("entryEventNoneDefinitionAppSwitchTrigger"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) EntryEventIntervalDefinitionScrollView() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("entryEventIntervalDefinitionScrollView"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) LogAggregatedDataFromSignpostWithStartDateWithEndDate(date objectivec.IObject, date2 objectivec.IObject) {

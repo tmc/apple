@@ -257,6 +257,17 @@ func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersProtectionC
 	objc.Send[objc.ID](c.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"), identifiers, protectionClass, _block2)
 }
 
+// SearchableItemsForIdentifiersProtectionClassSearchableItemsHandlerChecked calls SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler if the receiver responds to searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersProtectionClassSearchableItemsHandlerChecked(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler) error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"}
+		return err
+	}
+	c.SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers, protectionClass, searchableItemsHandler)
+	return nil
+}
+
 // Requests that the delegate provide searchable items for the provided
 // identifiers.
 //

@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayFetchImageBlockClass) Alloc() GTReplayFetchImageBlock {
 
 // # Methods
 //
-//   - [GTReplayFetchImageBlock.DispatchUID]
-//   - [GTReplayFetchImageBlock.SetDispatchUID]
 //   - [GTReplayFetchImageBlock.Index]
 //   - [GTReplayFetchImageBlock.SetIndex]
 type GTReplayFetchImageBlock struct {
@@ -65,8 +62,6 @@ var _ IGTReplayFetchImageBlock = GTReplayFetchImageBlock{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchImageBlock.DispatchUID]
-//   - [IGTReplayFetchImageBlock.SetDispatchUID]
 //   - [IGTReplayFetchImageBlock.Index]
 //   - [IGTReplayFetchImageBlock.SetIndex]
 type IGTReplayFetchImageBlock interface {
@@ -74,8 +69,6 @@ type IGTReplayFetchImageBlock interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	Index() uint32
 	SetIndex(value uint32)
 }
@@ -111,13 +104,6 @@ func NewGTReplayFetchImageBlockWithCoder(coder objectivec.IObject) GTReplayFetch
 	return GTReplayFetchImageBlockFromID(rv)
 }
 
-func (g GTReplayFetchImageBlock) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayFetchImageBlock) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayFetchImageBlock) Index() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("index"))
 	return rv

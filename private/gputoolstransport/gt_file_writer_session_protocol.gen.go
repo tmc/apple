@@ -3,8 +3,6 @@
 package gputoolstransport
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -14,14 +12,14 @@ import (
 type GTFileWriterSession interface {
 	objectivec.IObject
 
-	// SessionWithFileEntriesRelativeToURLOptionsError protocol.
-	SessionWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error)
-
 	// Finish protocol.
 	Finish(finish []objectivec.IObject) bool
 
+	// SessionWithFileEntriesRelativeToURLOptionsError protocol.
+	SessionWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error)
+
 	// WriteFileDataCompletionHandler protocol.
-	WriteFileDataCompletionHandler(data objectivec.IObject, handler unsafe.Pointer)
+	WriteFileDataCompletionHandler(data objectivec.IObject, handler ErrorHandler)
 }
 
 // GTFileWriterSessionObject wraps an existing Objective-C object that conforms to the GTFileWriterSession protocol.
@@ -41,6 +39,10 @@ func GTFileWriterSessionObjectFromID(id objc.ID) GTFileWriterSessionObject {
 	}
 }
 
+func (o GTFileWriterSessionObject) Finish(finish []objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("finish:"), objectivec.IObjectSliceToNSArray(finish))
+	return rv
+}
 func (o GTFileWriterSessionObject) SessionWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("sessionWithFileEntries:relativeToURL:options:error:"), entries, url, options)
 	if err != nil {
@@ -48,10 +50,7 @@ func (o GTFileWriterSessionObject) SessionWithFileEntriesRelativeToURLOptionsErr
 	}
 	return objectivec.Object{ID: rv}, nil
 }
-func (o GTFileWriterSessionObject) Finish(finish []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("finish:"), objectivec.IObjectSliceToNSArray(finish))
-	return rv
-}
-func (o GTFileWriterSessionObject) WriteFileDataCompletionHandler(data objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("writeFileData:completionHandler:"), data, handler)
+func (o GTFileWriterSessionObject) WriteFileDataCompletionHandler(data objectivec.IObject, handler ErrorHandler) {
+	_block1, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("writeFileData:completionHandler:"), data, _block1)
 }

@@ -298,8 +298,8 @@ type INSDocumentController interface {
 	// Topic: Autosaving
 
 	// The time interval (in seconds) for periodic autosaving.
-	AutosavingDelay() foundation.TimeInterval
-	SetAutosavingDelay(value foundation.TimeInterval)
+	AutosavingDelay() foundation.NSTimeInterval
+	SetAutosavingDelay(value foundation.NSTimeInterval)
 
 	// Topic: Closing Documents
 
@@ -1462,11 +1462,11 @@ func (d NSDocumentController) DefaultType() string {
 // message. The default value is `0`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/autosavingDelay
-func (d NSDocumentController) AutosavingDelay() foundation.TimeInterval {
+func (d NSDocumentController) AutosavingDelay() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("autosavingDelay"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (d NSDocumentController) SetAutosavingDelay(value foundation.TimeInterval) {
+func (d NSDocumentController) SetAutosavingDelay(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setAutosavingDelay:"), value)
 }
 

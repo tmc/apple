@@ -44,9 +44,9 @@ func (gc GTMTLDiagnosticsServiceXPCProxyClass) Alloc() GTMTLDiagnosticsServiceXP
 
 // # Methods
 //
-//   - [GTMTLDiagnosticsServiceXPCProxy.RegisterObserver]
 //   - [GTMTLDiagnosticsServiceXPCProxy.DeregisterObserver]
 //   - [GTMTLDiagnosticsServiceXPCProxy.RaiseRuntimeIssue]
+//   - [GTMTLDiagnosticsServiceXPCProxy.RegisterObserver]
 //   - [GTMTLDiagnosticsServiceXPCProxy.InitWithConnectionRemoteProperties]
 type GTMTLDiagnosticsServiceXPCProxy struct {
 	objectivec.Object
@@ -64,18 +64,18 @@ var _ IGTMTLDiagnosticsServiceXPCProxy = GTMTLDiagnosticsServiceXPCProxy{}
 //
 // # Methods
 //
-//   - [IGTMTLDiagnosticsServiceXPCProxy.RegisterObserver]
 //   - [IGTMTLDiagnosticsServiceXPCProxy.DeregisterObserver]
 //   - [IGTMTLDiagnosticsServiceXPCProxy.RaiseRuntimeIssue]
+//   - [IGTMTLDiagnosticsServiceXPCProxy.RegisterObserver]
 //   - [IGTMTLDiagnosticsServiceXPCProxy.InitWithConnectionRemoteProperties]
 type IGTMTLDiagnosticsServiceXPCProxy interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	RegisterObserver(observer objectivec.IObject) uint64
 	DeregisterObserver(observer uint64)
 	RaiseRuntimeIssue(issue objectivec.IObject)
+	RegisterObserver(observer objectivec.IObject) uint64
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTMTLDiagnosticsServiceXPCProxy
 }
 
@@ -104,15 +104,15 @@ func NewGTMTLDiagnosticsServiceXPCProxyWithConnectionRemoteProperties(connection
 	return GTMTLDiagnosticsServiceXPCProxyFromID(rv)
 }
 
-func (g GTMTLDiagnosticsServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
-	return rv
-}
 func (g GTMTLDiagnosticsServiceXPCProxy) DeregisterObserver(observer uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTMTLDiagnosticsServiceXPCProxy) RaiseRuntimeIssue(issue objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("raiseRuntimeIssue:"), issue)
+}
+func (g GTMTLDiagnosticsServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
+	return rv
 }
 func (g GTMTLDiagnosticsServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTMTLDiagnosticsServiceXPCProxy {
 	rv := objc.SendIfResponds[GTMTLDiagnosticsServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)

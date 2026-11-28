@@ -17,7 +17,7 @@ type GCSwitchPositionInput interface {
 	// The range of possible values for the switch.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCSwitchPositionInput/positionRange
-	PositionRange() foundation.Range
+	PositionRange() foundation.NSRange
 
 	// A Boolean value that indicates whether the position change is sequential.
 	//
@@ -37,12 +37,12 @@ type GCSwitchPositionInput interface {
 	// A timestamp for when the profile reports the last position.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCSwitchPositionInput/lastPositionTimestamp
-	LastPositionTimestamp() foundation.TimeInterval
+	LastPositionTimestamp() foundation.NSTimeInterval
 
 	// The time in seconds between the current and previous positions.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCSwitchPositionInput/lastPositionLatency
-	LastPositionLatency() foundation.TimeInterval
+	LastPositionLatency() foundation.NSTimeInterval
 
 	// One or more physical actions the user performs to manipulate the input.
 	//
@@ -70,9 +70,9 @@ func GCSwitchPositionInputObjectFromID(id objc.ID) GCSwitchPositionInputObject {
 // The range of possible values for the switch.
 //
 // See: https://developer.apple.com/documentation/GameController/GCSwitchPositionInput/positionRange
-func (o GCSwitchPositionInputObject) PositionRange() foundation.Range {
+func (o GCSwitchPositionInputObject) PositionRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("positionRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // A Boolean value that indicates whether the position change is sequential.
@@ -117,9 +117,9 @@ func (o GCSwitchPositionInputObject) Position() int {
 // between positions, subtract a previous value from the current value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCSwitchPositionInput/lastPositionTimestamp
-func (o GCSwitchPositionInputObject) LastPositionTimestamp() foundation.TimeInterval {
+func (o GCSwitchPositionInputObject) LastPositionTimestamp() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastPositionTimestamp"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The time in seconds between the current and previous positions.
@@ -130,9 +130,9 @@ func (o GCSwitchPositionInputObject) LastPositionTimestamp() foundation.TimeInte
 // that accrues on the device or when it transmits the event.
 //
 // See: https://developer.apple.com/documentation/GameController/GCSwitchPositionInput/lastPositionLatency
-func (o GCSwitchPositionInputObject) LastPositionLatency() foundation.TimeInterval {
+func (o GCSwitchPositionInputObject) LastPositionLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastPositionLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // One or more physical actions the user performs to manipulate the input.

@@ -173,8 +173,8 @@ func (d DTAssetService) Hash() uint64 {
 	return rv
 }
 func (d DTAssetService) OndemandConnection() foundation.NSXPCConnection {
-	rv := objc.SendIfResponds[foundation.NSXPCConnection](d.ID, objc.Sel("ondemandConnection"))
-	return foundation.NSXPCConnection(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ondemandConnection"))
+	return foundation.NSXPCConnectionFromID(objc.ID(rv))
 }
 func (d DTAssetService) SetOndemandConnection(value foundation.NSXPCConnection) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOndemandConnection:"), value)

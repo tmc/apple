@@ -44,16 +44,16 @@ func (dc DvtVMUBacktraceRecursionInfoClass) Alloc() DvtVMUBacktraceRecursionInfo
 
 // # Methods
 //
-//   - [DvtVMUBacktraceRecursionInfo.Dictionary]
-//   - [DvtVMUBacktraceRecursionInfo.InitWithDictionary]
-//   - [DvtVMUBacktraceRecursionInfo.KeyPC]
-//   - [DvtVMUBacktraceRecursionInfo.SetKeyPC]
-//   - [DvtVMUBacktraceRecursionInfo.HottestElided]
-//   - [DvtVMUBacktraceRecursionInfo.SetHottestElided]
 //   - [DvtVMUBacktraceRecursionInfo.ColdestElided]
 //   - [DvtVMUBacktraceRecursionInfo.SetColdestElided]
 //   - [DvtVMUBacktraceRecursionInfo.Depth]
 //   - [DvtVMUBacktraceRecursionInfo.SetDepth]
+//   - [DvtVMUBacktraceRecursionInfo.Dictionary]
+//   - [DvtVMUBacktraceRecursionInfo.HottestElided]
+//   - [DvtVMUBacktraceRecursionInfo.SetHottestElided]
+//   - [DvtVMUBacktraceRecursionInfo.KeyPC]
+//   - [DvtVMUBacktraceRecursionInfo.SetKeyPC]
+//   - [DvtVMUBacktraceRecursionInfo.InitWithDictionary]
 type DvtVMUBacktraceRecursionInfo struct {
 	objectivec.Object
 }
@@ -75,31 +75,31 @@ var _ IDvtVMUBacktraceRecursionInfo = DvtVMUBacktraceRecursionInfo{}
 //
 // # Methods
 //
-//   - [IDvtVMUBacktraceRecursionInfo.Dictionary]
-//   - [IDvtVMUBacktraceRecursionInfo.InitWithDictionary]
-//   - [IDvtVMUBacktraceRecursionInfo.KeyPC]
-//   - [IDvtVMUBacktraceRecursionInfo.SetKeyPC]
-//   - [IDvtVMUBacktraceRecursionInfo.HottestElided]
-//   - [IDvtVMUBacktraceRecursionInfo.SetHottestElided]
 //   - [IDvtVMUBacktraceRecursionInfo.ColdestElided]
 //   - [IDvtVMUBacktraceRecursionInfo.SetColdestElided]
 //   - [IDvtVMUBacktraceRecursionInfo.Depth]
 //   - [IDvtVMUBacktraceRecursionInfo.SetDepth]
+//   - [IDvtVMUBacktraceRecursionInfo.Dictionary]
+//   - [IDvtVMUBacktraceRecursionInfo.HottestElided]
+//   - [IDvtVMUBacktraceRecursionInfo.SetHottestElided]
+//   - [IDvtVMUBacktraceRecursionInfo.KeyPC]
+//   - [IDvtVMUBacktraceRecursionInfo.SetKeyPC]
+//   - [IDvtVMUBacktraceRecursionInfo.InitWithDictionary]
 type IDvtVMUBacktraceRecursionInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dictionary() objectivec.IObject
-	InitWithDictionary(dictionary objectivec.IObject) DvtVMUBacktraceRecursionInfo
-	KeyPC() uint64
-	SetKeyPC(value uint64)
-	HottestElided() uint32
-	SetHottestElided(value uint32)
 	ColdestElided() uint32
 	SetColdestElided(value uint32)
 	Depth() uint32
 	SetDepth(value uint32)
+	Dictionary() objectivec.IObject
+	HottestElided() uint32
+	SetHottestElided(value uint32)
+	KeyPC() uint64
+	SetKeyPC(value uint64)
+	InitWithDictionary(dictionary objectivec.IObject) DvtVMUBacktraceRecursionInfo
 }
 
 // Init initializes the instance.
@@ -121,7 +121,7 @@ func NewDvtVMUBacktraceRecursionInfo() DvtVMUBacktraceRecursionInfo {
 	return rv
 }
 
-func NewDVT_VMUBacktraceRecursionInfoWithDictionary(dictionary objectivec.IObject) DvtVMUBacktraceRecursionInfo {
+func NewDvtVMUBacktraceRecursionInfoWithDictionary(dictionary objectivec.IObject) DvtVMUBacktraceRecursionInfo {
 	instance := getDvtVMUBacktraceRecursionInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return DvtVMUBacktraceRecursionInfoFromID(rv)
@@ -136,20 +136,6 @@ func (d DvtVMUBacktraceRecursionInfo) InitWithDictionary(dictionary objectivec.I
 	return rv
 }
 
-func (d DvtVMUBacktraceRecursionInfo) KeyPC() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("keyPC"))
-	return rv
-}
-func (d DvtVMUBacktraceRecursionInfo) SetKeyPC(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setKeyPC:"), value)
-}
-func (d DvtVMUBacktraceRecursionInfo) HottestElided() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("hottestElided"))
-	return rv
-}
-func (d DvtVMUBacktraceRecursionInfo) SetHottestElided(value uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHottestElided:"), value)
-}
 func (d DvtVMUBacktraceRecursionInfo) ColdestElided() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("coldestElided"))
 	return rv
@@ -163,4 +149,18 @@ func (d DvtVMUBacktraceRecursionInfo) Depth() uint32 {
 }
 func (d DvtVMUBacktraceRecursionInfo) SetDepth(value uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDepth:"), value)
+}
+func (d DvtVMUBacktraceRecursionInfo) HottestElided() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("hottestElided"))
+	return rv
+}
+func (d DvtVMUBacktraceRecursionInfo) SetHottestElided(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHottestElided:"), value)
+}
+func (d DvtVMUBacktraceRecursionInfo) KeyPC() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("keyPC"))
+	return rv
+}
+func (d DvtVMUBacktraceRecursionInfo) SetKeyPC(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setKeyPC:"), value)
 }

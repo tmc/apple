@@ -46,12 +46,12 @@ func (rc RbdcConverterHelperClass) Alloc() RbdcConverterHelper {
 // # Methods
 //
 //   - [RbdcConverterHelper.CloseXPCConnection]
-//   - [RbdcConverterHelper.CreateXPCConnection]
-//   - [RbdcConverterHelper.CopyRBDCLogsToPathWithServiceType]
-//   - [RbdcConverterHelper.IsProcessRbdcAllowed]
-//   - [RbdcConverterHelper.ProcessRbdcWithServiceType]
 //   - [RbdcConverterHelper.ConnectionToServer]
 //   - [RbdcConverterHelper.SetConnectionToServer]
+//   - [RbdcConverterHelper.CopyRBDCLogsToPathWithServiceType]
+//   - [RbdcConverterHelper.CreateXPCConnection]
+//   - [RbdcConverterHelper.IsProcessRbdcAllowed]
+//   - [RbdcConverterHelper.ProcessRbdcWithServiceType]
 type RbdcConverterHelper struct {
 	objectivec.Object
 }
@@ -69,24 +69,24 @@ var _ IRbdcConverterHelper = RbdcConverterHelper{}
 // # Methods
 //
 //   - [IRbdcConverterHelper.CloseXPCConnection]
-//   - [IRbdcConverterHelper.CreateXPCConnection]
-//   - [IRbdcConverterHelper.CopyRBDCLogsToPathWithServiceType]
-//   - [IRbdcConverterHelper.IsProcessRbdcAllowed]
-//   - [IRbdcConverterHelper.ProcessRbdcWithServiceType]
 //   - [IRbdcConverterHelper.ConnectionToServer]
 //   - [IRbdcConverterHelper.SetConnectionToServer]
+//   - [IRbdcConverterHelper.CopyRBDCLogsToPathWithServiceType]
+//   - [IRbdcConverterHelper.CreateXPCConnection]
+//   - [IRbdcConverterHelper.IsProcessRbdcAllowed]
+//   - [IRbdcConverterHelper.ProcessRbdcWithServiceType]
 type IRbdcConverterHelper interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	CloseXPCConnection()
-	CreateXPCConnection() objectivec.IObject
-	CopyRBDCLogsToPathWithServiceType(path objectivec.IObject, type_ int) objectivec.IObject
-	IsProcessRbdcAllowed() bool
-	ProcessRbdcWithServiceType(rbdc objectivec.IObject, type_ int) objectivec.IObject
 	ConnectionToServer() foundation.NSXPCConnection
 	SetConnectionToServer(value foundation.NSXPCConnection)
+	CopyRBDCLogsToPathWithServiceType(path objectivec.IObject, type_ int32) objectivec.IObject
+	CreateXPCConnection() objectivec.IObject
+	IsProcessRbdcAllowed() bool
+	ProcessRbdcWithServiceType(rbdc objectivec.IObject, type_ int32) objectivec.IObject
 }
 
 // Init initializes the instance.
@@ -111,19 +111,19 @@ func NewRbdcConverterHelper() RbdcConverterHelper {
 func (r RbdcConverterHelper) CloseXPCConnection() {
 	objc.SendIfResponds[objc.ID](r.ID, objc.Sel("closeXPCConnection"))
 }
-func (r RbdcConverterHelper) CreateXPCConnection() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](r.ID, objc.Sel("createXPCConnection"))
+func (r RbdcConverterHelper) CopyRBDCLogsToPathWithServiceType(path objectivec.IObject, type_ int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](r.ID, objc.Sel("copyRBDCLogsToPath:withServiceType:"), path, type_)
 	return objectivec.Object{ID: rv}
 }
-func (r RbdcConverterHelper) CopyRBDCLogsToPathWithServiceType(path objectivec.IObject, type_ int) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](r.ID, objc.Sel("copyRBDCLogsToPath:withServiceType:"), path, type_)
+func (r RbdcConverterHelper) CreateXPCConnection() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](r.ID, objc.Sel("createXPCConnection"))
 	return objectivec.Object{ID: rv}
 }
 func (r RbdcConverterHelper) IsProcessRbdcAllowed() bool {
 	rv := objc.SendIfResponds[bool](r.ID, objc.Sel("isProcessRbdcAllowed"))
 	return rv
 }
-func (r RbdcConverterHelper) ProcessRbdcWithServiceType(rbdc objectivec.IObject, type_ int) objectivec.IObject {
+func (r RbdcConverterHelper) ProcessRbdcWithServiceType(rbdc objectivec.IObject, type_ int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](r.ID, objc.Sel("processRbdc:withServiceType:"), rbdc, type_)
 	return objectivec.Object{ID: rv}
 }

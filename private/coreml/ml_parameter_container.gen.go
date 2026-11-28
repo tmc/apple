@@ -126,7 +126,7 @@ func NewMLParameterContainerWithCoder(coder objectivec.IObject) MLParameterConta
 }
 
 func (m MLParameterContainer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLParameterContainer) SetCurrentValueForKeyError(value objectivec.IObject, key objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID

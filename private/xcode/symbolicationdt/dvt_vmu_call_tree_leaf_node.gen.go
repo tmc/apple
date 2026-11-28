@@ -94,7 +94,7 @@ func NewDvtVMUCallTreeLeafNode() DvtVMUCallTreeLeafNode {
 	return rv
 }
 
-func NewDVT_VMUCallTreeLeafNodeWithNameAddressCountNumBytes(name objectivec.IObject, address []uint64, count uint32, bytes uint64) DvtVMUCallTreeLeafNode {
+func NewDvtVMUCallTreeLeafNodeWithNameAddressCountNumBytes(name objectivec.IObject, address []uint64, count uint32, bytes uint64) DvtVMUCallTreeLeafNode {
 	instance := getDvtVMUCallTreeLeafNodeClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:address:count:numBytes:"), name, objc.CArray(address), count, bytes)
 	return DvtVMUCallTreeLeafNodeFromID(rv)

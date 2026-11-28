@@ -280,7 +280,7 @@ func (e ETTaskDefinition) PrivateDoTrainingOnDataForNumberOfEpochsWithCallbackEr
 
 }
 func (e ETTaskDefinition) ReloadOnRuntimePlatform(platform []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("reloadOnRuntimePlatform:"), objectivec.IObjectSliceToNSArray(platform))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("reloadOnRuntimePlatform:"), objectivec.IObjectSliceToNSArray(platform))
 }
 func (e ETTaskDefinition) SaveNetworkInplaceError(network objectivec.IObject, inplace bool) (bool, error) {
 	var errorPtr objc.ID
@@ -348,7 +348,7 @@ func (e ETTaskDefinition) SetWeightsOfInferenceNetworkLoadedFromAndSaveToError(f
 
 }
 func (e ETTaskDefinition) SetupInputOutputShapes(shapes []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setupInputOutputShapes:"), objectivec.IObjectSliceToNSArray(shapes))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupInputOutputShapes:"), objectivec.IObjectSliceToNSArray(shapes))
 }
 func (e ETTaskDefinition) SetupShapesForBlobsWithError(shapes unsafe.Pointer, blobs objectivec.IObject) error {
 	var errorPtr objc.ID
@@ -361,7 +361,7 @@ func (e ETTaskDefinition) SetupShapesForBlobsWithError(shapes unsafe.Pointer, bl
 
 }
 func (e ETTaskDefinition) ShareWeights() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("shareWeights"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("shareWeights"))
 }
 func (e ETTaskDefinition) InitWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError(definition objectivec.IObject, definition2 objectivec.IObject, definition3 objectivec.IObject, definition4 objectivec.IObject, platform uint64) (ETTaskDefinition, error) {
 	var errorPtr objc.ID

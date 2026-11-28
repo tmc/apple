@@ -1187,8 +1187,27 @@ func (u URLSessionConfiguration) AllowsUltraConstrainedNetworkAccess() bool {
 	rv := objc.Send[bool](u.ID, objc.Sel("allowsUltraConstrainedNetworkAccess"))
 	return rv
 }
+
+// AllowsUltraConstrainedNetworkAccessChecked calls AllowsUltraConstrainedNetworkAccess if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (u URLSessionConfiguration) AllowsUltraConstrainedNetworkAccessChecked() (bool, error) {
+	if !objc.RespondsToSelector(u.ID, objc.Sel("allowsUltraConstrainedNetworkAccess")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "allowsUltraConstrainedNetworkAccess"}
+	}
+	return u.AllowsUltraConstrainedNetworkAccess(), nil
+}
 func (u URLSessionConfiguration) SetAllowsUltraConstrainedNetworkAccess(value bool) {
 	objc.Send[struct{}](u.ID, objc.Sel("setAllowsUltraConstrainedNetworkAccess:"), value)
+}
+
+// SetAllowsUltraConstrainedNetworkAccessChecked calls SetAllowsUltraConstrainedNetworkAccess if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (u URLSessionConfiguration) SetAllowsUltraConstrainedNetworkAccessChecked(value bool) error {
+	if !objc.RespondsToSelector(u.ID, objc.Sel("setAllowsUltraConstrainedNetworkAccess:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setAllowsUltraConstrainedNetworkAccess:"}
+	}
+	u.SetAllowsUltraConstrainedNetworkAccess(value)
+	return nil
 }
 
 // See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/enablesEarlyData

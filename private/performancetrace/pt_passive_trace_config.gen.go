@@ -44,12 +44,12 @@ func (pc PTPassiveTraceConfigClass) Alloc() PTPassiveTraceConfig {
 
 // # Methods
 //
-//   - [PTPassiveTraceConfig.ResetPassiveCollectionSettings]
 //   - [PTPassiveTraceConfig.ApplySetting]
 //   - [PTPassiveTraceConfig.CancelCurrentSettingWithoutCollecting]
 //   - [PTPassiveTraceConfig.CollectLookbackIntervalWithTraceNamePrefixTriggerUserNotificationErrorOut]
 //   - [PTPassiveTraceConfig.CollectThenClearCurrentSettingWithTraceNamePrefixTriggerUserNotificationErrorOut]
 //   - [PTPassiveTraceConfig.CollectWithStartDateEndDateTraceNamePrefixTriggerUserNotificationErrorOut]
+//   - [PTPassiveTraceConfig.ConnectionInvalidated]
 //   - [PTPassiveTraceConfig.FetchCollectAppInFocus]
 //   - [PTPassiveTraceConfig.FetchCollectLoggingAppLaunch]
 //   - [PTPassiveTraceConfig.FetchCollectLoggingHangs]
@@ -67,6 +67,7 @@ func (pc PTPassiveTraceConfigClass) Alloc() PTPassiveTraceConfig {
 //   - [PTPassiveTraceConfig.FetchRecordingStartDate]
 //   - [PTPassiveTraceConfig.InstrumentationConfigLocked]
 //   - [PTPassiveTraceConfig.PingServiceErrorOut]
+//   - [PTPassiveTraceConfig.ResetPassiveCollectionSettings]
 //   - [PTPassiveTraceConfig.UpdateCollectAppInFocus]
 //   - [PTPassiveTraceConfig.UpdateCollectLoggingAppLaunch]
 //   - [PTPassiveTraceConfig.UpdateCollectLoggingHangs]
@@ -81,7 +82,6 @@ func (pc PTPassiveTraceConfigClass) Alloc() PTPassiveTraceConfig {
 //   - [PTPassiveTraceConfig.UpdatePerfPowerMetricMonitorEnabled]
 //   - [PTPassiveTraceConfig.UpdatePerfPowerMetricMonitoredProcesses]
 //   - [PTPassiveTraceConfig.UpdateRecordingStartDate]
-//   - [PTPassiveTraceConfig.ConnectionInvalidated]
 type PTPassiveTraceConfig struct {
 	objectivec.Object
 }
@@ -98,12 +98,12 @@ var _ IPTPassiveTraceConfig = PTPassiveTraceConfig{}
 //
 // # Methods
 //
-//   - [IPTPassiveTraceConfig.ResetPassiveCollectionSettings]
 //   - [IPTPassiveTraceConfig.ApplySetting]
 //   - [IPTPassiveTraceConfig.CancelCurrentSettingWithoutCollecting]
 //   - [IPTPassiveTraceConfig.CollectLookbackIntervalWithTraceNamePrefixTriggerUserNotificationErrorOut]
 //   - [IPTPassiveTraceConfig.CollectThenClearCurrentSettingWithTraceNamePrefixTriggerUserNotificationErrorOut]
 //   - [IPTPassiveTraceConfig.CollectWithStartDateEndDateTraceNamePrefixTriggerUserNotificationErrorOut]
+//   - [IPTPassiveTraceConfig.ConnectionInvalidated]
 //   - [IPTPassiveTraceConfig.FetchCollectAppInFocus]
 //   - [IPTPassiveTraceConfig.FetchCollectLoggingAppLaunch]
 //   - [IPTPassiveTraceConfig.FetchCollectLoggingHangs]
@@ -121,6 +121,7 @@ var _ IPTPassiveTraceConfig = PTPassiveTraceConfig{}
 //   - [IPTPassiveTraceConfig.FetchRecordingStartDate]
 //   - [IPTPassiveTraceConfig.InstrumentationConfigLocked]
 //   - [IPTPassiveTraceConfig.PingServiceErrorOut]
+//   - [IPTPassiveTraceConfig.ResetPassiveCollectionSettings]
 //   - [IPTPassiveTraceConfig.UpdateCollectAppInFocus]
 //   - [IPTPassiveTraceConfig.UpdateCollectLoggingAppLaunch]
 //   - [IPTPassiveTraceConfig.UpdateCollectLoggingHangs]
@@ -135,18 +136,17 @@ var _ IPTPassiveTraceConfig = PTPassiveTraceConfig{}
 //   - [IPTPassiveTraceConfig.UpdatePerfPowerMetricMonitorEnabled]
 //   - [IPTPassiveTraceConfig.UpdatePerfPowerMetricMonitoredProcesses]
 //   - [IPTPassiveTraceConfig.UpdateRecordingStartDate]
-//   - [IPTPassiveTraceConfig.ConnectionInvalidated]
 type IPTPassiveTraceConfig interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ResetPassiveCollectionSettings(settings []objectivec.IObject) bool
 	ApplySetting(setting uint64) objectivec.IObject
 	CancelCurrentSettingWithoutCollecting() objectivec.IObject
 	CollectLookbackIntervalWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject
 	CollectThenClearCurrentSettingWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject
 	CollectWithStartDateEndDateTraceNamePrefixTriggerUserNotificationErrorOut(date objectivec.IObject, date2 objectivec.IObject, prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject
+	ConnectionInvalidated() bool
 	FetchCollectAppInFocus(focus []objectivec.IObject) objectivec.IObject
 	FetchCollectLoggingAppLaunch(launch []objectivec.IObject) objectivec.IObject
 	FetchCollectLoggingHangs(hangs []objectivec.IObject) objectivec.IObject
@@ -164,6 +164,7 @@ type IPTPassiveTraceConfig interface {
 	FetchRecordingStartDate(date []objectivec.IObject) objectivec.IObject
 	InstrumentationConfigLocked(locked []objectivec.IObject) objectivec.IObject
 	PingServiceErrorOut(service objectivec.IObject, out []objectivec.IObject) objectivec.IObject
+	ResetPassiveCollectionSettings(settings []objectivec.IObject) bool
 	UpdateCollectAppInFocus(focus objectivec.IObject) objectivec.IObject
 	UpdateCollectLoggingAppLaunch(launch objectivec.IObject) objectivec.IObject
 	UpdateCollectLoggingHangs(hangs objectivec.IObject) objectivec.IObject
@@ -178,7 +179,6 @@ type IPTPassiveTraceConfig interface {
 	UpdatePerfPowerMetricMonitorEnabled(enabled objectivec.IObject) objectivec.IObject
 	UpdatePerfPowerMetricMonitoredProcesses(processes objectivec.IObject) objectivec.IObject
 	UpdateRecordingStartDate(date objectivec.IObject) objectivec.IObject
-	ConnectionInvalidated() bool
 }
 
 // Init initializes the instance.
@@ -200,10 +200,6 @@ func NewPTPassiveTraceConfig() PTPassiveTraceConfig {
 	return rv
 }
 
-func (p PTPassiveTraceConfig) ResetPassiveCollectionSettings(settings []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("resetPassiveCollectionSettings:"), objectivec.IObjectSliceToNSArray(settings))
-	return rv
-}
 func (p PTPassiveTraceConfig) ApplySetting(setting uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("applySetting:"), setting)
 	return objectivec.Object{ID: rv}
@@ -291,6 +287,10 @@ func (p PTPassiveTraceConfig) InstrumentationConfigLocked(locked []objectivec.IO
 func (p PTPassiveTraceConfig) PingServiceErrorOut(service objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("pingService:errorOut:"), service, objectivec.IObjectSliceToNSArray(out))
 	return objectivec.Object{ID: rv}
+}
+func (p PTPassiveTraceConfig) ResetPassiveCollectionSettings(settings []objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("resetPassiveCollectionSettings:"), objectivec.IObjectSliceToNSArray(settings))
+	return rv
 }
 func (p PTPassiveTraceConfig) UpdateCollectAppInFocus(focus objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateCollectAppInFocus:"), focus)

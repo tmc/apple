@@ -5,6 +5,7 @@ package metalserializer
 import (
 	"unsafe"
 
+	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -13,20 +14,41 @@ import (
 type MTLDeserializerProtocol interface {
 	objectivec.IObject
 
-	// DeleteResource protocol.
-	DeleteResource(resource uint32)
+	// DecodeSegmentsLengthsCountInto protocol.
+	DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths *uint64, count uint64, into objectivec.IObject)
 
 	// DeleteObjectWithSerializedDataSerializedDataSize protocol.
 	DeleteObjectWithSerializedDataSerializedDataSize(data string, size uint64)
 
+	// DeleteResource protocol.
+	DeleteResource(resource uint32)
+
+	// GenerateResourceRefs protocol.
+	GenerateResourceRefs() bool
+
+	// GetArgumentBufferLayoutForReference protocol.
+	GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject
+
+	// GetArgumentEncoderForReference protocol.
+	GetArgumentEncoderForReference(reference uint32) objectivec.IObject
+
 	// GetBufferForReference protocol.
 	GetBufferForReference(reference uint32) objectivec.IObject
+
+	// GetBytesDataSizeCommand protocol.
+	GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer)
+
+	// GetCommandQueueForReference protocol.
+	GetCommandQueueForReference(reference uint32) objectivec.IObject
 
 	// GetComputePipelineStateForReference protocol.
 	GetComputePipelineStateForReference(reference uint32) objectivec.IObject
 
 	// GetDepthStencilStateForReference protocol.
 	GetDepthStencilStateForReference(reference uint32) objectivec.IObject
+
+	// GetEventForReference protocol.
+	GetEventForReference(reference uint32) objectivec.IObject
 
 	// GetFenceForReference protocol.
 	GetFenceForReference(reference uint32) objectivec.IObject
@@ -49,15 +71,6 @@ type MTLDeserializerProtocol interface {
 	// GetTextureForReference protocol.
 	GetTextureForReference(reference uint32) objectivec.IObject
 
-	// RegisterBuffer protocol.
-	RegisterBuffer(buffer objectivec.IObject) uint32
-
-	// GetBytesDataSizeCommand protocol.
-	GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer)
-
-	// GetEventForReference protocol.
-	GetEventForReference(reference uint32) objectivec.IObject
-
 	// NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator protocol.
 	NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator(metallib objectivec.IObject, data string, size uint64, triple objectivec.IObject, allocator objectivec.IObject) bool
 
@@ -74,16 +87,25 @@ type MTLDeserializerProtocol interface {
 	NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator(handle objectivec.IObject, data string, size uint64, allocator objectivec.IObject)
 
 	// NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator protocol.
-	NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iosurface uintptr, data string, size uint64, allocator objectivec.IObject)
+	NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iOSurface iosurface.IOSurfaceRef, data string, size uint64, allocator objectivec.IObject)
 
 	// NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator protocol.
-	NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block unsafe.Pointer, allocator objectivec.IObject)
+	NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block Uint32Handler, allocator objectivec.IObject)
 
 	// OperationWithSerializedDataSerializedDataSize protocol.
 	OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool
 
 	// OperationWithSerializedDataSerializedDataSizeAllocator protocol.
 	OperationWithSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) bool
+
+	// RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout protocol.
+	RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32
+
+	// RegisterArgumentEncoderForReferenceArgumentEncoder protocol.
+	RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32
+
+	// RegisterBuffer protocol.
+	RegisterBuffer(buffer objectivec.IObject) uint32
 
 	// RegisterBufferForReferenceBuffer protocol.
 	RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32
@@ -93,27 +115,6 @@ type MTLDeserializerProtocol interface {
 
 	// RegisterCommandQueueForReferenceCommandQueue protocol.
 	RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32
-
-	// SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef protocol.
-	SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths *uint64, count uint64, completed unsafe.Pointer, completed2 unsafe.Pointer, ref uint32)
-
-	// GetArgumentEncoderForReference protocol.
-	GetArgumentEncoderForReference(reference uint32) objectivec.IObject
-
-	// DecodeSegmentsLengthsCountInto protocol.
-	DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths *uint64, count uint64, into objectivec.IObject)
-
-	// GetArgumentBufferLayoutForReference protocol.
-	GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject
-
-	// GetCommandQueueForReference protocol.
-	GetCommandQueueForReference(reference uint32) objectivec.IObject
-
-	// RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout protocol.
-	RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32
-
-	// RegisterArgumentEncoderForReferenceArgumentEncoder protocol.
-	RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32
 
 	// RegisterComputePipelineStateForReferenceComputePipeline protocol.
 	RegisterComputePipelineStateForReferenceComputePipeline(reference uint32, pipeline objectivec.IObject) uint32
@@ -160,14 +161,36 @@ func MTLDeserializerProtocolObjectFromID(id objc.ID) MTLDeserializerProtocolObje
 	}
 }
 
-func (o MTLDeserializerProtocolObject) DeleteResource(resource uint32) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("deleteResource:"), resource)
+func (o MTLDeserializerProtocolObject) DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths *uint64, count uint64, into objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("decodeSegments:lengths:count:into:"), objc.CArray(segments), objc.CArray(lengths), count, into)
 }
 func (o MTLDeserializerProtocolObject) DeleteObjectWithSerializedDataSerializedDataSize(data string, size uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("deleteObjectWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
 }
+func (o MTLDeserializerProtocolObject) DeleteResource(resource uint32) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("deleteResource:"), resource)
+}
+func (o MTLDeserializerProtocolObject) GenerateResourceRefs() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("generateResourceRefs"))
+	return rv
+}
+func (o MTLDeserializerProtocolObject) GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getArgumentBufferLayoutForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (o MTLDeserializerProtocolObject) GetArgumentEncoderForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getArgumentEncoderForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
 func (o MTLDeserializerProtocolObject) GetBufferForReference(reference uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getBufferForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (o MTLDeserializerProtocolObject) GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("getBytes:dataSize:command:"), bytes, size, command)
+}
+func (o MTLDeserializerProtocolObject) GetCommandQueueForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getCommandQueueForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeserializerProtocolObject) GetComputePipelineStateForReference(reference uint32) objectivec.IObject {
@@ -176,6 +199,10 @@ func (o MTLDeserializerProtocolObject) GetComputePipelineStateForReference(refer
 }
 func (o MTLDeserializerProtocolObject) GetDepthStencilStateForReference(reference uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getDepthStencilStateForReference:"), reference)
+	return objectivec.Object{ID: rv}
+}
+func (o MTLDeserializerProtocolObject) GetEventForReference(reference uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getEventForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeserializerProtocolObject) GetFenceForReference(reference uint32) objectivec.IObject {
@@ -206,17 +233,6 @@ func (o MTLDeserializerProtocolObject) GetTextureForReference(reference uint32) 
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getTextureForReference:"), reference)
 	return objectivec.Object{ID: rv}
 }
-func (o MTLDeserializerProtocolObject) RegisterBuffer(buffer objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("registerBuffer:"), buffer)
-	return rv
-}
-func (o MTLDeserializerProtocolObject) GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("getBytes:dataSize:command:"), bytes, size, command)
-}
-func (o MTLDeserializerProtocolObject) GetEventForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getEventForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
 func (o MTLDeserializerProtocolObject) NewFunctionWithSerializedMetallibCommandDataCommandDataSizeOverrideTargetTripleAllocator(metallib objectivec.IObject, data string, size uint64, triple objectivec.IObject, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("newFunctionWithSerializedMetallib:commandData:commandDataSize:overrideTargetTriple:allocator:"), metallib, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, triple, allocator)
 	return rv
@@ -235,11 +251,13 @@ func (o MTLDeserializerProtocolObject) NewSharedTextureWithDescriptorSerializedD
 func (o MTLDeserializerProtocolObject) NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator(handle objectivec.IObject, data string, size uint64, allocator objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("newSharedTextureWithHandle:serializedData:serializedDataSize:allocator:"), handle, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
 }
-func (o MTLDeserializerProtocolObject) NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iosurface uintptr, data string, size uint64, allocator objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("newTextureWithIOSurface:serializedData:serializedDataSize:allocator:"), iosurface, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+func (o MTLDeserializerProtocolObject) NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iOSurface iosurface.IOSurfaceRef, data string, size uint64, allocator objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("newTextureWithIOSurface:serializedData:serializedDataSize:allocator:"), iOSurface, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
 }
-func (o MTLDeserializerProtocolObject) NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block unsafe.Pointer, allocator objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("notifyListenerForEventWithSerializedData:serializedDataSize:block:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, block, allocator)
+func (o MTLDeserializerProtocolObject) NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block Uint32Handler, allocator objectivec.IObject) {
+	_block2, _cleanup2 := NewUint32Block(block)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("notifyListenerForEventWithSerializedData:serializedDataSize:block:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, objc.ID(_block2), allocator)
 }
 func (o MTLDeserializerProtocolObject) OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("operationWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
@@ -247,6 +265,18 @@ func (o MTLDeserializerProtocolObject) OperationWithSerializedDataSerializedData
 }
 func (o MTLDeserializerProtocolObject) OperationWithSerializedDataSerializedDataSizeAllocator(data string, size uint64, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("operationWithSerializedData:serializedDataSize:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+	return rv
+}
+func (o MTLDeserializerProtocolObject) RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("registerArgumentBufferLayoutForReference:argumentBufferLayout:"), reference, layout)
+	return rv
+}
+func (o MTLDeserializerProtocolObject) RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("registerArgumentEncoderForReference:argumentEncoder:"), reference, encoder)
+	return rv
+}
+func (o MTLDeserializerProtocolObject) RegisterBuffer(buffer objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("registerBuffer:"), buffer)
 	return rv
 }
 func (o MTLDeserializerProtocolObject) RegisterBufferForReferenceBuffer(reference uint32, buffer objectivec.IObject) uint32 {
@@ -259,32 +289,6 @@ func (o MTLDeserializerProtocolObject) RegisterCommandQueue(queue objectivec.IOb
 }
 func (o MTLDeserializerProtocolObject) RegisterCommandQueueForReferenceCommandQueue(reference uint32, queue objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("registerCommandQueueForReference:commandQueue:"), reference, queue)
-	return rv
-}
-func (o MTLDeserializerProtocolObject) SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths *uint64, count uint64, completed unsafe.Pointer, completed2 unsafe.Pointer, ref uint32) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("submitCommandSegments:lengths:count:submissionCompleted:commandBufferCompleted:commandQueueRef:"), objc.CArray(segments), objc.CArray(lengths), count, completed, completed2, ref)
-}
-func (o MTLDeserializerProtocolObject) GetArgumentEncoderForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getArgumentEncoderForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLDeserializerProtocolObject) DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths *uint64, count uint64, into objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("decodeSegments:lengths:count:into:"), objc.CArray(segments), objc.CArray(lengths), count, into)
-}
-func (o MTLDeserializerProtocolObject) GetArgumentBufferLayoutForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getArgumentBufferLayoutForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLDeserializerProtocolObject) GetCommandQueueForReference(reference uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("getCommandQueueForReference:"), reference)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLDeserializerProtocolObject) RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout(reference uint32, layout objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("registerArgumentBufferLayoutForReference:argumentBufferLayout:"), reference, layout)
-	return rv
-}
-func (o MTLDeserializerProtocolObject) RegisterArgumentEncoderForReferenceArgumentEncoder(reference uint32, encoder objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("registerArgumentEncoderForReference:argumentEncoder:"), reference, encoder)
 	return rv
 }
 func (o MTLDeserializerProtocolObject) RegisterComputePipelineStateForReferenceComputePipeline(reference uint32, pipeline objectivec.IObject) uint32 {

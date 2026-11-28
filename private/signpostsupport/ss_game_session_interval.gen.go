@@ -45,44 +45,44 @@ func (sc SSGameSessionIntervalClass) Alloc() SSGameSessionInterval {
 
 // # Methods
 //
-//   - [SSGameSessionInterval.DurationSeconds]
-//   - [SSGameSessionInterval.DurationMachContinuousTime]
 //   - [SSGameSessionInterval.DictionaryRepresentation]
+//   - [SSGameSessionInterval.DurationMachContinuousTime]
 //   - [SSGameSessionInterval.DurationMs]
-//   - [SSGameSessionInterval.JsonDescription]
-//   - [SSGameSessionInterval.StartMs]
 //   - [SSGameSessionInterval.DurationNanoseconds]
+//   - [SSGameSessionInterval.DurationSeconds]
+//   - [SSGameSessionInterval.EarliestDate]
+//   - [SSGameSessionInterval.SetEarliestDate]
+//   - [SSGameSessionInterval.EarliestMCT]
+//   - [SSGameSessionInterval.SetEarliestMCT]
+//   - [SSGameSessionInterval.EndDate]
+//   - [SSGameSessionInterval.SetEndDate]
+//   - [SSGameSessionInterval.EndMachContinuousTime]
+//   - [SSGameSessionInterval.SetEndMachContinuousTime]
 //   - [SSGameSessionInterval.EndMs]
 //   - [SSGameSessionInterval.EndNanoseconds]
 //   - [SSGameSessionInterval.EndSeconds]
-//   - [SSGameSessionInterval.StartNanoseconds]
-//   - [SSGameSessionInterval.StartSeconds]
-//   - [SSGameSessionInterval.InitWithIncludeTimelinesTimebaseRatio]
-//   - [SSGameSessionInterval.EarliestMCT]
-//   - [SSGameSessionInterval.SetEarliestMCT]
-//   - [SSGameSessionInterval.LatestMCT]
-//   - [SSGameSessionInterval.SetLatestMCT]
-//   - [SSGameSessionInterval.EarliestDate]
-//   - [SSGameSessionInterval.SetEarliestDate]
+//   - [SSGameSessionInterval.IncludeTimelines]
+//   - [SSGameSessionInterval.JsonDescription]
 //   - [SSGameSessionInterval.LatestDate]
 //   - [SSGameSessionInterval.SetLatestDate]
-//   - [SSGameSessionInterval.TimebaseRatio]
+//   - [SSGameSessionInterval.LatestMCT]
+//   - [SSGameSessionInterval.SetLatestMCT]
 //   - [SSGameSessionInterval.StartDate]
 //   - [SSGameSessionInterval.SetStartDate]
-//   - [SSGameSessionInterval.EndDate]
-//   - [SSGameSessionInterval.SetEndDate]
 //   - [SSGameSessionInterval.StartMachContinuousTime]
 //   - [SSGameSessionInterval.SetStartMachContinuousTime]
-//   - [SSGameSessionInterval.EndMachContinuousTime]
-//   - [SSGameSessionInterval.SetEndMachContinuousTime]
-//   - [SSGameSessionInterval.IncludeTimelines]
+//   - [SSGameSessionInterval.StartMs]
+//   - [SSGameSessionInterval.StartNanoseconds]
+//   - [SSGameSessionInterval.StartSeconds]
 //   - [SSGameSessionInterval.SupportsSEM]
-//   - [SSGameSessionInterval.TriggeringSEMIntervals]
+//   - [SSGameSessionInterval.TimebaseRatio]
 //   - [SSGameSessionInterval.TriggeringGameModeIntervals]
+//   - [SSGameSessionInterval.TriggeringSEMIntervals]
+//   - [SSGameSessionInterval.InitWithIncludeTimelinesTimebaseRatio]
+//   - [SSGameSessionInterval.DebugDescription]
+//   - [SSGameSessionInterval.Description]
 //   - [SSGameSessionInterval.Hash]
 //   - [SSGameSessionInterval.Superclass]
-//   - [SSGameSessionInterval.Description]
-//   - [SSGameSessionInterval.DebugDescription]
 type SSGameSessionInterval struct {
 	objectivec.Object
 }
@@ -99,87 +99,87 @@ var _ ISSGameSessionInterval = SSGameSessionInterval{}
 //
 // # Methods
 //
-//   - [ISSGameSessionInterval.DurationSeconds]
-//   - [ISSGameSessionInterval.DurationMachContinuousTime]
 //   - [ISSGameSessionInterval.DictionaryRepresentation]
+//   - [ISSGameSessionInterval.DurationMachContinuousTime]
 //   - [ISSGameSessionInterval.DurationMs]
-//   - [ISSGameSessionInterval.JsonDescription]
-//   - [ISSGameSessionInterval.StartMs]
 //   - [ISSGameSessionInterval.DurationNanoseconds]
+//   - [ISSGameSessionInterval.DurationSeconds]
+//   - [ISSGameSessionInterval.EarliestDate]
+//   - [ISSGameSessionInterval.SetEarliestDate]
+//   - [ISSGameSessionInterval.EarliestMCT]
+//   - [ISSGameSessionInterval.SetEarliestMCT]
+//   - [ISSGameSessionInterval.EndDate]
+//   - [ISSGameSessionInterval.SetEndDate]
+//   - [ISSGameSessionInterval.EndMachContinuousTime]
+//   - [ISSGameSessionInterval.SetEndMachContinuousTime]
 //   - [ISSGameSessionInterval.EndMs]
 //   - [ISSGameSessionInterval.EndNanoseconds]
 //   - [ISSGameSessionInterval.EndSeconds]
-//   - [ISSGameSessionInterval.StartNanoseconds]
-//   - [ISSGameSessionInterval.StartSeconds]
-//   - [ISSGameSessionInterval.InitWithIncludeTimelinesTimebaseRatio]
-//   - [ISSGameSessionInterval.EarliestMCT]
-//   - [ISSGameSessionInterval.SetEarliestMCT]
-//   - [ISSGameSessionInterval.LatestMCT]
-//   - [ISSGameSessionInterval.SetLatestMCT]
-//   - [ISSGameSessionInterval.EarliestDate]
-//   - [ISSGameSessionInterval.SetEarliestDate]
+//   - [ISSGameSessionInterval.IncludeTimelines]
+//   - [ISSGameSessionInterval.JsonDescription]
 //   - [ISSGameSessionInterval.LatestDate]
 //   - [ISSGameSessionInterval.SetLatestDate]
-//   - [ISSGameSessionInterval.TimebaseRatio]
+//   - [ISSGameSessionInterval.LatestMCT]
+//   - [ISSGameSessionInterval.SetLatestMCT]
 //   - [ISSGameSessionInterval.StartDate]
 //   - [ISSGameSessionInterval.SetStartDate]
-//   - [ISSGameSessionInterval.EndDate]
-//   - [ISSGameSessionInterval.SetEndDate]
 //   - [ISSGameSessionInterval.StartMachContinuousTime]
 //   - [ISSGameSessionInterval.SetStartMachContinuousTime]
-//   - [ISSGameSessionInterval.EndMachContinuousTime]
-//   - [ISSGameSessionInterval.SetEndMachContinuousTime]
-//   - [ISSGameSessionInterval.IncludeTimelines]
+//   - [ISSGameSessionInterval.StartMs]
+//   - [ISSGameSessionInterval.StartNanoseconds]
+//   - [ISSGameSessionInterval.StartSeconds]
 //   - [ISSGameSessionInterval.SupportsSEM]
-//   - [ISSGameSessionInterval.TriggeringSEMIntervals]
+//   - [ISSGameSessionInterval.TimebaseRatio]
 //   - [ISSGameSessionInterval.TriggeringGameModeIntervals]
+//   - [ISSGameSessionInterval.TriggeringSEMIntervals]
+//   - [ISSGameSessionInterval.InitWithIncludeTimelinesTimebaseRatio]
+//   - [ISSGameSessionInterval.DebugDescription]
+//   - [ISSGameSessionInterval.Description]
 //   - [ISSGameSessionInterval.Hash]
 //   - [ISSGameSessionInterval.Superclass]
-//   - [ISSGameSessionInterval.Description]
-//   - [ISSGameSessionInterval.DebugDescription]
 type ISSGameSessionInterval interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DurationSeconds() float32
-	DurationMachContinuousTime() uint64
 	DictionaryRepresentation() objectivec.IObject
+	DurationMachContinuousTime() uint64
 	DurationMs() float64
-	JsonDescription(description uint64) objectivec.IObject
-	StartMs() float64
 	DurationNanoseconds() uint64
+	DurationSeconds() float32
+	EarliestDate() foundation.NSDate
+	SetEarliestDate(value foundation.NSDate)
+	EarliestMCT() uint64
+	SetEarliestMCT(value uint64)
+	EndDate() foundation.NSDate
+	SetEndDate(value foundation.NSDate)
+	EndMachContinuousTime() uint64
+	SetEndMachContinuousTime(value uint64)
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
-	StartNanoseconds() uint64
-	StartSeconds() float64
-	InitWithIncludeTimelinesTimebaseRatio(timelines bool, ratio float64) SSGameSessionInterval
-	EarliestMCT() uint64
-	SetEarliestMCT(value uint64)
-	LatestMCT() uint64
-	SetLatestMCT(value uint64)
-	EarliestDate() foundation.NSDate
-	SetEarliestDate(value foundation.NSDate)
+	IncludeTimelines() bool
+	JsonDescription(description uint64) objectivec.IObject
 	LatestDate() foundation.NSDate
 	SetLatestDate(value foundation.NSDate)
-	TimebaseRatio() float64
+	LatestMCT() uint64
+	SetLatestMCT(value uint64)
 	StartDate() foundation.NSDate
 	SetStartDate(value foundation.NSDate)
-	EndDate() foundation.NSDate
-	SetEndDate(value foundation.NSDate)
 	StartMachContinuousTime() uint64
 	SetStartMachContinuousTime(value uint64)
-	EndMachContinuousTime() uint64
-	SetEndMachContinuousTime(value uint64)
-	IncludeTimelines() bool
+	StartMs() float64
+	StartNanoseconds() uint64
+	StartSeconds() float64
 	SupportsSEM() bool
-	TriggeringSEMIntervals() foundation.INSArray
+	TimebaseRatio() float64
 	TriggeringGameModeIntervals() foundation.INSArray
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	TriggeringSEMIntervals() foundation.INSArray
+	InitWithIncludeTimelinesTimebaseRatio(timelines bool, ratio float64) SSGameSessionInterval
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -207,32 +207,24 @@ func NewSSGameSessionIntervalWithIncludeTimelinesTimebaseRatio(timelines bool, r
 	return SSGameSessionIntervalFromID(rv)
 }
 
-func (s SSGameSessionInterval) DurationSeconds() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
-	return rv
+func (s SSGameSessionInterval) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
 }
 func (s SSGameSessionInterval) DurationMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
 	return rv
 }
-func (s SSGameSessionInterval) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
 func (s SSGameSessionInterval) DurationMs() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
 	return rv
 }
-func (s SSGameSessionInterval) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSGameSessionInterval) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
-	return rv
-}
 func (s SSGameSessionInterval) DurationNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
+	return rv
+}
+func (s SSGameSessionInterval) DurationSeconds() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
 	return rv
 }
 func (s SSGameSessionInterval) EndMs() float64 {
@@ -245,6 +237,14 @@ func (s SSGameSessionInterval) EndNanoseconds() uint64 {
 }
 func (s SSGameSessionInterval) EndSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("endSeconds"))
+	return rv
+}
+func (s SSGameSessionInterval) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
+func (s SSGameSessionInterval) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
 	return rv
 }
 func (s SSGameSessionInterval) StartNanoseconds() uint64 {
@@ -260,19 +260,13 @@ func (s SSGameSessionInterval) InitWithIncludeTimelinesTimebaseRatio(timelines b
 	return rv
 }
 
-func (s SSGameSessionInterval) EarliestMCT() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("earliestMCT"))
-	return rv
+func (s SSGameSessionInterval) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SSGameSessionInterval) SetEarliestMCT(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEarliestMCT:"), value)
-}
-func (s SSGameSessionInterval) LatestMCT() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("latestMCT"))
-	return rv
-}
-func (s SSGameSessionInterval) SetLatestMCT(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatestMCT:"), value)
+func (s SSGameSessionInterval) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SSGameSessionInterval) EarliestDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("earliestDate"))
@@ -281,23 +275,12 @@ func (s SSGameSessionInterval) EarliestDate() foundation.NSDate {
 func (s SSGameSessionInterval) SetEarliestDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEarliestDate:"), value)
 }
-func (s SSGameSessionInterval) LatestDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (s SSGameSessionInterval) SetLatestDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatestDate:"), value)
-}
-func (s SSGameSessionInterval) TimebaseRatio() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+func (s SSGameSessionInterval) EarliestMCT() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("earliestMCT"))
 	return rv
 }
-func (s SSGameSessionInterval) StartDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (s SSGameSessionInterval) SetStartDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartDate:"), value)
+func (s SSGameSessionInterval) SetEarliestMCT(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEarliestMCT:"), value)
 }
 func (s SSGameSessionInterval) EndDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
@@ -306,13 +289,6 @@ func (s SSGameSessionInterval) EndDate() foundation.NSDate {
 func (s SSGameSessionInterval) SetEndDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndDate:"), value)
 }
-func (s SSGameSessionInterval) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
-	return rv
-}
-func (s SSGameSessionInterval) SetStartMachContinuousTime(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
-}
 func (s SSGameSessionInterval) EndMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
 	return rv
@@ -320,35 +296,59 @@ func (s SSGameSessionInterval) EndMachContinuousTime() uint64 {
 func (s SSGameSessionInterval) SetEndMachContinuousTime(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndMachContinuousTime:"), value)
 }
+func (s SSGameSessionInterval) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
 func (s SSGameSessionInterval) IncludeTimelines() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
+	return rv
+}
+func (s SSGameSessionInterval) LatestDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (s SSGameSessionInterval) SetLatestDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatestDate:"), value)
+}
+func (s SSGameSessionInterval) LatestMCT() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("latestMCT"))
+	return rv
+}
+func (s SSGameSessionInterval) SetLatestMCT(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatestMCT:"), value)
+}
+func (s SSGameSessionInterval) StartDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (s SSGameSessionInterval) SetStartDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartDate:"), value)
+}
+func (s SSGameSessionInterval) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
+	return rv
+}
+func (s SSGameSessionInterval) SetStartMachContinuousTime(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
+}
+func (s SSGameSessionInterval) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
 }
 func (s SSGameSessionInterval) SupportsSEM() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("supportsSEM"))
 	return rv
 }
-func (s SSGameSessionInterval) TriggeringSEMIntervals() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("triggeringSEMIntervals"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (s SSGameSessionInterval) TimebaseRatio() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+	return rv
 }
 func (s SSGameSessionInterval) TriggeringGameModeIntervals() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("triggeringGameModeIntervals"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SSGameSessionInterval) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
-}
-func (s SSGameSessionInterval) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSGameSessionInterval) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSGameSessionInterval) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSGameSessionInterval) TriggeringSEMIntervals() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("triggeringSEMIntervals"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }

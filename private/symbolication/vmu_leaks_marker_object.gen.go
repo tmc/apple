@@ -45,11 +45,10 @@ func (vc VMULeaksMarkerObjectClass) Alloc() VMULeaksMarkerObject {
 
 // # Methods
 //
-//   - [VMULeaksMarkerObject.Dealloc]
-//   - [VMULeaksMarkerObject.Region]
-//   - [VMULeaksMarkerObject.SetRegion]
 //   - [VMULeaksMarkerObject.EntryIndex]
 //   - [VMULeaksMarkerObject.SetEntryIndex]
+//   - [VMULeaksMarkerObject.Region]
+//   - [VMULeaksMarkerObject.SetRegion]
 type VMULeaksMarkerObject struct {
 	objectivec.Object
 }
@@ -66,21 +65,19 @@ var _ IVMULeaksMarkerObject = VMULeaksMarkerObject{}
 //
 // # Methods
 //
-//   - [IVMULeaksMarkerObject.Dealloc]
-//   - [IVMULeaksMarkerObject.Region]
-//   - [IVMULeaksMarkerObject.SetRegion]
 //   - [IVMULeaksMarkerObject.EntryIndex]
 //   - [IVMULeaksMarkerObject.SetEntryIndex]
+//   - [IVMULeaksMarkerObject.Region]
+//   - [IVMULeaksMarkerObject.SetRegion]
 type IVMULeaksMarkerObject interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	Region() unsafe.Pointer
-	SetRegion(value unsafe.Pointer)
 	EntryIndex() uint32
 	SetEntryIndex(value uint32)
+	Region() unsafe.Pointer
+	SetRegion(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -102,21 +99,17 @@ func NewVMULeaksMarkerObject() VMULeaksMarkerObject {
 	return rv
 }
 
-func (v VMULeaksMarkerObject) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-
-func (v VMULeaksMarkerObject) Region() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("region"))
-	return rv
-}
-func (v VMULeaksMarkerObject) SetRegion(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setRegion:"), value)
-}
 func (v VMULeaksMarkerObject) EntryIndex() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("entryIndex"))
 	return rv
 }
 func (v VMULeaksMarkerObject) SetEntryIndex(value uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setEntryIndex:"), value)
+}
+func (v VMULeaksMarkerObject) Region() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("region"))
+	return rv
+}
+func (v VMULeaksMarkerObject) SetRegion(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setRegion:"), value)
 }

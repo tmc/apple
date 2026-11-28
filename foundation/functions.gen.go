@@ -259,14 +259,14 @@ func NSAllocateMemoryPages(bytes uint) unsafe.Pointer {
 	return result
 }
 
-var _nSAllocateObject func(aClass objc.Class, extraBytes uint, zone *NSZone) objectivec.Object
+var _nSAllocateObject func(aClass objc.Class, extraBytes uint, zone *NSZone) objectivec.Id
 var _nSAllocateObjectErr error
 
 // TryNSAllocateObject is like [NSAllocateObject] but returns an error
 // instead of panicking if NSAllocateObject is unavailable at run time.
-func TryNSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) (objectivec.Object, error) {
+func TryNSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) (objectivec.Id, error) {
 	if _nSAllocateObject == nil {
-		return objectivec.Object{}, symbolCallError("NSAllocateObject", "10.0", _nSAllocateObjectErr)
+		return objectivec.Id{}, symbolCallError("NSAllocateObject", "10.0", _nSAllocateObjectErr)
 	}
 	return _nSAllocateObject(aClass, extraBytes, zone), nil
 }
@@ -277,7 +277,7 @@ func TryNSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) (obje
 // use [TryNSAllocateObject] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAllocateObject
-func NSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) objectivec.Object {
+func NSAllocateObject(aClass objc.Class, extraBytes uint, zone *NSZone) objectivec.Id {
 	result, callErr := TryNSAllocateObject(aClass, extraBytes, zone)
 	if callErr != nil {
 		panic(callErr)
@@ -447,14 +447,14 @@ func NSCopyMemoryPages(source unsafe.Pointer, dest unsafe.Pointer, bytes uint) {
 	}
 }
 
-var _nSCopyObject func(object objectivec.Object, extraBytes uint, zone *NSZone) objectivec.Object
+var _nSCopyObject func(object objectivec.Id, extraBytes uint, zone *NSZone) objectivec.Id
 var _nSCopyObjectErr error
 
 // TryNSCopyObject is like [NSCopyObject] but returns an error
 // instead of panicking if NSCopyObject is unavailable at run time.
-func TryNSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) (objectivec.Object, error) {
+func TryNSCopyObject(object objectivec.Id, extraBytes uint, zone *NSZone) (objectivec.Id, error) {
 	if _nSCopyObject == nil {
-		return objectivec.Object{}, symbolCallError("NSCopyObject", "10.0", _nSCopyObjectErr)
+		return objectivec.Id{}, symbolCallError("NSCopyObject", "10.0", _nSCopyObjectErr)
 	}
 	return _nSCopyObject(object, extraBytes, zone), nil
 }
@@ -467,7 +467,7 @@ func TryNSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) (o
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCopyObject
-func NSCopyObject(object objectivec.Object, extraBytes uint, zone *NSZone) objectivec.Object {
+func NSCopyObject(object objectivec.Id, extraBytes uint, zone *NSZone) objectivec.Id {
 	result, callErr := TryNSCopyObject(object, extraBytes, zone)
 	if callErr != nil {
 		panic(callErr)
@@ -708,12 +708,12 @@ func NSDeallocateMemoryPages(ptr unsafe.Pointer, bytes uint) {
 	}
 }
 
-var _nSDeallocateObject func(object objectivec.Object)
+var _nSDeallocateObject func(object objectivec.Id)
 var _nSDeallocateObjectErr error
 
 // TryNSDeallocateObject is like [NSDeallocateObject] but returns an error
 // instead of panicking if NSDeallocateObject is unavailable at run time.
-func TryNSDeallocateObject(object objectivec.Object) error {
+func TryNSDeallocateObject(object objectivec.Id) error {
 	if _nSDeallocateObject == nil {
 		return symbolCallError("NSDeallocateObject", "10.0", _nSDeallocateObjectErr)
 	}
@@ -727,7 +727,7 @@ func TryNSDeallocateObject(object objectivec.Object) error {
 // use [TryNSDeallocateObject] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDeallocateObject
-func NSDeallocateObject(object objectivec.Object) {
+func NSDeallocateObject(object objectivec.Id) {
 	if callErr := TryNSDeallocateObject(object); callErr != nil {
 		panic(callErr)
 	}
@@ -990,12 +990,12 @@ func NSDecimalRound(result *NSDecimal, number *NSDecimal, scale int, roundingMod
 	}
 }
 
-var _nSDecimalString func(dcm *NSDecimal, locale objectivec.Object) NSString
+var _nSDecimalString func(dcm *NSDecimal, locale objectivec.Id) NSString
 var _nSDecimalStringErr error
 
 // TryNSDecimalString is like [NSDecimalString] but returns an error
 // instead of panicking if NSDecimalString is unavailable at run time.
-func TryNSDecimalString(dcm *NSDecimal, locale objectivec.Object) (NSString, error) {
+func TryNSDecimalString(dcm *NSDecimal, locale objectivec.Id) (NSString, error) {
 	if _nSDecimalString == nil {
 		return NSString{}, symbolCallError("NSDecimalString", "10.0", _nSDecimalStringErr)
 	}
@@ -1008,7 +1008,7 @@ func TryNSDecimalString(dcm *NSDecimal, locale objectivec.Object) (NSString, err
 // use [TryNSDecimalString] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDecimalString(_:_:)
-func NSDecimalString(dcm *NSDecimal, locale objectivec.Object) NSString {
+func NSDecimalString(dcm *NSDecimal, locale objectivec.Id) NSString {
 	result, callErr := TryNSDecimalString(dcm, locale)
 	if callErr != nil {
 		panic(callErr)
@@ -1042,12 +1042,12 @@ func NSDecimalSubtract(result *NSDecimal, leftOperand *NSDecimal, rightOperand *
 	return result0
 }
 
-var _nSDecrementExtraRefCountWasZero func(object objectivec.Object) bool
+var _nSDecrementExtraRefCountWasZero func(object objectivec.Id) bool
 var _nSDecrementExtraRefCountWasZeroErr error
 
 // TryNSDecrementExtraRefCountWasZero is like [NSDecrementExtraRefCountWasZero] but returns an error
 // instead of panicking if NSDecrementExtraRefCountWasZero is unavailable at run time.
-func TryNSDecrementExtraRefCountWasZero(object objectivec.Object) (bool, error) {
+func TryNSDecrementExtraRefCountWasZero(object objectivec.Id) (bool, error) {
 	if _nSDecrementExtraRefCountWasZero == nil {
 		return false, symbolCallError("NSDecrementExtraRefCountWasZero", "10.0", _nSDecrementExtraRefCountWasZeroErr)
 	}
@@ -1060,7 +1060,7 @@ func TryNSDecrementExtraRefCountWasZero(object objectivec.Object) (bool, error) 
 // use [TryNSDecrementExtraRefCountWasZero] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDecrementExtraRefCountWasZero
-func NSDecrementExtraRefCountWasZero(object objectivec.Object) bool {
+func NSDecrementExtraRefCountWasZero(object objectivec.Id) bool {
 	result, callErr := TryNSDecrementExtraRefCountWasZero(object)
 	if callErr != nil {
 		panic(callErr)
@@ -1231,12 +1231,12 @@ func NSEqualSizes(aSize corefoundation.CGSize, bSize corefoundation.CGSize) bool
 	return nsEqualSizes(aSize, bSize)
 }
 
-var _nSExtraRefCount func(object objectivec.Object) uint
+var _nSExtraRefCount func(object objectivec.Id) uint
 var _nSExtraRefCountErr error
 
 // TryNSExtraRefCount is like [NSExtraRefCount] but returns an error
 // instead of panicking if NSExtraRefCount is unavailable at run time.
-func TryNSExtraRefCount(object objectivec.Object) (uint, error) {
+func TryNSExtraRefCount(object objectivec.Id) (uint, error) {
 	if _nSExtraRefCount == nil {
 		return 0, symbolCallError("NSExtraRefCount", "10.0", _nSExtraRefCountErr)
 	}
@@ -1249,7 +1249,7 @@ func TryNSExtraRefCount(object objectivec.Object) (uint, error) {
 // use [TryNSExtraRefCount] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExtraRefCount
-func NSExtraRefCount(object objectivec.Object) uint {
+func NSExtraRefCount(object objectivec.Id) uint {
 	result, callErr := TryNSExtraRefCount(object)
 	if callErr != nil {
 		panic(callErr)
@@ -1668,12 +1668,12 @@ func NSHomeDirectoryForUser(userName NSString) NSString {
 	return result
 }
 
-var _nSIncrementExtraRefCount func(object objectivec.Object)
+var _nSIncrementExtraRefCount func(object objectivec.Id)
 var _nSIncrementExtraRefCountErr error
 
 // TryNSIncrementExtraRefCount is like [NSIncrementExtraRefCount] but returns an error
 // instead of panicking if NSIncrementExtraRefCount is unavailable at run time.
-func TryNSIncrementExtraRefCount(object objectivec.Object) error {
+func TryNSIncrementExtraRefCount(object objectivec.Id) error {
 	if _nSIncrementExtraRefCount == nil {
 		return symbolCallError("NSIncrementExtraRefCount", "10.0", _nSIncrementExtraRefCountErr)
 	}
@@ -1687,7 +1687,7 @@ func TryNSIncrementExtraRefCount(object objectivec.Object) error {
 // use [TryNSIncrementExtraRefCount] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIncrementExtraRefCount
-func NSIncrementExtraRefCount(object objectivec.Object) {
+func NSIncrementExtraRefCount(object objectivec.Id) {
 	if callErr := TryNSIncrementExtraRefCount(object); callErr != nil {
 		panic(callErr)
 	}
@@ -1742,12 +1742,12 @@ func NSIsEmptyRect(aRect corefoundation.CGRect) bool {
 	return nsIsEmptyRect(aRect)
 }
 
-var _nSIsFreedObject func(anObject objectivec.Object) bool
+var _nSIsFreedObject func(anObject objectivec.Id) bool
 var _nSIsFreedObjectErr error
 
 // TryNSIsFreedObject is like [NSIsFreedObject] but returns an error
 // instead of panicking if NSIsFreedObject is unavailable at run time.
-func TryNSIsFreedObject(anObject objectivec.Object) (bool, error) {
+func TryNSIsFreedObject(anObject objectivec.Id) (bool, error) {
 	if _nSIsFreedObject == nil {
 		return false, symbolCallError("NSIsFreedObject", "10.0", _nSIsFreedObjectErr)
 	}
@@ -1760,7 +1760,7 @@ func TryNSIsFreedObject(anObject objectivec.Object) (bool, error) {
 // use [TryNSIsFreedObject] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSIsFreedObject
-func NSIsFreedObject(anObject objectivec.Object) bool {
+func NSIsFreedObject(anObject objectivec.Id) bool {
 	result, callErr := TryNSIsFreedObject(anObject)
 	if callErr != nil {
 		panic(callErr)
@@ -2226,12 +2226,12 @@ func NSReallocateCollectable(ptr unsafe.Pointer, size uint, options uint) unsafe
 	return result
 }
 
-var _nSRecordAllocationEvent func(eventType int32, object objectivec.Object)
+var _nSRecordAllocationEvent func(eventType int32, object objectivec.Id)
 var _nSRecordAllocationEventErr error
 
 // TryNSRecordAllocationEvent is like [NSRecordAllocationEvent] but returns an error
 // instead of panicking if NSRecordAllocationEvent is unavailable at run time.
-func TryNSRecordAllocationEvent(eventType int32, object objectivec.Object) error {
+func TryNSRecordAllocationEvent(eventType int32, object objectivec.Id) error {
 	if _nSRecordAllocationEvent == nil {
 		return symbolCallError("NSRecordAllocationEvent", "10.0", _nSRecordAllocationEventErr)
 	}
@@ -2245,7 +2245,7 @@ func TryNSRecordAllocationEvent(eventType int32, object objectivec.Object) error
 // use [TryNSRecordAllocationEvent] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSRecordAllocationEvent
-func NSRecordAllocationEvent(eventType int32, object objectivec.Object) {
+func NSRecordAllocationEvent(eventType int32, object objectivec.Id) {
 	if callErr := TryNSRecordAllocationEvent(eventType, object); callErr != nil {
 		panic(callErr)
 	}
@@ -2532,12 +2532,12 @@ func NSSetZoneName(zone *NSZone, name NSString) {
 	}
 }
 
-var _nSShouldRetainWithZone func(anObject objectivec.Object, requestedZone *NSZone) bool
+var _nSShouldRetainWithZone func(anObject objectivec.Id, requestedZone *NSZone) bool
 var _nSShouldRetainWithZoneErr error
 
 // TryNSShouldRetainWithZone is like [NSShouldRetainWithZone] but returns an error
 // instead of panicking if NSShouldRetainWithZone is unavailable at run time.
-func TryNSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone) (bool, error) {
+func TryNSShouldRetainWithZone(anObject objectivec.Id, requestedZone *NSZone) (bool, error) {
 	if _nSShouldRetainWithZone == nil {
 		return false, symbolCallError("NSShouldRetainWithZone", "10.0", _nSShouldRetainWithZoneErr)
 	}
@@ -2550,7 +2550,7 @@ func TryNSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone
 // use [TryNSShouldRetainWithZone] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSShouldRetainWithZone
-func NSShouldRetainWithZone(anObject objectivec.Object, requestedZone *NSZone) bool {
+func NSShouldRetainWithZone(anObject objectivec.Id, requestedZone *NSZone) bool {
 	result, callErr := TryNSShouldRetainWithZone(anObject, requestedZone)
 	if callErr != nil {
 		panic(callErr)

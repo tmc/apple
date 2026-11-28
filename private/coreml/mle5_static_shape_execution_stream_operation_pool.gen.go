@@ -156,7 +156,7 @@ func NewMLE5StaticShapeExecutionStreamOperationPoolWithProgramLibraryFunctionNam
 }
 
 func (m MLE5StaticShapeExecutionStreamOperationPool) _putBack(back objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_putBack:"), back)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_putBack:"), back)
 }
 func (m MLE5StaticShapeExecutionStreamOperationPool) _takeOut() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_takeOut"))
@@ -190,7 +190,7 @@ func (m MLE5StaticShapeExecutionStreamOperationPool) PrepareWithInitialPoolSizeE
 
 }
 func (m MLE5StaticShapeExecutionStreamOperationPool) PutBack(back objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("putBack:"), back)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("putBack:"), back)
 }
 func (m MLE5StaticShapeExecutionStreamOperationPool) TakeOutOperationForFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,16 +45,14 @@ func (gc GTReplayUpdateLibraryClass) Alloc() GTReplayUpdateLibrary {
 
 // # Methods
 //
-//   - [GTReplayUpdateLibrary.DispatchUID]
-//   - [GTReplayUpdateLibrary.SetDispatchUID]
-//   - [GTReplayUpdateLibrary.StreamRef]
-//   - [GTReplayUpdateLibrary.SetStreamRef]
-//   - [GTReplayUpdateLibrary.ShaderURL]
-//   - [GTReplayUpdateLibrary.SetShaderURL]
 //   - [GTReplayUpdateLibrary.ShaderIR]
 //   - [GTReplayUpdateLibrary.SetShaderIR]
 //   - [GTReplayUpdateLibrary.ShaderSource]
 //   - [GTReplayUpdateLibrary.SetShaderSource]
+//   - [GTReplayUpdateLibrary.ShaderURL]
+//   - [GTReplayUpdateLibrary.SetShaderURL]
+//   - [GTReplayUpdateLibrary.StreamRef]
+//   - [GTReplayUpdateLibrary.SetStreamRef]
 type GTReplayUpdateLibrary struct {
 	GTReplayRequest
 }
@@ -72,31 +69,27 @@ var _ IGTReplayUpdateLibrary = GTReplayUpdateLibrary{}
 //
 // # Methods
 //
-//   - [IGTReplayUpdateLibrary.DispatchUID]
-//   - [IGTReplayUpdateLibrary.SetDispatchUID]
-//   - [IGTReplayUpdateLibrary.StreamRef]
-//   - [IGTReplayUpdateLibrary.SetStreamRef]
-//   - [IGTReplayUpdateLibrary.ShaderURL]
-//   - [IGTReplayUpdateLibrary.SetShaderURL]
 //   - [IGTReplayUpdateLibrary.ShaderIR]
 //   - [IGTReplayUpdateLibrary.SetShaderIR]
 //   - [IGTReplayUpdateLibrary.ShaderSource]
 //   - [IGTReplayUpdateLibrary.SetShaderSource]
+//   - [IGTReplayUpdateLibrary.ShaderURL]
+//   - [IGTReplayUpdateLibrary.SetShaderURL]
+//   - [IGTReplayUpdateLibrary.StreamRef]
+//   - [IGTReplayUpdateLibrary.SetStreamRef]
 type IGTReplayUpdateLibrary interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	StreamRef() uint64
-	SetStreamRef(value uint64)
-	ShaderURL() foundation.NSURL
-	SetShaderURL(value foundation.NSURL)
 	ShaderIR() foundation.NSData
 	SetShaderIR(value foundation.NSData)
 	ShaderSource() string
 	SetShaderSource(value string)
+	ShaderURL() foundation.NSURL
+	SetShaderURL(value foundation.NSURL)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
 }
 
 // Init initializes the instance.
@@ -130,27 +123,6 @@ func NewGTReplayUpdateLibraryWithCoder(coder objectivec.IObject) GTReplayUpdateL
 	return GTReplayUpdateLibraryFromID(rv)
 }
 
-func (g GTReplayUpdateLibrary) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayUpdateLibrary) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
-func (g GTReplayUpdateLibrary) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
-	return rv
-}
-func (g GTReplayUpdateLibrary) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
-}
-func (g GTReplayUpdateLibrary) ShaderURL() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shaderURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
-}
-func (g GTReplayUpdateLibrary) SetShaderURL(value foundation.NSURL) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderURL:"), value)
-}
 func (g GTReplayUpdateLibrary) ShaderIR() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shaderIR"))
 	return foundation.NSDataFromID(objc.ID(rv))
@@ -164,4 +136,18 @@ func (g GTReplayUpdateLibrary) ShaderSource() string {
 }
 func (g GTReplayUpdateLibrary) SetShaderSource(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderSource:"), objc.String(value))
+}
+func (g GTReplayUpdateLibrary) ShaderURL() foundation.NSURL {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shaderURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
+}
+func (g GTReplayUpdateLibrary) SetShaderURL(value foundation.NSURL) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderURL:"), value)
+}
+func (g GTReplayUpdateLibrary) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (g GTReplayUpdateLibrary) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }

@@ -142,6 +142,22 @@ func NewAssetWritingPlanner() AVAssetWritingPlanner {
 	return NewAVAssetWritingPlanner()
 }
 
+// NewAVAssetWritingPlannerChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAssetWritingPlannerChecked() (AVAssetWritingPlanner, error) {
+	if getAVAssetWritingPlannerClass().class == 0 {
+		return AVAssetWritingPlanner{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAssetWritingPlannerClass().class), objc.Sel("new")) {
+		return AVAssetWritingPlanner{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVAssetWritingPlannerClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVAssetWritingPlanner{}, objc.ErrInitFailed
+	}
+	return AVAssetWritingPlannerFromID(rv), nil
+}
+
 // Returns segment boundary recommendations for a given source video asset
 // track.
 //
@@ -194,6 +210,16 @@ func (_AVAssetWritingPlannerClass AVAssetWritingPlannerClass) SegmentBoundaryRec
 	})
 }
 
+// SegmentBoundaryRecommendationsForVideoAVAssetTrackMinimumSegmentDurationMinimumSegmentFrameCountChecked calls SegmentBoundaryRecommendationsForVideoAVAssetTrackMinimumSegmentDurationMinimumSegmentFrameCount if the receiver responds to segmentBoundaryRecommendationsForVideoAVAssetTrack:minimumSegmentDuration:minimumSegmentFrameCount:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_AVAssetWritingPlannerClass AVAssetWritingPlannerClass) SegmentBoundaryRecommendationsForVideoAVAssetTrackMinimumSegmentDurationMinimumSegmentFrameCountChecked(videoAssetTrack IAVAssetTrack, minimumSegmentDuration coremedia.CMTime, minimumSegmentFrameCount int) ([]AVPlannedVideoSegmentConfiguration, error) {
+	if !objc.RespondsToSelector(objc.ID(_AVAssetWritingPlannerClass.class), objc.Sel("segmentBoundaryRecommendationsForVideoAVAssetTrack:minimumSegmentDuration:minimumSegmentFrameCount:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "segmentBoundaryRecommendationsForVideoAVAssetTrack:minimumSegmentDuration:minimumSegmentFrameCount:"}
+		return nil, err
+	}
+	return _AVAssetWritingPlannerClass.SegmentBoundaryRecommendationsForVideoAVAssetTrackMinimumSegmentDurationMinimumSegmentFrameCount(videoAssetTrack, minimumSegmentDuration, minimumSegmentFrameCount), nil
+}
+
 // The current progress of the AVAssetWritingPlanner.
 //
 // # Discussion
@@ -205,4 +231,13 @@ func (_AVAssetWritingPlannerClass AVAssetWritingPlannerClass) SegmentBoundaryRec
 func (a AVAssetWritingPlanner) Progress() IAVAssetWritingPlannerProgress {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("progress"))
 	return AVAssetWritingPlannerProgressFromID(objc.ID(rv))
+}
+
+// ProgressChecked calls Progress if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetWritingPlanner) ProgressChecked() (IAVAssetWritingPlannerProgress, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("progress")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "progress"}
+	}
+	return a.Progress(), nil
 }

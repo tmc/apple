@@ -78,18 +78,6 @@ func NewPPSCoreUtilities() PPSCoreUtilities {
 	return rv
 }
 
-func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) HasCapability(capability int) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("hasCapability:"), capability)
-	return rv
-}
-func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) Md5Hash(hash objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("md5Hash:"), hash)
-	return objectivec.Object{ID: rv}
-}
-func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) MergeNestedDictionaryWithDict(dictionary objectivec.IObject, dict objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("mergeNestedDictionary:withDict:"), dictionary, dict)
-	return objectivec.Object{ID: rv}
-}
 func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) DeviceCapabilityMapping() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("deviceCapabilityMapping"))
 	return objectivec.Object{ID: rv}
@@ -106,11 +94,15 @@ func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) GetTestAllowlist() objective
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("getTestAllowlist"))
 	return objectivec.Object{ID: rv}
 }
+func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) HasCapability(capability int32) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("hasCapability:"), capability)
+	return rv
+}
 func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) IsAllowedMetric(metric objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("isAllowedMetric:"), metric)
 	return rv
 }
-func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) IsAllowedPopulation(population int) bool {
+func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) IsAllowedPopulation(population int32) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("isAllowedPopulation:"), population)
 	return rv
 }
@@ -133,6 +125,14 @@ func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) IsSetupAllowedForMetric(metr
 func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) IsValidModeForMetric(metric objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("isValidModeForMetric:"), metric)
 	return rv
+}
+func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) Md5Hash(hash objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("md5Hash:"), hash)
+	return objectivec.Object{ID: rv}
+}
+func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) MergeNestedDictionaryWithDict(dictionary objectivec.IObject, dict objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("mergeNestedDictionary:withDict:"), dictionary, dict)
+	return objectivec.Object{ID: rv}
 }
 func (_PPSCoreUtilitiesClass PPSCoreUtilitiesClass) ShouldLogMetric(metric objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PPSCoreUtilitiesClass.class), objc.Sel("shouldLogMetric:"), metric)

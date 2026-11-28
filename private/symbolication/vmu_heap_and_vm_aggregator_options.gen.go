@@ -45,30 +45,30 @@ func (vc VMUHeapAndVMAggregatorOptionsClass) Alloc() VMUHeapAndVMAggregatorOptio
 
 // # Methods
 //
-//   - [VMUHeapAndVMAggregatorOptions.Scope]
-//   - [VMUHeapAndVMAggregatorOptions.SetScope]
-//   - [VMUHeapAndVMAggregatorOptions.SeparateByZone]
-//   - [VMUHeapAndVMAggregatorOptions.SetSeparateByZone]
-//   - [VMUHeapAndVMAggregatorOptions.ShowZoneSummaries]
-//   - [VMUHeapAndVMAggregatorOptions.SetShowZoneSummaries]
-//   - [VMUHeapAndVMAggregatorOptions.ShowZoneHistograms]
-//   - [VMUHeapAndVMAggregatorOptions.SetShowZoneHistograms]
-//   - [VMUHeapAndVMAggregatorOptions.GuessNonObjects]
-//   - [VMUHeapAndVMAggregatorOptions.SetGuessNonObjects]
-//   - [VMUHeapAndVMAggregatorOptions.SumObjectFields]
-//   - [VMUHeapAndVMAggregatorOptions.SetSumObjectFields]
-//   - [VMUHeapAndVMAggregatorOptions.ShowSizes]
-//   - [VMUHeapAndVMAggregatorOptions.SetShowSizes]
-//   - [VMUHeapAndVMAggregatorOptions.ShowRawClassNames]
-//   - [VMUHeapAndVMAggregatorOptions.SetShowRawClassNames]
-//   - [VMUHeapAndVMAggregatorOptions.ClassesPatternMatcher]
-//   - [VMUHeapAndVMAggregatorOptions.SetClassesPatternMatcher]
 //   - [VMUHeapAndVMAggregatorOptions.ClassFilterPatternMatcher]
 //   - [VMUHeapAndVMAggregatorOptions.SetClassFilterPatternMatcher]
 //   - [VMUHeapAndVMAggregatorOptions.ClassesPattern]
 //   - [VMUHeapAndVMAggregatorOptions.SetClassesPattern]
+//   - [VMUHeapAndVMAggregatorOptions.ClassesPatternMatcher]
+//   - [VMUHeapAndVMAggregatorOptions.SetClassesPatternMatcher]
 //   - [VMUHeapAndVMAggregatorOptions.DebugTimer]
 //   - [VMUHeapAndVMAggregatorOptions.SetDebugTimer]
+//   - [VMUHeapAndVMAggregatorOptions.GuessNonObjects]
+//   - [VMUHeapAndVMAggregatorOptions.SetGuessNonObjects]
+//   - [VMUHeapAndVMAggregatorOptions.Scope]
+//   - [VMUHeapAndVMAggregatorOptions.SetScope]
+//   - [VMUHeapAndVMAggregatorOptions.SeparateByZone]
+//   - [VMUHeapAndVMAggregatorOptions.SetSeparateByZone]
+//   - [VMUHeapAndVMAggregatorOptions.ShowRawClassNames]
+//   - [VMUHeapAndVMAggregatorOptions.SetShowRawClassNames]
+//   - [VMUHeapAndVMAggregatorOptions.ShowSizes]
+//   - [VMUHeapAndVMAggregatorOptions.SetShowSizes]
+//   - [VMUHeapAndVMAggregatorOptions.ShowZoneHistograms]
+//   - [VMUHeapAndVMAggregatorOptions.SetShowZoneHistograms]
+//   - [VMUHeapAndVMAggregatorOptions.ShowZoneSummaries]
+//   - [VMUHeapAndVMAggregatorOptions.SetShowZoneSummaries]
+//   - [VMUHeapAndVMAggregatorOptions.SumObjectFields]
+//   - [VMUHeapAndVMAggregatorOptions.SetSumObjectFields]
 type VMUHeapAndVMAggregatorOptions struct {
 	objectivec.Object
 }
@@ -85,59 +85,59 @@ var _ IVMUHeapAndVMAggregatorOptions = VMUHeapAndVMAggregatorOptions{}
 //
 // # Methods
 //
-//   - [IVMUHeapAndVMAggregatorOptions.Scope]
-//   - [IVMUHeapAndVMAggregatorOptions.SetScope]
-//   - [IVMUHeapAndVMAggregatorOptions.SeparateByZone]
-//   - [IVMUHeapAndVMAggregatorOptions.SetSeparateByZone]
-//   - [IVMUHeapAndVMAggregatorOptions.ShowZoneSummaries]
-//   - [IVMUHeapAndVMAggregatorOptions.SetShowZoneSummaries]
-//   - [IVMUHeapAndVMAggregatorOptions.ShowZoneHistograms]
-//   - [IVMUHeapAndVMAggregatorOptions.SetShowZoneHistograms]
-//   - [IVMUHeapAndVMAggregatorOptions.GuessNonObjects]
-//   - [IVMUHeapAndVMAggregatorOptions.SetGuessNonObjects]
-//   - [IVMUHeapAndVMAggregatorOptions.SumObjectFields]
-//   - [IVMUHeapAndVMAggregatorOptions.SetSumObjectFields]
-//   - [IVMUHeapAndVMAggregatorOptions.ShowSizes]
-//   - [IVMUHeapAndVMAggregatorOptions.SetShowSizes]
-//   - [IVMUHeapAndVMAggregatorOptions.ShowRawClassNames]
-//   - [IVMUHeapAndVMAggregatorOptions.SetShowRawClassNames]
-//   - [IVMUHeapAndVMAggregatorOptions.ClassesPatternMatcher]
-//   - [IVMUHeapAndVMAggregatorOptions.SetClassesPatternMatcher]
 //   - [IVMUHeapAndVMAggregatorOptions.ClassFilterPatternMatcher]
 //   - [IVMUHeapAndVMAggregatorOptions.SetClassFilterPatternMatcher]
 //   - [IVMUHeapAndVMAggregatorOptions.ClassesPattern]
 //   - [IVMUHeapAndVMAggregatorOptions.SetClassesPattern]
+//   - [IVMUHeapAndVMAggregatorOptions.ClassesPatternMatcher]
+//   - [IVMUHeapAndVMAggregatorOptions.SetClassesPatternMatcher]
 //   - [IVMUHeapAndVMAggregatorOptions.DebugTimer]
 //   - [IVMUHeapAndVMAggregatorOptions.SetDebugTimer]
+//   - [IVMUHeapAndVMAggregatorOptions.GuessNonObjects]
+//   - [IVMUHeapAndVMAggregatorOptions.SetGuessNonObjects]
+//   - [IVMUHeapAndVMAggregatorOptions.Scope]
+//   - [IVMUHeapAndVMAggregatorOptions.SetScope]
+//   - [IVMUHeapAndVMAggregatorOptions.SeparateByZone]
+//   - [IVMUHeapAndVMAggregatorOptions.SetSeparateByZone]
+//   - [IVMUHeapAndVMAggregatorOptions.ShowRawClassNames]
+//   - [IVMUHeapAndVMAggregatorOptions.SetShowRawClassNames]
+//   - [IVMUHeapAndVMAggregatorOptions.ShowSizes]
+//   - [IVMUHeapAndVMAggregatorOptions.SetShowSizes]
+//   - [IVMUHeapAndVMAggregatorOptions.ShowZoneHistograms]
+//   - [IVMUHeapAndVMAggregatorOptions.SetShowZoneHistograms]
+//   - [IVMUHeapAndVMAggregatorOptions.ShowZoneSummaries]
+//   - [IVMUHeapAndVMAggregatorOptions.SetShowZoneSummaries]
+//   - [IVMUHeapAndVMAggregatorOptions.SumObjectFields]
+//   - [IVMUHeapAndVMAggregatorOptions.SetSumObjectFields]
 type IVMUHeapAndVMAggregatorOptions interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Scope() int
-	SetScope(value int)
-	SeparateByZone() bool
-	SetSeparateByZone(value bool)
-	ShowZoneSummaries() bool
-	SetShowZoneSummaries(value bool)
-	ShowZoneHistograms() bool
-	SetShowZoneHistograms(value bool)
-	GuessNonObjects() bool
-	SetGuessNonObjects(value bool)
-	SumObjectFields() bool
-	SetSumObjectFields(value bool)
-	ShowSizes() bool
-	SetShowSizes(value bool)
-	ShowRawClassNames() bool
-	SetShowRawClassNames(value bool)
-	ClassesPatternMatcher() IVMUClassPatternMatcher
-	SetClassesPatternMatcher(value IVMUClassPatternMatcher)
 	ClassFilterPatternMatcher() IVMUClassPatternMatcher
 	SetClassFilterPatternMatcher(value IVMUClassPatternMatcher)
 	ClassesPattern() string
 	SetClassesPattern(value string)
+	ClassesPatternMatcher() IVMUClassPatternMatcher
+	SetClassesPatternMatcher(value IVMUClassPatternMatcher)
 	DebugTimer() IVMUDebugTimer
 	SetDebugTimer(value IVMUDebugTimer)
+	GuessNonObjects() bool
+	SetGuessNonObjects(value bool)
+	Scope() int32
+	SetScope(value int32)
+	SeparateByZone() bool
+	SetSeparateByZone(value bool)
+	ShowRawClassNames() bool
+	SetShowRawClassNames(value bool)
+	ShowSizes() bool
+	SetShowSizes(value bool)
+	ShowZoneHistograms() bool
+	SetShowZoneHistograms(value bool)
+	ShowZoneSummaries() bool
+	SetShowZoneSummaries(value bool)
+	SumObjectFields() bool
+	SetSumObjectFields(value bool)
 }
 
 // Init initializes the instance.
@@ -159,69 +159,6 @@ func NewVMUHeapAndVMAggregatorOptions() VMUHeapAndVMAggregatorOptions {
 	return rv
 }
 
-func (v VMUHeapAndVMAggregatorOptions) Scope() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("scope"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetScope(value int) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setScope:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) SeparateByZone() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("separateByZone"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetSeparateByZone(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSeparateByZone:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) ShowZoneSummaries() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showZoneSummaries"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetShowZoneSummaries(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowZoneSummaries:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) ShowZoneHistograms() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showZoneHistograms"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetShowZoneHistograms(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowZoneHistograms:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) GuessNonObjects() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("guessNonObjects"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetGuessNonObjects(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setGuessNonObjects:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) SumObjectFields() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("sumObjectFields"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetSumObjectFields(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSumObjectFields:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) ShowSizes() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showSizes"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetShowSizes(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowSizes:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) ShowRawClassNames() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showRawClassNames"))
-	return rv
-}
-func (v VMUHeapAndVMAggregatorOptions) SetShowRawClassNames(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowRawClassNames:"), value)
-}
-func (v VMUHeapAndVMAggregatorOptions) ClassesPatternMatcher() IVMUClassPatternMatcher {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("classesPatternMatcher"))
-	return VMUClassPatternMatcherFromID(objc.ID(rv))
-}
-func (v VMUHeapAndVMAggregatorOptions) SetClassesPatternMatcher(value IVMUClassPatternMatcher) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setClassesPatternMatcher:"), value)
-}
 func (v VMUHeapAndVMAggregatorOptions) ClassFilterPatternMatcher() IVMUClassPatternMatcher {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("classFilterPatternMatcher"))
 	return VMUClassPatternMatcherFromID(objc.ID(rv))
@@ -236,10 +173,73 @@ func (v VMUHeapAndVMAggregatorOptions) ClassesPattern() string {
 func (v VMUHeapAndVMAggregatorOptions) SetClassesPattern(value string) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setClassesPattern:"), objc.String(value))
 }
+func (v VMUHeapAndVMAggregatorOptions) ClassesPatternMatcher() IVMUClassPatternMatcher {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("classesPatternMatcher"))
+	return VMUClassPatternMatcherFromID(objc.ID(rv))
+}
+func (v VMUHeapAndVMAggregatorOptions) SetClassesPatternMatcher(value IVMUClassPatternMatcher) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setClassesPatternMatcher:"), value)
+}
 func (v VMUHeapAndVMAggregatorOptions) DebugTimer() IVMUDebugTimer {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("debugTimer"))
 	return VMUDebugTimerFromID(objc.ID(rv))
 }
 func (v VMUHeapAndVMAggregatorOptions) SetDebugTimer(value IVMUDebugTimer) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDebugTimer:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) GuessNonObjects() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("guessNonObjects"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetGuessNonObjects(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setGuessNonObjects:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) Scope() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("scope"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetScope(value int32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setScope:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) SeparateByZone() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("separateByZone"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetSeparateByZone(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSeparateByZone:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) ShowRawClassNames() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showRawClassNames"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetShowRawClassNames(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowRawClassNames:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) ShowSizes() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showSizes"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetShowSizes(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowSizes:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) ShowZoneHistograms() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showZoneHistograms"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetShowZoneHistograms(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowZoneHistograms:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) ShowZoneSummaries() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("showZoneSummaries"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetShowZoneSummaries(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setShowZoneSummaries:"), value)
+}
+func (v VMUHeapAndVMAggregatorOptions) SumObjectFields() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("sumObjectFields"))
+	return rv
+}
+func (v VMUHeapAndVMAggregatorOptions) SetSumObjectFields(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSumObjectFields:"), value)
 }

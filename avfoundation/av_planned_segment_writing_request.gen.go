@@ -147,6 +147,22 @@ func NewPlannedSegmentWritingRequest() AVPlannedSegmentWritingRequest {
 	return NewAVPlannedSegmentWritingRequest()
 }
 
+// NewAVPlannedSegmentWritingRequestChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlannedSegmentWritingRequestChecked() (AVPlannedSegmentWritingRequest, error) {
+	if getAVPlannedSegmentWritingRequestClass().class == 0 {
+		return AVPlannedSegmentWritingRequest{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlannedSegmentWritingRequestClass().class), objc.Sel("new")) {
+		return AVPlannedSegmentWritingRequest{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVPlannedSegmentWritingRequestClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVPlannedSegmentWritingRequest{}, objc.ErrInitFailed
+	}
+	return AVPlannedSegmentWritingRequestFromID(rv), nil
+}
+
 // The PTS range for this segment.
 //
 // # Discussion
@@ -159,6 +175,15 @@ func NewPlannedSegmentWritingRequest() AVPlannedSegmentWritingRequest {
 func (p AVPlannedSegmentWritingRequest) TimeRange() coremedia.CMTimeRange {
 	rv := objc.Send[coremedia.CMTimeRange](p.ID, objc.Sel("timeRange"))
 	return coremedia.CMTimeRange(rv)
+}
+
+// TimeRangeChecked calls TimeRange if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedSegmentWritingRequest) TimeRangeChecked() (coremedia.CMTimeRange, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("timeRange")) {
+		return coremedia.CMTimeRange{}, &objc.UnrecognizedSelectorError{Selector: "timeRange"}
+	}
+	return p.TimeRange(), nil
 }
 
 // The URL of the file where this incremental segment should be written to.
@@ -176,6 +201,15 @@ func (p AVPlannedSegmentWritingRequest) SegmentFileOutputURL() foundation.NSURL 
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 
+// SegmentFileOutputURLChecked calls SegmentFileOutputURL if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedSegmentWritingRequest) SegmentFileOutputURLChecked() (foundation.NSURL, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("segmentFileOutputURL")) {
+		return foundation.NSURL{}, &objc.UnrecognizedSelectorError{Selector: "segmentFileOutputURL"}
+	}
+	return p.SegmentFileOutputURL(), nil
+}
+
 // The current progress for the track identified by assemblyTrackID.
 //
 // # Discussion
@@ -190,6 +224,15 @@ func (p AVPlannedSegmentWritingRequest) Progress() float32 {
 	return rv
 }
 
+// ProgressChecked calls Progress if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedSegmentWritingRequest) ProgressChecked() (float32, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("progress")) {
+		return 0.0, &objc.UnrecognizedSelectorError{Selector: "progress"}
+	}
+	return p.Progress(), nil
+}
+
 // The trackID identifies which track should be written to this segment file.
 // This is the same track ID in the AVAssetTrackPlan object. This is also the
 // trackID the AVAssetWritingPlanner uses to build the assembled AVComposition
@@ -199,6 +242,15 @@ func (p AVPlannedSegmentWritingRequest) Progress() float32 {
 func (p AVPlannedSegmentWritingRequest) AssemblyTrackID() coremedia.CMPersistentTrackID {
 	rv := objc.Send[coremedia.CMPersistentTrackID](p.ID, objc.Sel("assemblyTrackID"))
 	return coremedia.CMPersistentTrackID(rv)
+}
+
+// AssemblyTrackIDChecked calls AssemblyTrackID if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedSegmentWritingRequest) AssemblyTrackIDChecked() (coremedia.CMPersistentTrackID, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("assemblyTrackID")) {
+		return *new(coremedia.CMPersistentTrackID), &objc.UnrecognizedSelectorError{Selector: "assemblyTrackID"}
+	}
+	return p.AssemblyTrackID(), nil
 }
 
 // The client state persisted from the previous segment, if any. Specifically,
@@ -213,4 +265,13 @@ func (p AVPlannedSegmentWritingRequest) AssemblyTrackID() coremedia.CMPersistent
 func (p AVPlannedSegmentWritingRequest) ClientStateToRestore() foundation.NSData {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("clientStateToRestore"))
 	return foundation.NSDataFromID(objc.ID(rv))
+}
+
+// ClientStateToRestoreChecked calls ClientStateToRestore if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedSegmentWritingRequest) ClientStateToRestoreChecked() (foundation.NSData, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("clientStateToRestore")) {
+		return foundation.NSData{}, &objc.UnrecognizedSelectorError{Selector: "clientStateToRestore"}
+	}
+	return p.ClientStateToRestore(), nil
 }

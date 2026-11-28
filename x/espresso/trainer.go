@@ -38,12 +38,29 @@ type TrainerConfig struct {
 
 // NewTrainer creates a training task from the given configuration.
 func NewTrainer(cfg TrainerConfig) (*Trainer, error) {
-	var modelObj objectivec.IObject
+	var (
+		modelObj      objectivec.IObject
+		ownedModelDef pe.ETModelDef
+	)
 	if cfg.Model != nil {
-		if cfg.Model.mlp.GetID() != 0 {
+		switch {
+		case cfg.Model.mlp.GetID() != 0:
 			modelObj = objectivec.Object{ID: cfg.Model.mlp.GetID()}
-		} else {
-			modelObj = objectivec.Object{ID: cfg.Model.raw.GetID()}
+		case cfg.Model.path != "":
+			nsPath := objectivec.Object{ID: objc.String(cfg.Model.path)}
+			ownedModelDef = pe.NewETModelDefWithNetwork(nsPath)
+			if ownedModelDef.GetID() == 0 {
+				return nil, fmt.Errorf("%w: failed to initialize ETModelDef for %s", ErrTrainerInit, cfg.Model.path)
+			}
+			defer objc.Send[struct{}](ownedModelDef.GetID(), objc.Sel("release"))
+			if cfg.Loss != nil {
+				if names := ownedModelDef.LayerNames(); names != nil && names.GetID() != 0 {
+					ownedModelDef.ConfigureLayersToTrainReinitializeVariables(names, false)
+				}
+			}
+			modelObj = objectivec.Object{ID: ownedModelDef.GetID()}
+		default:
+			return nil, fmt.Errorf("%w: model does not provide an ETModelDef", ErrTrainerInit)
 		}
 	}
 
@@ -53,11 +70,11 @@ func NewTrainer(cfg TrainerConfig) (*Trainer, error) {
 	}
 
 	var task pe.ETTask
-	if cfg.Loss != nil {
+	if cfg.Loss != nil && cfg.Loss.config.GetID() != 0 {
 		task = pe.NewETTaskWithModelDefOptimizerDefLossConfig(
 			modelObj,
 			optObj,
-			objectivec.Object{ID: cfg.Loss.raw.GetID()},
+			objectivec.Object{ID: cfg.Loss.config.GetID()},
 		)
 	} else {
 		task = pe.NewETTaskWithModelDefOptimizerDefExtractor(
@@ -204,6 +221,10 @@ func (t *Trainer) Close() error {
 		return nil
 	}
 	t.closed = true
+	if t.task.GetID() != 0 {
+		objc.Send[struct{}](t.task.GetID(), objc.Sel("release"))
+		t.task = pe.ETTask{}
+	}
 	runtime.SetFinalizer(t, nil)
 	return nil
 }

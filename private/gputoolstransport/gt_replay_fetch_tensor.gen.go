@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,12 +44,10 @@ func (gc GTReplayFetchTensorClass) Alloc() GTReplayFetchTensor {
 
 // # Methods
 //
-//   - [GTReplayFetchTensor.DispatchUID]
-//   - [GTReplayFetchTensor.SetDispatchUID]
-//   - [GTReplayFetchTensor.StreamRef]
-//   - [GTReplayFetchTensor.SetStreamRef]
 //   - [GTReplayFetchTensor.Slice]
 //   - [GTReplayFetchTensor.SetSlice]
+//   - [GTReplayFetchTensor.StreamRef]
+//   - [GTReplayFetchTensor.SetStreamRef]
 type GTReplayFetchTensor struct {
 	GTReplayRequest
 }
@@ -67,23 +64,19 @@ var _ IGTReplayFetchTensor = GTReplayFetchTensor{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchTensor.DispatchUID]
-//   - [IGTReplayFetchTensor.SetDispatchUID]
-//   - [IGTReplayFetchTensor.StreamRef]
-//   - [IGTReplayFetchTensor.SetStreamRef]
 //   - [IGTReplayFetchTensor.Slice]
 //   - [IGTReplayFetchTensor.SetSlice]
+//   - [IGTReplayFetchTensor.StreamRef]
+//   - [IGTReplayFetchTensor.SetStreamRef]
 type IGTReplayFetchTensor interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
+	Slice() GTMTLTensorSlice
+	SetSlice(value GTMTLTensorSlice)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
-	Slice() unsafe.Pointer
-	SetSlice(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -117,12 +110,12 @@ func NewGTReplayFetchTensorWithCoder(coder objectivec.IObject) GTReplayFetchTens
 	return GTReplayFetchTensorFromID(rv)
 }
 
-func (g GTReplayFetchTensor) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
+func (g GTReplayFetchTensor) Slice() GTMTLTensorSlice {
+	rv := objc.SendIfResponds[GTMTLTensorSlice](g.ID, objc.Sel("slice"))
+	return GTMTLTensorSlice(rv)
 }
-func (g GTReplayFetchTensor) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
+func (g GTReplayFetchTensor) SetSlice(value GTMTLTensorSlice) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
 }
 func (g GTReplayFetchTensor) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
@@ -130,11 +123,4 @@ func (g GTReplayFetchTensor) StreamRef() uint64 {
 }
 func (g GTReplayFetchTensor) SetStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
-}
-func (g GTReplayFetchTensor) Slice() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("slice"))
-	return rv
-}
-func (g GTReplayFetchTensor) SetSlice(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
 }

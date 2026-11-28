@@ -45,13 +45,13 @@ func (sc SignpostMetricsClass) Alloc() SignpostMetrics {
 
 // # Methods
 //
-//   - [SignpostMetrics.InitWithSnapshotDictData]
 //   - [SignpostMetrics.BinarySnapshot]
+//   - [SignpostMetrics.CpuInstructionsKI]
 //   - [SignpostMetrics.CpuTimeNsec]
 //   - [SignpostMetrics.DirtyMemoryKB]
 //   - [SignpostMetrics.DirtyMemoryLifetimePeakKB]
 //   - [SignpostMetrics.StorageDirtiedKB]
-//   - [SignpostMetrics.CpuInstructionsKI]
+//   - [SignpostMetrics.InitWithSnapshotDictData]
 type SignpostMetrics struct {
 	objectivec.Object
 }
@@ -68,25 +68,25 @@ var _ ISignpostMetrics = SignpostMetrics{}
 //
 // # Methods
 //
-//   - [ISignpostMetrics.InitWithSnapshotDictData]
 //   - [ISignpostMetrics.BinarySnapshot]
+//   - [ISignpostMetrics.CpuInstructionsKI]
 //   - [ISignpostMetrics.CpuTimeNsec]
 //   - [ISignpostMetrics.DirtyMemoryKB]
 //   - [ISignpostMetrics.DirtyMemoryLifetimePeakKB]
 //   - [ISignpostMetrics.StorageDirtiedKB]
-//   - [ISignpostMetrics.CpuInstructionsKI]
+//   - [ISignpostMetrics.InitWithSnapshotDictData]
 type ISignpostMetrics interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithSnapshotDictData(dict objectivec.IObject, data objectivec.IObject) SignpostMetrics
 	BinarySnapshot() foundation.NSData
+	CpuInstructionsKI() foundation.NSNumber
 	CpuTimeNsec() foundation.NSNumber
 	DirtyMemoryKB() foundation.NSNumber
 	DirtyMemoryLifetimePeakKB() foundation.NSNumber
 	StorageDirtiedKB() foundation.NSNumber
-	CpuInstructionsKI() foundation.NSNumber
+	InitWithSnapshotDictData(dict objectivec.IObject, data objectivec.IObject) SignpostMetrics
 }
 
 // Init initializes the instance.
@@ -119,24 +119,6 @@ func (s SignpostMetrics) InitWithSnapshotDictData(dict objectivec.IObject, data 
 	return rv
 }
 
-func (_SignpostMetricsClass SignpostMetricsClass) _newMetricsFromData(data objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostMetricsClass.class), objc.Sel("_newMetricsFromData:"), data)
-	return objectivec.Object{ID: rv}
-}
-
-// NewMetricsFromData is an exported wrapper for the private method _newMetricsFromData.
-func (_SignpostMetricsClass SignpostMetricsClass) NewMetricsFromData(data objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(objc.ID(_SignpostMetricsClass.class), objc.Sel("_newMetricsFromData:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_newMetricsFromData:"}
-		return nil, err
-	}
-	return _SignpostMetricsClass._newMetricsFromData(data), nil
-}
-
-// CanNewMetricsFromData reports whether the receiver responds to the private selector _newMetricsFromData:.
-func (_SignpostMetricsClass SignpostMetricsClass) CanNewMetricsFromData() bool {
-	return objc.RespondsToSelector(objc.ID(_SignpostMetricsClass.class), objc.Sel("_newMetricsFromData:"))
-}
 func (_SignpostMetricsClass SignpostMetricsClass) _deltaDescription(description objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostMetricsClass.class), objc.Sel("_deltaDescription:"), description)
 	return objectivec.Object{ID: rv}
@@ -155,6 +137,24 @@ func (_SignpostMetricsClass SignpostMetricsClass) DeltaDescription(description o
 func (_SignpostMetricsClass SignpostMetricsClass) CanDeltaDescription() bool {
 	return objc.RespondsToSelector(objc.ID(_SignpostMetricsClass.class), objc.Sel("_deltaDescription:"))
 }
+func (_SignpostMetricsClass SignpostMetricsClass) _newMetricsFromData(data objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostMetricsClass.class), objc.Sel("_newMetricsFromData:"), data)
+	return objectivec.Object{ID: rv}
+}
+
+// NewMetricsFromData is an exported wrapper for the private method _newMetricsFromData.
+func (_SignpostMetricsClass SignpostMetricsClass) NewMetricsFromData(data objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(objc.ID(_SignpostMetricsClass.class), objc.Sel("_newMetricsFromData:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_newMetricsFromData:"}
+		return nil, err
+	}
+	return _SignpostMetricsClass._newMetricsFromData(data), nil
+}
+
+// CanNewMetricsFromData reports whether the receiver responds to the private selector _newMetricsFromData:.
+func (_SignpostMetricsClass SignpostMetricsClass) CanNewMetricsFromData() bool {
+	return objc.RespondsToSelector(objc.ID(_SignpostMetricsClass.class), objc.Sel("_newMetricsFromData:"))
+}
 func (_SignpostMetricsClass SignpostMetricsClass) NewMetricsForSignpostEvent(event objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostMetricsClass.class), objc.Sel("newMetricsForSignpostEvent:"), event)
 	return objectivec.Object{ID: rv}
@@ -163,6 +163,10 @@ func (_SignpostMetricsClass SignpostMetricsClass) NewMetricsForSignpostEvent(eve
 func (s SignpostMetrics) BinarySnapshot() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("binarySnapshot"))
 	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (s SignpostMetrics) CpuInstructionsKI() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cpuInstructionsKI"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (s SignpostMetrics) CpuTimeNsec() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cpuTimeNsec"))
@@ -178,9 +182,5 @@ func (s SignpostMetrics) DirtyMemoryLifetimePeakKB() foundation.NSNumber {
 }
 func (s SignpostMetrics) StorageDirtiedKB() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("storageDirtiedKB"))
-	return foundation.NSNumberFromID(objc.ID(rv))
-}
-func (s SignpostMetrics) CpuInstructionsKI() foundation.NSNumber {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cpuInstructionsKI"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }

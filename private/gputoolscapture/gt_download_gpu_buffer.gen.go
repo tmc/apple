@@ -45,14 +45,14 @@ func (gc GTDownloadGPUBufferClass) Alloc() GTDownloadGPUBuffer {
 
 // # Methods
 //
-//   - [GTDownloadGPUBuffer.GetTensorAlias]
-//   - [GTDownloadGPUBuffer.InitWithTracking]
 //   - [GTDownloadGPUBuffer.Buffer]
 //   - [GTDownloadGPUBuffer.SetBuffer]
+//   - [GTDownloadGPUBuffer.GetTensorAlias]
 //   - [GTDownloadGPUBuffer.Offset]
 //   - [GTDownloadGPUBuffer.SetOffset]
 //   - [GTDownloadGPUBuffer.Size]
 //   - [GTDownloadGPUBuffer.SetSize]
+//   - [GTDownloadGPUBuffer.InitWithTracking]
 type GTDownloadGPUBuffer struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IGTDownloadGPUBuffer = GTDownloadGPUBuffer{}
 //
 // # Methods
 //
-//   - [IGTDownloadGPUBuffer.GetTensorAlias]
-//   - [IGTDownloadGPUBuffer.InitWithTracking]
 //   - [IGTDownloadGPUBuffer.Buffer]
 //   - [IGTDownloadGPUBuffer.SetBuffer]
+//   - [IGTDownloadGPUBuffer.GetTensorAlias]
 //   - [IGTDownloadGPUBuffer.Offset]
 //   - [IGTDownloadGPUBuffer.SetOffset]
 //   - [IGTDownloadGPUBuffer.Size]
 //   - [IGTDownloadGPUBuffer.SetSize]
+//   - [IGTDownloadGPUBuffer.InitWithTracking]
 type IGTDownloadGPUBuffer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	Buffer() unsafe.Pointer
+	SetBuffer(value unsafe.Pointer)
 	GetTensorAlias(alias objectivec.IObject) objectivec.IObject
-	InitWithTracking(tracking *uint64) GTDownloadGPUBuffer
-	Buffer() objectivec.IObject
-	SetBuffer(value objectivec.IObject)
 	Offset() uint64
 	SetOffset(value uint64)
 	Size() uint64
 	SetSize(value uint64)
+	InitWithTracking(tracking *uint64) GTDownloadGPUBuffer
 }
 
 // Init initializes the instance.
@@ -113,7 +113,7 @@ func NewGTDownloadGPUBuffer() GTDownloadGPUBuffer {
 
 func NewGTDownloadGPUBufferWithTracking(tracking *uint64) GTDownloadGPUBuffer {
 	instance := getGTDownloadGPUBufferClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTracking:"), unsafe.Pointer(tracking))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTracking:"), tracking)
 	return GTDownloadGPUBufferFromID(rv)
 }
 
@@ -122,15 +122,15 @@ func (g GTDownloadGPUBuffer) GetTensorAlias(alias objectivec.IObject) objectivec
 	return objectivec.Object{ID: rv}
 }
 func (g GTDownloadGPUBuffer) InitWithTracking(tracking *uint64) GTDownloadGPUBuffer {
-	rv := objc.SendIfResponds[GTDownloadGPUBuffer](g.ID, objc.Sel("initWithTracking:"), unsafe.Pointer(tracking))
+	rv := objc.SendIfResponds[GTDownloadGPUBuffer](g.ID, objc.Sel("initWithTracking:"), tracking)
 	return rv
 }
 
-func (g GTDownloadGPUBuffer) Buffer() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("buffer"))
-	return objectivec.Object{ID: rv}
+func (g GTDownloadGPUBuffer) Buffer() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("buffer"))
+	return rv
 }
-func (g GTDownloadGPUBuffer) SetBuffer(value objectivec.IObject) {
+func (g GTDownloadGPUBuffer) SetBuffer(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBuffer:"), value)
 }
 func (g GTDownloadGPUBuffer) Offset() uint64 {

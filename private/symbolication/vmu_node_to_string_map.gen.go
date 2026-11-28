@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +46,14 @@ func (vc VMUNodeToStringMapClass) Alloc() VMUNodeToStringMap {
 
 // # Methods
 //
-//   - [VMUNodeToStringMap.UniquedStringCount]
-//   - [VMUNodeToStringMap.EnumerateHexAddressesInStrings]
-//   - [VMUNodeToStringMap.EncodeWithCoder]
-//   - [VMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
 //   - [VMUNodeToStringMap._indexForString]
+//   - [VMUNodeToStringMap.Count]
+//   - [VMUNodeToStringMap.EncodeWithCoder]
+//   - [VMUNodeToStringMap.EnumerateHexAddressesInStrings]
+//   - [VMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
 //   - [VMUNodeToStringMap.SetStringForNode]
 //   - [VMUNodeToStringMap.StringForNode]
-//   - [VMUNodeToStringMap.Count]
+//   - [VMUNodeToStringMap.UniquedStringCount]
 //   - [VMUNodeToStringMap.InitWithCoder]
 type VMUNodeToStringMap struct {
 	objectivec.Object
@@ -71,28 +71,28 @@ var _ IVMUNodeToStringMap = VMUNodeToStringMap{}
 //
 // # Methods
 //
-//   - [IVMUNodeToStringMap.UniquedStringCount]
-//   - [IVMUNodeToStringMap.EnumerateHexAddressesInStrings]
-//   - [IVMUNodeToStringMap.EncodeWithCoder]
-//   - [IVMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
 //   - [IVMUNodeToStringMap._indexForString]
+//   - [IVMUNodeToStringMap.Count]
+//   - [IVMUNodeToStringMap.EncodeWithCoder]
+//   - [IVMUNodeToStringMap.EnumerateHexAddressesInStrings]
+//   - [IVMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
 //   - [IVMUNodeToStringMap.SetStringForNode]
 //   - [IVMUNodeToStringMap.StringForNode]
-//   - [IVMUNodeToStringMap.Count]
+//   - [IVMUNodeToStringMap.UniquedStringCount]
 //   - [IVMUNodeToStringMap.InitWithCoder]
 type IVMUNodeToStringMap interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	UniquedStringCount() uint32
-	EnumerateHexAddressesInStrings(strings unsafe.Pointer)
-	EncodeWithCoder(coder foundation.INSCoder)
-	ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject)
 	_indexForString(string_ objectivec.IObject) uint32
+	Count() uint32
+	EncodeWithCoder(coder foundation.INSCoder)
+	EnumerateHexAddressesInStrings(strings VoidHandler)
+	ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject)
 	SetStringForNode(string_ objectivec.IObject, node uint32)
 	StringForNode(node uint32) objectivec.IObject
-	Count() uint32
+	UniquedStringCount() uint32
 	InitWithCoder(coder foundation.INSCoder) VMUNodeToStringMap
 }
 
@@ -121,19 +121,6 @@ func NewVMUNodeToStringMapWithCoder(coder objectivec.IObject) VMUNodeToStringMap
 	return VMUNodeToStringMapFromID(rv)
 }
 
-func (v VMUNodeToStringMap) UniquedStringCount() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("uniquedStringCount"))
-	return rv
-}
-func (v VMUNodeToStringMap) EnumerateHexAddressesInStrings(strings unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), strings)
-}
-func (v VMUNodeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (v VMUNodeToStringMap) ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resymbolicateObjectDescriptionStringsWithGraph:"), graph)
-}
 func (v VMUNodeToStringMap) _indexForString(string_ objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("_indexForString:"), string_)
 	return rv
@@ -152,6 +139,20 @@ func (v VMUNodeToStringMap) IndexForString(string_ objectivec.IObject) (uint32, 
 func (v VMUNodeToStringMap) CanIndexForString() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_indexForString:"))
 }
+func (v VMUNodeToStringMap) Count() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("count"))
+	return rv
+}
+func (v VMUNodeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (v VMUNodeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
+	_block0, _ := NewVoidBlock(strings)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
+}
+func (v VMUNodeToStringMap) ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resymbolicateObjectDescriptionStringsWithGraph:"), graph)
+}
 func (v VMUNodeToStringMap) SetStringForNode(string_ objectivec.IObject, node uint32) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setString:forNode:"), string_, node)
 }
@@ -159,8 +160,8 @@ func (v VMUNodeToStringMap) StringForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stringForNode:"), node)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUNodeToStringMap) Count() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("count"))
+func (v VMUNodeToStringMap) UniquedStringCount() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("uniquedStringCount"))
 	return rv
 }
 func (v VMUNodeToStringMap) InitWithCoder(coder foundation.INSCoder) VMUNodeToStringMap {
@@ -171,4 +172,19 @@ func (v VMUNodeToStringMap) InitWithCoder(coder foundation.INSCoder) VMUNodeToSt
 func (_VMUNodeToStringMapClass VMUNodeToStringMapClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_VMUNodeToStringMapClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
+}
+
+// EnumerateHexAddressesInStringsSync is a synchronous wrapper around [VMUNodeToStringMap.EnumerateHexAddressesInStrings].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUNodeToStringMap) EnumerateHexAddressesInStringsSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateHexAddressesInStrings(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

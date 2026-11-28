@@ -1,12 +1,89 @@
 # Release notes
 
+## v0.8.0-beta
+
+### Overview
+
+This beta release regenerates all 130 framework packages in the tree against the
+macOS 27.0 beta SDK from a single pinned generator binary (`appledocs`
+`708bfd423d`, binary SHA256 `57327643dfccd3023a9f1e6ba95fcf755251e66b7a5c67b3bead3022d4a7288f`)
+and carries forward all `release/v0.7.0` test and release fixes.
+
+`generation/macos27beta-arm64.json` records the generation profile: Xcode 27.0
+beta (`27A5237l`), SDK `MacOSX27.0.sdk` (version `27.0`, build `26A5406c`),
+target `arm64-apple-macosx26.0`, API ceiling `27.0`, runtime floor `26.0`,
+deprecated API kept (`skip_deprecated: "0"`).
+
+### macOS 27 beta SDK layout changes
+
+Compared against the macOS 26.5 SDK (`25F70`), the macOS 27.0 beta SDK
+(`26A5406c`) grows or changes the C layout of four `kernel` Mach/BSD structures
+measured directly from the SDK headers:
+
+- `kernel.Vm_statistics64_data_t`: `[31]uint64` (248 bytes) -> `[52]uint64` (416 bytes)
+- `kernel.Vm_region_submap_info_data_64_t`: `[19]uint32` (76 bytes) -> `[21]uint32` (84 bytes)
+- `kernel.Sptm_consistent_debug_t`: `[2672]byte` (2,672 bytes) -> `[6080]byte` (6,080 bytes)
+- `kernel.Radvisory`: packed 12-byte storage struct (`[12]byte`) in SDK 26.5 ->
+  unpacked Go struct (`Ra_offset int64`, `Ra_count int32`) in SDK 27.0
+
+### Selected-Xcode loader
+
+All 13 Xcode-bundled private packages (`private/dvtinstrumentsfoundation` and all
+12 packages under `private/xcode/`, including the 12 previously hardcoded to
+`/Applications/Xcode.app`) now emit `frameworkLoadPaths()`, resolving
+`APPLE_<PKG>_FRAMEWORK_PATH`, `DEVELOPER_DIR`, `xcode-select --print-path`,
+`/Applications/Xcode.app/Contents`, and `/Applications/Xcode-beta.app/Contents`
+in order.
+
+### Runtime qualification and known issues
+
+The profile sets API ceiling `27.0` and deployment target / runtime floor `26.0`.
+This release has been tested on **macOS 26.6.2 (25G83) arm64 only**. Neither
+macOS 26.0 nor macOS 27.0 beta has been run as a live runtime host; 27-only APIs
+are not live-tested here. On macOS 26.6.2, core framework tests (`objc`,
+`objectivec`, `foundation`, `corefoundation`, `coregraphics`, `metal`, `appkit`,
+`avfoundation`, `vision`, `webkit`, `kernel`, `dispatch`, `xpc`, and
+`private/xcode/gtshaderprofiler`) pass without crashing on 27-only symbols.
+
+- `private/avfaudio`: removed the stale deprecated alias
+  `NewAudioUnitSamplerWithImpl` from `compat_deprecated.go` because
+  `AVAudioUnitSampler` no longer exposes private-only methods.
+- `private/iogpu`: updated four deprecated constructor shims in
+  `compat_deprecated.go` (`NewGPUMTLEventWithDeviceRef`,
+  `NewGPUMTLEventWithDeviceRefOptions`, `NewGPUMTLFenceWithDevice`, and
+  `NewGPUMTLLateEvalEventWithDevice`) from `*uintptr` to `*IOGPUDevice` to
+  match the regenerated constructors.
+- `applegen verify --packed` checks 224 packages / 7,664 generated files
+  (4,066 sites, 104 files excluded by build context) with 0 invalid packages
+  and reports 4 pre-existing unresolved 2-byte-in-4-byte-window sites in
+  `kernel/types.gen.go` (`If_msghdr2.Ifm_index`, `Xsocket64.So_error`).
+- `private/xcode/symbolicationdt` still declares `VMUCommonGraphInterface`
+  alongside `private/symbolication`.
+- The v0.6.20 known issues below still apply.
+
+### Notes for maintainers
+
+`GOWORK=off go build ./...` is clean across all packages including `examples/`.
+In `GOWORK=off go test -p=2 -count=1 ./...`, 149/149 test packages pass (0 FAIL),
+and 218 packages have no test files. `GOWORK=off go vet ./...` reports 1,150
+findings, all possible misuse of `unsafe.Pointer` (0 delta vs `v0.6.20`).
+`applegen verify` reports 504,287 cross-package references over 225 packages
+with 0 undeclared symbols. Two sequential cold regenerations (`NO_CACHE=1`,
+`APPLEGEN_OWNERSHIP_CACHE=off`, `--readonly`, same pinned binary and immutable
+`--sibling-root`) produced byte-for-byte identical generated trees (0 differing
+files across all 7,768 `.gen.go` files in all 130 packages). The degradation
+gate (`internal/signaturegate`) compares 5,813 files against `v0.6.17`
+(`7b66b9767d1b`) and reports 201 findings, all recorded in `knownFindings`
+(0 new, 0 stale; down from 229 after removing 54 fixed `kernel` socket/IP
+struct findings and 4 superseded private struct entries, and recording 30
+verified upgrades/refactors).
+
 ## v0.7.0
 
 ### New packages
 
 This release adds 28 packages under `private/` for GPU tools, Xcode's
-GPU debugger and instruments, and system tracing. apidiff reports no
-incompatible change from v0.6.20 in the module's exported API.
+GPU debugger and instruments, and system tracing.
 
 - GPU tools: `gpuinfo`, `gpurawcounter`, `gputoolscapture`,
   `gputoolsdeviceservices`, `gputoolsdiagnostics`, `gputoolsreplay`,
@@ -22,43 +99,76 @@ incompatible change from v0.6.20 in the module's exported API.
 Like the rest of `private/`, these packages make no compatibility promise.
 
 `generation/macos26-arm64.json` records the generation profile: SDK 26.5
-(25F70), target `arm64-apple-macosx26.0`, API ceiling 26.5, deprecated API
-kept.
+(25F70), target `arm64-apple-macosx26.0`, API ceiling 26.5, deployment target
+and intended runtime floor 26.0, deprecated API kept.
+
+All 13 Xcode packages (`private/dvtinstrumentsfoundation` and all 12 packages
+under `private/xcode/`) now use the selected-Xcode loader
+(`frameworkLoadPaths`), trying `APPLE_<PKG>_FRAMEWORK_PATH`, `DEVELOPER_DIR`,
+`xcode-select --print-path`, `/Applications/Xcode.app/Contents`, and
+`/Applications/Xcode-beta.app/Contents`.
+
+The stale `NewAudioUnitSamplerWithImpl` compatibility shim in
+`private/avfaudio/compat_deprecated.go` was removed because `AVAudioUnitSampler`
+no longer has private-only methods emitted in `private/avfaudio`. Four
+deprecated wrapper signatures in `private/iogpu/compat_deprecated.go` were
+updated from `*uintptr` to `*IOGPUDevice` to match the regenerated constructors.
 
 ### Known issues
-
-The new packages are generated output carried over from earlier generator
-branches. They have not been regenerated by one pinned generator, and two
-cold full regenerations of the tree have not been compared.
-
-Twelve of the Xcode packages load their framework from
-`/Applications/Xcode.app` only. They fail when Xcode is installed elsewhere,
-and they ignore `DEVELOPER_DIR`. `private/xcode/gtshaderprofiler` already
-uses the selected Xcode; the generator change that does the same for the
-others is not yet adopted.
 
 The bindings' class metadata has not been checked against the running
 frameworks for this release. An earlier, bounded check covered 14 of the 15
 frameworks selected for it; it does not apply to the current generator.
-`symbolicationdt` declares `VMUCommonGraphInterface` with two different
-object types.
+`private/xcode/symbolicationdt` still declares its own
+`VMUCommonGraphInterface` and `VMUCommonGraphInterfaceObject` parallel to
+`private/symbolication`.
 
-The profile targets macOS 26.0 as its deployment floor. Nothing has been
-run on 26.0: this release was tested on macOS 26.6.2 (25G83) on arm64
-only.
+Five macOS-27-only enums without archive version metadata remain unresolved on
+SDK 26.5, as in `v0.6.20`, and resolve on `v0.8.0-beta`.
 
-`go vet ./...` reports 1150 findings, all possible misuse of
-`unsafe.Pointer`, the same count as v0.6.20. The new packages add none.
-The v0.6.20 known issues below still apply.
+`applegen verify --packed` reports 4 pre-existing unresolved 2-byte-in-4-byte
+storage accesses in `kernel/types.gen.go` (`If_msghdr2.Ifm_index` and
+`Xsocket64.So_error`) across 4,050 sites (224 packages, 7,638 generated files,
+0 invalid packages, 104 files excluded by build context).
+
+`apidiff` against `v0.6.20` reports expected incompatible deltas because
+`v0.6.20` was generated against the macOS 27 beta SDK while `v0.7.0` caps its
+API ceiling at SDK 26.5.
+
+The profile targets macOS 26.0 as its deployment target and runtime floor.
+Nothing has been run on 26.0: this release was generated and tested on
+macOS 26.6.2 (25G83) on arm64 only.
+
+`go vet ./...` reports 1,150 findings, all possible misuse of `unsafe.Pointer`,
+a 0 delta from `v0.6.20`. The v0.6.20 known issues below still apply.
 
 ### Notes for maintainers
 
-`go build ./...` is clean. In `go test -p=2 -count=1 ./...`, 147 packages
-passed and two timed out: `examples/rdma/rdmaperf`, whose usage test
-deadlocked on a pipe, and `internal/signaturegate`, which ran one git
-process per generated file. Both are fixed in this release and pass. The
-degradation gate compares 5824 files against its pin and finds 173
-differences, all recorded in `knownFindings`.
+All 130 framework packages were regenerated with one pinned `applegen` binary
+built from `appledocs` `708bfd423d` (SHA256
+`57327643dfccd3023a9f1e6ba95fcf755251e66b7a5c67b3bead3022d4a7288f`) using
+`DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`,
+`MACOSX_DEPLOYMENT_TARGET=26.0`, `NO_CACHE=1`, `APPLEGEN_OWNERSHIP_CACHE=off`,
+`DYLD_FALLBACK_FRAMEWORK_PATH` pointing at Xcode's
+`GPUDebugger.ideplugin/Contents/Frameworks`, `SharedFrameworks`, and
+`Frameworks`, and `--generation-profile generation/macos26-arm64.json`. Two
+sequential cold regenerations produced byte-identical trees across all 7,742
+generated `.gen.go` files (0 bytes diff).
+
+`applegen verify` checked 502,551 cross-package references over 225 packages
+with 0 undeclared symbols. `go build ./...` is clean (including `examples/...`).
+`go test -p=2 -count=1 ./...` passes all 149 of 149 test packages (0 FAIL; 218
+packages have no test files).
+`go test -count=1 ./internal/signaturegate/...` passes all gates. Against
+baseline `7b66b9767d` (`v0.6.17`), the degradation gate compares 5,787 files
+and records 197 entries in `knownFindings` (down from 225 after fixing all 54
+`kernel/types.gen.go` BSD socket struct fields; includes 18 repaired
+`applicationservices` `GDevice`/`PixPat` packed `uintptr` handle accessors, 7
+`iousbhost` typed USB descriptor pointer returns, 1 `audiotoolbox`
+`AUAudioUnit` completion result repair, 5 local `private/espresso` `Analytics*`
+pointer returns, 4 local private struct pointer replacements, 2 `iobluetooth`
+`va_list` parameters lowered to `uintptr`, and 1 `avfoundation` `DispatchBlock`
+lowered to `unsafe.Pointer`).
 
 ## v0.6.20
 

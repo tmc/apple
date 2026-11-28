@@ -44,16 +44,16 @@ func (gc GTMTLReplayActivityClass) Alloc() GTMTLReplayActivity {
 
 // # Methods
 //
-//   - [GTMTLReplayActivity.Summary]
+//   - [GTMTLReplayActivity.EndTime]
+//   - [GTMTLReplayActivity.SetEndTime]
 //   - [GTMTLReplayActivity.JsonObject]
 //   - [GTMTLReplayActivity.MessageSerial]
 //   - [GTMTLReplayActivity.OutputToLog]
-//   - [GTMTLReplayActivity.SignpostIntervalBegin]
-//   - [GTMTLReplayActivity.InitWithType]
-//   - [GTMTLReplayActivity.EndTime]
-//   - [GTMTLReplayActivity.SetEndTime]
 //   - [GTMTLReplayActivity.PreviousActivity]
 //   - [GTMTLReplayActivity.SetPreviousActivity]
+//   - [GTMTLReplayActivity.SignpostIntervalBegin]
+//   - [GTMTLReplayActivity.Summary]
+//   - [GTMTLReplayActivity.InitWithType]
 type GTMTLReplayActivity struct {
 	objectivec.Object
 }
@@ -70,31 +70,31 @@ var _ IGTMTLReplayActivity = GTMTLReplayActivity{}
 //
 // # Methods
 //
-//   - [IGTMTLReplayActivity.Summary]
+//   - [IGTMTLReplayActivity.EndTime]
+//   - [IGTMTLReplayActivity.SetEndTime]
 //   - [IGTMTLReplayActivity.JsonObject]
 //   - [IGTMTLReplayActivity.MessageSerial]
 //   - [IGTMTLReplayActivity.OutputToLog]
-//   - [IGTMTLReplayActivity.SignpostIntervalBegin]
-//   - [IGTMTLReplayActivity.InitWithType]
-//   - [IGTMTLReplayActivity.EndTime]
-//   - [IGTMTLReplayActivity.SetEndTime]
 //   - [IGTMTLReplayActivity.PreviousActivity]
 //   - [IGTMTLReplayActivity.SetPreviousActivity]
+//   - [IGTMTLReplayActivity.SignpostIntervalBegin]
+//   - [IGTMTLReplayActivity.Summary]
+//   - [IGTMTLReplayActivity.InitWithType]
 type IGTMTLReplayActivity interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Summary() objectivec.IObject
+	EndTime() uint64
+	SetEndTime(value uint64)
 	JsonObject() objectivec.IObject
 	MessageSerial() uint32
 	OutputToLog(log objectivec.IObject)
-	SignpostIntervalBegin(begin uint64)
-	InitWithType(type_ objectivec.IObject) GTMTLReplayActivity
-	EndTime() uint64
-	SetEndTime(value uint64)
 	PreviousActivity() IGTMTLReplayActivity
 	SetPreviousActivity(value IGTMTLReplayActivity)
+	SignpostIntervalBegin(begin uint64)
+	Summary() objectivec.IObject
+	InitWithType(type_ objectivec.IObject) GTMTLReplayActivity
 }
 
 // Init initializes the instance.
@@ -122,10 +122,6 @@ func NewGTMTLReplayActivityWithType(type_ objectivec.IObject) GTMTLReplayActivit
 	return GTMTLReplayActivityFromID(rv)
 }
 
-func (g GTMTLReplayActivity) Summary() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("summary"))
-	return objectivec.Object{ID: rv}
-}
 func (g GTMTLReplayActivity) JsonObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("jsonObject"))
 	return objectivec.Object{ID: rv}
@@ -139,6 +135,10 @@ func (g GTMTLReplayActivity) OutputToLog(log objectivec.IObject) {
 }
 func (g GTMTLReplayActivity) SignpostIntervalBegin(begin uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("signpostIntervalBegin:"), begin)
+}
+func (g GTMTLReplayActivity) Summary() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("summary"))
+	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayActivity) InitWithType(type_ objectivec.IObject) GTMTLReplayActivity {
 	rv := objc.SendIfResponds[GTMTLReplayActivity](g.ID, objc.Sel("initWithType:"), type_)

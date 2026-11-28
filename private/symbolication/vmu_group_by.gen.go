@@ -3,6 +3,7 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,9 +47,9 @@ func (vc VMUGroupByClass) Alloc() VMUGroupBy {
 // # Methods
 //
 //   - [VMUGroupBy.EnumerateGroupsWithBlock]
+//   - [VMUGroupBy.Graph]
 //   - [VMUGroupBy.TypeNameForNode]
 //   - [VMUGroupBy.InitWithGraph]
-//   - [VMUGroupBy.Graph]
 type VMUGroupBy struct {
 	objectivec.Object
 }
@@ -66,18 +67,18 @@ var _ IVMUGroupBy = VMUGroupBy{}
 // # Methods
 //
 //   - [IVMUGroupBy.EnumerateGroupsWithBlock]
+//   - [IVMUGroupBy.Graph]
 //   - [IVMUGroupBy.TypeNameForNode]
 //   - [IVMUGroupBy.InitWithGraph]
-//   - [IVMUGroupBy.Graph]
 type IVMUGroupBy interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EnumerateGroupsWithBlock(groups unsafe.Pointer, block unsafe.Pointer)
+	EnumerateGroupsWithBlock(groups unsafe.Pointer, block VoidHandler)
+	Graph() IVMUProcessObjectGraph
 	TypeNameForNode(node uint32) objectivec.IObject
 	InitWithGraph(graph objectivec.IObject) VMUGroupBy
-	Graph() IVMUProcessObjectGraph
 }
 
 // Init initializes the instance.
@@ -105,8 +106,9 @@ func NewVMUGroupByWithGraph(graph objectivec.IObject) VMUGroupBy {
 	return VMUGroupByFromID(rv)
 }
 
-func (v VMUGroupBy) EnumerateGroupsWithBlock(groups unsafe.Pointer, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateGroups:withBlock:"), groups, block)
+func (v VMUGroupBy) EnumerateGroupsWithBlock(groups unsafe.Pointer, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateGroups:withBlock:"), groups, _block1)
 }
 func (v VMUGroupBy) TypeNameForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("typeNameForNode:"), node)
@@ -120,4 +122,19 @@ func (v VMUGroupBy) InitWithGraph(graph objectivec.IObject) VMUGroupBy {
 func (v VMUGroupBy) Graph() IVMUProcessObjectGraph {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("graph"))
 	return VMUProcessObjectGraphFromID(objc.ID(rv))
+}
+
+// EnumerateGroupsWithBlockSync is a synchronous wrapper around [VMUGroupBy.EnumerateGroupsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUGroupBy) EnumerateGroupsWithBlockSync(ctx context.Context, groups unsafe.Pointer) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateGroupsWithBlock(groups, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

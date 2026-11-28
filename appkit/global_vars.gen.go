@@ -4014,19 +4014,19 @@ var (
 	// Deprecated: Deprecated since macOS 11.0.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSMultipleValuesMarker
-	MultipleValuesMarker objectivec.Object
+	MultipleValuesMarker objectivec.Id
 	// NoSelectionMarker is this marker indicates that the controller’s selection is currently empty.
 	//
 	// Deprecated: Deprecated since macOS 11.0.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSNoSelectionMarker
-	NoSelectionMarker objectivec.Object
+	NoSelectionMarker objectivec.Id
 	// NotApplicableMarker is this marker indicates that an object is not key-value coding compliant for the requested key.
 	//
 	// Deprecated: Deprecated since macOS 11.0.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSNotApplicableMarker
-	NotApplicableMarker objectivec.Object
+	NotApplicableMarker objectivec.Id
 )
 
 var (
@@ -13690,7 +13690,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMultipleValuesMarker"); err == nil && ptr != 0 {
-		MultipleValuesMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		MultipleValuesMarker = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSMultipleValuesPlaceholderBindingOption"); err == nil && ptr != 0 {
@@ -13744,7 +13744,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNoSelectionMarker"); err == nil && ptr != 0 {
-		NoSelectionMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		NoSelectionMarker = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNoSelectionPlaceholderBindingOption"); err == nil && ptr != 0 {
@@ -13758,7 +13758,7 @@ func init() {
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNotApplicableMarker"); err == nil && ptr != 0 {
-		NotApplicableMarker = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+		NotApplicableMarker = objc.ValueAt[objectivec.Id](ptr)
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "NSNotApplicablePlaceholderBindingOption"); err == nil && ptr != 0 {

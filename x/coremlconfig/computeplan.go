@@ -78,11 +78,21 @@ type Plan struct {
 // [Plan.Operations] is empty and every cost fraction is zero, which is
 // indistinguishable from a model that genuinely places no work on a
 // device. Check it before reading a zero fraction as a measurement.
-func (p *Plan) Analyzable() bool { return p.unreadable == "" }
+func (p *Plan) Analyzable() bool {
+	if p == nil {
+		return false
+	}
+	return p.unreadable == ""
+}
 
 // Unreadable returns why the plan's operations could not be read, or the
 // empty string when they were read.
-func (p *Plan) Unreadable() string { return p.unreadable }
+func (p *Plan) Unreadable() string {
+	if p == nil {
+		return ""
+	}
+	return p.unreadable
+}
 
 // ComputeUnits selects which compute units a plan load targets.
 //
@@ -197,11 +207,17 @@ func LoadPlan(path string, opts PlanOptions) (*Plan, error) {
 // operation devices reported by [Plan.Operations] are CoreML's own plan
 // values. Neither is a measurement of execution.
 func (p *Plan) RequestedComputeUnits() coreml.MLComputeUnits {
+	if p == nil {
+		return 0
+	}
 	return p.units
 }
 
 // Operations returns the analyzed operation plans.
 func (p *Plan) Operations() []OperationPlan {
+	if p == nil {
+		return nil
+	}
 	return p.operations
 }
 
@@ -236,6 +252,9 @@ func (p *Plan) CPUFraction() float64 {
 }
 
 func (p *Plan) filterByDevice(d ComputeDevice) []OperationPlan {
+	if p == nil {
+		return nil
+	}
 	var out []OperationPlan
 	for _, op := range p.operations {
 		if op.Device == d {
@@ -246,6 +265,9 @@ func (p *Plan) filterByDevice(d ComputeDevice) []OperationPlan {
 }
 
 func (p *Plan) costFraction(d ComputeDevice) float64 {
+	if p == nil {
+		return 0
+	}
 	var total, match float64
 	for _, op := range p.operations {
 		total += op.Cost
@@ -366,6 +388,9 @@ func (p *Plan) supportedForOp(op coreml.MLModelStructureProgramOperation) []Comp
 // its supported devices. It answers a different question from
 // [Plan.ANEFraction], which reports only what CoreML preferred.
 func (p *Plan) SupportsANE() bool {
+	if p == nil {
+		return false
+	}
 	for _, op := range p.operations {
 		for _, d := range op.Supported {
 			if d == DeviceNeuralEngine {
@@ -425,8 +450,12 @@ func SupportStatePatterns() []SupportStatePattern {
 	for i := uint(0); i < patterns.Count(); i++ {
 		pattern := privatecoreml.MLComputePlanDeviceUsageSupportStatePatternFromID(patterns.ObjectAtIndex(i).GetID())
 		regex := pattern.Regex()
+		var pat string
+		if regex.GetID() != 0 {
+			pat = regex.Pattern()
+		}
 		out = append(out, SupportStatePattern{
-			Regex: regex.Pattern(),
+			Regex: pat,
 			State: SupportState(pattern.SupportState()),
 		})
 	}

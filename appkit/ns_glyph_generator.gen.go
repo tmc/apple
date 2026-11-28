@@ -4,7 +4,6 @@ package appkit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -130,7 +129,7 @@ func NewGlyphGenerator() NSGlyphGenerator {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphGenerator/generateGlyphs(for:desiredNumberOfCharacters:glyphIndex:characterIndex:)
 func (g NSGlyphGenerator) GenerateGlyphsForGlyphStorageDesiredNumberOfCharactersGlyphIndexCharacterIndex(glyphStorage NSGlyphStorage, nChars uint, glyphIndex *uint, charIndex *uint) {
-	objc.Send[objc.ID](g.ID, objc.Sel("generateGlyphsForGlyphStorage:desiredNumberOfCharacters:glyphIndex:characterIndex:"), glyphStorage, nChars, unsafe.Pointer(glyphIndex), unsafe.Pointer(charIndex))
+	objc.Send[objc.ID](g.ID, objc.Sel("generateGlyphsForGlyphStorage:desiredNumberOfCharacters:glyphIndex:characterIndex:"), glyphStorage, nChars, glyphIndex, charIndex)
 }
 
 // Returns a shared instance of [NSGlyphGenerator].

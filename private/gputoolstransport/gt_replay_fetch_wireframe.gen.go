@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayFetchWireframeClass) Alloc() GTReplayFetchWireframe {
 
 // # Methods
 //
-//   - [GTReplayFetchWireframe.DispatchUID]
-//   - [GTReplayFetchWireframe.SetDispatchUID]
 //   - [GTReplayFetchWireframe.Solid]
 //   - [GTReplayFetchWireframe.SetSolid]
 type GTReplayFetchWireframe struct {
@@ -65,8 +62,6 @@ var _ IGTReplayFetchWireframe = GTReplayFetchWireframe{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchWireframe.DispatchUID]
-//   - [IGTReplayFetchWireframe.SetDispatchUID]
 //   - [IGTReplayFetchWireframe.Solid]
 //   - [IGTReplayFetchWireframe.SetSolid]
 type IGTReplayFetchWireframe interface {
@@ -74,8 +69,6 @@ type IGTReplayFetchWireframe interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	Solid() bool
 	SetSolid(value bool)
 }
@@ -111,13 +104,6 @@ func NewGTReplayFetchWireframeWithCoder(coder objectivec.IObject) GTReplayFetchW
 	return GTReplayFetchWireframeFromID(rv)
 }
 
-func (g GTReplayFetchWireframe) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayFetchWireframe) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayFetchWireframe) Solid() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("solid"))
 	return rv

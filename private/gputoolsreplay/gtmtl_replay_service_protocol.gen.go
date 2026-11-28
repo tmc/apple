@@ -14,44 +14,44 @@ type GTMTLReplayService interface {
 	// Cancel protocol.
 	Cancel(cancel uint64) bool
 
-	// Pause protocol.
-	Pause(pause uint64) bool
-
-	// Fetch protocol.
-	Fetch(fetch objectivec.IObject) objectivec.IObject
-
-	// Update protocol.
-	Update(update objectivec.IObject) objectivec.IObject
+	// Decode protocol.
+	Decode(decode objectivec.IObject) objectivec.IObject
 
 	// Display protocol.
 	Display(display objectivec.IObject)
 
-	// TerminateProcess protocol.
-	TerminateProcess()
-
-	// Resume protocol.
-	Resume(resume uint64) bool
-
-	// Decode protocol.
-	Decode(decode objectivec.IObject) objectivec.IObject
-
-	// LoadError protocol.
-	LoadError(load objectivec.IObject) (bool, error)
-
-	// Query protocol.
-	Query(query objectivec.IObject) objectivec.IObject
+	// Fetch protocol.
+	Fetch(fetch objectivec.IObject) objectivec.IObject
 
 	// FetchInto protocol.
 	FetchInto(into objectivec.IObject) objectivec.IObject
 
+	// LoadError protocol.
+	LoadError(load objectivec.IObject) (bool, error)
+
+	// Pause protocol.
+	Pause(pause uint64) bool
+
 	// Profile protocol.
 	Profile(profile objectivec.IObject) objectivec.IObject
+
+	// Query protocol.
+	Query(query objectivec.IObject) objectivec.IObject
 
 	// Raytrace protocol.
 	Raytrace(raytrace objectivec.IObject) objectivec.IObject
 
+	// Resume protocol.
+	Resume(resume uint64) bool
+
 	// Shaderdebug protocol.
 	Shaderdebug(shaderdebug objectivec.IObject) objectivec.IObject
+
+	// TerminateProcess protocol.
+	TerminateProcess()
+
+	// Update protocol.
+	Update(update objectivec.IObject) objectivec.IObject
 }
 
 // GTMTLReplayServiceObject wraps an existing Objective-C object that conforms to the GTMTLReplayService protocol.
@@ -75,30 +75,19 @@ func (o GTMTLReplayServiceObject) Cancel(cancel uint64) bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("cancel:"), cancel)
 	return rv
 }
-func (o GTMTLReplayServiceObject) Pause(pause uint64) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("pause:"), pause)
-	return rv
-}
-func (o GTMTLReplayServiceObject) Fetch(fetch objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("fetch:"), fetch)
-	return objectivec.Object{ID: rv}
-}
-func (o GTMTLReplayServiceObject) Update(update objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("update:"), update)
+func (o GTMTLReplayServiceObject) Decode(decode objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("decode:"), decode)
 	return objectivec.Object{ID: rv}
 }
 func (o GTMTLReplayServiceObject) Display(display objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("display:"), display)
 }
-func (o GTMTLReplayServiceObject) TerminateProcess() {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("terminateProcess"))
+func (o GTMTLReplayServiceObject) Fetch(fetch objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("fetch:"), fetch)
+	return objectivec.Object{ID: rv}
 }
-func (o GTMTLReplayServiceObject) Resume(resume uint64) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("resume:"), resume)
-	return rv
-}
-func (o GTMTLReplayServiceObject) Decode(decode objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("decode:"), decode)
+func (o GTMTLReplayServiceObject) FetchInto(into objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("fetchInto:"), into)
 	return objectivec.Object{ID: rv}
 }
 func (o GTMTLReplayServiceObject) LoadError(load objectivec.IObject) (bool, error) {
@@ -108,23 +97,34 @@ func (o GTMTLReplayServiceObject) LoadError(load objectivec.IObject) (bool, erro
 	}
 	return rv, nil
 }
-func (o GTMTLReplayServiceObject) Query(query objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("query:"), query)
-	return objectivec.Object{ID: rv}
-}
-func (o GTMTLReplayServiceObject) FetchInto(into objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("fetchInto:"), into)
-	return objectivec.Object{ID: rv}
+func (o GTMTLReplayServiceObject) Pause(pause uint64) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("pause:"), pause)
+	return rv
 }
 func (o GTMTLReplayServiceObject) Profile(profile objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("profile:"), profile)
+	return objectivec.Object{ID: rv}
+}
+func (o GTMTLReplayServiceObject) Query(query objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("query:"), query)
 	return objectivec.Object{ID: rv}
 }
 func (o GTMTLReplayServiceObject) Raytrace(raytrace objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("raytrace:"), raytrace)
 	return objectivec.Object{ID: rv}
 }
+func (o GTMTLReplayServiceObject) Resume(resume uint64) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("resume:"), resume)
+	return rv
+}
 func (o GTMTLReplayServiceObject) Shaderdebug(shaderdebug objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("shaderdebug:"), shaderdebug)
+	return objectivec.Object{ID: rv}
+}
+func (o GTMTLReplayServiceObject) TerminateProcess() {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("terminateProcess"))
+}
+func (o GTMTLReplayServiceObject) Update(update objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("update:"), update)
 	return objectivec.Object{ID: rv}
 }

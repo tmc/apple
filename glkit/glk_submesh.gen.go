@@ -4,7 +4,6 @@ package glkit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -84,11 +83,11 @@ type IGLKSubmesh interface {
 	// Topic: Instance Properties
 
 	ElementBuffer() IGLKMeshBuffer
-	ElementCount() unsafe.Pointer
+	ElementCount() int32
 	Mesh() IGLKMesh
-	Mode() unsafe.Pointer
+	Mode() uint32
 	Name() string
-	Type() unsafe.Pointer
+	Type() uint32
 }
 
 // Init initializes the instance.
@@ -117,8 +116,8 @@ func (g GLKSubmesh) ElementBuffer() IGLKMeshBuffer {
 }
 
 // See: https://developer.apple.com/documentation/GLKit/GLKSubmesh/elementCount
-func (g GLKSubmesh) ElementCount() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("elementCount"))
+func (g GLKSubmesh) ElementCount() int32 {
+	rv := objc.Send[int32](g.ID, objc.Sel("elementCount"))
 	return rv
 }
 
@@ -129,8 +128,8 @@ func (g GLKSubmesh) Mesh() IGLKMesh {
 }
 
 // See: https://developer.apple.com/documentation/GLKit/GLKSubmesh/mode
-func (g GLKSubmesh) Mode() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("mode"))
+func (g GLKSubmesh) Mode() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("mode"))
 	return rv
 }
 
@@ -141,7 +140,7 @@ func (g GLKSubmesh) Name() string {
 }
 
 // See: https://developer.apple.com/documentation/GLKit/GLKSubmesh/type
-func (g GLKSubmesh) Type() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](g.ID, objc.Sel("type"))
+func (g GLKSubmesh) Type() uint32 {
+	rv := objc.Send[uint32](g.ID, objc.Sel("type"))
 	return rv
 }

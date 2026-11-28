@@ -45,12 +45,12 @@ func (gc GTBulkDataTransferOptionsClass) Alloc() GTBulkDataTransferOptions {
 
 // # Methods
 //
-//   - [GTBulkDataTransferOptions.EncodeWithCoder]
-//   - [GTBulkDataTransferOptions.InitWithCoder]
 //   - [GTBulkDataTransferOptions.ChunkSize]
 //   - [GTBulkDataTransferOptions.SetChunkSize]
 //   - [GTBulkDataTransferOptions.CompressionAlgorithm]
 //   - [GTBulkDataTransferOptions.SetCompressionAlgorithm]
+//   - [GTBulkDataTransferOptions.EncodeWithCoder]
+//   - [GTBulkDataTransferOptions.InitWithCoder]
 type GTBulkDataTransferOptions struct {
 	objectivec.Object
 }
@@ -67,23 +67,23 @@ var _ IGTBulkDataTransferOptions = GTBulkDataTransferOptions{}
 //
 // # Methods
 //
-//   - [IGTBulkDataTransferOptions.EncodeWithCoder]
-//   - [IGTBulkDataTransferOptions.InitWithCoder]
 //   - [IGTBulkDataTransferOptions.ChunkSize]
 //   - [IGTBulkDataTransferOptions.SetChunkSize]
 //   - [IGTBulkDataTransferOptions.CompressionAlgorithm]
 //   - [IGTBulkDataTransferOptions.SetCompressionAlgorithm]
+//   - [IGTBulkDataTransferOptions.EncodeWithCoder]
+//   - [IGTBulkDataTransferOptions.InitWithCoder]
 type IGTBulkDataTransferOptions interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTBulkDataTransferOptions
 	ChunkSize() uint64
 	SetChunkSize(value uint64)
 	CompressionAlgorithm() int64
 	SetCompressionAlgorithm(value int64)
+	EncodeWithCoder(coder foundation.INSCoder)
+	InitWithCoder(coder foundation.INSCoder) GTBulkDataTransferOptions
 }
 
 // Init initializes the instance.

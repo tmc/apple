@@ -95,13 +95,13 @@ type GTMioTraceDataProtocol interface {
 	EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator GTMioShaderBinaryDataGTMioShaderBinaryDebugBinaryRangeUint32Handler)
 
 	// EnumerateDrawsForEncoderEnumerator protocol.
-	EnumerateDrawsForEncoderEnumerator(encoder uint32, enumerator unsignedintHandler)
+	EnumerateDrawsForEncoderEnumerator(encoder uint32, enumerator Uint32Handler)
 
 	// EnumerateDrawsForPipelineStateEnumerator protocol.
-	EnumerateDrawsForPipelineStateEnumerator(state uint64, enumerator unsignedintHandler)
+	EnumerateDrawsForPipelineStateEnumerator(state uint64, enumerator Uint32Handler)
 
 	// EnumerateEncoders protocol.
-	EnumerateEncoders(encoders unsignedintHandler)
+	EnumerateEncoders(encoders Uint32Handler)
 
 	// EnumerateInstructionsForCliqueUscDataEnumerator protocol.
 	EnumerateInstructionsForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator GTMioShaderBinaryDataGTMioShaderInstructionInfoUint32Handler)
@@ -113,7 +113,7 @@ type GTMioTraceDataProtocol interface {
 	EnumerateKickAtFunctionIndexEnumerator(index uint32, enumerator GTMioUSCTraceDataGTMioUSCKickMetadataUint64Handler)
 
 	// EnumeratePipelineStates protocol.
-	EnumeratePipelineStates(states unsignedlonglongHandler)
+	EnumeratePipelineStates(states Uint64Handler)
 
 	// EnumerateUniqueTracesForBinaryEnumerator protocol.
 	EnumerateUniqueTracesForBinaryEnumerator(binary uint32, enumerator GTMioUSCCliqueMetadataGTMioUSCTraceDataHandler)
@@ -388,18 +388,18 @@ func (o GTMioTraceDataProtocolObject) EnumerateBinaryRangesForCliqueAtIndexUscIn
 	defer _cleanup2()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enumerateBinaryRangesForCliqueAtIndex:uscIndex:enumerator:"), index, index2, objc.ID(_block2))
 }
-func (o GTMioTraceDataProtocolObject) EnumerateDrawsForEncoderEnumerator(encoder uint32, enumerator unsignedintHandler) {
-	_block1, _cleanup1 := NewunsignedintBlock(enumerator)
+func (o GTMioTraceDataProtocolObject) EnumerateDrawsForEncoderEnumerator(encoder uint32, enumerator Uint32Handler) {
+	_block1, _cleanup1 := NewUint32Block(enumerator)
 	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enumerateDrawsForEncoder:enumerator:"), encoder, objc.ID(_block1))
 }
-func (o GTMioTraceDataProtocolObject) EnumerateDrawsForPipelineStateEnumerator(state uint64, enumerator unsignedintHandler) {
-	_block1, _cleanup1 := NewunsignedintBlock(enumerator)
+func (o GTMioTraceDataProtocolObject) EnumerateDrawsForPipelineStateEnumerator(state uint64, enumerator Uint32Handler) {
+	_block1, _cleanup1 := NewUint32Block(enumerator)
 	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enumerateDrawsForPipelineState:enumerator:"), state, objc.ID(_block1))
 }
-func (o GTMioTraceDataProtocolObject) EnumerateEncoders(encoders unsignedintHandler) {
-	_block0, _cleanup0 := NewunsignedintBlock(encoders)
+func (o GTMioTraceDataProtocolObject) EnumerateEncoders(encoders Uint32Handler) {
+	_block0, _cleanup0 := NewUint32Block(encoders)
 	defer _cleanup0()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enumerateEncoders:"), objc.ID(_block0))
 }
@@ -418,8 +418,8 @@ func (o GTMioTraceDataProtocolObject) EnumerateKickAtFunctionIndexEnumerator(ind
 	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, objc.ID(_block1))
 }
-func (o GTMioTraceDataProtocolObject) EnumeratePipelineStates(states unsignedlonglongHandler) {
-	_block0, _cleanup0 := NewunsignedlonglongBlock(states)
+func (o GTMioTraceDataProtocolObject) EnumeratePipelineStates(states Uint64Handler) {
+	_block0, _cleanup0 := NewUint64Block(states)
 	defer _cleanup0()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enumeratePipelineStates:"), objc.ID(_block0))
 }

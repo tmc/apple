@@ -44,14 +44,14 @@ func (gc GTBatchedCounterManagerClass) Alloc() GTBatchedCounterManager {
 
 // # Methods
 //
-//   - [GTBatchedCounterManager.Resume]
-//   - [GTBatchedCounterManager.Cleanup]
-//   - [GTBatchedCounterManager.Pause]
 //   - [GTBatchedCounterManager._addBatchAtEncoderIndexInEncoderArray]
 //   - [GTBatchedCounterManager._clearData]
 //   - [GTBatchedCounterManager._initializeData]
+//   - [GTBatchedCounterManager.Cleanup]
 //   - [GTBatchedCounterManager.NextPerEncoderBatchList]
 //   - [GTBatchedCounterManager.NextPerEncoderBatchListForHighPriorityBatchesWithHighPriorityInfo]
+//   - [GTBatchedCounterManager.Pause]
+//   - [GTBatchedCounterManager.Resume]
 //   - [GTBatchedCounterManager.InitWithEncoderBatchPriorityList]
 type GTBatchedCounterManager struct {
 	objectivec.Object
@@ -69,28 +69,28 @@ var _ IGTBatchedCounterManager = GTBatchedCounterManager{}
 //
 // # Methods
 //
-//   - [IGTBatchedCounterManager.Resume]
-//   - [IGTBatchedCounterManager.Cleanup]
-//   - [IGTBatchedCounterManager.Pause]
 //   - [IGTBatchedCounterManager._addBatchAtEncoderIndexInEncoderArray]
 //   - [IGTBatchedCounterManager._clearData]
 //   - [IGTBatchedCounterManager._initializeData]
+//   - [IGTBatchedCounterManager.Cleanup]
 //   - [IGTBatchedCounterManager.NextPerEncoderBatchList]
 //   - [IGTBatchedCounterManager.NextPerEncoderBatchListForHighPriorityBatchesWithHighPriorityInfo]
+//   - [IGTBatchedCounterManager.Pause]
+//   - [IGTBatchedCounterManager.Resume]
 //   - [IGTBatchedCounterManager.InitWithEncoderBatchPriorityList]
 type IGTBatchedCounterManager interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Resume()
-	Cleanup()
-	Pause()
 	_addBatchAtEncoderIndexInEncoderArray(index uint32, array objectivec.IObject) bool
 	_clearData()
 	_initializeData(data objectivec.IObject)
+	Cleanup()
 	NextPerEncoderBatchList(list objectivec.IObject) objectivec.IObject
 	NextPerEncoderBatchListForHighPriorityBatchesWithHighPriorityInfo(batches objectivec.IObject, info objectivec.IObject) bool
+	Pause()
+	Resume()
 	InitWithEncoderBatchPriorityList(list objectivec.IObject) GTBatchedCounterManager
 }
 
@@ -119,15 +119,6 @@ func NewGTBatchedCounterManagerWithEncoderBatchPriorityList(list objectivec.IObj
 	return GTBatchedCounterManagerFromID(rv)
 }
 
-func (g GTBatchedCounterManager) Resume() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resume"))
-}
-func (g GTBatchedCounterManager) Cleanup() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cleanup"))
-}
-func (g GTBatchedCounterManager) Pause() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pause"))
-}
 func (g GTBatchedCounterManager) _addBatchAtEncoderIndexInEncoderArray(index uint32, array objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_addBatchAtEncoderIndex:inEncoderArray:"), index, array)
 	return rv
@@ -182,6 +173,9 @@ func (g GTBatchedCounterManager) InitializeData(data objectivec.IObject) error {
 func (g GTBatchedCounterManager) CanInitializeData() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_initializeData:"))
 }
+func (g GTBatchedCounterManager) Cleanup() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cleanup"))
+}
 func (g GTBatchedCounterManager) NextPerEncoderBatchList(list objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextPerEncoderBatchList:"), list)
 	return objectivec.Object{ID: rv}
@@ -189,6 +183,12 @@ func (g GTBatchedCounterManager) NextPerEncoderBatchList(list objectivec.IObject
 func (g GTBatchedCounterManager) NextPerEncoderBatchListForHighPriorityBatchesWithHighPriorityInfo(batches objectivec.IObject, info objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("nextPerEncoderBatchListForHighPriorityBatches:withHighPriorityInfo:"), batches, info)
 	return rv
+}
+func (g GTBatchedCounterManager) Pause() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pause"))
+}
+func (g GTBatchedCounterManager) Resume() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resume"))
 }
 func (g GTBatchedCounterManager) InitWithEncoderBatchPriorityList(list objectivec.IObject) GTBatchedCounterManager {
 	rv := objc.SendIfResponds[GTBatchedCounterManager](g.ID, objc.Sel("initWithEncoderBatchPriorityList:"), list)

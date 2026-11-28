@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,12 +45,10 @@ func (gc GTReplayFetchMLIntermediateDataClass) Alloc() GTReplayFetchMLIntermedia
 
 // # Methods
 //
-//   - [GTReplayFetchMLIntermediateData.DispatchUID]
-//   - [GTReplayFetchMLIntermediateData.SetDispatchUID]
-//   - [GTReplayFetchMLIntermediateData.PipelineRef]
-//   - [GTReplayFetchMLIntermediateData.SetPipelineRef]
 //   - [GTReplayFetchMLIntermediateData.IntermediateOps]
 //   - [GTReplayFetchMLIntermediateData.SetIntermediateOps]
+//   - [GTReplayFetchMLIntermediateData.PipelineRef]
+//   - [GTReplayFetchMLIntermediateData.SetPipelineRef]
 type GTReplayFetchMLIntermediateData struct {
 	GTReplayRequest
 }
@@ -68,23 +65,19 @@ var _ IGTReplayFetchMLIntermediateData = GTReplayFetchMLIntermediateData{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchMLIntermediateData.DispatchUID]
-//   - [IGTReplayFetchMLIntermediateData.SetDispatchUID]
-//   - [IGTReplayFetchMLIntermediateData.PipelineRef]
-//   - [IGTReplayFetchMLIntermediateData.SetPipelineRef]
 //   - [IGTReplayFetchMLIntermediateData.IntermediateOps]
 //   - [IGTReplayFetchMLIntermediateData.SetIntermediateOps]
+//   - [IGTReplayFetchMLIntermediateData.PipelineRef]
+//   - [IGTReplayFetchMLIntermediateData.SetPipelineRef]
 type IGTReplayFetchMLIntermediateData interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	PipelineRef() uint64
-	SetPipelineRef(value uint64)
 	IntermediateOps() foundation.INSArray
 	SetIntermediateOps(value foundation.INSArray)
+	PipelineRef() uint64
+	SetPipelineRef(value uint64)
 }
 
 // Init initializes the instance.
@@ -118,12 +111,12 @@ func NewGTReplayFetchMLIntermediateDataWithCoder(coder objectivec.IObject) GTRep
 	return GTReplayFetchMLIntermediateDataFromID(rv)
 }
 
-func (g GTReplayFetchMLIntermediateData) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
+func (g GTReplayFetchMLIntermediateData) IntermediateOps() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("intermediateOps"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (g GTReplayFetchMLIntermediateData) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
+func (g GTReplayFetchMLIntermediateData) SetIntermediateOps(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIntermediateOps:"), value)
 }
 func (g GTReplayFetchMLIntermediateData) PipelineRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pipelineRef"))
@@ -131,11 +124,4 @@ func (g GTReplayFetchMLIntermediateData) PipelineRef() uint64 {
 }
 func (g GTReplayFetchMLIntermediateData) SetPipelineRef(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPipelineRef:"), value)
-}
-func (g GTReplayFetchMLIntermediateData) IntermediateOps() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("intermediateOps"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (g GTReplayFetchMLIntermediateData) SetIntermediateOps(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIntermediateOps:"), value)
 }

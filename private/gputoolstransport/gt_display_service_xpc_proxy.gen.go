@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +45,8 @@ func (gc GTDisplayServiceXPCProxyClass) Alloc() GTDisplayServiceXPCProxy {
 
 // # Methods
 //
-//   - [GTDisplayServiceXPCProxy.TerminateProcess]
 //   - [GTDisplayServiceXPCProxy.ShowCompletionHandler]
+//   - [GTDisplayServiceXPCProxy.TerminateProcess]
 //   - [GTDisplayServiceXPCProxy.UpdateCompletionHandler]
 //   - [GTDisplayServiceXPCProxy.InitWithConnectionRemoteProperties]
 type GTDisplayServiceXPCProxy struct {
@@ -65,8 +65,8 @@ var _ IGTDisplayServiceXPCProxy = GTDisplayServiceXPCProxy{}
 //
 // # Methods
 //
-//   - [IGTDisplayServiceXPCProxy.TerminateProcess]
 //   - [IGTDisplayServiceXPCProxy.ShowCompletionHandler]
+//   - [IGTDisplayServiceXPCProxy.TerminateProcess]
 //   - [IGTDisplayServiceXPCProxy.UpdateCompletionHandler]
 //   - [IGTDisplayServiceXPCProxy.InitWithConnectionRemoteProperties]
 type IGTDisplayServiceXPCProxy interface {
@@ -74,9 +74,9 @@ type IGTDisplayServiceXPCProxy interface {
 
 	// Topic: Methods
 
+	ShowCompletionHandler(show objectivec.IObject, handler ErrorHandler) objectivec.IObject
 	TerminateProcess()
-	ShowCompletionHandler(show objectivec.IObject, handler unsafe.Pointer) objectivec.IObject
-	UpdateCompletionHandler(update objectivec.IObject, handler unsafe.Pointer) objectivec.IObject
+	UpdateCompletionHandler(update objectivec.IObject, handler ErrorHandler) objectivec.IObject
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTDisplayServiceXPCProxy
 }
 
@@ -105,18 +105,50 @@ func NewGTDisplayServiceXPCProxyWithConnectionRemoteProperties(connection object
 	return GTDisplayServiceXPCProxyFromID(rv)
 }
 
+func (g GTDisplayServiceXPCProxy) ShowCompletionHandler(show objectivec.IObject, handler ErrorHandler) objectivec.IObject {
+	_block1, _ := NewErrorBlock(handler)
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("show:completionHandler:"), show, _block1)
+	return objectivec.Object{ID: rv}
+}
 func (g GTDisplayServiceXPCProxy) TerminateProcess() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("terminateProcess"))
 }
-func (g GTDisplayServiceXPCProxy) ShowCompletionHandler(show objectivec.IObject, handler unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("show:completionHandler:"), show, handler)
-	return objectivec.Object{ID: rv}
-}
-func (g GTDisplayServiceXPCProxy) UpdateCompletionHandler(update objectivec.IObject, handler unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:completionHandler:"), update, handler)
+func (g GTDisplayServiceXPCProxy) UpdateCompletionHandler(update objectivec.IObject, handler ErrorHandler) objectivec.IObject {
+	_block1, _ := NewErrorBlock(handler)
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:completionHandler:"), update, _block1)
 	return objectivec.Object{ID: rv}
 }
 func (g GTDisplayServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTDisplayServiceXPCProxy {
 	rv := objc.SendIfResponds[GTDisplayServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return rv
+}
+
+// Show is a synchronous wrapper around [GTDisplayServiceXPCProxy.ShowCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTDisplayServiceXPCProxy) Show(ctx context.Context, show objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.ShowCompletionHandler(show, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// Update is a synchronous wrapper around [GTDisplayServiceXPCProxy.UpdateCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTDisplayServiceXPCProxy) Update(ctx context.Context, update objectivec.IObject) error {
+	done := make(chan error, 1)
+	g.UpdateCompletionHandler(update, func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

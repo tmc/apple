@@ -2229,13 +2229,15 @@ type MTLFloatingPointConversionRoundingMode int
 
 const (
 	MTLFloatingPointConversionRoundingModeToNearestEven MTLFloatingPointConversionRoundingMode = 0
-	MTLFloatingPointConversionRoundingModeTowardZero    MTLFloatingPointConversionRoundingMode = 0
+	MTLFloatingPointConversionRoundingModeTowardZero    MTLFloatingPointConversionRoundingMode = 1
 )
 
 func (e MTLFloatingPointConversionRoundingMode) String() string {
 	switch e {
 	case MTLFloatingPointConversionRoundingModeToNearestEven:
 		return "MTLFloatingPointConversionRoundingModeToNearestEven"
+	case MTLFloatingPointConversionRoundingModeTowardZero:
+		return "MTLFloatingPointConversionRoundingModeTowardZero"
 	default:
 		return fmt.Sprintf("MTLFloatingPointConversionRoundingMode(%d)", e)
 	}
@@ -2760,6 +2762,7 @@ const (
 	// MTLLanguageVersion3_2: Version 3.2 of the Metal shading language.
 	MTLLanguageVersion3_2 MTLLanguageVersion = 196610
 	MTLLanguageVersion4_0 MTLLanguageVersion = 262144
+	MTLLanguageVersion4_1 MTLLanguageVersion = 262145
 	// Deprecated.
 	MTLLanguageVersion1_0 MTLLanguageVersion = 65536
 )
@@ -2788,6 +2791,8 @@ func (e MTLLanguageVersion) String() string {
 		return "MTLLanguageVersion3_2"
 	case MTLLanguageVersion4_0:
 		return "MTLLanguageVersion4_0"
+	case MTLLanguageVersion4_1:
+		return "MTLLanguageVersion4_1"
 	case MTLLanguageVersion1_0:
 		return "MTLLanguageVersion1_0"
 	default:
@@ -4458,14 +4463,26 @@ const (
 	MTLTensorDataTypeFloat16  MTLTensorDataType = 16
 	MTLTensorDataTypeFloat32  MTLTensorDataType = 3
 	MTLTensorDataTypeInt16    MTLTensorDataType = 37
-	MTLTensorDataTypeInt32    MTLTensorDataType = 29
-	MTLTensorDataTypeInt4     MTLTensorDataType = 143
-	MTLTensorDataTypeInt8     MTLTensorDataType = 45
-	MTLTensorDataTypeNone     MTLTensorDataType = 0
-	MTLTensorDataTypeUInt16   MTLTensorDataType = 41
-	MTLTensorDataTypeUInt32   MTLTensorDataType = 33
-	MTLTensorDataTypeUInt4    MTLTensorDataType = 144
-	MTLTensorDataTypeUInt8    MTLTensorDataType = 49
+	// MTLTensorDataTypeInt2: A 2-bit signed integer data type.
+	MTLTensorDataTypeInt2  MTLTensorDataType = 150
+	MTLTensorDataTypeInt32 MTLTensorDataType = 29
+	MTLTensorDataTypeInt4  MTLTensorDataType = 143
+	MTLTensorDataTypeInt8  MTLTensorDataType = 45
+	// MTLTensorDataTypeMetalFloat4E2M1: A 4-bit floating point data type with 2 exponent bits, 1 mantissa bit, and 1 sign bit.
+	MTLTensorDataTypeMetalFloat4E2M1 MTLTensorDataType = 148
+	// MTLTensorDataTypeMetalFloat8E4M3: An 8-bit floating point data type with 4 exponent bits, 3 mantissa bits, and 1 sign bit.
+	MTLTensorDataTypeMetalFloat8E4M3 MTLTensorDataType = 142
+	// MTLTensorDataTypeMetalFloat8E5M2: An 8-bit floating point data type with 5 exponent bits, 2 mantissa bits, and 1 sign bit.
+	MTLTensorDataTypeMetalFloat8E5M2 MTLTensorDataType = 141
+	// MTLTensorDataTypeMetalFloat8UE8M0: An 8-bit floating point data type with 8 exponent bits, 0 mantissa bits, and no sign bit.
+	MTLTensorDataTypeMetalFloat8UE8M0 MTLTensorDataType = 145
+	MTLTensorDataTypeNone             MTLTensorDataType = 0
+	MTLTensorDataTypeUInt16           MTLTensorDataType = 41
+	// MTLTensorDataTypeUInt2: A 2-bit unsigned integer data type.
+	MTLTensorDataTypeUInt2  MTLTensorDataType = 149
+	MTLTensorDataTypeUInt32 MTLTensorDataType = 33
+	MTLTensorDataTypeUInt4  MTLTensorDataType = 144
+	MTLTensorDataTypeUInt8  MTLTensorDataType = 49
 )
 
 func (e MTLTensorDataType) String() string {
@@ -4478,16 +4495,28 @@ func (e MTLTensorDataType) String() string {
 		return "MTLTensorDataTypeFloat32"
 	case MTLTensorDataTypeInt16:
 		return "MTLTensorDataTypeInt16"
+	case MTLTensorDataTypeInt2:
+		return "MTLTensorDataTypeInt2"
 	case MTLTensorDataTypeInt32:
 		return "MTLTensorDataTypeInt32"
 	case MTLTensorDataTypeInt4:
 		return "MTLTensorDataTypeInt4"
 	case MTLTensorDataTypeInt8:
 		return "MTLTensorDataTypeInt8"
+	case MTLTensorDataTypeMetalFloat4E2M1:
+		return "MTLTensorDataTypeMetalFloat4E2M1"
+	case MTLTensorDataTypeMetalFloat8E4M3:
+		return "MTLTensorDataTypeMetalFloat8E4M3"
+	case MTLTensorDataTypeMetalFloat8E5M2:
+		return "MTLTensorDataTypeMetalFloat8E5M2"
+	case MTLTensorDataTypeMetalFloat8UE8M0:
+		return "MTLTensorDataTypeMetalFloat8UE8M0"
 	case MTLTensorDataTypeNone:
 		return "MTLTensorDataTypeNone"
 	case MTLTensorDataTypeUInt16:
 		return "MTLTensorDataTypeUInt16"
+	case MTLTensorDataTypeUInt2:
+		return "MTLTensorDataTypeUInt2"
 	case MTLTensorDataTypeUInt32:
 		return "MTLTensorDataTypeUInt32"
 	case MTLTensorDataTypeUInt4:
@@ -4524,7 +4553,23 @@ func (e MTLTensorError) String() string {
 // See: https://developer.apple.com/documentation/Metal/MTLTensorPlaneType
 type MTLTensorPlaneType int
 
-const ()
+const (
+	// MTLTensorPlaneTypeData: The main data plane, which every tensor has
+	MTLTensorPlaneTypeData MTLTensorPlaneType = 0
+	// MTLTensorPlaneTypeScales: The auxiliary plane that stores scale factors for elements in the data plane.
+	MTLTensorPlaneTypeScales MTLTensorPlaneType = 1
+)
+
+func (e MTLTensorPlaneType) String() string {
+	switch e {
+	case MTLTensorPlaneTypeData:
+		return "MTLTensorPlaneTypeData"
+	case MTLTensorPlaneTypeScales:
+		return "MTLTensorPlaneTypeScales"
+	default:
+		return fmt.Sprintf("MTLTensorPlaneType(%d)", e)
+	}
+}
 
 // See: https://developer.apple.com/documentation/Metal/MTLTensorUsage
 type MTLTensorUsage uint

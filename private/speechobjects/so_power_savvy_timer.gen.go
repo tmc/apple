@@ -148,8 +148,8 @@ func (s SOPowerSavvyTimer) SetTarget(value objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTarget:"), value)
 }
 func (s SOPowerSavvyTimer) GetTimer() foundation.Timer {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("timer"))
-	return foundation.TimerFromID(objc.ID(rv))
+	rv := objc.SendIfResponds[foundation.NSTimer](s.ID, objc.Sel("timer"))
+	return foundation.Timer(rv)
 }
 func (s SOPowerSavvyTimer) SetGetTimer(value foundation.Timer) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTimer:"), value)

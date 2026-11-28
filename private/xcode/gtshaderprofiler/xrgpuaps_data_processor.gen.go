@@ -621,7 +621,7 @@ func (x XRGPUAPSDataProcessor) TimestampRefToNsUscTimeIndexUscIndex(ns uint64, i
 	return rv
 }
 func (x XRGPUAPSDataProcessor) TimestampRefsToNsCountResultUscIndex(ns unsafe.Pointer, count uint64, result *uint64, index uint32) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("timestampRefsToNs:count:result:uscIndex:"), objc.CArray(ns), count, unsafe.Pointer(result), index)
+	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("timestampRefsToNs:count:result:uscIndex:"), objc.CArray(ns), count, result, index)
 }
 func (x XRGPUAPSDataProcessor) InitWithGPUGenerationVariantRevConfigOptions(gPUGeneration uint32, variant uint32, rev uint32, config foundation.INSDictionary, options uint32) XRGPUAPSDataProcessor {
 	rv := objc.SendIfResponds[XRGPUAPSDataProcessor](x.ID, objc.Sel("initWithGPUGeneration:variant:rev:config:options:"), gPUGeneration, variant, rev, config, options)

@@ -5,7 +5,6 @@ package avfaudio
 import (
 	"sync"
 
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -54,7 +53,6 @@ func (ac AVAudioPlayerClass) Alloc() AVAudioPlayer {
 //   - [AVAudioPlayer.SetMixToUplink]
 //   - [AVAudioPlayer.SetSTSLabel]
 //   - [AVAudioPlayer.SetUseInjectionDevice]
-//   - [AVAudioPlayer.Url]
 //   - [AVAudioPlayer.UseInjectionDevice]
 //   - [AVAudioPlayer.InitBase]
 //   - [AVAudioPlayer.IsMeteringEnabled]
@@ -85,7 +83,6 @@ var _ IAVAudioPlayer = AVAudioPlayer{}
 //   - [IAVAudioPlayer.SetMixToUplink]
 //   - [IAVAudioPlayer.SetSTSLabel]
 //   - [IAVAudioPlayer.SetUseInjectionDevice]
-//   - [IAVAudioPlayer.Url]
 //   - [IAVAudioPlayer.UseInjectionDevice]
 //   - [IAVAudioPlayer.InitBase]
 //   - [IAVAudioPlayer.IsMeteringEnabled]
@@ -105,7 +102,6 @@ type IAVAudioPlayer interface {
 	SetMixToUplink(uplink bool)
 	SetSTSLabel(sTSLabel objectivec.IObject)
 	SetUseInjectionDevice(device bool)
-	Url() foundation.NSURL
 	UseInjectionDevice() bool
 	InitBase() AVAudioPlayer
 	IsMeteringEnabled() bool
@@ -187,8 +183,4 @@ func (a AVAudioPlayer) SetMeteringEnabled(value bool) {
 func (a AVAudioPlayer) IsPlaying() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isPlaying"))
 	return rv
-}
-func (a AVAudioPlayer) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
-	return foundation.NSURLFromID(objc.ID(rv))
 }

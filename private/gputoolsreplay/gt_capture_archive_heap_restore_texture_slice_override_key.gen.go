@@ -45,17 +45,17 @@ func (gc GTCaptureArchiveHeapRestoreTextureSliceOverrideKeyClass) Alloc() GTCapt
 
 // # Methods
 //
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.EncodeWithCoder]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithCoder]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithSliceMipLevelDepthPlanePlane]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.Slice]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetSlice]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.MipLevel]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetMipLevel]
 //   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.DepthPlane]
 //   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetDepthPlane]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.EncodeWithCoder]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.MipLevel]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetMipLevel]
 //   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.Plane]
 //   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetPlane]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.Slice]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetSlice]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithCoder]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithSliceMipLevelDepthPlanePlane]
 type GTCaptureArchiveHeapRestoreTextureSliceOverrideKey struct {
 	objectivec.Object
 }
@@ -72,33 +72,33 @@ var _ IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey = GTCaptureArchiveHeap
 //
 // # Methods
 //
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.EncodeWithCoder]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithCoder]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithSliceMipLevelDepthPlanePlane]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.Slice]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetSlice]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.MipLevel]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetMipLevel]
 //   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.DepthPlane]
 //   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetDepthPlane]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.EncodeWithCoder]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.MipLevel]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetMipLevel]
 //   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.Plane]
 //   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetPlane]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.Slice]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.SetSlice]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithCoder]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey.InitWithSliceMipLevelDepthPlanePlane]
 type IGTCaptureArchiveHeapRestoreTextureSliceOverrideKey interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveHeapRestoreTextureSliceOverrideKey
-	InitWithSliceMipLevelDepthPlanePlane(slice int64, level int64, plane int64, plane2 objectivec.IObject) GTCaptureArchiveHeapRestoreTextureSliceOverrideKey
-	Slice() uint64
-	SetSlice(value uint64)
-	MipLevel() uint64
-	SetMipLevel(value uint64)
 	DepthPlane() uint64
 	SetDepthPlane(value uint64)
+	EncodeWithCoder(coder foundation.INSCoder)
+	MipLevel() uint64
+	SetMipLevel(value uint64)
 	Plane() foundation.NSNumber
 	SetPlane(value foundation.NSNumber)
+	Slice() uint64
+	SetSlice(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveHeapRestoreTextureSliceOverrideKey
+	InitWithSliceMipLevelDepthPlanePlane(slice int64, level int64, plane int64, plane2 objectivec.IObject) GTCaptureArchiveHeapRestoreTextureSliceOverrideKey
 }
 
 // Init initializes the instance.
@@ -149,12 +149,12 @@ func (_GTCaptureArchiveHeapRestoreTextureSliceOverrideKeyClass GTCaptureArchiveH
 	return rv
 }
 
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) Slice() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("slice"))
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) DepthPlane() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("depthPlane"))
 	return rv
 }
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) SetSlice(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) SetDepthPlane(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthPlane:"), value)
 }
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) MipLevel() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("mipLevel"))
@@ -163,17 +163,17 @@ func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) MipLevel() uint64 {
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) SetMipLevel(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMipLevel:"), value)
 }
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) DepthPlane() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("depthPlane"))
-	return rv
-}
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) SetDepthPlane(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthPlane:"), value)
-}
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) Plane() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("plane"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) SetPlane(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPlane:"), value)
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) Slice() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("slice"))
+	return rv
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) SetSlice(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSlice:"), value)
 }

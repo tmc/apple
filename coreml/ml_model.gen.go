@@ -485,7 +485,7 @@ func (m MLModel) NewState() IMLState {
 // See: https://developer.apple.com/documentation/CoreML/MLModel/predictionFromFeatures:completionHandler:
 func (m MLModel) PredictionFromFeaturesCompletionHandler(input MLFeatureProvider, completionHandler MLFeatureProviderErrorHandler) {
 	_block1, _ := NewMLFeatureProviderErrorBlock(completionHandler)
-	objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:completionHandler:"), input, _block1)
+	objc.Send[struct{}](m.ID, objc.Sel("predictionFromFeatures:completionHandler:"), input, _block1)
 }
 
 // Generates a prediction asynchronously from the feature values within the
@@ -505,7 +505,7 @@ func (m MLModel) PredictionFromFeaturesCompletionHandler(input MLFeatureProvider
 // See: https://developer.apple.com/documentation/CoreML/MLModel/predictionFromFeatures:options:completionHandler:
 func (m MLModel) PredictionFromFeaturesOptionsCompletionHandler(input MLFeatureProvider, options IMLPredictionOptions, completionHandler MLFeatureProviderErrorHandler) {
 	_block2, _ := NewMLFeatureProviderErrorBlock(completionHandler)
-	objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:completionHandler:"), input, options, _block2)
+	objc.Send[struct{}](m.ID, objc.Sel("predictionFromFeatures:options:completionHandler:"), input, options, _block2)
 }
 
 // Run a stateful prediction asynchronously.
@@ -527,7 +527,7 @@ func (m MLModel) PredictionFromFeaturesOptionsCompletionHandler(input MLFeatureP
 // See: https://developer.apple.com/documentation/CoreML/MLModel/predictionFromFeatures:usingState:options:completionHandler:
 func (m MLModel) PredictionFromFeaturesUsingStateOptionsCompletionHandler(inputFeatures MLFeatureProvider, state IMLState, options IMLPredictionOptions, completionHandler MLFeatureProviderErrorHandler) {
 	_block3, _ := NewMLFeatureProviderErrorBlock(completionHandler)
-	objc.Send[objc.ID](m.ID, objc.Sel("predictionFromFeatures:usingState:options:completionHandler:"), inputFeatures, state, options, _block3)
+	objc.Send[struct{}](m.ID, objc.Sel("predictionFromFeatures:usingState:options:completionHandler:"), inputFeatures, state, options, _block3)
 }
 
 // Construct a model asynchronously from a compiled model asset.
@@ -542,7 +542,7 @@ func (m MLModel) PredictionFromFeaturesUsingStateOptionsCompletionHandler(inputF
 // See: https://developer.apple.com/documentation/CoreML/MLModel/load(_:configuration:completionHandler:)
 func (_MLModelClass MLModelClass) LoadModelAssetConfigurationCompletionHandler(asset IMLModelAsset, configuration IMLModelConfiguration, handler MLModelErrorHandler) {
 	_block2, _ := NewMLModelErrorBlock(handler)
-	objc.Send[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("loadModelAsset:configuration:completionHandler:"), asset, configuration, _block2)
+	objc.Send[struct{}](objc.ID(_MLModelClass.class), objc.Sel("loadModelAsset:configuration:completionHandler:"), asset, configuration, _block2)
 }
 
 // Compile a model for a device.
@@ -552,7 +552,7 @@ func (_MLModelClass MLModelClass) LoadModelAssetConfigurationCompletionHandler(a
 // See: https://developer.apple.com/documentation/CoreML/MLModel/compileModel(at:)-3nea
 func (_MLModelClass MLModelClass) CompileModelAtURLCompletionHandler(modelURL foundation.NSURL, handler URLErrorHandler) {
 	_block1, _ := NewURLErrorBlock(handler)
-	objc.Send[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("compileModelAtURL:completionHandler:"), modelURL, _block1)
+	objc.Send[struct{}](objc.ID(_MLModelClass.class), objc.Sel("compileModelAtURL:completionHandler:"), modelURL, _block1)
 }
 
 // Creates a Core ML model instance asynchronously from a compiled model file,
@@ -587,7 +587,7 @@ func (_MLModelClass MLModelClass) CompileModelAtURLCompletionHandler(modelURL fo
 // [Result.success(_:)]: https://developer.apple.com/documentation/Swift/Result/success(_:)
 func (_MLModelClass MLModelClass) LoadContentsOfURLConfigurationCompletionHandler(url foundation.NSURL, configuration IMLModelConfiguration, handler MLModelErrorHandler) {
 	_block2, _ := NewMLModelErrorBlock(handler)
-	objc.Send[objc.ID](objc.ID(_MLModelClass.class), objc.Sel("loadContentsOfURL:configuration:completionHandler:"), url, configuration, _block2)
+	objc.Send[struct{}](objc.ID(_MLModelClass.class), objc.Sel("loadContentsOfURL:configuration:completionHandler:"), url, configuration, _block2)
 }
 
 // The configuration of the model set during initialization.

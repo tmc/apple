@@ -205,7 +205,7 @@ type ICSSearchableIndex interface {
 
 	// Topic: Getting the protection class
 
-	ProtectionClass() foundation.FileProtectionType
+	ProtectionClass() foundation.NSFileProtectionType
 }
 
 // Init initializes the instance.
@@ -582,9 +582,18 @@ func (c CSSearchableIndex) SetIndexDelegate(value CSSearchableIndexDelegate) {
 }
 
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/protectionClass
-func (c CSSearchableIndex) ProtectionClass() foundation.FileProtectionType {
+func (c CSSearchableIndex) ProtectionClass() foundation.NSFileProtectionType {
 	rv := objc.Send[foundation.NSFileProtectionType](c.ID, objc.Sel("protectionClass"))
-	return foundation.FileProtectionType(rv)
+	return foundation.NSFileProtectionType(rv)
+}
+
+// ProtectionClassChecked calls ProtectionClass if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c CSSearchableIndex) ProtectionClassChecked() (foundation.NSFileProtectionType, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("protectionClass")) {
+		return *new(foundation.NSFileProtectionType), &objc.UnrecognizedSelectorError{Selector: "protectionClass"}
+	}
+	return c.ProtectionClass(), nil
 }
 
 // DeleteAllSearchableItems is a synchronous wrapper around [CSSearchableIndex.DeleteAllSearchableItemsWithCompletionHandler].

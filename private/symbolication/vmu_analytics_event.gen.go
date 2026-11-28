@@ -44,12 +44,12 @@ func (vc VMUAnalyticsEventClass) Alloc() VMUAnalyticsEvent {
 
 // # Methods
 //
-//   - [VMUAnalyticsEvent.Send]
 //   - [VMUAnalyticsEvent.AddEnabledOptionValue]
-//   - [VMUAnalyticsEvent.PopulateInfoFromGraph]
-//   - [VMUAnalyticsEvent.PopulateInfoFromTask]
 //   - [VMUAnalyticsEvent.ExitStatus]
 //   - [VMUAnalyticsEvent.SetExitStatus]
+//   - [VMUAnalyticsEvent.PopulateInfoFromGraph]
+//   - [VMUAnalyticsEvent.PopulateInfoFromTask]
+//   - [VMUAnalyticsEvent.Send]
 type VMUAnalyticsEvent struct {
 	objectivec.Object
 }
@@ -66,23 +66,23 @@ var _ IVMUAnalyticsEvent = VMUAnalyticsEvent{}
 //
 // # Methods
 //
-//   - [IVMUAnalyticsEvent.Send]
 //   - [IVMUAnalyticsEvent.AddEnabledOptionValue]
-//   - [IVMUAnalyticsEvent.PopulateInfoFromGraph]
-//   - [IVMUAnalyticsEvent.PopulateInfoFromTask]
 //   - [IVMUAnalyticsEvent.ExitStatus]
 //   - [IVMUAnalyticsEvent.SetExitStatus]
+//   - [IVMUAnalyticsEvent.PopulateInfoFromGraph]
+//   - [IVMUAnalyticsEvent.PopulateInfoFromTask]
+//   - [IVMUAnalyticsEvent.Send]
 type IVMUAnalyticsEvent interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Send()
 	AddEnabledOptionValue(option objectivec.IObject, value objectivec.IObject)
+	ExitStatus() int32
+	SetExitStatus(value int32)
 	PopulateInfoFromGraph(graph objectivec.IObject)
 	PopulateInfoFromTask(task objectivec.IObject)
-	ExitStatus() int
-	SetExitStatus(value int)
+	Send()
 }
 
 // Init initializes the instance.
@@ -104,9 +104,6 @@ func NewVMUAnalyticsEvent() VMUAnalyticsEvent {
 	return rv
 }
 
-func (v VMUAnalyticsEvent) Send() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("send"))
-}
 func (v VMUAnalyticsEvent) AddEnabledOptionValue(option objectivec.IObject, value objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addEnabledOption:value:"), option, value)
 }
@@ -116,11 +113,14 @@ func (v VMUAnalyticsEvent) PopulateInfoFromGraph(graph objectivec.IObject) {
 func (v VMUAnalyticsEvent) PopulateInfoFromTask(task objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("populateInfoFromTask:"), task)
 }
+func (v VMUAnalyticsEvent) Send() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("send"))
+}
 
-func (v VMUAnalyticsEvent) ExitStatus() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("exitStatus"))
+func (v VMUAnalyticsEvent) ExitStatus() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("exitStatus"))
 	return rv
 }
-func (v VMUAnalyticsEvent) SetExitStatus(value int) {
+func (v VMUAnalyticsEvent) SetExitStatus(value int32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setExitStatus:"), value)
 }

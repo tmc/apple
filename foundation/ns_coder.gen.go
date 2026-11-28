@@ -984,7 +984,7 @@ func (c NSCoder) DecodeBoolForKey(key string) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeBytes(forKey:returnedLength:)
 func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesForKey:returnedLength:"), objc.String(key), unsafe.Pointer(lengthp))
+	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesForKey:returnedLength:"), objc.String(key), lengthp)
 	return rv
 }
 
@@ -1005,7 +1005,7 @@ func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsa
 //
 // [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeBytesWithReturnedLength(lengthp *uint) unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesWithReturnedLength:"), unsafe.Pointer(lengthp))
+	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesWithReturnedLength:"), lengthp)
 	return rv
 }
 

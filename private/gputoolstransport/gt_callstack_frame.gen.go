@@ -45,16 +45,16 @@ func (gc GTCallstackFrameClass) Alloc() GTCallstackFrame {
 
 // # Methods
 //
-//   - [GTCallstackFrame.EncodeWithCoder]
-//   - [GTCallstackFrame.InitWithCoder]
-//   - [GTCallstackFrame.File]
-//   - [GTCallstackFrame.SetFile]
-//   - [GTCallstackFrame.Line]
-//   - [GTCallstackFrame.SetLine]
 //   - [GTCallstackFrame.Column]
 //   - [GTCallstackFrame.SetColumn]
+//   - [GTCallstackFrame.EncodeWithCoder]
+//   - [GTCallstackFrame.File]
+//   - [GTCallstackFrame.SetFile]
 //   - [GTCallstackFrame.FunctionName]
 //   - [GTCallstackFrame.SetFunctionName]
+//   - [GTCallstackFrame.Line]
+//   - [GTCallstackFrame.SetLine]
+//   - [GTCallstackFrame.InitWithCoder]
 type GTCallstackFrame struct {
 	objectivec.Object
 }
@@ -71,31 +71,31 @@ var _ IGTCallstackFrame = GTCallstackFrame{}
 //
 // # Methods
 //
-//   - [IGTCallstackFrame.EncodeWithCoder]
-//   - [IGTCallstackFrame.InitWithCoder]
-//   - [IGTCallstackFrame.File]
-//   - [IGTCallstackFrame.SetFile]
-//   - [IGTCallstackFrame.Line]
-//   - [IGTCallstackFrame.SetLine]
 //   - [IGTCallstackFrame.Column]
 //   - [IGTCallstackFrame.SetColumn]
+//   - [IGTCallstackFrame.EncodeWithCoder]
+//   - [IGTCallstackFrame.File]
+//   - [IGTCallstackFrame.SetFile]
 //   - [IGTCallstackFrame.FunctionName]
 //   - [IGTCallstackFrame.SetFunctionName]
+//   - [IGTCallstackFrame.Line]
+//   - [IGTCallstackFrame.SetLine]
+//   - [IGTCallstackFrame.InitWithCoder]
 type IGTCallstackFrame interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCallstackFrame
-	File() foundation.NSURL
-	SetFile(value foundation.NSURL)
-	Line() uint32
-	SetLine(value uint32)
 	Column() uint32
 	SetColumn(value uint32)
+	EncodeWithCoder(coder foundation.INSCoder)
+	File() foundation.NSURL
+	SetFile(value foundation.NSURL)
 	FunctionName() string
 	SetFunctionName(value string)
+	Line() uint32
+	SetLine(value uint32)
+	InitWithCoder(coder foundation.INSCoder) GTCallstackFrame
 }
 
 // Init initializes the instance.
@@ -136,20 +136,6 @@ func (_GTCallstackFrameClass GTCallstackFrameClass) SupportsSecureCoding() bool 
 	return rv
 }
 
-func (g GTCallstackFrame) File() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("file"))
-	return foundation.NSURLFromID(objc.ID(rv))
-}
-func (g GTCallstackFrame) SetFile(value foundation.NSURL) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFile:"), value)
-}
-func (g GTCallstackFrame) Line() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("line"))
-	return rv
-}
-func (g GTCallstackFrame) SetLine(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLine:"), value)
-}
 func (g GTCallstackFrame) Column() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("column"))
 	return rv
@@ -157,10 +143,24 @@ func (g GTCallstackFrame) Column() uint32 {
 func (g GTCallstackFrame) SetColumn(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColumn:"), value)
 }
+func (g GTCallstackFrame) File() foundation.NSURL {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("file"))
+	return foundation.NSURLFromID(objc.ID(rv))
+}
+func (g GTCallstackFrame) SetFile(value foundation.NSURL) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFile:"), value)
+}
 func (g GTCallstackFrame) FunctionName() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionName"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (g GTCallstackFrame) SetFunctionName(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFunctionName:"), objc.String(value))
+}
+func (g GTCallstackFrame) Line() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("line"))
+	return rv
+}
+func (g GTCallstackFrame) SetLine(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLine:"), value)
 }

@@ -197,8 +197,8 @@ func (d DVTFileStream) File() foundation.FileHandle {
 	return foundation.FileHandle(rv)
 }
 func (d DVTFileStream) FileURL() foundation.NSURL {
-	rv := objc.SendIfResponds[foundation.NSURL](d.ID, objc.Sel("fileURL"))
-	return foundation.NSURL(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fileURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d DVTFileStream) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("hash"))

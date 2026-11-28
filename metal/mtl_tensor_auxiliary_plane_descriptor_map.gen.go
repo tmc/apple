@@ -121,6 +121,22 @@ func NewTensorAuxiliaryPlaneDescriptorMap() MTLTensorAuxiliaryPlaneDescriptorMap
 	return NewMTLTensorAuxiliaryPlaneDescriptorMap()
 }
 
+// NewMTLTensorAuxiliaryPlaneDescriptorMapChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMTLTensorAuxiliaryPlaneDescriptorMapChecked() (MTLTensorAuxiliaryPlaneDescriptorMap, error) {
+	if getMTLTensorAuxiliaryPlaneDescriptorMapClass().class == 0 {
+		return MTLTensorAuxiliaryPlaneDescriptorMap{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMTLTensorAuxiliaryPlaneDescriptorMapClass().class), objc.Sel("new")) {
+		return MTLTensorAuxiliaryPlaneDescriptorMap{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMTLTensorAuxiliaryPlaneDescriptorMapClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return MTLTensorAuxiliaryPlaneDescriptorMap{}, objc.ErrInitFailed
+	}
+	return MTLTensorAuxiliaryPlaneDescriptorMapFromID(rv), nil
+}
+
 // Returns the auxiliary plane descriptor for the given plane type, or `nil`
 // if none has been set.
 //
@@ -136,11 +152,32 @@ func (t MTLTensorAuxiliaryPlaneDescriptorMap) DescriptorForPlane(plane MTLTensor
 	return MTLTensorAuxiliaryPlaneDescriptorFromID(rv)
 }
 
+// DescriptorForPlaneChecked calls DescriptorForPlane if the receiver responds to descriptorForPlane:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneDescriptorMap) DescriptorForPlaneChecked(plane MTLTensorPlaneType) (IMTLTensorAuxiliaryPlaneDescriptor, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("descriptorForPlane:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "descriptorForPlane:"}
+		return nil, err
+	}
+	return t.DescriptorForPlane(plane), nil
+}
+
 // Empties the map of all its elements.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorAuxiliaryPlaneDescriptorMap/reset()
 func (t MTLTensorAuxiliaryPlaneDescriptorMap) Reset() {
 	objc.Send[objc.ID](t.ID, objc.Sel("reset"))
+}
+
+// ResetChecked calls Reset if the receiver responds to reset.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneDescriptorMap) ResetChecked() error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("reset")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "reset"}
+		return err
+	}
+	t.Reset()
+	return nil
 }
 
 // Sets the auxiliary plane descriptor for the given plane type.
@@ -151,18 +188,25 @@ func (t MTLTensorAuxiliaryPlaneDescriptorMap) Reset() {
 //
 // # Discussion
 //
-// [MTLTensorPlaneType.data] is not a valid plane type for this method. The
+// [MTLTensorPlaneTypeData] is not a valid plane type for this method. The
 // data plane is always present, and you configure it directly on
 // [MTLTensorDescriptor].
 //
-// [MTLTensorPlaneType.scales] auxiliary planes only support
-// [MTLTensorDataType.metalFloat8ue8m0] as a data type.
+// [MTLTensorPlaneTypeScales] auxiliary planes only support
+// [MTLTensorDataTypeMetalFloat8UE8M0] as a data type.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorAuxiliaryPlaneDescriptorMap/setDescriptor(_:for:)
-//
-// [MTLTensorDataType.metalFloat8ue8m0]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/metalFloat8ue8m0
-// [MTLTensorPlaneType.data]: https://developer.apple.com/documentation/Metal/MTLTensorPlaneType/data
-// [MTLTensorPlaneType.scales]: https://developer.apple.com/documentation/Metal/MTLTensorPlaneType/scales
 func (t MTLTensorAuxiliaryPlaneDescriptorMap) SetDescriptorForPlane(descriptor IMTLTensorAuxiliaryPlaneDescriptor, plane MTLTensorPlaneType) {
 	objc.Send[objc.ID](t.ID, objc.Sel("setDescriptor:forPlane:"), descriptor, plane)
+}
+
+// SetDescriptorForPlaneChecked calls SetDescriptorForPlane if the receiver responds to setDescriptor:forPlane:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneDescriptorMap) SetDescriptorForPlaneChecked(descriptor IMTLTensorAuxiliaryPlaneDescriptor, plane MTLTensorPlaneType) error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("setDescriptor:forPlane:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "setDescriptor:forPlane:"}
+		return err
+	}
+	t.SetDescriptorForPlane(descriptor, plane)
+	return nil
 }

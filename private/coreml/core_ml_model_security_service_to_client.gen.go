@@ -114,11 +114,11 @@ func NewCoreMLModelSecurityServiceToClient() CoreMLModelSecurityServiceToClient 
 
 func (c CoreMLModelSecurityServiceToClient) ClientFeatureNamesWithReply(names objectivec.IObject, reply VoidHandler) {
 	_block1, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clientFeatureNames:withReply:"), names, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clientFeatureNames:withReply:"), names, _block1)
 }
 func (c CoreMLModelSecurityServiceToClient) ClientFeatureValueForNameUniqueKeyForProviderWithReply(name objectivec.IObject, provider objectivec.IObject, reply VoidHandler) {
 	_block2, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clientFeatureValueForName:uniqueKeyForProvider:withReply:"), name, provider, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clientFeatureValueForName:uniqueKeyForProvider:withReply:"), name, provider, _block2)
 }
 
 func (c CoreMLModelSecurityServiceToClient) FeatureProviderCount() foundation.INSCountedSet {

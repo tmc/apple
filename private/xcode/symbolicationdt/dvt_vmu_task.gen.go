@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,35 +47,34 @@ func (dc DvtVMUTaskClass) Alloc() DvtVMUTask {
 
 // # Methods
 //
-//   - [DvtVMUTask.CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError]
-//   - [DvtVMUTask.TaskPort]
-//   - [DvtVMUTask.Pid]
-//   - [DvtVMUTask.IsTranslated]
-//   - [DvtVMUTask.TaskDyldSharedCacheRange]
 //   - [DvtVMUTask.AddressIsInSharedCache]
-//   - [DvtVMUTask.RangeIsInSharedCache]
+//   - [DvtVMUTask.CoreFilePath]
+//   - [DvtVMUTask.CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError]
 //   - [DvtVMUTask.CreateSymbolicatorWithFlagsAndNotification]
-//   - [DvtVMUTask.MemoryCache]
+//   - [DvtVMUTask.ExclaveType]
 //   - [DvtVMUTask.HasStartedWithErrorString]
-//   - [DvtVMUTask.TaskIsSelf]
 //   - [DvtVMUTask.IoSurfaceDescriptions]
-//   - [DvtVMUTask.ProcessDescription]
 //   - [DvtVMUTask.IsCore]
-//   - [DvtVMUTask.IsKernel]
+//   - [DvtVMUTask.IsCorpse]
+//   - [DvtVMUTask.IsDebuggable]
 //   - [DvtVMUTask.IsExclave]
 //   - [DvtVMUTask.IsExclaveCore]
 //   - [DvtVMUTask.IsExclaveKit]
-//   - [DvtVMUTask.ExclaveType]
-//   - [DvtVMUTask.Dealloc]
+//   - [DvtVMUTask.IsGeneratedCorpse]
+//   - [DvtVMUTask.IsKernel]
+//   - [DvtVMUTask.IsRestricted]
+//   - [DvtVMUTask.IsTranslated]
+//   - [DvtVMUTask.MemoryCache]
+//   - [DvtVMUTask.Pid]
+//   - [DvtVMUTask.ProcessDescription]
+//   - [DvtVMUTask.RangeIsInSharedCache]
+//   - [DvtVMUTask.TaskDyldSharedCacheRange]
+//   - [DvtVMUTask.TaskIsSelf]
+//   - [DvtVMUTask.TaskPort]
+//   - [DvtVMUTask.TaskType]
+//   - [DvtVMUTask.InitWithCorePathOriginalBinaryPathsError]
 //   - [DvtVMUTask.InitWithTask]
 //   - [DvtVMUTask.InitWithTaskIsGeneratedCorpse]
-//   - [DvtVMUTask.InitWithCorePathOriginalBinaryPathsError]
-//   - [DvtVMUTask.TaskType]
-//   - [DvtVMUTask.CoreFilePath]
-//   - [DvtVMUTask.IsGeneratedCorpse]
-//   - [DvtVMUTask.IsCorpse]
-//   - [DvtVMUTask.IsDebuggable]
-//   - [DvtVMUTask.IsRestricted]
 type DvtVMUTask struct {
 	objectivec.Object
 }
@@ -94,69 +94,67 @@ var _ IDvtVMUTask = DvtVMUTask{}
 //
 // # Methods
 //
-//   - [IDvtVMUTask.CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError]
-//   - [IDvtVMUTask.TaskPort]
-//   - [IDvtVMUTask.Pid]
-//   - [IDvtVMUTask.IsTranslated]
-//   - [IDvtVMUTask.TaskDyldSharedCacheRange]
 //   - [IDvtVMUTask.AddressIsInSharedCache]
-//   - [IDvtVMUTask.RangeIsInSharedCache]
+//   - [IDvtVMUTask.CoreFilePath]
+//   - [IDvtVMUTask.CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError]
 //   - [IDvtVMUTask.CreateSymbolicatorWithFlagsAndNotification]
-//   - [IDvtVMUTask.MemoryCache]
+//   - [IDvtVMUTask.ExclaveType]
 //   - [IDvtVMUTask.HasStartedWithErrorString]
-//   - [IDvtVMUTask.TaskIsSelf]
 //   - [IDvtVMUTask.IoSurfaceDescriptions]
-//   - [IDvtVMUTask.ProcessDescription]
 //   - [IDvtVMUTask.IsCore]
-//   - [IDvtVMUTask.IsKernel]
+//   - [IDvtVMUTask.IsCorpse]
+//   - [IDvtVMUTask.IsDebuggable]
 //   - [IDvtVMUTask.IsExclave]
 //   - [IDvtVMUTask.IsExclaveCore]
 //   - [IDvtVMUTask.IsExclaveKit]
-//   - [IDvtVMUTask.ExclaveType]
-//   - [IDvtVMUTask.Dealloc]
+//   - [IDvtVMUTask.IsGeneratedCorpse]
+//   - [IDvtVMUTask.IsKernel]
+//   - [IDvtVMUTask.IsRestricted]
+//   - [IDvtVMUTask.IsTranslated]
+//   - [IDvtVMUTask.MemoryCache]
+//   - [IDvtVMUTask.Pid]
+//   - [IDvtVMUTask.ProcessDescription]
+//   - [IDvtVMUTask.RangeIsInSharedCache]
+//   - [IDvtVMUTask.TaskDyldSharedCacheRange]
+//   - [IDvtVMUTask.TaskIsSelf]
+//   - [IDvtVMUTask.TaskPort]
+//   - [IDvtVMUTask.TaskType]
+//   - [IDvtVMUTask.InitWithCorePathOriginalBinaryPathsError]
 //   - [IDvtVMUTask.InitWithTask]
 //   - [IDvtVMUTask.InitWithTaskIsGeneratedCorpse]
-//   - [IDvtVMUTask.InitWithCorePathOriginalBinaryPathsError]
-//   - [IDvtVMUTask.TaskType]
-//   - [IDvtVMUTask.CoreFilePath]
-//   - [IDvtVMUTask.IsGeneratedCorpse]
-//   - [IDvtVMUTask.IsCorpse]
-//   - [IDvtVMUTask.IsDebuggable]
-//   - [IDvtVMUTask.IsRestricted]
 type IDvtVMUTask interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError(options uint32, seconds uint64, ancestor *bool, time uint64) (objectivec.IObject, error)
-	TaskPort() uint32
-	Pid() int
-	IsTranslated() bool
-	TaskDyldSharedCacheRange() unsafe.Pointer
 	AddressIsInSharedCache(cache uint64) bool
-	RangeIsInSharedCache(cache unsafe.Pointer) bool
-	CreateSymbolicatorWithFlagsAndNotification(flags uint32, notification unsafe.Pointer) unsafe.Pointer
-	MemoryCache() objectivec.IObject
+	CoreFilePath() string
+	CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError(options uint32, seconds uint64, ancestor *bool, time uint64) (objectivec.IObject, error)
+	CreateSymbolicatorWithFlagsAndNotification(flags uint32, notification VoidHandler) CSTypeRef
+	ExclaveType() uint64
 	HasStartedWithErrorString(string_ []objectivec.IObject) bool
-	TaskIsSelf() bool
 	IoSurfaceDescriptions() objectivec.IObject
-	ProcessDescription() objectivec.IObject
 	IsCore() bool
-	IsKernel() bool
+	IsCorpse() bool
+	IsDebuggable() bool
 	IsExclave() bool
 	IsExclaveCore() bool
 	IsExclaveKit() bool
-	ExclaveType() uint64
-	Dealloc()
+	IsGeneratedCorpse() bool
+	IsKernel() bool
+	IsRestricted() bool
+	IsTranslated() bool
+	MemoryCache() objectivec.IObject
+	Pid() int32
+	ProcessDescription() objectivec.IObject
+	RangeIsInSharedCache(cache VMURange) bool
+	TaskDyldSharedCacheRange() VMURange
+	TaskIsSelf() bool
+	TaskPort() uint32
+	TaskType() uint64
+	InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTask, error)
 	InitWithTask(task uint32) DvtVMUTask
 	InitWithTaskIsGeneratedCorpse(task uint32, corpse bool) DvtVMUTask
-	InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTask, error)
-	TaskType() uint64
-	CoreFilePath() string
-	IsGeneratedCorpse() bool
-	IsCorpse() bool
-	IsDebuggable() bool
-	IsRestricted() bool
 }
 
 // Init initializes the instance.
@@ -178,7 +176,7 @@ func NewDvtVMUTask() DvtVMUTask {
 	return rv
 }
 
-func NewDVT_VMUTaskWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTask, error) {
+func NewDvtVMUTaskWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTask, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
@@ -192,21 +190,25 @@ func NewDVT_VMUTaskWithCorePathOriginalBinaryPathsError(path objectivec.IObject,
 	return DvtVMUTaskFromID(rv), nil
 }
 
-func NewDVT_VMUTaskWithTask(task uint32) DvtVMUTask {
+func NewDvtVMUTaskWithTask(task uint32) DvtVMUTask {
 	instance := getDvtVMUTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return DvtVMUTaskFromID(rv)
 }
 
-func NewDVT_VMUTaskWithTaskIsGeneratedCorpse(task uint32, corpse bool) DvtVMUTask {
+func NewDvtVMUTaskWithTaskIsGeneratedCorpse(task uint32, corpse bool) DvtVMUTask {
 	instance := getDvtVMUTaskClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:isGeneratedCorpse:"), task, corpse)
 	return DvtVMUTaskFromID(rv)
 }
 
+func (d DvtVMUTask) AddressIsInSharedCache(cache uint64) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addressIsInSharedCache:"), cache)
+	return rv
+}
 func (d DvtVMUTask) CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError(options uint32, seconds uint64, ancestor *bool, time uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("createAnalysisTaskWithOptions:timeLimitInSeconds:outTargetIsAncestor:forkCorpseRetryTime:error:"), options, seconds, ancestor, time, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createAnalysisTaskWithOptions:timeLimitInSeconds:outTargetIsAncestor:forkCorpseRetryTime:error:"), options, seconds, ancestor, time, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -214,60 +216,25 @@ func (d DvtVMUTask) CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAn
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (d DvtVMUTask) TaskPort() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("taskPort"))
-	return rv
+func (d DvtVMUTask) CreateSymbolicatorWithFlagsAndNotification(flags uint32, notification VoidHandler) CSTypeRef {
+	_block1, _ := NewVoidBlock(notification)
+	rv := objc.SendIfResponds[CSTypeRef](d.ID, objc.Sel("createSymbolicatorWithFlags:andNotification:"), flags, _block1)
+	return CSTypeRef(rv)
 }
-func (d DvtVMUTask) Pid() int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("pid"))
+func (d DvtVMUTask) ExclaveType() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("exclaveType"))
 	return rv
-}
-func (d DvtVMUTask) IsTranslated() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isTranslated"))
-	return rv
-}
-func (d DvtVMUTask) TaskDyldSharedCacheRange() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("taskDyldSharedCacheRange"))
-	return rv
-}
-func (d DvtVMUTask) AddressIsInSharedCache(cache uint64) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addressIsInSharedCache:"), cache)
-	return rv
-}
-func (d DvtVMUTask) RangeIsInSharedCache(cache unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("rangeIsInSharedCache:"), cache)
-	return rv
-}
-func (d DvtVMUTask) CreateSymbolicatorWithFlagsAndNotification(flags uint32, notification unsafe.Pointer) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("createSymbolicatorWithFlags:andNotification:"), flags, notification)
-	return rv
-}
-func (d DvtVMUTask) MemoryCache() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("memoryCache"))
-	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUTask) HasStartedWithErrorString(string_ []objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasStartedWithErrorString:"), objectivec.IObjectSliceToNSArray(string_))
-	return rv
-}
-func (d DvtVMUTask) TaskIsSelf() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("taskIsSelf"))
 	return rv
 }
 func (d DvtVMUTask) IoSurfaceDescriptions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ioSurfaceDescriptions"))
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUTask) ProcessDescription() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processDescription"))
-	return objectivec.Object{ID: rv}
-}
 func (d DvtVMUTask) IsCore() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isCore"))
-	return rv
-}
-func (d DvtVMUTask) IsKernel() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKernel"))
 	return rv
 }
 func (d DvtVMUTask) IsExclave() bool {
@@ -282,12 +249,51 @@ func (d DvtVMUTask) IsExclaveKit() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isExclaveKit"))
 	return rv
 }
-func (d DvtVMUTask) ExclaveType() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("exclaveType"))
+func (d DvtVMUTask) IsKernel() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKernel"))
 	return rv
 }
-func (d DvtVMUTask) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
+func (d DvtVMUTask) IsTranslated() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isTranslated"))
+	return rv
+}
+func (d DvtVMUTask) MemoryCache() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("memoryCache"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUTask) Pid() int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("pid"))
+	return rv
+}
+func (d DvtVMUTask) ProcessDescription() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processDescription"))
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUTask) RangeIsInSharedCache(cache VMURange) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("rangeIsInSharedCache:"), cache)
+	return rv
+}
+func (d DvtVMUTask) TaskDyldSharedCacheRange() VMURange {
+	rv := objc.SendIfResponds[VMURange](d.ID, objc.Sel("taskDyldSharedCacheRange"))
+	return VMURange(rv)
+}
+func (d DvtVMUTask) TaskIsSelf() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("taskIsSelf"))
+	return rv
+}
+func (d DvtVMUTask) TaskPort() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("taskPort"))
+	return rv
+}
+func (d DvtVMUTask) InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTask, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return *new(DvtVMUTask), foundation.NSErrorFrom(errorPtr)
+	}
+	return DvtVMUTaskFromID(rv), nil
+
 }
 func (d DvtVMUTask) InitWithTask(task uint32) DvtVMUTask {
 	rv := objc.SendIfResponds[DvtVMUTask](d.ID, objc.Sel("initWithTask:"), task)
@@ -297,28 +303,10 @@ func (d DvtVMUTask) InitWithTaskIsGeneratedCorpse(task uint32, corpse bool) DvtV
 	rv := objc.SendIfResponds[DvtVMUTask](d.ID, objc.Sel("initWithTask:isGeneratedCorpse:"), task, corpse)
 	return rv
 }
-func (d DvtVMUTask) InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTask, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return *new(DvtVMUTask), foundation.NSErrorFrom(errorPtr)
-	}
-	return DvtVMUTaskFromID(rv), nil
 
-}
-
-func (d DvtVMUTask) TaskType() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("taskType"))
-	return rv
-}
 func (d DvtVMUTask) CoreFilePath() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("coreFilePath"))
 	return foundation.NSStringFromID(rv).String()
-}
-func (d DvtVMUTask) IsGeneratedCorpse() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isGeneratedCorpse"))
-	return rv
 }
 func (d DvtVMUTask) IsCorpse() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isCorpse"))
@@ -328,7 +316,30 @@ func (d DvtVMUTask) IsDebuggable() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDebuggable"))
 	return rv
 }
+func (d DvtVMUTask) IsGeneratedCorpse() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isGeneratedCorpse"))
+	return rv
+}
 func (d DvtVMUTask) IsRestricted() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRestricted"))
 	return rv
+}
+func (d DvtVMUTask) TaskType() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("taskType"))
+	return rv
+}
+
+// CreateSymbolicatorWithFlagsAndNotificationSync is a synchronous wrapper around [DvtVMUTask.CreateSymbolicatorWithFlagsAndNotification].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUTask) CreateSymbolicatorWithFlagsAndNotificationSync(ctx context.Context, flags uint32) error {
+	done := make(chan struct{}, 1)
+	d.CreateSymbolicatorWithFlagsAndNotification(flags, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

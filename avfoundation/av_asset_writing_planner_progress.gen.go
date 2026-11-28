@@ -117,6 +117,22 @@ func NewAssetWritingPlannerProgress() AVAssetWritingPlannerProgress {
 	return NewAVAssetWritingPlannerProgress()
 }
 
+// NewAVAssetWritingPlannerProgressChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAssetWritingPlannerProgressChecked() (AVAssetWritingPlannerProgress, error) {
+	if getAVAssetWritingPlannerProgressClass().class == 0 {
+		return AVAssetWritingPlannerProgress{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAssetWritingPlannerProgressClass().class), objc.Sel("new")) {
+		return AVAssetWritingPlannerProgress{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVAssetWritingPlannerProgressClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVAssetWritingPlannerProgress{}, objc.ErrInitFailed
+	}
+	return AVAssetWritingPlannerProgressFromID(rv), nil
+}
+
 // Returns the progress for a specific track identified by its
 // assemblyTrackID.
 //
@@ -138,6 +154,16 @@ func (a AVAssetWritingPlannerProgress) ProgressForTrack(assemblyTrackID coremedi
 	return rv
 }
 
+// ProgressForTrackChecked calls ProgressForTrack if the receiver responds to progressForTrack:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetWritingPlannerProgress) ProgressForTrackChecked(assemblyTrackID coremedia.CMPersistentTrackID) (float32, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("progressForTrack:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "progressForTrack:"}
+		return 0.0, err
+	}
+	return a.ProgressForTrack(assemblyTrackID), nil
+}
+
 // The overall progress across all tracks.
 //
 // # Discussion
@@ -150,4 +176,13 @@ func (a AVAssetWritingPlannerProgress) ProgressForTrack(assemblyTrackID coremedi
 func (a AVAssetWritingPlannerProgress) OverallProgress() float32 {
 	rv := objc.Send[float32](a.ID, objc.Sel("overallProgress"))
 	return rv
+}
+
+// OverallProgressChecked calls OverallProgress if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetWritingPlannerProgress) OverallProgressChecked() (float32, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("overallProgress")) {
+		return 0.0, &objc.UnrecognizedSelectorError{Selector: "overallProgress"}
+	}
+	return a.OverallProgress(), nil
 }

@@ -270,6 +270,25 @@ func (w WKWebpagePreferences) SecurityRestrictionMode() WKSecurityRestrictionMod
 	rv := objc.Send[WKSecurityRestrictionMode](w.ID, objc.Sel("securityRestrictionMode"))
 	return WKSecurityRestrictionMode(rv)
 }
+
+// SecurityRestrictionModeChecked calls SecurityRestrictionMode if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (w WKWebpagePreferences) SecurityRestrictionModeChecked() (WKSecurityRestrictionMode, error) {
+	if !objc.RespondsToSelector(w.ID, objc.Sel("securityRestrictionMode")) {
+		return *new(WKSecurityRestrictionMode), &objc.UnrecognizedSelectorError{Selector: "securityRestrictionMode"}
+	}
+	return w.SecurityRestrictionMode(), nil
+}
 func (w WKWebpagePreferences) SetSecurityRestrictionMode(value WKSecurityRestrictionMode) {
 	objc.Send[struct{}](w.ID, objc.Sel("setSecurityRestrictionMode:"), value)
+}
+
+// SetSecurityRestrictionModeChecked calls SetSecurityRestrictionMode if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (w WKWebpagePreferences) SetSecurityRestrictionModeChecked(value WKSecurityRestrictionMode) error {
+	if !objc.RespondsToSelector(w.ID, objc.Sel("setSecurityRestrictionMode:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setSecurityRestrictionMode:"}
+	}
+	w.SetSecurityRestrictionMode(value)
+	return nil
 }

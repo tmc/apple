@@ -3,6 +3,7 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -47,27 +48,25 @@ func (dc DYJSScriptingContextClass) Alloc() DYJSScriptingContext {
 
 // # Methods
 //
-//   - [DYJSScriptingContext.GetValue]
-//   - [DYJSScriptingContext.SetValues]
-//   - [DYJSScriptingContext.Dealloc]
-//   - [DYJSScriptingContext._clearCache]
-//   - [DYJSScriptingContext.CreateArrayRef]
-//   - [DYJSScriptingContext.SetValueValue]
-//   - [DYJSScriptingContext.AllocNewContext]
 //   - [DYJSScriptingContext._cachedStringFromString]
+//   - [DYJSScriptingContext._clearCache]
+//   - [DYJSScriptingContext.AllocNewContext]
 //   - [DYJSScriptingContext.CallFunctionWithArguments]
 //   - [DYJSScriptingContext.CallGlobalFunction]
+//   - [DYJSScriptingContext.Context]
+//   - [DYJSScriptingContext.CreateArrayRef]
 //   - [DYJSScriptingContext.EvaluteScriptScriptURL]
 //   - [DYJSScriptingContext.GetGlobalDouble]
 //   - [DYJSScriptingContext.GetGlobalJSONObject]
+//   - [DYJSScriptingContext.GetValue]
+//   - [DYJSScriptingContext.SetExceptionHandler]
 //   - [DYJSScriptingContext.SetGlobalDoubleValue]
 //   - [DYJSScriptingContext.SetGlobalJSONObjectValue]
 //   - [DYJSScriptingContext.SetRawArrayValuesWithUint32ValuesAndNumCounters]
 //   - [DYJSScriptingContext.SetRawArrayValuesWithUint64ValuesAndNumCounters]
+//   - [DYJSScriptingContext.SetValueValue]
+//   - [DYJSScriptingContext.SetValues]
 //   - [DYJSScriptingContext.VirtualMachine]
-//   - [DYJSScriptingContext.Context]
-//   - [DYJSScriptingContext.ExceptionHandler]
-//   - [DYJSScriptingContext.SetExceptionHandler]
 type DYJSScriptingContext struct {
 	objectivec.Object
 }
@@ -84,53 +83,49 @@ var _ IDYJSScriptingContext = DYJSScriptingContext{}
 //
 // # Methods
 //
-//   - [IDYJSScriptingContext.GetValue]
-//   - [IDYJSScriptingContext.SetValues]
-//   - [IDYJSScriptingContext.Dealloc]
-//   - [IDYJSScriptingContext._clearCache]
-//   - [IDYJSScriptingContext.CreateArrayRef]
-//   - [IDYJSScriptingContext.SetValueValue]
-//   - [IDYJSScriptingContext.AllocNewContext]
 //   - [IDYJSScriptingContext._cachedStringFromString]
+//   - [IDYJSScriptingContext._clearCache]
+//   - [IDYJSScriptingContext.AllocNewContext]
 //   - [IDYJSScriptingContext.CallFunctionWithArguments]
 //   - [IDYJSScriptingContext.CallGlobalFunction]
+//   - [IDYJSScriptingContext.Context]
+//   - [IDYJSScriptingContext.CreateArrayRef]
 //   - [IDYJSScriptingContext.EvaluteScriptScriptURL]
 //   - [IDYJSScriptingContext.GetGlobalDouble]
 //   - [IDYJSScriptingContext.GetGlobalJSONObject]
+//   - [IDYJSScriptingContext.GetValue]
+//   - [IDYJSScriptingContext.SetExceptionHandler]
 //   - [IDYJSScriptingContext.SetGlobalDoubleValue]
 //   - [IDYJSScriptingContext.SetGlobalJSONObjectValue]
 //   - [IDYJSScriptingContext.SetRawArrayValuesWithUint32ValuesAndNumCounters]
 //   - [IDYJSScriptingContext.SetRawArrayValuesWithUint64ValuesAndNumCounters]
+//   - [IDYJSScriptingContext.SetValueValue]
+//   - [IDYJSScriptingContext.SetValues]
 //   - [IDYJSScriptingContext.VirtualMachine]
-//   - [IDYJSScriptingContext.Context]
-//   - [IDYJSScriptingContext.ExceptionHandler]
-//   - [IDYJSScriptingContext.SetExceptionHandler]
 type IDYJSScriptingContext interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	GetValue(value objectivec.IObject) objectivec.IObject
-	SetValues(values objectivec.IObject)
-	Dealloc()
+	_cachedStringFromString(string_ string) OpaqueJSStringRef
 	_clearCache()
-	CreateArrayRef(ref objectivec.IObject) unsafe.Pointer
-	SetValueValue(value objectivec.IObject, value2 objectivec.IObject) objectivec.IObject
 	AllocNewContext()
-	_cachedStringFromString(string_ string) unsafe.Pointer
 	CallFunctionWithArguments(function objectivec.IObject, arguments objectivec.IObject) float64
 	CallGlobalFunction(function string) float64
-	EvaluteScriptScriptURL(script objectivec.IObject, url foundation.NSURL) bool
-	GetGlobalDouble(_double string) float64
-	GetGlobalJSONObject(jsonobject string) objectivec.IObject
-	SetGlobalDoubleValue(_double string, value float64)
-	SetGlobalJSONObjectValue(jsonobject string, value objectivec.IObject) bool
-	SetRawArrayValuesWithUint32ValuesAndNumCounters(values objectivec.IObject, values2 *uint32, counters uint64)
-	SetRawArrayValuesWithUint64ValuesAndNumCounters(values objectivec.IObject, values2 *uint64, counters uint64)
-	VirtualMachine() javascriptcore.JSVirtualMachine
 	Context() javascriptcore.JSContext
-	ExceptionHandler() unsafe.Pointer
-	SetExceptionHandler(value unsafe.Pointer)
+	CreateArrayRef(ref objectivec.IObject) OpaqueJSValueRef
+	EvaluteScriptScriptURL(script objectivec.IObject, url foundation.NSURL) bool
+	GetGlobalDouble(double string) float64
+	GetGlobalJSONObject(jSONObject string) objectivec.IObject
+	GetValue(value objectivec.IObject) objectivec.IObject
+	SetExceptionHandler(handler VoidHandler)
+	SetGlobalDoubleValue(double string, value float64)
+	SetGlobalJSONObjectValue(jSONObject string, value objectivec.IObject) bool
+	SetRawArrayValuesWithUint32ValuesAndNumCounters(values objectivec.IObject, uint32Values *uint32, counters uint64)
+	SetRawArrayValuesWithUint64ValuesAndNumCounters(values objectivec.IObject, uint64Values *uint64, counters uint64)
+	SetValueValue(value objectivec.IObject, value2 objectivec.IObject) objectivec.IObject
+	SetValues(values objectivec.IObject)
+	VirtualMachine() javascriptcore.JSVirtualMachine
 }
 
 // Init initializes the instance.
@@ -152,15 +147,23 @@ func NewDYJSScriptingContext() DYJSScriptingContext {
 	return rv
 }
 
-func (d DYJSScriptingContext) GetValue(value objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getValue:"), value)
-	return objectivec.Object{ID: rv}
+func (d DYJSScriptingContext) _cachedStringFromString(string_ string) OpaqueJSStringRef {
+	rv := objc.SendIfResponds[OpaqueJSStringRef](d.ID, objc.Sel("_cachedStringFromString:"), unsafe.Pointer(unsafe.StringData(string_+"\x00")))
+	return OpaqueJSStringRef(rv)
 }
-func (d DYJSScriptingContext) SetValues(values objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setValues:"), values)
+
+// CachedStringFromString is an exported wrapper for the private method _cachedStringFromString.
+func (d DYJSScriptingContext) CachedStringFromString(string_ string) (OpaqueJSStringRef, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_cachedStringFromString:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_cachedStringFromString:"}
+		return *new(OpaqueJSStringRef), err
+	}
+	return d._cachedStringFromString(string_), nil
 }
-func (d DYJSScriptingContext) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
+
+// CanCachedStringFromString reports whether the receiver responds to the private selector _cachedStringFromString:.
+func (d DYJSScriptingContext) CanCachedStringFromString() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_cachedStringFromString:"))
 }
 func (d DYJSScriptingContext) _clearCache() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_clearCache"))
@@ -180,34 +183,8 @@ func (d DYJSScriptingContext) ClearCache() error {
 func (d DYJSScriptingContext) CanClearCache() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_clearCache"))
 }
-func (d DYJSScriptingContext) CreateArrayRef(ref objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("createArrayRef:"), ref)
-	return rv
-}
-func (d DYJSScriptingContext) SetValueValue(value objectivec.IObject, value2 objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setValue:value:"), value, value2)
-	return objectivec.Object{ID: rv}
-}
 func (d DYJSScriptingContext) AllocNewContext() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allocNewContext"))
-}
-func (d DYJSScriptingContext) _cachedStringFromString(string_ string) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("_cachedStringFromString:"), unsafe.Pointer(unsafe.StringData(string_+"\x00")))
-	return rv
-}
-
-// CachedStringFromString is an exported wrapper for the private method _cachedStringFromString.
-func (d DYJSScriptingContext) CachedStringFromString(string_ string) (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_cachedStringFromString:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_cachedStringFromString:"}
-		return nil, err
-	}
-	return d._cachedStringFromString(string_), nil
-}
-
-// CanCachedStringFromString reports whether the receiver responds to the private selector _cachedStringFromString:.
-func (d DYJSScriptingContext) CanCachedStringFromString() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_cachedStringFromString:"))
 }
 func (d DYJSScriptingContext) CallFunctionWithArguments(function objectivec.IObject, arguments objectivec.IObject) float64 {
 	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("callFunction:withArguments:"), function, arguments)
@@ -217,30 +194,49 @@ func (d DYJSScriptingContext) CallGlobalFunction(function string) float64 {
 	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("callGlobalFunction:"), unsafe.Pointer(unsafe.StringData(function+"\x00")))
 	return rv
 }
+func (d DYJSScriptingContext) CreateArrayRef(ref objectivec.IObject) OpaqueJSValueRef {
+	rv := objc.SendIfResponds[OpaqueJSValueRef](d.ID, objc.Sel("createArrayRef:"), ref)
+	return OpaqueJSValueRef(rv)
+}
 func (d DYJSScriptingContext) EvaluteScriptScriptURL(script objectivec.IObject, url foundation.NSURL) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("evaluteScript:scriptURL:"), script, url)
 	return rv
 }
-func (d DYJSScriptingContext) GetGlobalDouble(_double string) float64 {
-	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("getGlobalDouble:"), unsafe.Pointer(unsafe.StringData(_double+"\x00")))
+func (d DYJSScriptingContext) GetGlobalDouble(double string) float64 {
+	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("getGlobalDouble:"), unsafe.Pointer(unsafe.StringData(double+"\x00")))
 	return rv
 }
-func (d DYJSScriptingContext) GetGlobalJSONObject(jsonobject string) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getGlobalJSONObject:"), unsafe.Pointer(unsafe.StringData(jsonobject+"\x00")))
+func (d DYJSScriptingContext) GetGlobalJSONObject(jSONObject string) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getGlobalJSONObject:"), unsafe.Pointer(unsafe.StringData(jSONObject+"\x00")))
 	return objectivec.Object{ID: rv}
 }
-func (d DYJSScriptingContext) SetGlobalDoubleValue(_double string, value float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setGlobalDouble:value:"), unsafe.Pointer(unsafe.StringData(_double+"\x00")), value)
+func (d DYJSScriptingContext) GetValue(value objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getValue:"), value)
+	return objectivec.Object{ID: rv}
 }
-func (d DYJSScriptingContext) SetGlobalJSONObjectValue(jsonobject string, value objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setGlobalJSONObject:value:"), unsafe.Pointer(unsafe.StringData(jsonobject+"\x00")), value)
+func (d DYJSScriptingContext) SetExceptionHandler(handler VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setExceptionHandler:"), _block0)
+}
+func (d DYJSScriptingContext) SetGlobalDoubleValue(double string, value float64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setGlobalDouble:value:"), unsafe.Pointer(unsafe.StringData(double+"\x00")), value)
+}
+func (d DYJSScriptingContext) SetGlobalJSONObjectValue(jSONObject string, value objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setGlobalJSONObject:value:"), unsafe.Pointer(unsafe.StringData(jSONObject+"\x00")), value)
 	return rv
 }
-func (d DYJSScriptingContext) SetRawArrayValuesWithUint32ValuesAndNumCounters(values objectivec.IObject, values2 *uint32, counters uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRawArrayValues:withUint32Values:andNumCounters:"), values, unsafe.Pointer(values2), counters)
+func (d DYJSScriptingContext) SetRawArrayValuesWithUint32ValuesAndNumCounters(values objectivec.IObject, uint32Values *uint32, counters uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRawArrayValues:withUint32Values:andNumCounters:"), values, uint32Values, counters)
 }
-func (d DYJSScriptingContext) SetRawArrayValuesWithUint64ValuesAndNumCounters(values objectivec.IObject, values2 *uint64, counters uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRawArrayValues:withUint64Values:andNumCounters:"), values, unsafe.Pointer(values2), counters)
+func (d DYJSScriptingContext) SetRawArrayValuesWithUint64ValuesAndNumCounters(values objectivec.IObject, uint64Values *uint64, counters uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRawArrayValues:withUint64Values:andNumCounters:"), values, uint64Values, counters)
+}
+func (d DYJSScriptingContext) SetValueValue(value objectivec.IObject, value2 objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setValue:value:"), value, value2)
+	return objectivec.Object{ID: rv}
+}
+func (d DYJSScriptingContext) SetValues(values objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setValues:"), values)
 }
 
 func (_DYJSScriptingContextClass DYJSScriptingContextClass) SharedContext() DYJSScriptingContext {
@@ -248,18 +244,26 @@ func (_DYJSScriptingContextClass DYJSScriptingContextClass) SharedContext() DYJS
 	return DYJSScriptingContextFromID(rv)
 }
 
-func (d DYJSScriptingContext) VirtualMachine() javascriptcore.JSVirtualMachine {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("virtualMachine"))
-	return javascriptcore.JSVirtualMachineFromID(objc.ID(rv))
-}
 func (d DYJSScriptingContext) Context() javascriptcore.JSContext {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("context"))
 	return javascriptcore.JSContextFromID(objc.ID(rv))
 }
-func (d DYJSScriptingContext) ExceptionHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("exceptionHandler"))
-	return rv
+func (d DYJSScriptingContext) VirtualMachine() javascriptcore.JSVirtualMachine {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("virtualMachine"))
+	return javascriptcore.JSVirtualMachineFromID(objc.ID(rv))
 }
-func (d DYJSScriptingContext) SetExceptionHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setExceptionHandler:"), value)
+
+// SetExceptionHandlerSync is a synchronous wrapper around [DYJSScriptingContext.SetExceptionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DYJSScriptingContext) SetExceptionHandlerSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.SetExceptionHandler(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

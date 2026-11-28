@@ -45,20 +45,20 @@ func (gc GTReplaySessionInfoClass) Alloc() GTReplaySessionInfo {
 
 // # Methods
 //
+//   - [GTReplaySessionInfo.AccelerationViewerVersion]
+//   - [GTReplaySessionInfo.SetAccelerationViewerVersion]
 //   - [GTReplaySessionInfo.EncodeWithCoder]
-//   - [GTReplaySessionInfo.InitWithCoder]
 //   - [GTReplaySessionInfo.GputraceURL]
 //   - [GTReplaySessionInfo.SetGputraceURL]
 //   - [GTReplaySessionInfo.ShaderDebuggerVersion]
 //   - [GTReplaySessionInfo.SetShaderDebuggerVersion]
+//   - [GTReplaySessionInfo.ShaderProfilerVersion]
+//   - [GTReplaySessionInfo.SetShaderProfilerVersion]
 //   - [GTReplaySessionInfo.SupportsMTL4ShaderDebugger]
 //   - [GTReplaySessionInfo.SetSupportsMTL4ShaderDebugger]
 //   - [GTReplaySessionInfo.SupportsMTL4ShaderReload]
 //   - [GTReplaySessionInfo.SetSupportsMTL4ShaderReload]
-//   - [GTReplaySessionInfo.ShaderProfilerVersion]
-//   - [GTReplaySessionInfo.SetShaderProfilerVersion]
-//   - [GTReplaySessionInfo.AccelerationViewerVersion]
-//   - [GTReplaySessionInfo.SetAccelerationViewerVersion]
+//   - [GTReplaySessionInfo.InitWithCoder]
 type GTReplaySessionInfo struct {
 	objectivec.Object
 }
@@ -75,39 +75,39 @@ var _ IGTReplaySessionInfo = GTReplaySessionInfo{}
 //
 // # Methods
 //
+//   - [IGTReplaySessionInfo.AccelerationViewerVersion]
+//   - [IGTReplaySessionInfo.SetAccelerationViewerVersion]
 //   - [IGTReplaySessionInfo.EncodeWithCoder]
-//   - [IGTReplaySessionInfo.InitWithCoder]
 //   - [IGTReplaySessionInfo.GputraceURL]
 //   - [IGTReplaySessionInfo.SetGputraceURL]
 //   - [IGTReplaySessionInfo.ShaderDebuggerVersion]
 //   - [IGTReplaySessionInfo.SetShaderDebuggerVersion]
+//   - [IGTReplaySessionInfo.ShaderProfilerVersion]
+//   - [IGTReplaySessionInfo.SetShaderProfilerVersion]
 //   - [IGTReplaySessionInfo.SupportsMTL4ShaderDebugger]
 //   - [IGTReplaySessionInfo.SetSupportsMTL4ShaderDebugger]
 //   - [IGTReplaySessionInfo.SupportsMTL4ShaderReload]
 //   - [IGTReplaySessionInfo.SetSupportsMTL4ShaderReload]
-//   - [IGTReplaySessionInfo.ShaderProfilerVersion]
-//   - [IGTReplaySessionInfo.SetShaderProfilerVersion]
-//   - [IGTReplaySessionInfo.AccelerationViewerVersion]
-//   - [IGTReplaySessionInfo.SetAccelerationViewerVersion]
+//   - [IGTReplaySessionInfo.InitWithCoder]
 type IGTReplaySessionInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	AccelerationViewerVersion() uint64
+	SetAccelerationViewerVersion(value uint64)
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTReplaySessionInfo
 	GputraceURL() foundation.NSURL
 	SetGputraceURL(value foundation.NSURL)
 	ShaderDebuggerVersion() uint64
 	SetShaderDebuggerVersion(value uint64)
+	ShaderProfilerVersion() uint64
+	SetShaderProfilerVersion(value uint64)
 	SupportsMTL4ShaderDebugger() bool
 	SetSupportsMTL4ShaderDebugger(value bool)
 	SupportsMTL4ShaderReload() bool
 	SetSupportsMTL4ShaderReload(value bool)
-	ShaderProfilerVersion() uint64
-	SetShaderProfilerVersion(value uint64)
-	AccelerationViewerVersion() uint64
-	SetAccelerationViewerVersion(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTReplaySessionInfo
 }
 
 // Init initializes the instance.
@@ -148,6 +148,13 @@ func (_GTReplaySessionInfoClass GTReplaySessionInfoClass) SupportsSecureCoding()
 	return rv
 }
 
+func (g GTReplaySessionInfo) AccelerationViewerVersion() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("accelerationViewerVersion"))
+	return rv
+}
+func (g GTReplaySessionInfo) SetAccelerationViewerVersion(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAccelerationViewerVersion:"), value)
+}
 func (g GTReplaySessionInfo) GputraceURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gputraceURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
@@ -162,6 +169,13 @@ func (g GTReplaySessionInfo) ShaderDebuggerVersion() uint64 {
 func (g GTReplaySessionInfo) SetShaderDebuggerVersion(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderDebuggerVersion:"), value)
 }
+func (g GTReplaySessionInfo) ShaderProfilerVersion() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("shaderProfilerVersion"))
+	return rv
+}
+func (g GTReplaySessionInfo) SetShaderProfilerVersion(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderProfilerVersion:"), value)
+}
 func (g GTReplaySessionInfo) SupportsMTL4ShaderDebugger() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("supportsMTL4ShaderDebugger"))
 	return rv
@@ -175,18 +189,4 @@ func (g GTReplaySessionInfo) SupportsMTL4ShaderReload() bool {
 }
 func (g GTReplaySessionInfo) SetSupportsMTL4ShaderReload(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSupportsMTL4ShaderReload:"), value)
-}
-func (g GTReplaySessionInfo) ShaderProfilerVersion() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("shaderProfilerVersion"))
-	return rv
-}
-func (g GTReplaySessionInfo) SetShaderProfilerVersion(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setShaderProfilerVersion:"), value)
-}
-func (g GTReplaySessionInfo) AccelerationViewerVersion() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("accelerationViewerVersion"))
-	return rv
-}
-func (g GTReplaySessionInfo) SetAccelerationViewerVersion(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAccelerationViewerVersion:"), value)
 }

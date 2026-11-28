@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,16 +47,27 @@ func (dc DvtVMUMutableClassInfoClass) Alloc() DvtVMUMutableClassInfo {
 
 // # Methods
 //
-//   - [DvtVMUMutableClassInfo.MutateTypeFieldsWithBlock]
-//   - [DvtVMUMutableClassInfo.MutateTypeFieldsRecursivelyWithBlock]
+//   - [DvtVMUMutableClassInfo.AddComplexActionWithEvaluator]
 //   - [DvtVMUMutableClassInfo.AddFields]
+//   - [DvtVMUMutableClassInfo.AddVariantForFieldWithEvaluator]
+//   - [DvtVMUMutableClassInfo.AddVariantRecursivelyForFieldAtOffsetWithEvaluator]
+//   - [DvtVMUMutableClassInfo.MutateTypeFieldsRecursivelyWithBlock]
+//   - [DvtVMUMutableClassInfo.MutateTypeFieldsWithBlock]
 //   - [DvtVMUMutableClassInfo.ReplaceFieldWithFields]
 //   - [DvtVMUMutableClassInfo.ReplaceFieldRecursivelyAtOffsetWithField]
 //   - [DvtVMUMutableClassInfo.SetFields]
-//   - [DvtVMUMutableClassInfo.AddVariantForFieldWithEvaluator]
-//   - [DvtVMUMutableClassInfo.AddVariantRecursivelyForFieldAtOffsetWithEvaluator]
-//   - [DvtVMUMutableClassInfo.AddComplexActionWithEvaluator]
 //   - [DvtVMUMutableClassInfo.SetVariantScanTypeWithEvaluator]
+//   - [DvtVMUMutableClassInfo.SetBinaryPath]
+//   - [DvtVMUMutableClassInfo.SetDefaultScanType]
+//   - [DvtVMUMutableClassInfo.SetDisplayName]
+//   - [DvtVMUMutableClassInfo.SetHasStorageIvar]
+//   - [DvtVMUMutableClassInfo.SetInfoType]
+//   - [DvtVMUMutableClassInfo.SetInstanceSize]
+//   - [DvtVMUMutableClassInfo.SetIsCoreMediaFigObject]
+//   - [DvtVMUMutableClassInfo.SetIsRootClass]
+//   - [DvtVMUMutableClassInfo.SetIsStorageForSpecificOwnerClassInfo]
+//   - [DvtVMUMutableClassInfo.SetSuperclassInfo]
+//   - [DvtVMUMutableClassInfo.SetSuperclassOffset]
 type DvtVMUMutableClassInfo struct {
 	DvtVMUClassInfo
 }
@@ -77,31 +89,53 @@ var _ IDvtVMUMutableClassInfo = DvtVMUMutableClassInfo{}
 //
 // # Methods
 //
-//   - [IDvtVMUMutableClassInfo.MutateTypeFieldsWithBlock]
-//   - [IDvtVMUMutableClassInfo.MutateTypeFieldsRecursivelyWithBlock]
+//   - [IDvtVMUMutableClassInfo.AddComplexActionWithEvaluator]
 //   - [IDvtVMUMutableClassInfo.AddFields]
+//   - [IDvtVMUMutableClassInfo.AddVariantForFieldWithEvaluator]
+//   - [IDvtVMUMutableClassInfo.AddVariantRecursivelyForFieldAtOffsetWithEvaluator]
+//   - [IDvtVMUMutableClassInfo.MutateTypeFieldsRecursivelyWithBlock]
+//   - [IDvtVMUMutableClassInfo.MutateTypeFieldsWithBlock]
 //   - [IDvtVMUMutableClassInfo.ReplaceFieldWithFields]
 //   - [IDvtVMUMutableClassInfo.ReplaceFieldRecursivelyAtOffsetWithField]
 //   - [IDvtVMUMutableClassInfo.SetFields]
-//   - [IDvtVMUMutableClassInfo.AddVariantForFieldWithEvaluator]
-//   - [IDvtVMUMutableClassInfo.AddVariantRecursivelyForFieldAtOffsetWithEvaluator]
-//   - [IDvtVMUMutableClassInfo.AddComplexActionWithEvaluator]
 //   - [IDvtVMUMutableClassInfo.SetVariantScanTypeWithEvaluator]
+//   - [IDvtVMUMutableClassInfo.SetBinaryPath]
+//   - [IDvtVMUMutableClassInfo.SetDefaultScanType]
+//   - [IDvtVMUMutableClassInfo.SetDisplayName]
+//   - [IDvtVMUMutableClassInfo.SetHasStorageIvar]
+//   - [IDvtVMUMutableClassInfo.SetInfoType]
+//   - [IDvtVMUMutableClassInfo.SetInstanceSize]
+//   - [IDvtVMUMutableClassInfo.SetIsCoreMediaFigObject]
+//   - [IDvtVMUMutableClassInfo.SetIsRootClass]
+//   - [IDvtVMUMutableClassInfo.SetIsStorageForSpecificOwnerClassInfo]
+//   - [IDvtVMUMutableClassInfo.SetSuperclassInfo]
+//   - [IDvtVMUMutableClassInfo.SetSuperclassOffset]
 type IDvtVMUMutableClassInfo interface {
 	IDvtVMUClassInfo
 
 	// Topic: Methods
 
-	MutateTypeFieldsWithBlock(block unsafe.Pointer)
-	MutateTypeFieldsRecursivelyWithBlock(block unsafe.Pointer)
+	AddComplexActionWithEvaluator(action VoidHandler, evaluator VoidHandler)
 	AddFields(fields objectivec.IObject)
+	AddVariantForFieldWithEvaluator(variant objectivec.IObject, field objectivec.IObject, evaluator VoidHandler)
+	AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively objectivec.IObject, field objectivec.IObject, offset uint32, evaluator VoidHandler)
+	MutateTypeFieldsRecursivelyWithBlock(block VoidHandler)
+	MutateTypeFieldsWithBlock(block VoidHandler)
 	ReplaceFieldWithFields(field objectivec.IObject, fields objectivec.IObject)
 	ReplaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject)
 	SetFields(fields objectivec.IObject)
-	AddVariantForFieldWithEvaluator(variant objectivec.IObject, field objectivec.IObject, evaluator unsafe.Pointer)
-	AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively objectivec.IObject, field objectivec.IObject, offset uint32, evaluator unsafe.Pointer)
-	AddComplexActionWithEvaluator(action unsafe.Pointer, evaluator unsafe.Pointer)
-	SetVariantScanTypeWithEvaluator(type_ uint32, evaluator unsafe.Pointer)
+	SetVariantScanTypeWithEvaluator(type_ uint32, evaluator VoidHandler)
+	SetBinaryPath(value string)
+	SetDefaultScanType(value uint32)
+	SetDisplayName(value string)
+	SetHasStorageIvar(value bool)
+	SetInfoType(value uint32)
+	SetInstanceSize(value uint32)
+	SetIsCoreMediaFigObject(value bool)
+	SetIsRootClass(value bool)
+	SetIsStorageForSpecificOwnerClassInfo(value bool)
+	SetSuperclassInfo(value IDvtVMUClassInfo)
+	SetSuperclassOffset(value uint32)
 }
 
 // Init initializes the instance.
@@ -123,43 +157,43 @@ func NewDvtVMUMutableClassInfo() DvtVMUMutableClassInfo {
 	return rv
 }
 
-func NewDVT_VMUMutableClassInfoSwiftClassWithNameClassInfoTypeSize(name objectivec.IObject, type_ uint32, size uint64) DvtVMUMutableClassInfo {
+func NewDvtVMUMutableClassInfoSwiftClassWithNameClassInfoTypeSize(name objectivec.IObject, type_ uint32, size uint64) DvtVMUMutableClassInfo {
 	instance := getDvtVMUMutableClassInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftClassWithName:classInfoType:size:"), name, type_, size)
 	return DvtVMUMutableClassInfoFromID(rv)
 }
 
-func NewDVT_VMUMutableClassInfoWithClassNameBinaryPathType(name objectivec.IObject, path objectivec.IObject, type_ uint32) DvtVMUMutableClassInfo {
+func NewDvtVMUMutableClassInfoWithClassNameBinaryPathType(name objectivec.IObject, path objectivec.IObject, type_ uint32) DvtVMUMutableClassInfo {
 	instance := getDvtVMUMutableClassInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:binaryPath:type:"), name, path, type_)
 	return DvtVMUMutableClassInfoFromID(rv)
 }
 
-func NewDVT_VMUMutableClassInfoWithClassTypeInfoMapObjectIdentifier(_class uint64, type_ uint32, map_ objectivec.IObject, identifier objectivec.IObject) DvtVMUMutableClassInfo {
+func NewDvtVMUMutableClassInfoWithClassTypeInfoMapObjectIdentifier(class uint64, type_ uint32, map_ objectivec.IObject, identifier objectivec.IObject) DvtVMUMutableClassInfo {
 	instance := getDvtVMUMutableClassInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClass:type:infoMap:objectIdentifier:"), _class, type_, map_, identifier)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClass:type:infoMap:objectIdentifier:"), class, type_, map_, identifier)
 	return DvtVMUMutableClassInfoFromID(rv)
 }
 
-func NewDVT_VMUMutableClassInfoWithClosureContextTypeInfoInfoMapSwiftFieldMetadataContext(context uint64, info unsafe.Pointer, map_ objectivec.IObject, context2 unsafe.Pointer) DvtVMUMutableClassInfo {
+func NewDvtVMUMutableClassInfoWithClosureContextTypeInfoInfoMapSwiftFieldMetadataContext(context uint64, info SwiftTypeinfo, map_ objectivec.IObject, context2 *LibSwiftRemoteMirrorWrapper) DvtVMUMutableClassInfo {
 	instance := getDvtVMUMutableClassInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClosureContext:typeInfo:infoMap:swiftFieldMetadataContext:"), context, info, map_, context2)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClosureContext:typeInfo:infoMap:swiftFieldMetadataContext:"), context, info, map_, unsafe.Pointer(context2))
 	return DvtVMUMutableClassInfoFromID(rv)
 }
 
-func NewDVT_VMUMutableClassInfoWithCoder(coder objectivec.IObject) DvtVMUMutableClassInfo {
+func NewDvtVMUMutableClassInfoWithCoder(coder objectivec.IObject) DvtVMUMutableClassInfo {
 	instance := getDvtVMUMutableClassInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUMutableClassInfoFromID(rv)
 }
 
-func NewDVT_VMUMutableClassInfoWithRealizedClassTypeInfoMapObjectIdentifier(_class uint64, type_ uint32, map_ objectivec.IObject, identifier objectivec.IObject) DvtVMUMutableClassInfo {
+func NewDvtVMUMutableClassInfoWithRealizedClassTypeInfoMapObjectIdentifier(class uint64, type_ uint32, map_ objectivec.IObject, identifier objectivec.IObject) DvtVMUMutableClassInfo {
 	instance := getDvtVMUMutableClassInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRealizedClass:type:infoMap:objectIdentifier:"), _class, type_, map_, identifier)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRealizedClass:type:infoMap:objectIdentifier:"), class, type_, map_, identifier)
 	return DvtVMUMutableClassInfoFromID(rv)
 }
 
-func NewDVT_VMUMutableClassInfoWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUMutableClassInfo, error) {
+func NewDvtVMUMutableClassInfoWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUMutableClassInfo, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUMutableClassInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
@@ -173,14 +207,29 @@ func NewDVT_VMUMutableClassInfoWithSerializerClassMapVersionError(serializer obj
 	return DvtVMUMutableClassInfoFromID(rv), nil
 }
 
-func (d DvtVMUMutableClassInfo) MutateTypeFieldsWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mutateTypeFieldsWithBlock:"), block)
-}
-func (d DvtVMUMutableClassInfo) MutateTypeFieldsRecursivelyWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:"), block)
+func (d DvtVMUMutableClassInfo) AddComplexActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
+	_block0, _ := NewVoidBlock(action)
+	_block1, _ := NewVoidBlock(evaluator)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addComplexAction:withEvaluator:"), _block0, _block1)
 }
 func (d DvtVMUMutableClassInfo) AddFields(fields objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addFields:"), fields)
+}
+func (d DvtVMUMutableClassInfo) AddVariantForFieldWithEvaluator(variant objectivec.IObject, field objectivec.IObject, evaluator VoidHandler) {
+	_block2, _ := NewVoidBlock(evaluator)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addVariant:forField:withEvaluator:"), variant, field, _block2)
+}
+func (d DvtVMUMutableClassInfo) AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively objectivec.IObject, field objectivec.IObject, offset uint32, evaluator VoidHandler) {
+	_block3, _ := NewVoidBlock(evaluator)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addVariantRecursively:forField:atOffset:withEvaluator:"), recursively, field, offset, _block3)
+}
+func (d DvtVMUMutableClassInfo) MutateTypeFieldsRecursivelyWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:"), _block0)
+}
+func (d DvtVMUMutableClassInfo) MutateTypeFieldsWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mutateTypeFieldsWithBlock:"), _block0)
 }
 func (d DvtVMUMutableClassInfo) ReplaceFieldWithFields(field objectivec.IObject, fields objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("replaceField:withFields:"), field, fields)
@@ -191,15 +240,174 @@ func (d DvtVMUMutableClassInfo) ReplaceFieldRecursivelyAtOffsetWithField(recursi
 func (d DvtVMUMutableClassInfo) SetFields(fields objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setFields:"), fields)
 }
-func (d DvtVMUMutableClassInfo) AddVariantForFieldWithEvaluator(variant objectivec.IObject, field objectivec.IObject, evaluator unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addVariant:forField:withEvaluator:"), variant, field, evaluator)
+func (d DvtVMUMutableClassInfo) SetVariantScanTypeWithEvaluator(type_ uint32, evaluator VoidHandler) {
+	_block1, _ := NewVoidBlock(evaluator)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVariantScanType:withEvaluator:"), type_, _block1)
 }
-func (d DvtVMUMutableClassInfo) AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively objectivec.IObject, field objectivec.IObject, offset uint32, evaluator unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addVariantRecursively:forField:atOffset:withEvaluator:"), recursively, field, offset, evaluator)
+
+// SetBinaryPath sets the binaryPath property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/binaryPath
+func (d DvtVMUMutableClassInfo) SetBinaryPath(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBinaryPath:"), objc.String(value))
 }
-func (d DvtVMUMutableClassInfo) AddComplexActionWithEvaluator(action unsafe.Pointer, evaluator unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addComplexAction:withEvaluator:"), action, evaluator)
+
+// SetDefaultScanType sets the defaultScanType property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/defaultScanType
+func (d DvtVMUMutableClassInfo) SetDefaultScanType(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDefaultScanType:"), value)
 }
-func (d DvtVMUMutableClassInfo) SetVariantScanTypeWithEvaluator(type_ uint32, evaluator unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVariantScanType:withEvaluator:"), type_, evaluator)
+
+// SetDisplayName sets the displayName property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/displayName
+func (d DvtVMUMutableClassInfo) SetDisplayName(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDisplayName:"), objc.String(value))
+}
+
+// SetHasStorageIvar sets the hasStorageIvar property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/hasStorageIvar
+func (d DvtVMUMutableClassInfo) SetHasStorageIvar(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHasStorageIvar:"), value)
+}
+
+// SetInfoType sets the infoType property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/infoType
+func (d DvtVMUMutableClassInfo) SetInfoType(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInfoType:"), value)
+}
+
+// SetInstanceSize sets the instanceSize property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/instanceSize
+func (d DvtVMUMutableClassInfo) SetInstanceSize(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInstanceSize:"), value)
+}
+
+// SetIsCoreMediaFigObject sets the isCoreMediaFigObject property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/isCoreMediaFigObject
+func (d DvtVMUMutableClassInfo) SetIsCoreMediaFigObject(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsCoreMediaFigObject:"), value)
+}
+
+// SetIsRootClass sets the isRootClass property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/isRootClass
+func (d DvtVMUMutableClassInfo) SetIsRootClass(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsRootClass:"), value)
+}
+
+// SetIsStorageForSpecificOwnerClassInfo sets the isStorageForSpecificOwnerClassInfo property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/isStorageForSpecificOwnerClassInfo
+func (d DvtVMUMutableClassInfo) SetIsStorageForSpecificOwnerClassInfo(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsStorageForSpecificOwnerClassInfo:"), value)
+}
+
+// SetSuperclassInfo sets the superclassInfo property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/superclassInfo
+func (d DvtVMUMutableClassInfo) SetSuperclassInfo(value IDvtVMUClassInfo) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSuperclassInfo:"), value)
+}
+
+// SetSuperclassOffset sets the superclassOffset property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/SymbolicationDT/DVT_VMUMutableClassInfo/superclassOffset
+func (d DvtVMUMutableClassInfo) SetSuperclassOffset(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSuperclassOffset:"), value)
+}
+
+// AddComplexActionWithEvaluatorSync is a synchronous wrapper around [DvtVMUMutableClassInfo.AddComplexActionWithEvaluator].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUMutableClassInfo) AddComplexActionWithEvaluatorSync(ctx context.Context, action VoidHandler) error {
+	done := make(chan struct{}, 1)
+	d.AddComplexActionWithEvaluator(action, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// AddVariantForFieldWithEvaluatorSync is a synchronous wrapper around [DvtVMUMutableClassInfo.AddVariantForFieldWithEvaluator].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUMutableClassInfo) AddVariantForFieldWithEvaluatorSync(ctx context.Context, variant objectivec.IObject, field objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	d.AddVariantForFieldWithEvaluator(variant, field, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// AddVariantRecursivelyForFieldAtOffsetWithEvaluatorSync is a synchronous wrapper around [DvtVMUMutableClassInfo.AddVariantRecursivelyForFieldAtOffsetWithEvaluator].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUMutableClassInfo) AddVariantRecursivelyForFieldAtOffsetWithEvaluatorSync(ctx context.Context, recursively objectivec.IObject, field objectivec.IObject, offset uint32) error {
+	done := make(chan struct{}, 1)
+	d.AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively, field, offset, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// MutateTypeFieldsRecursivelyWithBlockSync is a synchronous wrapper around [DvtVMUMutableClassInfo.MutateTypeFieldsRecursivelyWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUMutableClassInfo) MutateTypeFieldsRecursivelyWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.MutateTypeFieldsRecursivelyWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// MutateTypeFieldsWithBlockSync is a synchronous wrapper around [DvtVMUMutableClassInfo.MutateTypeFieldsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUMutableClassInfo) MutateTypeFieldsWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.MutateTypeFieldsWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SetVariantScanTypeWithEvaluatorSync is a synchronous wrapper around [DvtVMUMutableClassInfo.SetVariantScanTypeWithEvaluator].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUMutableClassInfo) SetVariantScanTypeWithEvaluatorSync(ctx context.Context, type_ uint32) error {
+	done := make(chan struct{}, 1)
+	d.SetVariantScanTypeWithEvaluator(type_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

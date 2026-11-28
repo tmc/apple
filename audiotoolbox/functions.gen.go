@@ -11,6 +11,7 @@ import (
 	"github.com/tmc/apple/coreaudiotypes"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremidi"
+	"github.com/tmc/apple/coreservices"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/os"
@@ -687,12 +688,12 @@ func AUGraphGetNodeCount(inGraph AUGraph, outNumberOfNodes *uint32) int32 {
 	return result
 }
 
-var _aUGraphGetNodeInfo func(inGraph AUGraph, inNode AUNode, outDescription *uintptr, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32
+var _aUGraphGetNodeInfo func(inGraph AUGraph, inNode AUNode, outDescription *coreservices.ComponentDescription, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32
 var _aUGraphGetNodeInfoErr error
 
 // TryAUGraphGetNodeInfo is like [AUGraphGetNodeInfo] but returns an error
 // instead of panicking if AUGraphGetNodeInfo is unavailable at run time.
-func TryAUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *uintptr, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) (int32, error) {
+func TryAUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *coreservices.ComponentDescription, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) (int32, error) {
 	if _aUGraphGetNodeInfo == nil {
 		return 0, symbolCallError("AUGraphGetNodeInfo", "10.0", _aUGraphGetNodeInfoErr)
 	}
@@ -707,7 +708,7 @@ func TryAUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *uintp
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphGetNodeInfo
-func AUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *uintptr, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32 {
+func AUGraphGetNodeInfo(inGraph AUGraph, inNode AUNode, outDescription *coreservices.ComponentDescription, outClassDataSize *uint32, outClassData unsafe.Pointer, outAudioUnit AudioUnit) int32 {
 	result, callErr := TryAUGraphGetNodeInfo(inGraph, inNode, outDescription, outClassDataSize, outClassData, outAudioUnit)
 	if callErr != nil {
 		panic(callErr)
@@ -967,12 +968,12 @@ func AUGraphIsRunning(inGraph AUGraph, outIsRunning *bool) int32 {
 	return result
 }
 
-var _aUGraphNewNode func(inGraph AUGraph, inDescription *uintptr, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) int32
+var _aUGraphNewNode func(inGraph AUGraph, inDescription *coreservices.ComponentDescription, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) int32
 var _aUGraphNewNodeErr error
 
 // TryAUGraphNewNode is like [AUGraphNewNode] but returns an error
 // instead of panicking if AUGraphNewNode is unavailable at run time.
-func TryAUGraphNewNode(inGraph AUGraph, inDescription *uintptr, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) (int32, error) {
+func TryAUGraphNewNode(inGraph AUGraph, inDescription *coreservices.ComponentDescription, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) (int32, error) {
 	if _aUGraphNewNode == nil {
 		return 0, symbolCallError("AUGraphNewNode", "10.0", _aUGraphNewNodeErr)
 	}
@@ -987,7 +988,7 @@ func TryAUGraphNewNode(inGraph AUGraph, inDescription *uintptr, inClassDataSize 
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUGraphNewNode
-func AUGraphNewNode(inGraph AUGraph, inDescription *uintptr, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) int32 {
+func AUGraphNewNode(inGraph AUGraph, inDescription *coreservices.ComponentDescription, inClassDataSize uint32, inClassData unsafe.Pointer, outNode *AUNode) int32 {
 	result, callErr := TryAUGraphNewNode(inGraph, inDescription, inClassDataSize, inClassData, outNode)
 	if callErr != nil {
 		panic(callErr)
@@ -2686,12 +2687,12 @@ func AudioFileComponentCountUserData(inComponent AudioFileComponent, inUserDataI
 	return result
 }
 
-var _audioFileComponentCreate func(inComponent AudioFileComponent, inParentRef *uintptr, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *uintptr) int32
+var _audioFileComponentCreate func(inComponent AudioFileComponent, inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *coreservices.FSRef) int32
 var _audioFileComponentCreateErr error
 
 // TryAudioFileComponentCreate is like [AudioFileComponentCreate] but returns an error
 // instead of panicking if AudioFileComponentCreate is unavailable at run time.
-func TryAudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *uintptr, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *uintptr) (int32, error) {
+func TryAudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *coreservices.FSRef) (int32, error) {
 	if _audioFileComponentCreate == nil {
 		return 0, symbolCallError("AudioFileComponentCreate", "10.4", _audioFileComponentCreateErr)
 	}
@@ -2706,7 +2707,7 @@ func TryAudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *ui
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentCreate
-func AudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *uintptr, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *uintptr) int32 {
+func AudioFileComponentCreate(inComponent AudioFileComponent, inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32, outNewFileRef *coreservices.FSRef) int32 {
 	result, callErr := TryAudioFileComponentCreate(inComponent, inParentRef, inFileName, inFormat, inFlags, outNewFileRef)
 	if callErr != nil {
 		panic(callErr)
@@ -3056,12 +3057,12 @@ func AudioFileComponentGetUserDataSize64(inComponent AudioFileComponent, inUserD
 	return result
 }
 
-var _audioFileComponentInitialize func(inComponent AudioFileComponent, inFileRef *uintptr, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32
+var _audioFileComponentInitialize func(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32
 var _audioFileComponentInitializeErr error
 
 // TryAudioFileComponentInitialize is like [AudioFileComponentInitialize] but returns an error
 // instead of panicking if AudioFileComponentInitialize is unavailable at run time.
-func TryAudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *uintptr, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) (int32, error) {
+func TryAudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) (int32, error) {
 	if _audioFileComponentInitialize == nil {
 		return 0, symbolCallError("AudioFileComponentInitialize", "10.4", _audioFileComponentInitializeErr)
 	}
@@ -3076,7 +3077,7 @@ func TryAudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentInitialize
-func AudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *uintptr, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32 {
+func AudioFileComponentInitialize(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags uint32) int32 {
 	result, callErr := TryAudioFileComponentInitialize(inComponent, inFileRef, inFormat, inFlags)
 	if callErr != nil {
 		panic(callErr)
@@ -3110,12 +3111,12 @@ func AudioFileComponentInitializeWithCallbacks(inComponent AudioFileComponent, i
 	return result
 }
 
-var _audioFileComponentOpenFile func(inComponent AudioFileComponent, inFileRef *uintptr, inPermissions int8, inRefNum int16) int32
+var _audioFileComponentOpenFile func(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inPermissions int8, inRefNum int16) int32
 var _audioFileComponentOpenFileErr error
 
 // TryAudioFileComponentOpenFile is like [AudioFileComponentOpenFile] but returns an error
 // instead of panicking if AudioFileComponentOpenFile is unavailable at run time.
-func TryAudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *uintptr, inPermissions int8, inRefNum int16) (int32, error) {
+func TryAudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inPermissions int8, inRefNum int16) (int32, error) {
 	if _audioFileComponentOpenFile == nil {
 		return 0, symbolCallError("AudioFileComponentOpenFile", "10.4", _audioFileComponentOpenFileErr)
 	}
@@ -3130,7 +3131,7 @@ func TryAudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *ui
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileComponentOpenFile
-func AudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *uintptr, inPermissions int8, inRefNum int16) int32 {
+func AudioFileComponentOpenFile(inComponent AudioFileComponent, inFileRef *coreservices.FSRef, inPermissions int8, inRefNum int16) int32 {
 	result, callErr := TryAudioFileComponentOpenFile(inComponent, inFileRef, inPermissions, inRefNum)
 	if callErr != nil {
 		panic(callErr)
@@ -3450,12 +3451,12 @@ func AudioFileCountUserData(inAudioFile AudioFileID, inUserDataID uint32, outNum
 	return result
 }
 
-var _audioFileCreate func(inParentRef *uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *uintptr, outAudioFile *AudioFileID) int32
+var _audioFileCreate func(inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *coreservices.FSRef, outAudioFile *AudioFileID) int32
 var _audioFileCreateErr error
 
 // TryAudioFileCreate is like [AudioFileCreate] but returns an error
 // instead of panicking if AudioFileCreate is unavailable at run time.
-func TryAudioFileCreate(inParentRef *uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *uintptr, outAudioFile *AudioFileID) (int32, error) {
+func TryAudioFileCreate(inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *coreservices.FSRef, outAudioFile *AudioFileID) (int32, error) {
 	if _audioFileCreate == nil {
 		return 0, symbolCallError("AudioFileCreate", "10.2", _audioFileCreateErr)
 	}
@@ -3470,7 +3471,7 @@ func TryAudioFileCreate(inParentRef *uintptr, inFileName corefoundation.CFString
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileCreateWithURL(_:_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileCreateWithURL(_:_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileCreate
-func AudioFileCreate(inParentRef *uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *uintptr, outAudioFile *AudioFileID) int32 {
+func AudioFileCreate(inParentRef *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outNewFileRef *coreservices.FSRef, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileCreate(inParentRef, inFileName, inFileType, inFormat, inFlags, outNewFileRef, outAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -3712,12 +3713,12 @@ func AudioFileGetUserDataSize64(inAudioFile AudioFileID, inUserDataID uint32, in
 	return result
 }
 
-var _audioFileInitialize func(inFileRef *uintptr, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32
+var _audioFileInitialize func(inFileRef *coreservices.FSRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32
 var _audioFileInitializeErr error
 
 // TryAudioFileInitialize is like [AudioFileInitialize] but returns an error
 // instead of panicking if AudioFileInitialize is unavailable at run time.
-func TryAudioFileInitialize(inFileRef *uintptr, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) (int32, error) {
+func TryAudioFileInitialize(inFileRef *coreservices.FSRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) (int32, error) {
 	if _audioFileInitialize == nil {
 		return 0, symbolCallError("AudioFileInitialize", "10.2", _audioFileInitializeErr)
 	}
@@ -3732,7 +3733,7 @@ func TryAudioFileInitialize(inFileRef *uintptr, inFileType AudioFileTypeID, inFo
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileInitializeWithCallbacks(_:_:_:_:_:_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileInitialize
-func AudioFileInitialize(inFileRef *uintptr, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32 {
+func AudioFileInitialize(inFileRef *coreservices.FSRef, inFileType AudioFileTypeID, inFormat *coreaudiotypes.AudioStreamBasicDescription, inFlags AudioFileFlags, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileInitialize(inFileRef, inFileType, inFormat, inFlags, outAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -3766,12 +3767,12 @@ func AudioFileInitializeWithCallbacks(inClientData unsafe.Pointer, inReadFunc Au
 	return result
 }
 
-var _audioFileOpen func(inFileRef *uintptr, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32
+var _audioFileOpen func(inFileRef *coreservices.FSRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32
 var _audioFileOpenErr error
 
 // TryAudioFileOpen is like [AudioFileOpen] but returns an error
 // instead of panicking if AudioFileOpen is unavailable at run time.
-func TryAudioFileOpen(inFileRef *uintptr, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) (int32, error) {
+func TryAudioFileOpen(inFileRef *coreservices.FSRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) (int32, error) {
 	if _audioFileOpen == nil {
 		return 0, symbolCallError("AudioFileOpen", "10.2", _audioFileOpenErr)
 	}
@@ -3786,7 +3787,7 @@ func TryAudioFileOpen(inFileRef *uintptr, inPermissions AudioFilePermissions, in
 // Deprecated: Deprecated since macOS 10.6. Deprecated. Use [AudioFileOpenURL(_:_:_:_:)](<https://developer.apple.com/documentation/AudioToolbox/AudioFileOpenURL(_:_:_:_:)>) instead.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AudioFileOpen
-func AudioFileOpen(inFileRef *uintptr, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32 {
+func AudioFileOpen(inFileRef *coreservices.FSRef, inPermissions AudioFilePermissions, inFileTypeHint AudioFileTypeID, outAudioFile *AudioFileID) int32 {
 	result, callErr := TryAudioFileOpen(inFileRef, inPermissions, inFileTypeHint, outAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -7117,12 +7118,12 @@ func DisposeMusicSequence(inSequence MusicSequence) int32 {
 	return result
 }
 
-var _extAudioFileCreateNew func(inParentDir *uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) int32
+var _extAudioFileCreateNew func(inParentDir *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) int32
 var _extAudioFileCreateNewErr error
 
 // TryExtAudioFileCreateNew is like [ExtAudioFileCreateNew] but returns an error
 // instead of panicking if ExtAudioFileCreateNew is unavailable at run time.
-func TryExtAudioFileCreateNew(inParentDir *uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) (int32, error) {
+func TryExtAudioFileCreateNew(inParentDir *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) (int32, error) {
 	if _extAudioFileCreateNew == nil {
 		return 0, symbolCallError("ExtAudioFileCreateNew", "10.4", _extAudioFileCreateNewErr)
 	}
@@ -7137,7 +7138,7 @@ func TryExtAudioFileCreateNew(inParentDir *uintptr, inFileName corefoundation.CF
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileCreateNew
-func ExtAudioFileCreateNew(inParentDir *uintptr, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) int32 {
+func ExtAudioFileCreateNew(inParentDir *coreservices.FSRef, inFileName corefoundation.CFStringRef, inFileType AudioFileTypeID, inStreamDesc *coreaudiotypes.AudioStreamBasicDescription, inChannelLayout *coreaudiotypes.AudioChannelLayout, outExtAudioFile *ExtAudioFileRef) int32 {
 	result, callErr := TryExtAudioFileCreateNew(inParentDir, inFileName, inFileType, inStreamDesc, inChannelLayout, outExtAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -7249,12 +7250,12 @@ func ExtAudioFileGetPropertyInfo(inExtAudioFile ExtAudioFileRef, inPropertyID Ex
 	return result
 }
 
-var _extAudioFileOpen func(inFSRef *uintptr, outExtAudioFile *ExtAudioFileRef) int32
+var _extAudioFileOpen func(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFileRef) int32
 var _extAudioFileOpenErr error
 
 // TryExtAudioFileOpen is like [ExtAudioFileOpen] but returns an error
 // instead of panicking if ExtAudioFileOpen is unavailable at run time.
-func TryExtAudioFileOpen(inFSRef *uintptr, outExtAudioFile *ExtAudioFileRef) (int32, error) {
+func TryExtAudioFileOpen(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFileRef) (int32, error) {
 	if _extAudioFileOpen == nil {
 		return 0, symbolCallError("ExtAudioFileOpen", "10.4", _extAudioFileOpenErr)
 	}
@@ -7269,7 +7270,7 @@ func TryExtAudioFileOpen(inFSRef *uintptr, outExtAudioFile *ExtAudioFileRef) (in
 // Deprecated: Deprecated since macOS 10.6.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/ExtAudioFileOpen
-func ExtAudioFileOpen(inFSRef *uintptr, outExtAudioFile *ExtAudioFileRef) int32 {
+func ExtAudioFileOpen(inFSRef *coreservices.FSRef, outExtAudioFile *ExtAudioFileRef) int32 {
 	result, callErr := TryExtAudioFileOpen(inFSRef, outExtAudioFile)
 	if callErr != nil {
 		panic(callErr)
@@ -7485,12 +7486,12 @@ func ExtAudioFileWriteAsync(inExtAudioFile ExtAudioFileRef, inNumberFrames uint3
 	return result
 }
 
-var _getNameFromSoundBank func(inSoundBankRef *uintptr, outName *corefoundation.CFStringRef) int32
+var _getNameFromSoundBank func(inSoundBankRef *coreservices.FSRef, outName *corefoundation.CFStringRef) int32
 var _getNameFromSoundBankErr error
 
 // TryGetNameFromSoundBank is like [GetNameFromSoundBank] but returns an error
 // instead of panicking if GetNameFromSoundBank is unavailable at run time.
-func TryGetNameFromSoundBank(inSoundBankRef *uintptr, outName *corefoundation.CFStringRef) (int32, error) {
+func TryGetNameFromSoundBank(inSoundBankRef *coreservices.FSRef, outName *corefoundation.CFStringRef) (int32, error) {
 	if _getNameFromSoundBank == nil {
 		return 0, symbolCallError("GetNameFromSoundBank", "10.2", _getNameFromSoundBankErr)
 	}
@@ -7505,7 +7506,7 @@ func TryGetNameFromSoundBank(inSoundBankRef *uintptr, outName *corefoundation.CF
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/GetNameFromSoundBank
-func GetNameFromSoundBank(inSoundBankRef *uintptr, outName *corefoundation.CFStringRef) int32 {
+func GetNameFromSoundBank(inSoundBankRef *coreservices.FSRef, outName *corefoundation.CFStringRef) int32 {
 	result, callErr := TryGetNameFromSoundBank(inSoundBankRef, outName)
 	if callErr != nil {
 		panic(callErr)
@@ -8715,12 +8716,12 @@ func MusicSequenceLoadSMFDataWithFlags(inSequence MusicSequence, inData corefoun
 	return result
 }
 
-var _musicSequenceLoadSMFWithFlags func(inSequence MusicSequence, inFileRef *uintptr, inFlags MusicSequenceLoadFlags) int32
+var _musicSequenceLoadSMFWithFlags func(inSequence MusicSequence, inFileRef *coreservices.FSRef, inFlags MusicSequenceLoadFlags) int32
 var _musicSequenceLoadSMFWithFlagsErr error
 
 // TryMusicSequenceLoadSMFWithFlags is like [MusicSequenceLoadSMFWithFlags] but returns an error
 // instead of panicking if MusicSequenceLoadSMFWithFlags is unavailable at run time.
-func TryMusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *uintptr, inFlags MusicSequenceLoadFlags) (int32, error) {
+func TryMusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *coreservices.FSRef, inFlags MusicSequenceLoadFlags) (int32, error) {
 	if _musicSequenceLoadSMFWithFlags == nil {
 		return 0, symbolCallError("MusicSequenceLoadSMFWithFlags", "10.3", _musicSequenceLoadSMFWithFlagsErr)
 	}
@@ -8735,7 +8736,7 @@ func TryMusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *uintp
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceLoadSMFWithFlags
-func MusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *uintptr, inFlags MusicSequenceLoadFlags) int32 {
+func MusicSequenceLoadSMFWithFlags(inSequence MusicSequence, inFileRef *coreservices.FSRef, inFlags MusicSequenceLoadFlags) int32 {
 	result, callErr := TryMusicSequenceLoadSMFWithFlags(inSequence, inFileRef, inFlags)
 	if callErr != nil {
 		panic(callErr)
@@ -8795,12 +8796,12 @@ func MusicSequenceReverse(inSequence MusicSequence) int32 {
 	return result
 }
 
-var _musicSequenceSaveMIDIFile func(inSequence MusicSequence, inParentDirectory *uintptr, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) int32
+var _musicSequenceSaveMIDIFile func(inSequence MusicSequence, inParentDirectory *coreservices.FSRef, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) int32
 var _musicSequenceSaveMIDIFileErr error
 
 // TryMusicSequenceSaveMIDIFile is like [MusicSequenceSaveMIDIFile] but returns an error
 // instead of panicking if MusicSequenceSaveMIDIFile is unavailable at run time.
-func TryMusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *uintptr, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) (int32, error) {
+func TryMusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *coreservices.FSRef, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) (int32, error) {
 	if _musicSequenceSaveMIDIFile == nil {
 		return 0, symbolCallError("MusicSequenceSaveMIDIFile", "10.4", _musicSequenceSaveMIDIFileErr)
 	}
@@ -8815,7 +8816,7 @@ func TryMusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *u
 // Deprecated: Deprecated since macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/MusicSequenceSaveMIDIFile
-func MusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *uintptr, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) int32 {
+func MusicSequenceSaveMIDIFile(inSequence MusicSequence, inParentDirectory *coreservices.FSRef, inFileName corefoundation.CFStringRef, inResolution uint16, inFlags uint32) int32 {
 	result, callErr := TryMusicSequenceSaveMIDIFile(inSequence, inParentDirectory, inFileName, inResolution, inFlags)
 	if callErr != nil {
 		panic(callErr)

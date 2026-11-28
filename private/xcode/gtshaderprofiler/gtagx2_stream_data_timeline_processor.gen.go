@@ -221,7 +221,7 @@ func (g GTAGX2StreamDataTimelineProcessor) SaveAddressMappingsFilename(mappings 
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("saveAddressMappings:filename:"), mappings, filename)
 }
 func (g GTAGX2StreamDataTimelineProcessor) SaveSampleDataFromGPURawCountersSizeFilenameWithTimeStamps(counters *uint64, size uint32, filename objectivec.IObject, stamps *uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("saveSampleDataFromGPURawCounters:size:filename:withTimeStamps:"), unsafe.Pointer(counters), size, filename, unsafe.Pointer(stamps))
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("saveSampleDataFromGPURawCounters:size:filename:withTimeStamps:"), counters, size, filename, stamps)
 }
 func (g GTAGX2StreamDataTimelineProcessor) WaitUntilFinished() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilFinished"))

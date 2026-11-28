@@ -110,6 +110,22 @@ func NewPlayerItemSampleBufferOutputAudioConfiguration() AVPlayerItemSampleBuffe
 	return NewAVPlayerItemSampleBufferOutputAudioConfiguration()
 }
 
+// NewAVPlayerItemSampleBufferOutputAudioConfigurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlayerItemSampleBufferOutputAudioConfigurationChecked() (AVPlayerItemSampleBufferOutputAudioConfiguration, error) {
+	if getAVPlayerItemSampleBufferOutputAudioConfigurationClass().class == 0 {
+		return AVPlayerItemSampleBufferOutputAudioConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlayerItemSampleBufferOutputAudioConfigurationClass().class), objc.Sel("new")) {
+		return AVPlayerItemSampleBufferOutputAudioConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVPlayerItemSampleBufferOutputAudioConfigurationClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVPlayerItemSampleBufferOutputAudioConfiguration{}, objc.ErrInitFailed
+	}
+	return AVPlayerItemSampleBufferOutputAudioConfigurationFromID(rv), nil
+}
+
 // Indicates the audio format in which the client prefers to receive the
 // output sample buffers.
 //
@@ -134,6 +150,25 @@ func (p AVPlayerItemSampleBufferOutputAudioConfiguration) RequestedAudioFormat()
 	rv := objc.Send[coremedia.CMFormatDescriptionRef](p.ID, objc.Sel("requestedAudioFormat"))
 	return coremedia.CMFormatDescriptionRef(rv)
 }
+
+// RequestedAudioFormatChecked calls RequestedAudioFormat if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayerItemSampleBufferOutputAudioConfiguration) RequestedAudioFormatChecked() (coremedia.CMFormatDescriptionRef, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("requestedAudioFormat")) {
+		return *new(coremedia.CMFormatDescriptionRef), &objc.UnrecognizedSelectorError{Selector: "requestedAudioFormat"}
+	}
+	return p.RequestedAudioFormat(), nil
+}
 func (p AVPlayerItemSampleBufferOutputAudioConfiguration) SetRequestedAudioFormat(value coremedia.CMFormatDescriptionRef) {
 	objc.Send[struct{}](p.ID, objc.Sel("setRequestedAudioFormat:"), value)
+}
+
+// SetRequestedAudioFormatChecked calls SetRequestedAudioFormat if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayerItemSampleBufferOutputAudioConfiguration) SetRequestedAudioFormatChecked(value coremedia.CMFormatDescriptionRef) error {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("setRequestedAudioFormat:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setRequestedAudioFormat:"}
+	}
+	p.SetRequestedAudioFormat(value)
+	return nil
 }

@@ -14,6 +14,9 @@ type GTFileWriterServiceXPCDispatcher interface {
 	// BeginTransferSessionWithFileEntries_basePath_toDevice_options_sessionID_completionHandler_ReplyConnection protocol.
 	BeginTransferSessionWithFileEntries_basePath_toDevice_options_sessionID_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject)
 
+	// InitiateTransfer_basePath_fromDevice_options_completionHandler_ReplyConnection protocol.
+	InitiateTransfer_basePath_fromDevice_options_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject)
+
 	// StartTransfer_basePath_fromDevice_options_completionHandler_ReplyConnection protocol.
 	StartTransfer_basePath_fromDevice_options_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject)
 
@@ -43,6 +46,9 @@ func GTFileWriterServiceXPCDispatcherObjectFromID(id objc.ID) GTFileWriterServic
 
 func (o GTFileWriterServiceXPCDispatcherObject) BeginTransferSessionWithFileEntries_basePath_toDevice_options_sessionID_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("beginTransferSessionWithFileEntries_basePath_toDevice_options_sessionID_completionHandler_:replyConnection:"), handler_, connection)
+}
+func (o GTFileWriterServiceXPCDispatcherObject) InitiateTransfer_basePath_fromDevice_options_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("initiateTransfer_basePath_fromDevice_options_completionHandler_:replyConnection:"), handler_, connection)
 }
 func (o GTFileWriterServiceXPCDispatcherObject) StartTransfer_basePath_fromDevice_options_completionHandler_ReplyConnection(handler_ objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("startTransfer_basePath_fromDevice_options_completionHandler_:replyConnection:"), handler_, connection)

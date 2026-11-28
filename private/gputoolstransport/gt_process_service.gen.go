@@ -46,12 +46,12 @@ func (gc GTProcessServiceClass) Alloc() GTProcessService {
 // # Methods
 //
 //   - [GTProcessService.EncodeWithCoder]
-//   - [GTProcessService.InitWithCoder]
-//   - [GTProcessService.InitWithServiceProcessInfo]
-//   - [GTProcessService.ServiceProperties]
-//   - [GTProcessService.SetServiceProperties]
 //   - [GTProcessService.ProcessInfo]
 //   - [GTProcessService.SetProcessInfo]
+//   - [GTProcessService.ServiceProperties]
+//   - [GTProcessService.SetServiceProperties]
+//   - [GTProcessService.InitWithCoder]
+//   - [GTProcessService.InitWithServiceProcessInfo]
 type GTProcessService struct {
 	objectivec.Object
 }
@@ -69,24 +69,24 @@ var _ IGTProcessService = GTProcessService{}
 // # Methods
 //
 //   - [IGTProcessService.EncodeWithCoder]
-//   - [IGTProcessService.InitWithCoder]
-//   - [IGTProcessService.InitWithServiceProcessInfo]
-//   - [IGTProcessService.ServiceProperties]
-//   - [IGTProcessService.SetServiceProperties]
 //   - [IGTProcessService.ProcessInfo]
 //   - [IGTProcessService.SetProcessInfo]
+//   - [IGTProcessService.ServiceProperties]
+//   - [IGTProcessService.SetServiceProperties]
+//   - [IGTProcessService.InitWithCoder]
+//   - [IGTProcessService.InitWithServiceProcessInfo]
 type IGTProcessService interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTProcessService
-	InitWithServiceProcessInfo(service objectivec.IObject, info objectivec.IObject) GTProcessService
-	ServiceProperties() IGTServiceProperties
-	SetServiceProperties(value IGTServiceProperties)
 	ProcessInfo() IGTProcessInfo
 	SetProcessInfo(value IGTProcessInfo)
+	ServiceProperties() IGTServiceProperties
+	SetServiceProperties(value IGTServiceProperties)
+	InitWithCoder(coder foundation.INSCoder) GTProcessService
+	InitWithServiceProcessInfo(service objectivec.IObject, info objectivec.IObject) GTProcessService
 }
 
 // Init initializes the instance.
@@ -137,17 +137,17 @@ func (_GTProcessServiceClass GTProcessServiceClass) SupportsSecureCoding() bool 
 	return rv
 }
 
-func (g GTProcessService) ServiceProperties() IGTServiceProperties {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("serviceProperties"))
-	return GTServicePropertiesFromID(objc.ID(rv))
-}
-func (g GTProcessService) SetServiceProperties(value IGTServiceProperties) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setServiceProperties:"), value)
-}
 func (g GTProcessService) ProcessInfo() IGTProcessInfo {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processInfo"))
 	return GTProcessInfoFromID(objc.ID(rv))
 }
 func (g GTProcessService) SetProcessInfo(value IGTProcessInfo) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProcessInfo:"), value)
+}
+func (g GTProcessService) ServiceProperties() IGTServiceProperties {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("serviceProperties"))
+	return GTServicePropertiesFromID(objc.ID(rv))
+}
+func (g GTProcessService) SetServiceProperties(value IGTServiceProperties) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setServiceProperties:"), value)
 }

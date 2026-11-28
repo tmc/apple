@@ -44,10 +44,10 @@ func (gc GTDisplayUpdateTerminationRequestClass) Alloc() GTDisplayUpdateTerminat
 
 // # Methods
 //
-//   - [GTDisplayUpdateTerminationRequest.Path]
-//   - [GTDisplayUpdateTerminationRequest.SetPath]
 //   - [GTDisplayUpdateTerminationRequest.Connection]
 //   - [GTDisplayUpdateTerminationRequest.SetConnection]
+//   - [GTDisplayUpdateTerminationRequest.Path]
+//   - [GTDisplayUpdateTerminationRequest.SetPath]
 type GTDisplayUpdateTerminationRequest struct {
 	GTDisplayUpdateRequest
 }
@@ -64,19 +64,19 @@ var _ IGTDisplayUpdateTerminationRequest = GTDisplayUpdateTerminationRequest{}
 //
 // # Methods
 //
-//   - [IGTDisplayUpdateTerminationRequest.Path]
-//   - [IGTDisplayUpdateTerminationRequest.SetPath]
 //   - [IGTDisplayUpdateTerminationRequest.Connection]
 //   - [IGTDisplayUpdateTerminationRequest.SetConnection]
+//   - [IGTDisplayUpdateTerminationRequest.Path]
+//   - [IGTDisplayUpdateTerminationRequest.SetPath]
 type IGTDisplayUpdateTerminationRequest interface {
 	IGTDisplayUpdateRequest
 
 	// Topic: Methods
 
-	Path() objectivec.Object
-	SetPath(value objectivec.Object)
 	Connection() objectivec.Object
 	SetConnection(value objectivec.Object)
+	Path() objectivec.Object
+	SetPath(value objectivec.Object)
 }
 
 // Init initializes the instance.
@@ -104,17 +104,17 @@ func NewGTDisplayUpdateTerminationRequestWithCoder(coder objectivec.IObject) GTD
 	return GTDisplayUpdateTerminationRequestFromID(rv)
 }
 
-func (g GTDisplayUpdateTerminationRequest) Path() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("path"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (g GTDisplayUpdateTerminationRequest) SetPath(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPath:"), value)
-}
 func (g GTDisplayUpdateTerminationRequest) Connection() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("connection"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
 func (g GTDisplayUpdateTerminationRequest) SetConnection(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setConnection:"), value)
+}
+func (g GTDisplayUpdateTerminationRequest) Path() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("path"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (g GTDisplayUpdateTerminationRequest) SetPath(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPath:"), value)
 }

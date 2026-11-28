@@ -44,8 +44,8 @@ func (pc PLSubmissionFileBDCClass) Alloc() PLSubmissionFileBDC {
 
 // # Methods
 //
-//   - [PLSubmissionFileBDC.GetBDCPlistFile]
 //   - [PLSubmissionFileBDC.CopyAndPrepareLog]
+//   - [PLSubmissionFileBDC.GetBDCPlistFile]
 //   - [PLSubmissionFileBDC.GetEPSQLFile]
 //   - [PLSubmissionFileBDC.GetListOfRequiredBDCFiles]
 type PLSubmissionFileBDC struct {
@@ -64,8 +64,8 @@ var _ IPLSubmissionFileBDC = PLSubmissionFileBDC{}
 //
 // # Methods
 //
-//   - [IPLSubmissionFileBDC.GetBDCPlistFile]
 //   - [IPLSubmissionFileBDC.CopyAndPrepareLog]
+//   - [IPLSubmissionFileBDC.GetBDCPlistFile]
 //   - [IPLSubmissionFileBDC.GetEPSQLFile]
 //   - [IPLSubmissionFileBDC.GetListOfRequiredBDCFiles]
 type IPLSubmissionFileBDC interface {
@@ -73,8 +73,8 @@ type IPLSubmissionFileBDC interface {
 
 	// Topic: Methods
 
-	GetBDCPlistFile() objectivec.IObject
 	CopyAndPrepareLog() bool
+	GetBDCPlistFile() objectivec.IObject
 	GetEPSQLFile() objectivec.IObject
 	GetListOfRequiredBDCFiles() objectivec.IObject
 }
@@ -104,13 +104,13 @@ func NewPLSubmissionFileBDCWithConfig(config objectivec.IObject) PLSubmissionFil
 	return PLSubmissionFileBDCFromID(rv)
 }
 
-func (p PLSubmissionFileBDC) GetBDCPlistFile() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getBDCPlistFile"))
-	return objectivec.Object{ID: rv}
-}
 func (p PLSubmissionFileBDC) CopyAndPrepareLog() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("copyAndPrepareLog"))
 	return rv
+}
+func (p PLSubmissionFileBDC) GetBDCPlistFile() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getBDCPlistFile"))
+	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionFileBDC) GetEPSQLFile() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getEPSQLFile"))

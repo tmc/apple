@@ -61,6 +61,9 @@ var (
 	KANEFPerformanceStatsMaskKey               objectivec.Object
 	KANEFRetainModelsWithoutSourceURLKey       objectivec.Object
 	KANEFSkipPreparePhaseKey                   objectivec.Object
+	KANEModelKeyAllSegmentsValue               objectivec.Object
+	KANEModelKeyEspressoTranslationOptions     objectivec.Object
+	KANEModelKeyNoSegmentsValue                objectivec.Object
 )
 
 func init() {
@@ -274,6 +277,18 @@ func init() {
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kANEFSkipPreparePhaseKey"); err == nil && ptr != 0 {
 		KANEFSkipPreparePhaseKey = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kANEModelKeyAllSegmentsValue"); err == nil && ptr != 0 {
+		KANEModelKeyAllSegmentsValue = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kANEModelKeyEspressoTranslationOptions"); err == nil && ptr != 0 {
+		KANEModelKeyEspressoTranslationOptions = objectivec.ObjectFromID(objc.IDValueAt(ptr))
+	}
+
+	if ptr, err := purego.Dlsym(frameworkHandle, "kANEModelKeyNoSegmentsValue"); err == nil && ptr != 0 {
+		KANEModelKeyNoSegmentsValue = objectivec.ObjectFromID(objc.IDValueAt(ptr))
 	}
 
 }

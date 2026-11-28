@@ -96,12 +96,6 @@ func NewETTaskStateWithBlobMap(map_ unsafe.Pointer) ETTaskState {
 	return ETTaskStateFromID(rv)
 }
 
-func NewETTaskStateWithNetwork(network unsafe.Pointer) ETTaskState {
-	instance := getETTaskStateClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
-	return ETTaskStateFromID(rv)
-}
-
 func (e ETTaskState) InitWithBlobMap(map_ unsafe.Pointer) ETTaskState {
 	rv := objc.SendIfResponds[ETTaskState](e.ID, objc.Sel("initWithBlobMap:"), map_)
 	return rv

@@ -83,13 +83,13 @@ func NewPLServiceForTest() PLService {
 	return PLServiceFromID(rv)
 }
 
-func (_PLServiceClass PLServiceClass) StopServices() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLServiceClass.class), objc.Sel("stopServices"))
+func (_PLServiceClass PLServiceClass) InitServices() PLService {
+	rv := objc.SendIfResponds[PLService](objc.ID(_PLServiceClass.class), objc.Sel("initServices"))
+	return rv
 }
 func (_PLServiceClass PLServiceClass) StartServices() {
 	objc.SendIfResponds[objc.ID](objc.ID(_PLServiceClass.class), objc.Sel("startServices"))
 }
-func (_PLServiceClass PLServiceClass) InitServices() PLService {
-	rv := objc.SendIfResponds[PLService](objc.ID(_PLServiceClass.class), objc.Sel("initServices"))
-	return rv
+func (_PLServiceClass PLServiceClass) StopServices() {
+	objc.SendIfResponds[objc.ID](objc.ID(_PLServiceClass.class), objc.Sel("stopServices"))
 }

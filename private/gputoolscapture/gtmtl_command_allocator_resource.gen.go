@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,10 +45,10 @@ func (gc GTMTLCommandAllocatorResourceClass) Alloc() GTMTLCommandAllocatorResour
 
 // # Methods
 //
-//   - [GTMTLCommandAllocatorResource.GetObject]
-//   - [GTMTLCommandAllocatorResource.SetGetObject]
 //   - [GTMTLCommandAllocatorResource.InUse]
 //   - [GTMTLCommandAllocatorResource.SetInUse]
+//   - [GTMTLCommandAllocatorResource.GetObject]
+//   - [GTMTLCommandAllocatorResource.SetGetObject]
 type GTMTLCommandAllocatorResource struct {
 	objectivec.Object
 }
@@ -64,19 +65,19 @@ var _ IGTMTLCommandAllocatorResource = GTMTLCommandAllocatorResource{}
 //
 // # Methods
 //
-//   - [IGTMTLCommandAllocatorResource.GetObject]
-//   - [IGTMTLCommandAllocatorResource.SetGetObject]
 //   - [IGTMTLCommandAllocatorResource.InUse]
 //   - [IGTMTLCommandAllocatorResource.SetInUse]
+//   - [IGTMTLCommandAllocatorResource.GetObject]
+//   - [IGTMTLCommandAllocatorResource.SetGetObject]
 type IGTMTLCommandAllocatorResource interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	GetObject() objectivec.IObject
-	SetGetObject(value objectivec.IObject)
 	InUse() bool
 	SetInUse(value bool)
+	GetObject() unsafe.Pointer
+	SetGetObject(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -98,17 +99,17 @@ func NewGTMTLCommandAllocatorResource() GTMTLCommandAllocatorResource {
 	return rv
 }
 
-func (g GTMTLCommandAllocatorResource) GetObject() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("object"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLCommandAllocatorResource) SetGetObject(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObject:"), value)
-}
 func (g GTMTLCommandAllocatorResource) InUse() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("inUse"))
 	return rv
 }
 func (g GTMTLCommandAllocatorResource) SetInUse(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInUse:"), value)
+}
+func (g GTMTLCommandAllocatorResource) GetObject() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("object"))
+	return rv
+}
+func (g GTMTLCommandAllocatorResource) SetGetObject(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObject:"), value)
 }

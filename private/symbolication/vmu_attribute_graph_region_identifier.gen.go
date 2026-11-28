@@ -44,9 +44,9 @@ func (vc VMUAttributeGraphRegionIdentifierClass) Alloc() VMUAttributeGraphRegion
 
 // # Methods
 //
+//   - [VMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 //   - [VMUAttributeGraphRegionIdentifier.RegionIsOldAttributeGraphVMRegionMapping]
 //   - [VMUAttributeGraphRegionIdentifier.InitWithTaskIdentifyOldRegions]
-//   - [VMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 type VMUAttributeGraphRegionIdentifier struct {
 	objectivec.Object
 }
@@ -63,17 +63,17 @@ var _ IVMUAttributeGraphRegionIdentifier = VMUAttributeGraphRegionIdentifier{}
 //
 // # Methods
 //
+//   - [IVMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 //   - [IVMUAttributeGraphRegionIdentifier.RegionIsOldAttributeGraphVMRegionMapping]
 //   - [IVMUAttributeGraphRegionIdentifier.InitWithTaskIdentifyOldRegions]
-//   - [IVMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 type IVMUAttributeGraphRegionIdentifier interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	AttributeGraphVMRegionBaseAddress() uint64
 	RegionIsOldAttributeGraphVMRegionMapping(mapping uint64) bool
 	InitWithTaskIdentifyOldRegions(task objectivec.IObject, regions bool) VMUAttributeGraphRegionIdentifier
-	AttributeGraphVMRegionBaseAddress() uint64
 }
 
 // Init initializes the instance.

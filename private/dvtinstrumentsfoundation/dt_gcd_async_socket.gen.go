@@ -1098,8 +1098,8 @@ func (d DtGCDAsyncSocket) SetAutoDisconnectOnClosedReadStream(value bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAutoDisconnectOnClosedReadStream:"), value)
 }
 func (d DtGCDAsyncSocket) ConnectedAddress() foundation.NSData {
-	rv := objc.SendIfResponds[foundation.NSData](d.ID, objc.Sel("connectedAddress"))
-	return foundation.NSData(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("connectedAddress"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (d DtGCDAsyncSocket) ConnectedHost() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("connectedHost"))
@@ -1144,8 +1144,8 @@ func (d DtGCDAsyncSocket) IsSecure() bool {
 	return rv
 }
 func (d DtGCDAsyncSocket) LocalAddress() foundation.NSData {
-	rv := objc.SendIfResponds[foundation.NSData](d.ID, objc.Sel("localAddress"))
-	return foundation.NSData(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("localAddress"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (d DtGCDAsyncSocket) LocalHost() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("localHost"))

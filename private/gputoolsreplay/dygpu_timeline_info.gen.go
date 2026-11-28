@@ -3,8 +3,8 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,29 +46,28 @@ func (dc DYGPUTimelineInfoClass) Alloc() DYGPUTimelineInfo {
 
 // # Methods
 //
+//   - [DYGPUTimelineInfo.ActiveCoreInfoMasksPerPeriodicSample]
+//   - [DYGPUTimelineInfo.SetActiveCoreInfoMasksPerPeriodicSample]
+//   - [DYGPUTimelineInfo.ActiveShadersPerPeriodicSample]
+//   - [DYGPUTimelineInfo.SetActiveShadersPerPeriodicSample]
+//   - [DYGPUTimelineInfo.DerivedCounterNames]
+//   - [DYGPUTimelineInfo.SetDerivedCounterNames]
+//   - [DYGPUTimelineInfo.DerivedCounters]
+//   - [DYGPUTimelineInfo.SetDerivedCounters]
 //   - [DYGPUTimelineInfo.EncodeWithCoder]
-//   - [DYGPUTimelineInfo.SetVersion]
+//   - [DYGPUTimelineInfo.EncoderTimelineInfos]
+//   - [DYGPUTimelineInfo.SetEncoderTimelineInfos]
 //   - [DYGPUTimelineInfo.EnumerateActiveShadersForAllSamples]
 //   - [DYGPUTimelineInfo.EnumerateActiveShadersForSampleAtIndexWithBlock]
-//   - [DYGPUTimelineInfo.InitWithCoder]
+//   - [DYGPUTimelineInfo.MetalFXTimelineInfo]
+//   - [DYGPUTimelineInfo.SetMetalFXTimelineInfo]
+//   - [DYGPUTimelineInfo.NumActiveShadersPerPeriodicSample]
+//   - [DYGPUTimelineInfo.SetNumActiveShadersPerPeriodicSample]
 //   - [DYGPUTimelineInfo.NumPeriodicSamples]
 //   - [DYGPUTimelineInfo.SetNumPeriodicSamples]
 //   - [DYGPUTimelineInfo.Timestamps]
 //   - [DYGPUTimelineInfo.SetTimestamps]
-//   - [DYGPUTimelineInfo.DerivedCounters]
-//   - [DYGPUTimelineInfo.SetDerivedCounters]
-//   - [DYGPUTimelineInfo.DerivedCounterNames]
-//   - [DYGPUTimelineInfo.SetDerivedCounterNames]
-//   - [DYGPUTimelineInfo.ActiveShadersPerPeriodicSample]
-//   - [DYGPUTimelineInfo.SetActiveShadersPerPeriodicSample]
-//   - [DYGPUTimelineInfo.ActiveCoreInfoMasksPerPeriodicSample]
-//   - [DYGPUTimelineInfo.SetActiveCoreInfoMasksPerPeriodicSample]
-//   - [DYGPUTimelineInfo.NumActiveShadersPerPeriodicSample]
-//   - [DYGPUTimelineInfo.SetNumActiveShadersPerPeriodicSample]
-//   - [DYGPUTimelineInfo.EncoderTimelineInfos]
-//   - [DYGPUTimelineInfo.SetEncoderTimelineInfos]
-//   - [DYGPUTimelineInfo.MetalFXTimelineInfo]
-//   - [DYGPUTimelineInfo.SetMetalFXTimelineInfo]
+//   - [DYGPUTimelineInfo.InitWithCoder]
 type DYGPUTimelineInfo struct {
 	objectivec.Object
 }
@@ -85,57 +84,55 @@ var _ IDYGPUTimelineInfo = DYGPUTimelineInfo{}
 //
 // # Methods
 //
+//   - [IDYGPUTimelineInfo.ActiveCoreInfoMasksPerPeriodicSample]
+//   - [IDYGPUTimelineInfo.SetActiveCoreInfoMasksPerPeriodicSample]
+//   - [IDYGPUTimelineInfo.ActiveShadersPerPeriodicSample]
+//   - [IDYGPUTimelineInfo.SetActiveShadersPerPeriodicSample]
+//   - [IDYGPUTimelineInfo.DerivedCounterNames]
+//   - [IDYGPUTimelineInfo.SetDerivedCounterNames]
+//   - [IDYGPUTimelineInfo.DerivedCounters]
+//   - [IDYGPUTimelineInfo.SetDerivedCounters]
 //   - [IDYGPUTimelineInfo.EncodeWithCoder]
-//   - [IDYGPUTimelineInfo.SetVersion]
+//   - [IDYGPUTimelineInfo.EncoderTimelineInfos]
+//   - [IDYGPUTimelineInfo.SetEncoderTimelineInfos]
 //   - [IDYGPUTimelineInfo.EnumerateActiveShadersForAllSamples]
 //   - [IDYGPUTimelineInfo.EnumerateActiveShadersForSampleAtIndexWithBlock]
-//   - [IDYGPUTimelineInfo.InitWithCoder]
+//   - [IDYGPUTimelineInfo.MetalFXTimelineInfo]
+//   - [IDYGPUTimelineInfo.SetMetalFXTimelineInfo]
+//   - [IDYGPUTimelineInfo.NumActiveShadersPerPeriodicSample]
+//   - [IDYGPUTimelineInfo.SetNumActiveShadersPerPeriodicSample]
 //   - [IDYGPUTimelineInfo.NumPeriodicSamples]
 //   - [IDYGPUTimelineInfo.SetNumPeriodicSamples]
 //   - [IDYGPUTimelineInfo.Timestamps]
 //   - [IDYGPUTimelineInfo.SetTimestamps]
-//   - [IDYGPUTimelineInfo.DerivedCounters]
-//   - [IDYGPUTimelineInfo.SetDerivedCounters]
-//   - [IDYGPUTimelineInfo.DerivedCounterNames]
-//   - [IDYGPUTimelineInfo.SetDerivedCounterNames]
-//   - [IDYGPUTimelineInfo.ActiveShadersPerPeriodicSample]
-//   - [IDYGPUTimelineInfo.SetActiveShadersPerPeriodicSample]
-//   - [IDYGPUTimelineInfo.ActiveCoreInfoMasksPerPeriodicSample]
-//   - [IDYGPUTimelineInfo.SetActiveCoreInfoMasksPerPeriodicSample]
-//   - [IDYGPUTimelineInfo.NumActiveShadersPerPeriodicSample]
-//   - [IDYGPUTimelineInfo.SetNumActiveShadersPerPeriodicSample]
-//   - [IDYGPUTimelineInfo.EncoderTimelineInfos]
-//   - [IDYGPUTimelineInfo.SetEncoderTimelineInfos]
-//   - [IDYGPUTimelineInfo.MetalFXTimelineInfo]
-//   - [IDYGPUTimelineInfo.SetMetalFXTimelineInfo]
+//   - [IDYGPUTimelineInfo.InitWithCoder]
 type IDYGPUTimelineInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	ActiveCoreInfoMasksPerPeriodicSample() foundation.NSData
+	SetActiveCoreInfoMasksPerPeriodicSample(value foundation.NSData)
+	ActiveShadersPerPeriodicSample() foundation.NSData
+	SetActiveShadersPerPeriodicSample(value foundation.NSData)
+	DerivedCounterNames() foundation.INSArray
+	SetDerivedCounterNames(value foundation.INSArray)
+	DerivedCounters() foundation.NSData
+	SetDerivedCounters(value foundation.NSData)
 	EncodeWithCoder(coder foundation.INSCoder)
-	SetVersion(version uint32)
-	EnumerateActiveShadersForAllSamples(samples unsafe.Pointer)
-	EnumerateActiveShadersForSampleAtIndexWithBlock(index uint32, block unsafe.Pointer)
-	InitWithCoder(coder foundation.INSCoder) DYGPUTimelineInfo
+	EncoderTimelineInfos() foundation.NSData
+	SetEncoderTimelineInfos(value foundation.NSData)
+	EnumerateActiveShadersForAllSamples(samples VoidHandler)
+	EnumerateActiveShadersForSampleAtIndexWithBlock(index uint32, block VoidHandler)
+	MetalFXTimelineInfo() foundation.NSData
+	SetMetalFXTimelineInfo(value foundation.NSData)
+	NumActiveShadersPerPeriodicSample() foundation.NSData
+	SetNumActiveShadersPerPeriodicSample(value foundation.NSData)
 	NumPeriodicSamples() uint32
 	SetNumPeriodicSamples(value uint32)
 	Timestamps() foundation.NSData
 	SetTimestamps(value foundation.NSData)
-	DerivedCounters() foundation.NSData
-	SetDerivedCounters(value foundation.NSData)
-	DerivedCounterNames() foundation.INSArray
-	SetDerivedCounterNames(value foundation.INSArray)
-	ActiveShadersPerPeriodicSample() foundation.NSData
-	SetActiveShadersPerPeriodicSample(value foundation.NSData)
-	ActiveCoreInfoMasksPerPeriodicSample() foundation.NSData
-	SetActiveCoreInfoMasksPerPeriodicSample(value foundation.NSData)
-	NumActiveShadersPerPeriodicSample() foundation.NSData
-	SetNumActiveShadersPerPeriodicSample(value foundation.NSData)
-	EncoderTimelineInfos() foundation.NSData
-	SetEncoderTimelineInfos(value foundation.NSData)
-	MetalFXTimelineInfo() foundation.NSData
-	SetMetalFXTimelineInfo(value foundation.NSData)
+	InitWithCoder(coder foundation.INSCoder) DYGPUTimelineInfo
 }
 
 // Init initializes the instance.
@@ -166,14 +163,13 @@ func NewDYGPUTimelineInfoWithCoder(coder objectivec.IObject) DYGPUTimelineInfo {
 func (d DYGPUTimelineInfo) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
-func (d DYGPUTimelineInfo) SetVersion(version uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVersion:"), version)
+func (d DYGPUTimelineInfo) EnumerateActiveShadersForAllSamples(samples VoidHandler) {
+	_block0, _ := NewVoidBlock(samples)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateActiveShadersForAllSamples:"), _block0)
 }
-func (d DYGPUTimelineInfo) EnumerateActiveShadersForAllSamples(samples unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateActiveShadersForAllSamples:"), samples)
-}
-func (d DYGPUTimelineInfo) EnumerateActiveShadersForSampleAtIndexWithBlock(index uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateActiveShadersForSampleAtIndex:withBlock:"), index, block)
+func (d DYGPUTimelineInfo) EnumerateActiveShadersForSampleAtIndexWithBlock(index uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateActiveShadersForSampleAtIndex:withBlock:"), index, _block1)
 }
 func (d DYGPUTimelineInfo) InitWithCoder(coder foundation.INSCoder) DYGPUTimelineInfo {
 	rv := objc.SendIfResponds[DYGPUTimelineInfo](d.ID, objc.Sel("initWithCoder:"), coder)
@@ -185,33 +181,12 @@ func (_DYGPUTimelineInfoClass DYGPUTimelineInfoClass) SupportsSecureCoding() boo
 	return rv
 }
 
-func (d DYGPUTimelineInfo) NumPeriodicSamples() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("numPeriodicSamples"))
-	return rv
-}
-func (d DYGPUTimelineInfo) SetNumPeriodicSamples(value uint32) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNumPeriodicSamples:"), value)
-}
-func (d DYGPUTimelineInfo) Timestamps() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("timestamps"))
+func (d DYGPUTimelineInfo) ActiveCoreInfoMasksPerPeriodicSample() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeCoreInfoMasksPerPeriodicSample"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
-func (d DYGPUTimelineInfo) SetTimestamps(value foundation.NSData) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimestamps:"), value)
-}
-func (d DYGPUTimelineInfo) DerivedCounters() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("derivedCounters"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (d DYGPUTimelineInfo) SetDerivedCounters(value foundation.NSData) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDerivedCounters:"), value)
-}
-func (d DYGPUTimelineInfo) DerivedCounterNames() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("derivedCounterNames"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (d DYGPUTimelineInfo) SetDerivedCounterNames(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDerivedCounterNames:"), value)
+func (d DYGPUTimelineInfo) SetActiveCoreInfoMasksPerPeriodicSample(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setActiveCoreInfoMasksPerPeriodicSample:"), value)
 }
 func (d DYGPUTimelineInfo) ActiveShadersPerPeriodicSample() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeShadersPerPeriodicSample"))
@@ -220,19 +195,19 @@ func (d DYGPUTimelineInfo) ActiveShadersPerPeriodicSample() foundation.NSData {
 func (d DYGPUTimelineInfo) SetActiveShadersPerPeriodicSample(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setActiveShadersPerPeriodicSample:"), value)
 }
-func (d DYGPUTimelineInfo) ActiveCoreInfoMasksPerPeriodicSample() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeCoreInfoMasksPerPeriodicSample"))
+func (d DYGPUTimelineInfo) DerivedCounterNames() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("derivedCounterNames"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (d DYGPUTimelineInfo) SetDerivedCounterNames(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDerivedCounterNames:"), value)
+}
+func (d DYGPUTimelineInfo) DerivedCounters() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("derivedCounters"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
-func (d DYGPUTimelineInfo) SetActiveCoreInfoMasksPerPeriodicSample(value foundation.NSData) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setActiveCoreInfoMasksPerPeriodicSample:"), value)
-}
-func (d DYGPUTimelineInfo) NumActiveShadersPerPeriodicSample() foundation.NSData {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("numActiveShadersPerPeriodicSample"))
-	return foundation.NSDataFromID(objc.ID(rv))
-}
-func (d DYGPUTimelineInfo) SetNumActiveShadersPerPeriodicSample(value foundation.NSData) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNumActiveShadersPerPeriodicSample:"), value)
+func (d DYGPUTimelineInfo) SetDerivedCounters(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDerivedCounters:"), value)
 }
 func (d DYGPUTimelineInfo) EncoderTimelineInfos() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encoderTimelineInfos"))
@@ -247,4 +222,55 @@ func (d DYGPUTimelineInfo) MetalFXTimelineInfo() foundation.NSData {
 }
 func (d DYGPUTimelineInfo) SetMetalFXTimelineInfo(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMetalFXTimelineInfo:"), value)
+}
+func (d DYGPUTimelineInfo) NumActiveShadersPerPeriodicSample() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("numActiveShadersPerPeriodicSample"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (d DYGPUTimelineInfo) SetNumActiveShadersPerPeriodicSample(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNumActiveShadersPerPeriodicSample:"), value)
+}
+func (d DYGPUTimelineInfo) NumPeriodicSamples() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("numPeriodicSamples"))
+	return rv
+}
+func (d DYGPUTimelineInfo) SetNumPeriodicSamples(value uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNumPeriodicSamples:"), value)
+}
+func (d DYGPUTimelineInfo) Timestamps() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("timestamps"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (d DYGPUTimelineInfo) SetTimestamps(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimestamps:"), value)
+}
+
+// EnumerateActiveShadersForAllSamplesSync is a synchronous wrapper around [DYGPUTimelineInfo.EnumerateActiveShadersForAllSamples].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DYGPUTimelineInfo) EnumerateActiveShadersForAllSamplesSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateActiveShadersForAllSamples(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateActiveShadersForSampleAtIndexWithBlockSync is a synchronous wrapper around [DYGPUTimelineInfo.EnumerateActiveShadersForSampleAtIndexWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DYGPUTimelineInfo) EnumerateActiveShadersForSampleAtIndexWithBlockSync(ctx context.Context, index uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateActiveShadersForSampleAtIndexWithBlock(index, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

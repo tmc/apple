@@ -113,11 +113,11 @@ func NewMLModelAssetModelStructureVendorWithResourceFactory(factory objectivec.I
 
 func (m MLModelAssetModelStructureVendor) _modelStructureWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_modelStructureWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_modelStructureWithCompletionHandler:"), _block0)
 }
 func (m MLModelAssetModelStructureVendor) ModelStructureWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelStructureWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelStructureWithCompletionHandler:"), _block0)
 }
 func (m MLModelAssetModelStructureVendor) InitWithResourceFactory(factory objectivec.IObject) MLModelAssetModelStructureVendor {
 	rv := objc.SendIfResponds[MLModelAssetModelStructureVendor](m.ID, objc.Sel("initWithResourceFactory:"), factory)

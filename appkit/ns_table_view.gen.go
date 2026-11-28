@@ -761,7 +761,7 @@ type INSTableView interface {
 	// Returns the rectangle containing the row at the specified index.
 	RectOfRow(row int) corefoundation.CGRect
 	// Returns a range of indexes for the rows that lie wholly or partially within the vertical boundaries of the specified rectangle.
-	RowsInRect(rect corefoundation.CGRect) foundation.Range
+	RowsInRect(rect corefoundation.CGRect) foundation.NSRange
 	// Returns the indexes of the table view’s columns that intersect the specified rectangle.
 	ColumnIndexesInRect(rect corefoundation.CGRect) foundation.NSIndexSet
 	// Returns the index of the column the specified point lies in.
@@ -908,7 +908,7 @@ type INSTableView interface {
 	// Returns a URL representing the document contents for a text attachment.
 	TextViewURLForContentsOfTextAttachmentAtIndex(textView INSTextView, textAttachment INSTextAttachment, charIndex uint) foundation.NSURL
 	// Returns the actual range to select.
-	TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range
+	TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange
 	// Returns the actual character ranges to select.
 	TextViewWillChangeSelectionFromCharacterRangesToCharacterRanges(textView INSTextView, oldSelectedCharRanges []foundation.NSValue, newSelectedCharRanges []foundation.NSValue) []foundation.NSValue
 	// Invoked to allow the delegate to modify the text checking process before it occurs.
@@ -1743,9 +1743,9 @@ func (t NSTableView) RectOfRow(row int) corefoundation.CGRect {
 // and the length is the number of rows that lie in the rectangle.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/rows(in:)
-func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.Range {
+func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rowsInRect:"), rect)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the indexes of the table view’s columns that intersect the
@@ -2652,9 +2652,9 @@ func (t NSTableView) TextViewURLForContentsOfTextAttachmentAtIndex(textView INST
 // only a single selected range is set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)
-func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range {
+func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("textView:willChangeSelectionFromCharacterRange:toCharacterRange:"), textView, oldSelectedCharRange, newSelectedCharRange)
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the actual character ranges to select.

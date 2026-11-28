@@ -137,7 +137,7 @@ func (m MLGKDecisionTree) CanInitWithFlattenedTree() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_initWithFlattenedTree:"))
 }
 func (m MLGKDecisionTree) _loadModelAssetWithModelAtPathWithError(path objectivec.IObject, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_loadModelAssetWithModelAtPath:withError:"), path, error_)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_loadModelAssetWithModelAtPath:withError:"), path, error_)
 }
 
 // LoadModelAssetWithModelAtPathWithError is an exported wrapper for the private method _loadModelAssetWithModelAtPathWithError.

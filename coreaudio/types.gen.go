@@ -118,6 +118,7 @@ type AudioServerPlugInIOCycleInfo struct {
 	MOutputTime               coreaudiotypes.AudioTimeStamp
 	MMainHostTicksPerFrame    float64
 	MDeviceHostTicksPerFrame  float64
+	MMasterHostTicksPerFrame  float64
 }
 
 // AudioStreamRangedDescription - This structure allows a specific sample rate range to be associated with an AudioStreamBasicDescription that specifies its sample rate as kAudioStreamAnyRate.

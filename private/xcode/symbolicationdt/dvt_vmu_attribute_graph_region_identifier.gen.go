@@ -44,9 +44,9 @@ func (dc DvtVMUAttributeGraphRegionIdentifierClass) Alloc() DvtVMUAttributeGraph
 
 // # Methods
 //
+//   - [DvtVMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 //   - [DvtVMUAttributeGraphRegionIdentifier.RegionIsOldAttributeGraphVMRegionMapping]
 //   - [DvtVMUAttributeGraphRegionIdentifier.InitWithTaskIdentifyOldRegions]
-//   - [DvtVMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 type DvtVMUAttributeGraphRegionIdentifier struct {
 	objectivec.Object
 }
@@ -68,17 +68,17 @@ var _ IDvtVMUAttributeGraphRegionIdentifier = DvtVMUAttributeGraphRegionIdentifi
 //
 // # Methods
 //
+//   - [IDvtVMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 //   - [IDvtVMUAttributeGraphRegionIdentifier.RegionIsOldAttributeGraphVMRegionMapping]
 //   - [IDvtVMUAttributeGraphRegionIdentifier.InitWithTaskIdentifyOldRegions]
-//   - [IDvtVMUAttributeGraphRegionIdentifier.AttributeGraphVMRegionBaseAddress]
 type IDvtVMUAttributeGraphRegionIdentifier interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	AttributeGraphVMRegionBaseAddress() uint64
 	RegionIsOldAttributeGraphVMRegionMapping(mapping uint64) bool
 	InitWithTaskIdentifyOldRegions(task objectivec.IObject, regions bool) DvtVMUAttributeGraphRegionIdentifier
-	AttributeGraphVMRegionBaseAddress() uint64
 }
 
 // Init initializes the instance.
@@ -100,7 +100,7 @@ func NewDvtVMUAttributeGraphRegionIdentifier() DvtVMUAttributeGraphRegionIdentif
 	return rv
 }
 
-func NewDVT_VMUAttributeGraphRegionIdentifierWithTaskIdentifyOldRegions(task objectivec.IObject, regions bool) DvtVMUAttributeGraphRegionIdentifier {
+func NewDvtVMUAttributeGraphRegionIdentifierWithTaskIdentifyOldRegions(task objectivec.IObject, regions bool) DvtVMUAttributeGraphRegionIdentifier {
 	instance := getDvtVMUAttributeGraphRegionIdentifierClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:identifyOldRegions:"), task, regions)
 	return DvtVMUAttributeGraphRegionIdentifierFromID(rv)

@@ -44,9 +44,9 @@ func (gc GTReplayResponseStreamClass) Alloc() GTReplayResponseStream {
 
 // # Methods
 //
-//   - [GTReplayResponseStream.InitWithState]
 //   - [GTReplayResponseStream.State]
 //   - [GTReplayResponseStream.SetState]
+//   - [GTReplayResponseStream.InitWithState]
 type GTReplayResponseStream struct {
 	GTReplayResponse
 }
@@ -63,17 +63,17 @@ var _ IGTReplayResponseStream = GTReplayResponseStream{}
 //
 // # Methods
 //
-//   - [IGTReplayResponseStream.InitWithState]
 //   - [IGTReplayResponseStream.State]
 //   - [IGTReplayResponseStream.SetState]
+//   - [IGTReplayResponseStream.InitWithState]
 type IGTReplayResponseStream interface {
 	IGTReplayResponse
 
 	// Topic: Methods
 
-	InitWithState(state uint32) GTReplayResponseStream
 	State() uint32
 	SetState(value uint32)
+	InitWithState(state uint32) GTReplayResponseStream
 }
 
 // Init initializes the instance.

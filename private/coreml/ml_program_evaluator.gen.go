@@ -164,7 +164,7 @@ func (m MLProgramEvaluator) PrepareArgumentsFromFeaturesContextForFunctionName(f
 	return objectivec.Object{ID: rv}
 }
 func (m MLProgramEvaluator) UpdateContextFunctionNameResult(context objectivec.IObject, name objectivec.IObject, result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateContext:functionName:result:"), context, name, result)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateContext:functionName:result:"), context, name, result)
 }
 func (m MLProgramEvaluator) InitWithProgramError(program objectivec.IObject) (MLProgramEvaluator, error) {
 	var errorPtr objc.ID

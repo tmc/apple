@@ -55,8 +55,8 @@ func GTMTLReplayErrorReplyStreamFromID(id objc.ID) GTMTLReplayErrorReplyStream {
 	return GTMTLReplayErrorReplyStream{objectivec.Object{ID: id}}
 }
 
-// NOTE: GTMTLReplayErrorReplyStream struct embeds objectivec.Object (parent type unavailable) but
-// IGTMTLReplayErrorReplyStream embeds the parent interface; skip compile-time assertion.
+// Ensure GTMTLReplayErrorReplyStream implements IGTMTLReplayErrorReplyStream.
+var _ IGTMTLReplayErrorReplyStream = GTMTLReplayErrorReplyStream{}
 
 // An interface definition for the [GTMTLReplayErrorReplyStream] class.
 //
@@ -65,7 +65,7 @@ func GTMTLReplayErrorReplyStreamFromID(id objc.ID) GTMTLReplayErrorReplyStream {
 //   - [IGTMTLReplayErrorReplyStream.NotifyError_ReplyConnection]
 //   - [IGTMTLReplayErrorReplyStream.InitWithObserver]
 type IGTMTLReplayErrorReplyStream interface {
-	IGTXPCDispatcher
+	objectivec.IObject
 
 	// Topic: Methods
 

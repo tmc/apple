@@ -148,7 +148,7 @@ func (p MLParameterDescription) InitWithCoder(coder foundation.INSCoder) MLParam
 	return rv
 }
 func (p MLParameterDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The default value for the parameter.

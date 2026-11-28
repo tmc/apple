@@ -103,7 +103,7 @@ func NewMLReporter() MLReporter {
 }
 
 func (m MLReporter) LogMetric(metric objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("logMetric:"), metric)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("logMetric:"), metric)
 }
 
 func (_MLReporterClass MLReporterClass) Reporter() objectivec.IObject {

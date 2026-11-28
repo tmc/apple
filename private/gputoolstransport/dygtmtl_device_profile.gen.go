@@ -46,20 +46,20 @@ func (dc DYGTMTLDeviceProfileClass) Alloc() DYGTMTLDeviceProfile {
 
 // # Methods
 //
-//   - [DYGTMTLDeviceProfile.EncodeWithCoder]
-//   - [DYGTMTLDeviceProfile.InitWithCoder]
-//   - [DYGTMTLDeviceProfile.StreamRef]
-//   - [DYGTMTLDeviceProfile.SetStreamRef]
-//   - [DYGTMTLDeviceProfile.Name]
-//   - [DYGTMTLDeviceProfile.SetName]
-//   - [DYGTMTLDeviceProfile.SupportedFeatureSets]
-//   - [DYGTMTLDeviceProfile.SetSupportedFeatureSets]
-//   - [DYGTMTLDeviceProfile.SupportedGPUFamilies]
-//   - [DYGTMTLDeviceProfile.SetSupportedGPUFamilies]
 //   - [DYGTMTLDeviceProfile.DefaultSamplePositions]
 //   - [DYGTMTLDeviceProfile.SetDefaultSamplePositions]
 //   - [DYGTMTLDeviceProfile.Device]
 //   - [DYGTMTLDeviceProfile.SetDevice]
+//   - [DYGTMTLDeviceProfile.EncodeWithCoder]
+//   - [DYGTMTLDeviceProfile.Name]
+//   - [DYGTMTLDeviceProfile.SetName]
+//   - [DYGTMTLDeviceProfile.StreamRef]
+//   - [DYGTMTLDeviceProfile.SetStreamRef]
+//   - [DYGTMTLDeviceProfile.SupportedFeatureSets]
+//   - [DYGTMTLDeviceProfile.SetSupportedFeatureSets]
+//   - [DYGTMTLDeviceProfile.SupportedGPUFamilies]
+//   - [DYGTMTLDeviceProfile.SetSupportedGPUFamilies]
+//   - [DYGTMTLDeviceProfile.InitWithCoder]
 //   - [DYGTMTLDeviceProfile.Version]
 //   - [DYGTMTLDeviceProfile.SetVersion]
 type DYGTMTLDeviceProfile struct {
@@ -78,20 +78,20 @@ var _ IDYGTMTLDeviceProfile = DYGTMTLDeviceProfile{}
 //
 // # Methods
 //
-//   - [IDYGTMTLDeviceProfile.EncodeWithCoder]
-//   - [IDYGTMTLDeviceProfile.InitWithCoder]
-//   - [IDYGTMTLDeviceProfile.StreamRef]
-//   - [IDYGTMTLDeviceProfile.SetStreamRef]
-//   - [IDYGTMTLDeviceProfile.Name]
-//   - [IDYGTMTLDeviceProfile.SetName]
-//   - [IDYGTMTLDeviceProfile.SupportedFeatureSets]
-//   - [IDYGTMTLDeviceProfile.SetSupportedFeatureSets]
-//   - [IDYGTMTLDeviceProfile.SupportedGPUFamilies]
-//   - [IDYGTMTLDeviceProfile.SetSupportedGPUFamilies]
 //   - [IDYGTMTLDeviceProfile.DefaultSamplePositions]
 //   - [IDYGTMTLDeviceProfile.SetDefaultSamplePositions]
 //   - [IDYGTMTLDeviceProfile.Device]
 //   - [IDYGTMTLDeviceProfile.SetDevice]
+//   - [IDYGTMTLDeviceProfile.EncodeWithCoder]
+//   - [IDYGTMTLDeviceProfile.Name]
+//   - [IDYGTMTLDeviceProfile.SetName]
+//   - [IDYGTMTLDeviceProfile.StreamRef]
+//   - [IDYGTMTLDeviceProfile.SetStreamRef]
+//   - [IDYGTMTLDeviceProfile.SupportedFeatureSets]
+//   - [IDYGTMTLDeviceProfile.SetSupportedFeatureSets]
+//   - [IDYGTMTLDeviceProfile.SupportedGPUFamilies]
+//   - [IDYGTMTLDeviceProfile.SetSupportedGPUFamilies]
+//   - [IDYGTMTLDeviceProfile.InitWithCoder]
 //   - [IDYGTMTLDeviceProfile.Version]
 //   - [IDYGTMTLDeviceProfile.SetVersion]
 type IDYGTMTLDeviceProfile interface {
@@ -99,20 +99,20 @@ type IDYGTMTLDeviceProfile interface {
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) DYGTMTLDeviceProfile
-	StreamRef() uint64
-	SetStreamRef(value uint64)
-	Name() string
-	SetName(value string)
-	SupportedFeatureSets() foundation.INSArray
-	SetSupportedFeatureSets(value foundation.INSArray)
-	SupportedGPUFamilies() foundation.INSArray
-	SetSupportedGPUFamilies(value foundation.INSArray)
 	DefaultSamplePositions() foundation.INSDictionary
 	SetDefaultSamplePositions(value foundation.INSDictionary)
 	Device() unsafe.Pointer
 	SetDevice(value unsafe.Pointer)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Name() string
+	SetName(value string)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
+	SupportedFeatureSets() foundation.INSArray
+	SetSupportedFeatureSets(value foundation.INSArray)
+	SupportedGPUFamilies() foundation.INSArray
+	SetSupportedGPUFamilies(value foundation.INSArray)
+	InitWithCoder(coder foundation.INSCoder) DYGTMTLDeviceProfile
 	Version() int64
 	SetVersion(value int64)
 }
@@ -155,12 +155,19 @@ func (_DYGTMTLDeviceProfileClass DYGTMTLDeviceProfileClass) SupportsSecureCoding
 	return rv
 }
 
-func (d DYGTMTLDeviceProfile) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("streamRef"))
+func (d DYGTMTLDeviceProfile) DefaultSamplePositions() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("defaultSamplePositions"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (d DYGTMTLDeviceProfile) SetDefaultSamplePositions(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDefaultSamplePositions:"), value)
+}
+func (d DYGTMTLDeviceProfile) Device() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("device"))
 	return rv
 }
-func (d DYGTMTLDeviceProfile) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStreamRef:"), value)
+func (d DYGTMTLDeviceProfile) SetDevice(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDevice:"), value)
 }
 func (d DYGTMTLDeviceProfile) Name() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("name"))
@@ -168,6 +175,13 @@ func (d DYGTMTLDeviceProfile) Name() string {
 }
 func (d DYGTMTLDeviceProfile) SetName(value string) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setName:"), objc.String(value))
+}
+func (d DYGTMTLDeviceProfile) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (d DYGTMTLDeviceProfile) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStreamRef:"), value)
 }
 func (d DYGTMTLDeviceProfile) SupportedFeatureSets() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("supportedFeatureSets"))
@@ -182,20 +196,6 @@ func (d DYGTMTLDeviceProfile) SupportedGPUFamilies() foundation.INSArray {
 }
 func (d DYGTMTLDeviceProfile) SetSupportedGPUFamilies(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSupportedGPUFamilies:"), value)
-}
-func (d DYGTMTLDeviceProfile) DefaultSamplePositions() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("defaultSamplePositions"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (d DYGTMTLDeviceProfile) SetDefaultSamplePositions(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDefaultSamplePositions:"), value)
-}
-func (d DYGTMTLDeviceProfile) Device() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("device"))
-	return rv
-}
-func (d DYGTMTLDeviceProfile) SetDevice(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDevice:"), value)
 }
 func (d DYGTMTLDeviceProfile) Version() int64 {
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("version"))

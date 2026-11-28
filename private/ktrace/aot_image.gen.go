@@ -4,7 +4,6 @@ package ktrace
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,14 +44,14 @@ func (ac AOTImageClass) Alloc() AOTImage {
 
 // # Methods
 //
-//   - [AOTImage.Key]
-//   - [AOTImage.SetKey]
-//   - [AOTImage.X86LoadAddress]
-//   - [AOTImage.SetX86LoadAddress]
 //   - [AOTImage.AotLoadAddress]
 //   - [AOTImage.SetAotLoadAddress]
 //   - [AOTImage.AotSize]
 //   - [AOTImage.SetAotSize]
+//   - [AOTImage.Key]
+//   - [AOTImage.SetKey]
+//   - [AOTImage.X86LoadAddress]
+//   - [AOTImage.SetX86LoadAddress]
 type AOTImage struct {
 	objectivec.Object
 }
@@ -69,27 +68,27 @@ var _ IAOTImage = AOTImage{}
 //
 // # Methods
 //
-//   - [IAOTImage.Key]
-//   - [IAOTImage.SetKey]
-//   - [IAOTImage.X86LoadAddress]
-//   - [IAOTImage.SetX86LoadAddress]
 //   - [IAOTImage.AotLoadAddress]
 //   - [IAOTImage.SetAotLoadAddress]
 //   - [IAOTImage.AotSize]
 //   - [IAOTImage.SetAotSize]
+//   - [IAOTImage.Key]
+//   - [IAOTImage.SetKey]
+//   - [IAOTImage.X86LoadAddress]
+//   - [IAOTImage.SetX86LoadAddress]
 type IAOTImage interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Key() unsafe.Pointer
-	SetKey(value unsafe.Pointer)
-	X86LoadAddress() uint64
-	SetX86LoadAddress(value uint64)
 	AotLoadAddress() uint64
 	SetAotLoadAddress(value uint64)
 	AotSize() uint64
 	SetAotSize(value uint64)
+	Key() Aotkey
+	SetKey(value Aotkey)
+	X86LoadAddress() uint64
+	SetX86LoadAddress(value uint64)
 }
 
 // Init initializes the instance.
@@ -111,20 +110,6 @@ func NewAOTImage() AOTImage {
 	return rv
 }
 
-func (a AOTImage) Key() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("key"))
-	return rv
-}
-func (a AOTImage) SetKey(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setKey:"), value)
-}
-func (a AOTImage) X86LoadAddress() uint64 {
-	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("x86LoadAddress"))
-	return rv
-}
-func (a AOTImage) SetX86LoadAddress(value uint64) {
-	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setX86LoadAddress:"), value)
-}
 func (a AOTImage) AotLoadAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("aotLoadAddress"))
 	return rv
@@ -138,4 +123,18 @@ func (a AOTImage) AotSize() uint64 {
 }
 func (a AOTImage) SetAotSize(value uint64) {
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAotSize:"), value)
+}
+func (a AOTImage) Key() Aotkey {
+	rv := objc.SendIfResponds[Aotkey](a.ID, objc.Sel("key"))
+	return Aotkey(rv)
+}
+func (a AOTImage) SetKey(value Aotkey) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setKey:"), value)
+}
+func (a AOTImage) X86LoadAddress() uint64 {
+	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("x86LoadAddress"))
+	return rv
+}
+func (a AOTImage) SetX86LoadAddress(value uint64) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setX86LoadAddress:"), value)
 }

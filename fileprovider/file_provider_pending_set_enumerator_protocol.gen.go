@@ -23,7 +23,7 @@ type NSFileProviderPendingSetEnumerator interface {
 	// The amount of time, in seconds, between updates to the pending set.
 	//
 	// See: https://developer.apple.com/documentation/FileProvider/NSFileProviderPendingSetEnumerator/refreshInterval
-	RefreshInterval() foundation.TimeInterval
+	RefreshInterval() foundation.NSTimeInterval
 
 	// maximumSizeReached protocol.
 	//
@@ -165,9 +165,9 @@ func (o NSFileProviderPendingSetEnumeratorObject) DomainVersion() INSFileProvide
 // The amount of time, in seconds, between updates to the pending set.
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderPendingSetEnumerator/refreshInterval
-func (o NSFileProviderPendingSetEnumeratorObject) RefreshInterval() foundation.TimeInterval {
+func (o NSFileProviderPendingSetEnumeratorObject) RefreshInterval() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("refreshInterval"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderPendingSetEnumerator/isMaximumSizeReached

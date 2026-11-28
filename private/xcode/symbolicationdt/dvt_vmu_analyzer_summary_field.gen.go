@@ -45,17 +45,17 @@ func (dc DvtVMUAnalyzerSummaryFieldClass) Alloc() DvtVMUAnalyzerSummaryField {
 
 // # Methods
 //
-//   - [DvtVMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
+//   - [DvtVMUAnalyzerSummaryField.FieldType]
+//   - [DvtVMUAnalyzerSummaryField.SetFieldType]
+//   - [DvtVMUAnalyzerSummaryField.FormattedValue]
+//   - [DvtVMUAnalyzerSummaryField.SetFormattedValue]
 //   - [DvtVMUAnalyzerSummaryField.Key]
 //   - [DvtVMUAnalyzerSummaryField.SetKey]
 //   - [DvtVMUAnalyzerSummaryField.NumericalValue]
 //   - [DvtVMUAnalyzerSummaryField.SetNumericalValue]
 //   - [DvtVMUAnalyzerSummaryField.ObjectValue]
 //   - [DvtVMUAnalyzerSummaryField.SetObjectValue]
-//   - [DvtVMUAnalyzerSummaryField.FieldType]
-//   - [DvtVMUAnalyzerSummaryField.SetFieldType]
-//   - [DvtVMUAnalyzerSummaryField.FormattedValue]
-//   - [DvtVMUAnalyzerSummaryField.SetFormattedValue]
+//   - [DvtVMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
 type DvtVMUAnalyzerSummaryField struct {
 	objectivec.Object
 }
@@ -77,33 +77,33 @@ var _ IDvtVMUAnalyzerSummaryField = DvtVMUAnalyzerSummaryField{}
 //
 // # Methods
 //
-//   - [IDvtVMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
+//   - [IDvtVMUAnalyzerSummaryField.FieldType]
+//   - [IDvtVMUAnalyzerSummaryField.SetFieldType]
+//   - [IDvtVMUAnalyzerSummaryField.FormattedValue]
+//   - [IDvtVMUAnalyzerSummaryField.SetFormattedValue]
 //   - [IDvtVMUAnalyzerSummaryField.Key]
 //   - [IDvtVMUAnalyzerSummaryField.SetKey]
 //   - [IDvtVMUAnalyzerSummaryField.NumericalValue]
 //   - [IDvtVMUAnalyzerSummaryField.SetNumericalValue]
 //   - [IDvtVMUAnalyzerSummaryField.ObjectValue]
 //   - [IDvtVMUAnalyzerSummaryField.SetObjectValue]
-//   - [IDvtVMUAnalyzerSummaryField.FieldType]
-//   - [IDvtVMUAnalyzerSummaryField.SetFieldType]
-//   - [IDvtVMUAnalyzerSummaryField.FormattedValue]
-//   - [IDvtVMUAnalyzerSummaryField.SetFormattedValue]
+//   - [IDvtVMUAnalyzerSummaryField.InitWithKeyNumericalValueObjectValueFieldType]
 type IDvtVMUAnalyzerSummaryField interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int) DvtVMUAnalyzerSummaryField
+	FieldType() int32
+	SetFieldType(value int32)
+	FormattedValue() string
+	SetFormattedValue(value string)
 	Key() string
 	SetKey(value string)
 	NumericalValue() uint64
 	SetNumericalValue(value uint64)
 	ObjectValue() objectivec.Object
 	SetObjectValue(value objectivec.Object)
-	FieldType() int
-	SetFieldType(value int)
-	FormattedValue() string
-	SetFormattedValue(value string)
+	InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) DvtVMUAnalyzerSummaryField
 }
 
 // Init initializes the instance.
@@ -125,17 +125,31 @@ func NewDvtVMUAnalyzerSummaryField() DvtVMUAnalyzerSummaryField {
 	return rv
 }
 
-func NewDVT_VMUAnalyzerSummaryFieldWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int) DvtVMUAnalyzerSummaryField {
+func NewDvtVMUAnalyzerSummaryFieldWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) DvtVMUAnalyzerSummaryField {
 	instance := getDvtVMUAnalyzerSummaryFieldClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:"), key, value, value2, type_)
 	return DvtVMUAnalyzerSummaryFieldFromID(rv)
 }
 
-func (d DvtVMUAnalyzerSummaryField) InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int) DvtVMUAnalyzerSummaryField {
+func (d DvtVMUAnalyzerSummaryField) InitWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) DvtVMUAnalyzerSummaryField {
 	rv := objc.SendIfResponds[DvtVMUAnalyzerSummaryField](d.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:"), key, value, value2, type_)
 	return rv
 }
 
+func (d DvtVMUAnalyzerSummaryField) FieldType() int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("fieldType"))
+	return rv
+}
+func (d DvtVMUAnalyzerSummaryField) SetFieldType(value int32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFieldType:"), value)
+}
+func (d DvtVMUAnalyzerSummaryField) FormattedValue() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("formattedValue"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DvtVMUAnalyzerSummaryField) SetFormattedValue(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFormattedValue:"), objc.String(value))
+}
 func (d DvtVMUAnalyzerSummaryField) Key() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("key"))
 	return foundation.NSStringFromID(rv).String()
@@ -156,18 +170,4 @@ func (d DvtVMUAnalyzerSummaryField) ObjectValue() objectivec.Object {
 }
 func (d DvtVMUAnalyzerSummaryField) SetObjectValue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setObjectValue:"), value)
-}
-func (d DvtVMUAnalyzerSummaryField) FieldType() int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("fieldType"))
-	return rv
-}
-func (d DvtVMUAnalyzerSummaryField) SetFieldType(value int) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFieldType:"), value)
-}
-func (d DvtVMUAnalyzerSummaryField) FormattedValue() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("formattedValue"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DvtVMUAnalyzerSummaryField) SetFormattedValue(value string) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFormattedValue:"), objc.String(value))
 }

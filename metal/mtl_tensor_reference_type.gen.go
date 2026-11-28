@@ -175,3 +175,12 @@ func (t MTLTensorReferenceType) AuxiliaryPlanes() []MTLTensorAuxiliaryPlaneType 
 		return MTLTensorAuxiliaryPlaneTypeFromID(id)
 	})
 }
+
+// AuxiliaryPlanesChecked calls AuxiliaryPlanes if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorReferenceType) AuxiliaryPlanesChecked() ([]MTLTensorAuxiliaryPlaneType, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("auxiliaryPlanes")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "auxiliaryPlanes"}
+	}
+	return t.AuxiliaryPlanes(), nil
+}

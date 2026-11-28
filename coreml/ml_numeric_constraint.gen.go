@@ -137,7 +137,7 @@ func (n MLNumericConstraint) InitWithCoder(coder foundation.INSCoder) MLNumericC
 	return rv
 }
 func (n MLNumericConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The smallest numerical value allowed by this constraint.

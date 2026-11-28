@@ -45,18 +45,18 @@ func (sc SignpostAggregationValueSegmentParserClass) Alloc() SignpostAggregation
 
 // # Methods
 //
-//   - [SignpostAggregationValueSegmentParser.ProcessSegmentPlaceholderType]
 //   - [SignpostAggregationValueSegmentParser._clearFields]
 //   - [SignpostAggregationValueSegmentParser.Group]
 //   - [SignpostAggregationValueSegmentParser.SetGroup]
+//   - [SignpostAggregationValueSegmentParser.ProcessSegmentPlaceholderType]
+//   - [SignpostAggregationValueSegmentParser.TelemetryEnabled]
+//   - [SignpostAggregationValueSegmentParser.SetTelemetryEnabled]
 //   - [SignpostAggregationValueSegmentParser.Type]
 //   - [SignpostAggregationValueSegmentParser.SetType]
 //   - [SignpostAggregationValueSegmentParser.Unit]
 //   - [SignpostAggregationValueSegmentParser.SetUnit]
 //   - [SignpostAggregationValueSegmentParser.Value]
 //   - [SignpostAggregationValueSegmentParser.SetValue]
-//   - [SignpostAggregationValueSegmentParser.TelemetryEnabled]
-//   - [SignpostAggregationValueSegmentParser.SetTelemetryEnabled]
 type SignpostAggregationValueSegmentParser struct {
 	objectivec.Object
 }
@@ -73,35 +73,35 @@ var _ ISignpostAggregationValueSegmentParser = SignpostAggregationValueSegmentPa
 //
 // # Methods
 //
-//   - [ISignpostAggregationValueSegmentParser.ProcessSegmentPlaceholderType]
 //   - [ISignpostAggregationValueSegmentParser._clearFields]
 //   - [ISignpostAggregationValueSegmentParser.Group]
 //   - [ISignpostAggregationValueSegmentParser.SetGroup]
+//   - [ISignpostAggregationValueSegmentParser.ProcessSegmentPlaceholderType]
+//   - [ISignpostAggregationValueSegmentParser.TelemetryEnabled]
+//   - [ISignpostAggregationValueSegmentParser.SetTelemetryEnabled]
 //   - [ISignpostAggregationValueSegmentParser.Type]
 //   - [ISignpostAggregationValueSegmentParser.SetType]
 //   - [ISignpostAggregationValueSegmentParser.Unit]
 //   - [ISignpostAggregationValueSegmentParser.SetUnit]
 //   - [ISignpostAggregationValueSegmentParser.Value]
 //   - [ISignpostAggregationValueSegmentParser.SetValue]
-//   - [ISignpostAggregationValueSegmentParser.TelemetryEnabled]
-//   - [ISignpostAggregationValueSegmentParser.SetTelemetryEnabled]
 type ISignpostAggregationValueSegmentParser interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ProcessSegmentPlaceholderType(segment objectivec.IObject, type_ byte) objectivec.IObject
 	_clearFields()
 	Group() string
 	SetGroup(value string)
+	ProcessSegmentPlaceholderType(segment objectivec.IObject, type_ byte) objectivec.IObject
+	TelemetryEnabled() bool
+	SetTelemetryEnabled(value bool)
 	Type() string
 	SetType(value string)
 	Unit() string
 	SetUnit(value string)
 	Value() foundation.NSNumber
 	SetValue(value foundation.NSNumber)
-	TelemetryEnabled() bool
-	SetTelemetryEnabled(value bool)
 }
 
 // Init initializes the instance.
@@ -123,10 +123,6 @@ func NewSignpostAggregationValueSegmentParser() SignpostAggregationValueSegmentP
 	return rv
 }
 
-func (s SignpostAggregationValueSegmentParser) ProcessSegmentPlaceholderType(segment objectivec.IObject, type_ byte) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processSegment:placeholderType:"), segment, type_)
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostAggregationValueSegmentParser) _clearFields() {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_clearFields"))
 }
@@ -145,6 +141,10 @@ func (s SignpostAggregationValueSegmentParser) ClearFields() error {
 func (s SignpostAggregationValueSegmentParser) CanClearFields() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_clearFields"))
 }
+func (s SignpostAggregationValueSegmentParser) ProcessSegmentPlaceholderType(segment objectivec.IObject, type_ byte) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processSegment:placeholderType:"), segment, type_)
+	return objectivec.Object{ID: rv}
+}
 
 func (s SignpostAggregationValueSegmentParser) Group() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("group"))
@@ -152,6 +152,13 @@ func (s SignpostAggregationValueSegmentParser) Group() string {
 }
 func (s SignpostAggregationValueSegmentParser) SetGroup(value string) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGroup:"), objc.String(value))
+}
+func (s SignpostAggregationValueSegmentParser) TelemetryEnabled() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("telemetryEnabled"))
+	return rv
+}
+func (s SignpostAggregationValueSegmentParser) SetTelemetryEnabled(value bool) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTelemetryEnabled:"), value)
 }
 func (s SignpostAggregationValueSegmentParser) Type() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("type"))
@@ -173,11 +180,4 @@ func (s SignpostAggregationValueSegmentParser) Value() foundation.NSNumber {
 }
 func (s SignpostAggregationValueSegmentParser) SetValue(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setValue:"), value)
-}
-func (s SignpostAggregationValueSegmentParser) TelemetryEnabled() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("telemetryEnabled"))
-	return rv
-}
-func (s SignpostAggregationValueSegmentParser) SetTelemetryEnabled(value bool) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTelemetryEnabled:"), value)
 }

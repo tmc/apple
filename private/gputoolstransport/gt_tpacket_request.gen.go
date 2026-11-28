@@ -46,15 +46,15 @@ func (gc GTTpacketRequestClass) Alloc() GTTpacketRequest {
 // # Methods
 //
 //   - [GTTpacketRequest.EncodeWithCoder]
-//   - [GTTpacketRequest.InitWithCoder]
-//   - [GTTpacketRequest.Selector]
-//   - [GTTpacketRequest.SetSelector]
 //   - [GTTpacketRequest.Label]
 //   - [GTTpacketRequest.SetLabel]
 //   - [GTTpacketRequest.RequestID]
 //   - [GTTpacketRequest.SetRequestID]
 //   - [GTTpacketRequest.Requests]
 //   - [GTTpacketRequest.SetRequests]
+//   - [GTTpacketRequest.Selector]
+//   - [GTTpacketRequest.SetSelector]
+//   - [GTTpacketRequest.InitWithCoder]
 type GTTpacketRequest struct {
 	objectivec.Object
 }
@@ -72,30 +72,30 @@ var _ IGTTpacketRequest = GTTpacketRequest{}
 // # Methods
 //
 //   - [IGTTpacketRequest.EncodeWithCoder]
-//   - [IGTTpacketRequest.InitWithCoder]
-//   - [IGTTpacketRequest.Selector]
-//   - [IGTTpacketRequest.SetSelector]
 //   - [IGTTpacketRequest.Label]
 //   - [IGTTpacketRequest.SetLabel]
 //   - [IGTTpacketRequest.RequestID]
 //   - [IGTTpacketRequest.SetRequestID]
 //   - [IGTTpacketRequest.Requests]
 //   - [IGTTpacketRequest.SetRequests]
+//   - [IGTTpacketRequest.Selector]
+//   - [IGTTpacketRequest.SetSelector]
+//   - [IGTTpacketRequest.InitWithCoder]
 type IGTTpacketRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTpacketRequest
-	Selector() string
-	SetSelector(value string)
 	Label() string
 	SetLabel(value string)
 	RequestID() uint64
 	SetRequestID(value uint64)
 	Requests() foundation.INSArray
 	SetRequests(value foundation.INSArray)
+	Selector() string
+	SetSelector(value string)
+	InitWithCoder(coder foundation.INSCoder) GTTpacketRequest
 }
 
 // Init initializes the instance.
@@ -136,13 +136,6 @@ func (_GTTpacketRequestClass GTTpacketRequestClass) SupportsSecureCoding() bool 
 	return rv
 }
 
-func (g GTTpacketRequest) Selector() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("selector"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTTpacketRequest) SetSelector(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSelector:"), objc.String(value))
-}
 func (g GTTpacketRequest) Label() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("label"))
 	return foundation.NSStringFromID(rv).String()
@@ -163,4 +156,11 @@ func (g GTTpacketRequest) Requests() foundation.INSArray {
 }
 func (g GTTpacketRequest) SetRequests(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequests:"), value)
+}
+func (g GTTpacketRequest) Selector() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("selector"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTTpacketRequest) SetSelector(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSelector:"), objc.String(value))
 }

@@ -106,7 +106,7 @@ func NewMLPredictionSyncPointWithSharedEventValue(event objectivec.IObject, valu
 }
 
 func (m MLPredictionSyncPoint) Notify() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("notify"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("notify"))
 }
 func (m MLPredictionSyncPoint) InitWithSharedEventValue(event objectivec.IObject, value uint64) MLPredictionSyncPoint {
 	rv := objc.SendIfResponds[MLPredictionSyncPoint](m.ID, objc.Sel("initWithSharedEvent:value:"), event, value)

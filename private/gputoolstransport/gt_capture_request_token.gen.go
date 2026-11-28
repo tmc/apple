@@ -44,10 +44,10 @@ func (gc GTCaptureRequestTokenClass) Alloc() GTCaptureRequestToken {
 
 // # Methods
 //
-//   - [GTCaptureRequestToken.WaitUntilCompleted]
 //   - [GTCaptureRequestToken.Completed]
-//   - [GTCaptureRequestToken.InitWithCaptureServiceAndTokenId]
 //   - [GTCaptureRequestToken.TokenId]
+//   - [GTCaptureRequestToken.WaitUntilCompleted]
+//   - [GTCaptureRequestToken.InitWithCaptureServiceAndTokenId]
 type GTCaptureRequestToken struct {
 	objectivec.Object
 }
@@ -64,19 +64,19 @@ var _ IGTCaptureRequestToken = GTCaptureRequestToken{}
 //
 // # Methods
 //
-//   - [IGTCaptureRequestToken.WaitUntilCompleted]
 //   - [IGTCaptureRequestToken.Completed]
-//   - [IGTCaptureRequestToken.InitWithCaptureServiceAndTokenId]
 //   - [IGTCaptureRequestToken.TokenId]
+//   - [IGTCaptureRequestToken.WaitUntilCompleted]
+//   - [IGTCaptureRequestToken.InitWithCaptureServiceAndTokenId]
 type IGTCaptureRequestToken interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	WaitUntilCompleted()
 	Completed()
-	InitWithCaptureServiceAndTokenId(service objectivec.IObject, id uint64) GTCaptureRequestToken
 	TokenId() uint64
+	WaitUntilCompleted()
+	InitWithCaptureServiceAndTokenId(service objectivec.IObject, id uint64) GTCaptureRequestToken
 }
 
 // Init initializes the instance.
@@ -104,11 +104,11 @@ func NewGTCaptureRequestTokenWithCaptureServiceAndTokenId(service objectivec.IOb
 	return GTCaptureRequestTokenFromID(rv)
 }
 
-func (g GTCaptureRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
-}
 func (g GTCaptureRequestToken) Completed() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+}
+func (g GTCaptureRequestToken) WaitUntilCompleted() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTCaptureRequestToken) InitWithCaptureServiceAndTokenId(service objectivec.IObject, id uint64) GTCaptureRequestToken {
 	rv := objc.SendIfResponds[GTCaptureRequestToken](g.ID, objc.Sel("initWithCaptureService:andTokenId:"), service, id)

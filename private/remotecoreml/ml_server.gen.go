@@ -142,45 +142,45 @@ func NewMLServerWithOptions(options objectivec.IObject) MLServer {
 }
 
 func (m MLServer) DoReceiveContextIsCompleteError(receive objectivec.IObject, context objectivec.IObject, complete bool, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("doReceive:context:isComplete:error:"), receive, context, complete, error_)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("doReceive:context:isComplete:error:"), receive, context, complete, error_)
 }
 func (m MLServer) SetLoadCommand(command VoidHandler) {
 	_block0, _ := NewVoidBlock(command)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setLoadCommand:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLoadCommand:"), _block0)
 }
 func (m MLServer) SetLoadFunction(function VoidHandler) {
 	_block0, _ := NewVoidBlock(function)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setLoadFunction:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLoadFunction:"), _block0)
 }
 func (m MLServer) SetPredictCommand(command VoidHandler) {
 	_block0, _ := NewVoidBlock(command)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setPredictCommand:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPredictCommand:"), _block0)
 }
 func (m MLServer) SetPredictFunction(function VoidHandler) {
 	_block0, _ := NewVoidBlock(function)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setPredictFunction:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPredictFunction:"), _block0)
 }
 func (m MLServer) SetTextCommand(command VoidHandler) {
 	_block0, _ := NewVoidBlock(command)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setTextCommand:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTextCommand:"), _block0)
 }
 func (m MLServer) SetTextFunction(function VoidHandler) {
 	_block0, _ := NewVoidBlock(function)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setTextFunction:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTextFunction:"), _block0)
 }
 func (m MLServer) SetUnLoadCommand(command VoidHandler) {
 	_block0, _ := NewVoidBlock(command)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUnLoadCommand:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUnLoadCommand:"), _block0)
 }
 func (m MLServer) SetUnLoadFunction(function VoidHandler) {
 	_block0, _ := NewVoidBlock(function)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUnLoadFunction:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUnLoadFunction:"), _block0)
 }
 func (m MLServer) Start() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("start"))
 }
 func (m MLServer) Stop() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("stop"))
 }
 func (m MLServer) InitWithOptions(options objectivec.IObject) MLServer {
 	rv := objc.SendIfResponds[MLServer](m.ID, objc.Sel("initWithOptions:"), options)

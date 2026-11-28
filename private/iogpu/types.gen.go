@@ -141,10 +141,10 @@ type IOGPUMetalCommandBufferStorage struct {
 	Field17 objectivec.Object
 	Field18 uint64
 	Field19 uint64
-	Field20 objc.ID
+	Field20 objectivec.Id
 	Field21 IOGPUMetalCommandBufferResourceInfoRef
 	Field22 uint64
-	Field23 objc.ID
+	Field23 objectivec.Id
 	Field24 uint32
 	Field25 uint64
 	Field26 IOGPUSegmentListShmemHeaderRef
@@ -246,7 +246,7 @@ type IOGPUMetalResourcePrivate struct {
 // IOGPUMetalResourceQueue
 type IOGPUMetalResourceQueue struct {
 	Tqh_first IOGPUMetalPooledResource
-	Tqh_last  objc.ID
+	Tqh_last  objectivec.Id
 }
 
 // IOGPUMetalSuballocator
@@ -539,7 +539,7 @@ type S_shmemlog_ = SShmemlog
 // ShmemPoolQueue
 type ShmemPoolQueue struct {
 	Tqh_first IOGPUMetalDeviceShmem
-	Tqh_last  objc.ID
+	Tqh_last  objectivec.Id
 }
 
 // ShmemlogList

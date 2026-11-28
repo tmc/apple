@@ -119,6 +119,22 @@ func NewTensorBufferAttachments() MTLTensorBufferAttachments {
 	return NewMTLTensorBufferAttachments()
 }
 
+// NewMTLTensorBufferAttachmentsChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMTLTensorBufferAttachmentsChecked() (MTLTensorBufferAttachments, error) {
+	if getMTLTensorBufferAttachmentsClass().class == 0 {
+		return MTLTensorBufferAttachments{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMTLTensorBufferAttachmentsClass().class), objc.Sel("new")) {
+		return MTLTensorBufferAttachments{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMTLTensorBufferAttachmentsClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return MTLTensorBufferAttachments{}, objc.ErrInitFailed
+	}
+	return MTLTensorBufferAttachmentsFromID(rv), nil
+}
+
 // Returns the buffer backing the given plane, or `nil` if none has been set.
 //
 // plane: The plane type to look up.
@@ -131,6 +147,16 @@ func NewTensorBufferAttachments() MTLTensorBufferAttachments {
 func (t MTLTensorBufferAttachments) BufferForPlane(plane MTLTensorPlaneType) MTLBuffer {
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("bufferForPlane:"), plane)
 	return MTLBufferObjectFromID(rv)
+}
+
+// BufferForPlaneChecked calls BufferForPlane if the receiver responds to bufferForPlane:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorBufferAttachments) BufferForPlaneChecked(plane MTLTensorPlaneType) (MTLBuffer, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("bufferForPlane:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "bufferForPlane:"}
+		return nil, err
+	}
+	return t.BufferForPlane(plane), nil
 }
 
 // Returns the byte offset into the buffer for the given plane.
@@ -147,11 +173,32 @@ func (t MTLTensorBufferAttachments) OffsetForPlane(plane MTLTensorPlaneType) uin
 	return rv
 }
 
+// OffsetForPlaneChecked calls OffsetForPlane if the receiver responds to offsetForPlane:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorBufferAttachments) OffsetForPlaneChecked(plane MTLTensorPlaneType) (uint, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("offsetForPlane:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "offsetForPlane:"}
+		return 0, err
+	}
+	return t.OffsetForPlane(plane), nil
+}
+
 // Empties the container of all its elements.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorBufferAttachments/reset()
 func (t MTLTensorBufferAttachments) Reset() {
 	objc.Send[objc.ID](t.ID, objc.Sel("reset"))
+}
+
+// ResetChecked calls Reset if the receiver responds to reset.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorBufferAttachments) ResetChecked() error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("reset")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "reset"}
+		return err
+	}
+	t.Reset()
+	return nil
 }
 
 // Sets the buffer and byte offset to use as backing storage for the given
@@ -166,21 +213,24 @@ func (t MTLTensorBufferAttachments) Reset() {
 // # Discussion
 //
 // The offset needs to be aligned to 128 bytes if the plane uses
-// [MTLTensorDataType.int2], [MTLTensorDataType.uint2],
-// [MTLTensorDataTypeInt4], [MTLTensorDataTypeUInt4],
-// [MTLTensorDataType.metalFloat4e2m1], [MTLTensorDataType.metalFloat8e4m3],
-// [MTLTensorDataType.metalFloat8e5m2], or
-// [MTLTensorDataType.metalFloat8ue8m0], otherwise it needs to be aligned to
+// [MTLTensorDataTypeInt2], [MTLTensorDataTypeUInt2], [MTLTensorDataTypeInt4],
+// [MTLTensorDataTypeUInt4], [MTLTensorDataTypeMetalFloat4E2M1],
+// [MTLTensorDataTypeMetalFloat8E4M3], [MTLTensorDataTypeMetalFloat8E5M2], or
+// [MTLTensorDataTypeMetalFloat8UE8M0], otherwise it needs to be aligned to
 // the size of the plane’s data type in bytes.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorBufferAttachments/setBuffer(_:offset:for:)
-//
-// [MTLTensorDataType.int2]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/int2
-// [MTLTensorDataType.metalFloat4e2m1]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/metalFloat4e2m1
-// [MTLTensorDataType.metalFloat8e4m3]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/metalFloat8e4m3
-// [MTLTensorDataType.metalFloat8e5m2]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/metalFloat8e5m2
-// [MTLTensorDataType.metalFloat8ue8m0]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/metalFloat8ue8m0
-// [MTLTensorDataType.uint2]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/uint2
 func (t MTLTensorBufferAttachments) SetBufferOffsetForPlane(buffer MTLBuffer, offset uint, plane MTLTensorPlaneType) {
 	objc.Send[objc.ID](t.ID, objc.Sel("setBuffer:offset:forPlane:"), buffer, offset, plane)
+}
+
+// SetBufferOffsetForPlaneChecked calls SetBufferOffsetForPlane if the receiver responds to setBuffer:offset:forPlane:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorBufferAttachments) SetBufferOffsetForPlaneChecked(buffer MTLBuffer, offset uint, plane MTLTensorPlaneType) error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("setBuffer:offset:forPlane:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "setBuffer:offset:forPlane:"}
+		return err
+	}
+	t.SetBufferOffsetForPlane(buffer, offset, plane)
+	return nil
 }

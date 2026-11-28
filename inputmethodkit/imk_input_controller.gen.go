@@ -189,9 +189,9 @@ type IIMKInputController interface {
 	// Returns a dictionary of text attributes.
 	CompositionAttributesAtRange(range_ foundation.NSRange) foundation.INSDictionary
 	// Returns where the range of the selection that should be placed inside marked text.
-	SelectionRange() foundation.Range
+	SelectionRange() foundation.NSRange
 	// Returns the range in the client document that the text should replace.
-	ReplacementRange() foundation.Range
+	ReplacementRange() foundation.NSRange
 	// Returns a dictionary of text attributes that can mark a range of an attributed string to send to a client.
 	MarkForStyleAtRange(style int, range_ foundation.NSRange) foundation.INSDictionary
 
@@ -369,9 +369,9 @@ func (i IMKInputController) CompositionAttributesAtRange(range_ foundation.NSRan
 // method if your input method provides font or glyph information.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/selectionRange()
-func (i IMKInputController) SelectionRange() foundation.Range {
+func (i IMKInputController) SelectionRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](i.ID, objc.Sel("selectionRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns the range in the client document that the text should replace.
@@ -396,9 +396,9 @@ func (i IMKInputController) SelectionRange() foundation.Range {
 // text that was a synonym of the word.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/replacementRange()
-func (i IMKInputController) ReplacementRange() foundation.Range {
+func (i IMKInputController) ReplacementRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](i.ID, objc.Sel("replacementRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Returns a dictionary of text attributes that can mark a range of an

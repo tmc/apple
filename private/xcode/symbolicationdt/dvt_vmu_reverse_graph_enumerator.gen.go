@@ -83,7 +83,7 @@ func NewDvtVMUReverseGraphEnumerator() DvtVMUReverseGraphEnumerator {
 	return rv
 }
 
-func NewDVT_VMUReverseGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUReverseGraphEnumerator {
+func NewDvtVMUReverseGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUReverseGraphEnumerator {
 	instance := getDvtVMUReverseGraphEnumeratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUReverseGraphEnumeratorFromID(rv)

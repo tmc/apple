@@ -3,6 +3,7 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,23 +47,23 @@ func (gc GTLocalXPCConnectionClass) Alloc() GTLocalXPCConnection {
 
 // # Methods
 //
-//   - [GTLocalXPCConnection.Cancel]
-//   - [GTLocalXPCConnection.SendMessageWithReplySync]
-//   - [GTLocalXPCConnection.IsTrusted]
-//   - [GTLocalXPCConnection.SendMessage]
-//   - [GTLocalXPCConnection.SendMessageReplyHandler]
 //   - [GTLocalXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
-//   - [GTLocalXPCConnection.DispatchMessageReplyConnection]
-//   - [GTLocalXPCConnection.RegisterDispatcherForPort]
-//   - [GTLocalXPCConnection.SendMessageWithReplySyncError]
-//   - [GTLocalXPCConnection.DeregisterDispatcher]
-//   - [GTLocalXPCConnection.RegisterDispatcher]
-//   - [GTLocalXPCConnection.SendMessageAndWaitForDelivery]
-//   - [GTLocalXPCConnection.InitWithTransactionScopedXPCConnectionMessageQueue]
-//   - [GTLocalXPCConnection.InitWithXPCConnectionMessageQueue]
+//   - [GTLocalXPCConnection.Cancel]
 //   - [GTLocalXPCConnection.Connection]
+//   - [GTLocalXPCConnection.DeregisterDispatcher]
+//   - [GTLocalXPCConnection.DispatchMessageReplyConnection]
 //   - [GTLocalXPCConnection.Error]
 //   - [GTLocalXPCConnection.SetError]
+//   - [GTLocalXPCConnection.IsTrusted]
+//   - [GTLocalXPCConnection.RegisterDispatcher]
+//   - [GTLocalXPCConnection.RegisterDispatcherForPort]
+//   - [GTLocalXPCConnection.SendMessage]
+//   - [GTLocalXPCConnection.SendMessageReplyHandler]
+//   - [GTLocalXPCConnection.SendMessageAndWaitForDelivery]
+//   - [GTLocalXPCConnection.SendMessageWithReplySync]
+//   - [GTLocalXPCConnection.SendMessageWithReplySyncError]
+//   - [GTLocalXPCConnection.InitWithTransactionScopedXPCConnectionMessageQueue]
+//   - [GTLocalXPCConnection.InitWithXPCConnectionMessageQueue]
 type GTLocalXPCConnection struct {
 	objectivec.Object
 }
@@ -79,45 +80,45 @@ var _ IGTLocalXPCConnection = GTLocalXPCConnection{}
 //
 // # Methods
 //
-//   - [IGTLocalXPCConnection.Cancel]
-//   - [IGTLocalXPCConnection.SendMessageWithReplySync]
-//   - [IGTLocalXPCConnection.IsTrusted]
-//   - [IGTLocalXPCConnection.SendMessage]
-//   - [IGTLocalXPCConnection.SendMessageReplyHandler]
 //   - [IGTLocalXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
-//   - [IGTLocalXPCConnection.DispatchMessageReplyConnection]
-//   - [IGTLocalXPCConnection.RegisterDispatcherForPort]
-//   - [IGTLocalXPCConnection.SendMessageWithReplySyncError]
-//   - [IGTLocalXPCConnection.DeregisterDispatcher]
-//   - [IGTLocalXPCConnection.RegisterDispatcher]
-//   - [IGTLocalXPCConnection.SendMessageAndWaitForDelivery]
-//   - [IGTLocalXPCConnection.InitWithTransactionScopedXPCConnectionMessageQueue]
-//   - [IGTLocalXPCConnection.InitWithXPCConnectionMessageQueue]
+//   - [IGTLocalXPCConnection.Cancel]
 //   - [IGTLocalXPCConnection.Connection]
+//   - [IGTLocalXPCConnection.DeregisterDispatcher]
+//   - [IGTLocalXPCConnection.DispatchMessageReplyConnection]
 //   - [IGTLocalXPCConnection.Error]
 //   - [IGTLocalXPCConnection.SetError]
+//   - [IGTLocalXPCConnection.IsTrusted]
+//   - [IGTLocalXPCConnection.RegisterDispatcher]
+//   - [IGTLocalXPCConnection.RegisterDispatcherForPort]
+//   - [IGTLocalXPCConnection.SendMessage]
+//   - [IGTLocalXPCConnection.SendMessageReplyHandler]
+//   - [IGTLocalXPCConnection.SendMessageAndWaitForDelivery]
+//   - [IGTLocalXPCConnection.SendMessageWithReplySync]
+//   - [IGTLocalXPCConnection.SendMessageWithReplySyncError]
+//   - [IGTLocalXPCConnection.InitWithTransactionScopedXPCConnectionMessageQueue]
+//   - [IGTLocalXPCConnection.InitWithXPCConnectionMessageQueue]
 type IGTLocalXPCConnection interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler)
 	Cancel()
-	SendMessageWithReplySync(sync objectivec.IObject) objectivec.IObject
-	IsTrusted() bool
-	SendMessage(message objectivec.IObject)
-	SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer)
-	ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer)
-	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
-	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
-	SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error)
-	DeregisterDispatcher(dispatcher uint64)
-	RegisterDispatcher(dispatcher objectivec.IObject) uint64
-	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
-	InitWithTransactionScopedXPCConnectionMessageQueue(xpcconnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection
-	InitWithXPCConnectionMessageQueue(xpcconnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection
 	Connection() objectivec.Object
+	DeregisterDispatcher(dispatcher uint64)
+	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
 	Error() objectivec.Object
 	SetError(value objectivec.Object)
+	IsTrusted() bool
+	RegisterDispatcher(dispatcher objectivec.IObject) uint64
+	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
+	SendMessage(message objectivec.IObject)
+	SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler)
+	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
+	SendMessageWithReplySync(sync objectivec.IObject) objectivec.IObject
+	SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error)
+	InitWithTransactionScopedXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection
+	InitWithXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection
 }
 
 // Init initializes the instance.
@@ -139,47 +140,60 @@ func NewGTLocalXPCConnection() GTLocalXPCConnection {
 	return rv
 }
 
-func NewGTLocalXPCConnectionWithTransactionScopedXPCConnectionMessageQueue(xpcconnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
+func NewGTLocalXPCConnectionWithTransactionScopedXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
 	instance := getGTLocalXPCConnectionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTransactionScopedXPCConnection:messageQueue:"), xpcconnection, queue)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTransactionScopedXPCConnection:messageQueue:"), xPCConnection, queue)
 	return GTLocalXPCConnectionFromID(rv)
 }
 
-func NewGTLocalXPCConnectionWithXPCConnectionMessageQueue(xpcconnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
+func NewGTLocalXPCConnectionWithXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
 	instance := getGTLocalXPCConnectionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCConnection:messageQueue:"), xpcconnection, queue)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCConnection:messageQueue:"), xPCConnection, queue)
 	return GTLocalXPCConnectionFromID(rv)
 }
 
+func (g GTLocalXPCConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	_block1, _ := NewVoidBlock(handler2)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
+}
 func (g GTLocalXPCConnection) Cancel() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
 }
-func (g GTLocalXPCConnection) SendMessageWithReplySync(sync objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:"), sync)
-	return objectivec.Object{ID: rv}
+func (g GTLocalXPCConnection) DeregisterDispatcher(dispatcher uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
+}
+func (g GTLocalXPCConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTLocalXPCConnection) IsTrusted() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
 	return rv
 }
-func (g GTLocalXPCConnection) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
-}
-func (g GTLocalXPCConnection) SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, handler)
-}
-func (g GTLocalXPCConnection) ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), handler, handler2)
-}
-func (g GTLocalXPCConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+func (g GTLocalXPCConnection) RegisterDispatcher(dispatcher objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerDispatcher:"), dispatcher)
+	return rv
 }
 func (g GTLocalXPCConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
 }
+func (g GTLocalXPCConnection) SendMessage(message objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
+}
+func (g GTLocalXPCConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
+	_block1, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
+}
+func (g GTLocalXPCConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
+}
+func (g GTLocalXPCConnection) SendMessageWithReplySync(sync objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:"), sync)
+	return objectivec.Object{ID: rv}
+}
 func (g GTLocalXPCConnection) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -187,22 +201,12 @@ func (g GTLocalXPCConnection) SendMessageWithReplySyncError(sync objectivec.IObj
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (g GTLocalXPCConnection) DeregisterDispatcher(dispatcher uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
-}
-func (g GTLocalXPCConnection) RegisterDispatcher(dispatcher objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerDispatcher:"), dispatcher)
+func (g GTLocalXPCConnection) InitWithTransactionScopedXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
+	rv := objc.SendIfResponds[GTLocalXPCConnection](g.ID, objc.Sel("initWithTransactionScopedXPCConnection:messageQueue:"), xPCConnection, queue)
 	return rv
 }
-func (g GTLocalXPCConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
-}
-func (g GTLocalXPCConnection) InitWithTransactionScopedXPCConnectionMessageQueue(xpcconnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
-	rv := objc.SendIfResponds[GTLocalXPCConnection](g.ID, objc.Sel("initWithTransactionScopedXPCConnection:messageQueue:"), xpcconnection, queue)
-	return rv
-}
-func (g GTLocalXPCConnection) InitWithXPCConnectionMessageQueue(xpcconnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
-	rv := objc.SendIfResponds[GTLocalXPCConnection](g.ID, objc.Sel("initWithXPCConnection:messageQueue:"), xpcconnection, queue)
+func (g GTLocalXPCConnection) InitWithXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
+	rv := objc.SendIfResponds[GTLocalXPCConnection](g.ID, objc.Sel("initWithXPCConnection:messageQueue:"), xPCConnection, queue)
 	return rv
 }
 
@@ -216,4 +220,34 @@ func (g GTLocalXPCConnection) Error() objectivec.Object {
 }
 func (g GTLocalXPCConnection) SetError(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
+}
+
+// ActivateWithMessageHandlerAndErrorHandlerSync is a synchronous wrapper around [GTLocalXPCConnection.ActivateWithMessageHandlerAndErrorHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLocalXPCConnection) ActivateWithMessageHandlerAndErrorHandlerSync(ctx context.Context, handler VoidHandler) error {
+	done := make(chan struct{}, 1)
+	g.ActivateWithMessageHandlerAndErrorHandler(handler, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SendMessageReplyHandlerSync is a synchronous wrapper around [GTLocalXPCConnection.SendMessageReplyHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTLocalXPCConnection) SendMessageReplyHandlerSync(ctx context.Context, message objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	g.SendMessageReplyHandler(message, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +46,13 @@ func (vc VMUHeapAndVMAggregatorClass) Alloc() VMUHeapAndVMAggregator {
 
 // # Methods
 //
-//   - [VMUHeapAndVMAggregator.AnalyzeMemgraph]
 //   - [VMUHeapAndVMAggregator._classDisplayName]
-//   - [VMUHeapAndVMAggregator._countAllocationInRegion]
+//   - [VMUHeapAndVMAggregator.AllZonesAggregate]
+//   - [VMUHeapAndVMAggregator.AnalyzeMemgraph]
 //   - [VMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock]
 //   - [VMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock]
-//   - [VMUHeapAndVMAggregator.InitWithGraphOptions]
-//   - [VMUHeapAndVMAggregator.AllZonesAggregate]
 //   - [VMUHeapAndVMAggregator.HeapZoneAggregates]
+//   - [VMUHeapAndVMAggregator.InitWithGraphOptions]
 type VMUHeapAndVMAggregator struct {
 	objectivec.Object
 }
@@ -70,27 +69,25 @@ var _ IVMUHeapAndVMAggregator = VMUHeapAndVMAggregator{}
 //
 // # Methods
 //
-//   - [IVMUHeapAndVMAggregator.AnalyzeMemgraph]
 //   - [IVMUHeapAndVMAggregator._classDisplayName]
-//   - [IVMUHeapAndVMAggregator._countAllocationInRegion]
+//   - [IVMUHeapAndVMAggregator.AllZonesAggregate]
+//   - [IVMUHeapAndVMAggregator.AnalyzeMemgraph]
 //   - [IVMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock]
 //   - [IVMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock]
-//   - [IVMUHeapAndVMAggregator.InitWithGraphOptions]
-//   - [IVMUHeapAndVMAggregator.AllZonesAggregate]
 //   - [IVMUHeapAndVMAggregator.HeapZoneAggregates]
+//   - [IVMUHeapAndVMAggregator.InitWithGraphOptions]
 type IVMUHeapAndVMAggregator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AnalyzeMemgraph()
 	_classDisplayName(name objectivec.IObject) objectivec.IObject
-	_countAllocationInRegion(allocation unsafe.Pointer, region objectivec.IObject)
-	EnumerateBinaryCountDataSortedByWithBlock(by uint32, block unsafe.Pointer)
-	EnumerateHeapAndVMSortedByWithBlock(by uint32, block unsafe.Pointer)
-	InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) VMUHeapAndVMAggregator
 	AllZonesAggregate() IVMUMallocZoneAggregate
+	AnalyzeMemgraph()
+	EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler)
+	EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler)
 	HeapZoneAggregates() foundation.INSArray
+	InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) VMUHeapAndVMAggregator
 }
 
 // Init initializes the instance.
@@ -118,9 +115,6 @@ func NewVMUHeapAndVMAggregatorWithGraphOptions(graph objectivec.IObject, options
 	return VMUHeapAndVMAggregatorFromID(rv)
 }
 
-func (v VMUHeapAndVMAggregator) AnalyzeMemgraph() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("analyzeMemgraph"))
-}
 func (v VMUHeapAndVMAggregator) _classDisplayName(name objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_classDisplayName:"), name)
 	return objectivec.Object{ID: rv}
@@ -139,29 +133,16 @@ func (v VMUHeapAndVMAggregator) ClassDisplayName(name objectivec.IObject) (objec
 func (v VMUHeapAndVMAggregator) CanClassDisplayName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_classDisplayName:"))
 }
-func (v VMUHeapAndVMAggregator) _countAllocationInRegion(allocation unsafe.Pointer, region objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_countAllocation:inRegion:"), allocation, region)
+func (v VMUHeapAndVMAggregator) AnalyzeMemgraph() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("analyzeMemgraph"))
 }
-
-// CountAllocationInRegion is an exported wrapper for the private method _countAllocationInRegion.
-func (v VMUHeapAndVMAggregator) CountAllocationInRegion(allocation unsafe.Pointer, region objectivec.IObject) error {
-	if !objc.RespondsToSelector(v.ID, objc.Sel("_countAllocation:inRegion:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_countAllocation:inRegion:"}
-		return err
-	}
-	v._countAllocationInRegion(allocation, region)
-	return nil
+func (v VMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
-
-// CanCountAllocationInRegion reports whether the receiver responds to the private selector _countAllocation:inRegion:.
-func (v VMUHeapAndVMAggregator) CanCountAllocationInRegion() bool {
-	return objc.RespondsToSelector(v.ID, objc.Sel("_countAllocation:inRegion:"))
-}
-func (v VMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, block)
-}
-func (v VMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlock(by uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, block)
+func (v VMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (v VMUHeapAndVMAggregator) InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) VMUHeapAndVMAggregator {
 	rv := objc.SendIfResponds[VMUHeapAndVMAggregator](v.ID, objc.Sel("initWithGraph:options:"), graph, options)
@@ -175,4 +156,34 @@ func (v VMUHeapAndVMAggregator) AllZonesAggregate() IVMUMallocZoneAggregate {
 func (v VMUHeapAndVMAggregator) HeapZoneAggregates() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("heapZoneAggregates"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+
+// EnumerateBinaryCountDataSortedByWithBlockSync is a synchronous wrapper around [VMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlockSync(ctx context.Context, by uint32) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateBinaryCountDataSortedByWithBlock(by, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateHeapAndVMSortedByWithBlockSync is a synchronous wrapper around [VMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlockSync(ctx context.Context, by uint32) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateHeapAndVMSortedByWithBlock(by, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

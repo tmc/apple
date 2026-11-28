@@ -45,27 +45,27 @@ func (sc SignpostAnimationSubIntervalClass) Alloc() SignpostAnimationSubInterval
 
 // # Methods
 //
-//   - [SignpostAnimationSubInterval.DurationSeconds]
 //   - [SignpostAnimationSubInterval.DurationMachContinuousTime]
 //   - [SignpostAnimationSubInterval.DurationMs]
-//   - [SignpostAnimationSubInterval.StartMs]
 //   - [SignpostAnimationSubInterval.DurationNanoseconds]
+//   - [SignpostAnimationSubInterval.DurationSeconds]
+//   - [SignpostAnimationSubInterval.EndMachContinuousTime]
 //   - [SignpostAnimationSubInterval.EndMs]
 //   - [SignpostAnimationSubInterval.EndNanoseconds]
 //   - [SignpostAnimationSubInterval.EndSeconds]
-//   - [SignpostAnimationSubInterval.StartNanoseconds]
-//   - [SignpostAnimationSubInterval.StartSeconds]
-//   - [SignpostAnimationSubInterval.InitWithInterval]
-//   - [SignpostAnimationSubInterval.InitWithStartMCTEndMCTTimebaseRatio]
-//   - [SignpostAnimationSubInterval.TimebaseRatio]
+//   - [SignpostAnimationSubInterval.IsGeneratedInterval]
 //   - [SignpostAnimationSubInterval.StartMachContinuousTime]
 //   - [SignpostAnimationSubInterval.SetStartMachContinuousTime]
-//   - [SignpostAnimationSubInterval.IsGeneratedInterval]
-//   - [SignpostAnimationSubInterval.EndMachContinuousTime]
+//   - [SignpostAnimationSubInterval.StartMs]
+//   - [SignpostAnimationSubInterval.StartNanoseconds]
+//   - [SignpostAnimationSubInterval.StartSeconds]
+//   - [SignpostAnimationSubInterval.TimebaseRatio]
+//   - [SignpostAnimationSubInterval.InitWithInterval]
+//   - [SignpostAnimationSubInterval.InitWithStartMCTEndMCTTimebaseRatio]
+//   - [SignpostAnimationSubInterval.DebugDescription]
+//   - [SignpostAnimationSubInterval.Description]
 //   - [SignpostAnimationSubInterval.Hash]
 //   - [SignpostAnimationSubInterval.Superclass]
-//   - [SignpostAnimationSubInterval.Description]
-//   - [SignpostAnimationSubInterval.DebugDescription]
 type SignpostAnimationSubInterval struct {
 	objectivec.Object
 }
@@ -82,53 +82,53 @@ var _ ISignpostAnimationSubInterval = SignpostAnimationSubInterval{}
 //
 // # Methods
 //
-//   - [ISignpostAnimationSubInterval.DurationSeconds]
 //   - [ISignpostAnimationSubInterval.DurationMachContinuousTime]
 //   - [ISignpostAnimationSubInterval.DurationMs]
-//   - [ISignpostAnimationSubInterval.StartMs]
 //   - [ISignpostAnimationSubInterval.DurationNanoseconds]
+//   - [ISignpostAnimationSubInterval.DurationSeconds]
+//   - [ISignpostAnimationSubInterval.EndMachContinuousTime]
 //   - [ISignpostAnimationSubInterval.EndMs]
 //   - [ISignpostAnimationSubInterval.EndNanoseconds]
 //   - [ISignpostAnimationSubInterval.EndSeconds]
-//   - [ISignpostAnimationSubInterval.StartNanoseconds]
-//   - [ISignpostAnimationSubInterval.StartSeconds]
-//   - [ISignpostAnimationSubInterval.InitWithInterval]
-//   - [ISignpostAnimationSubInterval.InitWithStartMCTEndMCTTimebaseRatio]
-//   - [ISignpostAnimationSubInterval.TimebaseRatio]
+//   - [ISignpostAnimationSubInterval.IsGeneratedInterval]
 //   - [ISignpostAnimationSubInterval.StartMachContinuousTime]
 //   - [ISignpostAnimationSubInterval.SetStartMachContinuousTime]
-//   - [ISignpostAnimationSubInterval.IsGeneratedInterval]
-//   - [ISignpostAnimationSubInterval.EndMachContinuousTime]
+//   - [ISignpostAnimationSubInterval.StartMs]
+//   - [ISignpostAnimationSubInterval.StartNanoseconds]
+//   - [ISignpostAnimationSubInterval.StartSeconds]
+//   - [ISignpostAnimationSubInterval.TimebaseRatio]
+//   - [ISignpostAnimationSubInterval.InitWithInterval]
+//   - [ISignpostAnimationSubInterval.InitWithStartMCTEndMCTTimebaseRatio]
+//   - [ISignpostAnimationSubInterval.DebugDescription]
+//   - [ISignpostAnimationSubInterval.Description]
 //   - [ISignpostAnimationSubInterval.Hash]
 //   - [ISignpostAnimationSubInterval.Superclass]
-//   - [ISignpostAnimationSubInterval.Description]
-//   - [ISignpostAnimationSubInterval.DebugDescription]
 type ISignpostAnimationSubInterval interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DurationSeconds() float32
 	DurationMachContinuousTime() uint64
 	DurationMs() float64
-	StartMs() float64
 	DurationNanoseconds() uint64
+	DurationSeconds() float32
+	EndMachContinuousTime() uint64
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
-	StartNanoseconds() uint64
-	StartSeconds() float64
-	InitWithInterval(interval objectivec.IObject) SignpostAnimationSubInterval
-	InitWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostAnimationSubInterval
-	TimebaseRatio() float64
+	IsGeneratedInterval() bool
 	StartMachContinuousTime() uint64
 	SetStartMachContinuousTime(value uint64)
-	IsGeneratedInterval() bool
-	EndMachContinuousTime() uint64
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	StartMs() float64
+	StartNanoseconds() uint64
+	StartSeconds() float64
+	TimebaseRatio() float64
+	InitWithInterval(interval objectivec.IObject) SignpostAnimationSubInterval
+	InitWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostAnimationSubInterval
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -162,10 +162,6 @@ func NewSignpostAnimationSubIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, 
 	return SignpostAnimationSubIntervalFromID(rv)
 }
 
-func (s SignpostAnimationSubInterval) DurationSeconds() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
-	return rv
-}
 func (s SignpostAnimationSubInterval) DurationMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
 	return rv
@@ -174,12 +170,12 @@ func (s SignpostAnimationSubInterval) DurationMs() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
 	return rv
 }
-func (s SignpostAnimationSubInterval) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
-	return rv
-}
 func (s SignpostAnimationSubInterval) DurationNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
+	return rv
+}
+func (s SignpostAnimationSubInterval) DurationSeconds() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
 	return rv
 }
 func (s SignpostAnimationSubInterval) EndMs() float64 {
@@ -192,6 +188,10 @@ func (s SignpostAnimationSubInterval) EndNanoseconds() uint64 {
 }
 func (s SignpostAnimationSubInterval) EndSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("endSeconds"))
+	return rv
+}
+func (s SignpostAnimationSubInterval) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
 	return rv
 }
 func (s SignpostAnimationSubInterval) StartNanoseconds() uint64 {
@@ -211,20 +211,13 @@ func (s SignpostAnimationSubInterval) InitWithStartMCTEndMCTTimebaseRatio(mct ui
 	return rv
 }
 
-func (s SignpostAnimationSubInterval) TimebaseRatio() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
-	return rv
+func (s SignpostAnimationSubInterval) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (s SignpostAnimationSubInterval) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
-	return rv
-}
-func (s SignpostAnimationSubInterval) SetStartMachContinuousTime(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
-}
-func (s SignpostAnimationSubInterval) IsGeneratedInterval() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGeneratedInterval"))
-	return rv
+func (s SignpostAnimationSubInterval) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SignpostAnimationSubInterval) EndMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
@@ -234,15 +227,22 @@ func (s SignpostAnimationSubInterval) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
-func (s SignpostAnimationSubInterval) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SignpostAnimationSubInterval) IsGeneratedInterval() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isGeneratedInterval"))
+	return rv
 }
-func (s SignpostAnimationSubInterval) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostAnimationSubInterval) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
+	return rv
 }
-func (s SignpostAnimationSubInterval) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SignpostAnimationSubInterval) SetStartMachContinuousTime(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setStartMachContinuousTime:"), value)
+}
+func (s SignpostAnimationSubInterval) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
+}
+func (s SignpostAnimationSubInterval) TimebaseRatio() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+	return rv
 }

@@ -46,14 +46,14 @@ func (sc SignpostIntervalClass) Alloc() SignpostInterval {
 // # Methods
 //
 //   - [SignpostInterval._eventDescriptions]
-//   - [SignpostInterval.IntersectsInterval]
-//   - [SignpostInterval.InitWithBeginEventEndEvent]
 //   - [SignpostInterval._intervalTypeString]
 //   - [SignpostInterval.BeginEvent]
 //   - [SignpostInterval.SetBeginEvent]
 //   - [SignpostInterval.EndEvent]
 //   - [SignpostInterval.SetEndEvent]
+//   - [SignpostInterval.IntersectsInterval]
 //   - [SignpostInterval.IsSyntheticInterval]
+//   - [SignpostInterval.InitWithBeginEventEndEvent]
 type SignpostInterval struct {
 	SignpostObject
 }
@@ -71,28 +71,28 @@ var _ ISignpostInterval = SignpostInterval{}
 // # Methods
 //
 //   - [ISignpostInterval._eventDescriptions]
-//   - [ISignpostInterval.IntersectsInterval]
-//   - [ISignpostInterval.InitWithBeginEventEndEvent]
 //   - [ISignpostInterval._intervalTypeString]
 //   - [ISignpostInterval.BeginEvent]
 //   - [ISignpostInterval.SetBeginEvent]
 //   - [ISignpostInterval.EndEvent]
 //   - [ISignpostInterval.SetEndEvent]
+//   - [ISignpostInterval.IntersectsInterval]
 //   - [ISignpostInterval.IsSyntheticInterval]
+//   - [ISignpostInterval.InitWithBeginEventEndEvent]
 type ISignpostInterval interface {
 	ISignpostObject
 
 	// Topic: Methods
 
 	_eventDescriptions() objectivec.IObject
-	IntersectsInterval(interval objectivec.IObject) bool
-	InitWithBeginEventEndEvent(event objectivec.IObject, event2 objectivec.IObject) SignpostInterval
 	_intervalTypeString() string
 	BeginEvent() ISignpostEvent
 	SetBeginEvent(value ISignpostEvent)
 	EndEvent() ISignpostEvent
 	SetEndEvent(value ISignpostEvent)
+	IntersectsInterval(interval objectivec.IObject) bool
 	IsSyntheticInterval() bool
+	InitWithBeginEventEndEvent(event objectivec.IObject, event2 objectivec.IObject) SignpostInterval
 }
 
 // Init initializes the instance.

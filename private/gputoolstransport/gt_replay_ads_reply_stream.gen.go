@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,9 +45,9 @@ func (gc GTReplayADSReplyStreamClass) Alloc() GTReplayADSReplyStream {
 // # Methods
 //
 //   - [GTReplayADSReplyStream.DispatchMessageReplyConnection]
-//   - [GTReplayADSReplyStream.InitWithCallbackBulkDataProxyAndToken]
 //   - [GTReplayADSReplyStream.DispatcherId]
 //   - [GTReplayADSReplyStream.SetDispatcherId]
+//   - [GTReplayADSReplyStream.InitWithCallbackBulkDataProxyAndToken]
 type GTReplayADSReplyStream struct {
 	objectivec.Object
 }
@@ -66,18 +65,18 @@ var _ IGTReplayADSReplyStream = GTReplayADSReplyStream{}
 // # Methods
 //
 //   - [IGTReplayADSReplyStream.DispatchMessageReplyConnection]
-//   - [IGTReplayADSReplyStream.InitWithCallbackBulkDataProxyAndToken]
 //   - [IGTReplayADSReplyStream.DispatcherId]
 //   - [IGTReplayADSReplyStream.SetDispatcherId]
+//   - [IGTReplayADSReplyStream.InitWithCallbackBulkDataProxyAndToken]
 type IGTReplayADSReplyStream interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
-	InitWithCallbackBulkDataProxyAndToken(callback unsafe.Pointer, proxy objectivec.IObject, token objectivec.IObject) GTReplayADSReplyStream
 	DispatcherId() uint64
 	SetDispatcherId(value uint64)
+	InitWithCallbackBulkDataProxyAndToken(callback VoidHandler, proxy objectivec.IObject, token objectivec.IObject) GTReplayADSReplyStream
 }
 
 // Init initializes the instance.
@@ -99,17 +98,12 @@ func NewGTReplayADSReplyStream() GTReplayADSReplyStream {
 	return rv
 }
 
-func NewGTReplayADSReplyStreamWithCallbackBulkDataProxyAndToken(callback unsafe.Pointer, proxy objectivec.IObject, token objectivec.IObject) GTReplayADSReplyStream {
-	instance := getGTReplayADSReplyStreamClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallback:bulkDataProxy:andToken:"), callback, proxy, token)
-	return GTReplayADSReplyStreamFromID(rv)
-}
-
 func (g GTReplayADSReplyStream) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
-func (g GTReplayADSReplyStream) InitWithCallbackBulkDataProxyAndToken(callback unsafe.Pointer, proxy objectivec.IObject, token objectivec.IObject) GTReplayADSReplyStream {
-	rv := objc.SendIfResponds[GTReplayADSReplyStream](g.ID, objc.Sel("initWithCallback:bulkDataProxy:andToken:"), callback, proxy, token)
+func (g GTReplayADSReplyStream) InitWithCallbackBulkDataProxyAndToken(callback VoidHandler, proxy objectivec.IObject, token objectivec.IObject) GTReplayADSReplyStream {
+	_block0, _ := NewVoidBlock(callback)
+	rv := objc.SendIfResponds[GTReplayADSReplyStream](g.ID, objc.Sel("initWithCallback:bulkDataProxy:andToken:"), _block0, proxy, token)
 	return rv
 }
 

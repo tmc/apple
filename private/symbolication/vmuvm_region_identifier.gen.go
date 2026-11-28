@@ -46,32 +46,30 @@ func (vc VMUVMRegionIdentifierClass) Alloc() VMUVMRegionIdentifier {
 
 // # Methods
 //
-//   - [VMUVMRegionIdentifier.DescriptionForMallocZoneTotalsMemorySizeDivisor]
-//   - [VMUVMRegionIdentifier.DescriptionForRangeOptions]
 //   - [VMUVMRegionIdentifier._computeStatistics]
-//   - [VMUVMRegionIdentifier.TaskThreadStates]
-//   - [VMUVMRegionIdentifier.DescriptionOfRegionsAroundAddressOptions]
-//   - [VMUVMRegionIdentifier.Regions]
-//   - [VMUVMRegionIdentifier.DescriptionForRange]
-//   - [VMUVMRegionIdentifier.ComputedStatisticsForZoneWithName]
-//   - [VMUVMRegionIdentifier.DescriptionForRegionTotalsWithOptions]
 //   - [VMUVMRegionIdentifier._recordRegionsAroundAddressRegionDescriptionOptions]
-//   - [VMUVMRegionIdentifier.DescriptionForRegionTotals]
-//   - [VMUVMRegionIdentifier.HasFractionalPageSizes]
-//   - [VMUVMRegionIdentifier.NonSubmapRegionContainingAddress]
-//   - [VMUVMRegionIdentifier.DescriptionForRegionTotalsMemorySizeDivisor]
 //   - [VMUVMRegionIdentifier.DescriptionForMallocZoneTotals]
+//   - [VMUVMRegionIdentifier.DescriptionForMallocZoneTotalsMemorySizeDivisor]
+//   - [VMUVMRegionIdentifier.DescriptionForRange]
+//   - [VMUVMRegionIdentifier.DescriptionForRangeOptions]
+//   - [VMUVMRegionIdentifier.DescriptionForRegionTotals]
+//   - [VMUVMRegionIdentifier.DescriptionForRegionTotalsMemorySizeDivisor]
+//   - [VMUVMRegionIdentifier.DescriptionForRegionTotalsWithOptions]
+//   - [VMUVMRegionIdentifier.DescriptionOfRegionsAroundAddressOptions]
 //   - [VMUVMRegionIdentifier.DescriptionOfRegionsAroundAddressOptionsMaximumLengthMemorySizeDivisor]
-//   - [VMUVMRegionIdentifier.InitWithVMUTaskOptions]
+//   - [VMUVMRegionIdentifier.DidPhysFootprintDirtyAccounting]
+//   - [VMUVMRegionIdentifier.HasFractionalPageSizes]
+//   - [VMUVMRegionIdentifier.Ledger]
+//   - [VMUVMRegionIdentifier.NonSubmapRegionContainingAddress]
+//   - [VMUVMRegionIdentifier.RecordedPhysFootprint]
+//   - [VMUVMRegionIdentifier.Regions]
+//   - [VMUVMRegionIdentifier.TaskThreadStates]
+//   - [VMUVMRegionIdentifier.ZoneNames]
 //   - [VMUVMRegionIdentifier.InitWithGraphOptions]
-//   - [VMUVMRegionIdentifier.InitWithTaskPidOptions]
 //   - [VMUVMRegionIdentifier.InitWithTask]
 //   - [VMUVMRegionIdentifier.InitWithTaskOptions]
-//   - [VMUVMRegionIdentifier.RecordedPhysFootprint]
-//   - [VMUVMRegionIdentifier.DidPhysFootprintDirtyAccounting]
-//   - [VMUVMRegionIdentifier.Ledger]
-//   - [VMUVMRegionIdentifier.ZoneNames]
-//   - [VMUVMRegionIdentifier.SummaryStatisticsOfAllZones]
+//   - [VMUVMRegionIdentifier.InitWithTaskPidOptions]
+//   - [VMUVMRegionIdentifier.InitWithVMUTaskOptions]
 type VMUVMRegionIdentifier struct {
 	objectivec.Object
 }
@@ -88,63 +86,59 @@ var _ IVMUVMRegionIdentifier = VMUVMRegionIdentifier{}
 //
 // # Methods
 //
-//   - [IVMUVMRegionIdentifier.DescriptionForMallocZoneTotalsMemorySizeDivisor]
-//   - [IVMUVMRegionIdentifier.DescriptionForRangeOptions]
 //   - [IVMUVMRegionIdentifier._computeStatistics]
-//   - [IVMUVMRegionIdentifier.TaskThreadStates]
-//   - [IVMUVMRegionIdentifier.DescriptionOfRegionsAroundAddressOptions]
-//   - [IVMUVMRegionIdentifier.Regions]
-//   - [IVMUVMRegionIdentifier.DescriptionForRange]
-//   - [IVMUVMRegionIdentifier.ComputedStatisticsForZoneWithName]
-//   - [IVMUVMRegionIdentifier.DescriptionForRegionTotalsWithOptions]
 //   - [IVMUVMRegionIdentifier._recordRegionsAroundAddressRegionDescriptionOptions]
-//   - [IVMUVMRegionIdentifier.DescriptionForRegionTotals]
-//   - [IVMUVMRegionIdentifier.HasFractionalPageSizes]
-//   - [IVMUVMRegionIdentifier.NonSubmapRegionContainingAddress]
-//   - [IVMUVMRegionIdentifier.DescriptionForRegionTotalsMemorySizeDivisor]
 //   - [IVMUVMRegionIdentifier.DescriptionForMallocZoneTotals]
+//   - [IVMUVMRegionIdentifier.DescriptionForMallocZoneTotalsMemorySizeDivisor]
+//   - [IVMUVMRegionIdentifier.DescriptionForRange]
+//   - [IVMUVMRegionIdentifier.DescriptionForRangeOptions]
+//   - [IVMUVMRegionIdentifier.DescriptionForRegionTotals]
+//   - [IVMUVMRegionIdentifier.DescriptionForRegionTotalsMemorySizeDivisor]
+//   - [IVMUVMRegionIdentifier.DescriptionForRegionTotalsWithOptions]
+//   - [IVMUVMRegionIdentifier.DescriptionOfRegionsAroundAddressOptions]
 //   - [IVMUVMRegionIdentifier.DescriptionOfRegionsAroundAddressOptionsMaximumLengthMemorySizeDivisor]
-//   - [IVMUVMRegionIdentifier.InitWithVMUTaskOptions]
+//   - [IVMUVMRegionIdentifier.DidPhysFootprintDirtyAccounting]
+//   - [IVMUVMRegionIdentifier.HasFractionalPageSizes]
+//   - [IVMUVMRegionIdentifier.Ledger]
+//   - [IVMUVMRegionIdentifier.NonSubmapRegionContainingAddress]
+//   - [IVMUVMRegionIdentifier.RecordedPhysFootprint]
+//   - [IVMUVMRegionIdentifier.Regions]
+//   - [IVMUVMRegionIdentifier.TaskThreadStates]
+//   - [IVMUVMRegionIdentifier.ZoneNames]
 //   - [IVMUVMRegionIdentifier.InitWithGraphOptions]
-//   - [IVMUVMRegionIdentifier.InitWithTaskPidOptions]
 //   - [IVMUVMRegionIdentifier.InitWithTask]
 //   - [IVMUVMRegionIdentifier.InitWithTaskOptions]
-//   - [IVMUVMRegionIdentifier.RecordedPhysFootprint]
-//   - [IVMUVMRegionIdentifier.DidPhysFootprintDirtyAccounting]
-//   - [IVMUVMRegionIdentifier.Ledger]
-//   - [IVMUVMRegionIdentifier.ZoneNames]
-//   - [IVMUVMRegionIdentifier.SummaryStatisticsOfAllZones]
+//   - [IVMUVMRegionIdentifier.InitWithTaskPidOptions]
+//   - [IVMUVMRegionIdentifier.InitWithVMUTaskOptions]
 type IVMUVMRegionIdentifier interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DescriptionForMallocZoneTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject
-	DescriptionForRangeOptions(range_ unsafe.Pointer, options uint64) objectivec.IObject
 	_computeStatistics(statistics unsafe.Pointer)
-	TaskThreadStates() objectivec.IObject
-	DescriptionOfRegionsAroundAddressOptions(address uint64, options uint64) objectivec.IObject
-	Regions() objectivec.IObject
-	DescriptionForRange(range_ unsafe.Pointer) objectivec.IObject
-	ComputedStatisticsForZoneWithName(name objectivec.IObject) unsafe.Pointer
-	DescriptionForRegionTotalsWithOptions(options uint64) objectivec.IObject
 	_recordRegionsAroundAddressRegionDescriptionOptions(address uint64, options uint64) bool
-	DescriptionForRegionTotals(totals uint64) objectivec.IObject
-	HasFractionalPageSizes() bool
-	NonSubmapRegionContainingAddress(address uint64) objectivec.IObject
-	DescriptionForRegionTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject
 	DescriptionForMallocZoneTotals(totals uint64) objectivec.IObject
+	DescriptionForMallocZoneTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject
+	DescriptionForRange(range_ VMURange) objectivec.IObject
+	DescriptionForRangeOptions(range_ VMURange, options uint64) objectivec.IObject
+	DescriptionForRegionTotals(totals uint64) objectivec.IObject
+	DescriptionForRegionTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject
+	DescriptionForRegionTotalsWithOptions(options uint64) objectivec.IObject
+	DescriptionOfRegionsAroundAddressOptions(address uint64, options uint64) objectivec.IObject
 	DescriptionOfRegionsAroundAddressOptionsMaximumLengthMemorySizeDivisor(address uint64, options uint64, length uint64, divisor uint32) objectivec.IObject
-	InitWithVMUTaskOptions(vmutask objectivec.IObject, options uint64) VMUVMRegionIdentifier
+	DidPhysFootprintDirtyAccounting() bool
+	HasFractionalPageSizes() bool
+	Ledger() foundation.INSDictionary
+	NonSubmapRegionContainingAddress(address uint64) objectivec.IObject
+	RecordedPhysFootprint() bool
+	Regions() objectivec.IObject
+	TaskThreadStates() objectivec.IObject
+	ZoneNames() foundation.INSArray
 	InitWithGraphOptions(graph objectivec.IObject, options uint64) VMUVMRegionIdentifier
-	InitWithTaskPidOptions(task uint32, pid int, options uint64) VMUVMRegionIdentifier
 	InitWithTask(task uint32) VMUVMRegionIdentifier
 	InitWithTaskOptions(task uint32, options uint64) VMUVMRegionIdentifier
-	RecordedPhysFootprint() bool
-	DidPhysFootprintDirtyAccounting() bool
-	Ledger() foundation.INSDictionary
-	ZoneNames() foundation.INSArray
-	SummaryStatisticsOfAllZones() unsafe.Pointer
+	InitWithTaskPidOptions(task uint32, pid int32, options uint64) VMUVMRegionIdentifier
+	InitWithVMUTaskOptions(vMUTask objectivec.IObject, options uint64) VMUVMRegionIdentifier
 }
 
 // Init initializes the instance.
@@ -184,26 +178,18 @@ func NewVMUVMRegionIdentifierWithTaskOptions(task uint32, options uint64) VMUVMR
 	return VMUVMRegionIdentifierFromID(rv)
 }
 
-func NewVMUVMRegionIdentifierWithTaskPidOptions(task uint32, pid int, options uint64) VMUVMRegionIdentifier {
+func NewVMUVMRegionIdentifierWithTaskPidOptions(task uint32, pid int32, options uint64) VMUVMRegionIdentifier {
 	instance := getVMUVMRegionIdentifierClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:pid:options:"), task, pid, options)
 	return VMUVMRegionIdentifierFromID(rv)
 }
 
-func NewVMUVMRegionIdentifierWithVMUTaskOptions(vmutask objectivec.IObject, options uint64) VMUVMRegionIdentifier {
+func NewVMUVMRegionIdentifierWithVMUTaskOptions(vMUTask objectivec.IObject, options uint64) VMUVMRegionIdentifier {
 	instance := getVMUVMRegionIdentifierClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:options:"), vmutask, options)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:options:"), vMUTask, options)
 	return VMUVMRegionIdentifierFromID(rv)
 }
 
-func (v VMUVMRegionIdentifier) DescriptionForMallocZoneTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForMallocZoneTotals:memorySizeDivisor:"), totals, divisor)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUVMRegionIdentifier) DescriptionForRangeOptions(range_ unsafe.Pointer, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRange:options:"), range_, options)
-	return objectivec.Object{ID: rv}
-}
 func (v VMUVMRegionIdentifier) _computeStatistics(statistics unsafe.Pointer) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_computeStatistics:"), statistics)
 }
@@ -221,30 +207,6 @@ func (v VMUVMRegionIdentifier) ComputeStatistics(statistics unsafe.Pointer) erro
 // CanComputeStatistics reports whether the receiver responds to the private selector _computeStatistics:.
 func (v VMUVMRegionIdentifier) CanComputeStatistics() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_computeStatistics:"))
-}
-func (v VMUVMRegionIdentifier) TaskThreadStates() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("taskThreadStates"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUVMRegionIdentifier) DescriptionOfRegionsAroundAddressOptions(address uint64, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionOfRegionsAroundAddress:options:"), address, options)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUVMRegionIdentifier) Regions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("regions"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUVMRegionIdentifier) DescriptionForRange(range_ unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRange:"), range_)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUVMRegionIdentifier) ComputedStatisticsForZoneWithName(name objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("computedStatisticsForZoneWithName:"), name)
-	return rv
-}
-func (v VMUVMRegionIdentifier) DescriptionForRegionTotalsWithOptions(options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRegionTotalsWithOptions:"), options)
-	return objectivec.Object{ID: rv}
 }
 func (v VMUVMRegionIdentifier) _recordRegionsAroundAddressRegionDescriptionOptions(address uint64, options uint64) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_recordRegionsAroundAddress:regionDescriptionOptions:"), address, options)
@@ -264,8 +226,40 @@ func (v VMUVMRegionIdentifier) RecordRegionsAroundAddressRegionDescriptionOption
 func (v VMUVMRegionIdentifier) CanRecordRegionsAroundAddressRegionDescriptionOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_recordRegionsAroundAddress:regionDescriptionOptions:"))
 }
+func (v VMUVMRegionIdentifier) DescriptionForMallocZoneTotals(totals uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForMallocZoneTotals:"), totals)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUVMRegionIdentifier) DescriptionForMallocZoneTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForMallocZoneTotals:memorySizeDivisor:"), totals, divisor)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUVMRegionIdentifier) DescriptionForRange(range_ VMURange) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRange:"), range_)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUVMRegionIdentifier) DescriptionForRangeOptions(range_ VMURange, options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRange:options:"), range_, options)
+	return objectivec.Object{ID: rv}
+}
 func (v VMUVMRegionIdentifier) DescriptionForRegionTotals(totals uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRegionTotals:"), totals)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUVMRegionIdentifier) DescriptionForRegionTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRegionTotals:memorySizeDivisor:"), totals, divisor)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUVMRegionIdentifier) DescriptionForRegionTotalsWithOptions(options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRegionTotalsWithOptions:"), options)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUVMRegionIdentifier) DescriptionOfRegionsAroundAddressOptions(address uint64, options uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionOfRegionsAroundAddress:options:"), address, options)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUVMRegionIdentifier) DescriptionOfRegionsAroundAddressOptionsMaximumLengthMemorySizeDivisor(address uint64, options uint64, length uint64, divisor uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionOfRegionsAroundAddress:options:maximumLength:memorySizeDivisor:"), address, options, length, divisor)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUVMRegionIdentifier) HasFractionalPageSizes() bool {
@@ -276,28 +270,16 @@ func (v VMUVMRegionIdentifier) NonSubmapRegionContainingAddress(address uint64) 
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("nonSubmapRegionContainingAddress:"), address)
 	return objectivec.Object{ID: rv}
 }
-func (v VMUVMRegionIdentifier) DescriptionForRegionTotalsMemorySizeDivisor(totals uint64, divisor uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForRegionTotals:memorySizeDivisor:"), totals, divisor)
+func (v VMUVMRegionIdentifier) Regions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("regions"))
 	return objectivec.Object{ID: rv}
 }
-func (v VMUVMRegionIdentifier) DescriptionForMallocZoneTotals(totals uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionForMallocZoneTotals:"), totals)
+func (v VMUVMRegionIdentifier) TaskThreadStates() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("taskThreadStates"))
 	return objectivec.Object{ID: rv}
-}
-func (v VMUVMRegionIdentifier) DescriptionOfRegionsAroundAddressOptionsMaximumLengthMemorySizeDivisor(address uint64, options uint64, length uint64, divisor uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionOfRegionsAroundAddress:options:maximumLength:memorySizeDivisor:"), address, options, length, divisor)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUVMRegionIdentifier) InitWithVMUTaskOptions(vmutask objectivec.IObject, options uint64) VMUVMRegionIdentifier {
-	rv := objc.SendIfResponds[VMUVMRegionIdentifier](v.ID, objc.Sel("initWithVMUTask:options:"), vmutask, options)
-	return rv
 }
 func (v VMUVMRegionIdentifier) InitWithGraphOptions(graph objectivec.IObject, options uint64) VMUVMRegionIdentifier {
 	rv := objc.SendIfResponds[VMUVMRegionIdentifier](v.ID, objc.Sel("initWithGraph:options:"), graph, options)
-	return rv
-}
-func (v VMUVMRegionIdentifier) InitWithTaskPidOptions(task uint32, pid int, options uint64) VMUVMRegionIdentifier {
-	rv := objc.SendIfResponds[VMUVMRegionIdentifier](v.ID, objc.Sel("initWithTask:pid:options:"), task, pid, options)
 	return rv
 }
 func (v VMUVMRegionIdentifier) InitWithTask(task uint32) VMUVMRegionIdentifier {
@@ -308,16 +290,20 @@ func (v VMUVMRegionIdentifier) InitWithTaskOptions(task uint32, options uint64) 
 	rv := objc.SendIfResponds[VMUVMRegionIdentifier](v.ID, objc.Sel("initWithTask:options:"), task, options)
 	return rv
 }
+func (v VMUVMRegionIdentifier) InitWithTaskPidOptions(task uint32, pid int32, options uint64) VMUVMRegionIdentifier {
+	rv := objc.SendIfResponds[VMUVMRegionIdentifier](v.ID, objc.Sel("initWithTask:pid:options:"), task, pid, options)
+	return rv
+}
+func (v VMUVMRegionIdentifier) InitWithVMUTaskOptions(vMUTask objectivec.IObject, options uint64) VMUVMRegionIdentifier {
+	rv := objc.SendIfResponds[VMUVMRegionIdentifier](v.ID, objc.Sel("initWithVMUTask:options:"), vMUTask, options)
+	return rv
+}
 
-func (_VMUVMRegionIdentifierClass VMUVMRegionIdentifierClass) DescriptionForRangeInSortedRegionsOptions(range_ unsafe.Pointer, regions objectivec.IObject, options uint64) objectivec.IObject {
+func (_VMUVMRegionIdentifierClass VMUVMRegionIdentifierClass) DescriptionForRangeInSortedRegionsOptions(range_ VMURange, regions objectivec.IObject, options uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUVMRegionIdentifierClass.class), objc.Sel("descriptionForRange:inSortedRegions:options:"), range_, regions, options)
 	return objectivec.Object{ID: rv}
 }
 
-func (v VMUVMRegionIdentifier) RecordedPhysFootprint() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("recordedPhysFootprint"))
-	return rv
-}
 func (v VMUVMRegionIdentifier) DidPhysFootprintDirtyAccounting() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("didPhysFootprintDirtyAccounting"))
 	return rv
@@ -326,11 +312,11 @@ func (v VMUVMRegionIdentifier) Ledger() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("ledger"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
+func (v VMUVMRegionIdentifier) RecordedPhysFootprint() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("recordedPhysFootprint"))
+	return rv
+}
 func (v VMUVMRegionIdentifier) ZoneNames() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("zoneNames"))
 	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (v VMUVMRegionIdentifier) SummaryStatisticsOfAllZones() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("summaryStatisticsOfAllZones"))
-	return rv
 }

@@ -117,7 +117,7 @@ func (s SLSDisplayPowerControlClient) RequestStateChangeError(change objectivec.
 
 }
 func (s SLSDisplayPowerControlClient) SendStateChangeRequestUuid(request objectivec.IObject, uuid *uint64) int32 {
-	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("sendStateChangeRequest:uuid:"), request, unsafe.Pointer(uuid))
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("sendStateChangeRequest:uuid:"), request, uuid)
 	return rv
 }
 func (s SLSDisplayPowerControlClient) InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient {

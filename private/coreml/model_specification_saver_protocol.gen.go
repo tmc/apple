@@ -14,7 +14,7 @@ type MLModelSpecificationSaver interface {
 	objectivec.IObject
 
 	// SaveModelToSpecification protocol.
-	SaveModelToSpecification(specification []objectivec.IObject) unsafe.Pointer
+	SaveModelToSpecification(specification *objc.ID) unsafe.Pointer
 }
 
 // MLModelSpecificationSaverObject wraps an existing Objective-C object that conforms to the MLModelSpecificationSaver protocol.
@@ -34,7 +34,7 @@ func MLModelSpecificationSaverObjectFromID(id objc.ID) MLModelSpecificationSaver
 	}
 }
 
-func (o MLModelSpecificationSaverObject) SaveModelToSpecification(specification []objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("saveModelToSpecification:"), objectivec.IObjectSliceToNSArray(specification))
+func (o MLModelSpecificationSaverObject) SaveModelToSpecification(specification *objc.ID) unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("saveModelToSpecification:"), unsafe.Pointer(specification))
 	return rv
 }

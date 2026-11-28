@@ -45,21 +45,21 @@ func (gc GTCaptureArchiveHeapRestoreTextureSliceOverrideClass) Alloc() GTCapture
 
 // # Methods
 //
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.EncodeWithCoder]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithCoder]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithFilenameFileSizeWidthHeightBytesPerRowBytesPerImage]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.Filename]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetFilename]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.FileSize]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetFileSize]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.Width]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetWidth]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.Height]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetHeight]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.BytesPerRow]
-//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetBytesPerRow]
 //   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.BytesPerImage]
 //   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetBytesPerImage]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.BytesPerRow]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetBytesPerRow]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.EncodeWithCoder]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.FileSize]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetFileSize]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.Filename]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetFilename]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.Height]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetHeight]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.Width]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.SetWidth]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithCoder]
+//   - [GTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithFilenameFileSizeWidthHeightBytesPerRowBytesPerImage]
 type GTCaptureArchiveHeapRestoreTextureSliceOverride struct {
 	objectivec.Object
 }
@@ -76,41 +76,41 @@ var _ IGTCaptureArchiveHeapRestoreTextureSliceOverride = GTCaptureArchiveHeapRes
 //
 // # Methods
 //
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.EncodeWithCoder]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithCoder]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithFilenameFileSizeWidthHeightBytesPerRowBytesPerImage]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.Filename]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetFilename]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.FileSize]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetFileSize]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.Width]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetWidth]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.Height]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetHeight]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.BytesPerRow]
-//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetBytesPerRow]
 //   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.BytesPerImage]
 //   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetBytesPerImage]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.BytesPerRow]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetBytesPerRow]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.EncodeWithCoder]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.FileSize]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetFileSize]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.Filename]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetFilename]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.Height]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetHeight]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.Width]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.SetWidth]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithCoder]
+//   - [IGTCaptureArchiveHeapRestoreTextureSliceOverride.InitWithFilenameFileSizeWidthHeightBytesPerRowBytesPerImage]
 type IGTCaptureArchiveHeapRestoreTextureSliceOverride interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveHeapRestoreTextureSliceOverride
-	InitWithFilenameFileSizeWidthHeightBytesPerRowBytesPerImage(filename objectivec.IObject, size uint64, width uint64, height uint64, row uint64, image uint64) GTCaptureArchiveHeapRestoreTextureSliceOverride
-	Filename() string
-	SetFilename(value string)
-	FileSize() uint64
-	SetFileSize(value uint64)
-	Width() uint64
-	SetWidth(value uint64)
-	Height() uint64
-	SetHeight(value uint64)
-	BytesPerRow() uint64
-	SetBytesPerRow(value uint64)
 	BytesPerImage() uint64
 	SetBytesPerImage(value uint64)
+	BytesPerRow() uint64
+	SetBytesPerRow(value uint64)
+	EncodeWithCoder(coder foundation.INSCoder)
+	FileSize() uint64
+	SetFileSize(value uint64)
+	Filename() string
+	SetFilename(value string)
+	Height() uint64
+	SetHeight(value uint64)
+	Width() uint64
+	SetWidth(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveHeapRestoreTextureSliceOverride
+	InitWithFilenameFileSizeWidthHeightBytesPerRowBytesPerImage(filename objectivec.IObject, size uint64, width uint64, height uint64, row uint64, image uint64) GTCaptureArchiveHeapRestoreTextureSliceOverride
 }
 
 // Init initializes the instance.
@@ -161,33 +161,12 @@ func (_GTCaptureArchiveHeapRestoreTextureSliceOverrideClass GTCaptureArchiveHeap
 	return rv
 }
 
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) Filename() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("filename"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetFilename(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFilename:"), objc.String(value))
-}
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) FileSize() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("fileSize"))
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) BytesPerImage() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("bytesPerImage"))
 	return rv
 }
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetFileSize(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFileSize:"), value)
-}
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) Width() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("width"))
-	return rv
-}
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetWidth(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWidth:"), value)
-}
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) Height() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("height"))
-	return rv
-}
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetHeight(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeight:"), value)
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetBytesPerImage(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBytesPerImage:"), value)
 }
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) BytesPerRow() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("bytesPerRow"))
@@ -196,10 +175,31 @@ func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) BytesPerRow() uint64 {
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetBytesPerRow(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBytesPerRow:"), value)
 }
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) BytesPerImage() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("bytesPerImage"))
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) FileSize() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("fileSize"))
 	return rv
 }
-func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetBytesPerImage(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBytesPerImage:"), value)
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetFileSize(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFileSize:"), value)
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) Filename() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("filename"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetFilename(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFilename:"), objc.String(value))
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) Height() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("height"))
+	return rv
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetHeight(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeight:"), value)
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) Width() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("width"))
+	return rv
+}
+func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) SetWidth(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWidth:"), value)
 }

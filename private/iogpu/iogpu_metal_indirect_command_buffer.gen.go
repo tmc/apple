@@ -162,7 +162,7 @@ func NewIOGPUMetalIndirectCommandBufferWithResource(resource objectivec.IObject)
 }
 
 func (i IOGPUMetalIndirectCommandBuffer) GetHeaderHeaderSize(header unsafe.Pointer, size *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getHeader:headerSize:"), header, unsafe.Pointer(size))
+	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getHeader:headerSize:"), header, size)
 }
 func (i IOGPUMetalIndirectCommandBuffer) IndirectComputeCommandAtIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("indirectComputeCommandAtIndex:"), index)

@@ -3,8 +3,8 @@
 package gputoolscapture
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
@@ -45,26 +45,25 @@ func (mc MTLCaptureDescriptorInternalClass) Alloc() MTLCaptureDescriptorInternal
 
 // # Methods
 //
-//   - [MTLCaptureDescriptorInternal.SessionID]
-//   - [MTLCaptureDescriptorInternal.SetSessionID]
-//   - [MTLCaptureDescriptorInternal.CaptureMode]
-//   - [MTLCaptureDescriptorInternal.SetCaptureMode]
-//   - [MTLCaptureDescriptorInternal.TriggerHitsToStart]
-//   - [MTLCaptureDescriptorInternal.SetTriggerHitsToStart]
-//   - [MTLCaptureDescriptorInternal.TriggerHitsToEnd]
-//   - [MTLCaptureDescriptorInternal.SetTriggerHitsToEnd]
 //   - [MTLCaptureDescriptorInternal.ApiTriggeredCapture]
 //   - [MTLCaptureDescriptorInternal.SetApiTriggeredCapture]
-//   - [MTLCaptureDescriptorInternal.ToolTriggeredCapture]
-//   - [MTLCaptureDescriptorInternal.SetToolTriggeredCapture]
+//   - [MTLCaptureDescriptorInternal.CaptureMode]
+//   - [MTLCaptureDescriptorInternal.SetCaptureMode]
 //   - [MTLCaptureDescriptorInternal.IgnoreUnusedResources]
 //   - [MTLCaptureDescriptorInternal.SetIgnoreUnusedResources]
-//   - [MTLCaptureDescriptorInternal.SuspendAfterCapture]
-//   - [MTLCaptureDescriptorInternal.SetSuspendAfterCapture]
 //   - [MTLCaptureDescriptorInternal.IncludeBacktrace]
 //   - [MTLCaptureDescriptorInternal.SetIncludeBacktrace]
-//   - [MTLCaptureDescriptorInternal.CompletionHandler]
+//   - [MTLCaptureDescriptorInternal.SessionID]
+//   - [MTLCaptureDescriptorInternal.SetSessionID]
 //   - [MTLCaptureDescriptorInternal.SetCompletionHandler]
+//   - [MTLCaptureDescriptorInternal.SuspendAfterCapture]
+//   - [MTLCaptureDescriptorInternal.SetSuspendAfterCapture]
+//   - [MTLCaptureDescriptorInternal.ToolTriggeredCapture]
+//   - [MTLCaptureDescriptorInternal.SetToolTriggeredCapture]
+//   - [MTLCaptureDescriptorInternal.TriggerHitsToEnd]
+//   - [MTLCaptureDescriptorInternal.SetTriggerHitsToEnd]
+//   - [MTLCaptureDescriptorInternal.TriggerHitsToStart]
+//   - [MTLCaptureDescriptorInternal.SetTriggerHitsToStart]
 type MTLCaptureDescriptorInternal struct {
 	metal.MTLCaptureDescriptor
 }
@@ -81,51 +80,49 @@ var _ IMTLCaptureDescriptorInternal = MTLCaptureDescriptorInternal{}
 //
 // # Methods
 //
-//   - [IMTLCaptureDescriptorInternal.SessionID]
-//   - [IMTLCaptureDescriptorInternal.SetSessionID]
-//   - [IMTLCaptureDescriptorInternal.CaptureMode]
-//   - [IMTLCaptureDescriptorInternal.SetCaptureMode]
-//   - [IMTLCaptureDescriptorInternal.TriggerHitsToStart]
-//   - [IMTLCaptureDescriptorInternal.SetTriggerHitsToStart]
-//   - [IMTLCaptureDescriptorInternal.TriggerHitsToEnd]
-//   - [IMTLCaptureDescriptorInternal.SetTriggerHitsToEnd]
 //   - [IMTLCaptureDescriptorInternal.ApiTriggeredCapture]
 //   - [IMTLCaptureDescriptorInternal.SetApiTriggeredCapture]
-//   - [IMTLCaptureDescriptorInternal.ToolTriggeredCapture]
-//   - [IMTLCaptureDescriptorInternal.SetToolTriggeredCapture]
+//   - [IMTLCaptureDescriptorInternal.CaptureMode]
+//   - [IMTLCaptureDescriptorInternal.SetCaptureMode]
 //   - [IMTLCaptureDescriptorInternal.IgnoreUnusedResources]
 //   - [IMTLCaptureDescriptorInternal.SetIgnoreUnusedResources]
-//   - [IMTLCaptureDescriptorInternal.SuspendAfterCapture]
-//   - [IMTLCaptureDescriptorInternal.SetSuspendAfterCapture]
 //   - [IMTLCaptureDescriptorInternal.IncludeBacktrace]
 //   - [IMTLCaptureDescriptorInternal.SetIncludeBacktrace]
-//   - [IMTLCaptureDescriptorInternal.CompletionHandler]
+//   - [IMTLCaptureDescriptorInternal.SessionID]
+//   - [IMTLCaptureDescriptorInternal.SetSessionID]
 //   - [IMTLCaptureDescriptorInternal.SetCompletionHandler]
+//   - [IMTLCaptureDescriptorInternal.SuspendAfterCapture]
+//   - [IMTLCaptureDescriptorInternal.SetSuspendAfterCapture]
+//   - [IMTLCaptureDescriptorInternal.ToolTriggeredCapture]
+//   - [IMTLCaptureDescriptorInternal.SetToolTriggeredCapture]
+//   - [IMTLCaptureDescriptorInternal.TriggerHitsToEnd]
+//   - [IMTLCaptureDescriptorInternal.SetTriggerHitsToEnd]
+//   - [IMTLCaptureDescriptorInternal.TriggerHitsToStart]
+//   - [IMTLCaptureDescriptorInternal.SetTriggerHitsToStart]
 type IMTLCaptureDescriptorInternal interface {
 	metal.IMTLCaptureDescriptor
 
 	// Topic: Methods
 
-	SessionID() uint64
-	SetSessionID(value uint64)
-	CaptureMode() uint64
-	SetCaptureMode(value uint64)
-	TriggerHitsToStart() uint64
-	SetTriggerHitsToStart(value uint64)
-	TriggerHitsToEnd() uint64
-	SetTriggerHitsToEnd(value uint64)
 	ApiTriggeredCapture() bool
 	SetApiTriggeredCapture(value bool)
-	ToolTriggeredCapture() bool
-	SetToolTriggeredCapture(value bool)
+	CaptureMode() uint64
+	SetCaptureMode(value uint64)
 	IgnoreUnusedResources() bool
 	SetIgnoreUnusedResources(value bool)
-	SuspendAfterCapture() bool
-	SetSuspendAfterCapture(value bool)
 	IncludeBacktrace() bool
 	SetIncludeBacktrace(value bool)
-	CompletionHandler() unsafe.Pointer
-	SetCompletionHandler(value unsafe.Pointer)
+	SessionID() uint64
+	SetSessionID(value uint64)
+	SetCompletionHandler(handler ErrorHandler)
+	SuspendAfterCapture() bool
+	SetSuspendAfterCapture(value bool)
+	ToolTriggeredCapture() bool
+	SetToolTriggeredCapture(value bool)
+	TriggerHitsToEnd() uint64
+	SetTriggerHitsToEnd(value uint64)
+	TriggerHitsToStart() uint64
+	SetTriggerHitsToStart(value uint64)
 }
 
 // Init initializes the instance.
@@ -147,12 +144,17 @@ func NewMTLCaptureDescriptorInternal() MTLCaptureDescriptorInternal {
 	return rv
 }
 
-func (m MTLCaptureDescriptorInternal) SessionID() uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("sessionID"))
+func (m MTLCaptureDescriptorInternal) SetCompletionHandler(handler ErrorHandler) {
+	_block0, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setCompletionHandler:"), _block0)
+}
+
+func (m MTLCaptureDescriptorInternal) ApiTriggeredCapture() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("apiTriggeredCapture"))
 	return rv
 }
-func (m MTLCaptureDescriptorInternal) SetSessionID(value uint64) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSessionID:"), value)
+func (m MTLCaptureDescriptorInternal) SetApiTriggeredCapture(value bool) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setApiTriggeredCapture:"), value)
 }
 func (m MTLCaptureDescriptorInternal) CaptureMode() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("captureMode"))
@@ -161,47 +163,12 @@ func (m MTLCaptureDescriptorInternal) CaptureMode() uint64 {
 func (m MTLCaptureDescriptorInternal) SetCaptureMode(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCaptureMode:"), value)
 }
-func (m MTLCaptureDescriptorInternal) TriggerHitsToStart() uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("triggerHitsToStart"))
-	return rv
-}
-func (m MTLCaptureDescriptorInternal) SetTriggerHitsToStart(value uint64) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTriggerHitsToStart:"), value)
-}
-func (m MTLCaptureDescriptorInternal) TriggerHitsToEnd() uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("triggerHitsToEnd"))
-	return rv
-}
-func (m MTLCaptureDescriptorInternal) SetTriggerHitsToEnd(value uint64) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTriggerHitsToEnd:"), value)
-}
-func (m MTLCaptureDescriptorInternal) ApiTriggeredCapture() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("apiTriggeredCapture"))
-	return rv
-}
-func (m MTLCaptureDescriptorInternal) SetApiTriggeredCapture(value bool) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setApiTriggeredCapture:"), value)
-}
-func (m MTLCaptureDescriptorInternal) ToolTriggeredCapture() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("toolTriggeredCapture"))
-	return rv
-}
-func (m MTLCaptureDescriptorInternal) SetToolTriggeredCapture(value bool) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setToolTriggeredCapture:"), value)
-}
 func (m MTLCaptureDescriptorInternal) IgnoreUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("ignoreUnusedResources"))
 	return rv
 }
 func (m MTLCaptureDescriptorInternal) SetIgnoreUnusedResources(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIgnoreUnusedResources:"), value)
-}
-func (m MTLCaptureDescriptorInternal) SuspendAfterCapture() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("suspendAfterCapture"))
-	return rv
-}
-func (m MTLCaptureDescriptorInternal) SetSuspendAfterCapture(value bool) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSuspendAfterCapture:"), value)
 }
 func (m MTLCaptureDescriptorInternal) IncludeBacktrace() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("includeBacktrace"))
@@ -210,10 +177,53 @@ func (m MTLCaptureDescriptorInternal) IncludeBacktrace() bool {
 func (m MTLCaptureDescriptorInternal) SetIncludeBacktrace(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIncludeBacktrace:"), value)
 }
-func (m MTLCaptureDescriptorInternal) CompletionHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("completionHandler"))
+func (m MTLCaptureDescriptorInternal) SessionID() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("sessionID"))
 	return rv
 }
-func (m MTLCaptureDescriptorInternal) SetCompletionHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCompletionHandler:"), value)
+func (m MTLCaptureDescriptorInternal) SetSessionID(value uint64) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSessionID:"), value)
+}
+func (m MTLCaptureDescriptorInternal) SuspendAfterCapture() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("suspendAfterCapture"))
+	return rv
+}
+func (m MTLCaptureDescriptorInternal) SetSuspendAfterCapture(value bool) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSuspendAfterCapture:"), value)
+}
+func (m MTLCaptureDescriptorInternal) ToolTriggeredCapture() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("toolTriggeredCapture"))
+	return rv
+}
+func (m MTLCaptureDescriptorInternal) SetToolTriggeredCapture(value bool) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setToolTriggeredCapture:"), value)
+}
+func (m MTLCaptureDescriptorInternal) TriggerHitsToEnd() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("triggerHitsToEnd"))
+	return rv
+}
+func (m MTLCaptureDescriptorInternal) SetTriggerHitsToEnd(value uint64) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTriggerHitsToEnd:"), value)
+}
+func (m MTLCaptureDescriptorInternal) TriggerHitsToStart() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("triggerHitsToStart"))
+	return rv
+}
+func (m MTLCaptureDescriptorInternal) SetTriggerHitsToStart(value uint64) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTriggerHitsToStart:"), value)
+}
+
+// Set is a synchronous wrapper around [MTLCaptureDescriptorInternal.SetCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (m MTLCaptureDescriptorInternal) Set(ctx context.Context) error {
+	done := make(chan error, 1)
+	m.SetCompletionHandler(func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

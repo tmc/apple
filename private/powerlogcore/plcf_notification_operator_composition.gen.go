@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,24 +46,22 @@ func (pc PLCFNotificationOperatorCompositionClass) Alloc() PLCFNotificationOpera
 
 // # Methods
 //
-//   - [PLCFNotificationOperatorComposition.ListenForNotifications]
-//   - [PLCFNotificationOperatorComposition.Dealloc]
-//   - [PLCFNotificationOperatorComposition.InitWithOperatorForNotificationRequireStateWithBlock]
-//   - [PLCFNotificationOperatorComposition.InitWithWorkQueueForNotificationRequireStateWithBlock]
-//   - [PLCFNotificationOperatorComposition.Operator]
-//   - [PLCFNotificationOperatorComposition.SetOperator]
-//   - [PLCFNotificationOperatorComposition.WorkQueue]
-//   - [PLCFNotificationOperatorComposition.SetWorkQueue]
 //   - [PLCFNotificationOperatorComposition.IsStateRequired]
 //   - [PLCFNotificationOperatorComposition.SetIsStateRequired]
-//   - [PLCFNotificationOperatorComposition.StateToken]
-//   - [PLCFNotificationOperatorComposition.SetStateToken]
+//   - [PLCFNotificationOperatorComposition.ListenForNotifications]
 //   - [PLCFNotificationOperatorComposition.ListeningForNotifications]
 //   - [PLCFNotificationOperatorComposition.SetListeningForNotifications]
 //   - [PLCFNotificationOperatorComposition.NotificationName]
 //   - [PLCFNotificationOperatorComposition.SetNotificationName]
-//   - [PLCFNotificationOperatorComposition.OperatorBlock]
+//   - [PLCFNotificationOperatorComposition.Operator]
+//   - [PLCFNotificationOperatorComposition.SetOperator]
 //   - [PLCFNotificationOperatorComposition.SetOperatorBlock]
+//   - [PLCFNotificationOperatorComposition.StateToken]
+//   - [PLCFNotificationOperatorComposition.SetStateToken]
+//   - [PLCFNotificationOperatorComposition.WorkQueue]
+//   - [PLCFNotificationOperatorComposition.SetWorkQueue]
+//   - [PLCFNotificationOperatorComposition.InitWithOperatorForNotificationRequireStateWithBlock]
+//   - [PLCFNotificationOperatorComposition.InitWithWorkQueueForNotificationRequireStateWithBlock]
 type PLCFNotificationOperatorComposition struct {
 	objectivec.Object
 }
@@ -80,47 +78,43 @@ var _ IPLCFNotificationOperatorComposition = PLCFNotificationOperatorComposition
 //
 // # Methods
 //
-//   - [IPLCFNotificationOperatorComposition.ListenForNotifications]
-//   - [IPLCFNotificationOperatorComposition.Dealloc]
-//   - [IPLCFNotificationOperatorComposition.InitWithOperatorForNotificationRequireStateWithBlock]
-//   - [IPLCFNotificationOperatorComposition.InitWithWorkQueueForNotificationRequireStateWithBlock]
-//   - [IPLCFNotificationOperatorComposition.Operator]
-//   - [IPLCFNotificationOperatorComposition.SetOperator]
-//   - [IPLCFNotificationOperatorComposition.WorkQueue]
-//   - [IPLCFNotificationOperatorComposition.SetWorkQueue]
 //   - [IPLCFNotificationOperatorComposition.IsStateRequired]
 //   - [IPLCFNotificationOperatorComposition.SetIsStateRequired]
-//   - [IPLCFNotificationOperatorComposition.StateToken]
-//   - [IPLCFNotificationOperatorComposition.SetStateToken]
+//   - [IPLCFNotificationOperatorComposition.ListenForNotifications]
 //   - [IPLCFNotificationOperatorComposition.ListeningForNotifications]
 //   - [IPLCFNotificationOperatorComposition.SetListeningForNotifications]
 //   - [IPLCFNotificationOperatorComposition.NotificationName]
 //   - [IPLCFNotificationOperatorComposition.SetNotificationName]
-//   - [IPLCFNotificationOperatorComposition.OperatorBlock]
+//   - [IPLCFNotificationOperatorComposition.Operator]
+//   - [IPLCFNotificationOperatorComposition.SetOperator]
 //   - [IPLCFNotificationOperatorComposition.SetOperatorBlock]
+//   - [IPLCFNotificationOperatorComposition.StateToken]
+//   - [IPLCFNotificationOperatorComposition.SetStateToken]
+//   - [IPLCFNotificationOperatorComposition.WorkQueue]
+//   - [IPLCFNotificationOperatorComposition.SetWorkQueue]
+//   - [IPLCFNotificationOperatorComposition.InitWithOperatorForNotificationRequireStateWithBlock]
+//   - [IPLCFNotificationOperatorComposition.InitWithWorkQueueForNotificationRequireStateWithBlock]
 type IPLCFNotificationOperatorComposition interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ListenForNotifications(notifications bool) bool
-	Dealloc()
-	InitWithOperatorForNotificationRequireStateWithBlock(_operator objectivec.IObject, notification objectivec.IObject, state bool, block unsafe.Pointer) PLCFNotificationOperatorComposition
-	InitWithWorkQueueForNotificationRequireStateWithBlock(queue objectivec.IObject, notification objectivec.IObject, state bool, block unsafe.Pointer) PLCFNotificationOperatorComposition
-	Operator() IPLOperator
-	SetOperator(value IPLOperator)
-	WorkQueue() objectivec.Object
-	SetWorkQueue(value objectivec.Object)
 	IsStateRequired() bool
 	SetIsStateRequired(value bool)
-	StateToken() int
-	SetStateToken(value int)
+	ListenForNotifications(notifications bool) bool
 	ListeningForNotifications() bool
 	SetListeningForNotifications(value bool)
 	NotificationName() string
 	SetNotificationName(value string)
-	OperatorBlock() unsafe.Pointer
-	SetOperatorBlock(value unsafe.Pointer)
+	Operator() IPLOperator
+	SetOperator(value IPLOperator)
+	SetOperatorBlock(block VoidHandler)
+	StateToken() int32
+	SetStateToken(value int32)
+	WorkQueue() objectivec.Object
+	SetWorkQueue(value objectivec.Object)
+	InitWithOperatorForNotificationRequireStateWithBlock(operator objectivec.IObject, notification objectivec.IObject, state bool, block VoidHandler) PLCFNotificationOperatorComposition
+	InitWithWorkQueueForNotificationRequireStateWithBlock(queue objectivec.IObject, notification objectivec.IObject, state bool, block VoidHandler) PLCFNotificationOperatorComposition
 }
 
 // Init initializes the instance.
@@ -142,61 +136,34 @@ func NewPLCFNotificationOperatorComposition() PLCFNotificationOperatorCompositio
 	return rv
 }
 
-func NewPLCFNotificationOperatorCompositionWithOperatorForNotificationRequireStateWithBlock(_operator objectivec.IObject, notification objectivec.IObject, state bool, block unsafe.Pointer) PLCFNotificationOperatorComposition {
-	instance := getPLCFNotificationOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forNotification:requireState:withBlock:"), _operator, notification, state, block)
-	return PLCFNotificationOperatorCompositionFromID(rv)
-}
-
-func NewPLCFNotificationOperatorCompositionWithWorkQueueForNotificationRequireStateWithBlock(queue objectivec.IObject, notification objectivec.IObject, state bool, block unsafe.Pointer) PLCFNotificationOperatorComposition {
-	instance := getPLCFNotificationOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWorkQueue:forNotification:requireState:withBlock:"), queue, notification, state, block)
-	return PLCFNotificationOperatorCompositionFromID(rv)
-}
-
 func (p PLCFNotificationOperatorComposition) ListenForNotifications(notifications bool) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("listenForNotifications:"), notifications)
 	return rv
 }
-func (p PLCFNotificationOperatorComposition) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
+
+var _plcfnotificationoperatorcomposition_setoperatorblock_p0_key byte
+
+func (p PLCFNotificationOperatorComposition) SetOperatorBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
-func (p PLCFNotificationOperatorComposition) InitWithOperatorForNotificationRequireStateWithBlock(_operator objectivec.IObject, notification objectivec.IObject, state bool, block unsafe.Pointer) PLCFNotificationOperatorComposition {
-	rv := objc.SendIfResponds[PLCFNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotification:requireState:withBlock:"), _operator, notification, state, block)
+func (p PLCFNotificationOperatorComposition) InitWithOperatorForNotificationRequireStateWithBlock(operator objectivec.IObject, notification objectivec.IObject, state bool, block VoidHandler) PLCFNotificationOperatorComposition {
+	_block3, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLCFNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotification:requireState:withBlock:"), operator, notification, state, _block3)
 	return rv
 }
-func (p PLCFNotificationOperatorComposition) InitWithWorkQueueForNotificationRequireStateWithBlock(queue objectivec.IObject, notification objectivec.IObject, state bool, block unsafe.Pointer) PLCFNotificationOperatorComposition {
-	rv := objc.SendIfResponds[PLCFNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotification:requireState:withBlock:"), queue, notification, state, block)
+func (p PLCFNotificationOperatorComposition) InitWithWorkQueueForNotificationRequireStateWithBlock(queue objectivec.IObject, notification objectivec.IObject, state bool, block VoidHandler) PLCFNotificationOperatorComposition {
+	_block3, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLCFNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotification:requireState:withBlock:"), queue, notification, state, _block3)
 	return rv
 }
 
-func (p PLCFNotificationOperatorComposition) Operator() IPLOperator {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("operator"))
-	return PLOperatorFromID(objc.ID(rv))
-}
-func (p PLCFNotificationOperatorComposition) SetOperator(value IPLOperator) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperator:"), value)
-}
-func (p PLCFNotificationOperatorComposition) WorkQueue() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("workQueue"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (p PLCFNotificationOperatorComposition) SetWorkQueue(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWorkQueue:"), value)
-}
 func (p PLCFNotificationOperatorComposition) IsStateRequired() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isStateRequired"))
 	return rv
 }
 func (p PLCFNotificationOperatorComposition) SetIsStateRequired(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIsStateRequired:"), value)
-}
-func (p PLCFNotificationOperatorComposition) StateToken() int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("stateToken"))
-	return rv
-}
-func (p PLCFNotificationOperatorComposition) SetStateToken(value int) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStateToken:"), value)
 }
 func (p PLCFNotificationOperatorComposition) ListeningForNotifications() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("listeningForNotifications"))
@@ -212,10 +179,69 @@ func (p PLCFNotificationOperatorComposition) NotificationName() string {
 func (p PLCFNotificationOperatorComposition) SetNotificationName(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNotificationName:"), objc.String(value))
 }
-func (p PLCFNotificationOperatorComposition) OperatorBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("operatorBlock"))
+func (p PLCFNotificationOperatorComposition) Operator() IPLOperator {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("operator"))
+	return PLOperatorFromID(objc.ID(rv))
+}
+func (p PLCFNotificationOperatorComposition) SetOperator(value IPLOperator) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperator:"), value)
+}
+func (p PLCFNotificationOperatorComposition) StateToken() int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("stateToken"))
 	return rv
 }
-func (p PLCFNotificationOperatorComposition) SetOperatorBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), value)
+func (p PLCFNotificationOperatorComposition) SetStateToken(value int32) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStateToken:"), value)
+}
+func (p PLCFNotificationOperatorComposition) WorkQueue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("workQueue"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLCFNotificationOperatorComposition) SetWorkQueue(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWorkQueue:"), value)
+}
+
+// SetOperatorBlockSync is a synchronous wrapper around [PLCFNotificationOperatorComposition.SetOperatorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLCFNotificationOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetOperatorBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitWithOperatorForNotificationRequireStateWithBlockSync is a synchronous wrapper around [PLCFNotificationOperatorComposition.InitWithOperatorForNotificationRequireStateWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLCFNotificationOperatorComposition) InitWithOperatorForNotificationRequireStateWithBlockSync(ctx context.Context, operator objectivec.IObject, notification objectivec.IObject, state bool) error {
+	done := make(chan struct{}, 1)
+	p.InitWithOperatorForNotificationRequireStateWithBlock(operator, notification, state, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitWithWorkQueueForNotificationRequireStateWithBlockSync is a synchronous wrapper around [PLCFNotificationOperatorComposition.InitWithWorkQueueForNotificationRequireStateWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLCFNotificationOperatorComposition) InitWithWorkQueueForNotificationRequireStateWithBlockSync(ctx context.Context, queue objectivec.IObject, notification objectivec.IObject, state bool) error {
+	done := make(chan struct{}, 1)
+	p.InitWithWorkQueueForNotificationRequireStateWithBlock(queue, notification, state, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

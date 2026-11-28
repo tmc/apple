@@ -119,7 +119,7 @@ func NewMLModelAssetDescriptionVendorWithResourceFactory(factory objectivec.IObj
 
 func (m MLModelAssetDescriptionVendor) _modelAssetDescriptionWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_modelAssetDescriptionWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_modelAssetDescriptionWithCompletionHandler:"), _block0)
 }
 
 // ModelAssetDescriptionWithCompletionHandler is an exported wrapper for the private method _modelAssetDescriptionWithCompletionHandler.
@@ -138,15 +138,15 @@ func (m MLModelAssetDescriptionVendor) CanModelAssetDescriptionWithCompletionHan
 }
 func (m MLModelAssetDescriptionVendor) FunctionNamesWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionNamesWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("functionNamesWithCompletionHandler:"), _block0)
 }
 func (m MLModelAssetDescriptionVendor) ModelDescriptionOfFunctionNamedCompletionHandler(named objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescriptionOfFunctionNamed:completionHandler:"), named, _block1)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelDescriptionOfFunctionNamed:completionHandler:"), named, _block1)
 }
 func (m MLModelAssetDescriptionVendor) ModelDescriptionWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("modelDescriptionWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("modelDescriptionWithCompletionHandler:"), _block0)
 }
 func (m MLModelAssetDescriptionVendor) InitWithResourceFactory(factory objectivec.IObject) MLModelAssetDescriptionVendor {
 	rv := objc.SendIfResponds[MLModelAssetDescriptionVendor](m.ID, objc.Sel("initWithResourceFactory:"), factory)

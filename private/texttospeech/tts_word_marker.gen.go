@@ -91,8 +91,8 @@ type ITTSWordMarker interface {
 	ByteOffset() int64
 	SetByteOffset(value int64)
 	MarkType() int64
-	WordRange() foundation.Range
-	SetWordRange(value foundation.Range)
+	WordRange() foundation.NSRange
+	SetWordRange(value foundation.NSRange)
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -149,10 +149,10 @@ func (t TTSWordMarker) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](t.ID, objc.Sel("superclass"))
 	return rv
 }
-func (t TTSWordMarker) WordRange() foundation.Range {
+func (t TTSWordMarker) WordRange() foundation.NSRange {
 	rv := objc.SendIfResponds[foundation.NSRange](t.ID, objc.Sel("wordRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
-func (t TTSWordMarker) SetWordRange(value foundation.Range) {
+func (t TTSWordMarker) SetWordRange(value foundation.NSRange) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setWordRange:"), value)
 }

@@ -44,11 +44,11 @@ func (pc PLMetricdLifecycleManagerClass) Alloc() PLMetricdLifecycleManager {
 
 // # Methods
 //
+//   - [PLMetricdLifecycleManager.IsActive]
+//   - [PLMetricdLifecycleManager.SetIsActive]
 //   - [PLMetricdLifecycleManager.SignalActive]
 //   - [PLMetricdLifecycleManager.SignalInactive]
 //   - [PLMetricdLifecycleManager.StopMetricd]
-//   - [PLMetricdLifecycleManager.IsActive]
-//   - [PLMetricdLifecycleManager.SetIsActive]
 type PLMetricdLifecycleManager struct {
 	objectivec.Object
 }
@@ -65,21 +65,21 @@ var _ IPLMetricdLifecycleManager = PLMetricdLifecycleManager{}
 //
 // # Methods
 //
+//   - [IPLMetricdLifecycleManager.IsActive]
+//   - [IPLMetricdLifecycleManager.SetIsActive]
 //   - [IPLMetricdLifecycleManager.SignalActive]
 //   - [IPLMetricdLifecycleManager.SignalInactive]
 //   - [IPLMetricdLifecycleManager.StopMetricd]
-//   - [IPLMetricdLifecycleManager.IsActive]
-//   - [IPLMetricdLifecycleManager.SetIsActive]
 type IPLMetricdLifecycleManager interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	IsActive() bool
+	SetIsActive(value bool)
 	SignalActive()
 	SignalInactive()
 	StopMetricd()
-	IsActive() bool
-	SetIsActive(value bool)
 }
 
 // Init initializes the instance.

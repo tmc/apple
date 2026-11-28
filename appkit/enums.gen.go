@@ -7897,7 +7897,7 @@ func (e NSTextAlignment) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/Dimension
-type NSTextBlockDimension uint
+type NSTextBlockDimension int
 
 const (
 	// NSTextBlockHeight: Height of the text block.
@@ -7959,7 +7959,7 @@ func (e NSTextBlockLayer) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/ValueType
-type NSTextBlockValueType uint
+type NSTextBlockValueType int
 
 const (
 	// NSTextBlockAbsoluteValueType: Absolute value in points.
@@ -7980,7 +7980,7 @@ func (e NSTextBlockValueType) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/VerticalAlignment-swift.enum
-type NSTextBlockVerticalAlignment uint
+type NSTextBlockVerticalAlignment int
 
 const (
 	// NSTextBlockBaselineAlignment: Aligns adjacent blocks at the baseline of the first line of text in the block.
@@ -8828,7 +8828,7 @@ func (e NSTextTabType) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextTable/LayoutAlgorithm-swift.enum
-type NSTextTableLayoutAlgorithm uint
+type NSTextTableLayoutAlgorithm int
 
 const (
 	// NSTextTableAutomaticLayoutAlgorithm: Specifies automatic layout algorithm
@@ -9860,17 +9860,21 @@ type NSViewExclusiveGestureBehavior int
 
 const (
 	// NSViewExclusiveGestureBehaviorExclusive: This view and its subviews have exclusive gestures
-	NSViewExclusiveGestureBehaviorExclusive NSViewExclusiveGestureBehavior = 0
+	NSViewExclusiveGestureBehaviorExclusive NSViewExclusiveGestureBehavior = 1
 	// NSViewExclusiveGestureBehaviorInherit: Inherit from superview
 	NSViewExclusiveGestureBehaviorInherit NSViewExclusiveGestureBehavior = 0
 	// NSViewExclusiveGestureBehaviorNotExclusive: This view and its subviews do not have exclusive gestures
-	NSViewExclusiveGestureBehaviorNotExclusive NSViewExclusiveGestureBehavior = 0
+	NSViewExclusiveGestureBehaviorNotExclusive NSViewExclusiveGestureBehavior = 2
 )
 
 func (e NSViewExclusiveGestureBehavior) String() string {
 	switch e {
 	case NSViewExclusiveGestureBehaviorExclusive:
 		return "NSViewExclusiveGestureBehaviorExclusive"
+	case NSViewExclusiveGestureBehaviorInherit:
+		return "NSViewExclusiveGestureBehaviorInherit"
+	case NSViewExclusiveGestureBehaviorNotExclusive:
+		return "NSViewExclusiveGestureBehaviorNotExclusive"
 	default:
 		return fmt.Sprintf("NSViewExclusiveGestureBehavior(%d)", e)
 	}
@@ -10887,18 +10891,27 @@ func (e NSWritingToolsCoordinatorTextAnimation) String() string {
 type NSWritingToolsCoordinatorTextReplacementReason int
 
 const (
+	NSWritingToolsCoordinatorTextReplacementReasonAccepted NSWritingToolsCoordinatorTextReplacementReason = 2
 	// NSWritingToolsCoordinatorTextReplacementReasonInteractive: An option to animate the replacement of text in your view.
 	NSWritingToolsCoordinatorTextReplacementReasonInteractive NSWritingToolsCoordinatorTextReplacementReason = 0
 	// NSWritingToolsCoordinatorTextReplacementReasonNoninteractive: An option to replace the text in your view without animating the change.
 	NSWritingToolsCoordinatorTextReplacementReasonNoninteractive NSWritingToolsCoordinatorTextReplacementReason = 1
+	NSWritingToolsCoordinatorTextReplacementReasonRejected       NSWritingToolsCoordinatorTextReplacementReason = 3
+	NSWritingToolsCoordinatorTextReplacementReasonTemporary      NSWritingToolsCoordinatorTextReplacementReason = 4
 )
 
 func (e NSWritingToolsCoordinatorTextReplacementReason) String() string {
 	switch e {
+	case NSWritingToolsCoordinatorTextReplacementReasonAccepted:
+		return "NSWritingToolsCoordinatorTextReplacementReasonAccepted"
 	case NSWritingToolsCoordinatorTextReplacementReasonInteractive:
 		return "NSWritingToolsCoordinatorTextReplacementReasonInteractive"
 	case NSWritingToolsCoordinatorTextReplacementReasonNoninteractive:
 		return "NSWritingToolsCoordinatorTextReplacementReasonNoninteractive"
+	case NSWritingToolsCoordinatorTextReplacementReasonRejected:
+		return "NSWritingToolsCoordinatorTextReplacementReasonRejected"
+	case NSWritingToolsCoordinatorTextReplacementReasonTemporary:
+		return "NSWritingToolsCoordinatorTextReplacementReasonTemporary"
 	default:
 		return fmt.Sprintf("NSWritingToolsCoordinatorTextReplacementReason(%d)", e)
 	}

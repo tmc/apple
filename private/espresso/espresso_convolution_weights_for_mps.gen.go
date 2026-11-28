@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [EspressoConvolutionWeightsForMPS] class.
@@ -105,7 +104,7 @@ type IEspressoConvolutionWeightsForMPS interface {
 	RangesForUInt8Kernel() unsafe.Pointer
 	Ready() bool
 	Weights() unsafe.Pointer
-	InitWithParams(params appleneuralengine.ConvolutionUniforms) EspressoConvolutionWeightsForMPS
+	InitWithParams(params ConvolutionUniforms) EspressoConvolutionWeightsForMPS
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -131,7 +130,7 @@ func NewEspressoConvolutionWeightsForMPS() EspressoConvolutionWeightsForMPS {
 	return rv
 }
 
-func NewEspressoConvolutionWeightsForMPSWithParams(params appleneuralengine.ConvolutionUniforms) EspressoConvolutionWeightsForMPS {
+func NewEspressoConvolutionWeightsForMPSWithParams(params ConvolutionUniforms) EspressoConvolutionWeightsForMPS {
 	instance := getEspressoConvolutionWeightsForMPSClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return EspressoConvolutionWeightsForMPSFromID(rv)
@@ -158,7 +157,7 @@ func (e EspressoConvolutionWeightsForMPS) LookupTableForUInt8Kernel() unsafe.Poi
 	return rv
 }
 func (e EspressoConvolutionWeightsForMPS) Purge() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("purge"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("purge"))
 }
 func (e EspressoConvolutionWeightsForMPS) RangesForUInt8Kernel() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("rangesForUInt8Kernel"))
@@ -172,7 +171,7 @@ func (e EspressoConvolutionWeightsForMPS) Weights() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("weights"))
 	return rv
 }
-func (e EspressoConvolutionWeightsForMPS) InitWithParams(params appleneuralengine.ConvolutionUniforms) EspressoConvolutionWeightsForMPS {
+func (e EspressoConvolutionWeightsForMPS) InitWithParams(params ConvolutionUniforms) EspressoConvolutionWeightsForMPS {
 	rv := objc.SendIfResponds[EspressoConvolutionWeightsForMPS](e.ID, objc.Sel("initWithParams:"), params)
 	return rv
 }

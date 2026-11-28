@@ -124,10 +124,59 @@ func NewMetricPlaybackModeSwitchEventWithCoder(coder foundation.INSCoder) AVMetr
 	return NewAVMetricPlaybackModeSwitchEventWithCoder(coder)
 }
 
+// NewAVMetricPlaybackModeSwitchEventChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVMetricPlaybackModeSwitchEventChecked() (AVMetricPlaybackModeSwitchEvent, error) {
+	if getAVMetricPlaybackModeSwitchEventClass().class == 0 {
+		return AVMetricPlaybackModeSwitchEvent{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVMetricPlaybackModeSwitchEventClass().class), objc.Sel("new")) {
+		return AVMetricPlaybackModeSwitchEvent{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVMetricPlaybackModeSwitchEventClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVMetricPlaybackModeSwitchEvent{}, objc.ErrInitFailed
+	}
+	return AVMetricPlaybackModeSwitchEventFromID(rv), nil
+}
+
+// NewAVMetricPlaybackModeSwitchEventWithCoderChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVMetricPlaybackModeSwitchEventWithCoderChecked(coder foundation.INSCoder) (AVMetricPlaybackModeSwitchEvent, error) {
+	if getAVMetricPlaybackModeSwitchEventClass().class == 0 {
+		return AVMetricPlaybackModeSwitchEvent{}, &objc.UnrecognizedSelectorError{Selector: "initWithCoder:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVMetricPlaybackModeSwitchEventClass().class), objc.Sel("alloc")) {
+		return AVMetricPlaybackModeSwitchEvent{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVMetricPlaybackModeSwitchEventClass().Alloc()
+	if instance.ID == 0 {
+		return AVMetricPlaybackModeSwitchEvent{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVMetricPlaybackModeSwitchEvent{}, &objc.UnrecognizedSelectorError{Selector: "initWithCoder:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
+	if rv == 0 {
+		return AVMetricPlaybackModeSwitchEvent{}, objc.ErrInitFailed
+	}
+	return AVMetricPlaybackModeSwitchEventFromID(rv), nil
+}
+
 // Returns the mode into which playback entered.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlaybackModeSwitchEvent/mode
 func (m AVMetricPlaybackModeSwitchEvent) Mode() AVMetricPlaybackMode {
 	rv := objc.Send[AVMetricPlaybackMode](m.ID, objc.Sel("mode"))
 	return AVMetricPlaybackMode(rv)
+}
+
+// ModeChecked calls Mode if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (m AVMetricPlaybackModeSwitchEvent) ModeChecked() (AVMetricPlaybackMode, error) {
+	if !objc.RespondsToSelector(m.ID, objc.Sel("mode")) {
+		return *new(AVMetricPlaybackMode), &objc.UnrecognizedSelectorError{Selector: "mode"}
+	}
+	return m.Mode(), nil
 }

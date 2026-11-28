@@ -4,6 +4,7 @@ package ganachebufferviewer
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,14 +45,14 @@ func (gc GanacheBufferViewerDataSourceFilterClass) Alloc() GanacheBufferViewerDa
 
 // # Methods
 //
-//   - [GanacheBufferViewerDataSourceFilter.CountColumns]
-//   - [GanacheBufferViewerDataSourceFilter.IndexAtRowColumn]
 //   - [GanacheBufferViewerDataSourceFilter.Cancel]
 //   - [GanacheBufferViewerDataSourceFilter.Count]
+//   - [GanacheBufferViewerDataSourceFilter.CountColumns]
 //   - [GanacheBufferViewerDataSourceFilter.FirstMatch]
-//   - [GanacheBufferViewerDataSourceFilter.PrevMatch]
-//   - [GanacheBufferViewerDataSourceFilter.NextMatch]
+//   - [GanacheBufferViewerDataSourceFilter.IndexAtRowColumn]
 //   - [GanacheBufferViewerDataSourceFilter.MatchIndexAtRowColumn]
+//   - [GanacheBufferViewerDataSourceFilter.NextMatch]
+//   - [GanacheBufferViewerDataSourceFilter.PrevMatch]
 //   - [GanacheBufferViewerDataSourceFilter.ResultMatchAtIndexRowColumn]
 //   - [GanacheBufferViewerDataSourceFilter.InitWithDataSourceVisibleColumnsVisibleTypesTokenPredicateDelegate]
 type GanacheBufferViewerDataSourceFilter struct {
@@ -70,14 +71,14 @@ var _ IGanacheBufferViewerDataSourceFilter = GanacheBufferViewerDataSourceFilter
 //
 // # Methods
 //
-//   - [IGanacheBufferViewerDataSourceFilter.CountColumns]
-//   - [IGanacheBufferViewerDataSourceFilter.IndexAtRowColumn]
 //   - [IGanacheBufferViewerDataSourceFilter.Cancel]
 //   - [IGanacheBufferViewerDataSourceFilter.Count]
+//   - [IGanacheBufferViewerDataSourceFilter.CountColumns]
 //   - [IGanacheBufferViewerDataSourceFilter.FirstMatch]
-//   - [IGanacheBufferViewerDataSourceFilter.PrevMatch]
-//   - [IGanacheBufferViewerDataSourceFilter.NextMatch]
+//   - [IGanacheBufferViewerDataSourceFilter.IndexAtRowColumn]
 //   - [IGanacheBufferViewerDataSourceFilter.MatchIndexAtRowColumn]
+//   - [IGanacheBufferViewerDataSourceFilter.NextMatch]
+//   - [IGanacheBufferViewerDataSourceFilter.PrevMatch]
 //   - [IGanacheBufferViewerDataSourceFilter.ResultMatchAtIndexRowColumn]
 //   - [IGanacheBufferViewerDataSourceFilter.InitWithDataSourceVisibleColumnsVisibleTypesTokenPredicateDelegate]
 type IGanacheBufferViewerDataSourceFilter interface {
@@ -85,15 +86,15 @@ type IGanacheBufferViewerDataSourceFilter interface {
 
 	// Topic: Methods
 
-	CountColumns() uint64
-	IndexAtRowColumn(row uint64, column uint64) uint64
 	Cancel()
 	Count() int64
+	CountColumns() uint64
 	FirstMatch() int64
-	PrevMatch(match int64) int64
-	NextMatch(match int64) int64
+	IndexAtRowColumn(row uint64, column uint64) uint64
 	MatchIndexAtRowColumn(row int64, column int64) int64
-	ResultMatchAtIndexRowColumn(index int64, row *int64, column *int64) bool
+	NextMatch(match int64) int64
+	PrevMatch(match int64) int64
+	ResultMatchAtIndexRowColumn(index int64) (int64, int64, bool)
 	InitWithDataSourceVisibleColumnsVisibleTypesTokenPredicateDelegate(source objectivec.IObject, columns objectivec.IObject, types objectivec.IObject, predicate objectivec.IObject, delegate objectivec.IObject) GanacheBufferViewerDataSourceFilter
 }
 
@@ -122,14 +123,6 @@ func NewGanacheBufferViewerDataSourceFilterWithDataSourceVisibleColumnsVisibleTy
 	return GanacheBufferViewerDataSourceFilterFromID(rv)
 }
 
-func (g GanacheBufferViewerDataSourceFilter) CountColumns() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("countColumns"))
-	return rv
-}
-func (g GanacheBufferViewerDataSourceFilter) IndexAtRowColumn(row uint64, column uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("indexAtRow:column:"), row, column)
-	return rv
-}
 func (g GanacheBufferViewerDataSourceFilter) Cancel() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
 }
@@ -137,25 +130,35 @@ func (g GanacheBufferViewerDataSourceFilter) Count() int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("count"))
 	return rv
 }
+func (g GanacheBufferViewerDataSourceFilter) CountColumns() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("countColumns"))
+	return rv
+}
 func (g GanacheBufferViewerDataSourceFilter) FirstMatch() int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("firstMatch"))
 	return rv
 }
-func (g GanacheBufferViewerDataSourceFilter) PrevMatch(match int64) int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("prevMatch:"), match)
-	return rv
-}
-func (g GanacheBufferViewerDataSourceFilter) NextMatch(match int64) int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("nextMatch:"), match)
+func (g GanacheBufferViewerDataSourceFilter) IndexAtRowColumn(row uint64, column uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("indexAtRow:column:"), row, column)
 	return rv
 }
 func (g GanacheBufferViewerDataSourceFilter) MatchIndexAtRowColumn(row int64, column int64) int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("matchIndexAtRow:column:"), row, column)
 	return rv
 }
-func (g GanacheBufferViewerDataSourceFilter) ResultMatchAtIndexRowColumn(index int64, row *int64, column *int64) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("resultMatchAtIndex:row:column:"), index, row, column)
+func (g GanacheBufferViewerDataSourceFilter) NextMatch(match int64) int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("nextMatch:"), match)
 	return rv
+}
+func (g GanacheBufferViewerDataSourceFilter) PrevMatch(match int64) int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("prevMatch:"), match)
+	return rv
+}
+func (g GanacheBufferViewerDataSourceFilter) ResultMatchAtIndexRowColumn(index int64) (int64, int64, bool) {
+	var row int64
+	var column int64
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("resultMatchAtIndex:row:column:"), index, unsafe.Pointer(&row), unsafe.Pointer(&column))
+	return row, column, rv
 }
 func (g GanacheBufferViewerDataSourceFilter) InitWithDataSourceVisibleColumnsVisibleTypesTokenPredicateDelegate(source objectivec.IObject, columns objectivec.IObject, types objectivec.IObject, predicate objectivec.IObject, delegate objectivec.IObject) GanacheBufferViewerDataSourceFilter {
 	rv := objc.SendIfResponds[GanacheBufferViewerDataSourceFilter](g.ID, objc.Sel("initWithDataSource:visibleColumns:visibleTypes:tokenPredicate:delegate:"), source, columns, types, predicate, delegate)

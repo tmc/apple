@@ -165,7 +165,7 @@ type IEspressoFDOverfeatNetwork interface {
 	NeedRetiling(retiling int32) bool
 	ProcessBlobTex(blob unsafe.Pointer, tex objectivec.IObject)
 	ProcessBlobNoRotationTexDoBGRA2RGBA(rotation unsafe.Pointer, tex objectivec.IObject, bgra2rgba bool)
-	ProcessVimageNoRotationTexDoBGRA2RGBA(rotation *appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool)
+	ProcessVimageNoRotationTexDoBGRA2RGBA(rotation appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool)
 	Reset()
 	ResizerCount() int32
 	Retile_and_forward_espresso_gpu_network_at_indexNetPyr(retile_and_forward_espresso_gpu_network_at_index int32, net unsafe.Pointer, pyr unsafe.Pointer)
@@ -204,10 +204,10 @@ func NewEspressoFDOverfeatNetwork() EspressoFDOverfeatNetwork {
 }
 
 func (e EspressoFDOverfeatNetwork) AutoResizeForAspectRatioUseLowPriorityModeGpuPriority(ratio float32, mode bool, priority uint32) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("autoResizeForAspectRatio:useLowPriorityMode:gpuPriority:"), ratio, mode, priority)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("autoResizeForAspectRatio:useLowPriorityMode:gpuPriority:"), ratio, mode, priority)
 }
 func (e EspressoFDOverfeatNetwork) AutoSetupNetBaseNameWeightsScaleConfigSetupModeComputePathAutoAspectRatioForceResetUseLowPriorityModeGpuPriority(name objectivec.IObject, weights objectivec.IObject, config int32, mode int32, path int32, ratio float32, reset bool, mode2 bool, priority uint32) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("autoSetupNetBaseName:weights:scaleConfig:setupMode:computePath:autoAspectRatio:forceReset:useLowPriorityMode:gpuPriority:"), name, weights, config, mode, path, ratio, reset, mode2, priority)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("autoSetupNetBaseName:weights:scaleConfig:setupMode:computePath:autoAspectRatio:forceReset:useLowPriorityMode:gpuPriority:"), name, weights, config, mode, path, ratio, reset, mode2, priority)
 }
 func (e EspressoFDOverfeatNetwork) Default_retile_outputs() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("default_retile_outputs"))
@@ -218,10 +218,10 @@ func (e EspressoFDOverfeatNetwork) ErrorForLayers() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (e EspressoFDOverfeatNetwork) Forward_cpu_network_at_indexPyr(forward_cpu_network_at_index int32, pyr unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("forward_cpu_network_at_index:pyr:"), forward_cpu_network_at_index, pyr)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("forward_cpu_network_at_index:pyr:"), forward_cpu_network_at_index, pyr)
 }
 func (e EspressoFDOverfeatNetwork) GeneratePyramidTex(pyramid unsafe.Pointer, tex objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("generatePyramid:tex:"), pyramid, tex)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("generatePyramid:tex:"), pyramid, tex)
 }
 func (e EspressoFDOverfeatNetwork) GetNumScales() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("getNumScales"))
@@ -236,38 +236,38 @@ func (e EspressoFDOverfeatNetwork) NeedRetiling(retiling int32) bool {
 	return rv
 }
 func (e EspressoFDOverfeatNetwork) ProcessBlobTex(blob unsafe.Pointer, tex objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processBlob:tex:"), blob, tex)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("processBlob:tex:"), blob, tex)
 }
 func (e EspressoFDOverfeatNetwork) ProcessBlobNoRotationTexDoBGRA2RGBA(rotation unsafe.Pointer, tex objectivec.IObject, bgra2rgba bool) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processBlobNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("processBlobNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
 }
-func (e EspressoFDOverfeatNetwork) ProcessVimageNoRotationTexDoBGRA2RGBA(rotation *appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("processVimageNoRotation:tex:doBGRA2RGBA:"), unsafe.Pointer(rotation), tex, bgra2rgba)
+func (e EspressoFDOverfeatNetwork) ProcessVimageNoRotationTexDoBGRA2RGBA(rotation appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("processVimageNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
 }
 func (e EspressoFDOverfeatNetwork) Reset() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("reset"))
 }
 func (e EspressoFDOverfeatNetwork) ResizerCount() int32 {
 	rv := objc.SendIfResponds[int32](e.ID, objc.Sel("resizerCount"))
 	return rv
 }
 func (e EspressoFDOverfeatNetwork) Retile_and_forward_espresso_gpu_network_at_indexNetPyr(retile_and_forward_espresso_gpu_network_at_index int32, net unsafe.Pointer, pyr unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("retile_and_forward_espresso_gpu_network_at_index:net:pyr:"), retile_and_forward_espresso_gpu_network_at_index, net, pyr)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("retile_and_forward_espresso_gpu_network_at_index:net:pyr:"), retile_and_forward_espresso_gpu_network_at_index, net, pyr)
 }
 func (e EspressoFDOverfeatNetwork) Retile_and_forward_espresso_network_at_indexNetPyr(retile_and_forward_espresso_network_at_index int32, net unsafe.Pointer, pyr unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("retile_and_forward_espresso_network_at_index:net:pyr:"), retile_and_forward_espresso_network_at_index, net, pyr)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("retile_and_forward_espresso_network_at_index:net:pyr:"), retile_and_forward_espresso_network_at_index, net, pyr)
 }
 func (e EspressoFDOverfeatNetwork) SetContextCpu(cpu objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setContextCpu:"), cpu)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setContextCpu:"), cpu)
 }
 func (e EspressoFDOverfeatNetwork) SetContextMetal(metal objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setContextMetal:"), metal)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setContextMetal:"), metal)
 }
 func (e EspressoFDOverfeatNetwork) Setup_retile() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setup_retile"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setup_retile"))
 }
 func (e EspressoFDOverfeatNetwork) WipeLayersMemory() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("wipeLayersMemory"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("wipeLayersMemory"))
 }
 
 func (e EspressoFDOverfeatNetwork) Basename() string {

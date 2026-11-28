@@ -45,28 +45,28 @@ func (sc SSCAMLTimeIntervalClass) Alloc() SSCAMLTimeInterval {
 
 // # Methods
 //
-//   - [SSCAMLTimeInterval.DurationSeconds]
-//   - [SSCAMLTimeInterval.DurationMachContinuousTime]
 //   - [SSCAMLTimeInterval.DictionaryRepresentation]
+//   - [SSCAMLTimeInterval.DurationMachContinuousTime]
 //   - [SSCAMLTimeInterval.DurationMs]
-//   - [SSCAMLTimeInterval.JsonDescription]
-//   - [SSCAMLTimeInterval.StartMs]
 //   - [SSCAMLTimeInterval.DurationNanoseconds]
+//   - [SSCAMLTimeInterval.DurationSeconds]
+//   - [SSCAMLTimeInterval.EndDate]
+//   - [SSCAMLTimeInterval.EndMachContinuousTime]
 //   - [SSCAMLTimeInterval.EndMs]
 //   - [SSCAMLTimeInterval.EndNanoseconds]
 //   - [SSCAMLTimeInterval.EndSeconds]
+//   - [SSCAMLTimeInterval.JsonDescription]
+//   - [SSCAMLTimeInterval.StartDate]
+//   - [SSCAMLTimeInterval.StartMachContinuousTime]
+//   - [SSCAMLTimeInterval.StartMs]
 //   - [SSCAMLTimeInterval.StartNanoseconds]
 //   - [SSCAMLTimeInterval.StartSeconds]
-//   - [SSCAMLTimeInterval.InitWithStartMCTEndMCTStartDateEndDateTimebaseRatio]
-//   - [SSCAMLTimeInterval.StartMachContinuousTime]
-//   - [SSCAMLTimeInterval.EndMachContinuousTime]
 //   - [SSCAMLTimeInterval.TimebaseRatio]
-//   - [SSCAMLTimeInterval.StartDate]
-//   - [SSCAMLTimeInterval.EndDate]
+//   - [SSCAMLTimeInterval.InitWithStartMCTEndMCTStartDateEndDateTimebaseRatio]
+//   - [SSCAMLTimeInterval.DebugDescription]
+//   - [SSCAMLTimeInterval.Description]
 //   - [SSCAMLTimeInterval.Hash]
 //   - [SSCAMLTimeInterval.Superclass]
-//   - [SSCAMLTimeInterval.Description]
-//   - [SSCAMLTimeInterval.DebugDescription]
 type SSCAMLTimeInterval struct {
 	objectivec.Object
 }
@@ -83,55 +83,55 @@ var _ ISSCAMLTimeInterval = SSCAMLTimeInterval{}
 //
 // # Methods
 //
-//   - [ISSCAMLTimeInterval.DurationSeconds]
-//   - [ISSCAMLTimeInterval.DurationMachContinuousTime]
 //   - [ISSCAMLTimeInterval.DictionaryRepresentation]
+//   - [ISSCAMLTimeInterval.DurationMachContinuousTime]
 //   - [ISSCAMLTimeInterval.DurationMs]
-//   - [ISSCAMLTimeInterval.JsonDescription]
-//   - [ISSCAMLTimeInterval.StartMs]
 //   - [ISSCAMLTimeInterval.DurationNanoseconds]
+//   - [ISSCAMLTimeInterval.DurationSeconds]
+//   - [ISSCAMLTimeInterval.EndDate]
+//   - [ISSCAMLTimeInterval.EndMachContinuousTime]
 //   - [ISSCAMLTimeInterval.EndMs]
 //   - [ISSCAMLTimeInterval.EndNanoseconds]
 //   - [ISSCAMLTimeInterval.EndSeconds]
+//   - [ISSCAMLTimeInterval.JsonDescription]
+//   - [ISSCAMLTimeInterval.StartDate]
+//   - [ISSCAMLTimeInterval.StartMachContinuousTime]
+//   - [ISSCAMLTimeInterval.StartMs]
 //   - [ISSCAMLTimeInterval.StartNanoseconds]
 //   - [ISSCAMLTimeInterval.StartSeconds]
-//   - [ISSCAMLTimeInterval.InitWithStartMCTEndMCTStartDateEndDateTimebaseRatio]
-//   - [ISSCAMLTimeInterval.StartMachContinuousTime]
-//   - [ISSCAMLTimeInterval.EndMachContinuousTime]
 //   - [ISSCAMLTimeInterval.TimebaseRatio]
-//   - [ISSCAMLTimeInterval.StartDate]
-//   - [ISSCAMLTimeInterval.EndDate]
+//   - [ISSCAMLTimeInterval.InitWithStartMCTEndMCTStartDateEndDateTimebaseRatio]
+//   - [ISSCAMLTimeInterval.DebugDescription]
+//   - [ISSCAMLTimeInterval.Description]
 //   - [ISSCAMLTimeInterval.Hash]
 //   - [ISSCAMLTimeInterval.Superclass]
-//   - [ISSCAMLTimeInterval.Description]
-//   - [ISSCAMLTimeInterval.DebugDescription]
 type ISSCAMLTimeInterval interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DurationSeconds() float32
-	DurationMachContinuousTime() uint64
 	DictionaryRepresentation() objectivec.IObject
+	DurationMachContinuousTime() uint64
 	DurationMs() float64
-	JsonDescription(description uint64) objectivec.IObject
-	StartMs() float64
 	DurationNanoseconds() uint64
+	DurationSeconds() float32
+	EndDate() foundation.NSDate
+	EndMachContinuousTime() uint64
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
+	JsonDescription(description uint64) objectivec.IObject
+	StartDate() foundation.NSDate
+	StartMachContinuousTime() uint64
+	StartMs() float64
 	StartNanoseconds() uint64
 	StartSeconds() float64
-	InitWithStartMCTEndMCTStartDateEndDateTimebaseRatio(mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject, ratio float64) SSCAMLTimeInterval
-	StartMachContinuousTime() uint64
-	EndMachContinuousTime() uint64
 	TimebaseRatio() float64
-	StartDate() foundation.NSDate
-	EndDate() foundation.NSDate
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithStartMCTEndMCTStartDateEndDateTimebaseRatio(mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject, ratio float64) SSCAMLTimeInterval
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -159,32 +159,24 @@ func NewSSCAMLTimeIntervalWithStartMCTEndMCTStartDateEndDateTimebaseRatio(mct ui
 	return SSCAMLTimeIntervalFromID(rv)
 }
 
-func (s SSCAMLTimeInterval) DurationSeconds() float32 {
-	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
-	return rv
+func (s SSCAMLTimeInterval) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
 }
 func (s SSCAMLTimeInterval) DurationMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationMachContinuousTime"))
 	return rv
 }
-func (s SSCAMLTimeInterval) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
 func (s SSCAMLTimeInterval) DurationMs() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("durationMs"))
 	return rv
 }
-func (s SSCAMLTimeInterval) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSCAMLTimeInterval) StartMs() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
-	return rv
-}
 func (s SSCAMLTimeInterval) DurationNanoseconds() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("durationNanoseconds"))
+	return rv
+}
+func (s SSCAMLTimeInterval) DurationSeconds() float32 {
+	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("durationSeconds"))
 	return rv
 }
 func (s SSCAMLTimeInterval) EndMs() float64 {
@@ -197,6 +189,14 @@ func (s SSCAMLTimeInterval) EndNanoseconds() uint64 {
 }
 func (s SSCAMLTimeInterval) EndSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("endSeconds"))
+	return rv
+}
+func (s SSCAMLTimeInterval) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
+func (s SSCAMLTimeInterval) StartMs() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("startMs"))
 	return rv
 }
 func (s SSCAMLTimeInterval) StartNanoseconds() uint64 {
@@ -212,39 +212,39 @@ func (s SSCAMLTimeInterval) InitWithStartMCTEndMCTStartDateEndDateTimebaseRatio(
 	return rv
 }
 
-func (s SSCAMLTimeInterval) StartMachContinuousTime() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
-	return rv
+func (s SSCAMLTimeInterval) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMLTimeInterval) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMLTimeInterval) EndDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
 }
 func (s SSCAMLTimeInterval) EndMachContinuousTime() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("endMachContinuousTime"))
 	return rv
 }
-func (s SSCAMLTimeInterval) TimebaseRatio() float64 {
-	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+func (s SSCAMLTimeInterval) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
 func (s SSCAMLTimeInterval) StartDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (s SSCAMLTimeInterval) EndDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (s SSCAMLTimeInterval) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+func (s SSCAMLTimeInterval) StartMachContinuousTime() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("startMachContinuousTime"))
 	return rv
 }
-func (s SSCAMLTimeInterval) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (s SSCAMLTimeInterval) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
+	return rv
 }
-func (s SSCAMLTimeInterval) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSCAMLTimeInterval) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (s SSCAMLTimeInterval) TimebaseRatio() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
+	return rv
 }

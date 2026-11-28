@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -79,43 +80,43 @@ func NewPLNetworkUtilities() PLNetworkUtilities {
 	return rv
 }
 
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetIPAddressWithAddressFamily(ipaddress unsafe.Pointer, family int) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getIPAddress:withAddressFamily:"), ipaddress, family)
-	return objectivec.Object{ID: rv}
-}
 func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) DecodeEtherType(type_ uint16) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("decodeEtherType:"), type_)
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) DecodeIPPacketEncryptedPath(ippacket objectivec.IObject, path bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("decodeIPPacket:encryptedPath:"), ippacket, path)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) DecodeIPPacketEncryptedPath(iPPacket objectivec.IObject, path bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("decodeIPPacket:encryptedPath:"), iPPacket, path)
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetCompanionLink(link unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getCompanionLink:"), link)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetCompanionLink(link *NpiIfInfo) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getCompanionLink:"), unsafe.Pointer(link))
 	return rv
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetInterfaceTypeWithPktIFNameWithPktIFInfoWithPktPhyIFInfo(type_ string, ifname string, ifinfo unsafe.Pointer, ifinfo2 unsafe.Pointer) int {
-	rv := objc.SendIfResponds[int](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getInterfaceType:withPktIFName:withPktIFInfo:withPktPhyIFInfo:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), unsafe.Pointer(unsafe.StringData(ifname+"\x00")), ifinfo, ifinfo2)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetIPAddressWithAddressFamily(iPAddress *InAddr46, family int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getIPAddress:withAddressFamily:"), iPAddress, family)
+	return objectivec.Object{ID: rv}
+}
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetInterfaceTypeWithPktIFNameWithPktIFInfoWithPktPhyIFInfo(type_ string, iFName string, iFInfo *NpiIfInfo, iFInfo2 *NpiIfInfo) int32 {
+	rv := objc.SendIfResponds[int32](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getInterfaceType:withPktIFName:withPktIFInfo:withPktPhyIFInfo:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), unsafe.Pointer(unsafe.StringData(iFName+"\x00")), unsafe.Pointer(iFInfo), unsafe.Pointer(iFInfo2))
 	return rv
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetNetworkWakeInfo(info unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getNetworkWakeInfo:"), info)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetNetworkWakeInfo(info *KernEventMsg) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getNetworkWakeInfo:"), unsafe.Pointer(info))
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetNormalizedIPV6Address(address objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getNormalizedIPV6Address:"), address)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetNormalizedIPV6Address(iPV6Address objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getNormalizedIPV6Address:"), iPV6Address)
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetSeqNoAndSPIOffset(spi unsafe.Pointer, offset byte) objectivec.IObject {
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetSeqNoAndSPIOffset(spi corefoundation.CFDataRef, offset byte) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getSeqNoAndSPI:offset:"), spi, offset)
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetUnattributedWakeInfo(info unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getUnattributedWakeInfo:"), info)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) GetUnattributedWakeInfo(info *KernEventMsg) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("getUnattributedWakeInfo:"), unsafe.Pointer(info))
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) HandlePowerWakeEvent(event int) objectivec.IObject {
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) HandlePowerWakeEvent(event int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("handlePowerWakeEvent:"), event)
 	return objectivec.Object{ID: rv}
 }
@@ -123,23 +124,23 @@ func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) InterfaceNameForIndex(in
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("interfaceNameForIndex:"), index)
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) IsESPPacketOffset(esppacket unsafe.Pointer, offset byte) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("isESPPacket:offset:"), esppacket, offset)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) IsESPPacketOffset(eSPPacket corefoundation.CFDataRef, offset byte) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("isESPPacket:offset:"), eSPPacket, offset)
 	return rv
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) SockaddrToNSDictionary(nsdictionary string) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("sockaddrToNSDictionary:"), unsafe.Pointer(unsafe.StringData(nsdictionary+"\x00")))
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) SockaddrToNSDictionary(nSDictionary string) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("sockaddrToNSDictionary:"), unsafe.Pointer(unsafe.StringData(nSDictionary+"\x00")))
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) StringFromTrafficClass(_class uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("stringFromTrafficClass:"), _class)
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) StringFromTrafficClass(class uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("stringFromTrafficClass:"), class)
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) TcpParseOffset(parse unsafe.Pointer, offset byte) objectivec.IObject {
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) TcpParseOffset(parse corefoundation.CFDataRef, offset byte) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("tcpParse:offset:"), parse, offset)
 	return objectivec.Object{ID: rv}
 }
-func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) UdpParseOffset(parse unsafe.Pointer, offset byte) objectivec.IObject {
+func (_PLNetworkUtilitiesClass PLNetworkUtilitiesClass) UdpParseOffset(parse corefoundation.CFDataRef, offset byte) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLNetworkUtilitiesClass.class), objc.Sel("udpParse:offset:"), parse, offset)
 	return objectivec.Object{ID: rv}
 }

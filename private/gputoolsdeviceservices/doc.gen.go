@@ -1,6 +1,12 @@
 // Code generated from Apple documentation for gputoolsdeviceservices. DO NOT EDIT.
 
 // Package gputoolsdeviceservices provides Go bindings for the gputoolsdeviceservices framework.
+//
+// # Key Types
+//
+//   - [GPUDebugRetainedReportingData]
+//   - [GPURawCounterSelect]
+//   - [GPURawCounterSourceTriggerSelect]
 package gputoolsdeviceservices
 
 import (

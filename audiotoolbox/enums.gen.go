@@ -276,19 +276,20 @@ func (e AURenderEventType) String() string {
 type AUReverbRoomType uint32
 
 const (
-	KReverbRoomType_Cathedral     AUReverbRoomType = 8
-	KReverbRoomType_LargeChamber  AUReverbRoomType = 7
-	KReverbRoomType_LargeHall     AUReverbRoomType = 4
-	KReverbRoomType_LargeHall2    AUReverbRoomType = 12
-	KReverbRoomType_LargeRoom     AUReverbRoomType = 2
-	KReverbRoomType_LargeRoom2    AUReverbRoomType = 9
-	KReverbRoomType_MediumChamber AUReverbRoomType = 6
-	KReverbRoomType_MediumHall    AUReverbRoomType = 3
-	KReverbRoomType_MediumHall2   AUReverbRoomType = 10
-	KReverbRoomType_MediumHall3   AUReverbRoomType = 11
-	KReverbRoomType_MediumRoom    AUReverbRoomType = 1
-	KReverbRoomType_Plate         AUReverbRoomType = 5
-	KReverbRoomType_SmallRoom     AUReverbRoomType = 0
+	KReverbRoomType_Cathedral      AUReverbRoomType = 8
+	KReverbRoomType_LargeChamber   AUReverbRoomType = 7
+	KReverbRoomType_LargeHall      AUReverbRoomType = 4
+	KReverbRoomType_LargeHall2     AUReverbRoomType = 12
+	KReverbRoomType_LargeRoom      AUReverbRoomType = 2
+	KReverbRoomType_LargeRoom2     AUReverbRoomType = 9
+	KReverbRoomType_MediumChamber  AUReverbRoomType = 6
+	KReverbRoomType_MediumHall     AUReverbRoomType = 3
+	KReverbRoomType_MediumHall2    AUReverbRoomType = 10
+	KReverbRoomType_MediumHall3    AUReverbRoomType = 11
+	KReverbRoomType_MediumRoom     AUReverbRoomType = 1
+	KReverbRoomType_OutdoorGeneral AUReverbRoomType = 24
+	KReverbRoomType_Plate          AUReverbRoomType = 5
+	KReverbRoomType_SmallRoom      AUReverbRoomType = 0
 )
 
 func (e AUReverbRoomType) String() string {
@@ -315,6 +316,8 @@ func (e AUReverbRoomType) String() string {
 		return "KReverbRoomType_MediumHall3"
 	case KReverbRoomType_MediumRoom:
 		return "KReverbRoomType_MediumRoom"
+	case KReverbRoomType_OutdoorGeneral:
+		return "KReverbRoomType_OutdoorGeneral"
 	case KReverbRoomType_Plate:
 		return "KReverbRoomType_Plate"
 	case KReverbRoomType_SmallRoom:
@@ -1586,6 +1589,14 @@ const (
 	KRandomParam_BoundA                            AudioUnitParameterID = 0
 	KRandomParam_BoundB                            AudioUnitParameterID = 1
 	KRandomParam_Curve                             AudioUnitParameterID = 2
+	KReverb2Param_DecayTimeAt0Hz                   AudioUnitParameterID = 4
+	KReverb2Param_DecayTimeAtNyquist               AudioUnitParameterID = 5
+	KReverb2Param_DryWetMix                        AudioUnitParameterID = 0
+	KReverb2Param_Gain                             AudioUnitParameterID = 1
+	KReverb2Param_LegacyMode                       AudioUnitParameterID = 7
+	KReverb2Param_MaxDelayTime                     AudioUnitParameterID = 3
+	KReverb2Param_MinDelayTime                     AudioUnitParameterID = 2
+	KReverb2Param_RandomizeReflections             AudioUnitParameterID = 6
 	KReverbParam_DryWetMix                         AudioUnitParameterID = 0
 	KReverbParam_FilterBandwidth                   AudioUnitParameterID = 15
 	KReverbParam_FilterEnable                      AudioUnitParameterID = 18
@@ -4099,8 +4110,9 @@ const (
 	KAudioUnitType_Effect          KAudioUnitType = 'a'<<24 | 'u'<<16 | 'f'<<8 | 'x' // 'aufx'
 	KAudioUnitType_FormatConverter KAudioUnitType = 'a'<<24 | 'u'<<16 | 'f'<<8 | 'c' // 'aufc'
 	// KAudioUnitType_Generator: A generator unit provides audio output but has no audio input.
-	KAudioUnitType_Generator     KAudioUnitType = 'a'<<24 | 'u'<<16 | 'g'<<8 | 'n' // 'augn'
-	KAudioUnitType_MIDIProcessor KAudioUnitType = 'a'<<24 | 'u'<<16 | 'm'<<8 | 'i' // 'aumi'
+	KAudioUnitType_Generator                    KAudioUnitType = 'a'<<24 | 'u'<<16 | 'g'<<8 | 'n' // 'augn'
+	KAudioUnitType_HeadTrackingBinauralRenderer KAudioUnitType = 'a'<<24 | 'u'<<16 | 'h'<<8 | 't' // 'auht'
+	KAudioUnitType_MIDIProcessor                KAudioUnitType = 'a'<<24 | 'u'<<16 | 'm'<<8 | 'i' // 'aumi'
 	// KAudioUnitType_Mixer: A mixer unit takes a number of input channels and mixes them to provide one or more output channels.
 	KAudioUnitType_Mixer KAudioUnitType = 'a'<<24 | 'u'<<16 | 'm'<<8 | 'x' // 'aumx'
 	// KAudioUnitType_MusicDevice: An instrument unit can be used as a software musical instrument, such as a sampler or synthesizer.
@@ -4123,6 +4135,8 @@ func (e KAudioUnitType) String() string {
 		return "KAudioUnitType_FormatConverter"
 	case KAudioUnitType_Generator:
 		return "KAudioUnitType_Generator"
+	case KAudioUnitType_HeadTrackingBinauralRenderer:
+		return "KAudioUnitType_HeadTrackingBinauralRenderer"
 	case KAudioUnitType_MIDIProcessor:
 		return "KAudioUnitType_MIDIProcessor"
 	case KAudioUnitType_Mixer:
@@ -4740,40 +4754,6 @@ func (e KRenderQuality) String() string {
 		return "KRenderQuality_Min"
 	default:
 		return fmt.Sprintf("KRenderQuality(%d)", e)
-	}
-}
-
-type KReverb2Param uint32
-
-const (
-	KReverb2Param_DecayTimeAt0Hz       KReverb2Param = 4
-	KReverb2Param_DecayTimeAtNyquist   KReverb2Param = 5
-	KReverb2Param_DryWetMix            KReverb2Param = 0
-	KReverb2Param_Gain                 KReverb2Param = 1
-	KReverb2Param_LegacyMode           KReverb2Param = 0
-	KReverb2Param_MaxDelayTime         KReverb2Param = 3
-	KReverb2Param_MinDelayTime         KReverb2Param = 2
-	KReverb2Param_RandomizeReflections KReverb2Param = 6
-)
-
-func (e KReverb2Param) String() string {
-	switch e {
-	case KReverb2Param_DecayTimeAt0Hz:
-		return "KReverb2Param_DecayTimeAt0Hz"
-	case KReverb2Param_DecayTimeAtNyquist:
-		return "KReverb2Param_DecayTimeAtNyquist"
-	case KReverb2Param_DryWetMix:
-		return "KReverb2Param_DryWetMix"
-	case KReverb2Param_Gain:
-		return "KReverb2Param_Gain"
-	case KReverb2Param_MaxDelayTime:
-		return "KReverb2Param_MaxDelayTime"
-	case KReverb2Param_MinDelayTime:
-		return "KReverb2Param_MinDelayTime"
-	case KReverb2Param_RandomizeReflections:
-		return "KReverb2Param_RandomizeReflections"
-	default:
-		return fmt.Sprintf("KReverb2Param(%d)", e)
 	}
 }
 

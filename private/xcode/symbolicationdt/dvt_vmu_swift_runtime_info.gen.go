@@ -4,7 +4,6 @@ package symbolicationdt
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,20 +44,20 @@ func (dc DvtVMUSwiftRuntimeInfoClass) Alloc() DvtVMUSwiftRuntimeInfo {
 
 // # Methods
 //
-//   - [DvtVMUSwiftRuntimeInfo.InitWithSwiftCoreTask]
 //   - [DvtVMUSwiftRuntimeInfo.NativeWeakReferenceMarkerMask]
 //   - [DvtVMUSwiftRuntimeInfo.NativeWeakReferenceMarkerValue]
-//   - [DvtVMUSwiftRuntimeInfo.NativeWeakReferencePointerMask]
 //   - [DvtVMUSwiftRuntimeInfo.NativeWeakReferencePointerIsSideTable]
+//   - [DvtVMUSwiftRuntimeInfo.NativeWeakReferencePointerMask]
 //   - [DvtVMUSwiftRuntimeInfo.RefcountIsSideTableMarkerMask]
 //   - [DvtVMUSwiftRuntimeInfo.RefcountIsSideTableMarkerValue]
-//   - [DvtVMUSwiftRuntimeInfo.SideTablePointerMask]
-//   - [DvtVMUSwiftRuntimeInfo.SideTablePointerRightShift]
-//   - [DvtVMUSwiftRuntimeInfo.SideTablePointerLeftShift]
+//   - [DvtVMUSwiftRuntimeInfo.RuntimeHasStableABI]
 //   - [DvtVMUSwiftRuntimeInfo.SideTableLayoutWithScannableOwnerPointer]
 //   - [DvtVMUSwiftRuntimeInfo.SideTableLayoutWithUnscannableOwnerPointer]
+//   - [DvtVMUSwiftRuntimeInfo.SideTablePointerLeftShift]
+//   - [DvtVMUSwiftRuntimeInfo.SideTablePointerMask]
+//   - [DvtVMUSwiftRuntimeInfo.SideTablePointerRightShift]
 //   - [DvtVMUSwiftRuntimeInfo.UnownedExtraDataLayout]
-//   - [DvtVMUSwiftRuntimeInfo.RuntimeHasStableABI]
+//   - [DvtVMUSwiftRuntimeInfo.InitWithSwiftCoreTask]
 type DvtVMUSwiftRuntimeInfo struct {
 	objectivec.Object
 }
@@ -80,39 +79,39 @@ var _ IDvtVMUSwiftRuntimeInfo = DvtVMUSwiftRuntimeInfo{}
 //
 // # Methods
 //
-//   - [IDvtVMUSwiftRuntimeInfo.InitWithSwiftCoreTask]
 //   - [IDvtVMUSwiftRuntimeInfo.NativeWeakReferenceMarkerMask]
 //   - [IDvtVMUSwiftRuntimeInfo.NativeWeakReferenceMarkerValue]
-//   - [IDvtVMUSwiftRuntimeInfo.NativeWeakReferencePointerMask]
 //   - [IDvtVMUSwiftRuntimeInfo.NativeWeakReferencePointerIsSideTable]
+//   - [IDvtVMUSwiftRuntimeInfo.NativeWeakReferencePointerMask]
 //   - [IDvtVMUSwiftRuntimeInfo.RefcountIsSideTableMarkerMask]
 //   - [IDvtVMUSwiftRuntimeInfo.RefcountIsSideTableMarkerValue]
-//   - [IDvtVMUSwiftRuntimeInfo.SideTablePointerMask]
-//   - [IDvtVMUSwiftRuntimeInfo.SideTablePointerRightShift]
-//   - [IDvtVMUSwiftRuntimeInfo.SideTablePointerLeftShift]
+//   - [IDvtVMUSwiftRuntimeInfo.RuntimeHasStableABI]
 //   - [IDvtVMUSwiftRuntimeInfo.SideTableLayoutWithScannableOwnerPointer]
 //   - [IDvtVMUSwiftRuntimeInfo.SideTableLayoutWithUnscannableOwnerPointer]
+//   - [IDvtVMUSwiftRuntimeInfo.SideTablePointerLeftShift]
+//   - [IDvtVMUSwiftRuntimeInfo.SideTablePointerMask]
+//   - [IDvtVMUSwiftRuntimeInfo.SideTablePointerRightShift]
 //   - [IDvtVMUSwiftRuntimeInfo.UnownedExtraDataLayout]
-//   - [IDvtVMUSwiftRuntimeInfo.RuntimeHasStableABI]
+//   - [IDvtVMUSwiftRuntimeInfo.InitWithSwiftCoreTask]
 type IDvtVMUSwiftRuntimeInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithSwiftCoreTask(core unsafe.Pointer, task objectivec.IObject) DvtVMUSwiftRuntimeInfo
 	NativeWeakReferenceMarkerMask() uint64
 	NativeWeakReferenceMarkerValue() uint64
-	NativeWeakReferencePointerMask() uint64
 	NativeWeakReferencePointerIsSideTable() bool
+	NativeWeakReferencePointerMask() uint64
 	RefcountIsSideTableMarkerMask() uint64
 	RefcountIsSideTableMarkerValue() uint64
-	SideTablePointerMask() uint64
-	SideTablePointerRightShift() byte
-	SideTablePointerLeftShift() byte
+	RuntimeHasStableABI() bool
 	SideTableLayoutWithScannableOwnerPointer() IDvtVMUMutableClassInfo
 	SideTableLayoutWithUnscannableOwnerPointer() IDvtVMUMutableClassInfo
+	SideTablePointerLeftShift() byte
+	SideTablePointerMask() uint64
+	SideTablePointerRightShift() byte
 	UnownedExtraDataLayout() IDvtVMUMutableClassInfo
-	RuntimeHasStableABI() bool
+	InitWithSwiftCoreTask(core CSTypeRef, task objectivec.IObject) DvtVMUSwiftRuntimeInfo
 }
 
 // Init initializes the instance.
@@ -134,13 +133,13 @@ func NewDvtVMUSwiftRuntimeInfo() DvtVMUSwiftRuntimeInfo {
 	return rv
 }
 
-func NewDVT_VMUSwiftRuntimeInfoWithSwiftCoreTask(core unsafe.Pointer, task objectivec.IObject) DvtVMUSwiftRuntimeInfo {
+func NewDvtVMUSwiftRuntimeInfoWithSwiftCoreTask(core CSTypeRef, task objectivec.IObject) DvtVMUSwiftRuntimeInfo {
 	instance := getDvtVMUSwiftRuntimeInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSwiftCore:task:"), core, task)
 	return DvtVMUSwiftRuntimeInfoFromID(rv)
 }
 
-func (d DvtVMUSwiftRuntimeInfo) InitWithSwiftCoreTask(core unsafe.Pointer, task objectivec.IObject) DvtVMUSwiftRuntimeInfo {
+func (d DvtVMUSwiftRuntimeInfo) InitWithSwiftCoreTask(core CSTypeRef, task objectivec.IObject) DvtVMUSwiftRuntimeInfo {
 	rv := objc.SendIfResponds[DvtVMUSwiftRuntimeInfo](d.ID, objc.Sel("initWithSwiftCore:task:"), core, task)
 	return rv
 }
@@ -153,12 +152,12 @@ func (d DvtVMUSwiftRuntimeInfo) NativeWeakReferenceMarkerValue() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("nativeWeakReferenceMarkerValue"))
 	return rv
 }
-func (d DvtVMUSwiftRuntimeInfo) NativeWeakReferencePointerMask() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("nativeWeakReferencePointerMask"))
-	return rv
-}
 func (d DvtVMUSwiftRuntimeInfo) NativeWeakReferencePointerIsSideTable() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("nativeWeakReferencePointerIsSideTable"))
+	return rv
+}
+func (d DvtVMUSwiftRuntimeInfo) NativeWeakReferencePointerMask() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("nativeWeakReferencePointerMask"))
 	return rv
 }
 func (d DvtVMUSwiftRuntimeInfo) RefcountIsSideTableMarkerMask() uint64 {
@@ -169,16 +168,8 @@ func (d DvtVMUSwiftRuntimeInfo) RefcountIsSideTableMarkerValue() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("refcountIsSideTableMarkerValue"))
 	return rv
 }
-func (d DvtVMUSwiftRuntimeInfo) SideTablePointerMask() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("sideTablePointerMask"))
-	return rv
-}
-func (d DvtVMUSwiftRuntimeInfo) SideTablePointerRightShift() byte {
-	rv := objc.SendIfResponds[byte](d.ID, objc.Sel("sideTablePointerRightShift"))
-	return rv
-}
-func (d DvtVMUSwiftRuntimeInfo) SideTablePointerLeftShift() byte {
-	rv := objc.SendIfResponds[byte](d.ID, objc.Sel("sideTablePointerLeftShift"))
+func (d DvtVMUSwiftRuntimeInfo) RuntimeHasStableABI() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("runtimeHasStableABI"))
 	return rv
 }
 func (d DvtVMUSwiftRuntimeInfo) SideTableLayoutWithScannableOwnerPointer() IDvtVMUMutableClassInfo {
@@ -189,11 +180,19 @@ func (d DvtVMUSwiftRuntimeInfo) SideTableLayoutWithUnscannableOwnerPointer() IDv
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sideTableLayoutWithUnscannableOwnerPointer"))
 	return DvtVMUMutableClassInfoFromID(objc.ID(rv))
 }
+func (d DvtVMUSwiftRuntimeInfo) SideTablePointerLeftShift() byte {
+	rv := objc.SendIfResponds[byte](d.ID, objc.Sel("sideTablePointerLeftShift"))
+	return rv
+}
+func (d DvtVMUSwiftRuntimeInfo) SideTablePointerMask() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("sideTablePointerMask"))
+	return rv
+}
+func (d DvtVMUSwiftRuntimeInfo) SideTablePointerRightShift() byte {
+	rv := objc.SendIfResponds[byte](d.ID, objc.Sel("sideTablePointerRightShift"))
+	return rv
+}
 func (d DvtVMUSwiftRuntimeInfo) UnownedExtraDataLayout() IDvtVMUMutableClassInfo {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unownedExtraDataLayout"))
 	return DvtVMUMutableClassInfoFromID(objc.ID(rv))
-}
-func (d DvtVMUSwiftRuntimeInfo) RuntimeHasStableABI() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("runtimeHasStableABI"))
-	return rv
 }

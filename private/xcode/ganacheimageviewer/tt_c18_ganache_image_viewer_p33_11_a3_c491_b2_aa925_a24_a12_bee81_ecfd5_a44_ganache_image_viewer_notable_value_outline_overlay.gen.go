@@ -51,29 +51,16 @@ func GanacheImageViewerNotableValueOutlineOverlayFromID(id objc.ID) GanacheImage
 	return GanacheImageViewerNotableValueOutlineOverlay{objectivec.Object{ID: id}}
 }
 
-// NOTE: GanacheImageViewerNotableValueOutlineOverlay struct embeds objectivec.Object (parent type unavailable) but
-// IGanacheImageViewerNotableValueOutlineOverlay embeds the parent interface; skip compile-time assertion.
+// Ensure GanacheImageViewerNotableValueOutlineOverlay implements IGanacheImageViewerNotableValueOutlineOverlay.
+var _ IGanacheImageViewerNotableValueOutlineOverlay = GanacheImageViewerNotableValueOutlineOverlay{}
 
 // An interface definition for the [GanacheImageViewerNotableValueOutlineOverlay] class.
 type IGanacheImageViewerNotableValueOutlineOverlay interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (g GanacheImageViewerNotableValueOutlineOverlay) Init() GanacheImageViewerNotableValueOutlineOverlay {
-	rv := objc.SendIfResponds[GanacheImageViewerNotableValueOutlineOverlay](g.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (g GanacheImageViewerNotableValueOutlineOverlay) Autorelease() GanacheImageViewerNotableValueOutlineOverlay {
 	rv := objc.SendIfResponds[GanacheImageViewerNotableValueOutlineOverlay](g.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewGanacheImageViewerNotableValueOutlineOverlay creates a new GanacheImageViewerNotableValueOutlineOverlay instance.
-func NewGanacheImageViewerNotableValueOutlineOverlay() GanacheImageViewerNotableValueOutlineOverlay {
-	class := getGanacheImageViewerNotableValueOutlineOverlayClass()
-	rv := objc.SendIfResponds[GanacheImageViewerNotableValueOutlineOverlay](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

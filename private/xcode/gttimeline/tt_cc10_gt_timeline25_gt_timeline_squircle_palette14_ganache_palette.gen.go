@@ -51,29 +51,16 @@ func GanachePaletteFromID(id objc.ID) GanachePalette {
 	return GanachePalette{objectivec.Object{ID: id}}
 }
 
-// NOTE: GanachePalette struct embeds objectivec.Object (parent type unavailable) but
-// IGanachePalette embeds the parent interface; skip compile-time assertion.
+// Ensure GanachePalette implements IGanachePalette.
+var _ IGanachePalette = GanachePalette{}
 
 // An interface definition for the [GanachePalette] class.
 type IGanachePalette interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (g GanachePalette) Init() GanachePalette {
-	rv := objc.SendIfResponds[GanachePalette](g.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (g GanachePalette) Autorelease() GanachePalette {
 	rv := objc.SendIfResponds[GanachePalette](g.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewGanachePalette creates a new GanachePalette instance.
-func NewGanachePalette() GanachePalette {
-	class := getGanachePaletteClass()
-	rv := objc.SendIfResponds[GanachePalette](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

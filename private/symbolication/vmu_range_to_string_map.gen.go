@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,19 +46,19 @@ func (vc VMURangeToStringMapClass) Alloc() VMURangeToStringMap {
 
 // # Methods
 //
-//   - [VMURangeToStringMap.StringForIndex]
-//   - [VMURangeToStringMap.StringForAddress]
-//   - [VMURangeToStringMap.EnumerateRanges]
-//   - [VMURangeToStringMap.UniquedStringCount]
-//   - [VMURangeToStringMap.EnumerateHexAddressesInStrings]
-//   - [VMURangeToStringMap.ResymbolicateStringsWithSymbolicator]
-//   - [VMURangeToStringMap.EncodeWithCoder]
-//   - [VMURangeToStringMap.IndexForStringInsertIfMissing]
-//   - [VMURangeToStringMap.RangeForStringStartingAtAddress]
-//   - [VMURangeToStringMap.Sort]
-//   - [VMURangeToStringMap.RangeContainingAddress]
 //   - [VMURangeToStringMap.Count]
+//   - [VMURangeToStringMap.EncodeWithCoder]
+//   - [VMURangeToStringMap.EnumerateHexAddressesInStrings]
+//   - [VMURangeToStringMap.EnumerateRanges]
+//   - [VMURangeToStringMap.IndexForStringInsertIfMissing]
+//   - [VMURangeToStringMap.RangeContainingAddress]
+//   - [VMURangeToStringMap.RangeForStringStartingAtAddress]
+//   - [VMURangeToStringMap.ResymbolicateStringsWithSymbolicator]
 //   - [VMURangeToStringMap.SetStringForRange]
+//   - [VMURangeToStringMap.Sort]
+//   - [VMURangeToStringMap.StringForAddress]
+//   - [VMURangeToStringMap.StringForIndex]
+//   - [VMURangeToStringMap.UniquedStringCount]
 //   - [VMURangeToStringMap.InitWithCoder]
 type VMURangeToStringMap struct {
 	objectivec.Object
@@ -76,38 +76,38 @@ var _ IVMURangeToStringMap = VMURangeToStringMap{}
 //
 // # Methods
 //
-//   - [IVMURangeToStringMap.StringForIndex]
-//   - [IVMURangeToStringMap.StringForAddress]
-//   - [IVMURangeToStringMap.EnumerateRanges]
-//   - [IVMURangeToStringMap.UniquedStringCount]
-//   - [IVMURangeToStringMap.EnumerateHexAddressesInStrings]
-//   - [IVMURangeToStringMap.ResymbolicateStringsWithSymbolicator]
-//   - [IVMURangeToStringMap.EncodeWithCoder]
-//   - [IVMURangeToStringMap.IndexForStringInsertIfMissing]
-//   - [IVMURangeToStringMap.RangeForStringStartingAtAddress]
-//   - [IVMURangeToStringMap.Sort]
-//   - [IVMURangeToStringMap.RangeContainingAddress]
 //   - [IVMURangeToStringMap.Count]
+//   - [IVMURangeToStringMap.EncodeWithCoder]
+//   - [IVMURangeToStringMap.EnumerateHexAddressesInStrings]
+//   - [IVMURangeToStringMap.EnumerateRanges]
+//   - [IVMURangeToStringMap.IndexForStringInsertIfMissing]
+//   - [IVMURangeToStringMap.RangeContainingAddress]
+//   - [IVMURangeToStringMap.RangeForStringStartingAtAddress]
+//   - [IVMURangeToStringMap.ResymbolicateStringsWithSymbolicator]
 //   - [IVMURangeToStringMap.SetStringForRange]
+//   - [IVMURangeToStringMap.Sort]
+//   - [IVMURangeToStringMap.StringForAddress]
+//   - [IVMURangeToStringMap.StringForIndex]
+//   - [IVMURangeToStringMap.UniquedStringCount]
 //   - [IVMURangeToStringMap.InitWithCoder]
 type IVMURangeToStringMap interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	StringForIndex(index uint32) objectivec.IObject
-	StringForAddress(address uint64) objectivec.IObject
-	EnumerateRanges(ranges unsafe.Pointer)
-	UniquedStringCount() uint32
-	EnumerateHexAddressesInStrings(strings unsafe.Pointer)
-	ResymbolicateStringsWithSymbolicator(symbolicator unsafe.Pointer)
-	EncodeWithCoder(coder foundation.INSCoder)
-	IndexForStringInsertIfMissing(string_ objectivec.IObject, missing bool) uint32
-	RangeForStringStartingAtAddress(string_ objectivec.IObject, address uint64) unsafe.Pointer
-	Sort()
-	RangeContainingAddress(address uint64) unsafe.Pointer
 	Count() uint32
-	SetStringForRange(string_ objectivec.IObject, range_ unsafe.Pointer)
+	EncodeWithCoder(coder foundation.INSCoder)
+	EnumerateHexAddressesInStrings(strings VoidHandler)
+	EnumerateRanges(ranges VoidHandler)
+	IndexForStringInsertIfMissing(string_ objectivec.IObject, missing bool) uint32
+	RangeContainingAddress(address uint64) VMURange
+	RangeForStringStartingAtAddress(string_ objectivec.IObject, address uint64) VMURange
+	ResymbolicateStringsWithSymbolicator(symbolicator CSTypeRef)
+	SetStringForRange(string_ objectivec.IObject, range_ VMURange)
+	Sort()
+	StringForAddress(address uint64) objectivec.IObject
+	StringForIndex(index uint32) objectivec.IObject
+	UniquedStringCount() uint32
 	InitWithCoder(coder foundation.INSCoder) VMURangeToStringMap
 }
 
@@ -136,51 +136,53 @@ func NewVMURangeToStringMapWithCoder(coder objectivec.IObject) VMURangeToStringM
 	return VMURangeToStringMapFromID(rv)
 }
 
-func (v VMURangeToStringMap) StringForIndex(index uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stringForIndex:"), index)
-	return objectivec.Object{ID: rv}
-}
-func (v VMURangeToStringMap) StringForAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stringForAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (v VMURangeToStringMap) EnumerateRanges(ranges unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateRanges:"), ranges)
-}
-func (v VMURangeToStringMap) UniquedStringCount() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("uniquedStringCount"))
+func (v VMURangeToStringMap) Count() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("count"))
 	return rv
-}
-func (v VMURangeToStringMap) EnumerateHexAddressesInStrings(strings unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), strings)
-}
-func (v VMURangeToStringMap) ResymbolicateStringsWithSymbolicator(symbolicator unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resymbolicateStringsWithSymbolicator:"), symbolicator)
 }
 func (v VMURangeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (v VMURangeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
+	_block0, _ := NewVoidBlock(strings)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
+}
+func (v VMURangeToStringMap) EnumerateRanges(ranges VoidHandler) {
+	_block0, _ := NewVoidBlock(ranges)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateRanges:"), _block0)
 }
 func (v VMURangeToStringMap) IndexForStringInsertIfMissing(string_ objectivec.IObject, missing bool) uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("indexForString:insertIfMissing:"), string_, missing)
 	return rv
 }
-func (v VMURangeToStringMap) RangeForStringStartingAtAddress(string_ objectivec.IObject, address uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("rangeForString:startingAtAddress:"), string_, address)
-	return rv
+func (v VMURangeToStringMap) RangeContainingAddress(address uint64) VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("rangeContainingAddress:"), address)
+	return VMURange(rv)
+}
+func (v VMURangeToStringMap) RangeForStringStartingAtAddress(string_ objectivec.IObject, address uint64) VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("rangeForString:startingAtAddress:"), string_, address)
+	return VMURange(rv)
+}
+func (v VMURangeToStringMap) ResymbolicateStringsWithSymbolicator(symbolicator CSTypeRef) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resymbolicateStringsWithSymbolicator:"), symbolicator)
+}
+func (v VMURangeToStringMap) SetStringForRange(string_ objectivec.IObject, range_ VMURange) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setString:forRange:"), string_, range_)
 }
 func (v VMURangeToStringMap) Sort() {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sort"))
 }
-func (v VMURangeToStringMap) RangeContainingAddress(address uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("rangeContainingAddress:"), address)
-	return rv
+func (v VMURangeToStringMap) StringForAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stringForAddress:"), address)
+	return objectivec.Object{ID: rv}
 }
-func (v VMURangeToStringMap) Count() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("count"))
-	return rv
+func (v VMURangeToStringMap) StringForIndex(index uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stringForIndex:"), index)
+	return objectivec.Object{ID: rv}
 }
-func (v VMURangeToStringMap) SetStringForRange(string_ objectivec.IObject, range_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setString:forRange:"), string_, range_)
+func (v VMURangeToStringMap) UniquedStringCount() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("uniquedStringCount"))
+	return rv
 }
 func (v VMURangeToStringMap) InitWithCoder(coder foundation.INSCoder) VMURangeToStringMap {
 	rv := objc.SendIfResponds[VMURangeToStringMap](v.ID, objc.Sel("initWithCoder:"), coder)
@@ -190,4 +192,34 @@ func (v VMURangeToStringMap) InitWithCoder(coder foundation.INSCoder) VMURangeTo
 func (_VMURangeToStringMapClass VMURangeToStringMapClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_VMURangeToStringMapClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
+}
+
+// EnumerateHexAddressesInStringsSync is a synchronous wrapper around [VMURangeToStringMap.EnumerateHexAddressesInStrings].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMURangeToStringMap) EnumerateHexAddressesInStringsSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateHexAddressesInStrings(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateRangesSync is a synchronous wrapper around [VMURangeToStringMap.EnumerateRanges].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMURangeToStringMap) EnumerateRangesSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	v.EnumerateRanges(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

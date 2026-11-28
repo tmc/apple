@@ -95,7 +95,7 @@ func NewDvtVMUDirectDominees() DvtVMUDirectDominees {
 	return rv
 }
 
-func NewDVT_VMUDirectDomineesWithDominatorGraphRootNode(graph objectivec.IObject, node uint32) DvtVMUDirectDominees {
+func NewDvtVMUDirectDomineesWithDominatorGraphRootNode(graph objectivec.IObject, node uint32) DvtVMUDirectDominees {
 	instance := getDvtVMUDirectDomineesClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDominatorGraph:rootNode:"), graph, node)
 	return DvtVMUDirectDomineesFromID(rv)

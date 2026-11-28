@@ -45,10 +45,10 @@ func (gc GTServiceObserverClass) Alloc() GTServiceObserver {
 
 // # Methods
 //
-//   - [GTServiceObserver.InitWithMessageNotifyConnection]
-//   - [GTServiceObserver.ReplyStream]
-//   - [GTServiceObserver.ReplyPath]
 //   - [GTServiceObserver.Connection]
+//   - [GTServiceObserver.ReplyPath]
+//   - [GTServiceObserver.ReplyStream]
+//   - [GTServiceObserver.InitWithMessageNotifyConnection]
 type GTServiceObserver struct {
 	objectivec.Object
 }
@@ -65,19 +65,19 @@ var _ IGTServiceObserver = GTServiceObserver{}
 //
 // # Methods
 //
-//   - [IGTServiceObserver.InitWithMessageNotifyConnection]
-//   - [IGTServiceObserver.ReplyStream]
-//   - [IGTServiceObserver.ReplyPath]
 //   - [IGTServiceObserver.Connection]
+//   - [IGTServiceObserver.ReplyPath]
+//   - [IGTServiceObserver.ReplyStream]
+//   - [IGTServiceObserver.InitWithMessageNotifyConnection]
 type IGTServiceObserver interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithMessageNotifyConnection(message objectivec.IObject, connection objectivec.IObject) GTServiceObserver
-	ReplyStream() uint64
-	ReplyPath() objectivec.Object
 	Connection() unsafe.Pointer
+	ReplyPath() objectivec.Object
+	ReplyStream() uint64
+	InitWithMessageNotifyConnection(message objectivec.IObject, connection objectivec.IObject) GTServiceObserver
 }
 
 // Init initializes the instance.
@@ -110,15 +110,15 @@ func (g GTServiceObserver) InitWithMessageNotifyConnection(message objectivec.IO
 	return rv
 }
 
-func (g GTServiceObserver) ReplyStream() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("replyStream"))
+func (g GTServiceObserver) Connection() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("connection"))
 	return rv
 }
 func (g GTServiceObserver) ReplyPath() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("replyPath"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (g GTServiceObserver) Connection() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("connection"))
+func (g GTServiceObserver) ReplyStream() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("replyStream"))
 	return rv
 }

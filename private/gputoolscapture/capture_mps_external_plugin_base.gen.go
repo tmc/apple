@@ -5,6 +5,7 @@ package gputoolscapture
 import (
 	"sync"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -44,9 +45,16 @@ func (cc CaptureMPSExternalPluginBaseClass) Alloc() CaptureMPSExternalPluginBase
 
 // # Methods
 //
-//   - [CaptureMPSExternalPluginBase.ForwardingTargetForSelector]
+//   - [CaptureMPSExternalPluginBase.GetBaseObject]
 //   - [CaptureMPSExternalPluginBase.Device]
+//   - [CaptureMPSExternalPluginBase.StreamReference]
+//   - [CaptureMPSExternalPluginBase.TraceContext]
+//   - [CaptureMPSExternalPluginBase.TraceStream]
 //   - [CaptureMPSExternalPluginBase.InitWithBaseObjectCaptureDevice]
+//   - [CaptureMPSExternalPluginBase.DebugDescription]
+//   - [CaptureMPSExternalPluginBase.Description]
+//   - [CaptureMPSExternalPluginBase.Hash]
+//   - [CaptureMPSExternalPluginBase.Superclass]
 type CaptureMPSExternalPluginBase struct {
 	objectivec.Object
 }
@@ -63,17 +71,31 @@ var _ ICaptureMPSExternalPluginBase = CaptureMPSExternalPluginBase{}
 //
 // # Methods
 //
-//   - [ICaptureMPSExternalPluginBase.ForwardingTargetForSelector]
+//   - [ICaptureMPSExternalPluginBase.GetBaseObject]
 //   - [ICaptureMPSExternalPluginBase.Device]
+//   - [ICaptureMPSExternalPluginBase.StreamReference]
+//   - [ICaptureMPSExternalPluginBase.TraceContext]
+//   - [ICaptureMPSExternalPluginBase.TraceStream]
 //   - [ICaptureMPSExternalPluginBase.InitWithBaseObjectCaptureDevice]
+//   - [ICaptureMPSExternalPluginBase.DebugDescription]
+//   - [ICaptureMPSExternalPluginBase.Description]
+//   - [ICaptureMPSExternalPluginBase.Hash]
+//   - [ICaptureMPSExternalPluginBase.Superclass]
 type ICaptureMPSExternalPluginBase interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ForwardingTargetForSelector(selector objc.SEL) objectivec.IObject
+	GetBaseObject() objectivec.IObject
 	Device() objectivec.IObject
+	StreamReference() uint64
+	TraceContext() GTTraceContextRef
+	TraceStream() GTTraceStreamRef
 	InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalPluginBase
+	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -101,10 +123,6 @@ func NewCaptureMPSExternalPluginBaseWithBaseObjectCaptureDevice(object objective
 	return CaptureMPSExternalPluginBaseFromID(rv)
 }
 
-func (c CaptureMPSExternalPluginBase) ForwardingTargetForSelector(selector objc.SEL) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("forwardingTargetForSelector:"), selector)
-	return objectivec.Object{ID: rv}
-}
 func (c CaptureMPSExternalPluginBase) Device() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("device"))
 	return objectivec.Object{ID: rv}
@@ -112,4 +130,37 @@ func (c CaptureMPSExternalPluginBase) Device() objectivec.IObject {
 func (c CaptureMPSExternalPluginBase) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalPluginBase {
 	rv := objc.SendIfResponds[CaptureMPSExternalPluginBase](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return rv
+}
+
+func (c CaptureMPSExternalPluginBase) GetBaseObject() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("baseObject"))
+	return objectivec.Object{ID: rv}
+}
+func (c CaptureMPSExternalPluginBase) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (c CaptureMPSExternalPluginBase) Description() string {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (c CaptureMPSExternalPluginBase) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("hash"))
+	return rv
+}
+func (c CaptureMPSExternalPluginBase) StreamReference() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("streamReference"))
+	return rv
+}
+func (c CaptureMPSExternalPluginBase) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
+	return rv
+}
+func (c CaptureMPSExternalPluginBase) TraceContext() GTTraceContextRef {
+	rv := objc.SendIfResponds[GTTraceContextRef](c.ID, objc.Sel("traceContext"))
+	return GTTraceContextRef(rv)
+}
+func (c CaptureMPSExternalPluginBase) TraceStream() GTTraceStreamRef {
+	rv := objc.SendIfResponds[GTTraceStreamRef](c.ID, objc.Sel("traceStream"))
+	return GTTraceStreamRef(rv)
 }

@@ -45,32 +45,32 @@ func (pc PLArchiveEntryClass) Alloc() PLArchiveEntry {
 
 // # Methods
 //
-//   - [PLArchiveEntry.Log]
-//   - [PLArchiveEntry.InitWithMetadata]
-//   - [PLArchiveEntry.InitWithStartDateEndDateAndUUID]
-//   - [PLArchiveEntry.Path]
 //   - [PLArchiveEntry.CompressedPath]
 //   - [PLArchiveEntry.CrPath]
-//   - [PLArchiveEntry.Name]
-//   - [PLArchiveEntry.StartDate]
 //   - [PLArchiveEntry.EndDate]
-//   - [PLArchiveEntry.Uuid]
+//   - [PLArchiveEntry.FullMode]
+//   - [PLArchiveEntry.Log]
+//   - [PLArchiveEntry.MainDBSizeAtStart]
+//   - [PLArchiveEntry.SetMainDBSizeAtStart]
+//   - [PLArchiveEntry.Name]
+//   - [PLArchiveEntry.NumAttempts]
+//   - [PLArchiveEntry.SetNumAttempts]
+//   - [PLArchiveEntry.Path]
+//   - [PLArchiveEntry.Removed]
+//   - [PLArchiveEntry.RemovedDate]
+//   - [PLArchiveEntry.SetRemovedDate]
+//   - [PLArchiveEntry.Stage]
+//   - [PLArchiveEntry.SetStage]
+//   - [PLArchiveEntry.StartDate]
+//   - [PLArchiveEntry.SyncedOff]
+//   - [PLArchiveEntry.SyncedOffDate]
+//   - [PLArchiveEntry.SetSyncedOffDate]
 //   - [PLArchiveEntry.SystemTimeOffset]
 //   - [PLArchiveEntry.SetSystemTimeOffset]
 //   - [PLArchiveEntry.SystemTimeOffsetModified]
-//   - [PLArchiveEntry.FullMode]
-//   - [PLArchiveEntry.Stage]
-//   - [PLArchiveEntry.SetStage]
-//   - [PLArchiveEntry.NumAttempts]
-//   - [PLArchiveEntry.SetNumAttempts]
-//   - [PLArchiveEntry.SyncedOffDate]
-//   - [PLArchiveEntry.SetSyncedOffDate]
-//   - [PLArchiveEntry.RemovedDate]
-//   - [PLArchiveEntry.SetRemovedDate]
-//   - [PLArchiveEntry.MainDBSizeAtStart]
-//   - [PLArchiveEntry.SetMainDBSizeAtStart]
-//   - [PLArchiveEntry.SyncedOff]
-//   - [PLArchiveEntry.Removed]
+//   - [PLArchiveEntry.Uuid]
+//   - [PLArchiveEntry.InitWithMetadata]
+//   - [PLArchiveEntry.InitWithStartDateEndDateAndUUID]
 type PLArchiveEntry struct {
 	PLEntry
 }
@@ -87,63 +87,63 @@ var _ IPLArchiveEntry = PLArchiveEntry{}
 //
 // # Methods
 //
-//   - [IPLArchiveEntry.Log]
-//   - [IPLArchiveEntry.InitWithMetadata]
-//   - [IPLArchiveEntry.InitWithStartDateEndDateAndUUID]
-//   - [IPLArchiveEntry.Path]
 //   - [IPLArchiveEntry.CompressedPath]
 //   - [IPLArchiveEntry.CrPath]
-//   - [IPLArchiveEntry.Name]
-//   - [IPLArchiveEntry.StartDate]
 //   - [IPLArchiveEntry.EndDate]
-//   - [IPLArchiveEntry.Uuid]
+//   - [IPLArchiveEntry.FullMode]
+//   - [IPLArchiveEntry.Log]
+//   - [IPLArchiveEntry.MainDBSizeAtStart]
+//   - [IPLArchiveEntry.SetMainDBSizeAtStart]
+//   - [IPLArchiveEntry.Name]
+//   - [IPLArchiveEntry.NumAttempts]
+//   - [IPLArchiveEntry.SetNumAttempts]
+//   - [IPLArchiveEntry.Path]
+//   - [IPLArchiveEntry.Removed]
+//   - [IPLArchiveEntry.RemovedDate]
+//   - [IPLArchiveEntry.SetRemovedDate]
+//   - [IPLArchiveEntry.Stage]
+//   - [IPLArchiveEntry.SetStage]
+//   - [IPLArchiveEntry.StartDate]
+//   - [IPLArchiveEntry.SyncedOff]
+//   - [IPLArchiveEntry.SyncedOffDate]
+//   - [IPLArchiveEntry.SetSyncedOffDate]
 //   - [IPLArchiveEntry.SystemTimeOffset]
 //   - [IPLArchiveEntry.SetSystemTimeOffset]
 //   - [IPLArchiveEntry.SystemTimeOffsetModified]
-//   - [IPLArchiveEntry.FullMode]
-//   - [IPLArchiveEntry.Stage]
-//   - [IPLArchiveEntry.SetStage]
-//   - [IPLArchiveEntry.NumAttempts]
-//   - [IPLArchiveEntry.SetNumAttempts]
-//   - [IPLArchiveEntry.SyncedOffDate]
-//   - [IPLArchiveEntry.SetSyncedOffDate]
-//   - [IPLArchiveEntry.RemovedDate]
-//   - [IPLArchiveEntry.SetRemovedDate]
-//   - [IPLArchiveEntry.MainDBSizeAtStart]
-//   - [IPLArchiveEntry.SetMainDBSizeAtStart]
-//   - [IPLArchiveEntry.SyncedOff]
-//   - [IPLArchiveEntry.Removed]
+//   - [IPLArchiveEntry.Uuid]
+//   - [IPLArchiveEntry.InitWithMetadata]
+//   - [IPLArchiveEntry.InitWithStartDateEndDateAndUUID]
 type IPLArchiveEntry interface {
 	IPLEntry
 
 	// Topic: Methods
 
-	Log()
-	InitWithMetadata(metadata objectivec.IObject) PLArchiveEntry
-	InitWithStartDateEndDateAndUUID(date objectivec.IObject, date2 objectivec.IObject, uuid objectivec.IObject) PLArchiveEntry
-	Path() string
 	CompressedPath() string
 	CrPath() string
-	Name() string
-	StartDate() foundation.NSDate
 	EndDate() foundation.NSDate
-	Uuid() string
+	FullMode() bool
+	Log()
+	MainDBSizeAtStart() int64
+	SetMainDBSizeAtStart(value int64)
+	Name() string
+	NumAttempts() uint64
+	SetNumAttempts(value uint64)
+	Path() string
+	Removed() bool
+	RemovedDate() foundation.NSDate
+	SetRemovedDate(value foundation.NSDate)
+	Stage() int64
+	SetStage(value int64)
+	StartDate() foundation.NSDate
+	SyncedOff() bool
+	SyncedOffDate() foundation.NSDate
+	SetSyncedOffDate(value foundation.NSDate)
 	SystemTimeOffset() float64
 	SetSystemTimeOffset(value float64)
 	SystemTimeOffsetModified() bool
-	FullMode() bool
-	Stage() int64
-	SetStage(value int64)
-	NumAttempts() uint64
-	SetNumAttempts(value uint64)
-	SyncedOffDate() foundation.NSDate
-	SetSyncedOffDate(value foundation.NSDate)
-	RemovedDate() foundation.NSDate
-	SetRemovedDate(value foundation.NSDate)
-	MainDBSizeAtStart() int64
-	SetMainDBSizeAtStart(value int64)
-	SyncedOff() bool
-	Removed() bool
+	Uuid() string
+	InitWithMetadata(metadata objectivec.IObject) PLArchiveEntry
+	InitWithStartDateEndDateAndUUID(date objectivec.IObject, date2 objectivec.IObject, uuid objectivec.IObject) PLArchiveEntry
 }
 
 // Init initializes the instance.
@@ -236,10 +236,6 @@ func (_PLArchiveEntryClass PLArchiveEntryClass) StorageQueue() objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 
-func (p PLArchiveEntry) Path() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("path"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (p PLArchiveEntry) CompressedPath() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("compressedPath"))
 	return foundation.NSStringFromID(rv).String()
@@ -248,21 +244,68 @@ func (p PLArchiveEntry) CrPath() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("crPath"))
 	return foundation.NSStringFromID(rv).String()
 }
+func (p PLArchiveEntry) EndDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("endDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (p PLArchiveEntry) FullMode() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("fullMode"))
+	return rv
+}
+func (p PLArchiveEntry) MainDBSizeAtStart() int64 {
+	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("mainDBSizeAtStart"))
+	return rv
+}
+func (p PLArchiveEntry) SetMainDBSizeAtStart(value int64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMainDBSizeAtStart:"), value)
+}
 func (p PLArchiveEntry) Name() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (p PLArchiveEntry) NumAttempts() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("numAttempts"))
+	return rv
+}
+func (p PLArchiveEntry) SetNumAttempts(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNumAttempts:"), value)
+}
+func (p PLArchiveEntry) Path() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("path"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PLArchiveEntry) Removed() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("removed"))
+	return rv
+}
+func (p PLArchiveEntry) RemovedDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removedDate"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (p PLArchiveEntry) SetRemovedDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRemovedDate:"), value)
+}
+func (p PLArchiveEntry) Stage() int64 {
+	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("stage"))
+	return rv
+}
+func (p PLArchiveEntry) SetStage(value int64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStage:"), value)
 }
 func (p PLArchiveEntry) StartDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (p PLArchiveEntry) EndDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("endDate"))
+func (p PLArchiveEntry) SyncedOff() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("syncedOff"))
+	return rv
+}
+func (p PLArchiveEntry) SyncedOffDate() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("syncedOffDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
-func (p PLArchiveEntry) Uuid() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("uuid"))
-	return foundation.NSStringFromID(rv).String()
+func (p PLArchiveEntry) SetSyncedOffDate(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSyncedOffDate:"), value)
 }
 func (p PLArchiveEntry) SystemTimeOffset() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("systemTimeOffset"))
@@ -275,50 +318,7 @@ func (p PLArchiveEntry) SystemTimeOffsetModified() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("systemTimeOffsetModified"))
 	return rv
 }
-func (p PLArchiveEntry) FullMode() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("fullMode"))
-	return rv
-}
-func (p PLArchiveEntry) Stage() int64 {
-	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("stage"))
-	return rv
-}
-func (p PLArchiveEntry) SetStage(value int64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStage:"), value)
-}
-func (p PLArchiveEntry) NumAttempts() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("numAttempts"))
-	return rv
-}
-func (p PLArchiveEntry) SetNumAttempts(value uint64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNumAttempts:"), value)
-}
-func (p PLArchiveEntry) SyncedOffDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("syncedOffDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (p PLArchiveEntry) SetSyncedOffDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSyncedOffDate:"), value)
-}
-func (p PLArchiveEntry) RemovedDate() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removedDate"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (p PLArchiveEntry) SetRemovedDate(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRemovedDate:"), value)
-}
-func (p PLArchiveEntry) MainDBSizeAtStart() int64 {
-	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("mainDBSizeAtStart"))
-	return rv
-}
-func (p PLArchiveEntry) SetMainDBSizeAtStart(value int64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMainDBSizeAtStart:"), value)
-}
-func (p PLArchiveEntry) SyncedOff() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("syncedOff"))
-	return rv
-}
-func (p PLArchiveEntry) Removed() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("removed"))
-	return rv
+func (p PLArchiveEntry) Uuid() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("uuid"))
+	return foundation.NSStringFromID(rv).String()
 }

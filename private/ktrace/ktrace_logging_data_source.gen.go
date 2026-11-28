@@ -7,7 +7,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,10 +46,6 @@ func (kc KtraceLoggingDataSourceClass) Alloc() KtraceLoggingDataSource {
 
 // # Methods
 //
-//   - [KtraceLoggingDataSource.Dealloc]
-//   - [KtraceLoggingDataSource.MetadataChunk]
-//   - [KtraceLoggingDataSource.NextEventDataChunk]
-//   - [KtraceLoggingDataSource.InitWithKtraceFile]
 //   - [KtraceLoggingDataSource._ktfile]
 //   - [KtraceLoggingDataSource.Set_ktfile]
 //   - [KtraceLoggingDataSource._metadata]
@@ -59,6 +54,9 @@ func (kc KtraceLoggingDataSourceClass) Alloc() KtraceLoggingDataSource {
 //   - [KtraceLoggingDataSource.Set_nextChunk]
 //   - [KtraceLoggingDataSource._skipFirst]
 //   - [KtraceLoggingDataSource.Set_skipFirst]
+//   - [KtraceLoggingDataSource.MetadataChunk]
+//   - [KtraceLoggingDataSource.NextEventDataChunk]
+//   - [KtraceLoggingDataSource.InitWithKtraceFile]
 type KtraceLoggingDataSource struct {
 	objectivec.Object
 }
@@ -75,10 +73,6 @@ var _ IKtraceLoggingDataSource = KtraceLoggingDataSource{}
 //
 // # Methods
 //
-//   - [IKtraceLoggingDataSource.Dealloc]
-//   - [IKtraceLoggingDataSource.MetadataChunk]
-//   - [IKtraceLoggingDataSource.NextEventDataChunk]
-//   - [IKtraceLoggingDataSource.InitWithKtraceFile]
 //   - [IKtraceLoggingDataSource._ktfile]
 //   - [IKtraceLoggingDataSource.Set_ktfile]
 //   - [IKtraceLoggingDataSource._metadata]
@@ -87,23 +81,25 @@ var _ IKtraceLoggingDataSource = KtraceLoggingDataSource{}
 //   - [IKtraceLoggingDataSource.Set_nextChunk]
 //   - [IKtraceLoggingDataSource._skipFirst]
 //   - [IKtraceLoggingDataSource.Set_skipFirst]
+//   - [IKtraceLoggingDataSource.MetadataChunk]
+//   - [IKtraceLoggingDataSource.NextEventDataChunk]
+//   - [IKtraceLoggingDataSource.InitWithKtraceFile]
 type IKtraceLoggingDataSource interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	MetadataChunk() objectivec.IObject
-	NextEventDataChunk() objectivec.IObject
-	InitWithKtraceFile(file *kernel.ID) KtraceLoggingDataSource
-	_ktfile() string
-	Set_ktfile(value string)
+	_ktfile() *KtraceFile
+	Set_ktfile(value *KtraceFile)
 	_metadata() foundation.NSData
 	Set_metadata(value foundation.NSData)
 	_nextChunk() unsafe.Pointer
 	Set_nextChunk(value unsafe.Pointer)
 	_skipFirst() bool
 	Set_skipFirst(value bool)
+	MetadataChunk() objectivec.IObject
+	NextEventDataChunk() objectivec.IObject
+	InitWithKtraceFile(file *KtraceFile) KtraceLoggingDataSource
 }
 
 // Init initializes the instance.
@@ -125,15 +121,12 @@ func NewKtraceLoggingDataSource() KtraceLoggingDataSource {
 	return rv
 }
 
-func NewKtraceLoggingDataSourceWithKtraceFile(file *kernel.ID) KtraceLoggingDataSource {
+func NewKtraceLoggingDataSourceWithKtraceFile(file *KtraceFile) KtraceLoggingDataSource {
 	instance := getKtraceLoggingDataSourceClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKtraceFile:"), unsafe.Pointer(file))
 	return KtraceLoggingDataSourceFromID(rv)
 }
 
-func (k KtraceLoggingDataSource) Dealloc() {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("dealloc"))
-}
 func (k KtraceLoggingDataSource) MetadataChunk() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](k.ID, objc.Sel("metadataChunk"))
 	return objectivec.Object{ID: rv}
@@ -142,14 +135,14 @@ func (k KtraceLoggingDataSource) NextEventDataChunk() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](k.ID, objc.Sel("nextEventDataChunk"))
 	return objectivec.Object{ID: rv}
 }
-func (k KtraceLoggingDataSource) InitWithKtraceFile(file *kernel.ID) KtraceLoggingDataSource {
+func (k KtraceLoggingDataSource) InitWithKtraceFile(file *KtraceFile) KtraceLoggingDataSource {
 	rv := objc.SendIfResponds[KtraceLoggingDataSource](k.ID, objc.Sel("initWithKtraceFile:"), unsafe.Pointer(file))
 	return rv
 }
 
-func (k KtraceLoggingDataSource) _ktfile() string {
-	rv := objc.SendIfResponds[*byte](k.ID, objc.Sel("_ktfile"))
-	return objc.GoString(rv)
+func (k KtraceLoggingDataSource) _ktfile() *KtraceFile {
+	rv := objc.SendIfResponds[unsafe.Pointer](k.ID, objc.Sel("_ktfile"))
+	return (*KtraceFile)(rv)
 }
 
 // CanKtfile reports whether the receiver responds to the private selector _ktfile.
@@ -158,14 +151,14 @@ func (k KtraceLoggingDataSource) CanKtfile() bool {
 }
 
 // Ktfile is an exported wrapper for the private property _ktfile.
-func (k KtraceLoggingDataSource) Ktfile() (string, error) {
+func (k KtraceLoggingDataSource) Ktfile() (*KtraceFile, error) {
 	if !objc.RespondsToSelector(k.ID, objc.Sel("_ktfile")) {
-		return "", &objc.UnrecognizedSelectorError{Selector: "_ktfile"}
+		return nil, &objc.UnrecognizedSelectorError{Selector: "_ktfile"}
 	}
 	return k._ktfile(), nil
 }
-func (k KtraceLoggingDataSource) Set_ktfile(value string) {
-	objc.SendIfResponds[struct{}](k.ID, objc.Sel("set_ktfile:"), objc.String(value))
+func (k KtraceLoggingDataSource) Set_ktfile(value *KtraceFile) {
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("set_ktfile:"), value)
 }
 func (k KtraceLoggingDataSource) _metadata() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](k.ID, objc.Sel("_metadata"))

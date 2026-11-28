@@ -3,8 +3,8 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,7 +45,6 @@ func (gc GTContinuationReplayerClass) Alloc() GTContinuationReplayer {
 
 // # Methods
 //
-//   - [GTContinuationReplayer.Dealloc]
 //   - [GTContinuationReplayer.Dispatch]
 //   - [GTContinuationReplayer.InitWithQueueBlock]
 type GTContinuationReplayer struct {
@@ -69,7 +68,6 @@ var _ IGTContinuationReplayer = GTContinuationReplayer{}
 //
 // # Methods
 //
-//   - [IGTContinuationReplayer.Dealloc]
 //   - [IGTContinuationReplayer.Dispatch]
 //   - [IGTContinuationReplayer.InitWithQueueBlock]
 type IGTContinuationReplayer interface {
@@ -77,9 +75,8 @@ type IGTContinuationReplayer interface {
 
 	// Topic: Methods
 
-	Dealloc()
 	Dispatch()
-	InitWithQueueBlock(queue objectivec.IObject, block unsafe.Pointer) GTContinuationReplayer
+	InitWithQueueBlock(queue objectivec.IObject, block VoidHandler) GTContinuationReplayer
 }
 
 // Init initializes the instance.
@@ -101,19 +98,26 @@ func NewGTContinuationReplayer() GTContinuationReplayer {
 	return rv
 }
 
-func NewGTContinuation_replayerWithQueueBlock(queue objectivec.IObject, block unsafe.Pointer) GTContinuationReplayer {
-	instance := getGTContinuationReplayerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:block:"), queue, block)
-	return GTContinuationReplayerFromID(rv)
-}
-
-func (g GTContinuationReplayer) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GTContinuationReplayer) Dispatch() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatch"))
 }
-func (g GTContinuationReplayer) InitWithQueueBlock(queue objectivec.IObject, block unsafe.Pointer) GTContinuationReplayer {
-	rv := objc.SendIfResponds[GTContinuationReplayer](g.ID, objc.Sel("initWithQueue:block:"), queue, block)
+func (g GTContinuationReplayer) InitWithQueueBlock(queue objectivec.IObject, block VoidHandler) GTContinuationReplayer {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[GTContinuationReplayer](g.ID, objc.Sel("initWithQueue:block:"), queue, _block1)
 	return rv
+}
+
+// InitWithQueueBlockSync is a synchronous wrapper around [GTContinuationReplayer.InitWithQueueBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTContinuationReplayer) InitWithQueueBlockSync(ctx context.Context, queue objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	g.InitWithQueueBlock(queue, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

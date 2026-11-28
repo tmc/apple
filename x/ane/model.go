@@ -9,7 +9,6 @@ import (
 	"sync"
 
 	"github.com/ebitengine/purego/objc"
-	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objectivec"
@@ -76,11 +75,21 @@ func (m *Model) objcRefs() []objc.ID {
 	return out
 }
 
-// InputSurface returns the i-th input IOSurfaceRef.
-func (m *Model) InputSurface(i int) coregraphics.IOSurfaceRef { return m.inputs[i] }
+// InputSurface returns the i-th input IOSurfaceRef, or 0 if i is out of range.
+func (m *Model) InputSurface(i int) coregraphics.IOSurfaceRef {
+	if i < 0 || i >= len(m.inputs) {
+		return 0
+	}
+	return m.inputs[i]
+}
 
-// OutputSurface returns the i-th output IOSurfaceRef.
-func (m *Model) OutputSurface(i int) coregraphics.IOSurfaceRef { return m.outputs[i] }
+// OutputSurface returns the i-th output IOSurfaceRef, or 0 if i is out of range.
+func (m *Model) OutputSurface(i int) coregraphics.IOSurfaceRef {
+	if i < 0 || i >= len(m.outputs) {
+		return 0
+	}
+	return m.outputs[i]
+}
 
 // InputSurfaces returns all input IOSurfaceRefs.
 func (m *Model) InputSurfaces() []coregraphics.IOSurfaceRef {
@@ -94,11 +103,23 @@ func (m *Model) OutputSurfaces() []coregraphics.IOSurfaceRef {
 
 // InputAllocSize returns the IOSurface allocation size in bytes for the i-th input.
 // This includes stride padding and is larger than the logical data size.
-func (m *Model) InputAllocSize(i int) int { return surfaceSize(m.inputs[i]) }
+// Returns 0 if i is out of range.
+func (m *Model) InputAllocSize(i int) int {
+	if i < 0 || i >= len(m.inputs) {
+		return 0
+	}
+	return surfaceSize(m.inputs[i])
+}
 
 // OutputAllocSize returns the IOSurface allocation size in bytes for the i-th output.
 // This includes stride padding and is larger than the logical data size.
-func (m *Model) OutputAllocSize(i int) int { return surfaceSize(m.outputs[i]) }
+// Returns 0 if i is out of range.
+func (m *Model) OutputAllocSize(i int) int {
+	if i < 0 || i >= len(m.outputs) {
+		return 0
+	}
+	return surfaceSize(m.outputs[i])
+}
 
 // NumInputs returns the number of input surfaces.
 func (m *Model) NumInputs() int { return len(m.inputs) }
@@ -109,7 +130,7 @@ func (m *Model) NumOutputs() int { return len(m.outputs) }
 // InputChannels returns the channel count for the i-th input tensor.
 // Returns 0 if i is out of range.
 func (m *Model) InputChannels(i int) int {
-	if i < len(m.inputLayouts) {
+	if i >= 0 && i < len(m.inputLayouts) {
 		return m.inputLayouts[i].Channels
 	}
 	return 0
@@ -118,7 +139,7 @@ func (m *Model) InputChannels(i int) int {
 // OutputChannels returns the channel count for the i-th output tensor.
 // Returns 0 if i is out of range.
 func (m *Model) OutputChannels(i int) int {
-	if i < len(m.outputLayouts) {
+	if i >= 0 && i < len(m.outputLayouts) {
 		return m.outputLayouts[i].Channels
 	}
 	return 0
@@ -127,7 +148,7 @@ func (m *Model) OutputChannels(i int) int {
 // Spatial returns the spatial (width) dimension for the i-th input tensor.
 // Returns 0 if i is out of range.
 func (m *Model) Spatial(i int) int {
-	if i < len(m.inputLayouts) {
+	if i >= 0 && i < len(m.inputLayouts) {
 		return m.inputLayouts[i].Width
 	}
 	return 0
@@ -136,7 +157,7 @@ func (m *Model) Spatial(i int) int {
 // InputLayout returns the tensor layout for the i-th input.
 // Returns a zero TensorLayout if i is out of range.
 func (m *Model) InputLayout(i int) TensorLayout {
-	if i < len(m.inputLayouts) {
+	if i >= 0 && i < len(m.inputLayouts) {
 		return m.inputLayouts[i]
 	}
 	return TensorLayout{}
@@ -145,7 +166,7 @@ func (m *Model) InputLayout(i int) TensorLayout {
 // OutputLayout returns the tensor layout for the i-th output.
 // Returns a zero TensorLayout if i is out of range.
 func (m *Model) OutputLayout(i int) TensorLayout {
-	if i < len(m.outputLayouts) {
+	if i >= 0 && i < len(m.outputLayouts) {
 		return m.outputLayouts[i]
 	}
 	return TensorLayout{}
@@ -177,7 +198,7 @@ func (m *Model) outputBindings() []SurfaceBinding {
 
 // InputName returns the compiled input tensor name for the i-th input.
 func (m *Model) InputName(i int) string {
-	if i < len(m.inputLayouts) {
+	if i >= 0 && i < len(m.inputLayouts) {
 		return m.inputLayouts[i].Name
 	}
 	return ""
@@ -185,7 +206,7 @@ func (m *Model) InputName(i int) string {
 
 // OutputName returns the compiled output tensor name for the i-th output.
 func (m *Model) OutputName(i int) string {
-	if i < len(m.outputLayouts) {
+	if i >= 0 && i < len(m.outputLayouts) {
 		return m.outputLayouts[i].Name
 	}
 	return ""
@@ -193,7 +214,7 @@ func (m *Model) OutputName(i int) string {
 
 // InputSymbol returns the compiled input tensor symbol for the i-th input.
 func (m *Model) InputSymbol(i int) string {
-	if i < len(m.inputLayouts) {
+	if i >= 0 && i < len(m.inputLayouts) {
 		return m.inputLayouts[i].Symbol
 	}
 	return ""
@@ -201,7 +222,7 @@ func (m *Model) InputSymbol(i int) string {
 
 // OutputSymbol returns the compiled output tensor symbol for the i-th output.
 func (m *Model) OutputSymbol(i int) string {
-	if i < len(m.outputLayouts) {
+	if i >= 0 && i < len(m.outputLayouts) {
 		return m.outputLayouts[i].Symbol
 	}
 	return ""
@@ -209,7 +230,7 @@ func (m *Model) OutputSymbol(i int) string {
 
 // InputSymbolIndex returns the compiled symbol index for the i-th input.
 func (m *Model) InputSymbolIndex(i int) int {
-	if i < len(m.inputLayouts) {
+	if i >= 0 && i < len(m.inputLayouts) {
 		return m.inputLayouts[i].SymbolIndex
 	}
 	return -1
@@ -217,7 +238,7 @@ func (m *Model) InputSymbolIndex(i int) int {
 
 // OutputSymbolIndex returns the compiled symbol index for the i-th output.
 func (m *Model) OutputSymbolIndex(i int) int {
-	if i < len(m.outputLayouts) {
+	if i >= 0 && i < len(m.outputLayouts) {
 		return m.outputLayouts[i].SymbolIndex
 	}
 	return -1
@@ -227,7 +248,7 @@ func (m *Model) OutputSymbolIndex(i int) int {
 // len(data) must equal the surface allocation size (InputAllocSize).
 // For logical (non-padded) I/O, use WriteInputF32 or WriteInputFP16 instead.
 func (m *Model) WriteInput(i int, data []byte) error {
-	if i >= len(m.inputs) {
+	if i < 0 || i >= len(m.inputs) {
 		return fmt.Errorf("ane: input index %d out of range [0,%d)", i, len(m.inputs))
 	}
 	alloc := surfaceSize(m.inputs[i])
@@ -241,7 +262,7 @@ func (m *Model) WriteInput(i int, data []byte) error {
 // len(data) must equal the surface allocation size (OutputAllocSize).
 // For logical (non-padded) I/O, use ReadOutputF32 or ReadOutputFP16 instead.
 func (m *Model) ReadOutput(i int, data []byte) error {
-	if i >= len(m.outputs) {
+	if i < 0 || i >= len(m.outputs) {
 		return fmt.Errorf("ane: output index %d out of range [0,%d)", i, len(m.outputs))
 	}
 	alloc := surfaceSize(m.outputs[i])
@@ -254,7 +275,7 @@ func (m *Model) ReadOutput(i int, data []byte) error {
 // WriteInputF32 writes float32 data into the i-th input IOSurface.
 // Data should be in channel-first (NCHW) order: [channels * width] elements.
 func (m *Model) WriteInputF32(i int, data []float32) error {
-	if i >= len(m.inputs) {
+	if i < 0 || i >= len(m.inputs) || i >= len(m.inputLayouts) {
 		return fmt.Errorf("ane: input index %d out of range [0,%d)", i, len(m.inputs))
 	}
 	l := m.inputLayouts[i]
@@ -268,7 +289,7 @@ func (m *Model) WriteInputF32(i int, data []float32) error {
 // ReadOutputF32 reads float32 data from the i-th output IOSurface.
 // Data is returned in channel-first (NCHW) order: [channels * width] elements.
 func (m *Model) ReadOutputF32(i int, data []float32) error {
-	if i >= len(m.outputs) {
+	if i < 0 || i >= len(m.outputs) || i >= len(m.outputLayouts) {
 		return fmt.Errorf("ane: output index %d out of range [0,%d)", i, len(m.outputs))
 	}
 	l := m.outputLayouts[i]
@@ -282,7 +303,7 @@ func (m *Model) ReadOutputF32(i int, data []float32) error {
 // WriteInputFP16 writes float32 data as float16 into the i-th input IOSurface.
 // Data should be in channel-first (NCHW) order: [channels * width] elements.
 func (m *Model) WriteInputFP16(i int, data []float32) error {
-	if i >= len(m.inputs) {
+	if i < 0 || i >= len(m.inputs) || i >= len(m.inputLayouts) {
 		return fmt.Errorf("ane: input index %d out of range [0,%d)", i, len(m.inputs))
 	}
 	l := m.inputLayouts[i]
@@ -296,7 +317,7 @@ func (m *Model) WriteInputFP16(i int, data []float32) error {
 // WriteInputFP16Channels writes float32 data as float16 into a subset of the
 // i-th input IOSurface starting at the given channel offset.
 func (m *Model) WriteInputFP16Channels(i, channel int, data []float32) error {
-	if i >= len(m.inputs) {
+	if i < 0 || i >= len(m.inputs) || i >= len(m.inputLayouts) {
 		return fmt.Errorf("ane: input index %d out of range [0,%d)", i, len(m.inputs))
 	}
 	l := m.inputLayouts[i]
@@ -317,7 +338,7 @@ func (m *Model) WriteInputFP16Channels(i, channel int, data []float32) error {
 // ReadOutputFP16 reads float16 data from the i-th output IOSurface into float32s.
 // Data is returned in channel-first (NCHW) order: [channels * width] elements.
 func (m *Model) ReadOutputFP16(i int, data []float32) error {
-	if i >= len(m.outputs) {
+	if i < 0 || i >= len(m.outputs) || i >= len(m.outputLayouts) {
 		return fmt.Errorf("ane: output index %d out of range [0,%d)", i, len(m.outputs))
 	}
 	l := m.outputLayouts[i]
@@ -331,7 +352,7 @@ func (m *Model) ReadOutputFP16(i int, data []float32) error {
 // ReadOutputFP16Channels reads float16 data from a subset of the i-th output
 // IOSurface starting at the given channel offset into float32s.
 func (m *Model) ReadOutputFP16Channels(i, channel int, data []float32) error {
-	if i >= len(m.outputs) {
+	if i < 0 || i >= len(m.outputs) || i >= len(m.outputLayouts) {
 		return fmt.Errorf("ane: output index %d out of range [0,%d)", i, len(m.outputs))
 	}
 	l := m.outputLayouts[i]
@@ -407,16 +428,8 @@ func (m *Model) Close() error {
 	}
 
 	// Release all IOSurface refs. IOSurfaceCreate returns +1; balance here.
-	for _, ref := range m.inputs {
-		if ref != 0 {
-			corefoundation.CFRelease(corefoundation.CFTypeRef(ref))
-		}
-	}
-	for _, ref := range m.outputs {
-		if ref != 0 {
-			corefoundation.CFRelease(corefoundation.CFTypeRef(ref))
-		}
-	}
+	releaseSurfaces(m.inputs)
+	releaseSurfaces(m.outputs)
 	m.inputs = nil
 	m.outputs = nil
 

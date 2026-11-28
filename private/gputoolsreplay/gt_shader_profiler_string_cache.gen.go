@@ -45,11 +45,11 @@ func (gc GTShaderProfilerStringCacheClass) Alloc() GTShaderProfilerStringCache {
 
 // # Methods
 //
-//   - [GTShaderProfilerStringCache.EncodeWithCoder]
 //   - [GTShaderProfilerStringCache.AddString]
+//   - [GTShaderProfilerStringCache.EncodeWithCoder]
 //   - [GTShaderProfilerStringCache.StringFromIndex]
-//   - [GTShaderProfilerStringCache.InitWithCoder]
 //   - [GTShaderProfilerStringCache.Strings]
+//   - [GTShaderProfilerStringCache.InitWithCoder]
 type GTShaderProfilerStringCache struct {
 	objectivec.Object
 }
@@ -66,21 +66,21 @@ var _ IGTShaderProfilerStringCache = GTShaderProfilerStringCache{}
 //
 // # Methods
 //
-//   - [IGTShaderProfilerStringCache.EncodeWithCoder]
 //   - [IGTShaderProfilerStringCache.AddString]
+//   - [IGTShaderProfilerStringCache.EncodeWithCoder]
 //   - [IGTShaderProfilerStringCache.StringFromIndex]
-//   - [IGTShaderProfilerStringCache.InitWithCoder]
 //   - [IGTShaderProfilerStringCache.Strings]
+//   - [IGTShaderProfilerStringCache.InitWithCoder]
 type IGTShaderProfilerStringCache interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
 	AddString(string_ objectivec.IObject) uint64
+	EncodeWithCoder(coder foundation.INSCoder)
 	StringFromIndex(index uint64) objectivec.IObject
-	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerStringCache
 	Strings() foundation.INSArray
+	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerStringCache
 }
 
 // Init initializes the instance.
@@ -108,12 +108,12 @@ func NewGTShaderProfilerStringCacheWithCoder(coder objectivec.IObject) GTShaderP
 	return GTShaderProfilerStringCacheFromID(rv)
 }
 
-func (g GTShaderProfilerStringCache) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
-}
 func (g GTShaderProfilerStringCache) AddString(string_ objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("addString:"), string_)
 	return rv
+}
+func (g GTShaderProfilerStringCache) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTShaderProfilerStringCache) StringFromIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stringFromIndex:"), index)

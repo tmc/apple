@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,18 +46,17 @@ func (pc PLCoreOperatorClass) Alloc() PLCoreOperator {
 
 // # Methods
 //
-//   - [PLCoreOperator.Log]
-//   - [PLCoreOperator.Dealloc]
-//   - [PLCoreOperator.StartOperatorsOfSuperClassType]
 //   - [PLCoreOperator.AllOperators]
+//   - [PLCoreOperator.Log]
+//   - [PLCoreOperator.Operators]
+//   - [PLCoreOperator.SetOperators]
 //   - [PLCoreOperator.SetupEntryObjectsAndStorage]
+//   - [PLCoreOperator.StartOperatorsOfSuperClassType]
 //   - [PLCoreOperator.StartServicesForPreUnlockTelemetry]
 //   - [PLCoreOperator.TablesToTrimConditionsForTrimDate]
 //   - [PLCoreOperator.InitOperatorDependancies]
-//   - [PLCoreOperator.InitTaskOperatorDependancies]
 //   - [PLCoreOperator.InitOperatorDependanciesWithBlock]
-//   - [PLCoreOperator.Operators]
-//   - [PLCoreOperator.SetOperators]
+//   - [PLCoreOperator.InitTaskOperatorDependancies]
 type PLCoreOperator struct {
 	objectivec.Object
 }
@@ -74,35 +73,33 @@ var _ IPLCoreOperator = PLCoreOperator{}
 //
 // # Methods
 //
-//   - [IPLCoreOperator.Log]
-//   - [IPLCoreOperator.Dealloc]
-//   - [IPLCoreOperator.StartOperatorsOfSuperClassType]
 //   - [IPLCoreOperator.AllOperators]
+//   - [IPLCoreOperator.Log]
+//   - [IPLCoreOperator.Operators]
+//   - [IPLCoreOperator.SetOperators]
 //   - [IPLCoreOperator.SetupEntryObjectsAndStorage]
+//   - [IPLCoreOperator.StartOperatorsOfSuperClassType]
 //   - [IPLCoreOperator.StartServicesForPreUnlockTelemetry]
 //   - [IPLCoreOperator.TablesToTrimConditionsForTrimDate]
 //   - [IPLCoreOperator.InitOperatorDependancies]
-//   - [IPLCoreOperator.InitTaskOperatorDependancies]
 //   - [IPLCoreOperator.InitOperatorDependanciesWithBlock]
-//   - [IPLCoreOperator.Operators]
-//   - [IPLCoreOperator.SetOperators]
+//   - [IPLCoreOperator.InitTaskOperatorDependancies]
 type IPLCoreOperator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Log()
-	Dealloc()
-	StartOperatorsOfSuperClassType(type_ objectivec.Class)
 	AllOperators() objectivec.IObject
-	SetupEntryObjectsAndStorage(storage objectivec.IObject)
-	StartServicesForPreUnlockTelemetry()
-	TablesToTrimConditionsForTrimDate(date objectivec.IObject) objectivec.IObject
-	InitOperatorDependancies() PLCoreOperator
-	InitTaskOperatorDependancies() PLCoreOperator
-	InitOperatorDependanciesWithBlock(block unsafe.Pointer) PLCoreOperator
+	Log()
 	Operators() foundation.INSDictionary
 	SetOperators(value foundation.INSDictionary)
+	SetupEntryObjectsAndStorage(storage objectivec.IObject)
+	StartOperatorsOfSuperClassType(type_ objc.Class)
+	StartServicesForPreUnlockTelemetry()
+	TablesToTrimConditionsForTrimDate(date objectivec.IObject) objectivec.IObject
+	InitOperatorDependancies()
+	InitOperatorDependanciesWithBlock(block VoidHandler)
+	InitTaskOperatorDependancies()
 }
 
 // Init initializes the instance.
@@ -124,21 +121,18 @@ func NewPLCoreOperator() PLCoreOperator {
 	return rv
 }
 
-func (p PLCoreOperator) Log() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("log"))
-}
-func (p PLCoreOperator) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
-}
-func (p PLCoreOperator) StartOperatorsOfSuperClassType(type_ objectivec.Class) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startOperatorsOfSuperClassType:"), type_)
-}
 func (p PLCoreOperator) AllOperators() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("allOperators"))
 	return objectivec.Object{ID: rv}
 }
+func (p PLCoreOperator) Log() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("log"))
+}
 func (p PLCoreOperator) SetupEntryObjectsAndStorage(storage objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupEntryObjectsAndStorage:"), storage)
+}
+func (p PLCoreOperator) StartOperatorsOfSuperClassType(type_ objc.Class) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startOperatorsOfSuperClassType:"), type_)
 }
 func (p PLCoreOperator) StartServicesForPreUnlockTelemetry() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startServicesForPreUnlockTelemetry"))
@@ -147,27 +141,25 @@ func (p PLCoreOperator) TablesToTrimConditionsForTrimDate(date objectivec.IObjec
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("tablesToTrimConditionsForTrimDate:"), date)
 	return objectivec.Object{ID: rv}
 }
-func (p PLCoreOperator) InitOperatorDependancies() PLCoreOperator {
-	rv := objc.SendIfResponds[PLCoreOperator](p.ID, objc.Sel("initOperatorDependancies"))
-	return rv
+func (p PLCoreOperator) InitOperatorDependancies() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initOperatorDependancies"))
 }
-func (p PLCoreOperator) InitTaskOperatorDependancies() PLCoreOperator {
-	rv := objc.SendIfResponds[PLCoreOperator](p.ID, objc.Sel("initTaskOperatorDependancies"))
-	return rv
+func (p PLCoreOperator) InitOperatorDependanciesWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initOperatorDependanciesWithBlock:"), _block0)
 }
-func (p PLCoreOperator) InitOperatorDependanciesWithBlock(block unsafe.Pointer) PLCoreOperator {
-	rv := objc.SendIfResponds[PLCoreOperator](p.ID, objc.Sel("initOperatorDependanciesWithBlock:"), block)
-	return rv
+func (p PLCoreOperator) InitTaskOperatorDependancies() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initTaskOperatorDependancies"))
 }
 
-func (_PLCoreOperatorClass PLCoreOperatorClass) RegisterOperator(_operator objectivec.Class) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLCoreOperatorClass.class), objc.Sel("registerOperator:"), _operator)
+func (_PLCoreOperatorClass PLCoreOperatorClass) RegisterOperator(operator objc.Class) {
+	objc.SendIfResponds[objc.ID](objc.ID(_PLCoreOperatorClass.class), objc.Sel("registerOperator:"), operator)
 }
 func (_PLCoreOperatorClass PLCoreOperatorClass) RegisteredOperators() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLCoreOperatorClass.class), objc.Sel("registeredOperators"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLCoreOperatorClass PLCoreOperatorClass) RegisteredOperatorsOfSuperClassType(type_ objectivec.Class) objectivec.IObject {
+func (_PLCoreOperatorClass PLCoreOperatorClass) RegisteredOperatorsOfSuperClassType(type_ objc.Class) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLCoreOperatorClass.class), objc.Sel("registeredOperatorsOfSuperClassType:"), type_)
 	return objectivec.Object{ID: rv}
 }
@@ -178,4 +170,19 @@ func (p PLCoreOperator) Operators() foundation.INSDictionary {
 }
 func (p PLCoreOperator) SetOperators(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperators:"), value)
+}
+
+// InitOperatorDependanciesWithBlockSync is a synchronous wrapper around [PLCoreOperator.InitOperatorDependanciesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLCoreOperator) InitOperatorDependanciesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.InitOperatorDependanciesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

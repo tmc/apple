@@ -88,11 +88,11 @@ func (e HVCap) String() string {
 	}
 }
 
-type HVDeadline uint
+type HVDeadline int
 
 const (
 	// HVDeadlineForever: The value that indicates a vCPU deadline that never expires.
-	HVDeadlineForever HVDeadline = 0
+	HVDeadlineForever HVDeadline = -1
 )
 
 func (e HVDeadline) String() string {
@@ -180,7 +180,7 @@ const (
 	// HVMsrIa32APmc0: The value that represents support for address performance-counter register 0.
 	HVMsrIa32APmc0 HVMsrIa32Tsc = 0x4c1
 	// HVMsrIa32APmc7: The value that represents support for address performance-counter register 7.
-	HVMsrIa32APmc7 HVMsrIa32Tsc = 1217
+	HVMsrIa32APmc7 HVMsrIa32Tsc = 1224
 	// HVMsrIa32ArchCapabilities: The value that represents the Model-Specific Register (MSR) that you use to enumerate processor capabilities.
 	HVMsrIa32ArchCapabilities HVMsrIa32Tsc = 0x10a
 	// HVMsrIa32Cstar: The value that represents the address of IA-32e Mode System Call Target Address.
@@ -224,11 +224,11 @@ const (
 	// HVMsrIa32Perfevntsel0: The value that represents the address of Performance Event Select Counter 0.
 	HVMsrIa32Perfevntsel0 HVMsrIa32Tsc = 0x186
 	// HVMsrIa32Perfevntsel7: The value that represents the address of Performance Event Select Counter 7.
-	HVMsrIa32Perfevntsel7 HVMsrIa32Tsc = 390
+	HVMsrIa32Perfevntsel7 HVMsrIa32Tsc = 397
 	// HVMsrIa32Pmc0: The value that represents the address of Performance Counter Register 0.
 	HVMsrIa32Pmc0 HVMsrIa32Tsc = 0xc1
 	// HVMsrIa32Pmc7: The value that represents the address of Performance Counter Register 7.
-	HVMsrIa32Pmc7 HVMsrIa32Tsc = 193
+	HVMsrIa32Pmc7 HVMsrIa32Tsc = 200
 	// HVMsrIa32PredCmd: The value that represents the address of the Prediction Command Register.
 	HVMsrIa32PredCmd HVMsrIa32Tsc = 0x49
 	// HVMsrIa32SpecCtrl: The value that represents the address of Speculation Control Register.
@@ -252,13 +252,13 @@ const (
 	// HVMsrLastbranch0ToIP: The value that represents the address of the Last Branch Record 0 to Instruction Pointer (IP) register.
 	HVMsrLastbranch0ToIP HVMsrIa32Tsc = 0x6c0
 	// HVMsrLastbranch31FromIP: The value that represents the address of the Last Branch Record 31 from Instruction Pointer (IP) register.
-	HVMsrLastbranch31FromIP HVMsrIa32Tsc = 1664
+	HVMsrLastbranch31FromIP HVMsrIa32Tsc = 1695
 	// HVMsrLastbranch31ToIP: The value that represents the address of the Last Branch Record 31 to Instruction Pointer (IP) register.
-	HVMsrLastbranch31ToIP HVMsrIa32Tsc = 1728
+	HVMsrLastbranch31ToIP HVMsrIa32Tsc = 1759
 	// HVMsrLastbranchInfo0: The value that represents the address of the Last Branch Record 0 additional information register.
 	HVMsrLastbranchInfo0 HVMsrIa32Tsc = 0xdc0
 	// HVMsrLastbranchInfo31: The value that represents the address of the Last Branch Record 31 additional information register.
-	HVMsrLastbranchInfo31 HVMsrIa32Tsc = 3520
+	HVMsrLastbranchInfo31 HVMsrIa32Tsc = 3551
 	// HVMsrLastbranchTos: The value that represents the address of the Last Branch Record Top of Stack (TOS) Register.
 	HVMsrLastbranchTos HVMsrIa32Tsc = 0x1c9
 	// HVMsrLastintFromIP: The value that represents the address of the Last Interrupt from Instruction Pointer (IP) Register.
@@ -275,6 +275,8 @@ func (e HVMsrIa32Tsc) String() string {
 	switch e {
 	case HVMsrIa32APmc0:
 		return "HVMsrIa32APmc0"
+	case HVMsrIa32APmc7:
+		return "HVMsrIa32APmc7"
 	case HVMsrIa32ArchCapabilities:
 		return "HVMsrIa32ArchCapabilities"
 	case HVMsrIa32Cstar:
@@ -317,8 +319,12 @@ func (e HVMsrIa32Tsc) String() string {
 		return "HVMsrIa32PerfGlobalStatusSet"
 	case HVMsrIa32Perfevntsel0:
 		return "HVMsrIa32Perfevntsel0"
+	case HVMsrIa32Perfevntsel7:
+		return "HVMsrIa32Perfevntsel7"
 	case HVMsrIa32Pmc0:
 		return "HVMsrIa32Pmc0"
+	case HVMsrIa32Pmc7:
+		return "HVMsrIa32Pmc7"
 	case HVMsrIa32PredCmd:
 		return "HVMsrIa32PredCmd"
 	case HVMsrIa32SpecCtrl:
@@ -341,8 +347,14 @@ func (e HVMsrIa32Tsc) String() string {
 		return "HVMsrLastbranch0FromIP"
 	case HVMsrLastbranch0ToIP:
 		return "HVMsrLastbranch0ToIP"
+	case HVMsrLastbranch31FromIP:
+		return "HVMsrLastbranch31FromIP"
+	case HVMsrLastbranch31ToIP:
+		return "HVMsrLastbranch31ToIP"
 	case HVMsrLastbranchInfo0:
 		return "HVMsrLastbranchInfo0"
+	case HVMsrLastbranchInfo31:
+		return "HVMsrLastbranchInfo31"
 	case HVMsrLastbranchTos:
 		return "HVMsrLastbranchTos"
 	case HVMsrLastintFromIP:

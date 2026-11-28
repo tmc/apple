@@ -27,12 +27,12 @@ type GCRelativeInput interface {
 	// A timestamp for when the profile reports the delta value.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCRelativeInput/lastDeltaTimestamp
-	LastDeltaTimestamp() foundation.TimeInterval
+	LastDeltaTimestamp() foundation.NSTimeInterval
 
 	// The time in seconds between the current and the previous delta values.
 	//
 	// See: https://developer.apple.com/documentation/GameController/GCRelativeInput/lastDeltaLatency
-	LastDeltaLatency() foundation.TimeInterval
+	LastDeltaLatency() foundation.NSTimeInterval
 
 	// One or more physical actions the user performs to manipulate the input.
 	//
@@ -81,9 +81,9 @@ func (o GCRelativeInputObject) Delta() float32 {
 // between delta values, subtract a previous value from the current value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCRelativeInput/lastDeltaTimestamp
-func (o GCRelativeInputObject) LastDeltaTimestamp() foundation.TimeInterval {
+func (o GCRelativeInputObject) LastDeltaTimestamp() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastDeltaTimestamp"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // The time in seconds between the current and the previous delta values.
@@ -94,9 +94,9 @@ func (o GCRelativeInputObject) LastDeltaTimestamp() foundation.TimeInterval {
 // that accrues on the device or when it transmits the event.
 //
 // See: https://developer.apple.com/documentation/GameController/GCRelativeInput/lastDeltaLatency
-func (o GCRelativeInputObject) LastDeltaLatency() foundation.TimeInterval {
+func (o GCRelativeInputObject) LastDeltaLatency() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastDeltaLatency"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
 
 // One or more physical actions the user performs to manipulate the input.

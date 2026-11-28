@@ -162,8 +162,8 @@ func (f FastFolderCopierWrapper) NumFiles() uint64 {
 	return rv
 }
 func (f FastFolderCopierWrapper) Progress() foundation.Progress {
-	rv := objc.SendIfResponds[objc.ID](f.ID, objc.Sel("progress"))
-	return foundation.ProgressFromID(objc.ID(rv))
+	rv := objc.SendIfResponds[foundation.NSProgress](f.ID, objc.Sel("progress"))
+	return foundation.Progress(rv)
 }
 func (f FastFolderCopierWrapper) SetProgress(value foundation.Progress) {
 	objc.SendIfResponds[struct{}](f.ID, objc.Sel("setProgress:"), value)

@@ -45,16 +45,16 @@ func (pc PLValueComparisonClass) Alloc() PLValueComparison {
 
 // # Methods
 //
-//   - [PLValueComparison.InitWithKeyWithValueWithComparisonOperation]
-//   - [PLValueComparison.Key]
-//   - [PLValueComparison.Value]
 //   - [PLValueComparison.ComparisonOperation]
-//   - [PLValueComparison.HasNilComparisonComponent]
+//   - [PLValueComparison.ComparisonOperationString]
 //   - [PLValueComparison.HasEqualComparisonComponent]
 //   - [PLValueComparison.HasGreaterThanComparisonComponent]
 //   - [PLValueComparison.HasLessThanComparisonComponent]
-//   - [PLValueComparison.ComparisonOperationString]
+//   - [PLValueComparison.HasNilComparisonComponent]
+//   - [PLValueComparison.Key]
 //   - [PLValueComparison.SqlWhereClause]
+//   - [PLValueComparison.Value]
+//   - [PLValueComparison.InitWithKeyWithValueWithComparisonOperation]
 type PLValueComparison struct {
 	objectivec.Object
 }
@@ -71,31 +71,31 @@ var _ IPLValueComparison = PLValueComparison{}
 //
 // # Methods
 //
-//   - [IPLValueComparison.InitWithKeyWithValueWithComparisonOperation]
-//   - [IPLValueComparison.Key]
-//   - [IPLValueComparison.Value]
 //   - [IPLValueComparison.ComparisonOperation]
-//   - [IPLValueComparison.HasNilComparisonComponent]
+//   - [IPLValueComparison.ComparisonOperationString]
 //   - [IPLValueComparison.HasEqualComparisonComponent]
 //   - [IPLValueComparison.HasGreaterThanComparisonComponent]
 //   - [IPLValueComparison.HasLessThanComparisonComponent]
-//   - [IPLValueComparison.ComparisonOperationString]
+//   - [IPLValueComparison.HasNilComparisonComponent]
+//   - [IPLValueComparison.Key]
 //   - [IPLValueComparison.SqlWhereClause]
+//   - [IPLValueComparison.Value]
+//   - [IPLValueComparison.InitWithKeyWithValueWithComparisonOperation]
 type IPLValueComparison interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithKeyWithValueWithComparisonOperation(key objectivec.IObject, value objectivec.IObject, operation int16) PLValueComparison
-	Key() string
-	Value() objectivec.IObject
 	ComparisonOperation() int16
-	HasNilComparisonComponent() bool
+	ComparisonOperationString() string
 	HasEqualComparisonComponent() bool
 	HasGreaterThanComparisonComponent() bool
 	HasLessThanComparisonComponent() bool
-	ComparisonOperationString() string
+	HasNilComparisonComponent() bool
+	Key() string
 	SqlWhereClause() string
+	Value() objectivec.IObject
+	InitWithKeyWithValueWithComparisonOperation(key objectivec.IObject, value objectivec.IObject, operation int16) PLValueComparison
 }
 
 // Init initializes the instance.
@@ -128,21 +128,13 @@ func (p PLValueComparison) InitWithKeyWithValueWithComparisonOperation(key objec
 	return rv
 }
 
-func (p PLValueComparison) Key() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("key"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PLValueComparison) Value() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("value"))
-	return objectivec.Object{ID: rv}
-}
 func (p PLValueComparison) ComparisonOperation() int16 {
 	rv := objc.SendIfResponds[int16](p.ID, objc.Sel("comparisonOperation"))
 	return rv
 }
-func (p PLValueComparison) HasNilComparisonComponent() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("hasNilComparisonComponent"))
-	return rv
+func (p PLValueComparison) ComparisonOperationString() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("comparisonOperationString"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (p PLValueComparison) HasEqualComparisonComponent() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("hasEqualComparisonComponent"))
@@ -156,11 +148,19 @@ func (p PLValueComparison) HasLessThanComparisonComponent() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("hasLessThanComparisonComponent"))
 	return rv
 }
-func (p PLValueComparison) ComparisonOperationString() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("comparisonOperationString"))
+func (p PLValueComparison) HasNilComparisonComponent() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("hasNilComparisonComponent"))
+	return rv
+}
+func (p PLValueComparison) Key() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("key"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (p PLValueComparison) SqlWhereClause() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("sqlWhereClause"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (p PLValueComparison) Value() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("value"))
+	return objectivec.Object{ID: rv}
 }

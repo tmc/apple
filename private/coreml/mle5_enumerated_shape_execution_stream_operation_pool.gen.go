@@ -156,7 +156,7 @@ func NewMLE5EnumeratedShapeExecutionStreamOperationPoolWithProgramLibraryFunctio
 }
 
 func (m MLE5EnumeratedShapeExecutionStreamOperationPool) _putBack(back objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_putBack:"), back)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_putBack:"), back)
 }
 func (m MLE5EnumeratedShapeExecutionStreamOperationPool) _takeOutOperationForFunctionNameError(name objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -214,7 +214,7 @@ func (m MLE5EnumeratedShapeExecutionStreamOperationPool) PrepareWithInitialPoolS
 
 }
 func (m MLE5EnumeratedShapeExecutionStreamOperationPool) PutBack(back objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("putBack:"), back)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("putBack:"), back)
 }
 func (m MLE5EnumeratedShapeExecutionStreamOperationPool) TakeOutOperationForFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

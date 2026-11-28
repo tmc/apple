@@ -3,8 +3,8 @@
 package symbolication
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,32 +46,31 @@ func (vc VMUOptionParserClass) Alloc() VMUOptionParser {
 
 // # Methods
 //
-//   - [VMUOptionParser.PrintOptionDescriptions]
-//   - [VMUOptionParser.Usage]
-//   - [VMUOptionParser.UsageShouldExit]
-//   - [VMUOptionParser.ParseArgumentsArrayWithBlock]
-//   - [VMUOptionParser.ParseArgumentsWithBlock]
-//   - [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler]
-//   - [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler]
-//   - [VMUOptionParser.ClearOptionDescriptions]
-//   - [VMUOptionParser.Dealloc]
-//   - [VMUOptionParser.PurposeDescription]
-//   - [VMUOptionParser.SetPurposeDescription]
-//   - [VMUOptionParser.SyntaxDescription]
-//   - [VMUOptionParser.SetSyntaxDescription]
-//   - [VMUOptionParser.Discussion]
-//   - [VMUOptionParser.SetDiscussion]
-//   - [VMUOptionParser.CustomUsageDescription]
-//   - [VMUOptionParser.SetCustomUsageDescription]
-//   - [VMUOptionParser.SingleHyphenLongNames]
-//   - [VMUOptionParser.SetSingleHyphenLongNames]
-//   - [VMUOptionParser.ParametersShowAsAssignment]
-//   - [VMUOptionParser.SetParametersShowAsAssignment]
-//   - [VMUOptionParser.Optind]
-//   - [VMUOptionParser.AnalyticsEvent]
-//   - [VMUOptionParser.SetAnalyticsEvent]
 //   - [VMUOptionParser.AbortOnError]
 //   - [VMUOptionParser.SetAbortOnError]
+//   - [VMUOptionParser.AnalyticsEvent]
+//   - [VMUOptionParser.SetAnalyticsEvent]
+//   - [VMUOptionParser.ClearOptionDescriptions]
+//   - [VMUOptionParser.CustomUsageDescription]
+//   - [VMUOptionParser.SetCustomUsageDescription]
+//   - [VMUOptionParser.Discussion]
+//   - [VMUOptionParser.SetDiscussion]
+//   - [VMUOptionParser.Optind]
+//   - [VMUOptionParser.ParametersShowAsAssignment]
+//   - [VMUOptionParser.SetParametersShowAsAssignment]
+//   - [VMUOptionParser.ParseArgumentsWithBlock]
+//   - [VMUOptionParser.ParseArgumentsArrayWithBlock]
+//   - [VMUOptionParser.PrintOptionDescriptions]
+//   - [VMUOptionParser.PurposeDescription]
+//   - [VMUOptionParser.SetPurposeDescription]
+//   - [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler]
+//   - [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler]
+//   - [VMUOptionParser.SingleHyphenLongNames]
+//   - [VMUOptionParser.SetSingleHyphenLongNames]
+//   - [VMUOptionParser.SyntaxDescription]
+//   - [VMUOptionParser.SetSyntaxDescription]
+//   - [VMUOptionParser.Usage]
+//   - [VMUOptionParser.UsageShouldExit]
 type VMUOptionParser struct {
 	objectivec.Object
 }
@@ -88,63 +87,61 @@ var _ IVMUOptionParser = VMUOptionParser{}
 //
 // # Methods
 //
-//   - [IVMUOptionParser.PrintOptionDescriptions]
-//   - [IVMUOptionParser.Usage]
-//   - [IVMUOptionParser.UsageShouldExit]
-//   - [IVMUOptionParser.ParseArgumentsArrayWithBlock]
-//   - [IVMUOptionParser.ParseArgumentsWithBlock]
-//   - [IVMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler]
-//   - [IVMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler]
-//   - [IVMUOptionParser.ClearOptionDescriptions]
-//   - [IVMUOptionParser.Dealloc]
-//   - [IVMUOptionParser.PurposeDescription]
-//   - [IVMUOptionParser.SetPurposeDescription]
-//   - [IVMUOptionParser.SyntaxDescription]
-//   - [IVMUOptionParser.SetSyntaxDescription]
-//   - [IVMUOptionParser.Discussion]
-//   - [IVMUOptionParser.SetDiscussion]
-//   - [IVMUOptionParser.CustomUsageDescription]
-//   - [IVMUOptionParser.SetCustomUsageDescription]
-//   - [IVMUOptionParser.SingleHyphenLongNames]
-//   - [IVMUOptionParser.SetSingleHyphenLongNames]
-//   - [IVMUOptionParser.ParametersShowAsAssignment]
-//   - [IVMUOptionParser.SetParametersShowAsAssignment]
-//   - [IVMUOptionParser.Optind]
-//   - [IVMUOptionParser.AnalyticsEvent]
-//   - [IVMUOptionParser.SetAnalyticsEvent]
 //   - [IVMUOptionParser.AbortOnError]
 //   - [IVMUOptionParser.SetAbortOnError]
+//   - [IVMUOptionParser.AnalyticsEvent]
+//   - [IVMUOptionParser.SetAnalyticsEvent]
+//   - [IVMUOptionParser.ClearOptionDescriptions]
+//   - [IVMUOptionParser.CustomUsageDescription]
+//   - [IVMUOptionParser.SetCustomUsageDescription]
+//   - [IVMUOptionParser.Discussion]
+//   - [IVMUOptionParser.SetDiscussion]
+//   - [IVMUOptionParser.Optind]
+//   - [IVMUOptionParser.ParametersShowAsAssignment]
+//   - [IVMUOptionParser.SetParametersShowAsAssignment]
+//   - [IVMUOptionParser.ParseArgumentsWithBlock]
+//   - [IVMUOptionParser.ParseArgumentsArrayWithBlock]
+//   - [IVMUOptionParser.PrintOptionDescriptions]
+//   - [IVMUOptionParser.PurposeDescription]
+//   - [IVMUOptionParser.SetPurposeDescription]
+//   - [IVMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler]
+//   - [IVMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler]
+//   - [IVMUOptionParser.SingleHyphenLongNames]
+//   - [IVMUOptionParser.SetSingleHyphenLongNames]
+//   - [IVMUOptionParser.SyntaxDescription]
+//   - [IVMUOptionParser.SetSyntaxDescription]
+//   - [IVMUOptionParser.Usage]
+//   - [IVMUOptionParser.UsageShouldExit]
 type IVMUOptionParser interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	PrintOptionDescriptions(descriptions objectivec.IObject)
-	Usage(usage objectivec.IObject)
-	UsageShouldExit(usage objectivec.IObject, exit bool)
-	ParseArgumentsArrayWithBlock(array objectivec.IObject, block unsafe.Pointer) objectivec.IObject
-	ParseArgumentsWithBlock(arguments *int8, block unsafe.Pointer) objectivec.IObject
-	RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name objectivec.IObject, name2 objectivec.IObject, kind int, name3 objectivec.IObject, description objectivec.IObject, handler unsafe.Pointer)
-	RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name objectivec.IObject, name2 objectivec.IObject, kind int, name3 objectivec.IObject, description objectivec.IObject, flags uint64, handler unsafe.Pointer)
-	ClearOptionDescriptions()
-	Dealloc()
-	PurposeDescription() string
-	SetPurposeDescription(value string)
-	SyntaxDescription() string
-	SetSyntaxDescription(value string)
-	Discussion() string
-	SetDiscussion(value string)
-	CustomUsageDescription() string
-	SetCustomUsageDescription(value string)
-	SingleHyphenLongNames() bool
-	SetSingleHyphenLongNames(value bool)
-	ParametersShowAsAssignment() bool
-	SetParametersShowAsAssignment(value bool)
-	Optind() int
-	AnalyticsEvent() IVMUAnalyticsEvent
-	SetAnalyticsEvent(value IVMUAnalyticsEvent)
 	AbortOnError() bool
 	SetAbortOnError(value bool)
+	AnalyticsEvent() IVMUAnalyticsEvent
+	SetAnalyticsEvent(value IVMUAnalyticsEvent)
+	ClearOptionDescriptions()
+	CustomUsageDescription() string
+	SetCustomUsageDescription(value string)
+	Discussion() string
+	SetDiscussion(value string)
+	Optind() int32
+	ParametersShowAsAssignment() bool
+	SetParametersShowAsAssignment(value bool)
+	ParseArgumentsWithBlock(arguments *int8, block VoidHandler) objectivec.IObject
+	ParseArgumentsArrayWithBlock(array objectivec.IObject, block VoidHandler) objectivec.IObject
+	PrintOptionDescriptions(descriptions objectivec.IObject)
+	PurposeDescription() string
+	SetPurposeDescription(value string)
+	RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, flags uint64, handler VoidHandler)
+	RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, handler VoidHandler)
+	SingleHyphenLongNames() bool
+	SetSingleHyphenLongNames(value bool)
+	SyntaxDescription() string
+	SetSyntaxDescription(value string)
+	Usage(usage objectivec.IObject)
+	UsageShouldExit(usage objectivec.IObject, exit bool)
 }
 
 // Init initializes the instance.
@@ -166,8 +163,29 @@ func NewVMUOptionParser() VMUOptionParser {
 	return rv
 }
 
+func (v VMUOptionParser) ClearOptionDescriptions() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("clearOptionDescriptions"))
+}
+func (v VMUOptionParser) ParseArgumentsWithBlock(arguments *int8, block VoidHandler) objectivec.IObject {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseArguments:withBlock:"), arguments, _block1)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUOptionParser) ParseArgumentsArrayWithBlock(array objectivec.IObject, block VoidHandler) objectivec.IObject {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseArgumentsArray:withBlock:"), array, _block1)
+	return objectivec.Object{ID: rv}
+}
 func (v VMUOptionParser) PrintOptionDescriptions(descriptions objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printOptionDescriptions:"), descriptions)
+}
+func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, flags uint64, handler VoidHandler) {
+	_block6, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:flags:handler:"), name, name2, kind, name3, description, flags, _block6)
+}
+func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, handler VoidHandler) {
+	_block5, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:handler:"), name, name2, kind, name3, description, _block5)
 }
 func (v VMUOptionParser) Usage(usage objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("usage:"), usage)
@@ -175,72 +193,13 @@ func (v VMUOptionParser) Usage(usage objectivec.IObject) {
 func (v VMUOptionParser) UsageShouldExit(usage objectivec.IObject, exit bool) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("usage:shouldExit:"), usage, exit)
 }
-func (v VMUOptionParser) ParseArgumentsArrayWithBlock(array objectivec.IObject, block unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseArgumentsArray:withBlock:"), array, block)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUOptionParser) ParseArgumentsWithBlock(arguments *int8, block unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseArguments:withBlock:"), arguments, block)
-	return objectivec.Object{ID: rv}
-}
-func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name objectivec.IObject, name2 objectivec.IObject, kind int, name3 objectivec.IObject, description objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:handler:"), name, name2, kind, name3, description, handler)
-}
-func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name objectivec.IObject, name2 objectivec.IObject, kind int, name3 objectivec.IObject, description objectivec.IObject, flags uint64, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:flags:handler:"), name, name2, kind, name3, description, flags, handler)
-}
-func (v VMUOptionParser) ClearOptionDescriptions() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("clearOptionDescriptions"))
-}
-func (v VMUOptionParser) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
 
-func (v VMUOptionParser) PurposeDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("purposeDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VMUOptionParser) SetPurposeDescription(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setPurposeDescription:"), objc.String(value))
-}
-func (v VMUOptionParser) SyntaxDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("syntaxDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VMUOptionParser) SetSyntaxDescription(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSyntaxDescription:"), objc.String(value))
-}
-func (v VMUOptionParser) Discussion() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("discussion"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VMUOptionParser) SetDiscussion(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDiscussion:"), objc.String(value))
-}
-func (v VMUOptionParser) CustomUsageDescription() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("customUsageDescription"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (v VMUOptionParser) SetCustomUsageDescription(value string) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setCustomUsageDescription:"), objc.String(value))
-}
-func (v VMUOptionParser) SingleHyphenLongNames() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("singleHyphenLongNames"))
+func (v VMUOptionParser) AbortOnError() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("abortOnError"))
 	return rv
 }
-func (v VMUOptionParser) SetSingleHyphenLongNames(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSingleHyphenLongNames:"), value)
-}
-func (v VMUOptionParser) ParametersShowAsAssignment() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("parametersShowAsAssignment"))
-	return rv
-}
-func (v VMUOptionParser) SetParametersShowAsAssignment(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setParametersShowAsAssignment:"), value)
-}
-func (v VMUOptionParser) Optind() int {
-	rv := objc.SendIfResponds[int](v.ID, objc.Sel("optind"))
-	return rv
+func (v VMUOptionParser) SetAbortOnError(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAbortOnError:"), value)
 }
 func (v VMUOptionParser) AnalyticsEvent() IVMUAnalyticsEvent {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("analyticsEvent"))
@@ -249,10 +208,109 @@ func (v VMUOptionParser) AnalyticsEvent() IVMUAnalyticsEvent {
 func (v VMUOptionParser) SetAnalyticsEvent(value IVMUAnalyticsEvent) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAnalyticsEvent:"), value)
 }
-func (v VMUOptionParser) AbortOnError() bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("abortOnError"))
+func (v VMUOptionParser) CustomUsageDescription() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("customUsageDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (v VMUOptionParser) SetCustomUsageDescription(value string) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setCustomUsageDescription:"), objc.String(value))
+}
+func (v VMUOptionParser) Discussion() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("discussion"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (v VMUOptionParser) SetDiscussion(value string) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDiscussion:"), objc.String(value))
+}
+func (v VMUOptionParser) Optind() int32 {
+	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("optind"))
 	return rv
 }
-func (v VMUOptionParser) SetAbortOnError(value bool) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAbortOnError:"), value)
+func (v VMUOptionParser) ParametersShowAsAssignment() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("parametersShowAsAssignment"))
+	return rv
+}
+func (v VMUOptionParser) SetParametersShowAsAssignment(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setParametersShowAsAssignment:"), value)
+}
+func (v VMUOptionParser) PurposeDescription() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("purposeDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (v VMUOptionParser) SetPurposeDescription(value string) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setPurposeDescription:"), objc.String(value))
+}
+func (v VMUOptionParser) SingleHyphenLongNames() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("singleHyphenLongNames"))
+	return rv
+}
+func (v VMUOptionParser) SetSingleHyphenLongNames(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSingleHyphenLongNames:"), value)
+}
+func (v VMUOptionParser) SyntaxDescription() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("syntaxDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (v VMUOptionParser) SetSyntaxDescription(value string) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSyntaxDescription:"), objc.String(value))
+}
+
+// ParseArgumentsWithBlockSync is a synchronous wrapper around [VMUOptionParser.ParseArgumentsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUOptionParser) ParseArgumentsWithBlockSync(ctx context.Context, arguments *int8) error {
+	done := make(chan struct{}, 1)
+	v.ParseArgumentsWithBlock(arguments, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// ParseArgumentsArrayWithBlockSync is a synchronous wrapper around [VMUOptionParser.ParseArgumentsArrayWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUOptionParser) ParseArgumentsArrayWithBlockSync(ctx context.Context, array objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.ParseArgumentsArrayWithBlock(array, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandlerSync is a synchronous wrapper around [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandlerSync(ctx context.Context, name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, flags uint64) error {
+	done := make(chan struct{}, 1)
+	v.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name, name2, kind, name3, description, flags, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandlerSync is a synchronous wrapper around [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandlerSync(ctx context.Context, name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	v.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name, name2, kind, name3, description, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

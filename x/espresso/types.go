@@ -9,7 +9,7 @@ import (
 type Platform int
 
 const (
-	PlatformAuto Platform = iota // Espresso selects per-layer
+	PlatformAuto Platform = iota // tries ANE first, then GPU, then CPU
 	PlatformCPU
 	PlatformGPU
 	PlatformANE
@@ -29,6 +29,18 @@ func (p Platform) String() string {
 		return fmt.Sprintf("platform(%d)", int(p))
 	}
 }
+
+// StorageType selects the numeric storage representation for Espresso C-API
+// networks and buffers.
+type StorageType int32
+
+const (
+	StorageFP16  StorageType = 0x10010
+	StorageFP32  StorageType = 0x10020
+	StorageINT8  StorageType = 0x20008
+	StorageINT32 StorageType = 0x20020
+	StorageUINT8 StorageType = 0x40008
+)
 
 // Engine identifies which hardware executed a layer.
 type Engine int

@@ -44,11 +44,11 @@ func (gc GTReplayerOperationBatchClass) Alloc() GTReplayerOperationBatch {
 
 // # Methods
 //
+//   - [GTReplayerOperationBatch.AddOperation]
 //   - [GTReplayerOperationBatch.Finish]
 //   - [GTReplayerOperationBatch.Flush]
-//   - [GTReplayerOperationBatch.AddOperation]
-//   - [GTReplayerOperationBatch.InitWithRequestID]
 //   - [GTReplayerOperationBatch.Uuid]
+//   - [GTReplayerOperationBatch.InitWithRequestID]
 type GTReplayerOperationBatch struct {
 	objectivec.Object
 }
@@ -65,21 +65,21 @@ var _ IGTReplayerOperationBatch = GTReplayerOperationBatch{}
 //
 // # Methods
 //
+//   - [IGTReplayerOperationBatch.AddOperation]
 //   - [IGTReplayerOperationBatch.Finish]
 //   - [IGTReplayerOperationBatch.Flush]
-//   - [IGTReplayerOperationBatch.AddOperation]
-//   - [IGTReplayerOperationBatch.InitWithRequestID]
 //   - [IGTReplayerOperationBatch.Uuid]
+//   - [IGTReplayerOperationBatch.InitWithRequestID]
 type IGTReplayerOperationBatch interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	AddOperation(operation objectivec.IObject)
 	Finish(finish objectivec.IObject)
 	Flush(flush objectivec.IObject)
-	AddOperation(operation objectivec.IObject)
-	InitWithRequestID(id uint64) GTReplayerOperationBatch
 	Uuid() uint64
+	InitWithRequestID(id uint64) GTReplayerOperationBatch
 }
 
 // Init initializes the instance.
@@ -107,14 +107,14 @@ func NewGTReplayerOperationBatchWithRequestID(id uint64) GTReplayerOperationBatc
 	return GTReplayerOperationBatchFromID(rv)
 }
 
+func (g GTReplayerOperationBatch) AddOperation(operation objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addOperation:"), operation)
+}
 func (g GTReplayerOperationBatch) Finish(finish objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finish:"), finish)
 }
 func (g GTReplayerOperationBatch) Flush(flush objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flush:"), flush)
-}
-func (g GTReplayerOperationBatch) AddOperation(operation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addOperation:"), operation)
 }
 func (g GTReplayerOperationBatch) InitWithRequestID(id uint64) GTReplayerOperationBatch {
 	rv := objc.SendIfResponds[GTReplayerOperationBatch](g.ID, objc.Sel("initWithRequestID:"), id)

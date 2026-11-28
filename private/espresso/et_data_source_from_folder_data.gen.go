@@ -8,7 +8,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [ETDataSourceFromFolderData] class.
@@ -105,7 +104,7 @@ type IETDataSourceFromFolderData interface {
 
 	BalanceClassesForTraining() bool
 	SetBalanceClassesForTraining(value bool)
-	BufferWithPath(path objectivec.IObject) appleneuralengine.VImageBuffer
+	BufferWithPath(path objectivec.IObject) VImageBuffer
 	ClassNames() foundation.INSArray
 	SetClassNames(value foundation.INSArray)
 	DataPointAtIndex(index int32) objectivec.IObject
@@ -148,9 +147,9 @@ func NewETDataSourceFromFolderDataWithFolderBalanceClassesForTraining(folder obj
 	return ETDataSourceFromFolderDataFromID(rv)
 }
 
-func (e ETDataSourceFromFolderData) BufferWithPath(path objectivec.IObject) appleneuralengine.VImageBuffer {
-	rv := objc.SendIfResponds[appleneuralengine.VImageBuffer](e.ID, objc.Sel("bufferWithPath:"), path)
-	return appleneuralengine.VImageBuffer(rv)
+func (e ETDataSourceFromFolderData) BufferWithPath(path objectivec.IObject) VImageBuffer {
+	rv := objc.SendIfResponds[VImageBuffer](e.ID, objc.Sel("bufferWithPath:"), path)
+	return VImageBuffer(rv)
 }
 func (e ETDataSourceFromFolderData) DataPointAtIndex(index int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataPointAtIndex:"), index)

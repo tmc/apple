@@ -183,7 +183,7 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) CanMakeAndPreloadOperationFo
 	return objc.RespondsToSelector(m.ID, objc.Sel("_makeAndPreloadOperationForFunction:error:"))
 }
 func (m MLE5RangeShapeExecutionStreamOperationPool) _putBack(back objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_putBack:"), back)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_putBack:"), back)
 }
 func (m MLE5RangeShapeExecutionStreamOperationPool) _takeOutAnyOperation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_takeOutAnyOperation"))
@@ -217,7 +217,7 @@ func (m MLE5RangeShapeExecutionStreamOperationPool) PrepareWithInitialPoolSizeEr
 
 }
 func (m MLE5RangeShapeExecutionStreamOperationPool) PutBack(back objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("putBack:"), back)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("putBack:"), back)
 }
 func (m MLE5RangeShapeExecutionStreamOperationPool) TakeOutOperationForFeaturesError(features objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

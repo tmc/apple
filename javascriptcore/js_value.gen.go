@@ -310,7 +310,7 @@ type IJSValue interface {
 	// Converts the value to a point structure.
 	ToPoint() corefoundation.CGPoint
 	// Converts the value to a range.
-	ToRange() foundation.Range
+	ToRange() foundation.NSRange
 	// Converts the value to a rectangle structure.
 	ToRect() corefoundation.CGRect
 	// Converts the value to a size.
@@ -1150,9 +1150,9 @@ func (j JSValue) ToPoint() corefoundation.CGPoint {
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/toRange()
 //
 // [NSRange]: https://developer.apple.com/documentation/Foundation/NSRange-c.struct
-func (j JSValue) ToRange() foundation.Range {
+func (j JSValue) ToRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](j.ID, objc.Sel("toRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Converts the value to a rectangle structure.

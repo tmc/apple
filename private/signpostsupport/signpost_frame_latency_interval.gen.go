@@ -45,18 +45,17 @@ func (sc SignpostFrameLatencyIntervalClass) Alloc() SignpostFrameLatencyInterval
 
 // # Methods
 //
-//   - [SignpostFrameLatencyInterval.IsPotentiallyLong]
-//   - [SignpostFrameLatencyInterval.InitWithFrameLatencyIntervalIsLong]
-//   - [SignpostFrameLatencyInterval.InitWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount]
-//   - [SignpostFrameLatencyInterval.FrameLifetime]
-//   - [SignpostFrameLatencyInterval.SetFrameLifetime]
 //   - [SignpostFrameLatencyInterval.ContributingPids]
 //   - [SignpostFrameLatencyInterval.SetContributingPids]
+//   - [SignpostFrameLatencyInterval.FrameLifetime]
+//   - [SignpostFrameLatencyInterval.SetFrameLifetime]
 //   - [SignpostFrameLatencyInterval.FrameSeed]
+//   - [SignpostFrameLatencyInterval.LateFrameCount]
 //   - [SignpostFrameLatencyInterval.SwapId]
 //   - [SignpostFrameLatencyInterval.TotalFrameCount]
-//   - [SignpostFrameLatencyInterval.LateFrameCount]
-//   - [SignpostFrameLatencyInterval.PotentiallyLong]
+//   - [SignpostFrameLatencyInterval.InitWithFrameLatencyIntervalIsLong]
+//   - [SignpostFrameLatencyInterval.InitWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount]
+//   - [SignpostFrameLatencyInterval.IsPotentiallyLong]
 type SignpostFrameLatencyInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -73,35 +72,33 @@ var _ ISignpostFrameLatencyInterval = SignpostFrameLatencyInterval{}
 //
 // # Methods
 //
-//   - [ISignpostFrameLatencyInterval.IsPotentiallyLong]
-//   - [ISignpostFrameLatencyInterval.InitWithFrameLatencyIntervalIsLong]
-//   - [ISignpostFrameLatencyInterval.InitWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount]
-//   - [ISignpostFrameLatencyInterval.FrameLifetime]
-//   - [ISignpostFrameLatencyInterval.SetFrameLifetime]
 //   - [ISignpostFrameLatencyInterval.ContributingPids]
 //   - [ISignpostFrameLatencyInterval.SetContributingPids]
+//   - [ISignpostFrameLatencyInterval.FrameLifetime]
+//   - [ISignpostFrameLatencyInterval.SetFrameLifetime]
 //   - [ISignpostFrameLatencyInterval.FrameSeed]
+//   - [ISignpostFrameLatencyInterval.LateFrameCount]
 //   - [ISignpostFrameLatencyInterval.SwapId]
 //   - [ISignpostFrameLatencyInterval.TotalFrameCount]
-//   - [ISignpostFrameLatencyInterval.LateFrameCount]
-//   - [ISignpostFrameLatencyInterval.PotentiallyLong]
+//   - [ISignpostFrameLatencyInterval.InitWithFrameLatencyIntervalIsLong]
+//   - [ISignpostFrameLatencyInterval.InitWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount]
+//   - [ISignpostFrameLatencyInterval.IsPotentiallyLong]
 type ISignpostFrameLatencyInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	IsPotentiallyLong() bool
-	InitWithFrameLatencyIntervalIsLong(interval objectivec.IObject, _long bool) SignpostFrameLatencyInterval
-	InitWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount(mct uint64, mct2 uint64, ratio float64, id uint32, seed uint32, count uint64, count2 uint64) SignpostFrameLatencyInterval
-	FrameLifetime() ISignpostFrameLifetimeInterval
-	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
 	ContributingPids() foundation.INSSet
 	SetContributingPids(value foundation.INSSet)
+	FrameLifetime() ISignpostFrameLifetimeInterval
+	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
 	FrameSeed() uint32
+	LateFrameCount() uint64
 	SwapId() uint32
 	TotalFrameCount() uint64
-	LateFrameCount() uint64
-	PotentiallyLong() bool
+	InitWithFrameLatencyIntervalIsLong(interval objectivec.IObject, long bool) SignpostFrameLatencyInterval
+	InitWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount(mct uint64, mct2 uint64, ratio float64, id uint32, seed uint32, count uint64, count2 uint64) SignpostFrameLatencyInterval
+	IsPotentiallyLong() bool
 }
 
 // Init initializes the instance.
@@ -123,9 +120,9 @@ func NewSignpostFrameLatencyInterval() SignpostFrameLatencyInterval {
 	return rv
 }
 
-func NewSignpostFrameLatencyIntervalWithFrameLatencyIntervalIsLong(interval objectivec.IObject, _long bool) SignpostFrameLatencyInterval {
+func NewSignpostFrameLatencyIntervalWithFrameLatencyIntervalIsLong(interval objectivec.IObject, long bool) SignpostFrameLatencyInterval {
 	instance := getSignpostFrameLatencyIntervalClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLatencyInterval:isLong:"), interval, _long)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLatencyInterval:isLong:"), interval, long)
 	return SignpostFrameLatencyIntervalFromID(rv)
 }
 
@@ -147,12 +144,8 @@ func NewSignpostFrameLatencyIntervalWithStartMCTEndMCTTimebaseRatioSwapIDFrameSe
 	return SignpostFrameLatencyIntervalFromID(rv)
 }
 
-func (s SignpostFrameLatencyInterval) IsPotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
-	return rv
-}
-func (s SignpostFrameLatencyInterval) InitWithFrameLatencyIntervalIsLong(interval objectivec.IObject, _long bool) SignpostFrameLatencyInterval {
-	rv := objc.SendIfResponds[SignpostFrameLatencyInterval](s.ID, objc.Sel("initWithFrameLatencyInterval:isLong:"), interval, _long)
+func (s SignpostFrameLatencyInterval) InitWithFrameLatencyIntervalIsLong(interval objectivec.IObject, long bool) SignpostFrameLatencyInterval {
+	rv := objc.SendIfResponds[SignpostFrameLatencyInterval](s.ID, objc.Sel("initWithFrameLatencyInterval:isLong:"), interval, long)
 	return rv
 }
 func (s SignpostFrameLatencyInterval) InitWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount(mct uint64, mct2 uint64, ratio float64, id uint32, seed uint32, count uint64, count2 uint64) SignpostFrameLatencyInterval {
@@ -160,13 +153,6 @@ func (s SignpostFrameLatencyInterval) InitWithStartMCTEndMCTTimebaseRatioSwapIDF
 	return rv
 }
 
-func (s SignpostFrameLatencyInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
-	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
-}
-func (s SignpostFrameLatencyInterval) SetFrameLifetime(value ISignpostFrameLifetimeInterval) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetime:"), value)
-}
 func (s SignpostFrameLatencyInterval) ContributingPids() foundation.INSSet {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("contributingPids"))
 	return foundation.NSSetFromID(objc.ID(rv))
@@ -174,8 +160,23 @@ func (s SignpostFrameLatencyInterval) ContributingPids() foundation.INSSet {
 func (s SignpostFrameLatencyInterval) SetContributingPids(value foundation.INSSet) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContributingPids:"), value)
 }
+func (s SignpostFrameLatencyInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
+	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
+}
+func (s SignpostFrameLatencyInterval) SetFrameLifetime(value ISignpostFrameLifetimeInterval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetime:"), value)
+}
 func (s SignpostFrameLatencyInterval) FrameSeed() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
+	return rv
+}
+func (s SignpostFrameLatencyInterval) LateFrameCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("lateFrameCount"))
+	return rv
+}
+func (s SignpostFrameLatencyInterval) IsPotentiallyLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
 	return rv
 }
 func (s SignpostFrameLatencyInterval) SwapId() uint32 {
@@ -184,13 +185,5 @@ func (s SignpostFrameLatencyInterval) SwapId() uint32 {
 }
 func (s SignpostFrameLatencyInterval) TotalFrameCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("totalFrameCount"))
-	return rv
-}
-func (s SignpostFrameLatencyInterval) LateFrameCount() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("lateFrameCount"))
-	return rv
-}
-func (s SignpostFrameLatencyInterval) PotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("potentiallyLong"))
 	return rv
 }

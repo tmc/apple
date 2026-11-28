@@ -7,7 +7,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [EspressoTrainingInnerProductWeightsForMPS] class.
@@ -80,7 +79,7 @@ type IEspressoTrainingInnerProductWeightsForMPS interface {
 	SetBiasesBuffer(value unsafe.Pointer)
 	WeightsBuffer() unsafe.Pointer
 	SetWeightsBuffer(value unsafe.Pointer)
-	InitWithParamsForMode(params appleneuralengine.InnerProductUniforms, mode bool) EspressoTrainingInnerProductWeightsForMPS
+	InitWithParamsForMode(params InnerProductUniforms, mode bool) EspressoTrainingInnerProductWeightsForMPS
 }
 
 // Init initializes the instance.
@@ -102,19 +101,19 @@ func NewEspressoTrainingInnerProductWeightsForMPS() EspressoTrainingInnerProduct
 	return rv
 }
 
-func NewEspressoTrainingInnerProductWeightsForMPSWithParams(params appleneuralengine.InnerProductUniforms) EspressoTrainingInnerProductWeightsForMPS {
+func NewEspressoTrainingInnerProductWeightsForMPSWithParams(params InnerProductUniforms) EspressoTrainingInnerProductWeightsForMPS {
 	instance := getEspressoTrainingInnerProductWeightsForMPSClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return EspressoTrainingInnerProductWeightsForMPSFromID(rv)
 }
 
-func NewEspressoTrainingInnerProductWeightsForMPSWithParamsForMode(params appleneuralengine.InnerProductUniforms, mode bool) EspressoTrainingInnerProductWeightsForMPS {
+func NewEspressoTrainingInnerProductWeightsForMPSWithParamsForMode(params InnerProductUniforms, mode bool) EspressoTrainingInnerProductWeightsForMPS {
 	instance := getEspressoTrainingInnerProductWeightsForMPSClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:forMode:"), params, mode)
 	return EspressoTrainingInnerProductWeightsForMPSFromID(rv)
 }
 
-func (e EspressoTrainingInnerProductWeightsForMPS) InitWithParamsForMode(params appleneuralengine.InnerProductUniforms, mode bool) EspressoTrainingInnerProductWeightsForMPS {
+func (e EspressoTrainingInnerProductWeightsForMPS) InitWithParamsForMode(params InnerProductUniforms, mode bool) EspressoTrainingInnerProductWeightsForMPS {
 	rv := objc.SendIfResponds[EspressoTrainingInnerProductWeightsForMPS](e.ID, objc.Sel("initWithParams:forMode:"), params, mode)
 	return rv
 }

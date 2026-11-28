@@ -45,21 +45,21 @@ func (sc SignpostSupportSubsystemCategoryFilterClass) Alloc() SignpostSupportSub
 
 // # Methods
 //
-//   - [SignpostSupportSubsystemCategoryFilter.AddEntry]
-//   - [SignpostSupportSubsystemCategoryFilter.PassesSubsystemCategory]
-//   - [SignpostSupportSubsystemCategoryFilter.AddFilter]
+//   - [SignpostSupportSubsystemCategoryFilter._compoundPredicateType]
+//   - [SignpostSupportSubsystemCategoryFilter._fixupToSupportFramerateCalculation]
 //   - [SignpostSupportSubsystemCategoryFilter._forceInclusionOfSubsystemCategory]
 //   - [SignpostSupportSubsystemCategoryFilter._initWithEntries]
-//   - [SignpostSupportSubsystemCategoryFilter._fixupToSupportFramerateCalculation]
 //   - [SignpostSupportSubsystemCategoryFilter._predicateEquivalent]
 //   - [SignpostSupportSubsystemCategoryFilter._subpredicatesForSubsystems]
+//   - [SignpostSupportSubsystemCategoryFilter._wantsNotSubsystem]
+//   - [SignpostSupportSubsystemCategoryFilter.AddEntry]
+//   - [SignpostSupportSubsystemCategoryFilter.AddFilter]
 //   - [SignpostSupportSubsystemCategoryFilter.AddSubsystemCategory]
 //   - [SignpostSupportSubsystemCategoryFilter.LiveStreamingPredicate]
 //   - [SignpostSupportSubsystemCategoryFilter.MatchesSubsystemCategory]
-//   - [SignpostSupportSubsystemCategoryFilter.SubsystemsDict]
-//   - [SignpostSupportSubsystemCategoryFilter._compoundPredicateType]
-//   - [SignpostSupportSubsystemCategoryFilter._wantsNotSubsystem]
+//   - [SignpostSupportSubsystemCategoryFilter.PassesSubsystemCategory]
 //   - [SignpostSupportSubsystemCategoryFilter.PredicateEquivalent]
+//   - [SignpostSupportSubsystemCategoryFilter.SubsystemsDict]
 type SignpostSupportSubsystemCategoryFilter struct {
 	objectivec.Object
 }
@@ -76,41 +76,41 @@ var _ ISignpostSupportSubsystemCategoryFilter = SignpostSupportSubsystemCategory
 //
 // # Methods
 //
-//   - [ISignpostSupportSubsystemCategoryFilter.AddEntry]
-//   - [ISignpostSupportSubsystemCategoryFilter.PassesSubsystemCategory]
-//   - [ISignpostSupportSubsystemCategoryFilter.AddFilter]
+//   - [ISignpostSupportSubsystemCategoryFilter._compoundPredicateType]
+//   - [ISignpostSupportSubsystemCategoryFilter._fixupToSupportFramerateCalculation]
 //   - [ISignpostSupportSubsystemCategoryFilter._forceInclusionOfSubsystemCategory]
 //   - [ISignpostSupportSubsystemCategoryFilter._initWithEntries]
-//   - [ISignpostSupportSubsystemCategoryFilter._fixupToSupportFramerateCalculation]
 //   - [ISignpostSupportSubsystemCategoryFilter._predicateEquivalent]
 //   - [ISignpostSupportSubsystemCategoryFilter._subpredicatesForSubsystems]
+//   - [ISignpostSupportSubsystemCategoryFilter._wantsNotSubsystem]
+//   - [ISignpostSupportSubsystemCategoryFilter.AddEntry]
+//   - [ISignpostSupportSubsystemCategoryFilter.AddFilter]
 //   - [ISignpostSupportSubsystemCategoryFilter.AddSubsystemCategory]
 //   - [ISignpostSupportSubsystemCategoryFilter.LiveStreamingPredicate]
 //   - [ISignpostSupportSubsystemCategoryFilter.MatchesSubsystemCategory]
-//   - [ISignpostSupportSubsystemCategoryFilter.SubsystemsDict]
-//   - [ISignpostSupportSubsystemCategoryFilter._compoundPredicateType]
-//   - [ISignpostSupportSubsystemCategoryFilter._wantsNotSubsystem]
+//   - [ISignpostSupportSubsystemCategoryFilter.PassesSubsystemCategory]
 //   - [ISignpostSupportSubsystemCategoryFilter.PredicateEquivalent]
+//   - [ISignpostSupportSubsystemCategoryFilter.SubsystemsDict]
 type ISignpostSupportSubsystemCategoryFilter interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AddEntry(entry objectivec.IObject)
-	PassesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool
-	AddFilter(filter objectivec.IObject)
+	_compoundPredicateType() uint64
+	_fixupToSupportFramerateCalculation()
 	_forceInclusionOfSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject)
 	_initWithEntries(entries objectivec.IObject) objectivec.IObject
-	_fixupToSupportFramerateCalculation()
 	_predicateEquivalent() objectivec.IObject
 	_subpredicatesForSubsystems() objectivec.IObject
+	_wantsNotSubsystem() bool
+	AddEntry(entry objectivec.IObject)
+	AddFilter(filter objectivec.IObject)
 	AddSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject)
 	LiveStreamingPredicate() objectivec.IObject
 	MatchesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool
-	SubsystemsDict() foundation.INSDictionary
-	_compoundPredicateType() uint64
-	_wantsNotSubsystem() bool
+	PassesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool
 	PredicateEquivalent() foundation.NSPredicate
+	SubsystemsDict() foundation.INSDictionary
 }
 
 // Init initializes the instance.
@@ -132,15 +132,23 @@ func NewSignpostSupportSubsystemCategoryFilter() SignpostSupportSubsystemCategor
 	return rv
 }
 
-func (s SignpostSupportSubsystemCategoryFilter) AddEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addEntry:"), entry)
+func (s SignpostSupportSubsystemCategoryFilter) _fixupToSupportFramerateCalculation() {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_fixupToSupportFramerateCalculation"))
 }
-func (s SignpostSupportSubsystemCategoryFilter) PassesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesSubsystem:category:"), subsystem, category)
-	return rv
+
+// FixupToSupportFramerateCalculation is an exported wrapper for the private method _fixupToSupportFramerateCalculation.
+func (s SignpostSupportSubsystemCategoryFilter) FixupToSupportFramerateCalculation() error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_fixupToSupportFramerateCalculation")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_fixupToSupportFramerateCalculation"}
+		return err
+	}
+	s._fixupToSupportFramerateCalculation()
+	return nil
 }
-func (s SignpostSupportSubsystemCategoryFilter) AddFilter(filter objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addFilter:"), filter)
+
+// CanFixupToSupportFramerateCalculation reports whether the receiver responds to the private selector _fixupToSupportFramerateCalculation.
+func (s SignpostSupportSubsystemCategoryFilter) CanFixupToSupportFramerateCalculation() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_fixupToSupportFramerateCalculation"))
 }
 func (s SignpostSupportSubsystemCategoryFilter) _forceInclusionOfSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_forceInclusionOfSubsystem:category:"), subsystem, category)
@@ -178,24 +186,6 @@ func (s SignpostSupportSubsystemCategoryFilter) InitWithEntries(entries objectiv
 func (s SignpostSupportSubsystemCategoryFilter) CanInitWithEntries() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initWithEntries:"))
 }
-func (s SignpostSupportSubsystemCategoryFilter) _fixupToSupportFramerateCalculation() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_fixupToSupportFramerateCalculation"))
-}
-
-// FixupToSupportFramerateCalculation is an exported wrapper for the private method _fixupToSupportFramerateCalculation.
-func (s SignpostSupportSubsystemCategoryFilter) FixupToSupportFramerateCalculation() error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_fixupToSupportFramerateCalculation")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_fixupToSupportFramerateCalculation"}
-		return err
-	}
-	s._fixupToSupportFramerateCalculation()
-	return nil
-}
-
-// CanFixupToSupportFramerateCalculation reports whether the receiver responds to the private selector _fixupToSupportFramerateCalculation.
-func (s SignpostSupportSubsystemCategoryFilter) CanFixupToSupportFramerateCalculation() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_fixupToSupportFramerateCalculation"))
-}
 func (s SignpostSupportSubsystemCategoryFilter) _predicateEquivalent() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_predicateEquivalent"))
 	return objectivec.Object{ID: rv}
@@ -218,6 +208,12 @@ func (s SignpostSupportSubsystemCategoryFilter) SubpredicatesForSubsystems() (ob
 func (s SignpostSupportSubsystemCategoryFilter) CanSubpredicatesForSubsystems() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_subpredicatesForSubsystems"))
 }
+func (s SignpostSupportSubsystemCategoryFilter) AddEntry(entry objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addEntry:"), entry)
+}
+func (s SignpostSupportSubsystemCategoryFilter) AddFilter(filter objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addFilter:"), filter)
+}
 func (s SignpostSupportSubsystemCategoryFilter) AddSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addSubsystem:category:"), subsystem, category)
 }
@@ -229,11 +225,11 @@ func (s SignpostSupportSubsystemCategoryFilter) MatchesSubsystemCategory(subsyst
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("matchesSubsystem:category:"), subsystem, category)
 	return rv
 }
-
-func (s SignpostSupportSubsystemCategoryFilter) SubsystemsDict() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystemsDict"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
+func (s SignpostSupportSubsystemCategoryFilter) PassesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesSubsystem:category:"), subsystem, category)
+	return rv
 }
+
 func (s SignpostSupportSubsystemCategoryFilter) _compoundPredicateType() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("_compoundPredicateType"))
 	return rv
@@ -271,4 +267,8 @@ func (s SignpostSupportSubsystemCategoryFilter) WantsNotSubsystem() (bool, error
 func (s SignpostSupportSubsystemCategoryFilter) PredicateEquivalent() foundation.NSPredicate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("predicateEquivalent"))
 	return foundation.NSPredicateFromID(objc.ID(rv))
+}
+func (s SignpostSupportSubsystemCategoryFilter) SubsystemsDict() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystemsDict"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
 }

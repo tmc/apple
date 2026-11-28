@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,16 +45,16 @@ func (gc GTTelemetryResponseClass) Alloc() GTTelemetryResponse {
 
 // # Methods
 //
+//   - [GTTelemetryResponse.Data]
+//   - [GTTelemetryResponse.SetData]
 //   - [GTTelemetryResponse.EncodeWithCoder]
+//   - [GTTelemetryResponse.Error]
+//   - [GTTelemetryResponse.SetError]
+//   - [GTTelemetryResponse.RequestID]
+//   - [GTTelemetryResponse.SetRequestID]
 //   - [GTTelemetryResponse.InitWithCoder]
 //   - [GTTelemetryResponse.Version]
 //   - [GTTelemetryResponse.SetVersion]
-//   - [GTTelemetryResponse.RequestID]
-//   - [GTTelemetryResponse.SetRequestID]
-//   - [GTTelemetryResponse.Data]
-//   - [GTTelemetryResponse.SetData]
-//   - [GTTelemetryResponse.Error]
-//   - [GTTelemetryResponse.SetError]
 type GTTelemetryResponse struct {
 	objectivec.Object
 }
@@ -72,31 +71,31 @@ var _ IGTTelemetryResponse = GTTelemetryResponse{}
 //
 // # Methods
 //
+//   - [IGTTelemetryResponse.Data]
+//   - [IGTTelemetryResponse.SetData]
 //   - [IGTTelemetryResponse.EncodeWithCoder]
+//   - [IGTTelemetryResponse.Error]
+//   - [IGTTelemetryResponse.SetError]
+//   - [IGTTelemetryResponse.RequestID]
+//   - [IGTTelemetryResponse.SetRequestID]
 //   - [IGTTelemetryResponse.InitWithCoder]
 //   - [IGTTelemetryResponse.Version]
 //   - [IGTTelemetryResponse.SetVersion]
-//   - [IGTTelemetryResponse.RequestID]
-//   - [IGTTelemetryResponse.SetRequestID]
-//   - [IGTTelemetryResponse.Data]
-//   - [IGTTelemetryResponse.SetData]
-//   - [IGTTelemetryResponse.Error]
-//   - [IGTTelemetryResponse.SetError]
 type IGTTelemetryResponse interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTelemetryResponse
-	Version() unsafe.Pointer
-	SetVersion(value unsafe.Pointer)
-	RequestID() uint64
-	SetRequestID(value uint64)
 	Data() foundation.NSData
 	SetData(value foundation.NSData)
+	EncodeWithCoder(coder foundation.INSCoder)
 	Error() foundation.NSError
 	SetError(value foundation.NSError)
+	RequestID() uint64
+	SetRequestID(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryResponse
+	Version() GTDataVersion
+	SetVersion(value GTDataVersion)
 }
 
 // Init initializes the instance.
@@ -137,20 +136,6 @@ func (_GTTelemetryResponseClass GTTelemetryResponseClass) SupportsSecureCoding()
 	return rv
 }
 
-func (g GTTelemetryResponse) Version() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("version"))
-	return rv
-}
-func (g GTTelemetryResponse) SetVersion(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), value)
-}
-func (g GTTelemetryResponse) RequestID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
-	return rv
-}
-func (g GTTelemetryResponse) SetRequestID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
-}
 func (g GTTelemetryResponse) Data() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("data"))
 	return foundation.NSDataFromID(objc.ID(rv))
@@ -164,4 +149,18 @@ func (g GTTelemetryResponse) Error() foundation.NSError {
 }
 func (g GTTelemetryResponse) SetError(value foundation.NSError) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
+}
+func (g GTTelemetryResponse) RequestID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
+	return rv
+}
+func (g GTTelemetryResponse) SetRequestID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
+}
+func (g GTTelemetryResponse) Version() GTDataVersion {
+	rv := objc.SendIfResponds[GTDataVersion](g.ID, objc.Sel("version"))
+	return GTDataVersion(rv)
+}
+func (g GTTelemetryResponse) SetVersion(value GTDataVersion) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVersion:"), value)
 }

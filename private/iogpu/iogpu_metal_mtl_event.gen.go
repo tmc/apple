@@ -130,13 +130,13 @@ func NewIOGPUMetalMTLEventWithDeviceOptions(device objectivec.IObject, options u
 	return IOGPUMetalMTLEventFromID(rv)
 }
 
-func NewIOGPUMetalMTLEventWithDeviceRef(ref *uintptr) IOGPUMetalMTLEvent {
+func NewIOGPUMetalMTLEventWithDeviceRef(ref *IOGPUDevice) IOGPUMetalMTLEvent {
 	instance := getIOGPUMetalMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:"), ref)
 	return IOGPUMetalMTLEventFromID(rv)
 }
 
-func NewIOGPUMetalMTLEventWithDeviceRefOptions(ref *uintptr, options uint64) IOGPUMetalMTLEvent {
+func NewIOGPUMetalMTLEventWithDeviceRefOptions(ref *IOGPUDevice, options uint64) IOGPUMetalMTLEvent {
 	instance := getIOGPUMetalMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:options:"), ref, options)
 	return IOGPUMetalMTLEventFromID(rv)

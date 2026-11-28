@@ -367,7 +367,7 @@ const (
 	// EsEventTypeAuthUtimes: An identifier for a process that requests permission from the operating system to change a file’s access or modification time.
 	EsEventTypeAuthUtimes EsEventType = 58
 	// EsEventTypeLast: A value that indicates the last member of the enumeration.
-	EsEventTypeLast EsEventType = 157
+	EsEventTypeLast EsEventType = 162
 	// EsEventTypeNotifyAccess: An identifier for a process that notifies endpoint security that it is checking a file’s access permission.
 	EsEventTypeNotifyAccess                 EsEventType = 55
 	EsEventTypeNotifyAuthentication         EsEventType = 111

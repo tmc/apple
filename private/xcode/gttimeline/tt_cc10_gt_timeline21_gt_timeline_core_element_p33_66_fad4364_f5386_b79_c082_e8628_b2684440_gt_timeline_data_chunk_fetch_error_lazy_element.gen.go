@@ -51,29 +51,16 @@ func GTTimelineDataChunkFetchErrorLazyElementFromID(id objc.ID) GTTimelineDataCh
 	return GTTimelineDataChunkFetchErrorLazyElement{objectivec.Object{ID: id}}
 }
 
-// NOTE: GTTimelineDataChunkFetchErrorLazyElement struct embeds objectivec.Object (parent type unavailable) but
-// IGTTimelineDataChunkFetchErrorLazyElement embeds the parent interface; skip compile-time assertion.
+// Ensure GTTimelineDataChunkFetchErrorLazyElement implements IGTTimelineDataChunkFetchErrorLazyElement.
+var _ IGTTimelineDataChunkFetchErrorLazyElement = GTTimelineDataChunkFetchErrorLazyElement{}
 
 // An interface definition for the [GTTimelineDataChunkFetchErrorLazyElement] class.
 type IGTTimelineDataChunkFetchErrorLazyElement interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (g GTTimelineDataChunkFetchErrorLazyElement) Init() GTTimelineDataChunkFetchErrorLazyElement {
-	rv := objc.SendIfResponds[GTTimelineDataChunkFetchErrorLazyElement](g.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (g GTTimelineDataChunkFetchErrorLazyElement) Autorelease() GTTimelineDataChunkFetchErrorLazyElement {
 	rv := objc.SendIfResponds[GTTimelineDataChunkFetchErrorLazyElement](g.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewGTTimelineDataChunkFetchErrorLazyElement creates a new GTTimelineDataChunkFetchErrorLazyElement instance.
-func NewGTTimelineDataChunkFetchErrorLazyElement() GTTimelineDataChunkFetchErrorLazyElement {
-	class := getGTTimelineDataChunkFetchErrorLazyElementClass()
-	rv := objc.SendIfResponds[GTTimelineDataChunkFetchErrorLazyElement](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

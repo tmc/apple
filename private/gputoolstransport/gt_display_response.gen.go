@@ -46,12 +46,12 @@ func (gc GTDisplayResponseClass) Alloc() GTDisplayResponse {
 // # Methods
 //
 //   - [GTDisplayResponse.EncodeWithCoder]
-//   - [GTDisplayResponse.InitWithID]
-//   - [GTDisplayResponse.InitWithCoder]
-//   - [GTDisplayResponse.RequestID]
-//   - [GTDisplayResponse.SetRequestID]
 //   - [GTDisplayResponse.Error]
 //   - [GTDisplayResponse.SetError]
+//   - [GTDisplayResponse.RequestID]
+//   - [GTDisplayResponse.SetRequestID]
+//   - [GTDisplayResponse.InitWithCoder]
+//   - [GTDisplayResponse.InitWithID]
 type GTDisplayResponse struct {
 	objectivec.Object
 }
@@ -69,24 +69,24 @@ var _ IGTDisplayResponse = GTDisplayResponse{}
 // # Methods
 //
 //   - [IGTDisplayResponse.EncodeWithCoder]
-//   - [IGTDisplayResponse.InitWithID]
-//   - [IGTDisplayResponse.InitWithCoder]
-//   - [IGTDisplayResponse.RequestID]
-//   - [IGTDisplayResponse.SetRequestID]
 //   - [IGTDisplayResponse.Error]
 //   - [IGTDisplayResponse.SetError]
+//   - [IGTDisplayResponse.RequestID]
+//   - [IGTDisplayResponse.SetRequestID]
+//   - [IGTDisplayResponse.InitWithCoder]
+//   - [IGTDisplayResponse.InitWithID]
 type IGTDisplayResponse interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithID(id uint64) GTDisplayResponse
-	InitWithCoder(coder foundation.INSCoder) GTDisplayResponse
-	RequestID() uint64
-	SetRequestID(value uint64)
 	Error() foundation.NSError
 	SetError(value foundation.NSError)
+	RequestID() uint64
+	SetRequestID(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTDisplayResponse
+	InitWithID(id uint64) GTDisplayResponse
 }
 
 // Init initializes the instance.
@@ -123,12 +123,12 @@ func NewGTDisplayResponseWithID(id uint64) GTDisplayResponse {
 func (g GTDisplayResponse) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
-func (g GTDisplayResponse) InitWithID(id uint64) GTDisplayResponse {
-	rv := objc.SendIfResponds[GTDisplayResponse](g.ID, objc.Sel("initWithID:"), id)
-	return rv
-}
 func (g GTDisplayResponse) InitWithCoder(coder foundation.INSCoder) GTDisplayResponse {
 	rv := objc.SendIfResponds[GTDisplayResponse](g.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+func (g GTDisplayResponse) InitWithID(id uint64) GTDisplayResponse {
+	rv := objc.SendIfResponds[GTDisplayResponse](g.ID, objc.Sel("initWithID:"), id)
 	return rv
 }
 
@@ -137,17 +137,17 @@ func (_GTDisplayResponseClass GTDisplayResponseClass) SupportsSecureCoding() boo
 	return rv
 }
 
-func (g GTDisplayResponse) RequestID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
-	return rv
-}
-func (g GTDisplayResponse) SetRequestID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
-}
 func (g GTDisplayResponse) Error() foundation.NSError {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("error"))
 	return foundation.NSErrorFromID(objc.ID(rv))
 }
 func (g GTDisplayResponse) SetError(value foundation.NSError) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
+}
+func (g GTDisplayResponse) RequestID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("requestID"))
+	return rv
+}
+func (g GTDisplayResponse) SetRequestID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequestID:"), value)
 }

@@ -153,6 +153,38 @@ func NewGraphSDPADescriptorWithScale(scale float32) MPSGraphSDPADescriptor {
 	return NewMPSGraphSDPADescriptorWithScale(scale)
 }
 
+// NewMPSGraphSDPADescriptorChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSGraphSDPADescriptorChecked() (MPSGraphSDPADescriptor, error) {
+	if getMPSGraphSDPADescriptorClass().class == 0 {
+		return MPSGraphSDPADescriptor{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSGraphSDPADescriptorClass().class), objc.Sel("new")) {
+		return MPSGraphSDPADescriptor{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMPSGraphSDPADescriptorClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return MPSGraphSDPADescriptor{}, objc.ErrInitFailed
+	}
+	return MPSGraphSDPADescriptorFromID(rv), nil
+}
+
+// NewMPSGraphSDPADescriptorWithScaleChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMPSGraphSDPADescriptorWithScaleChecked(scale float32) (MPSGraphSDPADescriptor, error) {
+	if getMPSGraphSDPADescriptorClass().class == 0 {
+		return MPSGraphSDPADescriptor{}, &objc.UnrecognizedSelectorError{Selector: "descriptorWithScale:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMPSGraphSDPADescriptorClass().class), objc.Sel("descriptorWithScale:")) {
+		return MPSGraphSDPADescriptor{}, &objc.UnrecognizedSelectorError{Selector: "descriptorWithScale:"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMPSGraphSDPADescriptorClass().class), objc.Sel("descriptorWithScale:"), scale)
+	if rv == 0 {
+		return MPSGraphSDPADescriptor{}, objc.ErrInitFailed
+	}
+	return MPSGraphSDPADescriptorFromID(rv), nil
+}
+
 // When YES, a causal (lower-triangular) mask is applied so that each query
 // position attends only to key positions at or before it. Mutually exclusive
 // with [MPSGraphSDPADescriptor.MaskTensor].
@@ -162,8 +194,27 @@ func (g MPSGraphSDPADescriptor) IsCausal() bool {
 	rv := objc.Send[bool](g.ID, objc.Sel("isCausal"))
 	return rv
 }
+
+// IsCausalChecked calls IsCausal if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) IsCausalChecked() (bool, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("isCausal")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isCausal"}
+	}
+	return g.IsCausal(), nil
+}
 func (g MPSGraphSDPADescriptor) SetIsCausal(value bool) {
 	objc.Send[struct{}](g.ID, objc.Sel("setIsCausal:"), value)
+}
+
+// SetIsCausalChecked calls SetIsCausal if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) SetIsCausalChecked(value bool) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("setIsCausal:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setIsCausal:"}
+	}
+	g.SetIsCausal(value)
+	return nil
 }
 
 // An optional additive mask tensor applied to the scaled QK^T scores before
@@ -175,8 +226,27 @@ func (g MPSGraphSDPADescriptor) MaskTensor() IMPSGraphTensor {
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("maskTensor"))
 	return MPSGraphTensorFromID(objc.ID(rv))
 }
+
+// MaskTensorChecked calls MaskTensor if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) MaskTensorChecked() (IMPSGraphTensor, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("maskTensor")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "maskTensor"}
+	}
+	return g.MaskTensor(), nil
+}
 func (g MPSGraphSDPADescriptor) SetMaskTensor(value IMPSGraphTensor) {
 	objc.Send[struct{}](g.ID, objc.Sel("setMaskTensor:"), value)
+}
+
+// SetMaskTensorChecked calls SetMaskTensor if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) SetMaskTensorChecked(value IMPSGraphTensor) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("setMaskTensor:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setMaskTensor:"}
+	}
+	g.SetMaskTensor(value)
+	return nil
 }
 
 // The scale applied to the result of the query–key matrix multiply before
@@ -187,8 +257,27 @@ func (g MPSGraphSDPADescriptor) Scale() float32 {
 	rv := objc.Send[float32](g.ID, objc.Sel("scale"))
 	return rv
 }
+
+// ScaleChecked calls Scale if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) ScaleChecked() (float32, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("scale")) {
+		return 0.0, &objc.UnrecognizedSelectorError{Selector: "scale"}
+	}
+	return g.Scale(), nil
+}
 func (g MPSGraphSDPADescriptor) SetScale(value float32) {
 	objc.Send[struct{}](g.ID, objc.Sel("setScale:"), value)
+}
+
+// SetScaleChecked calls SetScale if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) SetScaleChecked(value float32) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("setScale:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setScale:"}
+	}
+	g.SetScale(value)
+	return nil
 }
 
 // An optional attention-sinks tensor of shape `[nHeads]`. Each element seeds
@@ -201,6 +290,25 @@ func (g MPSGraphSDPADescriptor) SinksTensor() IMPSGraphTensor {
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("sinksTensor"))
 	return MPSGraphTensorFromID(objc.ID(rv))
 }
+
+// SinksTensorChecked calls SinksTensor if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) SinksTensorChecked() (IMPSGraphTensor, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("sinksTensor")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "sinksTensor"}
+	}
+	return g.SinksTensor(), nil
+}
 func (g MPSGraphSDPADescriptor) SetSinksTensor(value IMPSGraphTensor) {
 	objc.Send[struct{}](g.ID, objc.Sel("setSinksTensor:"), value)
+}
+
+// SetSinksTensorChecked calls SetSinksTensor if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraphSDPADescriptor) SetSinksTensorChecked(value IMPSGraphTensor) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("setSinksTensor:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setSinksTensor:"}
+	}
+	g.SetSinksTensor(value)
+	return nil
 }

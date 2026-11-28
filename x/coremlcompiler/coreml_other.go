@@ -4,6 +4,9 @@ package coremlcompiler
 
 import "fmt"
 
+// MultiArrayDataType is the CoreML multi-array element data type.
+type MultiArrayDataType int
+
 // CompileMLModelAtURL uses [MLModel compileModelAtURL:error:] to compile a
 // .mlpackage or .mlmodel to a .mlmodelc directory. Only available on darwin.
 func CompileMLModelAtURL(sourcePath string) (string, error) {

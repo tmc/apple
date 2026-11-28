@@ -3,8 +3,8 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,17 +45,15 @@ func (gc GTBufferedSendOperationReplayerClass) Alloc() GTBufferedSendOperationRe
 
 // # Methods
 //
-//   - [GTBufferedSendOperationReplayer.Dealloc]
 //   - [GTBufferedSendOperationReplayer.Message]
 //   - [GTBufferedSendOperationReplayer.SetMessage]
-//   - [GTBufferedSendOperationReplayer.ReplyTo]
-//   - [GTBufferedSendOperationReplayer.SetReplyTo]
 //   - [GTBufferedSendOperationReplayer.Queue]
 //   - [GTBufferedSendOperationReplayer.SetQueue]
+//   - [GTBufferedSendOperationReplayer.ReplyTo]
+//   - [GTBufferedSendOperationReplayer.SetReplyTo]
+//   - [GTBufferedSendOperationReplayer.SetReplyBlock]
 //   - [GTBufferedSendOperationReplayer.Timeout]
 //   - [GTBufferedSendOperationReplayer.SetTimeout]
-//   - [GTBufferedSendOperationReplayer.ReplyBlock]
-//   - [GTBufferedSendOperationReplayer.SetReplyBlock]
 type GTBufferedSendOperationReplayer struct {
 	objectivec.Object
 }
@@ -77,33 +75,29 @@ var _ IGTBufferedSendOperationReplayer = GTBufferedSendOperationReplayer{}
 //
 // # Methods
 //
-//   - [IGTBufferedSendOperationReplayer.Dealloc]
 //   - [IGTBufferedSendOperationReplayer.Message]
 //   - [IGTBufferedSendOperationReplayer.SetMessage]
-//   - [IGTBufferedSendOperationReplayer.ReplyTo]
-//   - [IGTBufferedSendOperationReplayer.SetReplyTo]
 //   - [IGTBufferedSendOperationReplayer.Queue]
 //   - [IGTBufferedSendOperationReplayer.SetQueue]
+//   - [IGTBufferedSendOperationReplayer.ReplyTo]
+//   - [IGTBufferedSendOperationReplayer.SetReplyTo]
+//   - [IGTBufferedSendOperationReplayer.SetReplyBlock]
 //   - [IGTBufferedSendOperationReplayer.Timeout]
 //   - [IGTBufferedSendOperationReplayer.SetTimeout]
-//   - [IGTBufferedSendOperationReplayer.ReplyBlock]
-//   - [IGTBufferedSendOperationReplayer.SetReplyBlock]
 type IGTBufferedSendOperationReplayer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
 	Message() IGTTransportMessageReplayer
 	SetMessage(value IGTTransportMessageReplayer)
-	ReplyTo() IGTTransportMessageReplayer
-	SetReplyTo(value IGTTransportMessageReplayer)
 	Queue() objectivec.Object
 	SetQueue(value objectivec.Object)
+	ReplyTo() IGTTransportMessageReplayer
+	SetReplyTo(value IGTTransportMessageReplayer)
+	SetReplyBlock(block VoidHandler)
 	Timeout() uint64
 	SetTimeout(value uint64)
-	ReplyBlock() unsafe.Pointer
-	SetReplyBlock(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -125,8 +119,11 @@ func NewGTBufferedSendOperationReplayer() GTBufferedSendOperationReplayer {
 	return rv
 }
 
-func (g GTBufferedSendOperationReplayer) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
+var _gtbufferedsendoperationreplayer_setreplyblock_p0_key byte
+
+func (g GTBufferedSendOperationReplayer) SetReplyBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setReplyBlock:"), _block0)
 }
 
 func (g GTBufferedSendOperationReplayer) Message() IGTTransportMessageReplayer {
@@ -136,19 +133,19 @@ func (g GTBufferedSendOperationReplayer) Message() IGTTransportMessageReplayer {
 func (g GTBufferedSendOperationReplayer) SetMessage(value IGTTransportMessageReplayer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMessage:"), value)
 }
-func (g GTBufferedSendOperationReplayer) ReplyTo() IGTTransportMessageReplayer {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("replyTo"))
-	return GTTransportMessageReplayerFromID(objc.ID(rv))
-}
-func (g GTBufferedSendOperationReplayer) SetReplyTo(value IGTTransportMessageReplayer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplyTo:"), value)
-}
 func (g GTBufferedSendOperationReplayer) Queue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("queue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
 func (g GTBufferedSendOperationReplayer) SetQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setQueue:"), value)
+}
+func (g GTBufferedSendOperationReplayer) ReplyTo() IGTTransportMessageReplayer {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("replyTo"))
+	return GTTransportMessageReplayerFromID(objc.ID(rv))
+}
+func (g GTBufferedSendOperationReplayer) SetReplyTo(value IGTTransportMessageReplayer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplyTo:"), value)
 }
 func (g GTBufferedSendOperationReplayer) Timeout() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("timeout"))
@@ -157,10 +154,18 @@ func (g GTBufferedSendOperationReplayer) Timeout() uint64 {
 func (g GTBufferedSendOperationReplayer) SetTimeout(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTimeout:"), value)
 }
-func (g GTBufferedSendOperationReplayer) ReplyBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("replyBlock"))
-	return rv
-}
-func (g GTBufferedSendOperationReplayer) SetReplyBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplyBlock:"), value)
+
+// SetReplyBlockSync is a synchronous wrapper around [GTBufferedSendOperationReplayer.SetReplyBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTBufferedSendOperationReplayer) SetReplyBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.SetReplyBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

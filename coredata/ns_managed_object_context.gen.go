@@ -494,8 +494,8 @@ type INSManagedObjectContext interface {
 	// Topic: Managing the staleness interval
 
 	// The maximum length of time that may have elapsed since the store previously fetched data before fulfilling a fault issues a new fetch.
-	StalenessInterval() foundation.TimeInterval
-	SetStalenessInterval(value foundation.TimeInterval)
+	StalenessInterval() foundation.NSTimeInterval
+	SetStalenessInterval(value foundation.NSTimeInterval)
 
 	// Topic: Performing block operations
 
@@ -1439,11 +1439,11 @@ func (m NSManagedObjectContext) SetPropagatesDeletesAtEndOfEvent(value bool) {
 // allowed. `0.0` represents “no staleness acceptable”.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/stalenessInterval
-func (m NSManagedObjectContext) StalenessInterval() foundation.TimeInterval {
+func (m NSManagedObjectContext) StalenessInterval() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("stalenessInterval"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (m NSManagedObjectContext) SetStalenessInterval(value foundation.TimeInterval) {
+func (m NSManagedObjectContext) SetStalenessInterval(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setStalenessInterval:"), value)
 }
 

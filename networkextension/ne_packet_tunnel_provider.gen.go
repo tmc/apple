@@ -293,8 +293,8 @@ func (p NEPacketTunnelProvider) PacketFlow() INEPacketTunnelFlow {
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelProvider/virtualInterface-9fpgd
 func (p NEPacketTunnelProvider) VirtualInterface() network.NWInterface {
-	rv := objc.Send[network.NWInterface](p.ID, objc.Sel("virtualInterface"))
-	return network.NWInterface(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("virtualInterface"))
+	return network.NWInterfaceFromID(objc.ID(rv))
 }
 
 // StartTunnelWithOptions is a synchronous wrapper around [NEPacketTunnelProvider.StartTunnelWithOptionsCompletionHandler].

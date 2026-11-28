@@ -176,6 +176,52 @@ func NewGTMioUSCTraceDataGTMioUSCKickMetadataUint64Block(handler GTMioUSCTraceDa
 	return objc.ID(block), func() { block.Release() }
 }
 
+// Uint32Handler handles completion with a primitive value.
+//
+// Used by:
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateEncoders]
+type Uint32Handler = func(uint32)
+
+// NewUint32Block wraps a Go [Uint32Handler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
+//   - [GTMioTraceDataProtocol.EnumerateEncoders]
+func NewUint32Block(handler Uint32Handler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal uint32) {
+		handler(primitiveVal)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// Uint64Handler handles completion with a primitive value.
+//
+// Used by:
+//   - [GTMioTraceDataProtocol.EnumeratePipelineStates]
+type Uint64Handler = func(uint64)
+
+// NewUint64Block wraps a Go [Uint64Handler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [GTMioTraceDataProtocol.EnumeratePipelineStates]
+func NewUint64Block(handler Uint64Handler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitiveVal uint64) {
+		handler(primitiveVal)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // VoidHandler is the signature for a completion handler block.
 //
 // Used by:
@@ -351,52 +397,6 @@ func NewVoidBlock(handler VoidHandler) (objc.ID, func()) {
 	}
 	block := objc.NewBlock(func(b objc.Block) {
 		handler()
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
-// unsignedintHandler handles completion with a primitive value.
-//
-// Used by:
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateEncoders]
-type unsignedintHandler = func(uint32)
-
-// NewunsignedintBlock wraps a Go [unsignedintHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForEncoderEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateDrawsForPipelineStateEnumerator]
-//   - [GTMioTraceDataProtocol.EnumerateEncoders]
-func NewunsignedintBlock(handler unsignedintHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal uint32) {
-		handler(primitiveVal)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
-// unsignedlonglongHandler handles completion with a primitive value.
-//
-// Used by:
-//   - [GTMioTraceDataProtocol.EnumeratePipelineStates]
-type unsignedlonglongHandler = func(uint64)
-
-// NewunsignedlonglongBlock wraps a Go [unsignedlonglongHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [GTMioTraceDataProtocol.EnumeratePipelineStates]
-func NewunsignedlonglongBlock(handler unsignedlonglongHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal uint64) {
-		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
 }

@@ -45,12 +45,12 @@ func (pc PLAccountingOperatorClass) Alloc() PLAccountingOperator {
 
 // # Methods
 //
-//   - [PLAccountingOperator.StartAccounting]
-//   - [PLAccountingOperator.StopAccounting]
-//   - [PLAccountingOperator.Rules]
-//   - [PLAccountingOperator.SetRules]
 //   - [PLAccountingOperator.RuleIDToPendingJobs]
 //   - [PLAccountingOperator.SetRuleIDToPendingJobs]
+//   - [PLAccountingOperator.Rules]
+//   - [PLAccountingOperator.SetRules]
+//   - [PLAccountingOperator.StartAccounting]
+//   - [PLAccountingOperator.StopAccounting]
 type PLAccountingOperator struct {
 	PLOperator
 }
@@ -67,23 +67,23 @@ var _ IPLAccountingOperator = PLAccountingOperator{}
 //
 // # Methods
 //
-//   - [IPLAccountingOperator.StartAccounting]
-//   - [IPLAccountingOperator.StopAccounting]
-//   - [IPLAccountingOperator.Rules]
-//   - [IPLAccountingOperator.SetRules]
 //   - [IPLAccountingOperator.RuleIDToPendingJobs]
 //   - [IPLAccountingOperator.SetRuleIDToPendingJobs]
+//   - [IPLAccountingOperator.Rules]
+//   - [IPLAccountingOperator.SetRules]
+//   - [IPLAccountingOperator.StartAccounting]
+//   - [IPLAccountingOperator.StopAccounting]
 type IPLAccountingOperator interface {
 	IPLOperator
 
 	// Topic: Methods
 
-	StartAccounting()
-	StopAccounting()
-	Rules() foundation.INSSet
-	SetRules(value foundation.INSSet)
 	RuleIDToPendingJobs() foundation.INSDictionary
 	SetRuleIDToPendingJobs(value foundation.INSDictionary)
+	Rules() foundation.INSSet
+	SetRules(value foundation.INSSet)
+	StartAccounting()
+	StopAccounting()
 }
 
 // Init initializes the instance.
@@ -118,90 +118,90 @@ func (p PLAccountingOperator) StopAccounting() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopAccounting"))
 }
 
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryAggregateDefinitionQualificationEnergy() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryAggregateDefinitionQualificationEnergy"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventForwardDefinitionDistributionEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventForwardDefinitionDistributionEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventBackwardDefinitionPowerEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventBackwardDefinitionPowerEvents"))
-	return objectivec.Object{ID: rv}
-}
 func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryAggregateDefinitionEnergy() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryAggregateDefinitionEnergy"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionDebugEnergyEstimateEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionDebugEnergyEstimateEvents"))
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryAggregateDefinitionQualificationEnergy() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryAggregateDefinitionQualificationEnergy"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventBackwardDefinitionDistributionEvents() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventBackwardDefinitionDistributionEvents"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventForwardDefinitionQualificationEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventForwardDefinitionQualificationEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionPowerEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionPowerEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventPointDefinitionQualificationEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventPointDefinitionQualificationEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventPointDefinitionDistributionEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventPointDefinitionDistributionEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventNoneDefinitionQualificationRules() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventNoneDefinitionQualificationRules"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionEnergyEstimateEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionEnergyEstimateEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventForwardDefinitionPowerEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventForwardDefinitionPowerEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventNoneDefinitionDistributionRules() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventNoneDefinitionDistributionRules"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionQualificationEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionQualificationEvents"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionDistributionEvents() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionDistributionEvents"))
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventBackwardDefinitionPowerEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventBackwardDefinitionPowerEvents"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventBackwardDefinitionQualificationEvents() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventBackwardDefinitionQualificationEvents"))
 	return objectivec.Object{ID: rv}
 }
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventForwardDefinitionDistributionEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventForwardDefinitionDistributionEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventForwardDefinitionPowerEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventForwardDefinitionPowerEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventForwardDefinitionQualificationEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventForwardDefinitionQualificationEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionDebugEnergyEstimateEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionDebugEnergyEstimateEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionDistributionEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionDistributionEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionEnergyEstimateEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionEnergyEstimateEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionPowerEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionPowerEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventIntervalDefinitionQualificationEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventIntervalDefinitionQualificationEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventNoneDefinitionDistributionRules() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventNoneDefinitionDistributionRules"))
+	return objectivec.Object{ID: rv}
+}
 func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventNoneDefinitionNodes() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventNoneDefinitionNodes"))
 	return objectivec.Object{ID: rv}
 }
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventNoneDefinitionQualificationRules() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventNoneDefinitionQualificationRules"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventPointDefinitionDistributionEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventPointDefinitionDistributionEvents"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryEventPointDefinitionQualificationEvents() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLAccountingOperatorClass.class), objc.Sel("entryEventPointDefinitionQualificationEvents"))
+	return objectivec.Object{ID: rv}
+}
 
-func (p PLAccountingOperator) Rules() foundation.INSSet {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("rules"))
-	return foundation.NSSetFromID(objc.ID(rv))
-}
-func (p PLAccountingOperator) SetRules(value foundation.INSSet) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRules:"), value)
-}
 func (p PLAccountingOperator) RuleIDToPendingJobs() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("ruleIDToPendingJobs"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
 func (p PLAccountingOperator) SetRuleIDToPendingJobs(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRuleIDToPendingJobs:"), value)
+}
+func (p PLAccountingOperator) Rules() foundation.INSSet {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("rules"))
+	return foundation.NSSetFromID(objc.ID(rv))
+}
+func (p PLAccountingOperator) SetRules(value foundation.INSSet) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRules:"), value)
 }

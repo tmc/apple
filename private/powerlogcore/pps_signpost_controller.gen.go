@@ -48,9 +48,9 @@ func (pc PPSSignpostControllerClass) Alloc() PPSSignpostController {
 //   - [PPSSignpostController._handleTask]
 //   - [PPSSignpostController._lastCollectionDate]
 //   - [PPSSignpostController._performWithStartDateEndDate]
-//   - [PPSSignpostController.GenerateForTimeRange]
 //   - [PPSSignpostController.Connection]
 //   - [PPSSignpostController.SetConnection]
+//   - [PPSSignpostController.GenerateForTimeRange]
 type PPSSignpostController struct {
 	objectivec.Object
 }
@@ -71,9 +71,9 @@ var _ IPPSSignpostController = PPSSignpostController{}
 //   - [IPPSSignpostController._handleTask]
 //   - [IPPSSignpostController._lastCollectionDate]
 //   - [IPPSSignpostController._performWithStartDateEndDate]
-//   - [IPPSSignpostController.GenerateForTimeRange]
 //   - [IPPSSignpostController.Connection]
 //   - [IPPSSignpostController.SetConnection]
+//   - [IPPSSignpostController.GenerateForTimeRange]
 type IPPSSignpostController interface {
 	objectivec.IObject
 
@@ -83,9 +83,9 @@ type IPPSSignpostController interface {
 	_handleTask(task objectivec.IObject) bool
 	_lastCollectionDate() objectivec.IObject
 	_performWithStartDateEndDate(date objectivec.IObject, date2 objectivec.IObject) bool
-	GenerateForTimeRange(range_ objectivec.IObject) objectivec.IObject
 	Connection() IPPSSignpostServiceConnection
 	SetConnection(value IPPSSignpostServiceConnection)
+	GenerateForTimeRange(range_ objectivec.IObject) objectivec.IObject
 }
 
 // Init initializes the instance.

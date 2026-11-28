@@ -113,7 +113,7 @@ func (m MLBackgroundTask) ActivityForScheduling() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (m MLBackgroundTask) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLBackgroundTask) InitWithCoder(coder foundation.INSCoder) MLBackgroundTask {
 	rv := objc.SendIfResponds[MLBackgroundTask](m.ID, objc.Sel("initWithCoder:"), coder)

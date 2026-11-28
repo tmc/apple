@@ -45,14 +45,14 @@ func (vc VMUTraceTreeAnalyzerResultClass) Alloc() VMUTraceTreeAnalyzerResult {
 
 // # Methods
 //
-//   - [VMUTraceTreeAnalyzerResult.TraceTreeRoot]
-//   - [VMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
-//   - [VMUTraceTreeAnalyzerResult.TraceListString]
-//   - [VMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [VMUTraceTreeAnalyzerResult.RootsCount]
 //   - [VMUTraceTreeAnalyzerResult.SetRootsCount]
+//   - [VMUTraceTreeAnalyzerResult.TraceListString]
+//   - [VMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [VMUTraceTreeAnalyzerResult.TraceNodeDescription]
 //   - [VMUTraceTreeAnalyzerResult.SetTraceNodeDescription]
+//   - [VMUTraceTreeAnalyzerResult.TraceTreeRoot]
+//   - [VMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
 type VMUTraceTreeAnalyzerResult struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IVMUTraceTreeAnalyzerResult = VMUTraceTreeAnalyzerResult{}
 //
 // # Methods
 //
-//   - [IVMUTraceTreeAnalyzerResult.TraceTreeRoot]
-//   - [IVMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
-//   - [IVMUTraceTreeAnalyzerResult.TraceListString]
-//   - [IVMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [IVMUTraceTreeAnalyzerResult.RootsCount]
 //   - [IVMUTraceTreeAnalyzerResult.SetRootsCount]
+//   - [IVMUTraceTreeAnalyzerResult.TraceListString]
+//   - [IVMUTraceTreeAnalyzerResult.SetTraceListString]
 //   - [IVMUTraceTreeAnalyzerResult.TraceNodeDescription]
 //   - [IVMUTraceTreeAnalyzerResult.SetTraceNodeDescription]
+//   - [IVMUTraceTreeAnalyzerResult.TraceTreeRoot]
+//   - [IVMUTraceTreeAnalyzerResult.SetTraceTreeRoot]
 type IVMUTraceTreeAnalyzerResult interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	TraceTreeRoot() IVMUCallTreeNode
-	SetTraceTreeRoot(value IVMUCallTreeNode)
-	TraceListString() string
-	SetTraceListString(value string)
 	RootsCount() uint32
 	SetRootsCount(value uint32)
+	TraceListString() string
+	SetTraceListString(value string)
 	TraceNodeDescription() string
 	SetTraceNodeDescription(value string)
+	TraceTreeRoot() IVMUCallTreeNode
+	SetTraceTreeRoot(value IVMUCallTreeNode)
 }
 
 // Init initializes the instance.
@@ -111,12 +111,12 @@ func NewVMUTraceTreeAnalyzerResult() VMUTraceTreeAnalyzerResult {
 	return rv
 }
 
-func (v VMUTraceTreeAnalyzerResult) TraceTreeRoot() IVMUCallTreeNode {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("traceTreeRoot"))
-	return VMUCallTreeNodeFromID(objc.ID(rv))
+func (v VMUTraceTreeAnalyzerResult) RootsCount() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("rootsCount"))
+	return rv
 }
-func (v VMUTraceTreeAnalyzerResult) SetTraceTreeRoot(value IVMUCallTreeNode) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setTraceTreeRoot:"), value)
+func (v VMUTraceTreeAnalyzerResult) SetRootsCount(value uint32) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setRootsCount:"), value)
 }
 func (v VMUTraceTreeAnalyzerResult) TraceListString() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("traceListString"))
@@ -125,17 +125,17 @@ func (v VMUTraceTreeAnalyzerResult) TraceListString() string {
 func (v VMUTraceTreeAnalyzerResult) SetTraceListString(value string) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setTraceListString:"), objc.String(value))
 }
-func (v VMUTraceTreeAnalyzerResult) RootsCount() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("rootsCount"))
-	return rv
-}
-func (v VMUTraceTreeAnalyzerResult) SetRootsCount(value uint32) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setRootsCount:"), value)
-}
 func (v VMUTraceTreeAnalyzerResult) TraceNodeDescription() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("traceNodeDescription"))
 	return foundation.NSStringFromID(rv).String()
 }
 func (v VMUTraceTreeAnalyzerResult) SetTraceNodeDescription(value string) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setTraceNodeDescription:"), objc.String(value))
+}
+func (v VMUTraceTreeAnalyzerResult) TraceTreeRoot() IVMUCallTreeNode {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("traceTreeRoot"))
+	return VMUCallTreeNodeFromID(objc.ID(rv))
+}
+func (v VMUTraceTreeAnalyzerResult) SetTraceTreeRoot(value IVMUCallTreeNode) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setTraceTreeRoot:"), value)
 }

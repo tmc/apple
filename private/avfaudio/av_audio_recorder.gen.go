@@ -5,7 +5,6 @@ package avfaudio
 import (
 	"sync"
 
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -52,7 +51,6 @@ func (ac AVAudioRecorderClass) Alloc() AVAudioRecorder {
 //   - [AVAudioRecorder.PrivRemoveSessionPropertyListeners]
 //   - [AVAudioRecorder.PrivSetDelegate]
 //   - [AVAudioRecorder.SetInstantaneousMetering]
-//   - [AVAudioRecorder.Url]
 //   - [AVAudioRecorder.IsMeteringEnabled]
 //   - [AVAudioRecorder.SetMeteringEnabled]
 //   - [AVAudioRecorder.IsRecording]
@@ -79,7 +77,6 @@ var _ IAVAudioRecorder = AVAudioRecorder{}
 //   - [IAVAudioRecorder.PrivRemoveSessionPropertyListeners]
 //   - [IAVAudioRecorder.PrivSetDelegate]
 //   - [IAVAudioRecorder.SetInstantaneousMetering]
-//   - [IAVAudioRecorder.Url]
 //   - [IAVAudioRecorder.IsMeteringEnabled]
 //   - [IAVAudioRecorder.SetMeteringEnabled]
 //   - [IAVAudioRecorder.IsRecording]
@@ -95,7 +92,6 @@ type IAVAudioRecorder interface {
 	PrivRemoveSessionPropertyListeners()
 	PrivSetDelegate(delegate objectivec.IObject)
 	SetInstantaneousMetering(metering bool)
-	Url() foundation.NSURL
 	IsMeteringEnabled() bool
 	SetMeteringEnabled(value bool)
 	IsRecording() bool
@@ -154,8 +150,4 @@ func (a AVAudioRecorder) SetMeteringEnabled(value bool) {
 func (a AVAudioRecorder) IsRecording() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isRecording"))
 	return rv
-}
-func (a AVAudioRecorder) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
-	return foundation.NSURLFromID(objc.ID(rv))
 }

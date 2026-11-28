@@ -45,13 +45,13 @@ func (gc GTShaderProfilerTimingInfoClass) Alloc() GTShaderProfilerTimingInfo {
 
 // # Methods
 //
+//   - [GTShaderProfilerTimingInfo.ComputeTime]
 //   - [GTShaderProfilerTimingInfo.EncodeWithCoder]
-//   - [GTShaderProfilerTimingInfo.InitWithCoder]
-//   - [GTShaderProfilerTimingInfo.InitWithTimeVertexTimeFragmentTimeComputeTime]
+//   - [GTShaderProfilerTimingInfo.FragmentTime]
 //   - [GTShaderProfilerTimingInfo.Time]
 //   - [GTShaderProfilerTimingInfo.VertexTime]
-//   - [GTShaderProfilerTimingInfo.FragmentTime]
-//   - [GTShaderProfilerTimingInfo.ComputeTime]
+//   - [GTShaderProfilerTimingInfo.InitWithCoder]
+//   - [GTShaderProfilerTimingInfo.InitWithTimeVertexTimeFragmentTimeComputeTime]
 type GTShaderProfilerTimingInfo struct {
 	objectivec.Object
 }
@@ -68,25 +68,25 @@ var _ IGTShaderProfilerTimingInfo = GTShaderProfilerTimingInfo{}
 //
 // # Methods
 //
+//   - [IGTShaderProfilerTimingInfo.ComputeTime]
 //   - [IGTShaderProfilerTimingInfo.EncodeWithCoder]
-//   - [IGTShaderProfilerTimingInfo.InitWithCoder]
-//   - [IGTShaderProfilerTimingInfo.InitWithTimeVertexTimeFragmentTimeComputeTime]
+//   - [IGTShaderProfilerTimingInfo.FragmentTime]
 //   - [IGTShaderProfilerTimingInfo.Time]
 //   - [IGTShaderProfilerTimingInfo.VertexTime]
-//   - [IGTShaderProfilerTimingInfo.FragmentTime]
-//   - [IGTShaderProfilerTimingInfo.ComputeTime]
+//   - [IGTShaderProfilerTimingInfo.InitWithCoder]
+//   - [IGTShaderProfilerTimingInfo.InitWithTimeVertexTimeFragmentTimeComputeTime]
 type IGTShaderProfilerTimingInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	ComputeTime() uint64
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerTimingInfo
-	InitWithTimeVertexTimeFragmentTimeComputeTime(time uint64, time2 uint64, time3 uint64, time4 uint64) GTShaderProfilerTimingInfo
+	FragmentTime() uint64
 	Time() uint64
 	VertexTime() uint64
-	FragmentTime() uint64
-	ComputeTime() uint64
+	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerTimingInfo
+	InitWithTimeVertexTimeFragmentTimeComputeTime(time uint64, time2 uint64, time3 uint64, time4 uint64) GTShaderProfilerTimingInfo
 }
 
 // Init initializes the instance.
@@ -137,19 +137,19 @@ func (_GTShaderProfilerTimingInfoClass GTShaderProfilerTimingInfoClass) Supports
 	return rv
 }
 
-func (g GTShaderProfilerTimingInfo) Time() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("time"))
-	return rv
-}
-func (g GTShaderProfilerTimingInfo) VertexTime() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("vertexTime"))
+func (g GTShaderProfilerTimingInfo) ComputeTime() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("computeTime"))
 	return rv
 }
 func (g GTShaderProfilerTimingInfo) FragmentTime() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("fragmentTime"))
 	return rv
 }
-func (g GTShaderProfilerTimingInfo) ComputeTime() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("computeTime"))
+func (g GTShaderProfilerTimingInfo) Time() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("time"))
+	return rv
+}
+func (g GTShaderProfilerTimingInfo) VertexTime() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("vertexTime"))
 	return rv
 }

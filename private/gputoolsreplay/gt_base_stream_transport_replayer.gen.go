@@ -3,6 +3,7 @@
 package gputoolsreplay
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -102,7 +103,7 @@ type IGTBaseStreamTransportReplayer interface {
 	_readAndAccumulate() int64
 	_relayBufferSize(buffer unsafe.Pointer, size uint64) int64
 	_relayBufferInnerSize(inner unsafe.Pointer, size uint64) int64
-	_syncTmuToHeaderIoBlock(header unsafe.Pointer, block unsafe.Pointer) int64
+	_syncTmuToHeaderIoBlock(header *DyTransportMessageUnpackS, block VoidHandler) int64
 	_unpackAndDispatchMessage()
 	_waitEAGAIN()
 	_writeSize(_write unsafe.Pointer, size uint64) int64
@@ -254,13 +255,14 @@ func (g GTBaseStreamTransportReplayer) RelayBufferInnerSize(inner unsafe.Pointer
 func (g GTBaseStreamTransportReplayer) CanRelayBufferInnerSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_relayBufferInner:size:"))
 }
-func (g GTBaseStreamTransportReplayer) _syncTmuToHeaderIoBlock(header unsafe.Pointer, block unsafe.Pointer) int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("_syncTmuToHeader:ioBlock:"), header, block)
+func (g GTBaseStreamTransportReplayer) _syncTmuToHeaderIoBlock(header *DyTransportMessageUnpackS, block VoidHandler) int64 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("_syncTmuToHeader:ioBlock:"), header, _block1)
 	return rv
 }
 
 // SyncTmuToHeaderIoBlock is an exported wrapper for the private method _syncTmuToHeaderIoBlock.
-func (g GTBaseStreamTransportReplayer) SyncTmuToHeaderIoBlock(header unsafe.Pointer, block unsafe.Pointer) (int64, error) {
+func (g GTBaseStreamTransportReplayer) SyncTmuToHeaderIoBlock(header *DyTransportMessageUnpackS, block VoidHandler) (int64, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_syncTmuToHeader:ioBlock:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_syncTmuToHeader:ioBlock:"}
 		return 0, err
@@ -343,4 +345,19 @@ func (g GTBaseStreamTransportReplayer) WriteBuffers(buffers []objectivec.IObject
 // CanWriteBuffers reports whether the receiver responds to the private selector _writeBuffers:.
 func (g GTBaseStreamTransportReplayer) CanWriteBuffers() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_writeBuffers:"))
+}
+
+// _syncTmuToHeaderIoBlockSync is a synchronous wrapper around [GTBaseStreamTransportReplayer._syncTmuToHeaderIoBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTBaseStreamTransportReplayer) _syncTmuToHeaderIoBlockSync(ctx context.Context, header *DyTransportMessageUnpackS) error {
+	done := make(chan struct{}, 1)
+	g._syncTmuToHeaderIoBlock(header, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

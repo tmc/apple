@@ -138,7 +138,7 @@ func (k MLKey) InitWithCoder(coder foundation.INSCoder) MLKey {
 	return rv
 }
 func (k MLKey) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](k.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](k.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of the machine learning key.

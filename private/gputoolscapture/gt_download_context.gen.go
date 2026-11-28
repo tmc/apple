@@ -3,6 +3,7 @@
 package gputoolscapture
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,19 +47,24 @@ func (gc GTDownloadContextClass) Alloc() GTDownloadContext {
 
 // # Methods
 //
-//   - [GTDownloadContext.RetainMTLResource]
-//   - [GTDownloadContext.NewCommandBuffer]
-//   - [GTDownloadContext.BlitCommandEncoder]
-//   - [GTDownloadContext.ComputeCommandEncoder]
 //   - [GTDownloadContext.AccelerationStructureCommandEncoder]
-//   - [GTDownloadContext.FlushWithCallback]
+//   - [GTDownloadContext.BlitCommandEncoder]
+//   - [GTDownloadContext.CaptureAccelerationStructures]
+//   - [GTDownloadContext.ComputeCommandEncoder]
+//   - [GTDownloadContext.FinalizeRequestWithData]
+//   - [GTDownloadContext.FinalizeRequestWithDataSubIndex]
+//   - [GTDownloadContext.FinalizeRequestWithICBDescriptor]
+//   - [GTDownloadContext.FinalizeRequestWithStore]
+//   - [GTDownloadContext.FinalizeRequestWithStoreSubIndex]
 //   - [GTDownloadContext.Flush]
-//   - [GTDownloadContext.InitWithQueueForRequest]
+//   - [GTDownloadContext.FlushWithCallback]
+//   - [GTDownloadContext.NewCommandBuffer]
 //   - [GTDownloadContext.Requests]
 //   - [GTDownloadContext.SetRequests]
+//   - [GTDownloadContext.RetainMTLResource]
 //   - [GTDownloadContext.UsedGPUMemory]
 //   - [GTDownloadContext.SetUsedGPUMemory]
-//   - [GTDownloadContext.CaptureAccelerationStructures]
+//   - [GTDownloadContext.InitWithQueueForRequest]
 type GTDownloadContext struct {
 	objectivec.Object
 }
@@ -75,37 +81,47 @@ var _ IGTDownloadContext = GTDownloadContext{}
 //
 // # Methods
 //
-//   - [IGTDownloadContext.RetainMTLResource]
-//   - [IGTDownloadContext.NewCommandBuffer]
-//   - [IGTDownloadContext.BlitCommandEncoder]
-//   - [IGTDownloadContext.ComputeCommandEncoder]
 //   - [IGTDownloadContext.AccelerationStructureCommandEncoder]
-//   - [IGTDownloadContext.FlushWithCallback]
+//   - [IGTDownloadContext.BlitCommandEncoder]
+//   - [IGTDownloadContext.CaptureAccelerationStructures]
+//   - [IGTDownloadContext.ComputeCommandEncoder]
+//   - [IGTDownloadContext.FinalizeRequestWithData]
+//   - [IGTDownloadContext.FinalizeRequestWithDataSubIndex]
+//   - [IGTDownloadContext.FinalizeRequestWithICBDescriptor]
+//   - [IGTDownloadContext.FinalizeRequestWithStore]
+//   - [IGTDownloadContext.FinalizeRequestWithStoreSubIndex]
 //   - [IGTDownloadContext.Flush]
-//   - [IGTDownloadContext.InitWithQueueForRequest]
+//   - [IGTDownloadContext.FlushWithCallback]
+//   - [IGTDownloadContext.NewCommandBuffer]
 //   - [IGTDownloadContext.Requests]
 //   - [IGTDownloadContext.SetRequests]
+//   - [IGTDownloadContext.RetainMTLResource]
 //   - [IGTDownloadContext.UsedGPUMemory]
 //   - [IGTDownloadContext.SetUsedGPUMemory]
-//   - [IGTDownloadContext.CaptureAccelerationStructures]
+//   - [IGTDownloadContext.InitWithQueueForRequest]
 type IGTDownloadContext interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	RetainMTLResource(resource objectivec.IObject)
-	NewCommandBuffer() objectivec.IObject
-	BlitCommandEncoder() objectivec.IObject
-	ComputeCommandEncoder() objectivec.IObject
 	AccelerationStructureCommandEncoder() objectivec.IObject
-	FlushWithCallback(callback unsafe.Pointer)
+	BlitCommandEncoder() objectivec.IObject
+	CaptureAccelerationStructures() foundation.INSArray
+	ComputeCommandEncoder() objectivec.IObject
+	FinalizeRequestWithData(request *GTResourceDownloaderRequest, data objectivec.IObject)
+	FinalizeRequestWithDataSubIndex(request *GTResourceDownloaderRequest, data objectivec.IObject, index uint32)
+	FinalizeRequestWithICBDescriptor(request *GTResourceDownloaderRequest, icb objectivec.IObject, descriptor objectivec.IObject)
+	FinalizeRequestWithStore(request *GTResourceDownloaderRequest, store objectivec.IObject)
+	FinalizeRequestWithStoreSubIndex(request *GTResourceDownloaderRequest, store objectivec.IObject, index uint32)
 	Flush()
-	InitWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext
-	Requests() unsafe.Pointer
-	SetRequests(value unsafe.Pointer)
+	FlushWithCallback(callback VoidHandler)
+	NewCommandBuffer() objectivec.IObject
+	Requests() *AprArrayHeader
+	SetRequests(value *AprArrayHeader)
+	RetainMTLResource(mTLResource objectivec.IObject)
 	UsedGPUMemory() uint64
 	SetUsedGPUMemory(value uint64)
-	CaptureAccelerationStructures() foundation.INSArray
+	InitWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext
 }
 
 // Init initializes the instance.
@@ -129,15 +145,12 @@ func NewGTDownloadContext() GTDownloadContext {
 
 func NewGTDownloadContextWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext {
 	instance := getGTDownloadContextClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:forRequest:"), queue, request)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:forRequest:"), queue, unsafe.Pointer(request))
 	return GTDownloadContextFromID(rv)
 }
 
-func (g GTDownloadContext) RetainMTLResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("retainMTLResource:"), resource)
-}
-func (g GTDownloadContext) NewCommandBuffer() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("newCommandBuffer"))
+func (g GTDownloadContext) AccelerationStructureCommandEncoder() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("accelerationStructureCommandEncoder"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTDownloadContext) BlitCommandEncoder() objectivec.IObject {
@@ -148,26 +161,49 @@ func (g GTDownloadContext) ComputeCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("computeCommandEncoder"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTDownloadContext) AccelerationStructureCommandEncoder() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("accelerationStructureCommandEncoder"))
-	return objectivec.Object{ID: rv}
+func (g GTDownloadContext) FinalizeRequestWithData(request *GTResourceDownloaderRequest, data objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withData:"), unsafe.Pointer(request), data)
 }
-func (g GTDownloadContext) FlushWithCallback(callback unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flushWithCallback:"), callback)
+func (g GTDownloadContext) FinalizeRequestWithDataSubIndex(request *GTResourceDownloaderRequest, data objectivec.IObject, index uint32) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withData:subIndex:"), unsafe.Pointer(request), data, index)
+}
+func (g GTDownloadContext) FinalizeRequestWithICBDescriptor(request *GTResourceDownloaderRequest, icb objectivec.IObject, descriptor objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withICB:descriptor:"), unsafe.Pointer(request), icb, descriptor)
+}
+func (g GTDownloadContext) FinalizeRequestWithStore(request *GTResourceDownloaderRequest, store objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withStore:"), unsafe.Pointer(request), store)
+}
+func (g GTDownloadContext) FinalizeRequestWithStoreSubIndex(request *GTResourceDownloaderRequest, store objectivec.IObject, index uint32) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withStore:subIndex:"), unsafe.Pointer(request), store, index)
 }
 func (g GTDownloadContext) Flush() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flush"))
 }
+func (g GTDownloadContext) FlushWithCallback(callback VoidHandler) {
+	_block0, _ := NewVoidBlock(callback)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flushWithCallback:"), _block0)
+}
+func (g GTDownloadContext) NewCommandBuffer() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("newCommandBuffer"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTDownloadContext) RetainMTLResource(mTLResource objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("retainMTLResource:"), mTLResource)
+}
 func (g GTDownloadContext) InitWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext {
-	rv := objc.SendIfResponds[GTDownloadContext](g.ID, objc.Sel("initWithQueue:forRequest:"), queue, request)
+	rv := objc.SendIfResponds[GTDownloadContext](g.ID, objc.Sel("initWithQueue:forRequest:"), queue, unsafe.Pointer(request))
 	return rv
 }
 
-func (g GTDownloadContext) Requests() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("requests"))
-	return rv
+func (g GTDownloadContext) CaptureAccelerationStructures() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("captureAccelerationStructures"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (g GTDownloadContext) SetRequests(value unsafe.Pointer) {
+func (g GTDownloadContext) Requests() *AprArrayHeader {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("requests"))
+	return (*AprArrayHeader)(rv)
+}
+func (g GTDownloadContext) SetRequests(value *AprArrayHeader) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRequests:"), value)
 }
 func (g GTDownloadContext) UsedGPUMemory() uint64 {
@@ -177,7 +213,18 @@ func (g GTDownloadContext) UsedGPUMemory() uint64 {
 func (g GTDownloadContext) SetUsedGPUMemory(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUsedGPUMemory:"), value)
 }
-func (g GTDownloadContext) CaptureAccelerationStructures() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("captureAccelerationStructures"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+
+// FlushWithCallbackSync is a synchronous wrapper around [GTDownloadContext.FlushWithCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTDownloadContext) FlushWithCallbackSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.FlushWithCallback(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

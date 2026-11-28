@@ -46,7 +46,6 @@ func (ac AVAudioFileClass) Alloc() AVAudioFile {
 
 // # Methods
 //
-//   - [AVAudioFile.Url]
 //   - [AVAudioFile.InitForReadingFromExtAudioFileCommonFormatInterleavedError]
 //   - [AVAudioFile.InitForReadingFromExtAudioFileError]
 //   - [AVAudioFile.InitSecondaryReaderFormatError]
@@ -66,7 +65,6 @@ var _ IAVAudioFile = AVAudioFile{}
 //
 // # Methods
 //
-//   - [IAVAudioFile.Url]
 //   - [IAVAudioFile.InitForReadingFromExtAudioFileCommonFormatInterleavedError]
 //   - [IAVAudioFile.InitForReadingFromExtAudioFileError]
 //   - [IAVAudioFile.InitSecondaryReaderFormatError]
@@ -75,7 +73,6 @@ type IAVAudioFile interface {
 
 	// Topic: Methods
 
-	Url() foundation.NSURL
 	InitForReadingFromExtAudioFileCommonFormatInterleavedError(file OpaqueExtAudioFileRef, format uint64, interleaved bool) (AVAudioFile, error)
 	InitForReadingFromExtAudioFileError(file OpaqueExtAudioFileRef) (AVAudioFile, error)
 	InitSecondaryReaderFormatError(reader objectivec.IObject, format objectivec.IObject) (AVAudioFile, error)
@@ -171,9 +168,4 @@ func (a AVAudioFile) InitSecondaryReaderFormatError(reader objectivec.IObject, f
 	}
 	return AVAudioFileFromID(rv), nil
 
-}
-
-func (a AVAudioFile) Url() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("url"))
-	return foundation.NSURLFromID(objc.ID(rv))
 }

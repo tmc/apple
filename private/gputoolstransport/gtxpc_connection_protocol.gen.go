@@ -3,8 +3,6 @@
 package gputoolstransport
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -13,38 +11,47 @@ import (
 type GTXPCConnection interface {
 	objectivec.IObject
 
+	// ActivateWithMessageHandlerAndErrorHandler protocol.
+	ActivateWithMessageHandlerAndErrorHandler(handler OSXPCObjectObjectHandler, handler2 OSXPCObjectObjectHandler)
+
 	// Cancel protocol.
 	Cancel()
 
+	// Connection protocol.
+	Connection() objectivec.IObject
+
+	// DeregisterDispatcher protocol.
+	DeregisterDispatcher(dispatcher uint64)
+
+	// DispatchMessageReplyConnection protocol.
+	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
+
+	// Error protocol.
+	Error() objectivec.IObject
+
 	// IsTrusted protocol.
 	IsTrusted() bool
+
+	// RegisterDispatcher protocol.
+	RegisterDispatcher(dispatcher objectivec.IObject) uint64
+
+	// RegisterDispatcherForPort protocol.
+	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
 
 	// SendMessage protocol.
 	SendMessage(message objectivec.IObject)
 
 	// SendMessageReplyHandler protocol.
-	SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer)
+	SendMessageReplyHandler(message objectivec.IObject, handler OSXPCObjectObjectErrorHandler)
 
-	// ActivateWithMessageHandlerAndErrorHandler protocol.
-	ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer)
-
-	// DispatchMessageReplyConnection protocol.
-	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
-
-	// RegisterDispatcherForPort protocol.
-	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
+	// SendMessageAndWaitForDelivery protocol.
+	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
 
 	// SendMessageWithReplySyncError protocol.
 	SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error)
 
-	// DeregisterDispatcher protocol.
-	DeregisterDispatcher(dispatcher uint64)
-
-	// RegisterDispatcher protocol.
-	RegisterDispatcher(dispatcher objectivec.IObject) uint64
-
-	// SendMessageAndWaitForDelivery protocol.
-	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
+	// SetError protocol.
+	SetError(error_ objectivec.IObject)
 }
 
 // GTXPCConnectionObject wraps an existing Objective-C object that conforms to the GTXPCConnection protocol.
@@ -64,27 +71,48 @@ func GTXPCConnectionObjectFromID(id objc.ID) GTXPCConnectionObject {
 	}
 }
 
+func (o GTXPCConnectionObject) ActivateWithMessageHandlerAndErrorHandler(handler OSXPCObjectObjectHandler, handler2 OSXPCObjectObjectHandler) {
+	_block0, _ := NewOSXPCObjectObjectBlock(handler)
+	_block1, _ := NewOSXPCObjectObjectBlock(handler2)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
+}
 func (o GTXPCConnectionObject) Cancel() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("cancel"))
+}
+func (o GTXPCConnectionObject) Connection() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("connection"))
+	return objectivec.Object{ID: rv}
+}
+func (o GTXPCConnectionObject) DeregisterDispatcher(dispatcher uint64) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
+}
+func (o GTXPCConnectionObject) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+}
+func (o GTXPCConnectionObject) Error() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("error"))
+	return objectivec.Object{ID: rv}
 }
 func (o GTXPCConnectionObject) IsTrusted() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("isTrusted"))
 	return rv
 }
-func (o GTXPCConnectionObject) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessage:"), message)
-}
-func (o GTXPCConnectionObject) SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessage:replyHandler:"), message, handler)
-}
-func (o GTXPCConnectionObject) ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), handler, handler2)
-}
-func (o GTXPCConnectionObject) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+func (o GTXPCConnectionObject) RegisterDispatcher(dispatcher objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("registerDispatcher:"), dispatcher)
+	return rv
 }
 func (o GTXPCConnectionObject) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
+}
+func (o GTXPCConnectionObject) SendMessage(message objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessage:"), message)
+}
+func (o GTXPCConnectionObject) SendMessageReplyHandler(message objectivec.IObject, handler OSXPCObjectObjectErrorHandler) {
+	_block1, _ := NewOSXPCObjectObjectErrorBlock(handler)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
+}
+func (o GTXPCConnectionObject) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
 }
 func (o GTXPCConnectionObject) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("sendMessageWithReplySync:error:"), sync)
@@ -93,13 +121,6 @@ func (o GTXPCConnectionObject) SendMessageWithReplySyncError(sync objectivec.IOb
 	}
 	return objectivec.Object{ID: rv}, nil
 }
-func (o GTXPCConnectionObject) DeregisterDispatcher(dispatcher uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
-}
-func (o GTXPCConnectionObject) RegisterDispatcher(dispatcher objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("registerDispatcher:"), dispatcher)
-	return rv
-}
-func (o GTXPCConnectionObject) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
+func (o GTXPCConnectionObject) SetError(error_ objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setError:"), error_)
 }

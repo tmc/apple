@@ -133,7 +133,7 @@ func (e ETImageFolderDataProvider) NumberOfDataPoints() uint64 {
 	return rv
 }
 func (e ETImageFolderDataProvider) PrepareForEpoch() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("prepareForEpoch"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("prepareForEpoch"))
 }
 func (e ETImageFolderDataProvider) InitWithFolderForImageTensorAndLabelTensorShuffleBeforeEachEpochShuffleRandomSeedWithImagePreprocessParams(folder objectivec.IObject, tensor objectivec.IObject, tensor2 objectivec.IObject, epoch bool, seed objectivec.IObject, params objectivec.IObject) ETImageFolderDataProvider {
 	rv := objc.SendIfResponds[ETImageFolderDataProvider](e.ID, objc.Sel("initWithFolder:forImageTensor:andLabelTensor:shuffleBeforeEachEpoch:shuffleRandomSeed:withImagePreprocessParams:"), folder, tensor, tensor2, epoch, seed, params)

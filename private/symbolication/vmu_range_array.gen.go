@@ -45,25 +45,24 @@ func (vc VMURangeArrayClass) Alloc() VMURangeArray {
 
 // # Methods
 //
-//   - [VMURangeArray.Range]
 //   - [VMURangeArray.AddRange]
-//   - [VMURangeArray.ContainsLocation]
-//   - [VMURangeArray.SetCapacity]
-//   - [VMURangeArray.RangeAtIndex]
-//   - [VMURangeArray.Ranges]
-//   - [VMURangeArray.ContainsRange]
-//   - [VMURangeArray.Sort]
-//   - [VMURangeArray.Count]
-//   - [VMURangeArray.Dealloc]
-//   - [VMURangeArray.IntersectsRange]
-//   - [VMURangeArray.InsertRangeAtIndex]
-//   - [VMURangeArray.RemoveRangeAtIndex]
-//   - [VMURangeArray.RemoveAllRanges]
 //   - [VMURangeArray.AddRanges]
+//   - [VMURangeArray.ContainsLocation]
+//   - [VMURangeArray.ContainsRange]
+//   - [VMURangeArray.Count]
 //   - [VMURangeArray.IndexForLocation]
+//   - [VMURangeArray.InsertRangeAtIndex]
 //   - [VMURangeArray.IntersectsLocation]
+//   - [VMURangeArray.IntersectsRange]
 //   - [VMURangeArray.LargestRange]
+//   - [VMURangeArray.Range]
+//   - [VMURangeArray.RangeAtIndex]
 //   - [VMURangeArray.RangeForLocation]
+//   - [VMURangeArray.Ranges]
+//   - [VMURangeArray.RemoveAllRanges]
+//   - [VMURangeArray.RemoveRangeAtIndex]
+//   - [VMURangeArray.SetCapacity]
+//   - [VMURangeArray.Sort]
 //   - [VMURangeArray.SubrangeNotExcludedBySelfForRange]
 //   - [VMURangeArray.SumLengths]
 //   - [VMURangeArray.InitWithRangesCount]
@@ -83,25 +82,24 @@ var _ IVMURangeArray = VMURangeArray{}
 //
 // # Methods
 //
-//   - [IVMURangeArray.Range]
 //   - [IVMURangeArray.AddRange]
-//   - [IVMURangeArray.ContainsLocation]
-//   - [IVMURangeArray.SetCapacity]
-//   - [IVMURangeArray.RangeAtIndex]
-//   - [IVMURangeArray.Ranges]
-//   - [IVMURangeArray.ContainsRange]
-//   - [IVMURangeArray.Sort]
-//   - [IVMURangeArray.Count]
-//   - [IVMURangeArray.Dealloc]
-//   - [IVMURangeArray.IntersectsRange]
-//   - [IVMURangeArray.InsertRangeAtIndex]
-//   - [IVMURangeArray.RemoveRangeAtIndex]
-//   - [IVMURangeArray.RemoveAllRanges]
 //   - [IVMURangeArray.AddRanges]
+//   - [IVMURangeArray.ContainsLocation]
+//   - [IVMURangeArray.ContainsRange]
+//   - [IVMURangeArray.Count]
 //   - [IVMURangeArray.IndexForLocation]
+//   - [IVMURangeArray.InsertRangeAtIndex]
 //   - [IVMURangeArray.IntersectsLocation]
+//   - [IVMURangeArray.IntersectsRange]
 //   - [IVMURangeArray.LargestRange]
+//   - [IVMURangeArray.Range]
+//   - [IVMURangeArray.RangeAtIndex]
 //   - [IVMURangeArray.RangeForLocation]
+//   - [IVMURangeArray.Ranges]
+//   - [IVMURangeArray.RemoveAllRanges]
+//   - [IVMURangeArray.RemoveRangeAtIndex]
+//   - [IVMURangeArray.SetCapacity]
+//   - [IVMURangeArray.Sort]
 //   - [IVMURangeArray.SubrangeNotExcludedBySelfForRange]
 //   - [IVMURangeArray.SumLengths]
 //   - [IVMURangeArray.InitWithRangesCount]
@@ -110,28 +108,27 @@ type IVMURangeArray interface {
 
 	// Topic: Methods
 
-	Range() unsafe.Pointer
-	AddRange(range_ unsafe.Pointer)
-	ContainsLocation(location uint64) bool
-	SetCapacity(capacity uint32)
-	RangeAtIndex(index uint32) unsafe.Pointer
-	Ranges() unsafe.Pointer
-	ContainsRange(range_ unsafe.Pointer) bool
-	Sort()
-	Count() uint32
-	Dealloc()
-	IntersectsRange(range_ unsafe.Pointer) bool
-	InsertRangeAtIndex(range_ unsafe.Pointer, index uint32)
-	RemoveRangeAtIndex(index uint32)
-	RemoveAllRanges()
+	AddRange(range_ VMURange)
 	AddRanges(ranges objectivec.IObject)
+	ContainsLocation(location uint64) bool
+	ContainsRange(range_ VMURange) bool
+	Count() uint32
 	IndexForLocation(location uint64) uint64
+	InsertRangeAtIndex(range_ VMURange, index uint32)
 	IntersectsLocation(location uint64) bool
-	LargestRange() unsafe.Pointer
-	RangeForLocation(location uint64) unsafe.Pointer
-	SubrangeNotExcludedBySelfForRange(range_ unsafe.Pointer) unsafe.Pointer
+	IntersectsRange(range_ VMURange) bool
+	LargestRange() VMURange
+	Range() VMURange
+	RangeAtIndex(index uint32) VMURange
+	RangeForLocation(location uint64) VMURange
+	Ranges() *VMURange
+	RemoveAllRanges()
+	RemoveRangeAtIndex(index uint32)
+	SetCapacity(capacity uint32)
+	Sort()
+	SubrangeNotExcludedBySelfForRange(range_ VMURange) VMURange
 	SumLengths() uint64
-	InitWithRangesCount(ranges []uintptr, count uint32) VMURangeArray
+	InitWithRangesCount(ranges []VMURange, count uint32) VMURangeArray
 }
 
 // Init initializes the instance.
@@ -153,89 +150,86 @@ func NewVMURangeArray() VMURangeArray {
 	return rv
 }
 
-func NewVMURangeArrayWithRangesCount(ranges []uintptr, count uint32) VMURangeArray {
+func NewVMURangeArrayWithRangesCount(ranges []VMURange, count uint32) VMURangeArray {
 	instance := getVMURangeArrayClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRanges:count:"), objc.CArray(ranges), count)
 	return VMURangeArrayFromID(rv)
 }
 
-func (v VMURangeArray) Range() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("range"))
-	return rv
-}
-func (v VMURangeArray) AddRange(range_ unsafe.Pointer) {
+func (v VMURangeArray) AddRange(range_ VMURange) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addRange:"), range_)
+}
+func (v VMURangeArray) AddRanges(ranges objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addRanges:"), ranges)
 }
 func (v VMURangeArray) ContainsLocation(location uint64) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("containsLocation:"), location)
 	return rv
 }
-func (v VMURangeArray) SetCapacity(capacity uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setCapacity:"), capacity)
-}
-func (v VMURangeArray) RangeAtIndex(index uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("rangeAtIndex:"), index)
-	return rv
-}
-func (v VMURangeArray) Ranges() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("ranges"))
-	return rv
-}
-func (v VMURangeArray) ContainsRange(range_ unsafe.Pointer) bool {
+func (v VMURangeArray) ContainsRange(range_ VMURange) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("containsRange:"), range_)
 	return rv
-}
-func (v VMURangeArray) Sort() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sort"))
 }
 func (v VMURangeArray) Count() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("count"))
 	return rv
 }
-func (v VMURangeArray) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-func (v VMURangeArray) IntersectsRange(range_ unsafe.Pointer) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("intersectsRange:"), range_)
-	return rv
-}
-func (v VMURangeArray) InsertRangeAtIndex(range_ unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("insertRange:atIndex:"), range_, index)
-}
-func (v VMURangeArray) RemoveRangeAtIndex(index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeRangeAtIndex:"), index)
-}
-func (v VMURangeArray) RemoveAllRanges() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeAllRanges"))
-}
-func (v VMURangeArray) AddRanges(ranges objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addRanges:"), ranges)
-}
 func (v VMURangeArray) IndexForLocation(location uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("indexForLocation:"), location)
 	return rv
+}
+func (v VMURangeArray) InsertRangeAtIndex(range_ VMURange, index uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("insertRange:atIndex:"), range_, index)
 }
 func (v VMURangeArray) IntersectsLocation(location uint64) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("intersectsLocation:"), location)
 	return rv
 }
-func (v VMURangeArray) LargestRange() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("largestRange"))
+func (v VMURangeArray) IntersectsRange(range_ VMURange) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("intersectsRange:"), range_)
 	return rv
 }
-func (v VMURangeArray) RangeForLocation(location uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("rangeForLocation:"), location)
-	return rv
+func (v VMURangeArray) LargestRange() VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("largestRange"))
+	return VMURange(rv)
 }
-func (v VMURangeArray) SubrangeNotExcludedBySelfForRange(range_ unsafe.Pointer) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("subrangeNotExcludedBySelfForRange:"), range_)
-	return rv
+func (v VMURangeArray) Range() VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("range"))
+	return VMURange(rv)
+}
+func (v VMURangeArray) RangeAtIndex(index uint32) VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("rangeAtIndex:"), index)
+	return VMURange(rv)
+}
+func (v VMURangeArray) RangeForLocation(location uint64) VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("rangeForLocation:"), location)
+	return VMURange(rv)
+}
+func (v VMURangeArray) Ranges() *VMURange {
+	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("ranges"))
+	return (*VMURange)(rv)
+}
+func (v VMURangeArray) RemoveAllRanges() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeAllRanges"))
+}
+func (v VMURangeArray) RemoveRangeAtIndex(index uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeRangeAtIndex:"), index)
+}
+func (v VMURangeArray) SetCapacity(capacity uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setCapacity:"), capacity)
+}
+func (v VMURangeArray) Sort() {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sort"))
+}
+func (v VMURangeArray) SubrangeNotExcludedBySelfForRange(range_ VMURange) VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("subrangeNotExcludedBySelfForRange:"), range_)
+	return VMURange(rv)
 }
 func (v VMURangeArray) SumLengths() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("sumLengths"))
 	return rv
 }
-func (v VMURangeArray) InitWithRangesCount(ranges []uintptr, count uint32) VMURangeArray {
+func (v VMURangeArray) InitWithRangesCount(ranges []VMURange, count uint32) VMURangeArray {
 	rv := objc.SendIfResponds[VMURangeArray](v.ID, objc.Sel("initWithRanges:count:"), objc.CArray(ranges), count)
 	return rv
 }

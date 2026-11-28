@@ -45,20 +45,20 @@ func (gc GTProcessInfoClass) Alloc() GTProcessInfo {
 
 // # Methods
 //
-//   - [GTProcessInfo.EncodeWithCoder]
-//   - [GTProcessInfo.InitWithCoder]
-//   - [GTProcessInfo.ProcessName]
-//   - [GTProcessInfo.SetProcessName]
 //   - [GTProcessInfo.Arguments]
 //   - [GTProcessInfo.SetArguments]
-//   - [GTProcessInfo.Environment]
-//   - [GTProcessInfo.SetEnvironment]
-//   - [GTProcessInfo.ProcessIdentifier]
-//   - [GTProcessInfo.SetProcessIdentifier]
-//   - [GTProcessInfo.Ppid]
-//   - [GTProcessInfo.SetPpid]
 //   - [GTProcessInfo.BundleIdentifier]
 //   - [GTProcessInfo.SetBundleIdentifier]
+//   - [GTProcessInfo.EncodeWithCoder]
+//   - [GTProcessInfo.Environment]
+//   - [GTProcessInfo.SetEnvironment]
+//   - [GTProcessInfo.Ppid]
+//   - [GTProcessInfo.SetPpid]
+//   - [GTProcessInfo.ProcessIdentifier]
+//   - [GTProcessInfo.SetProcessIdentifier]
+//   - [GTProcessInfo.ProcessName]
+//   - [GTProcessInfo.SetProcessName]
+//   - [GTProcessInfo.InitWithCoder]
 type GTProcessInfo struct {
 	objectivec.Object
 }
@@ -75,39 +75,39 @@ var _ IGTProcessInfo = GTProcessInfo{}
 //
 // # Methods
 //
-//   - [IGTProcessInfo.EncodeWithCoder]
-//   - [IGTProcessInfo.InitWithCoder]
-//   - [IGTProcessInfo.ProcessName]
-//   - [IGTProcessInfo.SetProcessName]
 //   - [IGTProcessInfo.Arguments]
 //   - [IGTProcessInfo.SetArguments]
-//   - [IGTProcessInfo.Environment]
-//   - [IGTProcessInfo.SetEnvironment]
-//   - [IGTProcessInfo.ProcessIdentifier]
-//   - [IGTProcessInfo.SetProcessIdentifier]
-//   - [IGTProcessInfo.Ppid]
-//   - [IGTProcessInfo.SetPpid]
 //   - [IGTProcessInfo.BundleIdentifier]
 //   - [IGTProcessInfo.SetBundleIdentifier]
+//   - [IGTProcessInfo.EncodeWithCoder]
+//   - [IGTProcessInfo.Environment]
+//   - [IGTProcessInfo.SetEnvironment]
+//   - [IGTProcessInfo.Ppid]
+//   - [IGTProcessInfo.SetPpid]
+//   - [IGTProcessInfo.ProcessIdentifier]
+//   - [IGTProcessInfo.SetProcessIdentifier]
+//   - [IGTProcessInfo.ProcessName]
+//   - [IGTProcessInfo.SetProcessName]
+//   - [IGTProcessInfo.InitWithCoder]
 type IGTProcessInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTProcessInfo
-	ProcessName() string
-	SetProcessName(value string)
 	Arguments() foundation.INSArray
 	SetArguments(value foundation.INSArray)
-	Environment() foundation.INSDictionary
-	SetEnvironment(value foundation.INSDictionary)
-	ProcessIdentifier() int
-	SetProcessIdentifier(value int)
-	Ppid() int
-	SetPpid(value int)
 	BundleIdentifier() string
 	SetBundleIdentifier(value string)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Environment() foundation.INSDictionary
+	SetEnvironment(value foundation.INSDictionary)
+	Ppid() int32
+	SetPpid(value int32)
+	ProcessIdentifier() int32
+	SetProcessIdentifier(value int32)
+	ProcessName() string
+	SetProcessName(value string)
+	InitWithCoder(coder foundation.INSCoder) GTProcessInfo
 }
 
 // Init initializes the instance.
@@ -148,19 +148,19 @@ func (_GTProcessInfoClass GTProcessInfoClass) SupportsSecureCoding() bool {
 	return rv
 }
 
-func (g GTProcessInfo) ProcessName() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTProcessInfo) SetProcessName(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProcessName:"), objc.String(value))
-}
 func (g GTProcessInfo) Arguments() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("arguments"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (g GTProcessInfo) SetArguments(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setArguments:"), value)
+}
+func (g GTProcessInfo) BundleIdentifier() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("bundleIdentifier"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTProcessInfo) SetBundleIdentifier(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBundleIdentifier:"), objc.String(value))
 }
 func (g GTProcessInfo) Environment() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("environment"))
@@ -169,24 +169,24 @@ func (g GTProcessInfo) Environment() foundation.INSDictionary {
 func (g GTProcessInfo) SetEnvironment(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnvironment:"), value)
 }
-func (g GTProcessInfo) ProcessIdentifier() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("processIdentifier"))
+func (g GTProcessInfo) Ppid() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("ppid"))
 	return rv
 }
-func (g GTProcessInfo) SetProcessIdentifier(value int) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProcessIdentifier:"), value)
-}
-func (g GTProcessInfo) Ppid() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("ppid"))
-	return rv
-}
-func (g GTProcessInfo) SetPpid(value int) {
+func (g GTProcessInfo) SetPpid(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPpid:"), value)
 }
-func (g GTProcessInfo) BundleIdentifier() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("bundleIdentifier"))
+func (g GTProcessInfo) ProcessIdentifier() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("processIdentifier"))
+	return rv
+}
+func (g GTProcessInfo) SetProcessIdentifier(value int32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProcessIdentifier:"), value)
+}
+func (g GTProcessInfo) ProcessName() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processName"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (g GTProcessInfo) SetBundleIdentifier(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBundleIdentifier:"), objc.String(value))
+func (g GTProcessInfo) SetProcessName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProcessName:"), objc.String(value))
 }

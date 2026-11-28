@@ -44,8 +44,8 @@ func (pc PLSubmissionFileXCClass) Alloc() PLSubmissionFileXC {
 
 // # Methods
 //
-//   - [PLSubmissionFileXC.CopyDatabaseToPath]
 //   - [PLSubmissionFileXC.CopyAndPrepareLog]
+//   - [PLSubmissionFileXC.CopyDatabaseToPath]
 //   - [PLSubmissionFileXC.GetXCSQLFile]
 //   - [PLSubmissionFileXC.ObfuscateTimestampsForTableConnectionWithOffset]
 //   - [PLSubmissionFileXC.RandomizedBaseOffset]
@@ -67,8 +67,8 @@ var _ IPLSubmissionFileXC = PLSubmissionFileXC{}
 //
 // # Methods
 //
-//   - [IPLSubmissionFileXC.CopyDatabaseToPath]
 //   - [IPLSubmissionFileXC.CopyAndPrepareLog]
+//   - [IPLSubmissionFileXC.CopyDatabaseToPath]
 //   - [IPLSubmissionFileXC.GetXCSQLFile]
 //   - [IPLSubmissionFileXC.ObfuscateTimestampsForTableConnectionWithOffset]
 //   - [IPLSubmissionFileXC.RandomizedBaseOffset]
@@ -79,12 +79,12 @@ type IPLSubmissionFileXC interface {
 
 	// Topic: Methods
 
-	CopyDatabaseToPath(path objectivec.IObject) bool
 	CopyAndPrepareLog() bool
+	CopyDatabaseToPath(path objectivec.IObject) bool
 	GetXCSQLFile() objectivec.IObject
 	ObfuscateTimestampsForTableConnectionWithOffset(table objectivec.IObject, connection objectivec.IObject, offset float64)
 	RandomizedBaseOffset() float64
-	UserActionCountForConnection(connection objectivec.IObject) int
+	UserActionCountForConnection(connection objectivec.IObject) int32
 	XcodeVersionFromUserActions() float64
 }
 
@@ -113,12 +113,12 @@ func NewPLSubmissionFileXCWithConfig(config objectivec.IObject) PLSubmissionFile
 	return PLSubmissionFileXCFromID(rv)
 }
 
-func (p PLSubmissionFileXC) CopyDatabaseToPath(path objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("copyDatabaseToPath:"), path)
-	return rv
-}
 func (p PLSubmissionFileXC) CopyAndPrepareLog() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("copyAndPrepareLog"))
+	return rv
+}
+func (p PLSubmissionFileXC) CopyDatabaseToPath(path objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("copyDatabaseToPath:"), path)
 	return rv
 }
 func (p PLSubmissionFileXC) GetXCSQLFile() objectivec.IObject {
@@ -132,8 +132,8 @@ func (p PLSubmissionFileXC) RandomizedBaseOffset() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("randomizedBaseOffset"))
 	return rv
 }
-func (p PLSubmissionFileXC) UserActionCountForConnection(connection objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("userActionCountForConnection:"), connection)
+func (p PLSubmissionFileXC) UserActionCountForConnection(connection objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("userActionCountForConnection:"), connection)
 	return rv
 }
 func (p PLSubmissionFileXC) XcodeVersionFromUserActions() float64 {

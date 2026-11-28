@@ -194,6 +194,70 @@ func NewPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount in
 	return NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount, duration)
 }
 
+// NewAVPlannedVideoSegmentConfigurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlannedVideoSegmentConfigurationChecked() (AVPlannedVideoSegmentConfiguration, error) {
+	if getAVPlannedVideoSegmentConfigurationClass().class == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlannedVideoSegmentConfigurationClass().class), objc.Sel("new")) {
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVPlannedVideoSegmentConfigurationClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	return AVPlannedVideoSegmentConfigurationFromID(rv), nil
+}
+
+// NewAVPlannedVideoSegmentConfigurationWithDurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlannedVideoSegmentConfigurationWithDurationChecked(duration coremedia.CMTime) (AVPlannedVideoSegmentConfiguration, error) {
+	if getAVPlannedVideoSegmentConfigurationClass().class == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithDuration:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlannedVideoSegmentConfigurationClass().class), objc.Sel("alloc")) {
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVPlannedVideoSegmentConfigurationClass().Alloc()
+	if instance.ID == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDuration:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithDuration:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDuration:"), duration)
+	if rv == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	return AVPlannedVideoSegmentConfigurationFromID(rv), nil
+}
+
+// NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDurationChecked(frameCount int, duration coremedia.CMTime) (AVPlannedVideoSegmentConfiguration, error) {
+	if getAVPlannedVideoSegmentConfigurationClass().class == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithNumberOfFrames:duration:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlannedVideoSegmentConfigurationClass().class), objc.Sel("alloc")) {
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVPlannedVideoSegmentConfigurationClass().Alloc()
+	if instance.ID == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNumberOfFrames:duration:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVPlannedVideoSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithNumberOfFrames:duration:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNumberOfFrames:duration:"), frameCount, duration)
+	if rv == 0 {
+		return AVPlannedVideoSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	return AVPlannedVideoSegmentConfigurationFromID(rv), nil
+}
+
 // Creates an instance of AVPlannedVideoSegmentConfiguration specifying the
 // number of frames in and total duration of the segment.
 //
@@ -219,10 +283,29 @@ func (p AVPlannedVideoSegmentConfiguration) InitWithNumberOfFramesDuration(frame
 	return rv
 }
 
+// InitWithNumberOfFramesDurationChecked calls InitWithNumberOfFramesDuration if the receiver responds to initWithNumberOfFrames:duration:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedVideoSegmentConfiguration) InitWithNumberOfFramesDurationChecked(frameCount int, duration coremedia.CMTime) (AVPlannedVideoSegmentConfiguration, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("initWithNumberOfFrames:duration:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithNumberOfFrames:duration:"}
+		return AVPlannedVideoSegmentConfiguration{}, err
+	}
+	return p.InitWithNumberOfFramesDuration(frameCount, duration), nil
+}
+
 // The number of frames in this planned video segment.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedVideoSegmentConfiguration/frameCount
 func (p AVPlannedVideoSegmentConfiguration) FrameCount() int {
 	rv := objc.Send[int](p.ID, objc.Sel("frameCount"))
 	return rv
+}
+
+// FrameCountChecked calls FrameCount if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedVideoSegmentConfiguration) FrameCountChecked() (int, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("frameCount")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "frameCount"}
+	}
+	return p.FrameCount(), nil
 }

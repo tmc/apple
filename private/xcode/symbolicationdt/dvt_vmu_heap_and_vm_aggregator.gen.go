@@ -3,8 +3,8 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,13 +47,12 @@ func (dc DvtVMUHeapAndVMAggregatorClass) Alloc() DvtVMUHeapAndVMAggregator {
 // # Methods
 //
 //   - [DvtVMUHeapAndVMAggregator._classDisplayName]
-//   - [DvtVMUHeapAndVMAggregator._countAllocationInRegion]
-//   - [DvtVMUHeapAndVMAggregator.AnalyzeMemgraph]
-//   - [DvtVMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock]
-//   - [DvtVMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock]
-//   - [DvtVMUHeapAndVMAggregator.InitWithGraphOptions]
 //   - [DvtVMUHeapAndVMAggregator.AllZonesAggregate]
+//   - [DvtVMUHeapAndVMAggregator.AnalyzeMemgraph]
+//   - [DvtVMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock]
+//   - [DvtVMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock]
 //   - [DvtVMUHeapAndVMAggregator.HeapZoneAggregates]
+//   - [DvtVMUHeapAndVMAggregator.InitWithGraphOptions]
 type DvtVMUHeapAndVMAggregator struct {
 	objectivec.Object
 }
@@ -76,26 +75,24 @@ var _ IDvtVMUHeapAndVMAggregator = DvtVMUHeapAndVMAggregator{}
 // # Methods
 //
 //   - [IDvtVMUHeapAndVMAggregator._classDisplayName]
-//   - [IDvtVMUHeapAndVMAggregator._countAllocationInRegion]
-//   - [IDvtVMUHeapAndVMAggregator.AnalyzeMemgraph]
-//   - [IDvtVMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock]
-//   - [IDvtVMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock]
-//   - [IDvtVMUHeapAndVMAggregator.InitWithGraphOptions]
 //   - [IDvtVMUHeapAndVMAggregator.AllZonesAggregate]
+//   - [IDvtVMUHeapAndVMAggregator.AnalyzeMemgraph]
+//   - [IDvtVMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock]
+//   - [IDvtVMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock]
 //   - [IDvtVMUHeapAndVMAggregator.HeapZoneAggregates]
+//   - [IDvtVMUHeapAndVMAggregator.InitWithGraphOptions]
 type IDvtVMUHeapAndVMAggregator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	_classDisplayName(name objectivec.IObject) objectivec.IObject
-	_countAllocationInRegion(allocation unsafe.Pointer, region objectivec.IObject)
-	AnalyzeMemgraph()
-	EnumerateHeapAndVMSortedByWithBlock(by uint32, block unsafe.Pointer)
-	EnumerateBinaryCountDataSortedByWithBlock(by uint32, block unsafe.Pointer)
-	InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) DvtVMUHeapAndVMAggregator
 	AllZonesAggregate() IDvtVMUMallocZoneAggregate
+	AnalyzeMemgraph()
+	EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler)
+	EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler)
 	HeapZoneAggregates() foundation.INSArray
+	InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) DvtVMUHeapAndVMAggregator
 }
 
 // Init initializes the instance.
@@ -117,7 +114,7 @@ func NewDvtVMUHeapAndVMAggregator() DvtVMUHeapAndVMAggregator {
 	return rv
 }
 
-func NewDVT_VMUHeapAndVMAggregatorWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) DvtVMUHeapAndVMAggregator {
+func NewDvtVMUHeapAndVMAggregatorWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) DvtVMUHeapAndVMAggregator {
 	instance := getDvtVMUHeapAndVMAggregatorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:options:"), graph, options)
 	return DvtVMUHeapAndVMAggregatorFromID(rv)
@@ -141,32 +138,16 @@ func (d DvtVMUHeapAndVMAggregator) ClassDisplayName(name objectivec.IObject) (ob
 func (d DvtVMUHeapAndVMAggregator) CanClassDisplayName() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_classDisplayName:"))
 }
-func (d DvtVMUHeapAndVMAggregator) _countAllocationInRegion(allocation unsafe.Pointer, region objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_countAllocation:inRegion:"), allocation, region)
-}
-
-// CountAllocationInRegion is an exported wrapper for the private method _countAllocationInRegion.
-func (d DvtVMUHeapAndVMAggregator) CountAllocationInRegion(allocation unsafe.Pointer, region objectivec.IObject) error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_countAllocation:inRegion:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_countAllocation:inRegion:"}
-		return err
-	}
-	d._countAllocationInRegion(allocation, region)
-	return nil
-}
-
-// CanCountAllocationInRegion reports whether the receiver responds to the private selector _countAllocation:inRegion:.
-func (d DvtVMUHeapAndVMAggregator) CanCountAllocationInRegion() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_countAllocation:inRegion:"))
-}
 func (d DvtVMUHeapAndVMAggregator) AnalyzeMemgraph() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analyzeMemgraph"))
 }
-func (d DvtVMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlock(by uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, block)
+func (d DvtVMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
-func (d DvtVMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, block)
+func (d DvtVMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (d DvtVMUHeapAndVMAggregator) InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) DvtVMUHeapAndVMAggregator {
 	rv := objc.SendIfResponds[DvtVMUHeapAndVMAggregator](d.ID, objc.Sel("initWithGraph:options:"), graph, options)
@@ -180,4 +161,34 @@ func (d DvtVMUHeapAndVMAggregator) AllZonesAggregate() IDvtVMUMallocZoneAggregat
 func (d DvtVMUHeapAndVMAggregator) HeapZoneAggregates() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("heapZoneAggregates"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+
+// EnumerateBinaryCountDataSortedByWithBlockSync is a synchronous wrapper around [DvtVMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlockSync(ctx context.Context, by uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateBinaryCountDataSortedByWithBlock(by, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateHeapAndVMSortedByWithBlockSync is a synchronous wrapper around [DvtVMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlockSync(ctx context.Context, by uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateHeapAndVMSortedByWithBlock(by, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -120,6 +120,22 @@ func NewTensorAuxiliaryPlaneDescriptor() MTLTensorAuxiliaryPlaneDescriptor {
 	return NewMTLTensorAuxiliaryPlaneDescriptor()
 }
 
+// NewMTLTensorAuxiliaryPlaneDescriptorChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMTLTensorAuxiliaryPlaneDescriptorChecked() (MTLTensorAuxiliaryPlaneDescriptor, error) {
+	if getMTLTensorAuxiliaryPlaneDescriptorClass().class == 0 {
+		return MTLTensorAuxiliaryPlaneDescriptor{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMTLTensorAuxiliaryPlaneDescriptorClass().class), objc.Sel("new")) {
+		return MTLTensorAuxiliaryPlaneDescriptor{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMTLTensorAuxiliaryPlaneDescriptorClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return MTLTensorAuxiliaryPlaneDescriptor{}, objc.ErrInitFailed
+	}
+	return MTLTensorAuxiliaryPlaneDescriptorFromID(rv), nil
+}
+
 // An extents instance that represents the number of data plane elements which
 // correspond to one element in a plane you create with this descriptor.
 //
@@ -138,23 +154,59 @@ func (t MTLTensorAuxiliaryPlaneDescriptor) BlockFactors() IMTLTensorExtents {
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("blockFactors"))
 	return MTLTensorExtentsFromID(objc.ID(rv))
 }
+
+// BlockFactorsChecked calls BlockFactors if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneDescriptor) BlockFactorsChecked() (IMTLTensorExtents, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("blockFactors")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "blockFactors"}
+	}
+	return t.BlockFactors(), nil
+}
 func (t MTLTensorAuxiliaryPlaneDescriptor) SetBlockFactors(value IMTLTensorExtents) {
 	objc.Send[struct{}](t.ID, objc.Sel("setBlockFactors:"), value)
+}
+
+// SetBlockFactorsChecked calls SetBlockFactors if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneDescriptor) SetBlockFactorsChecked(value IMTLTensorExtents) error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("setBlockFactors:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setBlockFactors:"}
+	}
+	t.SetBlockFactors(value)
+	return nil
 }
 
 // The data format of all elements in the plane.
 //
 // # Discussion
 //
-// The default value of this property is [MTLTensorDataType.metalFloat8ue8m0].
+// The default value of this property is [MTLTensorDataTypeMetalFloat8UE8M0].
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorAuxiliaryPlaneDescriptor/dataType
-//
-// [MTLTensorDataType.metalFloat8ue8m0]: https://developer.apple.com/documentation/Metal/MTLTensorDataType/metalFloat8ue8m0
 func (t MTLTensorAuxiliaryPlaneDescriptor) DataType() MTLTensorDataType {
 	rv := objc.Send[MTLTensorDataType](t.ID, objc.Sel("dataType"))
 	return MTLTensorDataType(rv)
 }
+
+// DataTypeChecked calls DataType if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneDescriptor) DataTypeChecked() (MTLTensorDataType, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("dataType")) {
+		return *new(MTLTensorDataType), &objc.UnrecognizedSelectorError{Selector: "dataType"}
+	}
+	return t.DataType(), nil
+}
 func (t MTLTensorAuxiliaryPlaneDescriptor) SetDataType(value MTLTensorDataType) {
 	objc.Send[struct{}](t.ID, objc.Sel("setDataType:"), value)
+}
+
+// SetDataTypeChecked calls SetDataType if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneDescriptor) SetDataTypeChecked(value MTLTensorDataType) error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("setDataType:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setDataType:"}
+	}
+	t.SetDataType(value)
+	return nil
 }

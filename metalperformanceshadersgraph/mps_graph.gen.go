@@ -12056,6 +12056,16 @@ func (g MPSGraph) ScaledDotProductAttentionWithQueryTensorKeyTensorValueTensorDe
 	return MPSGraphTensorFromID(rv)
 }
 
+// ScaledDotProductAttentionWithQueryTensorKeyTensorValueTensorDescriptorNameChecked calls ScaledDotProductAttentionWithQueryTensorKeyTensorValueTensorDescriptorName if the receiver responds to scaledDotProductAttentionWithQueryTensor:keyTensor:valueTensor:descriptor:name:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (g MPSGraph) ScaledDotProductAttentionWithQueryTensorKeyTensorValueTensorDescriptorNameChecked(queryTensor IMPSGraphTensor, keyTensor IMPSGraphTensor, valueTensor IMPSGraphTensor, descriptor IMPSGraphSDPADescriptor, name string) (IMPSGraphTensor, error) {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("scaledDotProductAttentionWithQueryTensor:keyTensor:valueTensor:descriptor:name:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "scaledDotProductAttentionWithQueryTensor:keyTensor:valueTensor:descriptor:name:"}
+		return nil, err
+	}
+	return g.ScaledDotProductAttentionWithQueryTensorKeyTensorValueTensorDescriptorName(queryTensor, keyTensor, valueTensor, descriptor, name), nil
+}
+
 // Options for the graph.
 //
 // # Discussion

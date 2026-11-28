@@ -46,9 +46,9 @@ func (pc PPSSignpostServiceConnectionClass) Alloc() PPSSignpostServiceConnection
 
 // # Methods
 //
-//   - [PPSSignpostServiceConnection.Invalidate]
 //   - [PPSSignpostServiceConnection.ConnectionToServer]
 //   - [PPSSignpostServiceConnection.SetConnectionToServer]
+//   - [PPSSignpostServiceConnection.Invalidate]
 //   - [PPSSignpostServiceConnection.Service]
 type PPSSignpostServiceConnection struct {
 	objectivec.Object
@@ -66,18 +66,18 @@ var _ IPPSSignpostServiceConnection = PPSSignpostServiceConnection{}
 //
 // # Methods
 //
-//   - [IPPSSignpostServiceConnection.Invalidate]
 //   - [IPPSSignpostServiceConnection.ConnectionToServer]
 //   - [IPPSSignpostServiceConnection.SetConnectionToServer]
+//   - [IPPSSignpostServiceConnection.Invalidate]
 //   - [IPPSSignpostServiceConnection.Service]
 type IPPSSignpostServiceConnection interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Invalidate()
 	ConnectionToServer() foundation.NSXPCConnection
 	SetConnectionToServer(value foundation.NSXPCConnection)
+	Invalidate()
 	Service() unsafe.Pointer
 }
 

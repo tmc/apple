@@ -45,9 +45,9 @@ func (sc SignpostSupportSubsystemCategoryFilterEntryClass) Alloc() SignpostSuppo
 
 // # Methods
 //
-//   - [SignpostSupportSubsystemCategoryFilterEntry.InitWithSubsystemCategory]
-//   - [SignpostSupportSubsystemCategoryFilterEntry.Subsystem]
 //   - [SignpostSupportSubsystemCategoryFilterEntry.Category]
+//   - [SignpostSupportSubsystemCategoryFilterEntry.Subsystem]
+//   - [SignpostSupportSubsystemCategoryFilterEntry.InitWithSubsystemCategory]
 type SignpostSupportSubsystemCategoryFilterEntry struct {
 	objectivec.Object
 }
@@ -64,17 +64,17 @@ var _ ISignpostSupportSubsystemCategoryFilterEntry = SignpostSupportSubsystemCat
 //
 // # Methods
 //
-//   - [ISignpostSupportSubsystemCategoryFilterEntry.InitWithSubsystemCategory]
-//   - [ISignpostSupportSubsystemCategoryFilterEntry.Subsystem]
 //   - [ISignpostSupportSubsystemCategoryFilterEntry.Category]
+//   - [ISignpostSupportSubsystemCategoryFilterEntry.Subsystem]
+//   - [ISignpostSupportSubsystemCategoryFilterEntry.InitWithSubsystemCategory]
 type ISignpostSupportSubsystemCategoryFilterEntry interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) SignpostSupportSubsystemCategoryFilterEntry
-	Subsystem() string
 	Category() string
+	Subsystem() string
+	InitWithSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) SignpostSupportSubsystemCategoryFilterEntry
 }
 
 // Init initializes the instance.
@@ -107,11 +107,11 @@ func (s SignpostSupportSubsystemCategoryFilterEntry) InitWithSubsystemCategory(s
 	return rv
 }
 
-func (s SignpostSupportSubsystemCategoryFilterEntry) Subsystem() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (s SignpostSupportSubsystemCategoryFilterEntry) Category() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("category"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostSupportSubsystemCategoryFilterEntry) Subsystem() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("subsystem"))
 	return foundation.NSStringFromID(rv).String()
 }

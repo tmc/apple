@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,29 +46,29 @@ func (pc PLTimeReferenceDynamicClass) Alloc() PLTimeReferenceDynamic {
 
 // # Methods
 //
-//   - [PLTimeReferenceDynamic.NewOffsetEntryWithCurrentTime]
-//   - [PLTimeReferenceDynamic.UnregisterForTimeChangedCallbackWithIdentifier]
-//   - [PLTimeReferenceDynamic.RegisterForTimeChangedCallbackWithIdentifierUsingBlock]
-//   - [PLTimeReferenceDynamic.RegisterForTimeChangedNotification]
-//   - [PLTimeReferenceDynamic.ShouldQueryCurrentTime]
-//   - [PLTimeReferenceDynamic.InitializeOffsetHistoryWithEntries]
-//   - [PLTimeReferenceDynamic.NotifyTimeChange]
-//   - [PLTimeReferenceDynamic.RegisterForClockSetNotification]
 //   - [PLTimeReferenceDynamic.CheckForTimeChangeWithCurrentTime]
+//   - [PLTimeReferenceDynamic.InitializeOffsetHistoryWithEntries]
+//   - [PLTimeReferenceDynamic.LastQueryTime]
+//   - [PLTimeReferenceDynamic.SetLastQueryTime]
+//   - [PLTimeReferenceDynamic.NewOffsetEntryWithCurrentTime]
+//   - [PLTimeReferenceDynamic.NotifyTimeChange]
 //   - [PLTimeReferenceDynamic.OffsetHistory]
 //   - [PLTimeReferenceDynamic.SetOffsetHistory]
 //   - [PLTimeReferenceDynamic.OffsetHistoryHead]
 //   - [PLTimeReferenceDynamic.SetOffsetHistoryHead]
 //   - [PLTimeReferenceDynamic.PeriodicCurrentTime]
 //   - [PLTimeReferenceDynamic.SetPeriodicCurrentTime]
+//   - [PLTimeReferenceDynamic.RegisterForClockSetNotification]
+//   - [PLTimeReferenceDynamic.RegisterForTimeChangedCallbackWithIdentifierUsingBlock]
+//   - [PLTimeReferenceDynamic.RegisterForTimeChangedNotification]
+//   - [PLTimeReferenceDynamic.ShouldQueryCurrentTime]
 //   - [PLTimeReferenceDynamic.TimeChangeBlocks]
 //   - [PLTimeReferenceDynamic.SetTimeChangeBlocks]
 //   - [PLTimeReferenceDynamic.TooFarInFutureDistance]
 //   - [PLTimeReferenceDynamic.SetTooFarInFutureDistance]
 //   - [PLTimeReferenceDynamic.TooFarInPastDistance]
 //   - [PLTimeReferenceDynamic.SetTooFarInPastDistance]
-//   - [PLTimeReferenceDynamic.LastQueryTime]
-//   - [PLTimeReferenceDynamic.SetLastQueryTime]
+//   - [PLTimeReferenceDynamic.UnregisterForTimeChangedCallbackWithIdentifier]
 type PLTimeReferenceDynamic struct {
 	PLTimeReference
 }
@@ -85,57 +85,57 @@ var _ IPLTimeReferenceDynamic = PLTimeReferenceDynamic{}
 //
 // # Methods
 //
-//   - [IPLTimeReferenceDynamic.NewOffsetEntryWithCurrentTime]
-//   - [IPLTimeReferenceDynamic.UnregisterForTimeChangedCallbackWithIdentifier]
-//   - [IPLTimeReferenceDynamic.RegisterForTimeChangedCallbackWithIdentifierUsingBlock]
-//   - [IPLTimeReferenceDynamic.RegisterForTimeChangedNotification]
-//   - [IPLTimeReferenceDynamic.ShouldQueryCurrentTime]
-//   - [IPLTimeReferenceDynamic.InitializeOffsetHistoryWithEntries]
-//   - [IPLTimeReferenceDynamic.NotifyTimeChange]
-//   - [IPLTimeReferenceDynamic.RegisterForClockSetNotification]
 //   - [IPLTimeReferenceDynamic.CheckForTimeChangeWithCurrentTime]
+//   - [IPLTimeReferenceDynamic.InitializeOffsetHistoryWithEntries]
+//   - [IPLTimeReferenceDynamic.LastQueryTime]
+//   - [IPLTimeReferenceDynamic.SetLastQueryTime]
+//   - [IPLTimeReferenceDynamic.NewOffsetEntryWithCurrentTime]
+//   - [IPLTimeReferenceDynamic.NotifyTimeChange]
 //   - [IPLTimeReferenceDynamic.OffsetHistory]
 //   - [IPLTimeReferenceDynamic.SetOffsetHistory]
 //   - [IPLTimeReferenceDynamic.OffsetHistoryHead]
 //   - [IPLTimeReferenceDynamic.SetOffsetHistoryHead]
 //   - [IPLTimeReferenceDynamic.PeriodicCurrentTime]
 //   - [IPLTimeReferenceDynamic.SetPeriodicCurrentTime]
+//   - [IPLTimeReferenceDynamic.RegisterForClockSetNotification]
+//   - [IPLTimeReferenceDynamic.RegisterForTimeChangedCallbackWithIdentifierUsingBlock]
+//   - [IPLTimeReferenceDynamic.RegisterForTimeChangedNotification]
+//   - [IPLTimeReferenceDynamic.ShouldQueryCurrentTime]
 //   - [IPLTimeReferenceDynamic.TimeChangeBlocks]
 //   - [IPLTimeReferenceDynamic.SetTimeChangeBlocks]
 //   - [IPLTimeReferenceDynamic.TooFarInFutureDistance]
 //   - [IPLTimeReferenceDynamic.SetTooFarInFutureDistance]
 //   - [IPLTimeReferenceDynamic.TooFarInPastDistance]
 //   - [IPLTimeReferenceDynamic.SetTooFarInPastDistance]
-//   - [IPLTimeReferenceDynamic.LastQueryTime]
-//   - [IPLTimeReferenceDynamic.SetLastQueryTime]
+//   - [IPLTimeReferenceDynamic.UnregisterForTimeChangedCallbackWithIdentifier]
 type IPLTimeReferenceDynamic interface {
 	IPLTimeReference
 
 	// Topic: Methods
 
-	NewOffsetEntryWithCurrentTime() objectivec.IObject
-	UnregisterForTimeChangedCallbackWithIdentifier(identifier objectivec.IObject)
-	RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier objectivec.IObject, block unsafe.Pointer)
-	RegisterForTimeChangedNotification()
-	ShouldQueryCurrentTime() bool
-	InitializeOffsetHistoryWithEntries(entries objectivec.IObject) PLTimeReferenceDynamic
-	NotifyTimeChange(change float64)
-	RegisterForClockSetNotification()
 	CheckForTimeChangeWithCurrentTime(time objectivec.IObject)
+	InitializeOffsetHistoryWithEntries(entries objectivec.IObject)
+	LastQueryTime() foundation.NSDate
+	SetLastQueryTime(value foundation.NSDate)
+	NewOffsetEntryWithCurrentTime() objectivec.IObject
+	NotifyTimeChange(change float64)
 	OffsetHistory() foundation.INSArray
 	SetOffsetHistory(value foundation.INSArray)
-	OffsetHistoryHead() int
-	SetOffsetHistoryHead(value int)
+	OffsetHistoryHead() int32
+	SetOffsetHistoryHead(value int32)
 	PeriodicCurrentTime() IPLTimer
 	SetPeriodicCurrentTime(value IPLTimer)
+	RegisterForClockSetNotification()
+	RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier objectivec.IObject, block VoidHandler)
+	RegisterForTimeChangedNotification()
+	ShouldQueryCurrentTime() bool
 	TimeChangeBlocks() foundation.INSDictionary
 	SetTimeChangeBlocks(value foundation.INSDictionary)
 	TooFarInFutureDistance() float64
 	SetTooFarInFutureDistance(value float64)
 	TooFarInPastDistance() float64
 	SetTooFarInPastDistance(value float64)
-	LastQueryTime() foundation.NSDate
-	SetLastQueryTime(value foundation.NSDate)
+	UnregisterForTimeChangedCallbackWithIdentifier(identifier objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -163,15 +163,25 @@ func NewPLTimeReferenceDynamicWithTimeManagerEntryDefinitionKeyTimeReferenceType
 	return PLTimeReferenceDynamicFromID(rv)
 }
 
+func (p PLTimeReferenceDynamic) CheckForTimeChangeWithCurrentTime(time objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("checkForTimeChangeWithCurrentTime:"), time)
+}
+func (p PLTimeReferenceDynamic) InitializeOffsetHistoryWithEntries(entries objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeOffsetHistoryWithEntries:"), entries)
+}
 func (p PLTimeReferenceDynamic) NewOffsetEntryWithCurrentTime() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("newOffsetEntryWithCurrentTime"))
 	return objectivec.Object{ID: rv}
 }
-func (p PLTimeReferenceDynamic) UnregisterForTimeChangedCallbackWithIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:"), identifier)
+func (p PLTimeReferenceDynamic) NotifyTimeChange(change float64) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notifyTimeChange:"), change)
 }
-func (p PLTimeReferenceDynamic) RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:usingBlock:"), identifier, block)
+func (p PLTimeReferenceDynamic) RegisterForClockSetNotification() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForClockSetNotification"))
+}
+func (p PLTimeReferenceDynamic) RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier objectivec.IObject, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:usingBlock:"), identifier, _block1)
 }
 func (p PLTimeReferenceDynamic) RegisterForTimeChangedNotification() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedNotification"))
@@ -180,18 +190,8 @@ func (p PLTimeReferenceDynamic) ShouldQueryCurrentTime() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("shouldQueryCurrentTime"))
 	return rv
 }
-func (p PLTimeReferenceDynamic) InitializeOffsetHistoryWithEntries(entries objectivec.IObject) PLTimeReferenceDynamic {
-	rv := objc.SendIfResponds[PLTimeReferenceDynamic](p.ID, objc.Sel("initializeOffsetHistoryWithEntries:"), entries)
-	return rv
-}
-func (p PLTimeReferenceDynamic) NotifyTimeChange(change float64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notifyTimeChange:"), change)
-}
-func (p PLTimeReferenceDynamic) RegisterForClockSetNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForClockSetNotification"))
-}
-func (p PLTimeReferenceDynamic) CheckForTimeChangeWithCurrentTime(time objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("checkForTimeChangeWithCurrentTime:"), time)
+func (p PLTimeReferenceDynamic) UnregisterForTimeChangedCallbackWithIdentifier(identifier objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:"), identifier)
 }
 
 func (_PLTimeReferenceDynamicClass PLTimeReferenceDynamicClass) NearestDistanceFromDateToRegionWithStartDateAndEndDate(date objectivec.IObject, date2 objectivec.IObject, date3 objectivec.IObject) float64 {
@@ -199,6 +199,13 @@ func (_PLTimeReferenceDynamicClass PLTimeReferenceDynamicClass) NearestDistanceF
 	return rv
 }
 
+func (p PLTimeReferenceDynamic) LastQueryTime() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastQueryTime"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (p PLTimeReferenceDynamic) SetLastQueryTime(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastQueryTime:"), value)
+}
 func (p PLTimeReferenceDynamic) OffsetHistory() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("offsetHistory"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -206,11 +213,11 @@ func (p PLTimeReferenceDynamic) OffsetHistory() foundation.INSArray {
 func (p PLTimeReferenceDynamic) SetOffsetHistory(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOffsetHistory:"), value)
 }
-func (p PLTimeReferenceDynamic) OffsetHistoryHead() int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("offsetHistoryHead"))
+func (p PLTimeReferenceDynamic) OffsetHistoryHead() int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("offsetHistoryHead"))
 	return rv
 }
-func (p PLTimeReferenceDynamic) SetOffsetHistoryHead(value int) {
+func (p PLTimeReferenceDynamic) SetOffsetHistoryHead(value int32) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOffsetHistoryHead:"), value)
 }
 func (p PLTimeReferenceDynamic) PeriodicCurrentTime() IPLTimer {
@@ -241,10 +248,18 @@ func (p PLTimeReferenceDynamic) TooFarInPastDistance() float64 {
 func (p PLTimeReferenceDynamic) SetTooFarInPastDistance(value float64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTooFarInPastDistance:"), value)
 }
-func (p PLTimeReferenceDynamic) LastQueryTime() foundation.NSDate {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastQueryTime"))
-	return foundation.NSDateFromID(objc.ID(rv))
-}
-func (p PLTimeReferenceDynamic) SetLastQueryTime(value foundation.NSDate) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastQueryTime:"), value)
+
+// RegisterForTimeChangedCallbackWithIdentifierUsingBlockSync is a synchronous wrapper around [PLTimeReferenceDynamic.RegisterForTimeChangedCallbackWithIdentifierUsingBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLTimeReferenceDynamic) RegisterForTimeChangedCallbackWithIdentifierUsingBlockSync(ctx context.Context, identifier objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

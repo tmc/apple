@@ -5,11 +5,15 @@ package appleneuralengine
 import (
 	"unsafe"
 
-	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
 // C struct types
+
+// ANEAuditToken
+type ANEAuditToken struct {
+	Val [8]uint32
+}
 
 // ANEBufferStruct
 type ANEBufferStruct struct {
@@ -44,7 +48,7 @@ type ANENotificationMessageStruct struct {
 	Field1 int32
 	Field2 int32
 	Field3 unsafe.Pointer
-	Field4 *objc.ID
+	Field4 [4]unsafe.Pointer
 	Field5 [4]uint32
 }
 
@@ -165,6 +169,11 @@ type FuncOp struct {
 type InMemoryModuleRef struct {
 }
 
+// Location
+type Location struct {
+	Field1 LocationAttr
+}
+
 // LocationAttr
 type LocationAttr struct {
 	Field1 AttributeStorageRef
@@ -240,6 +249,10 @@ type ModuleOp struct {
 type ModuleResourcesLoader struct {
 }
 
+// NSZone
+type NSZone struct {
+}
+
 // NamedAttribute
 type NamedAttribute struct {
 }
@@ -293,8 +306,8 @@ type VMData struct {
 	Field13 unsafe.Pointer
 	Field14 unsafe.Pointer
 	Field15 unsafe.Pointer
-	Field16 unsafe.Pointer
-	Field17 unsafe.Pointer
+	Field16 [32]unsafe.Pointer
+	Field17 [32]unsafe.Pointer
 	Field18 VirtANEModel
 	Field19 VirtANEModel
 	Field20 unsafe.Pointer

@@ -4,7 +4,6 @@ package symbolication
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -47,9 +46,9 @@ func (vc VMUVMRegionRangeInfoClass) Alloc() VMUVMRegionRangeInfo {
 //
 //   - [VMUVMRegionRangeInfo.Address]
 //   - [VMUVMRegionRangeInfo.SetAddress]
+//   - [VMUVMRegionRangeInfo.Range]
 //   - [VMUVMRegionRangeInfo.Size]
 //   - [VMUVMRegionRangeInfo.SetSize]
-//   - [VMUVMRegionRangeInfo.Range]
 //   - [VMUVMRegionRangeInfo.StackIdentifier]
 //   - [VMUVMRegionRangeInfo.SetStackIdentifier]
 //   - [VMUVMRegionRangeInfo.UserTag]
@@ -72,9 +71,9 @@ var _ IVMUVMRegionRangeInfo = VMUVMRegionRangeInfo{}
 //
 //   - [IVMUVMRegionRangeInfo.Address]
 //   - [IVMUVMRegionRangeInfo.SetAddress]
+//   - [IVMUVMRegionRangeInfo.Range]
 //   - [IVMUVMRegionRangeInfo.Size]
 //   - [IVMUVMRegionRangeInfo.SetSize]
-//   - [IVMUVMRegionRangeInfo.Range]
 //   - [IVMUVMRegionRangeInfo.StackIdentifier]
 //   - [IVMUVMRegionRangeInfo.SetStackIdentifier]
 //   - [IVMUVMRegionRangeInfo.UserTag]
@@ -86,9 +85,9 @@ type IVMUVMRegionRangeInfo interface {
 
 	Address() uint64
 	SetAddress(value uint64)
+	Range() VMURange
 	Size() uint64
 	SetSize(value uint64)
-	Range() unsafe.Pointer
 	StackIdentifier() uint64
 	SetStackIdentifier(value uint64)
 	UserTag() uint32
@@ -121,16 +120,16 @@ func (v VMUVMRegionRangeInfo) Address() uint64 {
 func (v VMUVMRegionRangeInfo) SetAddress(value uint64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAddress:"), value)
 }
+func (v VMUVMRegionRangeInfo) Range() VMURange {
+	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("range"))
+	return VMURange(rv)
+}
 func (v VMUVMRegionRangeInfo) Size() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("size"))
 	return rv
 }
 func (v VMUVMRegionRangeInfo) SetSize(value uint64) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSize:"), value)
-}
-func (v VMUVMRegionRangeInfo) Range() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("range"))
-	return rv
 }
 func (v VMUVMRegionRangeInfo) StackIdentifier() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("stackIdentifier"))

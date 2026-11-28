@@ -45,8 +45,25 @@ func (gc GTReplayConfigurationClass) Alloc() GTReplayConfiguration {
 
 // # Methods
 //
+//   - [GTReplayConfiguration.DisableHeapTextureCompression]
+//   - [GTReplayConfiguration.SetDisableHeapTextureCompression]
+//   - [GTReplayConfiguration.DisableOptimizeRestores]
+//   - [GTReplayConfiguration.SetDisableOptimizeRestores]
+//   - [GTReplayConfiguration.EnableCapture]
+//   - [GTReplayConfiguration.SetEnableCapture]
+//   - [GTReplayConfiguration.EnableDisplayOnDevice]
+//   - [GTReplayConfiguration.SetEnableDisplayOnDevice]
+//   - [GTReplayConfiguration.EnableHUD]
+//   - [GTReplayConfiguration.SetEnableHUD]
+//   - [GTReplayConfiguration.EnableLiveICBs]
+//   - [GTReplayConfiguration.SetEnableLiveICBs]
+//   - [GTReplayConfiguration.EnableReplayFromOtherPlatforms]
+//   - [GTReplayConfiguration.SetEnableReplayFromOtherPlatforms]
+//   - [GTReplayConfiguration.EnableStopOnError]
+//   - [GTReplayConfiguration.SetEnableStopOnError]
+//   - [GTReplayConfiguration.EnableValidation]
+//   - [GTReplayConfiguration.SetEnableValidation]
 //   - [GTReplayConfiguration.EncodeWithCoder]
-//   - [GTReplayConfiguration.InitWithCoder]
 //   - [GTReplayConfiguration.ForceLoadActionClear]
 //   - [GTReplayConfiguration.SetForceLoadActionClear]
 //   - [GTReplayConfiguration.ForceLoadUnusedResources]
@@ -55,24 +72,7 @@ func (gc GTReplayConfigurationClass) Alloc() GTReplayConfiguration {
 //   - [GTReplayConfiguration.SetForceResourcesResident]
 //   - [GTReplayConfiguration.ForceWaitUntilCompleted]
 //   - [GTReplayConfiguration.SetForceWaitUntilCompleted]
-//   - [GTReplayConfiguration.DisableOptimizeRestores]
-//   - [GTReplayConfiguration.SetDisableOptimizeRestores]
-//   - [GTReplayConfiguration.DisableHeapTextureCompression]
-//   - [GTReplayConfiguration.SetDisableHeapTextureCompression]
-//   - [GTReplayConfiguration.EnableStopOnError]
-//   - [GTReplayConfiguration.SetEnableStopOnError]
-//   - [GTReplayConfiguration.EnableDisplayOnDevice]
-//   - [GTReplayConfiguration.SetEnableDisplayOnDevice]
-//   - [GTReplayConfiguration.EnableReplayFromOtherPlatforms]
-//   - [GTReplayConfiguration.SetEnableReplayFromOtherPlatforms]
-//   - [GTReplayConfiguration.EnableValidation]
-//   - [GTReplayConfiguration.SetEnableValidation]
-//   - [GTReplayConfiguration.EnableCapture]
-//   - [GTReplayConfiguration.SetEnableCapture]
-//   - [GTReplayConfiguration.EnableHUD]
-//   - [GTReplayConfiguration.SetEnableHUD]
-//   - [GTReplayConfiguration.EnableLiveICBs]
-//   - [GTReplayConfiguration.SetEnableLiveICBs]
+//   - [GTReplayConfiguration.InitWithCoder]
 type GTReplayConfiguration struct {
 	objectivec.Object
 }
@@ -89,8 +89,25 @@ var _ IGTReplayConfiguration = GTReplayConfiguration{}
 //
 // # Methods
 //
+//   - [IGTReplayConfiguration.DisableHeapTextureCompression]
+//   - [IGTReplayConfiguration.SetDisableHeapTextureCompression]
+//   - [IGTReplayConfiguration.DisableOptimizeRestores]
+//   - [IGTReplayConfiguration.SetDisableOptimizeRestores]
+//   - [IGTReplayConfiguration.EnableCapture]
+//   - [IGTReplayConfiguration.SetEnableCapture]
+//   - [IGTReplayConfiguration.EnableDisplayOnDevice]
+//   - [IGTReplayConfiguration.SetEnableDisplayOnDevice]
+//   - [IGTReplayConfiguration.EnableHUD]
+//   - [IGTReplayConfiguration.SetEnableHUD]
+//   - [IGTReplayConfiguration.EnableLiveICBs]
+//   - [IGTReplayConfiguration.SetEnableLiveICBs]
+//   - [IGTReplayConfiguration.EnableReplayFromOtherPlatforms]
+//   - [IGTReplayConfiguration.SetEnableReplayFromOtherPlatforms]
+//   - [IGTReplayConfiguration.EnableStopOnError]
+//   - [IGTReplayConfiguration.SetEnableStopOnError]
+//   - [IGTReplayConfiguration.EnableValidation]
+//   - [IGTReplayConfiguration.SetEnableValidation]
 //   - [IGTReplayConfiguration.EncodeWithCoder]
-//   - [IGTReplayConfiguration.InitWithCoder]
 //   - [IGTReplayConfiguration.ForceLoadActionClear]
 //   - [IGTReplayConfiguration.SetForceLoadActionClear]
 //   - [IGTReplayConfiguration.ForceLoadUnusedResources]
@@ -99,31 +116,31 @@ var _ IGTReplayConfiguration = GTReplayConfiguration{}
 //   - [IGTReplayConfiguration.SetForceResourcesResident]
 //   - [IGTReplayConfiguration.ForceWaitUntilCompleted]
 //   - [IGTReplayConfiguration.SetForceWaitUntilCompleted]
-//   - [IGTReplayConfiguration.DisableOptimizeRestores]
-//   - [IGTReplayConfiguration.SetDisableOptimizeRestores]
-//   - [IGTReplayConfiguration.DisableHeapTextureCompression]
-//   - [IGTReplayConfiguration.SetDisableHeapTextureCompression]
-//   - [IGTReplayConfiguration.EnableStopOnError]
-//   - [IGTReplayConfiguration.SetEnableStopOnError]
-//   - [IGTReplayConfiguration.EnableDisplayOnDevice]
-//   - [IGTReplayConfiguration.SetEnableDisplayOnDevice]
-//   - [IGTReplayConfiguration.EnableReplayFromOtherPlatforms]
-//   - [IGTReplayConfiguration.SetEnableReplayFromOtherPlatforms]
-//   - [IGTReplayConfiguration.EnableValidation]
-//   - [IGTReplayConfiguration.SetEnableValidation]
-//   - [IGTReplayConfiguration.EnableCapture]
-//   - [IGTReplayConfiguration.SetEnableCapture]
-//   - [IGTReplayConfiguration.EnableHUD]
-//   - [IGTReplayConfiguration.SetEnableHUD]
-//   - [IGTReplayConfiguration.EnableLiveICBs]
-//   - [IGTReplayConfiguration.SetEnableLiveICBs]
+//   - [IGTReplayConfiguration.InitWithCoder]
 type IGTReplayConfiguration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	DisableHeapTextureCompression() bool
+	SetDisableHeapTextureCompression(value bool)
+	DisableOptimizeRestores() bool
+	SetDisableOptimizeRestores(value bool)
+	EnableCapture() bool
+	SetEnableCapture(value bool)
+	EnableDisplayOnDevice() bool
+	SetEnableDisplayOnDevice(value bool)
+	EnableHUD() bool
+	SetEnableHUD(value bool)
+	EnableLiveICBs() bool
+	SetEnableLiveICBs(value bool)
+	EnableReplayFromOtherPlatforms() bool
+	SetEnableReplayFromOtherPlatforms(value bool)
+	EnableStopOnError() bool
+	SetEnableStopOnError(value bool)
+	EnableValidation() bool
+	SetEnableValidation(value bool)
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTReplayConfiguration
 	ForceLoadActionClear() bool
 	SetForceLoadActionClear(value bool)
 	ForceLoadUnusedResources() bool
@@ -132,24 +149,7 @@ type IGTReplayConfiguration interface {
 	SetForceResourcesResident(value bool)
 	ForceWaitUntilCompleted() bool
 	SetForceWaitUntilCompleted(value bool)
-	DisableOptimizeRestores() bool
-	SetDisableOptimizeRestores(value bool)
-	DisableHeapTextureCompression() bool
-	SetDisableHeapTextureCompression(value bool)
-	EnableStopOnError() bool
-	SetEnableStopOnError(value bool)
-	EnableDisplayOnDevice() bool
-	SetEnableDisplayOnDevice(value bool)
-	EnableReplayFromOtherPlatforms() bool
-	SetEnableReplayFromOtherPlatforms(value bool)
-	EnableValidation() bool
-	SetEnableValidation(value bool)
-	EnableCapture() bool
-	SetEnableCapture(value bool)
-	EnableHUD() bool
-	SetEnableHUD(value bool)
-	EnableLiveICBs() bool
-	SetEnableLiveICBs(value bool)
+	InitWithCoder(coder foundation.INSCoder) GTReplayConfiguration
 }
 
 // Init initializes the instance.
@@ -190,6 +190,69 @@ func (_GTReplayConfigurationClass GTReplayConfigurationClass) SupportsSecureCodi
 	return rv
 }
 
+func (g GTReplayConfiguration) DisableHeapTextureCompression() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableHeapTextureCompression"))
+	return rv
+}
+func (g GTReplayConfiguration) SetDisableHeapTextureCompression(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableHeapTextureCompression:"), value)
+}
+func (g GTReplayConfiguration) DisableOptimizeRestores() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableOptimizeRestores"))
+	return rv
+}
+func (g GTReplayConfiguration) SetDisableOptimizeRestores(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableOptimizeRestores:"), value)
+}
+func (g GTReplayConfiguration) EnableCapture() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableCapture"))
+	return rv
+}
+func (g GTReplayConfiguration) SetEnableCapture(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableCapture:"), value)
+}
+func (g GTReplayConfiguration) EnableDisplayOnDevice() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableDisplayOnDevice"))
+	return rv
+}
+func (g GTReplayConfiguration) SetEnableDisplayOnDevice(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableDisplayOnDevice:"), value)
+}
+func (g GTReplayConfiguration) EnableHUD() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableHUD"))
+	return rv
+}
+func (g GTReplayConfiguration) SetEnableHUD(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableHUD:"), value)
+}
+func (g GTReplayConfiguration) EnableLiveICBs() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableLiveICBs"))
+	return rv
+}
+func (g GTReplayConfiguration) SetEnableLiveICBs(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableLiveICBs:"), value)
+}
+func (g GTReplayConfiguration) EnableReplayFromOtherPlatforms() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableReplayFromOtherPlatforms"))
+	return rv
+}
+func (g GTReplayConfiguration) SetEnableReplayFromOtherPlatforms(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableReplayFromOtherPlatforms:"), value)
+}
+func (g GTReplayConfiguration) EnableStopOnError() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableStopOnError"))
+	return rv
+}
+func (g GTReplayConfiguration) SetEnableStopOnError(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableStopOnError:"), value)
+}
+func (g GTReplayConfiguration) EnableValidation() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableValidation"))
+	return rv
+}
+func (g GTReplayConfiguration) SetEnableValidation(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableValidation:"), value)
+}
 func (g GTReplayConfiguration) ForceLoadActionClear() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("forceLoadActionClear"))
 	return rv
@@ -217,67 +280,4 @@ func (g GTReplayConfiguration) ForceWaitUntilCompleted() bool {
 }
 func (g GTReplayConfiguration) SetForceWaitUntilCompleted(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setForceWaitUntilCompleted:"), value)
-}
-func (g GTReplayConfiguration) DisableOptimizeRestores() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableOptimizeRestores"))
-	return rv
-}
-func (g GTReplayConfiguration) SetDisableOptimizeRestores(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableOptimizeRestores:"), value)
-}
-func (g GTReplayConfiguration) DisableHeapTextureCompression() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("disableHeapTextureCompression"))
-	return rv
-}
-func (g GTReplayConfiguration) SetDisableHeapTextureCompression(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDisableHeapTextureCompression:"), value)
-}
-func (g GTReplayConfiguration) EnableStopOnError() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableStopOnError"))
-	return rv
-}
-func (g GTReplayConfiguration) SetEnableStopOnError(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableStopOnError:"), value)
-}
-func (g GTReplayConfiguration) EnableDisplayOnDevice() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableDisplayOnDevice"))
-	return rv
-}
-func (g GTReplayConfiguration) SetEnableDisplayOnDevice(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableDisplayOnDevice:"), value)
-}
-func (g GTReplayConfiguration) EnableReplayFromOtherPlatforms() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableReplayFromOtherPlatforms"))
-	return rv
-}
-func (g GTReplayConfiguration) SetEnableReplayFromOtherPlatforms(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableReplayFromOtherPlatforms:"), value)
-}
-func (g GTReplayConfiguration) EnableValidation() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableValidation"))
-	return rv
-}
-func (g GTReplayConfiguration) SetEnableValidation(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableValidation:"), value)
-}
-func (g GTReplayConfiguration) EnableCapture() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableCapture"))
-	return rv
-}
-func (g GTReplayConfiguration) SetEnableCapture(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableCapture:"), value)
-}
-func (g GTReplayConfiguration) EnableHUD() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableHUD"))
-	return rv
-}
-func (g GTReplayConfiguration) SetEnableHUD(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableHUD:"), value)
-}
-func (g GTReplayConfiguration) EnableLiveICBs() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enableLiveICBs"))
-	return rv
-}
-func (g GTReplayConfiguration) SetEnableLiveICBs(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnableLiveICBs:"), value)
 }

@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayFetchPipelineBinariesClass) Alloc() GTReplayFetchPipelineBinari
 
 // # Methods
 //
-//   - [GTReplayFetchPipelineBinaries.DispatchUID]
-//   - [GTReplayFetchPipelineBinaries.SetDispatchUID]
 //   - [GTReplayFetchPipelineBinaries.StreamRef]
 //   - [GTReplayFetchPipelineBinaries.SetStreamRef]
 type GTReplayFetchPipelineBinaries struct {
@@ -65,8 +62,6 @@ var _ IGTReplayFetchPipelineBinaries = GTReplayFetchPipelineBinaries{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchPipelineBinaries.DispatchUID]
-//   - [IGTReplayFetchPipelineBinaries.SetDispatchUID]
 //   - [IGTReplayFetchPipelineBinaries.StreamRef]
 //   - [IGTReplayFetchPipelineBinaries.SetStreamRef]
 type IGTReplayFetchPipelineBinaries interface {
@@ -74,8 +69,6 @@ type IGTReplayFetchPipelineBinaries interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
 }
@@ -111,13 +104,6 @@ func NewGTReplayFetchPipelineBinariesWithCoder(coder objectivec.IObject) GTRepla
 	return GTReplayFetchPipelineBinariesFromID(rv)
 }
 
-func (g GTReplayFetchPipelineBinaries) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayFetchPipelineBinaries) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayFetchPipelineBinaries) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
 	return rv

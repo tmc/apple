@@ -44,9 +44,9 @@ func (vc VMUFieldValueClass) Alloc() VMUFieldValue {
 
 // # Methods
 //
-//   - [VMUFieldValue.InitWithFieldValue]
 //   - [VMUFieldValue.Field]
 //   - [VMUFieldValue.Value]
+//   - [VMUFieldValue.InitWithFieldValue]
 type VMUFieldValue struct {
 	objectivec.Object
 }
@@ -63,17 +63,17 @@ var _ IVMUFieldValue = VMUFieldValue{}
 //
 // # Methods
 //
-//   - [IVMUFieldValue.InitWithFieldValue]
 //   - [IVMUFieldValue.Field]
 //   - [IVMUFieldValue.Value]
+//   - [IVMUFieldValue.InitWithFieldValue]
 type IVMUFieldValue interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithFieldValue(field objectivec.IObject, value uint64) VMUFieldValue
 	Field() IVMUFieldInfo
 	Value() uint64
+	InitWithFieldValue(field objectivec.IObject, value uint64) VMUFieldValue
 }
 
 // Init initializes the instance.

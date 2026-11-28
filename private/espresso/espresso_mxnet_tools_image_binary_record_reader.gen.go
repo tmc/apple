@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [EspressoMxnetToolsImageBinaryRecordReader] class.
@@ -109,17 +108,17 @@ type IEspressoMxnetToolsImageBinaryRecordReader interface {
 	CurrentOffset() uint64
 	SetCurrentOffset(value uint64)
 	ImageData() objectivec.IObject
-	ImageHeader() appleneuralengine.MxnetToolsImageHeaderT
-	SetImageHeader(value appleneuralengine.MxnetToolsImageHeaderT)
-	ImageID() appleneuralengine.MxnetToolsImageIDT
+	ImageHeader() MxnetToolsImageHeaderT
+	SetImageHeader(value MxnetToolsImageHeaderT)
+	ImageID() MxnetToolsImageIDT
 	Labels() objectivec.IObject
 	LabelsPrivate() foundation.INSArray
 	SetLabelsPrivate(value foundation.INSArray)
 	NextRecordAndError() (bool, error)
 	RecFileHandle() foundation.FileHandle
 	SetRecFileHandle(value foundation.FileHandle)
-	RecordHeader() appleneuralengine.MxnetToolsRecordHeaderT
-	SetRecordHeader(value appleneuralengine.MxnetToolsRecordHeaderT)
+	RecordHeader() MxnetToolsRecordHeaderT
+	SetRecordHeader(value MxnetToolsRecordHeaderT)
 	SeekRecordWithIDError(id *MxnetToolsImageIDT) (bool, error)
 	InitWithRecFileError(file objectivec.IObject) (EspressoMxnetToolsImageBinaryRecordReader, error)
 }
@@ -161,9 +160,9 @@ func (e EspressoMxnetToolsImageBinaryRecordReader) ImageData() objectivec.IObjec
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("imageData"))
 	return objectivec.Object{ID: rv}
 }
-func (e EspressoMxnetToolsImageBinaryRecordReader) ImageID() appleneuralengine.MxnetToolsImageIDT {
-	rv := objc.SendIfResponds[appleneuralengine.MxnetToolsImageIDT](e.ID, objc.Sel("imageID"))
-	return appleneuralengine.MxnetToolsImageIDT(rv)
+func (e EspressoMxnetToolsImageBinaryRecordReader) ImageID() MxnetToolsImageIDT {
+	rv := objc.SendIfResponds[MxnetToolsImageIDT](e.ID, objc.Sel("imageID"))
+	return MxnetToolsImageIDT(rv)
 }
 func (e EspressoMxnetToolsImageBinaryRecordReader) Labels() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("labels"))
@@ -213,11 +212,11 @@ func (e EspressoMxnetToolsImageBinaryRecordReader) CurrentOffset() uint64 {
 func (e EspressoMxnetToolsImageBinaryRecordReader) SetCurrentOffset(value uint64) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setCurrentOffset:"), value)
 }
-func (e EspressoMxnetToolsImageBinaryRecordReader) ImageHeader() appleneuralengine.MxnetToolsImageHeaderT {
-	rv := objc.SendIfResponds[appleneuralengine.MxnetToolsImageHeaderT](e.ID, objc.Sel("imageHeader"))
-	return appleneuralengine.MxnetToolsImageHeaderT(rv)
+func (e EspressoMxnetToolsImageBinaryRecordReader) ImageHeader() MxnetToolsImageHeaderT {
+	rv := objc.SendIfResponds[MxnetToolsImageHeaderT](e.ID, objc.Sel("imageHeader"))
+	return MxnetToolsImageHeaderT(rv)
 }
-func (e EspressoMxnetToolsImageBinaryRecordReader) SetImageHeader(value appleneuralengine.MxnetToolsImageHeaderT) {
+func (e EspressoMxnetToolsImageBinaryRecordReader) SetImageHeader(value MxnetToolsImageHeaderT) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setImageHeader:"), value)
 }
 func (e EspressoMxnetToolsImageBinaryRecordReader) LabelsPrivate() foundation.INSArray {
@@ -228,16 +227,16 @@ func (e EspressoMxnetToolsImageBinaryRecordReader) SetLabelsPrivate(value founda
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setLabelsPrivate:"), value)
 }
 func (e EspressoMxnetToolsImageBinaryRecordReader) RecFileHandle() foundation.FileHandle {
-	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("recFileHandle"))
-	return foundation.FileHandleFromID(objc.ID(rv))
+	rv := objc.SendIfResponds[foundation.NSFileHandle](e.ID, objc.Sel("recFileHandle"))
+	return foundation.FileHandle(rv)
 }
 func (e EspressoMxnetToolsImageBinaryRecordReader) SetRecFileHandle(value foundation.FileHandle) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setRecFileHandle:"), value)
 }
-func (e EspressoMxnetToolsImageBinaryRecordReader) RecordHeader() appleneuralengine.MxnetToolsRecordHeaderT {
-	rv := objc.SendIfResponds[appleneuralengine.MxnetToolsRecordHeaderT](e.ID, objc.Sel("recordHeader"))
-	return appleneuralengine.MxnetToolsRecordHeaderT(rv)
+func (e EspressoMxnetToolsImageBinaryRecordReader) RecordHeader() MxnetToolsRecordHeaderT {
+	rv := objc.SendIfResponds[MxnetToolsRecordHeaderT](e.ID, objc.Sel("recordHeader"))
+	return MxnetToolsRecordHeaderT(rv)
 }
-func (e EspressoMxnetToolsImageBinaryRecordReader) SetRecordHeader(value appleneuralengine.MxnetToolsRecordHeaderT) {
+func (e EspressoMxnetToolsImageBinaryRecordReader) SetRecordHeader(value MxnetToolsRecordHeaderT) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setRecordHeader:"), value)
 }

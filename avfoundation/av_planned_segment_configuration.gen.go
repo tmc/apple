@@ -156,6 +156,46 @@ func NewPlannedSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPla
 	return NewAVPlannedSegmentConfigurationWithDuration(duration)
 }
 
+// NewAVPlannedSegmentConfigurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlannedSegmentConfigurationChecked() (AVPlannedSegmentConfiguration, error) {
+	if getAVPlannedSegmentConfigurationClass().class == 0 {
+		return AVPlannedSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlannedSegmentConfigurationClass().class), objc.Sel("new")) {
+		return AVPlannedSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVPlannedSegmentConfigurationClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVPlannedSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	return AVPlannedSegmentConfigurationFromID(rv), nil
+}
+
+// NewAVPlannedSegmentConfigurationWithDurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlannedSegmentConfigurationWithDurationChecked(duration coremedia.CMTime) (AVPlannedSegmentConfiguration, error) {
+	if getAVPlannedSegmentConfigurationClass().class == 0 {
+		return AVPlannedSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithDuration:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlannedSegmentConfigurationClass().class), objc.Sel("alloc")) {
+		return AVPlannedSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVPlannedSegmentConfigurationClass().Alloc()
+	if instance.ID == 0 {
+		return AVPlannedSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDuration:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVPlannedSegmentConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithDuration:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDuration:"), duration)
+	if rv == 0 {
+		return AVPlannedSegmentConfiguration{}, objc.ErrInitFailed
+	}
+	return AVPlannedSegmentConfigurationFromID(rv), nil
+}
+
 // Creates an instance of AVPlannedSegmentConfiguration specifying the
 // duration of the planned segment.
 //
@@ -179,10 +219,29 @@ func (p AVPlannedSegmentConfiguration) InitWithDuration(duration coremedia.CMTim
 	return rv
 }
 
+// InitWithDurationChecked calls InitWithDuration if the receiver responds to initWithDuration:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedSegmentConfiguration) InitWithDurationChecked(duration coremedia.CMTime) (AVPlannedSegmentConfiguration, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("initWithDuration:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithDuration:"}
+		return AVPlannedSegmentConfiguration{}, err
+	}
+	return p.InitWithDuration(duration), nil
+}
+
 // The duration of this planned segment.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlannedSegmentConfiguration/duration
 func (p AVPlannedSegmentConfiguration) Duration() coremedia.CMTime {
 	rv := objc.Send[coremedia.CMTime](p.ID, objc.Sel("duration"))
 	return coremedia.CMTime(rv)
+}
+
+// DurationChecked calls Duration if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedSegmentConfiguration) DurationChecked() (coremedia.CMTime, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("duration")) {
+		return coremedia.CMTime{}, &objc.UnrecognizedSelectorError{Selector: "duration"}
+	}
+	return p.Duration(), nil
 }

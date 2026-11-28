@@ -45,24 +45,24 @@ func (gc GTCaptureProgressStatisticsClass) Alloc() GTCaptureProgressStatistics {
 
 // # Methods
 //
-//   - [GTCaptureProgressStatistics.EncodeWithCoder]
-//   - [GTCaptureProgressStatistics.InitWithCoder]
-//   - [GTCaptureProgressStatistics.FrameCount]
-//   - [GTCaptureProgressStatistics.SetFrameCount]
-//   - [GTCaptureProgressStatistics.FrameOther]
-//   - [GTCaptureProgressStatistics.SetFrameOther]
+//   - [GTCaptureProgressStatistics.GPUDataDownloaded]
+//   - [GTCaptureProgressStatistics.SetGPUDataDownloaded]
+//   - [GTCaptureProgressStatistics.GPUDataSize]
+//   - [GTCaptureProgressStatistics.SetGPUDataSize]
 //   - [GTCaptureProgressStatistics.CommitCount]
 //   - [GTCaptureProgressStatistics.SetCommitCount]
 //   - [GTCaptureProgressStatistics.CommitOther]
 //   - [GTCaptureProgressStatistics.SetCommitOther]
+//   - [GTCaptureProgressStatistics.EncodeWithCoder]
+//   - [GTCaptureProgressStatistics.FrameCount]
+//   - [GTCaptureProgressStatistics.SetFrameCount]
+//   - [GTCaptureProgressStatistics.FrameOther]
+//   - [GTCaptureProgressStatistics.SetFrameOther]
 //   - [GTCaptureProgressStatistics.ResourceCount]
 //   - [GTCaptureProgressStatistics.SetResourceCount]
 //   - [GTCaptureProgressStatistics.ResourceDownloaded]
 //   - [GTCaptureProgressStatistics.SetResourceDownloaded]
-//   - [GTCaptureProgressStatistics.GPUDataSize]
-//   - [GTCaptureProgressStatistics.SetGPUDataSize]
-//   - [GTCaptureProgressStatistics.GPUDataDownloaded]
-//   - [GTCaptureProgressStatistics.SetGPUDataDownloaded]
+//   - [GTCaptureProgressStatistics.InitWithCoder]
 type GTCaptureProgressStatistics struct {
 	objectivec.Object
 }
@@ -79,47 +79,47 @@ var _ IGTCaptureProgressStatistics = GTCaptureProgressStatistics{}
 //
 // # Methods
 //
-//   - [IGTCaptureProgressStatistics.EncodeWithCoder]
-//   - [IGTCaptureProgressStatistics.InitWithCoder]
-//   - [IGTCaptureProgressStatistics.FrameCount]
-//   - [IGTCaptureProgressStatistics.SetFrameCount]
-//   - [IGTCaptureProgressStatistics.FrameOther]
-//   - [IGTCaptureProgressStatistics.SetFrameOther]
+//   - [IGTCaptureProgressStatistics.GPUDataDownloaded]
+//   - [IGTCaptureProgressStatistics.SetGPUDataDownloaded]
+//   - [IGTCaptureProgressStatistics.GPUDataSize]
+//   - [IGTCaptureProgressStatistics.SetGPUDataSize]
 //   - [IGTCaptureProgressStatistics.CommitCount]
 //   - [IGTCaptureProgressStatistics.SetCommitCount]
 //   - [IGTCaptureProgressStatistics.CommitOther]
 //   - [IGTCaptureProgressStatistics.SetCommitOther]
+//   - [IGTCaptureProgressStatistics.EncodeWithCoder]
+//   - [IGTCaptureProgressStatistics.FrameCount]
+//   - [IGTCaptureProgressStatistics.SetFrameCount]
+//   - [IGTCaptureProgressStatistics.FrameOther]
+//   - [IGTCaptureProgressStatistics.SetFrameOther]
 //   - [IGTCaptureProgressStatistics.ResourceCount]
 //   - [IGTCaptureProgressStatistics.SetResourceCount]
 //   - [IGTCaptureProgressStatistics.ResourceDownloaded]
 //   - [IGTCaptureProgressStatistics.SetResourceDownloaded]
-//   - [IGTCaptureProgressStatistics.GPUDataSize]
-//   - [IGTCaptureProgressStatistics.SetGPUDataSize]
-//   - [IGTCaptureProgressStatistics.GPUDataDownloaded]
-//   - [IGTCaptureProgressStatistics.SetGPUDataDownloaded]
+//   - [IGTCaptureProgressStatistics.InitWithCoder]
 type IGTCaptureProgressStatistics interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureProgressStatistics
-	FrameCount() uint64
-	SetFrameCount(value uint64)
-	FrameOther() uint64
-	SetFrameOther(value uint64)
+	GPUDataDownloaded() uint64
+	SetGPUDataDownloaded(value uint64)
+	GPUDataSize() uint64
+	SetGPUDataSize(value uint64)
 	CommitCount() uint64
 	SetCommitCount(value uint64)
 	CommitOther() uint64
 	SetCommitOther(value uint64)
+	EncodeWithCoder(coder foundation.INSCoder)
+	FrameCount() uint64
+	SetFrameCount(value uint64)
+	FrameOther() uint64
+	SetFrameOther(value uint64)
 	ResourceCount() uint64
 	SetResourceCount(value uint64)
 	ResourceDownloaded() uint64
 	SetResourceDownloaded(value uint64)
-	GPUDataSize() uint64
-	SetGPUDataSize(value uint64)
-	GPUDataDownloaded() uint64
-	SetGPUDataDownloaded(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureProgressStatistics
 }
 
 // Init initializes the instance.
@@ -160,19 +160,19 @@ func (_GTCaptureProgressStatisticsClass GTCaptureProgressStatisticsClass) Suppor
 	return rv
 }
 
-func (g GTCaptureProgressStatistics) FrameCount() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("frameCount"))
+func (g GTCaptureProgressStatistics) GPUDataDownloaded() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("GPUDataDownloaded"))
 	return rv
 }
-func (g GTCaptureProgressStatistics) SetFrameCount(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFrameCount:"), value)
+func (g GTCaptureProgressStatistics) SetGPUDataDownloaded(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGPUDataDownloaded:"), value)
 }
-func (g GTCaptureProgressStatistics) FrameOther() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("frameOther"))
+func (g GTCaptureProgressStatistics) GPUDataSize() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("GPUDataSize"))
 	return rv
 }
-func (g GTCaptureProgressStatistics) SetFrameOther(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFrameOther:"), value)
+func (g GTCaptureProgressStatistics) SetGPUDataSize(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGPUDataSize:"), value)
 }
 func (g GTCaptureProgressStatistics) CommitCount() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("commitCount"))
@@ -188,6 +188,20 @@ func (g GTCaptureProgressStatistics) CommitOther() uint64 {
 func (g GTCaptureProgressStatistics) SetCommitOther(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCommitOther:"), value)
 }
+func (g GTCaptureProgressStatistics) FrameCount() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("frameCount"))
+	return rv
+}
+func (g GTCaptureProgressStatistics) SetFrameCount(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFrameCount:"), value)
+}
+func (g GTCaptureProgressStatistics) FrameOther() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("frameOther"))
+	return rv
+}
+func (g GTCaptureProgressStatistics) SetFrameOther(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFrameOther:"), value)
+}
 func (g GTCaptureProgressStatistics) ResourceCount() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("resourceCount"))
 	return rv
@@ -201,18 +215,4 @@ func (g GTCaptureProgressStatistics) ResourceDownloaded() uint64 {
 }
 func (g GTCaptureProgressStatistics) SetResourceDownloaded(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResourceDownloaded:"), value)
-}
-func (g GTCaptureProgressStatistics) GPUDataSize() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("GPUDataSize"))
-	return rv
-}
-func (g GTCaptureProgressStatistics) SetGPUDataSize(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGPUDataSize:"), value)
-}
-func (g GTCaptureProgressStatistics) GPUDataDownloaded() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("GPUDataDownloaded"))
-	return rv
-}
-func (g GTCaptureProgressStatistics) SetGPUDataDownloaded(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGPUDataDownloaded:"), value)
 }

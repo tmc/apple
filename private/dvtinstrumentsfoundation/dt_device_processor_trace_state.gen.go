@@ -127,16 +127,16 @@ func (d DTDeviceProcessorTraceState) DictionaryRepresentation() objectivec.IObje
 }
 
 func (d DTDeviceProcessorTraceState) AllocatedBufferSize() foundation.NSNumber {
-	rv := objc.SendIfResponds[foundation.NSNumber](d.ID, objc.Sel("allocatedBufferSize"))
-	return foundation.NSNumber(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allocatedBufferSize"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (d DTDeviceProcessorTraceState) HardwareConfigured() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hardwareConfigured"))
 	return rv
 }
 func (d DTDeviceProcessorTraceState) RequestedBufferSize() foundation.NSNumber {
-	rv := objc.SendIfResponds[foundation.NSNumber](d.ID, objc.Sel("requestedBufferSize"))
-	return foundation.NSNumber(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestedBufferSize"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (d DTDeviceProcessorTraceState) SupportsDevTrace() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("supportsDevTrace"))

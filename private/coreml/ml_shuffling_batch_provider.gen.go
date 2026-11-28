@@ -116,7 +116,7 @@ func (m MLShufflingBatchProvider) FeaturesAtIndex(index int64) objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 func (m MLShufflingBatchProvider) Shuffle() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("shuffle"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("shuffle"))
 }
 func (m MLShufflingBatchProvider) InitWithBatchProviderSeed(provider objectivec.IObject, seed objectivec.IObject) MLShufflingBatchProvider {
 	rv := objc.SendIfResponds[MLShufflingBatchProvider](m.ID, objc.Sel("initWithBatchProvider:seed:"), provider, seed)

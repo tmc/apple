@@ -218,7 +218,7 @@ func (e AVAssetWriterStatus) String() string {
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVAudioMixInputParametersTrackID
-type AVAudioMixInputParametersTrackID int
+type AVAudioMixInputParametersTrackID int32
 
 const (
 	// AVAudioMixInputParametersTrackMixID: Indicates that the specified input parameters should be applied to the mix of all audio tracks rather than to a single specific audio track.
@@ -657,7 +657,7 @@ type AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy int
 
 const (
 	// AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame: Insert a black frame as replacement.
-	AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy = 0
+	AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy = 1
 	// AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame: Repeat the previous frame as replacement.
 	AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy = 0
 )
@@ -666,6 +666,8 @@ func (e AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy) String() str
 	switch e {
 	case AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame:
 		return "AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyBlackFrame"
+	case AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame:
+		return "AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicyRepeatPreviousFrame"
 	default:
 		return fmt.Sprintf("AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy(%d)", e)
 	}
@@ -1871,7 +1873,7 @@ type AVMetricPlaybackMode int
 
 const (
 	// AVMetricPlaybackModeAirPlayVideo: Indicates that playback is via AirPlay Video.
-	AVMetricPlaybackModeAirPlayVideo AVMetricPlaybackMode = 0
+	AVMetricPlaybackModeAirPlayVideo AVMetricPlaybackMode = 1
 	// AVMetricPlaybackModeLocal: Indicates that playback is local.
 	AVMetricPlaybackModeLocal AVMetricPlaybackMode = 0
 )
@@ -1880,6 +1882,8 @@ func (e AVMetricPlaybackMode) String() string {
 	switch e {
 	case AVMetricPlaybackModeAirPlayVideo:
 		return "AVMetricPlaybackModeAirPlayVideo"
+	case AVMetricPlaybackModeLocal:
+		return "AVMetricPlaybackModeLocal"
 	default:
 		return fmt.Sprintf("AVMetricPlaybackMode(%d)", e)
 	}

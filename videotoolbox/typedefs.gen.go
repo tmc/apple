@@ -8,7 +8,6 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/corevideo"
-	"github.com/tmc/apple/kernel"
 )
 
 // VTCompressionOutputCallback is a callback for the system to invoke when it’s finished compressing a frame.
@@ -94,7 +93,7 @@ type VTPixelRotationSessionRef uintptr
 // VTPixelTransferSessionRef is a reference to a VideoToolbox pixel transfer session.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelTransferSession
-type VTPixelTransferSessionRef = kernel.Pointer
+type VTPixelTransferSessionRef uintptr
 
 // VTRAWProcessingOutputHandler is a block the system calls when frame processing is complete.
 //

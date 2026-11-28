@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -78,24 +79,27 @@ func NewGTMTLCaptureScopeInfo() GTMTLCaptureScopeInfo {
 	return rv
 }
 
-func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) AllCaptureScopes() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("allCaptureScopes"))
-	return objectivec.Object{ID: rv}
-}
 func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) AddScope(scope objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("addScope:"), scope)
 }
-func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) RemoveScope(scope objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("removeScope:"), scope)
-}
-func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) UpdateAll() {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("updateAll"))
-}
-func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) GetInfoWithStreamRef(ref uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("getInfoWithStreamRef:"), ref)
+func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) AllCaptureScopes() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("allCaptureScopes"))
 	return objectivec.Object{ID: rv}
 }
 func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) GetInfoWithAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("getInfoWithAddress:"), address)
 	return objectivec.Object{ID: rv}
+}
+func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) GetInfoWithStreamRef(ref uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("getInfoWithStreamRef:"), ref)
+	return objectivec.Object{ID: rv}
+}
+func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) RemoveScope(scope objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("removeScope:"), scope)
+}
+func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) SendAll(all *OSUnfairLockS) {
+	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("sendAll:"), unsafe.Pointer(all))
+}
+func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) UpdateAll() {
+	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("updateAll"))
 }

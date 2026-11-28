@@ -51,29 +51,16 @@ func UniqueFlexibleDurationInfoFromID(id objc.ID) UniqueFlexibleDurationInfo {
 	return UniqueFlexibleDurationInfo{objectivec.Object{ID: id}}
 }
 
-// NOTE: UniqueFlexibleDurationInfo struct embeds objectivec.Object (parent type unavailable) but
-// IUniqueFlexibleDurationInfo embeds the parent interface; skip compile-time assertion.
+// Ensure UniqueFlexibleDurationInfo implements IUniqueFlexibleDurationInfo.
+var _ IUniqueFlexibleDurationInfo = UniqueFlexibleDurationInfo{}
 
 // An interface definition for the [UniqueFlexibleDurationInfo] class.
 type IUniqueFlexibleDurationInfo interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (u UniqueFlexibleDurationInfo) Init() UniqueFlexibleDurationInfo {
-	rv := objc.SendIfResponds[UniqueFlexibleDurationInfo](u.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (u UniqueFlexibleDurationInfo) Autorelease() UniqueFlexibleDurationInfo {
 	rv := objc.SendIfResponds[UniqueFlexibleDurationInfo](u.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewUniqueFlexibleDurationInfo creates a new UniqueFlexibleDurationInfo instance.
-func NewUniqueFlexibleDurationInfo() UniqueFlexibleDurationInfo {
-	class := getUniqueFlexibleDurationInfoClass()
-	rv := objc.SendIfResponds[UniqueFlexibleDurationInfo](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

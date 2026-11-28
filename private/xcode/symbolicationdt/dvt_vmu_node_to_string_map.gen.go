@@ -3,8 +3,8 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +46,14 @@ func (dc DvtVMUNodeToStringMapClass) Alloc() DvtVMUNodeToStringMap {
 
 // # Methods
 //
-//   - [DvtVMUNodeToStringMap.EncodeWithCoder]
-//   - [DvtVMUNodeToStringMap.Count]
-//   - [DvtVMUNodeToStringMap.UniquedStringCount]
 //   - [DvtVMUNodeToStringMap._indexForString]
+//   - [DvtVMUNodeToStringMap.Count]
+//   - [DvtVMUNodeToStringMap.EncodeWithCoder]
+//   - [DvtVMUNodeToStringMap.EnumerateHexAddressesInStrings]
+//   - [DvtVMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
 //   - [DvtVMUNodeToStringMap.SetStringForNode]
 //   - [DvtVMUNodeToStringMap.StringForNode]
-//   - [DvtVMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
-//   - [DvtVMUNodeToStringMap.EnumerateHexAddressesInStrings]
+//   - [DvtVMUNodeToStringMap.UniquedStringCount]
 //   - [DvtVMUNodeToStringMap.InitWithCoder]
 type DvtVMUNodeToStringMap struct {
 	objectivec.Object
@@ -76,28 +76,28 @@ var _ IDvtVMUNodeToStringMap = DvtVMUNodeToStringMap{}
 //
 // # Methods
 //
-//   - [IDvtVMUNodeToStringMap.EncodeWithCoder]
-//   - [IDvtVMUNodeToStringMap.Count]
-//   - [IDvtVMUNodeToStringMap.UniquedStringCount]
 //   - [IDvtVMUNodeToStringMap._indexForString]
+//   - [IDvtVMUNodeToStringMap.Count]
+//   - [IDvtVMUNodeToStringMap.EncodeWithCoder]
+//   - [IDvtVMUNodeToStringMap.EnumerateHexAddressesInStrings]
+//   - [IDvtVMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
 //   - [IDvtVMUNodeToStringMap.SetStringForNode]
 //   - [IDvtVMUNodeToStringMap.StringForNode]
-//   - [IDvtVMUNodeToStringMap.ResymbolicateObjectDescriptionStringsWithGraph]
-//   - [IDvtVMUNodeToStringMap.EnumerateHexAddressesInStrings]
+//   - [IDvtVMUNodeToStringMap.UniquedStringCount]
 //   - [IDvtVMUNodeToStringMap.InitWithCoder]
 type IDvtVMUNodeToStringMap interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	Count() uint32
-	UniquedStringCount() uint32
 	_indexForString(string_ objectivec.IObject) uint32
+	Count() uint32
+	EncodeWithCoder(coder foundation.INSCoder)
+	EnumerateHexAddressesInStrings(strings VoidHandler)
+	ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject)
 	SetStringForNode(string_ objectivec.IObject, node uint32)
 	StringForNode(node uint32) objectivec.IObject
-	ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject)
-	EnumerateHexAddressesInStrings(strings unsafe.Pointer)
+	UniquedStringCount() uint32
 	InitWithCoder(coder foundation.INSCoder) DvtVMUNodeToStringMap
 }
 
@@ -120,23 +120,12 @@ func NewDvtVMUNodeToStringMap() DvtVMUNodeToStringMap {
 	return rv
 }
 
-func NewDVT_VMUNodeToStringMapWithCoder(coder objectivec.IObject) DvtVMUNodeToStringMap {
+func NewDvtVMUNodeToStringMapWithCoder(coder objectivec.IObject) DvtVMUNodeToStringMap {
 	instance := getDvtVMUNodeToStringMapClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUNodeToStringMapFromID(rv)
 }
 
-func (d DvtVMUNodeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (d DvtVMUNodeToStringMap) Count() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("count"))
-	return rv
-}
-func (d DvtVMUNodeToStringMap) UniquedStringCount() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("uniquedStringCount"))
-	return rv
-}
 func (d DvtVMUNodeToStringMap) _indexForString(string_ objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("_indexForString:"), string_)
 	return rv
@@ -155,6 +144,20 @@ func (d DvtVMUNodeToStringMap) IndexForString(string_ objectivec.IObject) (uint3
 func (d DvtVMUNodeToStringMap) CanIndexForString() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_indexForString:"))
 }
+func (d DvtVMUNodeToStringMap) Count() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("count"))
+	return rv
+}
+func (d DvtVMUNodeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (d DvtVMUNodeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
+	_block0, _ := NewVoidBlock(strings)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
+}
+func (d DvtVMUNodeToStringMap) ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resymbolicateObjectDescriptionStringsWithGraph:"), graph)
+}
 func (d DvtVMUNodeToStringMap) SetStringForNode(string_ objectivec.IObject, node uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setString:forNode:"), string_, node)
 }
@@ -162,11 +165,9 @@ func (d DvtVMUNodeToStringMap) StringForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stringForNode:"), node)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUNodeToStringMap) ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resymbolicateObjectDescriptionStringsWithGraph:"), graph)
-}
-func (d DvtVMUNodeToStringMap) EnumerateHexAddressesInStrings(strings unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), strings)
+func (d DvtVMUNodeToStringMap) UniquedStringCount() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("uniquedStringCount"))
+	return rv
 }
 func (d DvtVMUNodeToStringMap) InitWithCoder(coder foundation.INSCoder) DvtVMUNodeToStringMap {
 	rv := objc.SendIfResponds[DvtVMUNodeToStringMap](d.ID, objc.Sel("initWithCoder:"), coder)
@@ -176,4 +177,19 @@ func (d DvtVMUNodeToStringMap) InitWithCoder(coder foundation.INSCoder) DvtVMUNo
 func (_DvtVMUNodeToStringMapClass DvtVMUNodeToStringMapClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_DvtVMUNodeToStringMapClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
+}
+
+// EnumerateHexAddressesInStringsSync is a synchronous wrapper around [DvtVMUNodeToStringMap.EnumerateHexAddressesInStrings].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUNodeToStringMap) EnumerateHexAddressesInStringsSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateHexAddressesInStrings(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

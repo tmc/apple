@@ -319,6 +319,25 @@ func (t MTLTensorDescriptor) AuxiliaryPlanes() IMTLTensorAuxiliaryPlaneDescripto
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("auxiliaryPlanes"))
 	return MTLTensorAuxiliaryPlaneDescriptorMapFromID(objc.ID(rv))
 }
+
+// AuxiliaryPlanesChecked calls AuxiliaryPlanes if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorDescriptor) AuxiliaryPlanesChecked() (IMTLTensorAuxiliaryPlaneDescriptorMap, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("auxiliaryPlanes")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "auxiliaryPlanes"}
+	}
+	return t.AuxiliaryPlanes(), nil
+}
 func (t MTLTensorDescriptor) SetAuxiliaryPlanes(value IMTLTensorAuxiliaryPlaneDescriptorMap) {
 	objc.Send[struct{}](t.ID, objc.Sel("setAuxiliaryPlanes:"), value)
+}
+
+// SetAuxiliaryPlanesChecked calls SetAuxiliaryPlanes if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorDescriptor) SetAuxiliaryPlanesChecked(value IMTLTensorAuxiliaryPlaneDescriptorMap) error {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("setAuxiliaryPlanes:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setAuxiliaryPlanes:"}
+	}
+	t.SetAuxiliaryPlanes(value)
+	return nil
 }

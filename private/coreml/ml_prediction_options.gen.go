@@ -75,8 +75,6 @@ func (mc MLPredictionOptionsClass) Alloc() MLPredictionOptions {
 //   - [MLPredictionOptions.ParentSignpostID]
 //   - [MLPredictionOptions.SetParentSignpostID]
 //   - [MLPredictionOptions.PredictionUsesCPU]
-//   - [MLPredictionOptions.UsesCPUOnly]
-//   - [MLPredictionOptions.SetUsesCPUOnly]
 //   - [MLPredictionOptions.ValidateExpectationsWithDirectlyBoundInputsOutputsError]
 //   - [MLPredictionOptions.WaitSyncPoints]
 //   - [MLPredictionOptions.SetWaitSyncPoints]
@@ -126,8 +124,6 @@ var _ IMLPredictionOptions = MLPredictionOptions{}
 //   - [IMLPredictionOptions.ParentSignpostID]
 //   - [IMLPredictionOptions.SetParentSignpostID]
 //   - [IMLPredictionOptions.PredictionUsesCPU]
-//   - [IMLPredictionOptions.UsesCPUOnly]
-//   - [IMLPredictionOptions.SetUsesCPUOnly]
 //   - [IMLPredictionOptions.ValidateExpectationsWithDirectlyBoundInputsOutputsError]
 //   - [IMLPredictionOptions.WaitSyncPoints]
 //   - [IMLPredictionOptions.SetWaitSyncPoints]
@@ -138,7 +134,7 @@ type IMLPredictionOptions interface {
 
 	// Topic: Methods
 
-	_validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings []objectivec.IObject, bindings2 []objectivec.IObject) bool
+	_validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings *objc.ID, bindings2 *objc.ID) bool
 	AneExecutionPriority() string
 	SetAneExecutionPriority(value string)
 	AneQoS() uint32
@@ -166,8 +162,6 @@ type IMLPredictionOptions interface {
 	ParentSignpostID() uint64
 	SetParentSignpostID(value uint64)
 	PredictionUsesCPU() bool
-	UsesCPUOnly() bool
-	SetUsesCPUOnly(value bool)
 	ValidateExpectationsWithDirectlyBoundInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error)
 	WaitSyncPoints() foundation.INSArray
 	SetWaitSyncPoints(value foundation.INSArray)
@@ -206,13 +200,13 @@ func NewMLPredictionOptionsWithUsesCPUOnly(cPUOnly bool) MLPredictionOptions {
 	return MLPredictionOptionsFromID(rv)
 }
 
-func (m MLPredictionOptions) _validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings []objectivec.IObject, bindings2 []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:"), expectations, names, objectivec.IObjectSliceToNSArray(bindings), objectivec.IObjectSliceToNSArray(bindings2))
+func (m MLPredictionOptions) _validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings *objc.ID, bindings2 *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:"), expectations, names, unsafe.Pointer(bindings), unsafe.Pointer(bindings2))
 	return rv
 }
 
 // ValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings is an exported wrapper for the private method _validateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings.
-func (m MLPredictionOptions) ValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings []objectivec.IObject, bindings2 []objectivec.IObject) (bool, error) {
+func (m MLPredictionOptions) ValidateDirectBindingExpectationsDirectlyBoundFeatureNamesUnexpectedDirectBindingsUnexpectedCopyBindings(expectations objectivec.IObject, names objectivec.IObject, bindings *objc.ID, bindings2 *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(m.ID, objc.Sel("_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:"}
 		return false, err
@@ -225,7 +219,7 @@ func (m MLPredictionOptions) CanValidateDirectBindingExpectationsDirectlyBoundFe
 	return objc.RespondsToSelector(m.ID, objc.Sel("_validateDirectBindingExpectations:directlyBoundFeatureNames:unexpectedDirectBindings:unexpectedCopyBindings:"))
 }
 func (m MLPredictionOptions) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (m MLPredictionOptions) ValidateExpectationsWithDirectlyBoundInputsOutputsError(inputs objectivec.IObject, outputs objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -349,13 +343,6 @@ func (m MLPredictionOptions) SetParentSignpostID(value uint64) {
 func (m MLPredictionOptions) PredictionUsesCPU() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("predictionUsesCPU"))
 	return rv
-}
-func (m MLPredictionOptions) UsesCPUOnly() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("usesCPUOnly"))
-	return rv
-}
-func (m MLPredictionOptions) SetUsesCPUOnly(value bool) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUsesCPUOnly:"), value)
 }
 func (m MLPredictionOptions) WaitSyncPoints() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("waitSyncPoints"))

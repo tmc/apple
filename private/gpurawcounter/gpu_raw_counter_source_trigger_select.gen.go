@@ -45,10 +45,9 @@ func (gc GPURawCounterSourceTriggerSelectClass) Alloc() GPURawCounterSourceTrigg
 
 // # Methods
 //
-//   - [GPURawCounterSourceTriggerSelect.Dealloc]
-//   - [GPURawCounterSourceTriggerSelect.InitWithNameOptions]
 //   - [GPURawCounterSourceTriggerSelect.Name]
 //   - [GPURawCounterSourceTriggerSelect.Options]
+//   - [GPURawCounterSourceTriggerSelect.InitWithNameOptions]
 type GPURawCounterSourceTriggerSelect struct {
 	objectivec.Object
 }
@@ -65,19 +64,17 @@ var _ IGPURawCounterSourceTriggerSelect = GPURawCounterSourceTriggerSelect{}
 //
 // # Methods
 //
-//   - [IGPURawCounterSourceTriggerSelect.Dealloc]
-//   - [IGPURawCounterSourceTriggerSelect.InitWithNameOptions]
 //   - [IGPURawCounterSourceTriggerSelect.Name]
 //   - [IGPURawCounterSourceTriggerSelect.Options]
+//   - [IGPURawCounterSourceTriggerSelect.InitWithNameOptions]
 type IGPURawCounterSourceTriggerSelect interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	InitWithNameOptions(name objectivec.IObject, options objectivec.IObject) GPURawCounterSourceTriggerSelect
 	Name() string
 	Options() foundation.INSDictionary
+	InitWithNameOptions(name objectivec.IObject, options objectivec.IObject) GPURawCounterSourceTriggerSelect
 }
 
 // Init initializes the instance.
@@ -105,9 +102,6 @@ func NewGPURawCounterSourceTriggerSelectWithNameOptions(name objectivec.IObject,
 	return GPURawCounterSourceTriggerSelectFromID(rv)
 }
 
-func (g GPURawCounterSourceTriggerSelect) Dealloc() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dealloc"))
-}
 func (g GPURawCounterSourceTriggerSelect) InitWithNameOptions(name objectivec.IObject, options objectivec.IObject) GPURawCounterSourceTriggerSelect {
 	rv := objc.SendIfResponds[GPURawCounterSourceTriggerSelect](g.ID, objc.Sel("initWithName:options:"), name, options)
 	return rv

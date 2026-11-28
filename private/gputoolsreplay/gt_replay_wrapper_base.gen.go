@@ -45,12 +45,11 @@ func (gc GTReplayWrapperBaseClass) Alloc() GTReplayWrapperBase {
 
 // # Methods
 //
-//   - [GTReplayWrapperBase.ForwardingTargetForSelector]
+//   - [GTReplayWrapperBase.EffectID]
 //   - [GTReplayWrapperBase.ExecutionMode]
 //   - [GTReplayWrapperBase.SetExecutionMode]
 //   - [GTReplayWrapperBase.TracingDelegate]
 //   - [GTReplayWrapperBase.SetTracingDelegate]
-//   - [GTReplayWrapperBase.EffectID]
 type GTReplayWrapperBase struct {
 	objectivec.Object
 }
@@ -67,23 +66,21 @@ var _ IGTReplayWrapperBase = GTReplayWrapperBase{}
 //
 // # Methods
 //
-//   - [IGTReplayWrapperBase.ForwardingTargetForSelector]
+//   - [IGTReplayWrapperBase.EffectID]
 //   - [IGTReplayWrapperBase.ExecutionMode]
 //   - [IGTReplayWrapperBase.SetExecutionMode]
 //   - [IGTReplayWrapperBase.TracingDelegate]
 //   - [IGTReplayWrapperBase.SetTracingDelegate]
-//   - [IGTReplayWrapperBase.EffectID]
 type IGTReplayWrapperBase interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ForwardingTargetForSelector(selector objc.SEL) objectivec.IObject
+	EffectID() uint64
 	ExecutionMode() uint64
 	SetExecutionMode(mode byte)
 	TracingDelegate() unsafe.Pointer
 	SetTracingDelegate(value unsafe.Pointer)
-	EffectID() uint64
 }
 
 // Init initializes the instance.
@@ -105,10 +102,6 @@ func NewGTReplayWrapperBase() GTReplayWrapperBase {
 	return rv
 }
 
-func (g GTReplayWrapperBase) ForwardingTargetForSelector(selector objc.SEL) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("forwardingTargetForSelector:"), selector)
-	return objectivec.Object{ID: rv}
-}
 func (g GTReplayWrapperBase) ExecutionMode() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("executionMode"))
 	return rv
@@ -117,14 +110,14 @@ func (g GTReplayWrapperBase) SetExecutionMode(mode byte) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setExecutionMode:"), mode)
 }
 
+func (g GTReplayWrapperBase) EffectID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("effectID"))
+	return rv
+}
 func (g GTReplayWrapperBase) TracingDelegate() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("tracingDelegate"))
 	return rv
 }
 func (g GTReplayWrapperBase) SetTracingDelegate(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTracingDelegate:"), value)
-}
-func (g GTReplayWrapperBase) EffectID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("effectID"))
-	return rv
 }

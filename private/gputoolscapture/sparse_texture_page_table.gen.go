@@ -4,7 +4,9 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
+	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -44,14 +46,19 @@ func (sc SparseTexturePageTableClass) Alloc() SparseTexturePageTable {
 
 // # Methods
 //
-//   - [SparseTexturePageTable.DumpPageTableWithLabelWaitOnQueueTimeoutMS]
-//   - [SparseTexturePageTable.InitWithBufferDescriptor]
+//   - [SparseTexturePageTable.ArraySizeWithCopyOpsFromTextureApiOpCount]
+//   - [SparseTexturePageTable.ArraySizeWithUpdateOpsApiOpCount]
 //   - [SparseTexturePageTable.Buffer]
 //   - [SparseTexturePageTable.SetBuffer]
+//   - [SparseTexturePageTable.DecomposePageIndexOutRegionOutLevelOutSlice]
 //   - [SparseTexturePageTable.Descriptor]
 //   - [SparseTexturePageTable.SetDescriptor]
+//   - [SparseTexturePageTable.DumpPageTableWithLabelWaitOnQueueTimeoutMS]
+//   - [SparseTexturePageTable.FillArrayWithCopyOpsFromTextureApiOpCountGpuOps]
+//   - [SparseTexturePageTable.FillArrayWithUpdateOpsApiOpCountGpuOps]
 //   - [SparseTexturePageTable.TextureStream]
 //   - [SparseTexturePageTable.SetTextureStream]
+//   - [SparseTexturePageTable.InitWithBufferDescriptor]
 type SparseTexturePageTable struct {
 	objectivec.Object
 }
@@ -68,27 +75,37 @@ var _ ISparseTexturePageTable = SparseTexturePageTable{}
 //
 // # Methods
 //
-//   - [ISparseTexturePageTable.DumpPageTableWithLabelWaitOnQueueTimeoutMS]
-//   - [ISparseTexturePageTable.InitWithBufferDescriptor]
+//   - [ISparseTexturePageTable.ArraySizeWithCopyOpsFromTextureApiOpCount]
+//   - [ISparseTexturePageTable.ArraySizeWithUpdateOpsApiOpCount]
 //   - [ISparseTexturePageTable.Buffer]
 //   - [ISparseTexturePageTable.SetBuffer]
+//   - [ISparseTexturePageTable.DecomposePageIndexOutRegionOutLevelOutSlice]
 //   - [ISparseTexturePageTable.Descriptor]
 //   - [ISparseTexturePageTable.SetDescriptor]
+//   - [ISparseTexturePageTable.DumpPageTableWithLabelWaitOnQueueTimeoutMS]
+//   - [ISparseTexturePageTable.FillArrayWithCopyOpsFromTextureApiOpCountGpuOps]
+//   - [ISparseTexturePageTable.FillArrayWithUpdateOpsApiOpCountGpuOps]
 //   - [ISparseTexturePageTable.TextureStream]
 //   - [ISparseTexturePageTable.SetTextureStream]
+//   - [ISparseTexturePageTable.InitWithBufferDescriptor]
 type ISparseTexturePageTable interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DumpPageTableWithLabelWaitOnQueueTimeoutMS(label objectivec.IObject, queue objectivec.IObject, timeoutMS uint64)
-	InitWithBufferDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) SparseTexturePageTable
-	Buffer() objectivec.IObject
-	SetBuffer(value objectivec.IObject)
-	Descriptor() objectivec.IObject
-	SetDescriptor(value objectivec.IObject)
+	ArraySizeWithCopyOpsFromTextureApiOpCount(ops unsafe.Pointer, texture objectivec.IObject, count uint64) uint64
+	ArraySizeWithUpdateOpsApiOpCount(ops unsafe.Pointer, count uint64) uint64
+	Buffer() unsafe.Pointer
+	SetBuffer(value unsafe.Pointer)
+	DecomposePageIndexOutRegionOutLevelOutSlice(index int32, region unsafe.Pointer, level *uint64, slice *uint64)
+	Descriptor() metal.MTLTextureDescriptor
+	SetDescriptor(value metal.MTLTextureDescriptor)
+	DumpPageTableWithLabelWaitOnQueueTimeoutMS(label objectivec.IObject, queue objectivec.IObject, ms uint64)
+	FillArrayWithCopyOpsFromTextureApiOpCountGpuOps(ops unsafe.Pointer, texture objectivec.IObject, count uint64, ops2 *SparsePageTableCopyOpGPU) uint64
+	FillArrayWithUpdateOpsApiOpCountGpuOps(ops unsafe.Pointer, count uint64, ops2 *SparsePageTableUpdateOpGPU) uint64
 	TextureStream() uint64
 	SetTextureStream(value uint64)
+	InitWithBufferDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) SparseTexturePageTable
 }
 
 // Init initializes the instance.
@@ -116,35 +133,54 @@ func NewSparseTexturePageTableWithBufferDescriptor(buffer objectivec.IObject, de
 	return SparseTexturePageTableFromID(rv)
 }
 
-func (s SparseTexturePageTable) DumpPageTableWithLabelWaitOnQueueTimeoutMS(label objectivec.IObject, queue objectivec.IObject, timeoutMS uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dumpPageTableWithLabel:waitOnQueue:timeoutMS:"), label, queue, timeoutMS)
+func (s SparseTexturePageTable) ArraySizeWithCopyOpsFromTextureApiOpCount(ops unsafe.Pointer, texture objectivec.IObject, count uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("arraySizeWithCopyOps:fromTexture:apiOpCount:"), ops, texture, count)
+	return rv
+}
+func (s SparseTexturePageTable) ArraySizeWithUpdateOpsApiOpCount(ops unsafe.Pointer, count uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("arraySizeWithUpdateOps:apiOpCount:"), ops, count)
+	return rv
+}
+func (s SparseTexturePageTable) DecomposePageIndexOutRegionOutLevelOutSlice(index int32, region unsafe.Pointer, level *uint64, slice *uint64) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("decomposePageIndex:outRegion:outLevel:outSlice:"), index, region, level, slice)
+}
+func (s SparseTexturePageTable) DumpPageTableWithLabelWaitOnQueueTimeoutMS(label objectivec.IObject, queue objectivec.IObject, ms uint64) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dumpPageTableWithLabel:waitOnQueue:timeoutMS:"), label, queue, ms)
+}
+func (s SparseTexturePageTable) FillArrayWithCopyOpsFromTextureApiOpCountGpuOps(ops unsafe.Pointer, texture objectivec.IObject, count uint64, ops2 *SparsePageTableCopyOpGPU) uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("fillArrayWithCopyOps:fromTexture:apiOpCount:gpuOps:"), ops, texture, count, unsafe.Pointer(ops2))
+	return rv
+}
+func (s SparseTexturePageTable) FillArrayWithUpdateOpsApiOpCountGpuOps(ops unsafe.Pointer, count uint64, ops2 *SparsePageTableUpdateOpGPU) uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("fillArrayWithUpdateOps:apiOpCount:gpuOps:"), ops, count, unsafe.Pointer(ops2))
+	return rv
 }
 func (s SparseTexturePageTable) InitWithBufferDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) SparseTexturePageTable {
 	rv := objc.SendIfResponds[SparseTexturePageTable](s.ID, objc.Sel("initWithBuffer:descriptor:"), buffer, descriptor)
 	return rv
 }
 
-func (_SparseTexturePageTableClass SparseTexturePageTableClass) SliceCountForDescriptor(descriptor objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](objc.ID(_SparseTexturePageTableClass.class), objc.Sel("sliceCountForDescriptor:"), descriptor)
-	return rv
-}
 func (_SparseTexturePageTableClass SparseTexturePageTableClass) ComputeRequiredBufferByteCountWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](objc.ID(_SparseTexturePageTableClass.class), objc.Sel("computeRequiredBufferByteCountWithDevice:descriptor:"), device, descriptor)
 	return rv
 }
-
-func (s SparseTexturePageTable) Buffer() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("buffer"))
-	return objectivec.Object{ID: rv}
+func (_SparseTexturePageTableClass SparseTexturePageTableClass) SliceCountForDescriptor(descriptor objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](objc.ID(_SparseTexturePageTableClass.class), objc.Sel("sliceCountForDescriptor:"), descriptor)
+	return rv
 }
-func (s SparseTexturePageTable) SetBuffer(value objectivec.IObject) {
+
+func (s SparseTexturePageTable) Buffer() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](s.ID, objc.Sel("buffer"))
+	return rv
+}
+func (s SparseTexturePageTable) SetBuffer(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setBuffer:"), value)
 }
-func (s SparseTexturePageTable) Descriptor() objectivec.IObject {
+func (s SparseTexturePageTable) Descriptor() metal.MTLTextureDescriptor {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("descriptor"))
-	return objectivec.Object{ID: rv}
+	return metal.MTLTextureDescriptorFromID(objc.ID(rv))
 }
-func (s SparseTexturePageTable) SetDescriptor(value objectivec.IObject) {
+func (s SparseTexturePageTable) SetDescriptor(value metal.MTLTextureDescriptor) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDescriptor:"), value)
 }
 func (s SparseTexturePageTable) TextureStream() uint64 {

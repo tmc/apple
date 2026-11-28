@@ -251,8 +251,8 @@ func (d DTActivityTraceTapLocalShuttle) SetEncounteredBackdatedEvent(value bool)
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setEncounteredBackdatedEvent:"), value)
 }
 func (d DTActivityTraceTapLocalShuttle) FailureReason() foundation.NSError {
-	rv := objc.SendIfResponds[foundation.NSError](d.ID, objc.Sel("failureReason"))
-	return foundation.NSError(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("failureReason"))
+	return foundation.NSErrorFromID(objc.ID(rv))
 }
 func (d DTActivityTraceTapLocalShuttle) SetFailureReason(value foundation.NSError) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFailureReason:"), value)
@@ -300,8 +300,8 @@ func (d DTActivityTraceTapLocalShuttle) SetLostEventsSinceLastVisit(value uint32
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setLostEventsSinceLastVisit:"), value)
 }
 func (d DTActivityTraceTapLocalShuttle) NextOutputBytes() foundation.NSData {
-	rv := objc.SendIfResponds[foundation.NSData](d.ID, objc.Sel("nextOutputBytes"))
-	return foundation.NSData(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("nextOutputBytes"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (d DTActivityTraceTapLocalShuttle) SetNextOutputBytes(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNextOutputBytes:"), value)

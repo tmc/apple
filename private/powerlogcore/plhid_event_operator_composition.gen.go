@@ -3,9 +3,10 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
+	"github.com/tmc/apple/iokit"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -45,14 +46,13 @@ func (pc PLHIDEventOperatorCompositionClass) Alloc() PLHIDEventOperatorCompositi
 
 // # Methods
 //
-//   - [PLHIDEventOperatorComposition.HandleEvent]
-//   - [PLHIDEventOperatorComposition.InitWithOperatorForUsagePageAndUsageWithBlock]
-//   - [PLHIDEventOperatorComposition.Operator]
-//   - [PLHIDEventOperatorComposition.SetOperator]
 //   - [PLHIDEventOperatorComposition.EventSystemClient]
 //   - [PLHIDEventOperatorComposition.SetEventSystemClient]
-//   - [PLHIDEventOperatorComposition.OperatorBlock]
+//   - [PLHIDEventOperatorComposition.HandleEvent]
+//   - [PLHIDEventOperatorComposition.Operator]
+//   - [PLHIDEventOperatorComposition.SetOperator]
 //   - [PLHIDEventOperatorComposition.SetOperatorBlock]
+//   - [PLHIDEventOperatorComposition.InitWithOperatorForUsagePageAndUsageWithBlock]
 type PLHIDEventOperatorComposition struct {
 	objectivec.Object
 }
@@ -69,27 +69,25 @@ var _ IPLHIDEventOperatorComposition = PLHIDEventOperatorComposition{}
 //
 // # Methods
 //
-//   - [IPLHIDEventOperatorComposition.HandleEvent]
-//   - [IPLHIDEventOperatorComposition.InitWithOperatorForUsagePageAndUsageWithBlock]
-//   - [IPLHIDEventOperatorComposition.Operator]
-//   - [IPLHIDEventOperatorComposition.SetOperator]
 //   - [IPLHIDEventOperatorComposition.EventSystemClient]
 //   - [IPLHIDEventOperatorComposition.SetEventSystemClient]
-//   - [IPLHIDEventOperatorComposition.OperatorBlock]
+//   - [IPLHIDEventOperatorComposition.HandleEvent]
+//   - [IPLHIDEventOperatorComposition.Operator]
+//   - [IPLHIDEventOperatorComposition.SetOperator]
 //   - [IPLHIDEventOperatorComposition.SetOperatorBlock]
+//   - [IPLHIDEventOperatorComposition.InitWithOperatorForUsagePageAndUsageWithBlock]
 type IPLHIDEventOperatorComposition interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	HandleEvent(event unsafe.Pointer)
-	InitWithOperatorForUsagePageAndUsageWithBlock(_operator objectivec.IObject, page uint64, usage uint64, block unsafe.Pointer) PLHIDEventOperatorComposition
+	EventSystemClient() iokit.IOHIDEventSystemClientRef
+	SetEventSystemClient(value iokit.IOHIDEventSystemClientRef)
+	HandleEvent(event uintptr)
 	Operator() IPLOperator
 	SetOperator(value IPLOperator)
-	EventSystemClient() unsafe.Pointer
-	SetEventSystemClient(value unsafe.Pointer)
-	OperatorBlock() unsafe.Pointer
-	SetOperatorBlock(value unsafe.Pointer)
+	SetOperatorBlock(block VoidHandler)
+	InitWithOperatorForUsagePageAndUsageWithBlock(operator objectivec.IObject, page uint64, usage uint64, block VoidHandler) PLHIDEventOperatorComposition
 }
 
 // Init initializes the instance.
@@ -111,20 +109,29 @@ func NewPLHIDEventOperatorComposition() PLHIDEventOperatorComposition {
 	return rv
 }
 
-func NewPLHIDEventOperatorCompositionWithOperatorForUsagePageAndUsageWithBlock(_operator objectivec.IObject, page uint64, usage uint64, block unsafe.Pointer) PLHIDEventOperatorComposition {
-	instance := getPLHIDEventOperatorCompositionClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forUsagePage:andUsage:withBlock:"), _operator, page, usage, block)
-	return PLHIDEventOperatorCompositionFromID(rv)
-}
-
-func (p PLHIDEventOperatorComposition) HandleEvent(event unsafe.Pointer) {
+func (p PLHIDEventOperatorComposition) HandleEvent(event uintptr) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleEvent:"), event)
 }
-func (p PLHIDEventOperatorComposition) InitWithOperatorForUsagePageAndUsageWithBlock(_operator objectivec.IObject, page uint64, usage uint64, block unsafe.Pointer) PLHIDEventOperatorComposition {
-	rv := objc.SendIfResponds[PLHIDEventOperatorComposition](p.ID, objc.Sel("initWithOperator:forUsagePage:andUsage:withBlock:"), _operator, page, usage, block)
+
+var _plhideventoperatorcomposition_setoperatorblock_p0_key byte
+
+func (p PLHIDEventOperatorComposition) SetOperatorBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+}
+func (p PLHIDEventOperatorComposition) InitWithOperatorForUsagePageAndUsageWithBlock(operator objectivec.IObject, page uint64, usage uint64, block VoidHandler) PLHIDEventOperatorComposition {
+	_block3, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLHIDEventOperatorComposition](p.ID, objc.Sel("initWithOperator:forUsagePage:andUsage:withBlock:"), operator, page, usage, _block3)
 	return rv
 }
 
+func (p PLHIDEventOperatorComposition) EventSystemClient() iokit.IOHIDEventSystemClientRef {
+	rv := objc.SendIfResponds[iokit.IOHIDEventSystemClientRef](p.ID, objc.Sel("eventSystemClient"))
+	return iokit.IOHIDEventSystemClientRef(rv)
+}
+func (p PLHIDEventOperatorComposition) SetEventSystemClient(value iokit.IOHIDEventSystemClientRef) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEventSystemClient:"), value)
+}
 func (p PLHIDEventOperatorComposition) Operator() IPLOperator {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("operator"))
 	return PLOperatorFromID(objc.ID(rv))
@@ -132,17 +139,33 @@ func (p PLHIDEventOperatorComposition) Operator() IPLOperator {
 func (p PLHIDEventOperatorComposition) SetOperator(value IPLOperator) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperator:"), value)
 }
-func (p PLHIDEventOperatorComposition) EventSystemClient() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("eventSystemClient"))
-	return rv
+
+// SetOperatorBlockSync is a synchronous wrapper around [PLHIDEventOperatorComposition.SetOperatorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLHIDEventOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetOperatorBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLHIDEventOperatorComposition) SetEventSystemClient(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEventSystemClient:"), value)
-}
-func (p PLHIDEventOperatorComposition) OperatorBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("operatorBlock"))
-	return rv
-}
-func (p PLHIDEventOperatorComposition) SetOperatorBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), value)
+
+// InitWithOperatorForUsagePageAndUsageWithBlockSync is a synchronous wrapper around [PLHIDEventOperatorComposition.InitWithOperatorForUsagePageAndUsageWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLHIDEventOperatorComposition) InitWithOperatorForUsagePageAndUsageWithBlockSync(ctx context.Context, operator objectivec.IObject, page uint64, usage uint64) error {
+	done := make(chan struct{}, 1)
+	p.InitWithOperatorForUsagePageAndUsageWithBlock(operator, page, usage, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

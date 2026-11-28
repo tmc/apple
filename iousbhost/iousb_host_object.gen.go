@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -141,13 +142,13 @@ type IIOUSBHostObject interface {
 
 	// Topic: Instance Properties
 
-	CapabilityDescriptors() objectivec.IObject
-	DeviceDescriptor() objectivec.IObject
+	CapabilityDescriptors() *kernel.IOUSBBOSDescriptor
+	DeviceDescriptor() *kernel.IOUSBDeviceDescriptor
 
 	// Topic: Instance Methods
 
-	ConfigurationDescriptorWithIndexError(index uint) (objectivec.IObject, error)
-	ConfigurationDescriptorWithConfigurationValueError(configurationValue uint) (objectivec.IObject, error)
+	ConfigurationDescriptorWithIndexError(index uint) (*kernel.IOUSBConfigurationDescriptor, error)
+	ConfigurationDescriptorWithConfigurationValueError(configurationValue uint) (*kernel.IOUSBConfigurationDescriptor, error)
 	DestroyWithOptions(options IOUSBHostObjectDestroyOptions)
 }
 
@@ -220,26 +221,26 @@ func (u IOUSBHostObject) IoDataWithCapacityError(capacity uint) (foundation.NSMu
 }
 
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostObject/configurationDescriptor(with:)
-func (u IOUSBHostObject) ConfigurationDescriptorWithIndexError(index uint) (objectivec.IObject, error) {
+func (u IOUSBHostObject) ConfigurationDescriptorWithIndexError(index uint) (*kernel.IOUSBConfigurationDescriptor, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("configurationDescriptorWithIndex:error:"), index, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("configurationDescriptorWithIndex:error:"), index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
-	return objectivec.Object{ID: rv}, nil
+	return (*kernel.IOUSBConfigurationDescriptor)(rv), nil
 
 }
 
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostObject/configurationDescriptor(withConfigurationValue:)
-func (u IOUSBHostObject) ConfigurationDescriptorWithConfigurationValueError(configurationValue uint) (objectivec.IObject, error) {
+func (u IOUSBHostObject) ConfigurationDescriptorWithConfigurationValueError(configurationValue uint) (*kernel.IOUSBConfigurationDescriptor, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("configurationDescriptorWithConfigurationValue:error:"), configurationValue, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("configurationDescriptorWithConfigurationValue:error:"), configurationValue, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
-	return objectivec.Object{ID: rv}, nil
+	return (*kernel.IOUSBConfigurationDescriptor)(rv), nil
 
 }
 
@@ -291,13 +292,13 @@ func (u IOUSBHostObject) DeviceAddress() uint {
 }
 
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostObject/capabilityDescriptors
-func (u IOUSBHostObject) CapabilityDescriptors() objectivec.IObject {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("capabilityDescriptors"))
-	return objectivec.Object{ID: rv}
+func (u IOUSBHostObject) CapabilityDescriptors() *kernel.IOUSBBOSDescriptor {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("capabilityDescriptors"))
+	return (*kernel.IOUSBBOSDescriptor)(rv)
 }
 
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostObject/deviceDescriptor
-func (u IOUSBHostObject) DeviceDescriptor() objectivec.IObject {
-	rv := objc.Send[objc.ID](u.ID, objc.Sel("deviceDescriptor"))
-	return objectivec.Object{ID: rv}
+func (u IOUSBHostObject) DeviceDescriptor() *kernel.IOUSBDeviceDescriptor {
+	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("deviceDescriptor"))
+	return (*kernel.IOUSBDeviceDescriptor)(rv)
 }

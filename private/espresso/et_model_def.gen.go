@@ -53,8 +53,6 @@ func (ec ETModelDefClass) Alloc() ETModelDef {
 //   - [ETModelDef.LayerNames]
 //   - [ETModelDef.RandomizeWeightsForLayerWithSeed]
 //   - [ETModelDef.SetupVariablesDef]
-//   - [ETModelDef.UpdateLayerWithBiasesLength]
-//   - [ETModelDef.UpdateLayerWithWeightsLength]
 //   - [ETModelDef.VariableForLayerKind]
 //   - [ETModelDef.VariableNameForLayerKind]
 //   - [ETModelDef.Variables]
@@ -82,8 +80,6 @@ var _ IETModelDef = ETModelDef{}
 //   - [IETModelDef.LayerNames]
 //   - [IETModelDef.RandomizeWeightsForLayerWithSeed]
 //   - [IETModelDef.SetupVariablesDef]
-//   - [IETModelDef.UpdateLayerWithBiasesLength]
-//   - [IETModelDef.UpdateLayerWithWeightsLength]
 //   - [IETModelDef.VariableForLayerKind]
 //   - [IETModelDef.VariableNameForLayerKind]
 //   - [IETModelDef.Variables]
@@ -100,8 +96,6 @@ type IETModelDef interface {
 	LayerNames() objectivec.IObject
 	RandomizeWeightsForLayerWithSeed(layer objectivec.IObject, seed float32)
 	SetupVariablesDef()
-	UpdateLayerWithBiasesLength(layer objectivec.IObject, biases unsafe.Pointer, length uint64)
-	UpdateLayerWithWeightsLength(layer objectivec.IObject, weights unsafe.Pointer, length uint64)
 	VariableForLayerKind(layer objectivec.IObject, kind uint64) objectivec.IObject
 	VariableNameForLayerKind(layer objectivec.IObject, kind uint64) objectivec.IObject
 	Variables() objectivec.IObject
@@ -146,16 +140,10 @@ func (e ETModelDef) LayerNames() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (e ETModelDef) RandomizeWeightsForLayerWithSeed(layer objectivec.IObject, seed float32) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("randomizeWeightsForLayer:withSeed:"), layer, seed)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("randomizeWeightsForLayer:withSeed:"), layer, seed)
 }
 func (e ETModelDef) SetupVariablesDef() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setupVariablesDef"))
-}
-func (e ETModelDef) UpdateLayerWithBiasesLength(layer objectivec.IObject, biases unsafe.Pointer, length uint64) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("updateLayer:withBiases:length:"), layer, biases, length)
-}
-func (e ETModelDef) UpdateLayerWithWeightsLength(layer objectivec.IObject, weights unsafe.Pointer, length uint64) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("updateLayer:withWeights:length:"), layer, weights, length)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupVariablesDef"))
 }
 func (e ETModelDef) VariableForLayerKind(layer objectivec.IObject, kind uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("variableForLayer:kind:"), layer, kind)

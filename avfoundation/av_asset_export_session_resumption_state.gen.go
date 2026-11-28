@@ -120,6 +120,22 @@ func NewAssetExportSessionResumptionState() AVAssetExportSessionResumptionState 
 	return NewAVAssetExportSessionResumptionState()
 }
 
+// NewAVAssetExportSessionResumptionStateChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAssetExportSessionResumptionStateChecked() (AVAssetExportSessionResumptionState, error) {
+	if getAVAssetExportSessionResumptionStateClass().class == 0 {
+		return AVAssetExportSessionResumptionState{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAssetExportSessionResumptionStateClass().class), objc.Sel("new")) {
+		return AVAssetExportSessionResumptionState{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVAssetExportSessionResumptionStateClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVAssetExportSessionResumptionState{}, objc.ErrInitFailed
+	}
+	return AVAssetExportSessionResumptionStateFromID(rv), nil
+}
+
 // A Boolean value that indicates whether the export session is configured as
 // resumable.
 //
@@ -137,6 +153,15 @@ func (a AVAssetExportSessionResumptionState) IsResumptionConfigured() bool {
 	return rv
 }
 
+// IsResumptionConfiguredChecked calls IsResumptionConfigured if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetExportSessionResumptionState) IsResumptionConfiguredChecked() (bool, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("isResumptionConfigured")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isResumptionConfigured"}
+	}
+	return a.IsResumptionConfigured(), nil
+}
+
 // A Boolean value that indicates whether or not a resuming export is
 // continuing from a previous state.
 //
@@ -152,6 +177,15 @@ func (a AVAssetExportSessionResumptionState) IsResumingFromPreviousState() bool 
 	return rv
 }
 
+// IsResumingFromPreviousStateChecked calls IsResumingFromPreviousState if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetExportSessionResumptionState) IsResumingFromPreviousStateChecked() (bool, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("isResumingFromPreviousState")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isResumingFromPreviousState"}
+	}
+	return a.IsResumingFromPreviousState(), nil
+}
+
 // The reason that the export session couldn’t be configured as resumable.
 //
 // # Discussion
@@ -163,4 +197,13 @@ func (a AVAssetExportSessionResumptionState) IsResumingFromPreviousState() bool 
 func (a AVAssetExportSessionResumptionState) ConfigurationFailureReason() objc.ID {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("configurationFailureReason"))
 	return rv
+}
+
+// ConfigurationFailureReasonChecked calls ConfigurationFailureReason if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetExportSessionResumptionState) ConfigurationFailureReasonChecked() (objc.ID, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("configurationFailureReason")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "configurationFailureReason"}
+	}
+	return a.ConfigurationFailureReason(), nil
 }

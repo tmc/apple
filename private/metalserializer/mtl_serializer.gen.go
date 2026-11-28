@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -45,25 +46,14 @@ func (mc MTLSerializerClass) Alloc() MTLSerializer {
 
 // # Methods
 //
-//   - [MTLSerializer.NewSharedTextureWithHandle]
-//   - [MTLSerializer.Dealloc]
-//   - [MTLSerializer.NewDepthStencilStateWithDescriptor]
-//   - [MTLSerializer.NewSamplerStateWithDescriptor]
-//   - [MTLSerializer.NewTextureWithDescriptor]
-//   - [MTLSerializer.DidModifyRangeBuffer]
-//   - [MTLSerializer.ReleaseComputePipelineStateRef]
-//   - [MTLSerializer.ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator]
-//   - [MTLSerializer.ReleaseArgumentBufferLayoutRef]
-//   - [MTLSerializer.ReleaseHeapRef]
 //   - [MTLSerializer.ArgumentBufferLayoutConstantAtIndexLayoutRefAllocator]
 //   - [MTLSerializer.ArgumentEncoderConstantAtIndexEncoderRefBufferRefAllocator]
 //   - [MTLSerializer.ArgumentEncoderSetArgumentBufferOffsetEncoderRefAllocator]
 //   - [MTLSerializer.ArgumentEncoderSetBuffersOffsetsWithRangeEncoderRefAllocator]
+//   - [MTLSerializer.ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator]
 //   - [MTLSerializer.ArgumentEncoderSetTexturesWithRangeEncoderRefAllocator]
 //   - [MTLSerializer.BufferGPUAddressAllocator]
 //   - [MTLSerializer.ComputePipelineWithReplyDataReplyDataSizePipelineInfoErrorMessage]
-//   - [MTLSerializer.CopyImageBytesFromSourceToDestinationDataSizeRegionBytesPerRowBytesPerImageMipmapLevelSliceTexture]
-//   - [MTLSerializer.DataSizeForRegionPixelFormatBytesPerRowBytesPerImage]
 //   - [MTLSerializer.DeleteArgumentBufferLayoutRefAllocator]
 //   - [MTLSerializer.DeleteArgumentEncoderRefAllocator]
 //   - [MTLSerializer.DeleteBufferRefAllocator]
@@ -77,8 +67,9 @@ func (mc MTLSerializerClass) Alloc() MTLSerializer {
 //   - [MTLSerializer.DeleteRenderPipelineStateRefAllocator]
 //   - [MTLSerializer.DeleteSamplerStateRefAllocator]
 //   - [MTLSerializer.DeleteTextureRefAllocator]
+//   - [MTLSerializer.DeserializerGeneratesResourceRefs]
+//   - [MTLSerializer.DidModifyRangeBuffer]
 //   - [MTLSerializer.DoesAliasResourcesCountAllResourceAllocator]
-//   - [MTLSerializer.GetBytesFromRegionBytesPerRowBytesPerImageMipmapLevelSliceTextureOutDataSize]
 //   - [MTLSerializer.GetComputeInfoWithAllocator]
 //   - [MTLSerializer.HandleNewObjectReplyDataReplyDataSize]
 //   - [MTLSerializer.HandleNewObjectReplyDataReplyDataSizeErrorMessage]
@@ -88,78 +79,82 @@ func (mc MTLSerializerClass) Alloc() MTLSerializer {
 //   - [MTLSerializer.MaxAvailableSizeWithAlignmentHeapAllocator]
 //   - [MTLSerializer.MinimumLinearTextureAlignmentForPixelFormatAllocator]
 //   - [MTLSerializer.MinimumTextureBufferAlignmentForPixelFormatAllocator]
+//   - [MTLSerializer.NewArgumentBufferLayoutRef]
 //   - [MTLSerializer.NewArgumentBufferLayoutWithStructTypeAllocator]
+//   - [MTLSerializer.NewArgumentEncoderRef]
 //   - [MTLSerializer.NewArgumentEncoderWithLayoutAllocator]
 //   - [MTLSerializer.NewBufferRef]
 //   - [MTLSerializer.NewBufferWithLengthOptionsHeapOffsetUseOffsetAllocator]
 //   - [MTLSerializer.NewCommandBufferRef]
 //   - [MTLSerializer.NewCommandQueueRef]
+//   - [MTLSerializer.NewComputePipelineStateRef]
 //   - [MTLSerializer.NewComputePipelineStateWithSerializedDescriptorAllocator]
+//   - [MTLSerializer.NewDepthStencilStateRef]
+//   - [MTLSerializer.NewDepthStencilStateWithDescriptor]
+//   - [MTLSerializer.NewDepthStencilStateWithDescriptorAllocator]
+//   - [MTLSerializer.NewEventRef]
+//   - [MTLSerializer.NewFenceRef]
 //   - [MTLSerializer.NewFenceWithAllocator]
+//   - [MTLSerializer.NewFunctionRef]
 //   - [MTLSerializer.NewFunctionWithIR]
+//   - [MTLSerializer.NewHeapRef]
 //   - [MTLSerializer.NewHeapWithDescriptorAllocator]
 //   - [MTLSerializer.NewIOSurfaceTextureWithDescriptorPlaneAllocator]
+//   - [MTLSerializer.NewNotificationRef]
+//   - [MTLSerializer.NewRenderPipelineStateRef]
 //   - [MTLSerializer.NewRenderPipelineStateWithSerializedDescriptorAllocator]
+//   - [MTLSerializer.NewSamplerStateRef]
+//   - [MTLSerializer.NewSamplerStateWithDescriptor]
+//   - [MTLSerializer.NewSamplerStateWithDescriptorAllocator]
 //   - [MTLSerializer.NewSharedEventWithAllocator]
 //   - [MTLSerializer.NewSharedEventWithHandleAllocator]
 //   - [MTLSerializer.NewSharedEventWithMachPortAllocator]
 //   - [MTLSerializer.NewSharedEventWithOptionsAllocator]
 //   - [MTLSerializer.NewSharedTextureWithDescriptorAllocator]
+//   - [MTLSerializer.NewSharedTextureWithHandle]
+//   - [MTLSerializer.NewTextureRef]
 //   - [MTLSerializer.NewTextureViewWithPixelFormatBaseTextureAllocator]
 //   - [MTLSerializer.NewTextureViewWithPixelFormatTextureTypeLevelsSlicesBaseTextureAllocator]
-//   - [MTLSerializer.NewTextureViewWithPixelFormatTextureTypeLevelsSlicesSwizzleBaseTextureAllocator]
 //   - [MTLSerializer.NewTextureWithBufferDescriptorOffsetBytesPerRowAllocator]
+//   - [MTLSerializer.NewTextureWithDescriptor]
+//   - [MTLSerializer.NewTextureWithDescriptorAllocator]
 //   - [MTLSerializer.NewTextureWithDescriptorHeapOffsetUseOffsetAllocator]
+//   - [MTLSerializer.NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator]
 //   - [MTLSerializer.NotifyListenerForEventRefAtValueAllocator]
 //   - [MTLSerializer.PayloadFromReplyDataReplyDataSize]
+//   - [MTLSerializer.ReflectionSerializationVersion]
+//   - [MTLSerializer.SetReflectionSerializationVersion]
+//   - [MTLSerializer.ReleaseArgumentBufferLayoutRef]
 //   - [MTLSerializer.ReleaseArgumentEncoderRef]
 //   - [MTLSerializer.ReleaseBufferRef]
 //   - [MTLSerializer.ReleaseCommandBufferRef]
 //   - [MTLSerializer.ReleaseCommandQueueRef]
+//   - [MTLSerializer.ReleaseComputePipelineStateRef]
+//   - [MTLSerializer.ReleaseDepthStencilStateRef]
 //   - [MTLSerializer.ReleaseEventRef]
 //   - [MTLSerializer.ReleaseFenceRef]
+//   - [MTLSerializer.ReleaseFunctionRef]
+//   - [MTLSerializer.ReleaseHeapRef]
+//   - [MTLSerializer.ReleaseNotificationRef]
 //   - [MTLSerializer.ReleaseRenderPipelineStateRef]
+//   - [MTLSerializer.ReleaseSamplerStateRef]
 //   - [MTLSerializer.ReleaseTextureRef]
-//   - [MTLSerializer.ReplaceRegionMipmapLevelSliceDataSizeBytesPerRowBytesPerImageTextureAllocator]
 //   - [MTLSerializer.SharedEventSetSignaledValueEventRefAllocator]
 //   - [MTLSerializer.SharedEventSignaledValueForEventRefAllocator]
 //   - [MTLSerializer.SharedEventWaitSignaledValueTimeoutMSEventRefAllocator]
 //   - [MTLSerializer.SizeInfoForHeapAllocator]
+//   - [MTLSerializer.SupportsAsyncWithReply]
+//   - [MTLSerializer.SupportsCorrectBaseVertex]
+//   - [MTLSerializer.SupportsOpenGL]
 //   - [MTLSerializer.UniqueIdentifierForComputePipelineStateAllocator]
 //   - [MTLSerializer.UniqueIdentifierForRenderPipelineStateAllocator]
 //   - [MTLSerializer.UniqueIdentifierForSamplerStateAllocator]
 //   - [MTLSerializer.UniqueIdentifierForTextureAllocator]
-//   - [MTLSerializer.NewArgumentBufferLayoutRef]
-//   - [MTLSerializer.NewArgumentEncoderRef]
-//   - [MTLSerializer.NewComputePipelineStateRef]
-//   - [MTLSerializer.NewDepthStencilStateRef]
-//   - [MTLSerializer.NewDepthStencilStateWithDescriptorAllocator]
-//   - [MTLSerializer.NewEventRef]
-//   - [MTLSerializer.NewFenceRef]
-//   - [MTLSerializer.NewFunctionRef]
-//   - [MTLSerializer.NewHeapRef]
-//   - [MTLSerializer.NewNotificationRef]
-//   - [MTLSerializer.NewRenderPipelineStateRef]
-//   - [MTLSerializer.NewSamplerStateRef]
-//   - [MTLSerializer.NewSamplerStateWithDescriptorAllocator]
-//   - [MTLSerializer.NewTextureRef]
-//   - [MTLSerializer.NewTextureWithDescriptorAllocator]
-//   - [MTLSerializer.NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator]
-//   - [MTLSerializer.ReleaseDepthStencilStateRef]
-//   - [MTLSerializer.ReleaseFunctionRef]
-//   - [MTLSerializer.ReleaseNotificationRef]
-//   - [MTLSerializer.ReleaseSamplerStateRef]
 //   - [MTLSerializer.InitWithDevice]
-//   - [MTLSerializer.InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion]
 //   - [MTLSerializer.InitWithDeviceDeserializerGeneratesResourceRefs]
+//   - [MTLSerializer.InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion]
 //   - [MTLSerializer.InitWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefs]
 //   - [MTLSerializer.InitWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefsDeserializerVersion]
-//   - [MTLSerializer.DeserializerGeneratesResourceRefs]
-//   - [MTLSerializer.ReflectionSerializationVersion]
-//   - [MTLSerializer.SetReflectionSerializationVersion]
-//   - [MTLSerializer.SupportsOpenGL]
-//   - [MTLSerializer.SupportsCorrectBaseVertex]
-//   - [MTLSerializer.SupportsAsyncWithReply]
 type MTLSerializer struct {
 	objectivec.Object
 }
@@ -176,25 +171,14 @@ var _ IMTLSerializer = MTLSerializer{}
 //
 // # Methods
 //
-//   - [IMTLSerializer.NewSharedTextureWithHandle]
-//   - [IMTLSerializer.Dealloc]
-//   - [IMTLSerializer.NewDepthStencilStateWithDescriptor]
-//   - [IMTLSerializer.NewSamplerStateWithDescriptor]
-//   - [IMTLSerializer.NewTextureWithDescriptor]
-//   - [IMTLSerializer.DidModifyRangeBuffer]
-//   - [IMTLSerializer.ReleaseComputePipelineStateRef]
-//   - [IMTLSerializer.ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator]
-//   - [IMTLSerializer.ReleaseArgumentBufferLayoutRef]
-//   - [IMTLSerializer.ReleaseHeapRef]
 //   - [IMTLSerializer.ArgumentBufferLayoutConstantAtIndexLayoutRefAllocator]
 //   - [IMTLSerializer.ArgumentEncoderConstantAtIndexEncoderRefBufferRefAllocator]
 //   - [IMTLSerializer.ArgumentEncoderSetArgumentBufferOffsetEncoderRefAllocator]
 //   - [IMTLSerializer.ArgumentEncoderSetBuffersOffsetsWithRangeEncoderRefAllocator]
+//   - [IMTLSerializer.ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator]
 //   - [IMTLSerializer.ArgumentEncoderSetTexturesWithRangeEncoderRefAllocator]
 //   - [IMTLSerializer.BufferGPUAddressAllocator]
 //   - [IMTLSerializer.ComputePipelineWithReplyDataReplyDataSizePipelineInfoErrorMessage]
-//   - [IMTLSerializer.CopyImageBytesFromSourceToDestinationDataSizeRegionBytesPerRowBytesPerImageMipmapLevelSliceTexture]
-//   - [IMTLSerializer.DataSizeForRegionPixelFormatBytesPerRowBytesPerImage]
 //   - [IMTLSerializer.DeleteArgumentBufferLayoutRefAllocator]
 //   - [IMTLSerializer.DeleteArgumentEncoderRefAllocator]
 //   - [IMTLSerializer.DeleteBufferRefAllocator]
@@ -208,8 +192,9 @@ var _ IMTLSerializer = MTLSerializer{}
 //   - [IMTLSerializer.DeleteRenderPipelineStateRefAllocator]
 //   - [IMTLSerializer.DeleteSamplerStateRefAllocator]
 //   - [IMTLSerializer.DeleteTextureRefAllocator]
+//   - [IMTLSerializer.DeserializerGeneratesResourceRefs]
+//   - [IMTLSerializer.DidModifyRangeBuffer]
 //   - [IMTLSerializer.DoesAliasResourcesCountAllResourceAllocator]
-//   - [IMTLSerializer.GetBytesFromRegionBytesPerRowBytesPerImageMipmapLevelSliceTextureOutDataSize]
 //   - [IMTLSerializer.GetComputeInfoWithAllocator]
 //   - [IMTLSerializer.HandleNewObjectReplyDataReplyDataSize]
 //   - [IMTLSerializer.HandleNewObjectReplyDataReplyDataSizeErrorMessage]
@@ -219,102 +204,95 @@ var _ IMTLSerializer = MTLSerializer{}
 //   - [IMTLSerializer.MaxAvailableSizeWithAlignmentHeapAllocator]
 //   - [IMTLSerializer.MinimumLinearTextureAlignmentForPixelFormatAllocator]
 //   - [IMTLSerializer.MinimumTextureBufferAlignmentForPixelFormatAllocator]
+//   - [IMTLSerializer.NewArgumentBufferLayoutRef]
 //   - [IMTLSerializer.NewArgumentBufferLayoutWithStructTypeAllocator]
+//   - [IMTLSerializer.NewArgumentEncoderRef]
 //   - [IMTLSerializer.NewArgumentEncoderWithLayoutAllocator]
 //   - [IMTLSerializer.NewBufferRef]
 //   - [IMTLSerializer.NewBufferWithLengthOptionsHeapOffsetUseOffsetAllocator]
 //   - [IMTLSerializer.NewCommandBufferRef]
 //   - [IMTLSerializer.NewCommandQueueRef]
+//   - [IMTLSerializer.NewComputePipelineStateRef]
 //   - [IMTLSerializer.NewComputePipelineStateWithSerializedDescriptorAllocator]
+//   - [IMTLSerializer.NewDepthStencilStateRef]
+//   - [IMTLSerializer.NewDepthStencilStateWithDescriptor]
+//   - [IMTLSerializer.NewDepthStencilStateWithDescriptorAllocator]
+//   - [IMTLSerializer.NewEventRef]
+//   - [IMTLSerializer.NewFenceRef]
 //   - [IMTLSerializer.NewFenceWithAllocator]
+//   - [IMTLSerializer.NewFunctionRef]
 //   - [IMTLSerializer.NewFunctionWithIR]
+//   - [IMTLSerializer.NewHeapRef]
 //   - [IMTLSerializer.NewHeapWithDescriptorAllocator]
 //   - [IMTLSerializer.NewIOSurfaceTextureWithDescriptorPlaneAllocator]
+//   - [IMTLSerializer.NewNotificationRef]
+//   - [IMTLSerializer.NewRenderPipelineStateRef]
 //   - [IMTLSerializer.NewRenderPipelineStateWithSerializedDescriptorAllocator]
+//   - [IMTLSerializer.NewSamplerStateRef]
+//   - [IMTLSerializer.NewSamplerStateWithDescriptor]
+//   - [IMTLSerializer.NewSamplerStateWithDescriptorAllocator]
 //   - [IMTLSerializer.NewSharedEventWithAllocator]
 //   - [IMTLSerializer.NewSharedEventWithHandleAllocator]
 //   - [IMTLSerializer.NewSharedEventWithMachPortAllocator]
 //   - [IMTLSerializer.NewSharedEventWithOptionsAllocator]
 //   - [IMTLSerializer.NewSharedTextureWithDescriptorAllocator]
+//   - [IMTLSerializer.NewSharedTextureWithHandle]
+//   - [IMTLSerializer.NewTextureRef]
 //   - [IMTLSerializer.NewTextureViewWithPixelFormatBaseTextureAllocator]
 //   - [IMTLSerializer.NewTextureViewWithPixelFormatTextureTypeLevelsSlicesBaseTextureAllocator]
-//   - [IMTLSerializer.NewTextureViewWithPixelFormatTextureTypeLevelsSlicesSwizzleBaseTextureAllocator]
 //   - [IMTLSerializer.NewTextureWithBufferDescriptorOffsetBytesPerRowAllocator]
+//   - [IMTLSerializer.NewTextureWithDescriptor]
+//   - [IMTLSerializer.NewTextureWithDescriptorAllocator]
 //   - [IMTLSerializer.NewTextureWithDescriptorHeapOffsetUseOffsetAllocator]
+//   - [IMTLSerializer.NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator]
 //   - [IMTLSerializer.NotifyListenerForEventRefAtValueAllocator]
 //   - [IMTLSerializer.PayloadFromReplyDataReplyDataSize]
+//   - [IMTLSerializer.ReflectionSerializationVersion]
+//   - [IMTLSerializer.SetReflectionSerializationVersion]
+//   - [IMTLSerializer.ReleaseArgumentBufferLayoutRef]
 //   - [IMTLSerializer.ReleaseArgumentEncoderRef]
 //   - [IMTLSerializer.ReleaseBufferRef]
 //   - [IMTLSerializer.ReleaseCommandBufferRef]
 //   - [IMTLSerializer.ReleaseCommandQueueRef]
+//   - [IMTLSerializer.ReleaseComputePipelineStateRef]
+//   - [IMTLSerializer.ReleaseDepthStencilStateRef]
 //   - [IMTLSerializer.ReleaseEventRef]
 //   - [IMTLSerializer.ReleaseFenceRef]
+//   - [IMTLSerializer.ReleaseFunctionRef]
+//   - [IMTLSerializer.ReleaseHeapRef]
+//   - [IMTLSerializer.ReleaseNotificationRef]
 //   - [IMTLSerializer.ReleaseRenderPipelineStateRef]
+//   - [IMTLSerializer.ReleaseSamplerStateRef]
 //   - [IMTLSerializer.ReleaseTextureRef]
-//   - [IMTLSerializer.ReplaceRegionMipmapLevelSliceDataSizeBytesPerRowBytesPerImageTextureAllocator]
 //   - [IMTLSerializer.SharedEventSetSignaledValueEventRefAllocator]
 //   - [IMTLSerializer.SharedEventSignaledValueForEventRefAllocator]
 //   - [IMTLSerializer.SharedEventWaitSignaledValueTimeoutMSEventRefAllocator]
 //   - [IMTLSerializer.SizeInfoForHeapAllocator]
+//   - [IMTLSerializer.SupportsAsyncWithReply]
+//   - [IMTLSerializer.SupportsCorrectBaseVertex]
+//   - [IMTLSerializer.SupportsOpenGL]
 //   - [IMTLSerializer.UniqueIdentifierForComputePipelineStateAllocator]
 //   - [IMTLSerializer.UniqueIdentifierForRenderPipelineStateAllocator]
 //   - [IMTLSerializer.UniqueIdentifierForSamplerStateAllocator]
 //   - [IMTLSerializer.UniqueIdentifierForTextureAllocator]
-//   - [IMTLSerializer.NewArgumentBufferLayoutRef]
-//   - [IMTLSerializer.NewArgumentEncoderRef]
-//   - [IMTLSerializer.NewComputePipelineStateRef]
-//   - [IMTLSerializer.NewDepthStencilStateRef]
-//   - [IMTLSerializer.NewDepthStencilStateWithDescriptorAllocator]
-//   - [IMTLSerializer.NewEventRef]
-//   - [IMTLSerializer.NewFenceRef]
-//   - [IMTLSerializer.NewFunctionRef]
-//   - [IMTLSerializer.NewHeapRef]
-//   - [IMTLSerializer.NewNotificationRef]
-//   - [IMTLSerializer.NewRenderPipelineStateRef]
-//   - [IMTLSerializer.NewSamplerStateRef]
-//   - [IMTLSerializer.NewSamplerStateWithDescriptorAllocator]
-//   - [IMTLSerializer.NewTextureRef]
-//   - [IMTLSerializer.NewTextureWithDescriptorAllocator]
-//   - [IMTLSerializer.NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator]
-//   - [IMTLSerializer.ReleaseDepthStencilStateRef]
-//   - [IMTLSerializer.ReleaseFunctionRef]
-//   - [IMTLSerializer.ReleaseNotificationRef]
-//   - [IMTLSerializer.ReleaseSamplerStateRef]
 //   - [IMTLSerializer.InitWithDevice]
-//   - [IMTLSerializer.InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion]
 //   - [IMTLSerializer.InitWithDeviceDeserializerGeneratesResourceRefs]
+//   - [IMTLSerializer.InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion]
 //   - [IMTLSerializer.InitWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefs]
 //   - [IMTLSerializer.InitWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefsDeserializerVersion]
-//   - [IMTLSerializer.DeserializerGeneratesResourceRefs]
-//   - [IMTLSerializer.ReflectionSerializationVersion]
-//   - [IMTLSerializer.SetReflectionSerializationVersion]
-//   - [IMTLSerializer.SupportsOpenGL]
-//   - [IMTLSerializer.SupportsCorrectBaseVertex]
-//   - [IMTLSerializer.SupportsAsyncWithReply]
 type IMTLSerializer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	NewSharedTextureWithHandle(handle objectivec.IObject) uint32
-	Dealloc()
-	NewDepthStencilStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
-	NewSamplerStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
-	NewTextureWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
-	DidModifyRangeBuffer(range_ unsafe.Pointer, buffer objectivec.IObject) objectivec.IObject
-	ReleaseComputePipelineStateRef(ref uint32)
-	ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator(states []objectivec.IObject, range_ unsafe.Pointer, ref uint32, allocator objectivec.IObject)
-	ReleaseArgumentBufferLayoutRef(ref uint32)
-	ReleaseHeapRef(ref uint32)
 	ArgumentBufferLayoutConstantAtIndexLayoutRefAllocator(index uint64, ref uint32, allocator objectivec.IObject)
 	ArgumentEncoderConstantAtIndexEncoderRefBufferRefAllocator(index uint64, ref uint32, ref2 uint32, allocator objectivec.IObject)
 	ArgumentEncoderSetArgumentBufferOffsetEncoderRefAllocator(buffer objectivec.IObject, offset uint64, ref uint32, allocator objectivec.IObject)
-	ArgumentEncoderSetBuffersOffsetsWithRangeEncoderRefAllocator(buffers []objectivec.IObject, offsets *uint64, range_ unsafe.Pointer, ref uint32, allocator objectivec.IObject)
-	ArgumentEncoderSetTexturesWithRangeEncoderRefAllocator(textures []objectivec.IObject, range_ unsafe.Pointer, ref uint32, allocator objectivec.IObject)
-	BufferGPUAddressAllocator(gpuaddress objectivec.IObject, allocator objectivec.IObject)
+	ArgumentEncoderSetBuffersOffsetsWithRangeEncoderRefAllocator(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange, ref uint32, allocator objectivec.IObject)
+	ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator(states []objectivec.IObject, range_ foundation.NSRange, ref uint32, allocator objectivec.IObject)
+	ArgumentEncoderSetTexturesWithRangeEncoderRefAllocator(textures []objectivec.IObject, range_ foundation.NSRange, ref uint32, allocator objectivec.IObject)
+	BufferGPUAddressAllocator(gPUAddress objectivec.IObject, allocator objectivec.IObject)
 	ComputePipelineWithReplyDataReplyDataSizePipelineInfoErrorMessage(data unsafe.Pointer, size uint64, info unsafe.Pointer, message []objectivec.IObject) uint32
-	CopyImageBytesFromSourceToDestinationDataSizeRegionBytesPerRowBytesPerImageMipmapLevelSliceTexture(source string, destination string, size uint64, region unsafe.Pointer, row uint64, image uint64, level uint64, slice uint64, texture objectivec.IObject)
-	DataSizeForRegionPixelFormatBytesPerRowBytesPerImage(region unsafe.Pointer, format uint64, row uint64, image uint64) uint64
 	DeleteArgumentBufferLayoutRefAllocator(ref uint32, allocator objectivec.IObject)
 	DeleteArgumentEncoderRefAllocator(ref uint32, allocator objectivec.IObject)
 	DeleteBufferRefAllocator(ref uint32, allocator objectivec.IObject)
@@ -328,8 +306,9 @@ type IMTLSerializer interface {
 	DeleteRenderPipelineStateRefAllocator(ref uint32, allocator objectivec.IObject)
 	DeleteSamplerStateRefAllocator(ref uint32, allocator objectivec.IObject)
 	DeleteTextureRefAllocator(ref uint32, allocator objectivec.IObject)
+	DeserializerGeneratesResourceRefs() bool
+	DidModifyRangeBuffer(range_ foundation.NSRange, buffer objectivec.IObject) objectivec.IObject
 	DoesAliasResourcesCountAllResourceAllocator(resources []objectivec.IObject, count uint64, all bool, resource objectivec.IObject, allocator objectivec.IObject)
-	GetBytesFromRegionBytesPerRowBytesPerImageMipmapLevelSliceTextureOutDataSize(region unsafe.Pointer, row uint64, image uint64, level uint64, slice uint64, texture objectivec.IObject, size *uint64) objectivec.IObject
 	GetComputeInfoWithAllocator(allocator objectivec.IObject)
 	HandleNewObjectReplyDataReplyDataSize(data unsafe.Pointer, size uint64) uint32
 	HandleNewObjectReplyDataReplyDataSizeErrorMessage(data unsafe.Pointer, size uint64, message []objectivec.IObject) uint32
@@ -339,78 +318,82 @@ type IMTLSerializer interface {
 	MaxAvailableSizeWithAlignmentHeapAllocator(alignment uint64, heap objectivec.IObject, allocator objectivec.IObject)
 	MinimumLinearTextureAlignmentForPixelFormatAllocator(format uint64, allocator objectivec.IObject)
 	MinimumTextureBufferAlignmentForPixelFormatAllocator(format uint64, allocator objectivec.IObject)
+	NewArgumentBufferLayoutRef() uint32
 	NewArgumentBufferLayoutWithStructTypeAllocator(type_ objectivec.IObject, allocator objectivec.IObject) uint32
+	NewArgumentEncoderRef() uint32
 	NewArgumentEncoderWithLayoutAllocator(layout uint32, allocator objectivec.IObject) uint32
 	NewBufferRef() uint32
 	NewBufferWithLengthOptionsHeapOffsetUseOffsetAllocator(length uint64, options uint64, heap objectivec.IObject, offset uint64, offset2 bool, allocator objectivec.IObject) uint32
 	NewCommandBufferRef() uint32
 	NewCommandQueueRef() uint32
+	NewComputePipelineStateRef() uint32
 	NewComputePipelineStateWithSerializedDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
+	NewDepthStencilStateRef() uint32
+	NewDepthStencilStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
+	NewDepthStencilStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
+	NewEventRef() uint32
+	NewFenceRef() uint32
 	NewFenceWithAllocator(allocator objectivec.IObject) uint32
+	NewFunctionRef() uint32
 	NewFunctionWithIR(ir objectivec.IObject) uint32
+	NewHeapRef() uint32
 	NewHeapWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
 	NewIOSurfaceTextureWithDescriptorPlaneAllocator(descriptor objectivec.IObject, plane uint64, allocator objectivec.IObject) uint32
+	NewNotificationRef() uint32
+	NewRenderPipelineStateRef() uint32
 	NewRenderPipelineStateWithSerializedDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
+	NewSamplerStateRef() uint32
+	NewSamplerStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
+	NewSamplerStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
 	NewSharedEventWithAllocator(allocator objectivec.IObject) uint32
 	NewSharedEventWithHandleAllocator(handle objectivec.IObject, allocator objectivec.IObject) uint32
 	NewSharedEventWithMachPortAllocator(port uint32, allocator objectivec.IObject) uint32
 	NewSharedEventWithOptionsAllocator(options int64, allocator objectivec.IObject) uint32
 	NewSharedTextureWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
+	NewSharedTextureWithHandle(handle objectivec.IObject) uint32
+	NewTextureRef() uint32
 	NewTextureViewWithPixelFormatBaseTextureAllocator(format uint64, texture objectivec.IObject, allocator objectivec.IObject) uint32
-	NewTextureViewWithPixelFormatTextureTypeLevelsSlicesBaseTextureAllocator(format uint64, type_ uint64, levels unsafe.Pointer, slices unsafe.Pointer, texture objectivec.IObject, allocator objectivec.IObject) uint32
-	NewTextureViewWithPixelFormatTextureTypeLevelsSlicesSwizzleBaseTextureAllocator(format uint64, type_ uint64, levels unsafe.Pointer, slices unsafe.Pointer, swizzle unsafe.Pointer, texture objectivec.IObject, allocator objectivec.IObject) uint32
+	NewTextureViewWithPixelFormatTextureTypeLevelsSlicesBaseTextureAllocator(format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, texture objectivec.IObject, allocator objectivec.IObject) uint32
 	NewTextureWithBufferDescriptorOffsetBytesPerRowAllocator(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64, allocator objectivec.IObject) uint32
+	NewTextureWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
+	NewTextureWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
 	NewTextureWithDescriptorHeapOffsetUseOffsetAllocator(descriptor objectivec.IObject, heap objectivec.IObject, offset uint64, offset2 bool, allocator objectivec.IObject) uint32
+	NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64, allocator objectivec.IObject) uint32
 	NotifyListenerForEventRefAtValueAllocator(ref uint32, value uint64, allocator objectivec.IObject) uint32
 	PayloadFromReplyDataReplyDataSize(data string, size uint64) string
+	ReflectionSerializationVersion() uint64
+	SetReflectionSerializationVersion(value uint64)
+	ReleaseArgumentBufferLayoutRef(ref uint32)
 	ReleaseArgumentEncoderRef(ref uint32)
 	ReleaseBufferRef(ref uint32)
 	ReleaseCommandBufferRef(ref uint32)
 	ReleaseCommandQueueRef(ref uint32)
+	ReleaseComputePipelineStateRef(ref uint32)
+	ReleaseDepthStencilStateRef(ref uint32)
 	ReleaseEventRef(ref uint32)
 	ReleaseFenceRef(ref uint32)
+	ReleaseFunctionRef(ref uint32)
+	ReleaseHeapRef(ref uint32)
+	ReleaseNotificationRef(ref uint32)
 	ReleaseRenderPipelineStateRef(ref uint32)
+	ReleaseSamplerStateRef(ref uint32)
 	ReleaseTextureRef(ref uint32)
-	ReplaceRegionMipmapLevelSliceDataSizeBytesPerRowBytesPerImageTextureAllocator(region unsafe.Pointer, level uint64, slice uint64, size uint64, row uint64, image uint64, texture objectivec.IObject, allocator objectivec.IObject) unsafe.Pointer
 	SharedEventSetSignaledValueEventRefAllocator(value uint64, ref uint32, allocator objectivec.IObject)
 	SharedEventSignaledValueForEventRefAllocator(ref uint32, allocator objectivec.IObject)
 	SharedEventWaitSignaledValueTimeoutMSEventRefAllocator(value uint64, ms uint64, ref uint32, allocator objectivec.IObject)
 	SizeInfoForHeapAllocator(heap objectivec.IObject, allocator objectivec.IObject)
+	SupportsAsyncWithReply() bool
+	SupportsCorrectBaseVertex() bool
+	SupportsOpenGL() bool
 	UniqueIdentifierForComputePipelineStateAllocator(state objectivec.IObject, allocator objectivec.IObject)
 	UniqueIdentifierForRenderPipelineStateAllocator(state objectivec.IObject, allocator objectivec.IObject)
 	UniqueIdentifierForSamplerStateAllocator(state objectivec.IObject, allocator objectivec.IObject)
 	UniqueIdentifierForTextureAllocator(texture objectivec.IObject, allocator objectivec.IObject)
-	NewArgumentBufferLayoutRef() uint32
-	NewArgumentEncoderRef() uint32
-	NewComputePipelineStateRef() uint32
-	NewDepthStencilStateRef() uint32
-	NewDepthStencilStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
-	NewEventRef() uint32
-	NewFenceRef() uint32
-	NewFunctionRef() uint32
-	NewHeapRef() uint32
-	NewNotificationRef() uint32
-	NewRenderPipelineStateRef() uint32
-	NewSamplerStateRef() uint32
-	NewSamplerStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
-	NewTextureRef() uint32
-	NewTextureWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32
-	NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64, allocator objectivec.IObject) uint32
-	ReleaseDepthStencilStateRef(ref uint32)
-	ReleaseFunctionRef(ref uint32)
-	ReleaseNotificationRef(ref uint32)
-	ReleaseSamplerStateRef(ref uint32)
 	InitWithDevice(device objectivec.IObject) MTLSerializer
-	InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, refs bool, version uint32) MTLSerializer
 	InitWithDeviceDeserializerGeneratesResourceRefs(device objectivec.IObject, refs bool) MTLSerializer
+	InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, refs bool, version uint32) MTLSerializer
 	InitWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefs(device objectivec.IObject, allocator objectivec.IObject, refs bool) MTLSerializer
 	InitWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, allocator objectivec.IObject, refs bool, version uint32) MTLSerializer
-	DeserializerGeneratesResourceRefs() bool
-	ReflectionSerializationVersion() uint64
-	SetReflectionSerializationVersion(value uint64)
-	SupportsOpenGL() bool
-	SupportsCorrectBaseVertex() bool
-	SupportsAsyncWithReply() bool
 }
 
 // Init initializes the instance.
@@ -432,71 +415,36 @@ func NewMTLSerializer() MTLSerializer {
 	return rv
 }
 
-func NewSerializerWithDevice(device objectivec.IObject) MTLSerializer {
+func NewMTLSerializerWithDevice(device objectivec.IObject) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MTLSerializerFromID(rv)
 }
 
-func NewSerializerWithDeviceDeserializerGeneratesResourceRefs(device objectivec.IObject, refs bool) MTLSerializer {
+func NewMTLSerializerWithDeviceDeserializerGeneratesResourceRefs(device objectivec.IObject, refs bool) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:"), device, refs)
 	return MTLSerializerFromID(rv)
 }
 
-func NewSerializerWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, refs bool, version uint32) MTLSerializer {
+func NewMTLSerializerWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, refs bool, version uint32) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:deserializerVersion:"), device, refs, version)
 	return MTLSerializerFromID(rv)
 }
 
-func NewSerializerWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefs(device objectivec.IObject, allocator objectivec.IObject, refs bool) MTLSerializer {
+func NewMTLSerializerWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefs(device objectivec.IObject, allocator objectivec.IObject, refs bool) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:objectRefAllocator:deserializerGeneratesResourceRefs:"), device, allocator, refs)
 	return MTLSerializerFromID(rv)
 }
 
-func NewSerializerWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, allocator objectivec.IObject, refs bool, version uint32) MTLSerializer {
+func NewMTLSerializerWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, allocator objectivec.IObject, refs bool, version uint32) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:objectRefAllocator:deserializerGeneratesResourceRefs:deserializerVersion:"), device, allocator, refs, version)
 	return MTLSerializerFromID(rv)
 }
 
-func (m MTLSerializer) NewSharedTextureWithHandle(handle objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newSharedTextureWithHandle:"), handle)
-	return rv
-}
-func (m MTLSerializer) Dealloc() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dealloc"))
-}
-func (m MTLSerializer) NewDepthStencilStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newDepthStencilStateWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLSerializer) NewSamplerStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSamplerStateWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLSerializer) NewTextureWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newTextureWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLSerializer) DidModifyRangeBuffer(range_ unsafe.Pointer, buffer objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("didModifyRange:buffer:"), range_, buffer)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLSerializer) ReleaseComputePipelineStateRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseComputePipelineStateRef:"), ref)
-}
-func (m MTLSerializer) ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator(states []objectivec.IObject, range_ unsafe.Pointer, ref uint32, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("argumentEncoderSetSamplerStates:withRange:encoderRef:allocator:"), objectivec.IObjectSliceToNSArray(states), range_, ref, allocator)
-}
-func (m MTLSerializer) ReleaseArgumentBufferLayoutRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseArgumentBufferLayoutRef:"), ref)
-}
-func (m MTLSerializer) ReleaseHeapRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseHeapRef:"), ref)
-}
 func (m MTLSerializer) ArgumentBufferLayoutConstantAtIndexLayoutRefAllocator(index uint64, ref uint32, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("argumentBufferLayoutConstantAtIndex:layoutRef:allocator:"), index, ref, allocator)
 }
@@ -506,24 +454,20 @@ func (m MTLSerializer) ArgumentEncoderConstantAtIndexEncoderRefBufferRefAllocato
 func (m MTLSerializer) ArgumentEncoderSetArgumentBufferOffsetEncoderRefAllocator(buffer objectivec.IObject, offset uint64, ref uint32, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("argumentEncoderSetArgumentBuffer:offset:encoderRef:allocator:"), buffer, offset, ref, allocator)
 }
-func (m MTLSerializer) ArgumentEncoderSetBuffersOffsetsWithRangeEncoderRefAllocator(buffers []objectivec.IObject, offsets *uint64, range_ unsafe.Pointer, ref uint32, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("argumentEncoderSetBuffers:offsets:withRange:encoderRef:allocator:"), objectivec.IObjectSliceToNSArray(buffers), unsafe.Pointer(offsets), range_, ref, allocator)
+func (m MTLSerializer) ArgumentEncoderSetBuffersOffsetsWithRangeEncoderRefAllocator(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange, ref uint32, allocator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("argumentEncoderSetBuffers:offsets:withRange:encoderRef:allocator:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_, ref, allocator)
 }
-func (m MTLSerializer) ArgumentEncoderSetTexturesWithRangeEncoderRefAllocator(textures []objectivec.IObject, range_ unsafe.Pointer, ref uint32, allocator objectivec.IObject) {
+func (m MTLSerializer) ArgumentEncoderSetSamplerStatesWithRangeEncoderRefAllocator(states []objectivec.IObject, range_ foundation.NSRange, ref uint32, allocator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("argumentEncoderSetSamplerStates:withRange:encoderRef:allocator:"), objectivec.IObjectSliceToNSArray(states), range_, ref, allocator)
+}
+func (m MTLSerializer) ArgumentEncoderSetTexturesWithRangeEncoderRefAllocator(textures []objectivec.IObject, range_ foundation.NSRange, ref uint32, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("argumentEncoderSetTextures:withRange:encoderRef:allocator:"), objectivec.IObjectSliceToNSArray(textures), range_, ref, allocator)
 }
-func (m MTLSerializer) BufferGPUAddressAllocator(gpuaddress objectivec.IObject, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("bufferGPUAddress:allocator:"), gpuaddress, allocator)
+func (m MTLSerializer) BufferGPUAddressAllocator(gPUAddress objectivec.IObject, allocator objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("bufferGPUAddress:allocator:"), gPUAddress, allocator)
 }
 func (m MTLSerializer) ComputePipelineWithReplyDataReplyDataSizePipelineInfoErrorMessage(data unsafe.Pointer, size uint64, info unsafe.Pointer, message []objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("computePipelineWithReplyData:replyDataSize:pipelineInfo:errorMessage:"), data, size, info, objectivec.IObjectSliceToNSArray(message))
-	return rv
-}
-func (m MTLSerializer) CopyImageBytesFromSourceToDestinationDataSizeRegionBytesPerRowBytesPerImageMipmapLevelSliceTexture(source string, destination string, size uint64, region unsafe.Pointer, row uint64, image uint64, level uint64, slice uint64, texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyImageBytesFromSource:toDestination:dataSize:region:bytesPerRow:bytesPerImage:mipmapLevel:slice:texture:"), unsafe.Pointer(unsafe.StringData(source+"\x00")), unsafe.Pointer(unsafe.StringData(destination+"\x00")), size, region, row, image, level, slice, texture)
-}
-func (m MTLSerializer) DataSizeForRegionPixelFormatBytesPerRowBytesPerImage(region unsafe.Pointer, format uint64, row uint64, image uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("dataSizeForRegion:pixelFormat:bytesPerRow:bytesPerImage:"), region, format, row, image)
 	return rv
 }
 func (m MTLSerializer) DeleteArgumentBufferLayoutRefAllocator(ref uint32, allocator objectivec.IObject) {
@@ -565,12 +509,12 @@ func (m MTLSerializer) DeleteSamplerStateRefAllocator(ref uint32, allocator obje
 func (m MTLSerializer) DeleteTextureRefAllocator(ref uint32, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteTextureRef:allocator:"), ref, allocator)
 }
+func (m MTLSerializer) DidModifyRangeBuffer(range_ foundation.NSRange, buffer objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("didModifyRange:buffer:"), range_, buffer)
+	return objectivec.Object{ID: rv}
+}
 func (m MTLSerializer) DoesAliasResourcesCountAllResourceAllocator(resources []objectivec.IObject, count uint64, all bool, resource objectivec.IObject, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("doesAliasResources:count:all:resource:allocator:"), objc.CArray(resources), count, all, resource, allocator)
-}
-func (m MTLSerializer) GetBytesFromRegionBytesPerRowBytesPerImageMipmapLevelSliceTextureOutDataSize(region unsafe.Pointer, row uint64, image uint64, level uint64, slice uint64, texture objectivec.IObject, size *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBytesFromRegion:bytesPerRow:bytesPerImage:mipmapLevel:slice:texture:outDataSize:"), region, row, image, level, slice, texture, unsafe.Pointer(size))
-	return objectivec.Object{ID: rv}
 }
 func (m MTLSerializer) GetComputeInfoWithAllocator(allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getComputeInfoWithAllocator:"), allocator)
@@ -601,8 +545,16 @@ func (m MTLSerializer) MinimumLinearTextureAlignmentForPixelFormatAllocator(form
 func (m MTLSerializer) MinimumTextureBufferAlignmentForPixelFormatAllocator(format uint64, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("minimumTextureBufferAlignmentForPixelFormat:allocator:"), format, allocator)
 }
+func (m MTLSerializer) NewArgumentBufferLayoutRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newArgumentBufferLayoutRef"))
+	return rv
+}
 func (m MTLSerializer) NewArgumentBufferLayoutWithStructTypeAllocator(type_ objectivec.IObject, allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newArgumentBufferLayoutWithStructType:allocator:"), type_, allocator)
+	return rv
+}
+func (m MTLSerializer) NewArgumentEncoderRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newArgumentEncoderRef"))
 	return rv
 }
 func (m MTLSerializer) NewArgumentEncoderWithLayoutAllocator(layout uint32, allocator objectivec.IObject) uint32 {
@@ -625,16 +577,48 @@ func (m MTLSerializer) NewCommandQueueRef() uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newCommandQueueRef"))
 	return rv
 }
+func (m MTLSerializer) NewComputePipelineStateRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newComputePipelineStateRef"))
+	return rv
+}
 func (m MTLSerializer) NewComputePipelineStateWithSerializedDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newComputePipelineStateWithSerializedDescriptor:allocator:"), descriptor, allocator)
+	return rv
+}
+func (m MTLSerializer) NewDepthStencilStateRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newDepthStencilStateRef"))
+	return rv
+}
+func (m MTLSerializer) NewDepthStencilStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newDepthStencilStateWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLSerializer) NewDepthStencilStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newDepthStencilStateWithDescriptor:allocator:"), descriptor, allocator)
+	return rv
+}
+func (m MTLSerializer) NewEventRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newEventRef"))
+	return rv
+}
+func (m MTLSerializer) NewFenceRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newFenceRef"))
 	return rv
 }
 func (m MTLSerializer) NewFenceWithAllocator(allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newFenceWithAllocator:"), allocator)
 	return rv
 }
+func (m MTLSerializer) NewFunctionRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newFunctionRef"))
+	return rv
+}
 func (m MTLSerializer) NewFunctionWithIR(ir objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newFunctionWithIR:"), ir)
+	return rv
+}
+func (m MTLSerializer) NewHeapRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newHeapRef"))
 	return rv
 }
 func (m MTLSerializer) NewHeapWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
@@ -645,8 +629,28 @@ func (m MTLSerializer) NewIOSurfaceTextureWithDescriptorPlaneAllocator(descripto
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newIOSurfaceTextureWithDescriptor:plane:allocator:"), descriptor, plane, allocator)
 	return rv
 }
+func (m MTLSerializer) NewNotificationRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newNotificationRef"))
+	return rv
+}
+func (m MTLSerializer) NewRenderPipelineStateRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newRenderPipelineStateRef"))
+	return rv
+}
 func (m MTLSerializer) NewRenderPipelineStateWithSerializedDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newRenderPipelineStateWithSerializedDescriptor:allocator:"), descriptor, allocator)
+	return rv
+}
+func (m MTLSerializer) NewSamplerStateRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newSamplerStateRef"))
+	return rv
+}
+func (m MTLSerializer) NewSamplerStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSamplerStateWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLSerializer) NewSamplerStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newSamplerStateWithDescriptor:allocator:"), descriptor, allocator)
 	return rv
 }
 func (m MTLSerializer) NewSharedEventWithAllocator(allocator objectivec.IObject) uint32 {
@@ -669,24 +673,40 @@ func (m MTLSerializer) NewSharedTextureWithDescriptorAllocator(descriptor object
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newSharedTextureWithDescriptor:allocator:"), descriptor, allocator)
 	return rv
 }
+func (m MTLSerializer) NewSharedTextureWithHandle(handle objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newSharedTextureWithHandle:"), handle)
+	return rv
+}
+func (m MTLSerializer) NewTextureRef() uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureRef"))
+	return rv
+}
 func (m MTLSerializer) NewTextureViewWithPixelFormatBaseTextureAllocator(format uint64, texture objectivec.IObject, allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureViewWithPixelFormat:baseTexture:allocator:"), format, texture, allocator)
 	return rv
 }
-func (m MTLSerializer) NewTextureViewWithPixelFormatTextureTypeLevelsSlicesBaseTextureAllocator(format uint64, type_ uint64, levels unsafe.Pointer, slices unsafe.Pointer, texture objectivec.IObject, allocator objectivec.IObject) uint32 {
+func (m MTLSerializer) NewTextureViewWithPixelFormatTextureTypeLevelsSlicesBaseTextureAllocator(format uint64, type_ uint64, levels foundation.NSRange, slices foundation.NSRange, texture objectivec.IObject, allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureViewWithPixelFormat:textureType:levels:slices:baseTexture:allocator:"), format, type_, levels, slices, texture, allocator)
-	return rv
-}
-func (m MTLSerializer) NewTextureViewWithPixelFormatTextureTypeLevelsSlicesSwizzleBaseTextureAllocator(format uint64, type_ uint64, levels unsafe.Pointer, slices unsafe.Pointer, swizzle unsafe.Pointer, texture objectivec.IObject, allocator objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureViewWithPixelFormat:textureType:levels:slices:swizzle:baseTexture:allocator:"), format, type_, levels, slices, swizzle, texture, allocator)
 	return rv
 }
 func (m MTLSerializer) NewTextureWithBufferDescriptorOffsetBytesPerRowAllocator(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64, allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureWithBuffer:descriptor:offset:bytesPerRow:allocator:"), buffer, descriptor, offset, row, allocator)
 	return rv
 }
+func (m MTLSerializer) NewTextureWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newTextureWithDescriptor:"), descriptor)
+	return objectivec.Object{ID: rv}
+}
+func (m MTLSerializer) NewTextureWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureWithDescriptor:allocator:"), descriptor, allocator)
+	return rv
+}
 func (m MTLSerializer) NewTextureWithDescriptorHeapOffsetUseOffsetAllocator(descriptor objectivec.IObject, heap objectivec.IObject, offset uint64, offset2 bool, allocator objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureWithDescriptor:heap:offset:useOffset:allocator:"), descriptor, heap, offset, offset2, allocator)
+	return rv
+}
+func (m MTLSerializer) NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64, allocator objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTiledTextureWithBuffer:descriptor:offset:bytesPerRow:allocator:"), buffer, descriptor, offset, row, allocator)
 	return rv
 }
 func (m MTLSerializer) NotifyListenerForEventRefAtValueAllocator(ref uint32, value uint64, allocator objectivec.IObject) uint32 {
@@ -696,6 +716,9 @@ func (m MTLSerializer) NotifyListenerForEventRefAtValueAllocator(ref uint32, val
 func (m MTLSerializer) PayloadFromReplyDataReplyDataSize(data string, size uint64) string {
 	rv := objc.SendIfResponds[*byte](m.ID, objc.Sel("payloadFromReplyData:replyDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
 	return objc.GoString(rv)
+}
+func (m MTLSerializer) ReleaseArgumentBufferLayoutRef(ref uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseArgumentBufferLayoutRef:"), ref)
 }
 func (m MTLSerializer) ReleaseArgumentEncoderRef(ref uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseArgumentEncoderRef:"), ref)
@@ -709,21 +732,35 @@ func (m MTLSerializer) ReleaseCommandBufferRef(ref uint32) {
 func (m MTLSerializer) ReleaseCommandQueueRef(ref uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseCommandQueueRef:"), ref)
 }
+func (m MTLSerializer) ReleaseComputePipelineStateRef(ref uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseComputePipelineStateRef:"), ref)
+}
+func (m MTLSerializer) ReleaseDepthStencilStateRef(ref uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseDepthStencilStateRef:"), ref)
+}
 func (m MTLSerializer) ReleaseEventRef(ref uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseEventRef:"), ref)
 }
 func (m MTLSerializer) ReleaseFenceRef(ref uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseFenceRef:"), ref)
 }
+func (m MTLSerializer) ReleaseFunctionRef(ref uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseFunctionRef:"), ref)
+}
+func (m MTLSerializer) ReleaseHeapRef(ref uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseHeapRef:"), ref)
+}
+func (m MTLSerializer) ReleaseNotificationRef(ref uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseNotificationRef:"), ref)
+}
 func (m MTLSerializer) ReleaseRenderPipelineStateRef(ref uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseRenderPipelineStateRef:"), ref)
 }
+func (m MTLSerializer) ReleaseSamplerStateRef(ref uint32) {
+	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseSamplerStateRef:"), ref)
+}
 func (m MTLSerializer) ReleaseTextureRef(ref uint32) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseTextureRef:"), ref)
-}
-func (m MTLSerializer) ReplaceRegionMipmapLevelSliceDataSizeBytesPerRowBytesPerImageTextureAllocator(region unsafe.Pointer, level uint64, slice uint64, size uint64, row uint64, image uint64, texture objectivec.IObject, allocator objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("replaceRegion:mipmapLevel:slice:dataSize:bytesPerRow:bytesPerImage:texture:allocator:"), region, level, slice, size, row, image, texture, allocator)
-	return rv
 }
 func (m MTLSerializer) SharedEventSetSignaledValueEventRefAllocator(value uint64, ref uint32, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("sharedEventSetSignaledValue:eventRef:allocator:"), value, ref, allocator)
@@ -749,92 +786,16 @@ func (m MTLSerializer) UniqueIdentifierForSamplerStateAllocator(state objectivec
 func (m MTLSerializer) UniqueIdentifierForTextureAllocator(texture objectivec.IObject, allocator objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("uniqueIdentifierForTexture:allocator:"), texture, allocator)
 }
-func (m MTLSerializer) NewArgumentBufferLayoutRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newArgumentBufferLayoutRef"))
-	return rv
-}
-func (m MTLSerializer) NewArgumentEncoderRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newArgumentEncoderRef"))
-	return rv
-}
-func (m MTLSerializer) NewComputePipelineStateRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newComputePipelineStateRef"))
-	return rv
-}
-func (m MTLSerializer) NewDepthStencilStateRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newDepthStencilStateRef"))
-	return rv
-}
-func (m MTLSerializer) NewDepthStencilStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newDepthStencilStateWithDescriptor:allocator:"), descriptor, allocator)
-	return rv
-}
-func (m MTLSerializer) NewEventRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newEventRef"))
-	return rv
-}
-func (m MTLSerializer) NewFenceRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newFenceRef"))
-	return rv
-}
-func (m MTLSerializer) NewFunctionRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newFunctionRef"))
-	return rv
-}
-func (m MTLSerializer) NewHeapRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newHeapRef"))
-	return rv
-}
-func (m MTLSerializer) NewNotificationRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newNotificationRef"))
-	return rv
-}
-func (m MTLSerializer) NewRenderPipelineStateRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newRenderPipelineStateRef"))
-	return rv
-}
-func (m MTLSerializer) NewSamplerStateRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newSamplerStateRef"))
-	return rv
-}
-func (m MTLSerializer) NewSamplerStateWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newSamplerStateWithDescriptor:allocator:"), descriptor, allocator)
-	return rv
-}
-func (m MTLSerializer) NewTextureRef() uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureRef"))
-	return rv
-}
-func (m MTLSerializer) NewTextureWithDescriptorAllocator(descriptor objectivec.IObject, allocator objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTextureWithDescriptor:allocator:"), descriptor, allocator)
-	return rv
-}
-func (m MTLSerializer) NewTiledTextureWithBufferDescriptorOffsetBytesPerRowAllocator(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64, allocator objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](m.ID, objc.Sel("newTiledTextureWithBuffer:descriptor:offset:bytesPerRow:allocator:"), buffer, descriptor, offset, row, allocator)
-	return rv
-}
-func (m MTLSerializer) ReleaseDepthStencilStateRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseDepthStencilStateRef:"), ref)
-}
-func (m MTLSerializer) ReleaseFunctionRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseFunctionRef:"), ref)
-}
-func (m MTLSerializer) ReleaseNotificationRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseNotificationRef:"), ref)
-}
-func (m MTLSerializer) ReleaseSamplerStateRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("releaseSamplerStateRef:"), ref)
-}
 func (m MTLSerializer) InitWithDevice(device objectivec.IObject) MTLSerializer {
 	rv := objc.SendIfResponds[MTLSerializer](m.ID, objc.Sel("initWithDevice:"), device)
 	return rv
 }
-func (m MTLSerializer) InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, refs bool, version uint32) MTLSerializer {
-	rv := objc.SendIfResponds[MTLSerializer](m.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:deserializerVersion:"), device, refs, version)
-	return rv
-}
 func (m MTLSerializer) InitWithDeviceDeserializerGeneratesResourceRefs(device objectivec.IObject, refs bool) MTLSerializer {
 	rv := objc.SendIfResponds[MTLSerializer](m.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:"), device, refs)
+	return rv
+}
+func (m MTLSerializer) InitWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, refs bool, version uint32) MTLSerializer {
+	rv := objc.SendIfResponds[MTLSerializer](m.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:deserializerVersion:"), device, refs, version)
 	return rv
 }
 func (m MTLSerializer) InitWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefs(device objectivec.IObject, allocator objectivec.IObject, refs bool) MTLSerializer {
@@ -857,15 +818,15 @@ func (m MTLSerializer) ReflectionSerializationVersion() uint64 {
 func (m MTLSerializer) SetReflectionSerializationVersion(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setReflectionSerializationVersion:"), value)
 }
-func (m MTLSerializer) SupportsOpenGL() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsOpenGL"))
+func (m MTLSerializer) SupportsAsyncWithReply() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsAsyncWithReply"))
 	return rv
 }
 func (m MTLSerializer) SupportsCorrectBaseVertex() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsCorrectBaseVertex"))
 	return rv
 }
-func (m MTLSerializer) SupportsAsyncWithReply() bool {
-	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsAsyncWithReply"))
+func (m MTLSerializer) SupportsOpenGL() bool {
+	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("supportsOpenGL"))
 	return rv
 }

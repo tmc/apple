@@ -130,7 +130,7 @@ type INSTextLineFragment interface {
 	// The source attributed string.
 	AttributedString() foundation.NSAttributedString
 	// The string range for the source attributed string that corresponds to this line fragment.
-	CharacterRange() foundation.Range
+	CharacterRange() foundation.NSRange
 	// Rendering origin for the left-most glyph in the line fragment coordinate system.
 	GlyphOrigin() corefoundation.CGPoint
 	// The typographic bounds that specifies the dimensions of the line fragment for laying out line fragments to each other.
@@ -368,9 +368,9 @@ func (t NSTextLineFragment) AttributedString() foundation.NSAttributedString {
 // line fragment.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/characterRange
-func (t NSTextLineFragment) CharacterRange() foundation.Range {
+func (t NSTextLineFragment) CharacterRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("characterRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
 
 // Rendering origin for the left-most glyph in the line fragment coordinate

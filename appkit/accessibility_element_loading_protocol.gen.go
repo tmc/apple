@@ -49,7 +49,7 @@ func (o NSAccessibilityElementLoadingObject) AccessibilityElementWithToken(token
 // accessibility elements with the specified load token.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityElementLoading/accessibilityRangeInTargetElement(withToken:)
-func (o NSAccessibilityElementLoadingObject) AccessibilityRangeInTargetElementWithToken(token NSAccessibilityLoadingToken) foundation.Range {
+func (o NSAccessibilityElementLoadingObject) AccessibilityRangeInTargetElementWithToken(token NSAccessibilityLoadingToken) foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("accessibilityRangeInTargetElementWithToken:"), token)
-	return foundation.Range(rv)
+	return rv
 }

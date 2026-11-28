@@ -101,7 +101,7 @@ type IORPCMessageErrorReturnContent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/iokit/iorpcmessagemach
 type IORPCMessageMach struct {
-	Msgh      unsafe.Pointer
+	Msgh      kernel.MachMsgHeader
 	Msgh_body kernel.Mach_msg_body_t
 }
 
@@ -193,6 +193,21 @@ type OSNotificationHeader struct {
 	Size      uint32
 	Type      uint32
 	Reference [8]uint32
+}
+
+// Applelabel
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/iokit/applelabel
+type Applelabel struct {
+	Al_boot0    [416]uint8
+	Al_magic    uint16
+	Al_type     uint16
+	Al_flags    uint32
+	Al_offset   uint64
+	Al_size     uint32
+	Al_checksum uint32
+	Al_boot1    [72]uint8
 }
 
 // Bm12Cursor - Cursor image for 1-bit cursor.

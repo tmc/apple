@@ -45,14 +45,14 @@ func (gc GTUnsupportedFenumInfoClass) Alloc() GTUnsupportedFenumInfo {
 
 // # Methods
 //
-//   - [GTUnsupportedFenumInfo.EncodeWithCoder]
 //   - [GTUnsupportedFenumInfo.AsError]
-//   - [GTUnsupportedFenumInfo.InitWithCoder]
-//   - [GTUnsupportedFenumInfo.InitWithFenumCategoryCustomMessageCustomRecoverySuggestion]
-//   - [GTUnsupportedFenumInfo.Fenum]
 //   - [GTUnsupportedFenumInfo.Category]
 //   - [GTUnsupportedFenumInfo.CustomMessage]
 //   - [GTUnsupportedFenumInfo.CustomRecoverySuggestion]
+//   - [GTUnsupportedFenumInfo.EncodeWithCoder]
+//   - [GTUnsupportedFenumInfo.Fenum]
+//   - [GTUnsupportedFenumInfo.InitWithCoder]
+//   - [GTUnsupportedFenumInfo.InitWithFenumCategoryCustomMessageCustomRecoverySuggestion]
 type GTUnsupportedFenumInfo struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IGTUnsupportedFenumInfo = GTUnsupportedFenumInfo{}
 //
 // # Methods
 //
-//   - [IGTUnsupportedFenumInfo.EncodeWithCoder]
 //   - [IGTUnsupportedFenumInfo.AsError]
-//   - [IGTUnsupportedFenumInfo.InitWithCoder]
-//   - [IGTUnsupportedFenumInfo.InitWithFenumCategoryCustomMessageCustomRecoverySuggestion]
-//   - [IGTUnsupportedFenumInfo.Fenum]
 //   - [IGTUnsupportedFenumInfo.Category]
 //   - [IGTUnsupportedFenumInfo.CustomMessage]
 //   - [IGTUnsupportedFenumInfo.CustomRecoverySuggestion]
+//   - [IGTUnsupportedFenumInfo.EncodeWithCoder]
+//   - [IGTUnsupportedFenumInfo.Fenum]
+//   - [IGTUnsupportedFenumInfo.InitWithCoder]
+//   - [IGTUnsupportedFenumInfo.InitWithFenumCategoryCustomMessageCustomRecoverySuggestion]
 type IGTUnsupportedFenumInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
 	AsError() objectivec.IObject
-	InitWithCoder(coder foundation.INSCoder) GTUnsupportedFenumInfo
-	InitWithFenumCategoryCustomMessageCustomRecoverySuggestion(fenum objectivec.IObject, category objectivec.IObject, message objectivec.IObject, suggestion objectivec.IObject) GTUnsupportedFenumInfo
-	Fenum() string
 	Category() string
 	CustomMessage() string
 	CustomRecoverySuggestion() string
+	EncodeWithCoder(coder foundation.INSCoder)
+	Fenum() string
+	InitWithCoder(coder foundation.INSCoder) GTUnsupportedFenumInfo
+	InitWithFenumCategoryCustomMessageCustomRecoverySuggestion(fenum objectivec.IObject, category objectivec.IObject, message objectivec.IObject, suggestion objectivec.IObject) GTUnsupportedFenumInfo
 }
 
 // Init initializes the instance.
@@ -123,12 +123,12 @@ func NewGTUnsupportedFenumInfoWithFenumCategoryCustomMessageCustomRecoverySugges
 	return GTUnsupportedFenumInfoFromID(rv)
 }
 
-func (g GTUnsupportedFenumInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
-}
 func (g GTUnsupportedFenumInfo) AsError() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("asError"))
 	return objectivec.Object{ID: rv}
+}
+func (g GTUnsupportedFenumInfo) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTUnsupportedFenumInfo) InitWithCoder(coder foundation.INSCoder) GTUnsupportedFenumInfo {
 	rv := objc.SendIfResponds[GTUnsupportedFenumInfo](g.ID, objc.Sel("initWithCoder:"), coder)
@@ -144,10 +144,6 @@ func (_GTUnsupportedFenumInfoClass GTUnsupportedFenumInfoClass) SupportsSecureCo
 	return rv
 }
 
-func (g GTUnsupportedFenumInfo) Fenum() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fenum"))
-	return foundation.NSStringFromID(rv).String()
-}
 func (g GTUnsupportedFenumInfo) Category() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("category"))
 	return foundation.NSStringFromID(rv).String()
@@ -158,5 +154,9 @@ func (g GTUnsupportedFenumInfo) CustomMessage() string {
 }
 func (g GTUnsupportedFenumInfo) CustomRecoverySuggestion() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("customRecoverySuggestion"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTUnsupportedFenumInfo) Fenum() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fenum"))
 	return foundation.NSStringFromID(rv).String()
 }

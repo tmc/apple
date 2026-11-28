@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,16 +46,22 @@ func (pc PLOperatorClass) Alloc() PLOperator {
 
 // # Methods
 //
-//   - [PLOperator.Log]
-//   - [PLOperator.FlushBuffer]
-//   - [PLOperator.UpdateEntryWithBlock]
-//   - [PLOperator.TrimConditionsForEntryKeyForTrimDate]
-//   - [PLOperator.Dealloc]
-//   - [PLOperator.DefaultObjectForKey]
+//   - [PLOperator.BufferedEntries]
+//   - [PLOperator.SetBufferedEntries]
+//   - [PLOperator.ClassName]
 //   - [PLOperator.DefaultBoolForKey]
 //   - [PLOperator.DefaultDoubleForKey]
 //   - [PLOperator.DefaultLongForKey]
+//   - [PLOperator.DefaultObjectForKey]
 //   - [PLOperator.EnableBufferFlushTimer]
+//   - [PLOperator.FilterDefinitions]
+//   - [PLOperator.SetFilterDefinitions]
+//   - [PLOperator.FilterDeltaLastEntryIDs]
+//   - [PLOperator.SetFilterDeltaLastEntryIDs]
+//   - [PLOperator.FlushBuffer]
+//   - [PLOperator.LastLogDateForEntryKey]
+//   - [PLOperator.SetLastLogDateForEntryKey]
+//   - [PLOperator.Log]
 //   - [PLOperator.LogDMAEntry]
 //   - [PLOperator.LogEntriesWithGroupID]
 //   - [PLOperator.LogEntry]
@@ -69,27 +75,20 @@ func (pc PLOperatorClass) Alloc() PLOperator {
 //   - [PLOperator.PostFilteredNotificationForEntryWithFilteredDefitionWithNotificationName]
 //   - [PLOperator.SetupFilterRequest]
 //   - [PLOperator.ShouldWriteEntryWithDebug]
+//   - [PLOperator.Storage]
+//   - [PLOperator.StorageQueue]
+//   - [PLOperator.StorageQueueName]
 //   - [PLOperator.SubscribeNotificationsForEntries]
 //   - [PLOperator.TablesToTrimConditionsForTrimDate]
 //   - [PLOperator.TimeIntervalSinceLastLogForEntryKey]
-//   - [PLOperator.InitOperatorDependancies]
-//   - [PLOperator.InitTaskOperatorDependancies]
-//   - [PLOperator.InitForTest]
-//   - [PLOperator.ClassName]
-//   - [PLOperator.StorageQueueName]
-//   - [PLOperator.FilterDefinitions]
-//   - [PLOperator.SetFilterDefinitions]
-//   - [PLOperator.FilterDeltaLastEntryIDs]
-//   - [PLOperator.SetFilterDeltaLastEntryIDs]
-//   - [PLOperator.BufferedEntries]
-//   - [PLOperator.SetBufferedEntries]
 //   - [PLOperator.TriggerBufferFlush]
 //   - [PLOperator.SetTriggerBufferFlush]
-//   - [PLOperator.LastLogDateForEntryKey]
-//   - [PLOperator.SetLastLogDateForEntryKey]
+//   - [PLOperator.TrimConditionsForEntryKeyForTrimDate]
+//   - [PLOperator.UpdateEntryWithBlock]
 //   - [PLOperator.WorkQueue]
-//   - [PLOperator.StorageQueue]
-//   - [PLOperator.Storage]
+//   - [PLOperator.InitForTest]
+//   - [PLOperator.InitOperatorDependancies]
+//   - [PLOperator.InitTaskOperatorDependancies]
 type PLOperator struct {
 	objectivec.Object
 }
@@ -106,16 +105,22 @@ var _ IPLOperator = PLOperator{}
 //
 // # Methods
 //
-//   - [IPLOperator.Log]
-//   - [IPLOperator.FlushBuffer]
-//   - [IPLOperator.UpdateEntryWithBlock]
-//   - [IPLOperator.TrimConditionsForEntryKeyForTrimDate]
-//   - [IPLOperator.Dealloc]
-//   - [IPLOperator.DefaultObjectForKey]
+//   - [IPLOperator.BufferedEntries]
+//   - [IPLOperator.SetBufferedEntries]
+//   - [IPLOperator.ClassName]
 //   - [IPLOperator.DefaultBoolForKey]
 //   - [IPLOperator.DefaultDoubleForKey]
 //   - [IPLOperator.DefaultLongForKey]
+//   - [IPLOperator.DefaultObjectForKey]
 //   - [IPLOperator.EnableBufferFlushTimer]
+//   - [IPLOperator.FilterDefinitions]
+//   - [IPLOperator.SetFilterDefinitions]
+//   - [IPLOperator.FilterDeltaLastEntryIDs]
+//   - [IPLOperator.SetFilterDeltaLastEntryIDs]
+//   - [IPLOperator.FlushBuffer]
+//   - [IPLOperator.LastLogDateForEntryKey]
+//   - [IPLOperator.SetLastLogDateForEntryKey]
+//   - [IPLOperator.Log]
 //   - [IPLOperator.LogDMAEntry]
 //   - [IPLOperator.LogEntriesWithGroupID]
 //   - [IPLOperator.LogEntry]
@@ -129,48 +134,47 @@ var _ IPLOperator = PLOperator{}
 //   - [IPLOperator.PostFilteredNotificationForEntryWithFilteredDefitionWithNotificationName]
 //   - [IPLOperator.SetupFilterRequest]
 //   - [IPLOperator.ShouldWriteEntryWithDebug]
+//   - [IPLOperator.Storage]
+//   - [IPLOperator.StorageQueue]
+//   - [IPLOperator.StorageQueueName]
 //   - [IPLOperator.SubscribeNotificationsForEntries]
 //   - [IPLOperator.TablesToTrimConditionsForTrimDate]
 //   - [IPLOperator.TimeIntervalSinceLastLogForEntryKey]
-//   - [IPLOperator.InitOperatorDependancies]
-//   - [IPLOperator.InitTaskOperatorDependancies]
-//   - [IPLOperator.InitForTest]
-//   - [IPLOperator.ClassName]
-//   - [IPLOperator.StorageQueueName]
-//   - [IPLOperator.FilterDefinitions]
-//   - [IPLOperator.SetFilterDefinitions]
-//   - [IPLOperator.FilterDeltaLastEntryIDs]
-//   - [IPLOperator.SetFilterDeltaLastEntryIDs]
-//   - [IPLOperator.BufferedEntries]
-//   - [IPLOperator.SetBufferedEntries]
 //   - [IPLOperator.TriggerBufferFlush]
 //   - [IPLOperator.SetTriggerBufferFlush]
-//   - [IPLOperator.LastLogDateForEntryKey]
-//   - [IPLOperator.SetLastLogDateForEntryKey]
+//   - [IPLOperator.TrimConditionsForEntryKeyForTrimDate]
+//   - [IPLOperator.UpdateEntryWithBlock]
 //   - [IPLOperator.WorkQueue]
-//   - [IPLOperator.StorageQueue]
-//   - [IPLOperator.Storage]
+//   - [IPLOperator.InitForTest]
+//   - [IPLOperator.InitOperatorDependancies]
+//   - [IPLOperator.InitTaskOperatorDependancies]
 type IPLOperator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Log()
-	FlushBuffer()
-	UpdateEntryWithBlock(entry objectivec.IObject, block unsafe.Pointer)
-	TrimConditionsForEntryKeyForTrimDate(key objectivec.IObject, date objectivec.IObject) objectivec.IObject
-	Dealloc()
-	DefaultObjectForKey(key objectivec.IObject) objectivec.IObject
+	BufferedEntries() foundation.INSArray
+	SetBufferedEntries(value foundation.INSArray)
+	ClassName() string
 	DefaultBoolForKey(key objectivec.IObject) bool
 	DefaultDoubleForKey(key objectivec.IObject) float64
 	DefaultLongForKey(key objectivec.IObject) int64
+	DefaultObjectForKey(key objectivec.IObject) objectivec.IObject
 	EnableBufferFlushTimer(timer uint64)
-	LogDMAEntry(dmaentry objectivec.IObject)
+	FilterDefinitions() foundation.INSDictionary
+	SetFilterDefinitions(value foundation.INSDictionary)
+	FilterDeltaLastEntryIDs() foundation.INSDictionary
+	SetFilterDeltaLastEntryIDs(value foundation.INSDictionary)
+	FlushBuffer()
+	LastLogDateForEntryKey() foundation.INSDictionary
+	SetLastLogDateForEntryKey(value foundation.INSDictionary)
+	Log()
+	LogDMAEntry(dMAEntry objectivec.IObject)
 	LogEntriesWithGroupID(entries objectivec.IObject, id objectivec.IObject)
 	LogEntry(entry objectivec.IObject)
 	LogForSubsystemCategoryData(subsystem objectivec.IObject, category objectivec.IObject, data objectivec.IObject)
 	LogForSubsystemCategoryDataDate(subsystem objectivec.IObject, category objectivec.IObject, data objectivec.IObject, date objectivec.IObject)
-	LogFromCFCallback(cfcallback objectivec.IObject)
+	LogFromCFCallback(cFCallback objectivec.IObject)
 	LogProportionateAggregateEntryWithStartDateWithEndDate(entry objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject)
 	LogRequestNotification(notification objectivec.IObject)
 	PostEntries(entries objectivec.IObject)
@@ -178,27 +182,20 @@ type IPLOperator interface {
 	PostFilteredNotificationForEntryWithFilteredDefitionWithNotificationName(entry objectivec.IObject, defition objectivec.IObject, name objectivec.IObject) bool
 	SetupFilterRequest(request objectivec.IObject)
 	ShouldWriteEntryWithDebug(entry objectivec.IObject, debug bool) bool
+	Storage() IPLCoreStorage
+	StorageQueue() objectivec.Object
+	StorageQueueName() string
 	SubscribeNotificationsForEntries()
 	TablesToTrimConditionsForTrimDate(date objectivec.IObject) objectivec.IObject
 	TimeIntervalSinceLastLogForEntryKey(key objectivec.IObject) float64
-	InitOperatorDependancies() PLOperator
-	InitTaskOperatorDependancies() PLOperator
-	InitForTest() PLOperator
-	ClassName() string
-	StorageQueueName() string
-	FilterDefinitions() foundation.INSDictionary
-	SetFilterDefinitions(value foundation.INSDictionary)
-	FilterDeltaLastEntryIDs() foundation.INSDictionary
-	SetFilterDeltaLastEntryIDs(value foundation.INSDictionary)
-	BufferedEntries() foundation.INSArray
-	SetBufferedEntries(value foundation.INSArray)
 	TriggerBufferFlush() IPLTimer
 	SetTriggerBufferFlush(value IPLTimer)
-	LastLogDateForEntryKey() foundation.INSDictionary
-	SetLastLogDateForEntryKey(value foundation.INSDictionary)
+	TrimConditionsForEntryKeyForTrimDate(key objectivec.IObject, date objectivec.IObject) objectivec.IObject
+	UpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler)
 	WorkQueue() objectivec.Object
-	StorageQueue() objectivec.Object
-	Storage() IPLCoreStorage
+	InitForTest() PLOperator
+	InitOperatorDependancies()
+	InitTaskOperatorDependancies()
 }
 
 // Init initializes the instance.
@@ -226,26 +223,6 @@ func NewPLOperatorForTest() PLOperator {
 	return PLOperatorFromID(rv)
 }
 
-func (p PLOperator) Log() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("log"))
-}
-func (p PLOperator) FlushBuffer() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flushBuffer"))
-}
-func (p PLOperator) UpdateEntryWithBlock(entry objectivec.IObject, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateEntry:withBlock:"), entry, block)
-}
-func (p PLOperator) TrimConditionsForEntryKeyForTrimDate(key objectivec.IObject, date objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimConditionsForEntryKey:forTrimDate:"), key, date)
-	return objectivec.Object{ID: rv}
-}
-func (p PLOperator) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
-}
-func (p PLOperator) DefaultObjectForKey(key objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("defaultObjectForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
 func (p PLOperator) DefaultBoolForKey(key objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("defaultBoolForKey:"), key)
 	return rv
@@ -258,11 +235,21 @@ func (p PLOperator) DefaultLongForKey(key objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("defaultLongForKey:"), key)
 	return rv
 }
+func (p PLOperator) DefaultObjectForKey(key objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("defaultObjectForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (p PLOperator) EnableBufferFlushTimer(timer uint64) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enableBufferFlushTimer:"), timer)
 }
-func (p PLOperator) LogDMAEntry(dmaentry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logDMAEntry:"), dmaentry)
+func (p PLOperator) FlushBuffer() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flushBuffer"))
+}
+func (p PLOperator) Log() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("log"))
+}
+func (p PLOperator) LogDMAEntry(dMAEntry objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logDMAEntry:"), dMAEntry)
 }
 func (p PLOperator) LogEntriesWithGroupID(entries objectivec.IObject, id objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEntries:withGroupID:"), entries, id)
@@ -276,8 +263,8 @@ func (p PLOperator) LogForSubsystemCategoryData(subsystem objectivec.IObject, ca
 func (p PLOperator) LogForSubsystemCategoryDataDate(subsystem objectivec.IObject, category objectivec.IObject, data objectivec.IObject, date objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logForSubsystem:category:data:date:"), subsystem, category, data, date)
 }
-func (p PLOperator) LogFromCFCallback(cfcallback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logFromCFCallback:"), cfcallback)
+func (p PLOperator) LogFromCFCallback(cFCallback objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logFromCFCallback:"), cFCallback)
 }
 func (p PLOperator) LogProportionateAggregateEntryWithStartDateWithEndDate(entry objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logProportionateAggregateEntry:withStartDate:withEndDate:"), entry, date, date2)
@@ -313,84 +300,63 @@ func (p PLOperator) TimeIntervalSinceLastLogForEntryKey(key objectivec.IObject) 
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("timeIntervalSinceLastLogForEntryKey:"), key)
 	return rv
 }
-func (p PLOperator) InitOperatorDependancies() PLOperator {
-	rv := objc.SendIfResponds[PLOperator](p.ID, objc.Sel("initOperatorDependancies"))
-	return rv
+func (p PLOperator) TrimConditionsForEntryKeyForTrimDate(key objectivec.IObject, date objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimConditionsForEntryKey:forTrimDate:"), key, date)
+	return objectivec.Object{ID: rv}
 }
-func (p PLOperator) InitTaskOperatorDependancies() PLOperator {
-	rv := objc.SendIfResponds[PLOperator](p.ID, objc.Sel("initTaskOperatorDependancies"))
-	return rv
+func (p PLOperator) UpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
+	_block1, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateEntry:withBlock:"), entry, _block1)
 }
 func (p PLOperator) InitForTest() PLOperator {
 	rv := objc.SendIfResponds[PLOperator](p.ID, objc.Sel("initForTest"))
 	return rv
 }
+func (p PLOperator) InitOperatorDependancies() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initOperatorDependancies"))
+}
+func (p PLOperator) InitTaskOperatorDependancies() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initTaskOperatorDependancies"))
+}
 
-func (_PLOperatorClass PLOperatorClass) EntryEventNoneDefinitions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventNoneDefinitions"))
+func (_PLOperatorClass PLOperatorClass) AccountingGroupDefinitions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("accountingGroupDefinitions"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLOperatorClass PLOperatorClass) CreateEntriesForMetricsWithDataWithDate(metrics objectivec.IObject, data objectivec.IObject, date objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("createEntriesForMetrics:withData:withDate:"), metrics, data, date)
 	return objectivec.Object{ID: rv}
 }
 func (_PLOperatorClass PLOperatorClass) Defaults() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("defaults"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLOperatorClass PLOperatorClass) EntryEventForwardDefinitions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventForwardDefinitions"))
+func (_PLOperatorClass PLOperatorClass) EntryAggregateDefinitions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryAggregateDefinitions"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLOperatorClass PLOperatorClass) EntryDefinitions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryDefinitions"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLOperatorClass PLOperatorClass) EntryEventBackwardDefinitions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventBackwardDefinitions"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLOperatorClass PLOperatorClass) EntryEventPointDefinitions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventPointDefinitions"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLOperatorClass PLOperatorClass) RailDefinitions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("railDefinitions"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLOperatorClass PLOperatorClass) AccountingGroupDefinitions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("accountingGroupDefinitions"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLOperatorClass PLOperatorClass) Operator() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("operator"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLOperatorClass PLOperatorClass) EntryKeys() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryKeys"))
-	return objectivec.Object{ID: rv}
-}
-func (_PLOperatorClass PLOperatorClass) EntryAggregateDefinitions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryAggregateDefinitions"))
+func (_PLOperatorClass PLOperatorClass) EntryEventForwardDefinitions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventForwardDefinitions"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLOperatorClass PLOperatorClass) EntryEventIntervalDefinitions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventIntervalDefinitions"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLOperatorClass PLOperatorClass) SetEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("setEnabled:"), enabled)
-}
-func (_PLOperatorClass PLOperatorClass) FullMode() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLOperatorClass.class), objc.Sel("fullMode"))
-	return rv
-}
-func (_PLOperatorClass PLOperatorClass) IsDebugEnabled() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLOperatorClass.class), objc.Sel("isDebugEnabled"))
-	return rv
-}
-func (_PLOperatorClass PLOperatorClass) IsEnabled() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLOperatorClass.class), objc.Sel("isEnabled"))
-	return rv
-}
-func (_PLOperatorClass PLOperatorClass) CreateEntriesForMetricsWithDataWithDate(metrics objectivec.IObject, data objectivec.IObject, date objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("createEntriesForMetrics:withData:withDate:"), metrics, data, date)
+func (_PLOperatorClass PLOperatorClass) EntryEventNoneDefinitions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventNoneDefinitions"))
 	return objectivec.Object{ID: rv}
 }
-func (_PLOperatorClass PLOperatorClass) EntryDefinitions() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryDefinitions"))
+func (_PLOperatorClass PLOperatorClass) EntryEventPointDefinitions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryEventPointDefinitions"))
 	return objectivec.Object{ID: rv}
 }
 func (_PLOperatorClass PLOperatorClass) EntryKeyForTypeAndName(type_ objectivec.IObject, name objectivec.IObject) objectivec.IObject {
@@ -401,9 +367,36 @@ func (_PLOperatorClass PLOperatorClass) EntryKeyForTypeAndNameIsDynamic(type_ ob
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryKeyForType:andName:isDynamic:"), type_, name, dynamic)
 	return objectivec.Object{ID: rv}
 }
+func (_PLOperatorClass PLOperatorClass) EntryKeys() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("entryKeys"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLOperatorClass PLOperatorClass) FullMode() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLOperatorClass.class), objc.Sel("fullMode"))
+	return rv
+}
+func (_PLOperatorClass PLOperatorClass) IsDebugEnabled() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLOperatorClass.class), objc.Sel("isDebugEnabled"))
+	return rv
+}
 func (_PLOperatorClass PLOperatorClass) IsDebugEnabledForKey(key objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLOperatorClass.class), objc.Sel("isDebugEnabledForKey:"), key)
 	return rv
+}
+func (_PLOperatorClass PLOperatorClass) IsEnabled() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLOperatorClass.class), objc.Sel("isEnabled"))
+	return rv
+}
+func (_PLOperatorClass PLOperatorClass) Operator() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("operator"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLOperatorClass PLOperatorClass) RailDefinitions() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("railDefinitions"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLOperatorClass PLOperatorClass) SetEnabled(enabled bool) {
+	objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("setEnabled:"), enabled)
 }
 func (_PLOperatorClass PLOperatorClass) TrimConditionsWithEntryKeyWithTrimDateWithCountWithStartDateKey(key objectivec.IObject, date objectivec.IObject, count objectivec.IObject, key2 objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("trimConditionsWithEntryKey:withTrimDate:withCount:withStartDateKey:"), key, date, count, key2)
@@ -414,6 +407,17 @@ func (_PLOperatorClass PLOperatorClass) TrimConditionsWithEntryKeyWithTrimDateWi
 	return objectivec.Object{ID: rv}
 }
 
+func (p PLOperator) BufferedEntries() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("bufferedEntries"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (p PLOperator) SetBufferedEntries(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBufferedEntries:"), value)
+}
+func (p PLOperator) ClassName() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("className"))
+	return foundation.NSStringFromID(rv).String()
+}
 func (p PLOperator) FilterDefinitions() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("filterDefinitions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
@@ -428,12 +432,24 @@ func (p PLOperator) FilterDeltaLastEntryIDs() foundation.INSDictionary {
 func (p PLOperator) SetFilterDeltaLastEntryIDs(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFilterDeltaLastEntryIDs:"), value)
 }
-func (p PLOperator) BufferedEntries() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("bufferedEntries"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (p PLOperator) LastLogDateForEntryKey() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastLogDateForEntryKey"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (p PLOperator) SetBufferedEntries(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBufferedEntries:"), value)
+func (p PLOperator) SetLastLogDateForEntryKey(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastLogDateForEntryKey:"), value)
+}
+func (p PLOperator) Storage() IPLCoreStorage {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storage"))
+	return PLCoreStorageFromID(objc.ID(rv))
+}
+func (p PLOperator) StorageQueue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageQueue"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLOperator) StorageQueueName() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageQueueName"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (p PLOperator) TriggerBufferFlush() IPLTimer {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("triggerBufferFlush"))
@@ -442,30 +458,22 @@ func (p PLOperator) TriggerBufferFlush() IPLTimer {
 func (p PLOperator) SetTriggerBufferFlush(value IPLTimer) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTriggerBufferFlush:"), value)
 }
-func (p PLOperator) LastLogDateForEntryKey() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastLogDateForEntryKey"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (p PLOperator) SetLastLogDateForEntryKey(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setLastLogDateForEntryKey:"), value)
-}
 func (p PLOperator) WorkQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("workQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (p PLOperator) StorageQueue() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageQueue"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (p PLOperator) Storage() IPLCoreStorage {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storage"))
-	return PLCoreStorageFromID(objc.ID(rv))
-}
-func (p PLOperator) ClassName() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("className"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PLOperator) StorageQueueName() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageQueueName"))
-	return foundation.NSStringFromID(rv).String()
+
+// UpdateEntryWithBlockSync is a synchronous wrapper around [PLOperator.UpdateEntryWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLOperator) UpdateEntryWithBlockSync(ctx context.Context, entry objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.UpdateEntryWithBlock(entry, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

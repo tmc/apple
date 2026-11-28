@@ -73,7 +73,7 @@ type IIOGPUMTLLateEvalEvent interface {
 
 	SignaledValue() uint64
 	SetSignaledValue(value uint64)
-	InitWithDevice(device *uintptr) IOGPUMTLLateEvalEvent
+	InitWithDevice(device *IOGPUDevice) IOGPUMTLLateEvalEvent
 }
 
 // Init initializes the instance.
@@ -95,13 +95,13 @@ func NewIOGPUMTLLateEvalEvent() IOGPUMTLLateEvalEvent {
 	return rv
 }
 
-func NewIOGPUMTLLateEvalEventWithDevice(device *uintptr) IOGPUMTLLateEvalEvent {
+func NewIOGPUMTLLateEvalEventWithDevice(device *IOGPUDevice) IOGPUMTLLateEvalEvent {
 	instance := getIOGPUMTLLateEvalEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMTLLateEvalEventFromID(rv)
 }
 
-func (i IOGPUMTLLateEvalEvent) InitWithDevice(device *uintptr) IOGPUMTLLateEvalEvent {
+func (i IOGPUMTLLateEvalEvent) InitWithDevice(device *IOGPUDevice) IOGPUMTLLateEvalEvent {
 	rv := objc.SendIfResponds[IOGPUMTLLateEvalEvent](i.ID, objc.Sel("initWithDevice:"), device)
 	return rv
 }

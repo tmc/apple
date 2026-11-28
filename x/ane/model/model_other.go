@@ -5,7 +5,6 @@ package model
 import (
 	"fmt"
 
-	"github.com/tmc/apple/coregraphics"
 	xane "github.com/tmc/apple/x/ane"
 	xanetelemetry "github.com/tmc/apple/x/ane/telemetry"
 )
@@ -38,6 +37,10 @@ type EvalStats struct {
 	Metrics       map[string]float64
 }
 
+// SurfaceRef is a stub surface handle on non-darwin platforms, where
+// coregraphics.IOSurfaceRef is unavailable.
+type SurfaceRef = uintptr
+
 type Kernel struct{}
 
 func Compile(CompileOptions) (*Kernel, error) { return nil, fmt.Errorf("ane model requires darwin") }
@@ -49,11 +52,15 @@ func (k *Kernel) InputBytes(int) int  { return 0 }
 func (k *Kernel) NumInputs() int      { return 0 }
 func (k *Kernel) OutputBytes(int) int { return 0 }
 func (k *Kernel) NumOutputs() int     { return 0 }
-func (k *Kernel) InputSurface(int) coregraphics.IOSurfaceRef {
+
+// InputSurface returns 0 on non-darwin platforms.
+func (k *Kernel) InputSurface(int) SurfaceRef {
 	return 0
 }
 func (k *Kernel) InputLayout(int) xane.TensorLayout { return xane.TensorLayout{} }
-func (k *Kernel) OutputSurface(int) coregraphics.IOSurfaceRef {
+
+// OutputSurface returns 0 on non-darwin platforms.
+func (k *Kernel) OutputSurface(int) SurfaceRef {
 	return 0
 }
 func (k *Kernel) OutputLayout(int) xane.TensorLayout { return xane.TensorLayout{} }

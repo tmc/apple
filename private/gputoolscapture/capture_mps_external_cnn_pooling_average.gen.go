@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -42,6 +43,10 @@ func (cc CaptureMPSExternalCNNPoolingAverageClass) Alloc() CaptureMPSExternalCNN
 	return rv
 }
 
+// # Methods
+//
+//   - [CaptureMPSExternalCNNPoolingAverage.EncodeBatchToCommandBufferComputeCommandEncoderOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoZeroPadSizeXZeroPadSizeYPredicationBufferPredicationOffset]
+//   - [CaptureMPSExternalCNNPoolingAverage.EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfoZeroPadSizeXZeroPadSizeY]
 type CaptureMPSExternalCNNPoolingAverage struct {
 	CaptureMPSExternalCNNUnary
 }
@@ -55,8 +60,18 @@ func CaptureMPSExternalCNNPoolingAverageFromID(id objc.ID) CaptureMPSExternalCNN
 var _ ICaptureMPSExternalCNNPoolingAverage = CaptureMPSExternalCNNPoolingAverage{}
 
 // An interface definition for the [CaptureMPSExternalCNNPoolingAverage] class.
+//
+// # Methods
+//
+//   - [ICaptureMPSExternalCNNPoolingAverage.EncodeBatchToCommandBufferComputeCommandEncoderOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoZeroPadSizeXZeroPadSizeYPredicationBufferPredicationOffset]
+//   - [ICaptureMPSExternalCNNPoolingAverage.EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfoZeroPadSizeXZeroPadSizeY]
 type ICaptureMPSExternalCNNPoolingAverage interface {
 	ICaptureMPSExternalCNNUnary
+
+	// Topic: Methods
+
+	EncodeBatchToCommandBufferComputeCommandEncoderOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoZeroPadSizeXZeroPadSizeYPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, textures objectivec.IObject, info unsafe.Pointer, textures2 objectivec.IObject, info2 unsafe.Pointer, x uint64, y uint64, buffer2 objectivec.IObject, offset uint64) uint64
+	EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfoZeroPadSizeXZeroPadSizeY(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, texture objectivec.IObject, info unsafe.Pointer, texture2 objectivec.IObject, info2 unsafe.Pointer, x uint64, y uint64) uint64
 }
 
 // Init initializes the instance.
@@ -82,4 +97,13 @@ func NewCaptureMPSExternalCNNPoolingAverageWithBaseObjectCaptureDevice(object ob
 	instance := getCaptureMPSExternalCNNPoolingAverageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalCNNPoolingAverageFromID(rv)
+}
+
+func (c CaptureMPSExternalCNNPoolingAverage) EncodeBatchToCommandBufferComputeCommandEncoderOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoZeroPadSizeXZeroPadSizeYPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, textures objectivec.IObject, info unsafe.Pointer, textures2 objectivec.IObject, info2 unsafe.Pointer, x uint64, y uint64, buffer2 objectivec.IObject, offset uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeBatchToCommandBuffer:computeCommandEncoder:options:sourceTextures:sourceInfo:destinationTextures:destinationInfo:zeroPadSizeX:zeroPadSizeY:predicationBuffer:predicationOffset:"), buffer, encoder, options, textures, info, textures2, info2, x, y, buffer2, offset)
+	return rv
+}
+func (c CaptureMPSExternalCNNPoolingAverage) EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfoZeroPadSizeXZeroPadSizeY(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, texture objectivec.IObject, info unsafe.Pointer, texture2 objectivec.IObject, info2 unsafe.Pointer, x uint64, y uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeToCommandBuffer:computeCommandEncoder:options:sourceTexture:sourceInfo:destinationTexture:destinationInfo:zeroPadSizeX:zeroPadSizeY:"), buffer, encoder, options, texture, info, texture2, info2, x, y)
+	return rv
 }

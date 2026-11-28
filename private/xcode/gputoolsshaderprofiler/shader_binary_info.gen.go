@@ -5,6 +5,7 @@ package gputoolsshaderprofiler
 import (
 	"sync"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -44,19 +45,21 @@ func (sc ShaderBinaryInfoClass) Alloc() ShaderBinaryInfo {
 
 // # Methods
 //
-//   - [ShaderBinaryInfo.Binary]
-//   - [ShaderBinaryInfo.SetBinary]
-//   - [ShaderBinaryInfo.Type]
-//   - [ShaderBinaryInfo.SetType]
-//   - [ShaderBinaryInfo.Dylib]
-//   - [ShaderBinaryInfo.SetDylib]
-//   - [ShaderBinaryInfo.UscSamples]
-//   - [ShaderBinaryInfo.SetUscSamples]
-//   - [ShaderBinaryInfo.Disassembly]
-//   - [ShaderBinaryInfo.SetDisassembly]
+//   - [ShaderBinaryInfo.AluBlockCount]
 //   - [ShaderBinaryInfo.AnalyzerResult]
 //   - [ShaderBinaryInfo.SetAnalyzerResult]
-//   - [ShaderBinaryInfo.AluBlockCount]
+//   - [ShaderBinaryInfo.Binary]
+//   - [ShaderBinaryInfo.SetBinary]
+//   - [ShaderBinaryInfo.Disassembly]
+//   - [ShaderBinaryInfo.SetDisassembly]
+//   - [ShaderBinaryInfo.Dylib]
+//   - [ShaderBinaryInfo.SetDylib]
+//   - [ShaderBinaryInfo.EncodeWithCoder]
+//   - [ShaderBinaryInfo.Type]
+//   - [ShaderBinaryInfo.SetType]
+//   - [ShaderBinaryInfo.UscSamples]
+//   - [ShaderBinaryInfo.SetUscSamples]
+//   - [ShaderBinaryInfo.InitWithCoder]
 type ShaderBinaryInfo struct {
 	objectivec.Object
 }
@@ -73,37 +76,41 @@ var _ IShaderBinaryInfo = ShaderBinaryInfo{}
 //
 // # Methods
 //
-//   - [IShaderBinaryInfo.Binary]
-//   - [IShaderBinaryInfo.SetBinary]
-//   - [IShaderBinaryInfo.Type]
-//   - [IShaderBinaryInfo.SetType]
-//   - [IShaderBinaryInfo.Dylib]
-//   - [IShaderBinaryInfo.SetDylib]
-//   - [IShaderBinaryInfo.UscSamples]
-//   - [IShaderBinaryInfo.SetUscSamples]
-//   - [IShaderBinaryInfo.Disassembly]
-//   - [IShaderBinaryInfo.SetDisassembly]
+//   - [IShaderBinaryInfo.AluBlockCount]
 //   - [IShaderBinaryInfo.AnalyzerResult]
 //   - [IShaderBinaryInfo.SetAnalyzerResult]
-//   - [IShaderBinaryInfo.AluBlockCount]
+//   - [IShaderBinaryInfo.Binary]
+//   - [IShaderBinaryInfo.SetBinary]
+//   - [IShaderBinaryInfo.Disassembly]
+//   - [IShaderBinaryInfo.SetDisassembly]
+//   - [IShaderBinaryInfo.Dylib]
+//   - [IShaderBinaryInfo.SetDylib]
+//   - [IShaderBinaryInfo.EncodeWithCoder]
+//   - [IShaderBinaryInfo.Type]
+//   - [IShaderBinaryInfo.SetType]
+//   - [IShaderBinaryInfo.UscSamples]
+//   - [IShaderBinaryInfo.SetUscSamples]
+//   - [IShaderBinaryInfo.InitWithCoder]
 type IShaderBinaryInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Binary() objectivec.IObject
-	SetBinary(value objectivec.IObject)
-	Type() objectivec.IObject
-	SetType(value objectivec.IObject)
-	Dylib() objectivec.IObject
-	SetDylib(value objectivec.IObject)
-	UscSamples() objectivec.IObject
-	SetUscSamples(value objectivec.IObject)
-	Disassembly() objectivec.IObject
-	SetDisassembly(value objectivec.IObject)
+	AluBlockCount() uint32
 	AnalyzerResult() IDYShaderAnalyzerResult
 	SetAnalyzerResult(value IDYShaderAnalyzerResult)
-	AluBlockCount() uint32
+	Binary() foundation.NSData
+	SetBinary(value foundation.NSData)
+	Disassembly() string
+	SetDisassembly(value string)
+	Dylib() foundation.NSNumber
+	SetDylib(value foundation.NSNumber)
+	EncodeWithCoder(coder foundation.INSCoder)
+	Type() string
+	SetType(value string)
+	UscSamples() foundation.NSMutableData
+	SetUscSamples(value foundation.NSMutableData)
+	InitWithCoder(coder foundation.INSCoder) ShaderBinaryInfo
 }
 
 // Init initializes the instance.
@@ -125,45 +132,28 @@ func NewShaderBinaryInfo() ShaderBinaryInfo {
 	return rv
 }
 
+func NewShaderBinaryInfoWithCoder(coder objectivec.IObject) ShaderBinaryInfo {
+	instance := getShaderBinaryInfoClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
+	return ShaderBinaryInfoFromID(rv)
+}
+
+func (s ShaderBinaryInfo) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (s ShaderBinaryInfo) InitWithCoder(coder foundation.INSCoder) ShaderBinaryInfo {
+	rv := objc.SendIfResponds[ShaderBinaryInfo](s.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+
 func (_ShaderBinaryInfoClass ShaderBinaryInfoClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_ShaderBinaryInfoClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
-func (s ShaderBinaryInfo) Binary() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("binary"))
-	return objectivec.Object{ID: rv}
-}
-func (s ShaderBinaryInfo) SetBinary(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setBinary:"), value)
-}
-func (s ShaderBinaryInfo) Type() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("type"))
-	return objectivec.Object{ID: rv}
-}
-func (s ShaderBinaryInfo) SetType(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setType:"), value)
-}
-func (s ShaderBinaryInfo) Dylib() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dylib"))
-	return objectivec.Object{ID: rv}
-}
-func (s ShaderBinaryInfo) SetDylib(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDylib:"), value)
-}
-func (s ShaderBinaryInfo) UscSamples() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("uscSamples"))
-	return objectivec.Object{ID: rv}
-}
-func (s ShaderBinaryInfo) SetUscSamples(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUscSamples:"), value)
-}
-func (s ShaderBinaryInfo) Disassembly() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("disassembly"))
-	return objectivec.Object{ID: rv}
-}
-func (s ShaderBinaryInfo) SetDisassembly(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisassembly:"), value)
+func (s ShaderBinaryInfo) AluBlockCount() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("aluBlockCount"))
+	return rv
 }
 func (s ShaderBinaryInfo) AnalyzerResult() IDYShaderAnalyzerResult {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("analyzerResult"))
@@ -172,7 +162,38 @@ func (s ShaderBinaryInfo) AnalyzerResult() IDYShaderAnalyzerResult {
 func (s ShaderBinaryInfo) SetAnalyzerResult(value IDYShaderAnalyzerResult) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnalyzerResult:"), value)
 }
-func (s ShaderBinaryInfo) AluBlockCount() uint32 {
-	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("aluBlockCount"))
-	return rv
+func (s ShaderBinaryInfo) Binary() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("binary"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (s ShaderBinaryInfo) SetBinary(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setBinary:"), value)
+}
+func (s ShaderBinaryInfo) Disassembly() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("disassembly"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s ShaderBinaryInfo) SetDisassembly(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisassembly:"), objc.String(value))
+}
+func (s ShaderBinaryInfo) Dylib() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dylib"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s ShaderBinaryInfo) SetDylib(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDylib:"), value)
+}
+func (s ShaderBinaryInfo) Type() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("type"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s ShaderBinaryInfo) SetType(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setType:"), objc.String(value))
+}
+func (s ShaderBinaryInfo) UscSamples() foundation.NSMutableData {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("uscSamples"))
+	return foundation.NSMutableDataFromID(objc.ID(rv))
+}
+func (s ShaderBinaryInfo) SetUscSamples(value foundation.NSMutableData) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUscSamples:"), value)
 }

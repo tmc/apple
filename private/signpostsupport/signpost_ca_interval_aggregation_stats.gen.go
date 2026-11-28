@@ -46,10 +46,10 @@ func (sc SignpostCAIntervalAggregationStatsClass) Alloc() SignpostCAIntervalAggr
 //
 //   - [SignpostCAIntervalAggregationStats._addAggregationStats]
 //   - [SignpostCAIntervalAggregationStats._addDurationNsToAggregation]
-//   - [SignpostCAIntervalAggregationStats.IntervalCount]
-//   - [SignpostCAIntervalAggregationStats.TotalIntervalDurationNs]
 //   - [SignpostCAIntervalAggregationStats.AverageIntervalDurationNs]
+//   - [SignpostCAIntervalAggregationStats.IntervalCount]
 //   - [SignpostCAIntervalAggregationStats.MaxIntervalDurationNs]
+//   - [SignpostCAIntervalAggregationStats.TotalIntervalDurationNs]
 type SignpostCAIntervalAggregationStats struct {
 	objectivec.Object
 }
@@ -68,10 +68,10 @@ var _ ISignpostCAIntervalAggregationStats = SignpostCAIntervalAggregationStats{}
 //
 //   - [ISignpostCAIntervalAggregationStats._addAggregationStats]
 //   - [ISignpostCAIntervalAggregationStats._addDurationNsToAggregation]
-//   - [ISignpostCAIntervalAggregationStats.IntervalCount]
-//   - [ISignpostCAIntervalAggregationStats.TotalIntervalDurationNs]
 //   - [ISignpostCAIntervalAggregationStats.AverageIntervalDurationNs]
+//   - [ISignpostCAIntervalAggregationStats.IntervalCount]
 //   - [ISignpostCAIntervalAggregationStats.MaxIntervalDurationNs]
+//   - [ISignpostCAIntervalAggregationStats.TotalIntervalDurationNs]
 type ISignpostCAIntervalAggregationStats interface {
 	objectivec.IObject
 
@@ -79,10 +79,10 @@ type ISignpostCAIntervalAggregationStats interface {
 
 	_addAggregationStats(stats objectivec.IObject)
 	_addDurationNsToAggregation(aggregation uint64)
-	IntervalCount() uint64
-	TotalIntervalDurationNs() uint64
 	AverageIntervalDurationNs() float32
+	IntervalCount() uint64
 	MaxIntervalDurationNs() float32
+	TotalIntervalDurationNs() uint64
 }
 
 // Init initializes the instance.
@@ -141,19 +141,19 @@ func (s SignpostCAIntervalAggregationStats) CanAddDurationNsToAggregation() bool
 	return objc.RespondsToSelector(s.ID, objc.Sel("_addDurationNsToAggregation:"))
 }
 
-func (s SignpostCAIntervalAggregationStats) IntervalCount() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("intervalCount"))
-	return rv
-}
-func (s SignpostCAIntervalAggregationStats) TotalIntervalDurationNs() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("totalIntervalDurationNs"))
-	return rv
-}
 func (s SignpostCAIntervalAggregationStats) AverageIntervalDurationNs() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("averageIntervalDurationNs"))
 	return rv
 }
+func (s SignpostCAIntervalAggregationStats) IntervalCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("intervalCount"))
+	return rv
+}
 func (s SignpostCAIntervalAggregationStats) MaxIntervalDurationNs() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("maxIntervalDurationNs"))
+	return rv
+}
+func (s SignpostCAIntervalAggregationStats) TotalIntervalDurationNs() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("totalIntervalDurationNs"))
 	return rv
 }

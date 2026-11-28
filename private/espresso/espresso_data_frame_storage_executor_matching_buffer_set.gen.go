@@ -46,12 +46,18 @@ func (ec EspressoDataFrameStorageExecutorMatchingBufferSetClass) Alloc() Espress
 
 // # Methods
 //
+//   - [EspressoDataFrameStorageExecutorMatchingBufferSet.Computed_buffer]
+//   - [EspressoDataFrameStorageExecutorMatchingBufferSet.SetComputed_buffer]
 //   - [EspressoDataFrameStorageExecutorMatchingBufferSet.Computed_pb]
 //   - [EspressoDataFrameStorageExecutorMatchingBufferSet.SetComputed_pb]
+//   - [EspressoDataFrameStorageExecutorMatchingBufferSet.Groundtruth_buffer]
+//   - [EspressoDataFrameStorageExecutorMatchingBufferSet.SetGroundtruth_buffer]
 //   - [EspressoDataFrameStorageExecutorMatchingBufferSet.Index]
 //   - [EspressoDataFrameStorageExecutorMatchingBufferSet.SetIndex]
 //   - [EspressoDataFrameStorageExecutorMatchingBufferSet.Name]
 //   - [EspressoDataFrameStorageExecutorMatchingBufferSet.SetName]
+//   - [EspressoDataFrameStorageExecutorMatchingBufferSet.Reference_buffer]
+//   - [EspressoDataFrameStorageExecutorMatchingBufferSet.SetReference_buffer]
 type EspressoDataFrameStorageExecutorMatchingBufferSet struct {
 	objectivec.Object
 }
@@ -68,23 +74,35 @@ var _ IEspressoDataFrameStorageExecutorMatchingBufferSet = EspressoDataFrameStor
 //
 // # Methods
 //
+//   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.Computed_buffer]
+//   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.SetComputed_buffer]
 //   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.Computed_pb]
 //   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.SetComputed_pb]
+//   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.Groundtruth_buffer]
+//   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.SetGroundtruth_buffer]
 //   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.Index]
 //   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.SetIndex]
 //   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.Name]
 //   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.SetName]
+//   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.Reference_buffer]
+//   - [IEspressoDataFrameStorageExecutorMatchingBufferSet.SetReference_buffer]
 type IEspressoDataFrameStorageExecutorMatchingBufferSet interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	Computed_buffer() EspressoBuffer
+	SetComputed_buffer(value EspressoBuffer)
 	Computed_pb() corevideo.CVImageBufferRef
 	SetComputed_pb(value corevideo.CVImageBufferRef)
+	Groundtruth_buffer() EspressoBuffer
+	SetGroundtruth_buffer(value EspressoBuffer)
 	Index() uint64
 	SetIndex(value uint64)
 	Name() string
 	SetName(value string)
+	Reference_buffer() EspressoBuffer
+	SetReference_buffer(value EspressoBuffer)
 }
 
 // Init initializes the instance.
@@ -106,12 +124,26 @@ func NewEspressoDataFrameStorageExecutorMatchingBufferSet() EspressoDataFrameSto
 	return rv
 }
 
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Computed_buffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("computed_buffer"))
+	return EspressoBuffer(rv)
+}
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetComputed_buffer(value EspressoBuffer) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setComputed_buffer:"), value)
+}
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Computed_pb() corevideo.CVImageBufferRef {
 	rv := objc.SendIfResponds[corevideo.CVImageBufferRef](e.ID, objc.Sel("computed_pb"))
 	return corevideo.CVImageBufferRef(rv)
 }
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetComputed_pb(value corevideo.CVImageBufferRef) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setComputed_pb:"), value)
+}
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Groundtruth_buffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("groundtruth_buffer"))
+	return EspressoBuffer(rv)
+}
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetGroundtruth_buffer(value EspressoBuffer) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setGroundtruth_buffer:"), value)
 }
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Index() uint64 {
 	rv := objc.SendIfResponds[uint64](e.ID, objc.Sel("index"))
@@ -126,4 +158,11 @@ func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Name() string {
 }
 func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetName(value string) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setName:"), objc.String(value))
+}
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) Reference_buffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("reference_buffer"))
+	return EspressoBuffer(rv)
+}
+func (e EspressoDataFrameStorageExecutorMatchingBufferSet) SetReference_buffer(value EspressoBuffer) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setReference_buffer:"), value)
 }

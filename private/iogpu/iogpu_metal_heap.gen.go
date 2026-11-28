@@ -169,7 +169,7 @@ func (i IOGPUMetalHeap) NewSubResourceAtOffsetWithLengthAlignmentOptions(offset 
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalHeap) NewSubResourceWithLengthAlignmentOptionsOffset(length uint64, alignment uint64, options uint64, offset *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newSubResourceWithLength:alignment:options:offset:"), length, alignment, options, unsafe.Pointer(offset))
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newSubResourceWithLength:alignment:options:offset:"), length, alignment, options, offset)
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalHeap) ReplaceBackingWithRangesReadOnly(ranges objectivec.IObject, only bool) bool {

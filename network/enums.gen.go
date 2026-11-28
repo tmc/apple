@@ -466,7 +466,7 @@ func (e NWIPVersion) String() string {
 }
 
 // See: https://developer.apple.com/documentation/Network/nw_link_quality_t
-type NWLinkQuality uint32
+type NWLinkQuality uint8
 
 const (
 	NWLinkQualityGood     NWLinkQuality = 30

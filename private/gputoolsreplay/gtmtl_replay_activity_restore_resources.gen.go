@@ -5,7 +5,6 @@ package gputoolsreplay
 import (
 	"sync"
 
-	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -68,7 +67,7 @@ type IGTMTLReplayActivityRestoreResources interface {
 
 	// Topic: Methods
 
-	InitWithRequestsCount(requests *kernel.ID, count int) GTMTLReplayActivityRestoreResources
+	InitWithRequestsCount(requests []GTResourceRestoreRequest, count int32) GTMTLReplayActivityRestoreResources
 }
 
 // Init initializes the instance.
@@ -90,7 +89,7 @@ func NewGTMTLReplayActivityRestoreResources() GTMTLReplayActivityRestoreResource
 	return rv
 }
 
-func NewGTMTLReplayActivityRestoreResourcesWithRequestsCount(requests *kernel.ID, count int) GTMTLReplayActivityRestoreResources {
+func NewGTMTLReplayActivityRestoreResourcesWithRequestsCount(requests []GTResourceRestoreRequest, count int32) GTMTLReplayActivityRestoreResources {
 	instance := getGTMTLReplayActivityRestoreResourcesClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequests:count:"), objc.CArray(requests), count)
 	return GTMTLReplayActivityRestoreResourcesFromID(rv)
@@ -102,7 +101,7 @@ func NewGTMTLReplayActivityRestoreResourcesWithType(type_ objectivec.IObject) GT
 	return GTMTLReplayActivityRestoreResourcesFromID(rv)
 }
 
-func (g GTMTLReplayActivityRestoreResources) InitWithRequestsCount(requests *kernel.ID, count int) GTMTLReplayActivityRestoreResources {
+func (g GTMTLReplayActivityRestoreResources) InitWithRequestsCount(requests []GTResourceRestoreRequest, count int32) GTMTLReplayActivityRestoreResources {
 	rv := objc.SendIfResponds[GTMTLReplayActivityRestoreResources](g.ID, objc.Sel("initWithRequests:count:"), objc.CArray(requests), count)
 	return rv
 }

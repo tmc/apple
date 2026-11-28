@@ -45,24 +45,24 @@ func (gc GTCaptureDescriptorClass) Alloc() GTCaptureDescriptor {
 
 // # Methods
 //
-//   - [GTCaptureDescriptor.SessionID]
-//   - [GTCaptureDescriptor.SetSessionID]
-//   - [GTCaptureDescriptor.TriggerHitsToStart]
-//   - [GTCaptureDescriptor.SetTriggerHitsToStart]
-//   - [GTCaptureDescriptor.TriggerHitsToEnd]
-//   - [GTCaptureDescriptor.SetTriggerHitsToEnd]
-//   - [GTCaptureDescriptor.SuspendAfterCapture]
-//   - [GTCaptureDescriptor.SetSuspendAfterCapture]
 //   - [GTCaptureDescriptor.IgnoreUnusedResources]
 //   - [GTCaptureDescriptor.SetIgnoreUnusedResources]
 //   - [GTCaptureDescriptor.IncludeBacktrace]
 //   - [GTCaptureDescriptor.SetIncludeBacktrace]
-//   - [GTCaptureDescriptor.StreamRef]
-//   - [GTCaptureDescriptor.SetStreamRef]
-//   - [GTCaptureDescriptor.OutputURL]
-//   - [GTCaptureDescriptor.SetOutputURL]
 //   - [GTCaptureDescriptor.IsToolsCapture]
 //   - [GTCaptureDescriptor.SetIsToolsCapture]
+//   - [GTCaptureDescriptor.OutputURL]
+//   - [GTCaptureDescriptor.SetOutputURL]
+//   - [GTCaptureDescriptor.SessionID]
+//   - [GTCaptureDescriptor.SetSessionID]
+//   - [GTCaptureDescriptor.StreamRef]
+//   - [GTCaptureDescriptor.SetStreamRef]
+//   - [GTCaptureDescriptor.SuspendAfterCapture]
+//   - [GTCaptureDescriptor.SetSuspendAfterCapture]
+//   - [GTCaptureDescriptor.TriggerHitsToEnd]
+//   - [GTCaptureDescriptor.SetTriggerHitsToEnd]
+//   - [GTCaptureDescriptor.TriggerHitsToStart]
+//   - [GTCaptureDescriptor.SetTriggerHitsToStart]
 type GTCaptureDescriptor struct {
 	GTCaptureRequest
 }
@@ -79,47 +79,47 @@ var _ IGTCaptureDescriptor = GTCaptureDescriptor{}
 //
 // # Methods
 //
-//   - [IGTCaptureDescriptor.SessionID]
-//   - [IGTCaptureDescriptor.SetSessionID]
-//   - [IGTCaptureDescriptor.TriggerHitsToStart]
-//   - [IGTCaptureDescriptor.SetTriggerHitsToStart]
-//   - [IGTCaptureDescriptor.TriggerHitsToEnd]
-//   - [IGTCaptureDescriptor.SetTriggerHitsToEnd]
-//   - [IGTCaptureDescriptor.SuspendAfterCapture]
-//   - [IGTCaptureDescriptor.SetSuspendAfterCapture]
 //   - [IGTCaptureDescriptor.IgnoreUnusedResources]
 //   - [IGTCaptureDescriptor.SetIgnoreUnusedResources]
 //   - [IGTCaptureDescriptor.IncludeBacktrace]
 //   - [IGTCaptureDescriptor.SetIncludeBacktrace]
-//   - [IGTCaptureDescriptor.StreamRef]
-//   - [IGTCaptureDescriptor.SetStreamRef]
-//   - [IGTCaptureDescriptor.OutputURL]
-//   - [IGTCaptureDescriptor.SetOutputURL]
 //   - [IGTCaptureDescriptor.IsToolsCapture]
 //   - [IGTCaptureDescriptor.SetIsToolsCapture]
+//   - [IGTCaptureDescriptor.OutputURL]
+//   - [IGTCaptureDescriptor.SetOutputURL]
+//   - [IGTCaptureDescriptor.SessionID]
+//   - [IGTCaptureDescriptor.SetSessionID]
+//   - [IGTCaptureDescriptor.StreamRef]
+//   - [IGTCaptureDescriptor.SetStreamRef]
+//   - [IGTCaptureDescriptor.SuspendAfterCapture]
+//   - [IGTCaptureDescriptor.SetSuspendAfterCapture]
+//   - [IGTCaptureDescriptor.TriggerHitsToEnd]
+//   - [IGTCaptureDescriptor.SetTriggerHitsToEnd]
+//   - [IGTCaptureDescriptor.TriggerHitsToStart]
+//   - [IGTCaptureDescriptor.SetTriggerHitsToStart]
 type IGTCaptureDescriptor interface {
 	IGTCaptureRequest
 
 	// Topic: Methods
 
-	SessionID() uint64
-	SetSessionID(value uint64)
-	TriggerHitsToStart() uint64
-	SetTriggerHitsToStart(value uint64)
-	TriggerHitsToEnd() uint64
-	SetTriggerHitsToEnd(value uint64)
-	SuspendAfterCapture() bool
-	SetSuspendAfterCapture(value bool)
 	IgnoreUnusedResources() bool
 	SetIgnoreUnusedResources(value bool)
 	IncludeBacktrace() bool
 	SetIncludeBacktrace(value bool)
-	StreamRef() uint64
-	SetStreamRef(value uint64)
-	OutputURL() foundation.NSURL
-	SetOutputURL(value foundation.NSURL)
 	IsToolsCapture() bool
 	SetIsToolsCapture(value bool)
+	OutputURL() foundation.NSURL
+	SetOutputURL(value foundation.NSURL)
+	SessionID() uint64
+	SetSessionID(value uint64)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
+	SuspendAfterCapture() bool
+	SetSuspendAfterCapture(value bool)
+	TriggerHitsToEnd() uint64
+	SetTriggerHitsToEnd(value uint64)
+	TriggerHitsToStart() uint64
+	SetTriggerHitsToStart(value uint64)
 }
 
 // Init initializes the instance.
@@ -153,34 +153,6 @@ func NewGTCaptureDescriptorWithRequestID(id uint64) GTCaptureDescriptor {
 	return GTCaptureDescriptorFromID(rv)
 }
 
-func (g GTCaptureDescriptor) SessionID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sessionID"))
-	return rv
-}
-func (g GTCaptureDescriptor) SetSessionID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionID:"), value)
-}
-func (g GTCaptureDescriptor) TriggerHitsToStart() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("triggerHitsToStart"))
-	return rv
-}
-func (g GTCaptureDescriptor) SetTriggerHitsToStart(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTriggerHitsToStart:"), value)
-}
-func (g GTCaptureDescriptor) TriggerHitsToEnd() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("triggerHitsToEnd"))
-	return rv
-}
-func (g GTCaptureDescriptor) SetTriggerHitsToEnd(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTriggerHitsToEnd:"), value)
-}
-func (g GTCaptureDescriptor) SuspendAfterCapture() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("suspendAfterCapture"))
-	return rv
-}
-func (g GTCaptureDescriptor) SetSuspendAfterCapture(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSuspendAfterCapture:"), value)
-}
 func (g GTCaptureDescriptor) IgnoreUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("ignoreUnusedResources"))
 	return rv
@@ -195,12 +167,12 @@ func (g GTCaptureDescriptor) IncludeBacktrace() bool {
 func (g GTCaptureDescriptor) SetIncludeBacktrace(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIncludeBacktrace:"), value)
 }
-func (g GTCaptureDescriptor) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+func (g GTCaptureDescriptor) IsToolsCapture() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isToolsCapture"))
 	return rv
 }
-func (g GTCaptureDescriptor) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
+func (g GTCaptureDescriptor) SetIsToolsCapture(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIsToolsCapture:"), value)
 }
 func (g GTCaptureDescriptor) OutputURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("outputURL"))
@@ -209,10 +181,38 @@ func (g GTCaptureDescriptor) OutputURL() foundation.NSURL {
 func (g GTCaptureDescriptor) SetOutputURL(value foundation.NSURL) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOutputURL:"), value)
 }
-func (g GTCaptureDescriptor) IsToolsCapture() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isToolsCapture"))
+func (g GTCaptureDescriptor) SessionID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sessionID"))
 	return rv
 }
-func (g GTCaptureDescriptor) SetIsToolsCapture(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIsToolsCapture:"), value)
+func (g GTCaptureDescriptor) SetSessionID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionID:"), value)
+}
+func (g GTCaptureDescriptor) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (g GTCaptureDescriptor) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
+}
+func (g GTCaptureDescriptor) SuspendAfterCapture() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("suspendAfterCapture"))
+	return rv
+}
+func (g GTCaptureDescriptor) SetSuspendAfterCapture(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSuspendAfterCapture:"), value)
+}
+func (g GTCaptureDescriptor) TriggerHitsToEnd() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("triggerHitsToEnd"))
+	return rv
+}
+func (g GTCaptureDescriptor) SetTriggerHitsToEnd(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTriggerHitsToEnd:"), value)
+}
+func (g GTCaptureDescriptor) TriggerHitsToStart() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("triggerHitsToStart"))
+	return rv
+}
+func (g GTCaptureDescriptor) SetTriggerHitsToStart(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTriggerHitsToStart:"), value)
 }

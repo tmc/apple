@@ -46,19 +46,19 @@ func (gc GTCaptureArchiveOverridesClass) Alloc() GTCaptureArchiveOverrides {
 // # Methods
 //
 //   - [GTCaptureArchiveOverrides.EncodeWithCoder]
-//   - [GTCaptureArchiveOverrides.JsonDictionary]
-//   - [GTCaptureArchiveOverrides.InitWithCoder]
 //   - [GTCaptureArchiveOverrides.FilenameOverrides]
 //   - [GTCaptureArchiveOverrides.SetFilenameOverrides]
-//   - [GTCaptureArchiveOverrides.HeapTextureRestoreOverrides]
-//   - [GTCaptureArchiveOverrides.SetHeapTextureRestoreOverrides]
-//   - [GTCaptureArchiveOverrides.HeapExtractedTextures]
-//   - [GTCaptureArchiveOverrides.SetHeapExtractedTextures]
-//   - [GTCaptureArchiveOverrides.ReverseAliasMap]
-//   - [GTCaptureArchiveOverrides.SetReverseAliasMap]
 //   - [GTCaptureArchiveOverrides.HeapAccelerationStructures]
 //   - [GTCaptureArchiveOverrides.SetHeapAccelerationStructures]
+//   - [GTCaptureArchiveOverrides.HeapExtractedTextures]
+//   - [GTCaptureArchiveOverrides.SetHeapExtractedTextures]
+//   - [GTCaptureArchiveOverrides.HeapTextureRestoreOverrides]
+//   - [GTCaptureArchiveOverrides.SetHeapTextureRestoreOverrides]
 //   - [GTCaptureArchiveOverrides.IsEmpty]
+//   - [GTCaptureArchiveOverrides.JsonDictionary]
+//   - [GTCaptureArchiveOverrides.ReverseAliasMap]
+//   - [GTCaptureArchiveOverrides.SetReverseAliasMap]
+//   - [GTCaptureArchiveOverrides.InitWithCoder]
 type GTCaptureArchiveOverrides struct {
 	objectivec.Object
 }
@@ -76,38 +76,38 @@ var _ IGTCaptureArchiveOverrides = GTCaptureArchiveOverrides{}
 // # Methods
 //
 //   - [IGTCaptureArchiveOverrides.EncodeWithCoder]
-//   - [IGTCaptureArchiveOverrides.JsonDictionary]
-//   - [IGTCaptureArchiveOverrides.InitWithCoder]
 //   - [IGTCaptureArchiveOverrides.FilenameOverrides]
 //   - [IGTCaptureArchiveOverrides.SetFilenameOverrides]
-//   - [IGTCaptureArchiveOverrides.HeapTextureRestoreOverrides]
-//   - [IGTCaptureArchiveOverrides.SetHeapTextureRestoreOverrides]
-//   - [IGTCaptureArchiveOverrides.HeapExtractedTextures]
-//   - [IGTCaptureArchiveOverrides.SetHeapExtractedTextures]
-//   - [IGTCaptureArchiveOverrides.ReverseAliasMap]
-//   - [IGTCaptureArchiveOverrides.SetReverseAliasMap]
 //   - [IGTCaptureArchiveOverrides.HeapAccelerationStructures]
 //   - [IGTCaptureArchiveOverrides.SetHeapAccelerationStructures]
+//   - [IGTCaptureArchiveOverrides.HeapExtractedTextures]
+//   - [IGTCaptureArchiveOverrides.SetHeapExtractedTextures]
+//   - [IGTCaptureArchiveOverrides.HeapTextureRestoreOverrides]
+//   - [IGTCaptureArchiveOverrides.SetHeapTextureRestoreOverrides]
 //   - [IGTCaptureArchiveOverrides.IsEmpty]
+//   - [IGTCaptureArchiveOverrides.JsonDictionary]
+//   - [IGTCaptureArchiveOverrides.ReverseAliasMap]
+//   - [IGTCaptureArchiveOverrides.SetReverseAliasMap]
+//   - [IGTCaptureArchiveOverrides.InitWithCoder]
 type IGTCaptureArchiveOverrides interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	JsonDictionary() objectivec.IObject
-	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveOverrides
 	FilenameOverrides() foundation.INSDictionary
 	SetFilenameOverrides(value foundation.INSDictionary)
-	HeapTextureRestoreOverrides() foundation.INSDictionary
-	SetHeapTextureRestoreOverrides(value foundation.INSDictionary)
-	HeapExtractedTextures() foundation.INSArray
-	SetHeapExtractedTextures(value foundation.INSArray)
-	ReverseAliasMap() foundation.INSDictionary
-	SetReverseAliasMap(value foundation.INSDictionary)
 	HeapAccelerationStructures() foundation.INSDictionary
 	SetHeapAccelerationStructures(value foundation.INSDictionary)
+	HeapExtractedTextures() foundation.INSArray
+	SetHeapExtractedTextures(value foundation.INSArray)
+	HeapTextureRestoreOverrides() foundation.INSDictionary
+	SetHeapTextureRestoreOverrides(value foundation.INSDictionary)
 	IsEmpty() bool
+	JsonDictionary() objectivec.IObject
+	ReverseAliasMap() foundation.INSDictionary
+	SetReverseAliasMap(value foundation.INSDictionary)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveOverrides
 }
 
 // Init initializes the instance.
@@ -147,13 +147,13 @@ func (g GTCaptureArchiveOverrides) InitWithCoder(coder foundation.INSCoder) GTCa
 	return rv
 }
 
-func (_GTCaptureArchiveOverridesClass GTCaptureArchiveOverridesClass) SupportsSecureCoding() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_GTCaptureArchiveOverridesClass.class), objc.Sel("supportsSecureCoding"))
-	return rv
-}
 func (_GTCaptureArchiveOverridesClass GTCaptureArchiveOverridesClass) AllowedClasses() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTCaptureArchiveOverridesClass.class), objc.Sel("allowedClasses"))
 	return objectivec.Object{ID: rv}
+}
+func (_GTCaptureArchiveOverridesClass GTCaptureArchiveOverridesClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_GTCaptureArchiveOverridesClass.class), objc.Sel("supportsSecureCoding"))
+	return rv
 }
 
 func (g GTCaptureArchiveOverrides) FilenameOverrides() foundation.INSDictionary {
@@ -163,12 +163,12 @@ func (g GTCaptureArchiveOverrides) FilenameOverrides() foundation.INSDictionary 
 func (g GTCaptureArchiveOverrides) SetFilenameOverrides(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFilenameOverrides:"), value)
 }
-func (g GTCaptureArchiveOverrides) HeapTextureRestoreOverrides() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("heapTextureRestoreOverrides"))
+func (g GTCaptureArchiveOverrides) HeapAccelerationStructures() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("heapAccelerationStructures"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (g GTCaptureArchiveOverrides) SetHeapTextureRestoreOverrides(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeapTextureRestoreOverrides:"), value)
+func (g GTCaptureArchiveOverrides) SetHeapAccelerationStructures(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeapAccelerationStructures:"), value)
 }
 func (g GTCaptureArchiveOverrides) HeapExtractedTextures() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("heapExtractedTextures"))
@@ -177,21 +177,21 @@ func (g GTCaptureArchiveOverrides) HeapExtractedTextures() foundation.INSArray {
 func (g GTCaptureArchiveOverrides) SetHeapExtractedTextures(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeapExtractedTextures:"), value)
 }
+func (g GTCaptureArchiveOverrides) HeapTextureRestoreOverrides() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("heapTextureRestoreOverrides"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (g GTCaptureArchiveOverrides) SetHeapTextureRestoreOverrides(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeapTextureRestoreOverrides:"), value)
+}
+func (g GTCaptureArchiveOverrides) IsEmpty() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isEmpty"))
+	return rv
+}
 func (g GTCaptureArchiveOverrides) ReverseAliasMap() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reverseAliasMap"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
 func (g GTCaptureArchiveOverrides) SetReverseAliasMap(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReverseAliasMap:"), value)
-}
-func (g GTCaptureArchiveOverrides) HeapAccelerationStructures() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("heapAccelerationStructures"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
-}
-func (g GTCaptureArchiveOverrides) SetHeapAccelerationStructures(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeapAccelerationStructures:"), value)
-}
-func (g GTCaptureArchiveOverrides) IsEmpty() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isEmpty"))
-	return rv
 }

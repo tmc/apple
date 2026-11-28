@@ -149,6 +149,22 @@ func NewProVideoStorage() AVProVideoStorage {
 	return NewAVProVideoStorage()
 }
 
+// NewAVProVideoStorageChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVProVideoStorageChecked() (AVProVideoStorage, error) {
+	if getAVProVideoStorageClass().class == 0 {
+		return AVProVideoStorage{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVProVideoStorageClass().class), objc.Sel("new")) {
+		return AVProVideoStorage{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVProVideoStorageClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVProVideoStorage{}, objc.ErrInitFailed
+	}
+	return AVProVideoStorageFromID(rv), nil
+}
+
 // Performs a best-effort attempt to restore Pro Video Storage to the initial
 // capacity specified by the user in Settings app.
 //
@@ -174,6 +190,17 @@ func (p AVProVideoStorage) ReplenishCapacityWithCompletionHandler(completionHand
 	objc.Send[objc.ID](p.ID, objc.Sel("replenishCapacityWithCompletionHandler:"), _block0)
 }
 
+// ReplenishCapacityWithCompletionHandlerChecked calls ReplenishCapacityWithCompletionHandler if the receiver responds to replenishCapacityWithCompletionHandler:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVProVideoStorage) ReplenishCapacityWithCompletionHandlerChecked(completionHandler IntErrorHandler) error {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("replenishCapacityWithCompletionHandler:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "replenishCapacityWithCompletionHandler:"}
+		return err
+	}
+	p.ReplenishCapacityWithCompletionHandler(completionHandler)
+	return nil
+}
+
 // Opens the Pro Video Storage UI in Settings app.
 //
 // # Discussion
@@ -184,6 +211,17 @@ func (p AVProVideoStorage) ReplenishCapacityWithCompletionHandler(completionHand
 // See: https://developer.apple.com/documentation/AVFoundation/AVProVideoStorage/openSettings()
 func (p AVProVideoStorage) OpenSettings() {
 	objc.Send[objc.ID](p.ID, objc.Sel("openSettings"))
+}
+
+// OpenSettingsChecked calls OpenSettings if the receiver responds to openSettings.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVProVideoStorage) OpenSettingsChecked() error {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("openSettings")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "openSettings"}
+		return err
+	}
+	p.OpenSettings()
+	return nil
 }
 
 // Initial size of Pro Video Storage in bytes.
@@ -203,6 +241,15 @@ func (p AVProVideoStorage) InitialCapacity() int {
 	return rv
 }
 
+// InitialCapacityChecked calls InitialCapacity if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVProVideoStorage) InitialCapacityChecked() (int, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("initialCapacity")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "initialCapacity"}
+	}
+	return p.InitialCapacity(), nil
+}
+
 // Current size of Pro Video Storage in bytes.
 //
 // # Return Value
@@ -220,6 +267,15 @@ func (p AVProVideoStorage) RemainingCapacity() int {
 	return rv
 }
 
+// RemainingCapacityChecked calls RemainingCapacity if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVProVideoStorage) RemainingCapacityChecked() (int, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("remainingCapacity")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "remainingCapacity"}
+	}
+	return p.RemainingCapacity(), nil
+}
+
 // Whether Pro Video Storage is busy and the associated reasons.
 //
 // # Discussion
@@ -234,6 +290,15 @@ func (p AVProVideoStorage) BusyReasons() foundation.INSSet {
 	return foundation.NSSetFromID(objc.ID(rv))
 }
 
+// BusyReasonsChecked calls BusyReasons if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVProVideoStorage) BusyReasonsChecked() (foundation.INSSet, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("busyReasons")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "busyReasons"}
+	}
+	return p.BusyReasons(), nil
+}
+
 // Returns the singleton instance for Pro Video Storage.
 //
 // # Return Value
@@ -244,6 +309,15 @@ func (p AVProVideoStorage) BusyReasons() foundation.INSSet {
 func (_AVProVideoStorageClass AVProVideoStorageClass) SharedStorage() AVProVideoStorage {
 	rv := objc.Send[objc.ID](objc.ID(_AVProVideoStorageClass.class), objc.Sel("sharedStorage"))
 	return AVProVideoStorageFromID(objc.ID(rv))
+}
+
+// SharedStorageChecked calls SharedStorage if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_AVProVideoStorageClass AVProVideoStorageClass) SharedStorageChecked() (AVProVideoStorage, error) {
+	if !objc.RespondsToSelector(objc.ID(_AVProVideoStorageClass.class), objc.Sel("sharedStorage")) {
+		return AVProVideoStorage{}, &objc.UnrecognizedSelectorError{Selector: "sharedStorage"}
+	}
+	return _AVProVideoStorageClass.SharedStorage(), nil
 }
 
 // Whether Pro Video Storage is supported in its current configuration.
@@ -257,6 +331,15 @@ func (_AVProVideoStorageClass AVProVideoStorageClass) SharedStorage() AVProVideo
 func (_AVProVideoStorageClass AVProVideoStorageClass) IsSupported() bool {
 	rv := objc.Send[bool](objc.ID(_AVProVideoStorageClass.class), objc.Sel("isSupported"))
 	return rv
+}
+
+// IsSupportedChecked calls IsSupported if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_AVProVideoStorageClass AVProVideoStorageClass) IsSupportedChecked() (bool, error) {
+	if !objc.RespondsToSelector(objc.ID(_AVProVideoStorageClass.class), objc.Sel("isSupported")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isSupported"}
+	}
+	return _AVProVideoStorageClass.IsSupported(), nil
 }
 
 // ReplenishCapacity is a synchronous wrapper around [AVProVideoStorage.ReplenishCapacityWithCompletionHandler].

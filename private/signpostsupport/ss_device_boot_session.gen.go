@@ -45,26 +45,26 @@ func (sc SSDeviceBootSessionClass) Alloc() SSDeviceBootSession {
 
 // # Methods
 //
-//   - [SSDeviceBootSession.DictionaryRepresentation]
-//   - [SSDeviceBootSession.JsonDescription]
 //   - [SSDeviceBootSession._clientSessionForPIDTimebaseRatio]
 //   - [SSDeviceBootSession._updateDates]
 //   - [SSDeviceBootSession.CoreAnalyticsEvents]
-//   - [SSDeviceBootSession.InitWithIncludeTimelines]
-//   - [SSDeviceBootSession.MutableChronologicalClientSessions]
+//   - [SSDeviceBootSession.DictionaryRepresentation]
 //   - [SSDeviceBootSession.EarliestDate]
 //   - [SSDeviceBootSession.SetEarliestDate]
+//   - [SSDeviceBootSession.IncludeTimelines]
+//   - [SSDeviceBootSession.JsonDescription]
 //   - [SSDeviceBootSession.LatestDate]
 //   - [SSDeviceBootSession.SetLatestDate]
-//   - [SSDeviceBootSession.ParentAccumulator]
+//   - [SSDeviceBootSession.MutableChronologicalClientSessions]
 //   - [SSDeviceBootSession.MutableProcessIDToClientSession]
+//   - [SSDeviceBootSession.ParentAccumulator]
 //   - [SSDeviceBootSession.ProcessIDToClientSession]
 //   - [SSDeviceBootSession.ProcessNameToClientSessions]
-//   - [SSDeviceBootSession.IncludeTimelines]
+//   - [SSDeviceBootSession.InitWithIncludeTimelines]
+//   - [SSDeviceBootSession.DebugDescription]
+//   - [SSDeviceBootSession.Description]
 //   - [SSDeviceBootSession.Hash]
 //   - [SSDeviceBootSession.Superclass]
-//   - [SSDeviceBootSession.Description]
-//   - [SSDeviceBootSession.DebugDescription]
 type SSDeviceBootSession struct {
 	objectivec.Object
 }
@@ -81,51 +81,51 @@ var _ ISSDeviceBootSession = SSDeviceBootSession{}
 //
 // # Methods
 //
-//   - [ISSDeviceBootSession.DictionaryRepresentation]
-//   - [ISSDeviceBootSession.JsonDescription]
 //   - [ISSDeviceBootSession._clientSessionForPIDTimebaseRatio]
 //   - [ISSDeviceBootSession._updateDates]
 //   - [ISSDeviceBootSession.CoreAnalyticsEvents]
-//   - [ISSDeviceBootSession.InitWithIncludeTimelines]
-//   - [ISSDeviceBootSession.MutableChronologicalClientSessions]
+//   - [ISSDeviceBootSession.DictionaryRepresentation]
 //   - [ISSDeviceBootSession.EarliestDate]
 //   - [ISSDeviceBootSession.SetEarliestDate]
+//   - [ISSDeviceBootSession.IncludeTimelines]
+//   - [ISSDeviceBootSession.JsonDescription]
 //   - [ISSDeviceBootSession.LatestDate]
 //   - [ISSDeviceBootSession.SetLatestDate]
-//   - [ISSDeviceBootSession.ParentAccumulator]
+//   - [ISSDeviceBootSession.MutableChronologicalClientSessions]
 //   - [ISSDeviceBootSession.MutableProcessIDToClientSession]
+//   - [ISSDeviceBootSession.ParentAccumulator]
 //   - [ISSDeviceBootSession.ProcessIDToClientSession]
 //   - [ISSDeviceBootSession.ProcessNameToClientSessions]
-//   - [ISSDeviceBootSession.IncludeTimelines]
+//   - [ISSDeviceBootSession.InitWithIncludeTimelines]
+//   - [ISSDeviceBootSession.DebugDescription]
+//   - [ISSDeviceBootSession.Description]
 //   - [ISSDeviceBootSession.Hash]
 //   - [ISSDeviceBootSession.Superclass]
-//   - [ISSDeviceBootSession.Description]
-//   - [ISSDeviceBootSession.DebugDescription]
 type ISSDeviceBootSession interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	DictionaryRepresentation() objectivec.IObject
-	JsonDescription(description uint64) objectivec.IObject
-	_clientSessionForPIDTimebaseRatio(pid int, ratio float64) objectivec.IObject
+	_clientSessionForPIDTimebaseRatio(pid int32, ratio float64) objectivec.IObject
 	_updateDates(dates objectivec.IObject)
 	CoreAnalyticsEvents() objectivec.IObject
-	InitWithIncludeTimelines(timelines bool) SSDeviceBootSession
-	MutableChronologicalClientSessions() foundation.INSArray
+	DictionaryRepresentation() objectivec.IObject
 	EarliestDate() foundation.NSDate
 	SetEarliestDate(value foundation.NSDate)
+	IncludeTimelines() bool
+	JsonDescription(description uint64) objectivec.IObject
 	LatestDate() foundation.NSDate
 	SetLatestDate(value foundation.NSDate)
-	ParentAccumulator() ISSCAMetalLayerClientSessionAccumulator
+	MutableChronologicalClientSessions() foundation.INSArray
 	MutableProcessIDToClientSession() foundation.INSDictionary
+	ParentAccumulator() ISSCAMetalLayerClientSessionAccumulator
 	ProcessIDToClientSession() foundation.INSDictionary
 	ProcessNameToClientSessions() foundation.INSDictionary
-	IncludeTimelines() bool
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithIncludeTimelines(timelines bool) SSDeviceBootSession
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -153,21 +153,13 @@ func NewSSDeviceBootSessionWithIncludeTimelines(timelines bool) SSDeviceBootSess
 	return SSDeviceBootSessionFromID(rv)
 }
 
-func (s SSDeviceBootSession) DictionaryRepresentation() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
-	return objectivec.Object{ID: rv}
-}
-func (s SSDeviceBootSession) JsonDescription(description uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
-	return objectivec.Object{ID: rv}
-}
-func (s SSDeviceBootSession) _clientSessionForPIDTimebaseRatio(pid int, ratio float64) objectivec.IObject {
+func (s SSDeviceBootSession) _clientSessionForPIDTimebaseRatio(pid int32, ratio float64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_clientSessionForPID:timebaseRatio:"), pid, ratio)
 	return objectivec.Object{ID: rv}
 }
 
 // ClientSessionForPIDTimebaseRatio is an exported wrapper for the private method _clientSessionForPIDTimebaseRatio.
-func (s SSDeviceBootSession) ClientSessionForPIDTimebaseRatio(pid int, ratio float64) (objectivec.IObject, error) {
+func (s SSDeviceBootSession) ClientSessionForPIDTimebaseRatio(pid int32, ratio float64) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_clientSessionForPID:timebaseRatio:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_clientSessionForPID:timebaseRatio:"}
 		return nil, err
@@ -201,14 +193,26 @@ func (s SSDeviceBootSession) CoreAnalyticsEvents() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("coreAnalyticsEvents"))
 	return objectivec.Object{ID: rv}
 }
+func (s SSDeviceBootSession) DictionaryRepresentation() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
+	return objectivec.Object{ID: rv}
+}
+func (s SSDeviceBootSession) JsonDescription(description uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
+	return objectivec.Object{ID: rv}
+}
 func (s SSDeviceBootSession) InitWithIncludeTimelines(timelines bool) SSDeviceBootSession {
 	rv := objc.SendIfResponds[SSDeviceBootSession](s.ID, objc.Sel("initWithIncludeTimelines:"), timelines)
 	return rv
 }
 
-func (s SSDeviceBootSession) MutableChronologicalClientSessions() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableChronologicalClientSessions"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (s SSDeviceBootSession) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSDeviceBootSession) Description() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (s SSDeviceBootSession) EarliestDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("earliestDate"))
@@ -217,6 +221,14 @@ func (s SSDeviceBootSession) EarliestDate() foundation.NSDate {
 func (s SSDeviceBootSession) SetEarliestDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEarliestDate:"), value)
 }
+func (s SSDeviceBootSession) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
+	return rv
+}
+func (s SSDeviceBootSession) IncludeTimelines() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
+	return rv
+}
 func (s SSDeviceBootSession) LatestDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
@@ -224,13 +236,17 @@ func (s SSDeviceBootSession) LatestDate() foundation.NSDate {
 func (s SSDeviceBootSession) SetLatestDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLatestDate:"), value)
 }
-func (s SSDeviceBootSession) ParentAccumulator() ISSCAMetalLayerClientSessionAccumulator {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentAccumulator"))
-	return SSCAMetalLayerClientSessionAccumulatorFromID(objc.ID(rv))
+func (s SSDeviceBootSession) MutableChronologicalClientSessions() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableChronologicalClientSessions"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (s SSDeviceBootSession) MutableProcessIDToClientSession() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("mutableProcessIDToClientSession"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (s SSDeviceBootSession) ParentAccumulator() ISSCAMetalLayerClientSessionAccumulator {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentAccumulator"))
+	return SSCAMetalLayerClientSessionAccumulatorFromID(objc.ID(rv))
 }
 func (s SSDeviceBootSession) ProcessIDToClientSession() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processIDToClientSession"))
@@ -240,23 +256,7 @@ func (s SSDeviceBootSession) ProcessNameToClientSessions() foundation.INSDiction
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processNameToClientSessions"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (s SSDeviceBootSession) IncludeTimelines() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
+func (s SSDeviceBootSession) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
-}
-func (s SSDeviceBootSession) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
-	return rv
-}
-func (s SSDeviceBootSession) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](s.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (s SSDeviceBootSession) Description() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SSDeviceBootSession) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

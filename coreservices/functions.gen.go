@@ -24072,12 +24072,12 @@ func MemError() int16 {
 	return result
 }
 
-var _microseconds func(microTickCount *uint64)
+var _microseconds func(microTickCount *kernel.UnsignedWide)
 var _microsecondsErr error
 
 // TryMicroseconds is like [Microseconds] but returns an error
 // instead of panicking if Microseconds is unavailable at run time.
-func TryMicroseconds(microTickCount *uint64) error {
+func TryMicroseconds(microTickCount *kernel.UnsignedWide) error {
 	if _microseconds == nil {
 		return symbolCallError("Microseconds", "10.0", _microsecondsErr)
 	}
@@ -24093,7 +24093,7 @@ func TryMicroseconds(microTickCount *uint64) error {
 // Deprecated: Deprecated since macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/coreservices/1550773-microseconds
-func Microseconds(microTickCount *uint64) {
+func Microseconds(microTickCount *kernel.UnsignedWide) {
 	if callErr := TryMicroseconds(microTickCount); callErr != nil {
 		panic(callErr)
 	}

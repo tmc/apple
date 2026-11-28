@@ -94,7 +94,7 @@ func NewDvtVMUCachedPointerFieldInfo() DvtVMUCachedPointerFieldInfo {
 	return rv
 }
 
-func NewDVT_VMUCachedPointerFieldInfoWithRootFieldLeafFieldLeafOffsetInRootField(field objectivec.IObject, field2 objectivec.IObject, field3 uint32) DvtVMUCachedPointerFieldInfo {
+func NewDvtVMUCachedPointerFieldInfoWithRootFieldLeafFieldLeafOffsetInRootField(field objectivec.IObject, field2 objectivec.IObject, field3 uint32) DvtVMUCachedPointerFieldInfo {
 	instance := getDvtVMUCachedPointerFieldInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRootField:leafField:leafOffsetInRootField:"), field, field2, field3)
 	return DvtVMUCachedPointerFieldInfoFromID(rv)

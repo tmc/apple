@@ -204,8 +204,8 @@ func (d DTProcessorTraceTapConfig) SetEnableThrottlingMode(value bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setEnableThrottlingMode:"), value)
 }
 func (d DTProcessorTraceTapConfig) FetchChunkSize() foundation.NSNumber {
-	rv := objc.SendIfResponds[foundation.NSNumber](d.ID, objc.Sel("fetchChunkSize"))
-	return foundation.NSNumber(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fetchChunkSize"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (d DTProcessorTraceTapConfig) SetFetchChunkSize(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setFetchChunkSize:"), value)
@@ -218,8 +218,8 @@ func (d DTProcessorTraceTapConfig) SetRecordingMode(value int64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRecordingMode:"), value)
 }
 func (d DTProcessorTraceTapConfig) RingBufferSize() foundation.NSNumber {
-	rv := objc.SendIfResponds[foundation.NSNumber](d.ID, objc.Sel("ringBufferSize"))
-	return foundation.NSNumber(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ringBufferSize"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (d DTProcessorTraceTapConfig) SetRingBufferSize(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRingBufferSize:"), value)

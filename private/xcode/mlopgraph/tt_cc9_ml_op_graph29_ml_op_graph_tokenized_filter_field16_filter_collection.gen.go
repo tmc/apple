@@ -51,29 +51,16 @@ func FilterCollectionFromID(id objc.ID) FilterCollection {
 	return FilterCollection{objectivec.Object{ID: id}}
 }
 
-// NOTE: FilterCollection struct embeds objectivec.Object (parent type unavailable) but
-// IFilterCollection embeds the parent interface; skip compile-time assertion.
+// Ensure FilterCollection implements IFilterCollection.
+var _ IFilterCollection = FilterCollection{}
 
 // An interface definition for the [FilterCollection] class.
 type IFilterCollection interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (f FilterCollection) Init() FilterCollection {
-	rv := objc.SendIfResponds[FilterCollection](f.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (f FilterCollection) Autorelease() FilterCollection {
 	rv := objc.SendIfResponds[FilterCollection](f.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewFilterCollection creates a new FilterCollection instance.
-func NewFilterCollection() FilterCollection {
-	class := getFilterCollectionClass()
-	rv := objc.SendIfResponds[FilterCollection](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

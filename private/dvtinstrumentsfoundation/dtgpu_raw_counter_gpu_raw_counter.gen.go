@@ -7,7 +7,7 @@ import (
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/gpurawcounter"
+	"github.com/tmc/apple/private/gpuinfo"
 )
 
 // The class instance for the [DTGPURawCounterGPURawCounter] class.
@@ -95,8 +95,8 @@ type IDTGPURawCounterGPURawCounter interface {
 
 	CounterIdx() uint64
 	SetCounterIdx(value uint64)
-	RawCounterSelect() gpurawcounter.GPURawCounterSelect
-	SetRawCounterSelect(value gpurawcounter.GPURawCounterSelect)
+	RawCounterSelect() gpuinfo.GPURawCounterSelect
+	SetRawCounterSelect(value gpuinfo.GPURawCounterSelect)
 	SourceIdx() uint64
 	SetSourceIdx(value uint64)
 	ValueType() uint64
@@ -149,11 +149,11 @@ func (d DTGPURawCounterGPURawCounter) CounterIdx() uint64 {
 func (d DTGPURawCounterGPURawCounter) SetCounterIdx(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCounterIdx:"), value)
 }
-func (d DTGPURawCounterGPURawCounter) RawCounterSelect() gpurawcounter.GPURawCounterSelect {
+func (d DTGPURawCounterGPURawCounter) RawCounterSelect() gpuinfo.GPURawCounterSelect {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("rawCounterSelect"))
-	return gpurawcounter.GPURawCounterSelectFromID(objc.ID(rv))
+	return gpuinfo.GPURawCounterSelectFromID(objc.ID(rv))
 }
-func (d DTGPURawCounterGPURawCounter) SetRawCounterSelect(value gpurawcounter.GPURawCounterSelect) {
+func (d DTGPURawCounterGPURawCounter) SetRawCounterSelect(value gpuinfo.GPURawCounterSelect) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRawCounterSelect:"), value)
 }
 func (d DTGPURawCounterGPURawCounter) SourceIdx() uint64 {

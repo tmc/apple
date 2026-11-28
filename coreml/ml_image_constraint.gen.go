@@ -173,7 +173,7 @@ func (i MLImageConstraint) InitWithCoder(coder foundation.INSCoder) MLImageConst
 	return rv
 }
 func (i MLImageConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The model’s default width for an image feature.

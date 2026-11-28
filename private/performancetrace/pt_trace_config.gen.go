@@ -45,71 +45,71 @@ func (pc PTTraceConfigClass) Alloc() PTTraceConfig {
 
 // # Methods
 //
-//   - [PTTraceConfig.EncodeWithCoder]
-//   - [PTTraceConfig.StoreConfig]
-//   - [PTTraceConfig._initConnection]
 //   - [PTTraceConfig._getRemoteObjectProxy]
+//   - [PTTraceConfig._initConnection]
 //   - [PTTraceConfig._invalidateSession]
-//   - [PTTraceConfig.ValidateConfig]
-//   - [PTTraceConfig.InitWithCoder]
-//   - [PTTraceConfig.Connection]
-//   - [PTTraceConfig.SetConnection]
-//   - [PTTraceConfig.PlanNameOrPath]
-//   - [PTTraceConfig.SetPlanNameOrPath]
-//   - [PTTraceConfig.OverrideIncludeOSSignposts]
-//   - [PTTraceConfig.SetOverrideIncludeOSSignposts]
-//   - [PTTraceConfig.OverrideIncludeOSLogs]
-//   - [PTTraceConfig.SetOverrideIncludeOSLogs]
-//   - [PTTraceConfig.OverrideSymbolicate]
-//   - [PTTraceConfig.SetOverrideSymbolicate]
-//   - [PTTraceConfig.TraceRecordEndNotificationName]
-//   - [PTTraceConfig.SetTraceRecordEndNotificationName]
-//   - [PTTraceConfig.TracingActiveTransaction]
-//   - [PTTraceConfig.SetTracingActiveTransaction]
-//   - [PTTraceConfig.Symbolicate]
-//   - [PTTraceConfig.SetSymbolicate]
 //   - [PTTraceConfig.CallstackSamplingRateMS]
 //   - [PTTraceConfig.SetCallstackSamplingRateMS]
-//   - [PTTraceConfig.TraceGroups]
-//   - [PTTraceConfig.SetTraceGroups]
-//   - [PTTraceConfig.Source]
-//   - [PTTraceConfig.SetSource]
-//   - [PTTraceConfig.TraceType]
-//   - [PTTraceConfig.SetTraceType]
-//   - [PTTraceConfig.TraceDirectoryURL]
-//   - [PTTraceConfig.SetTraceDirectoryURL]
-//   - [PTTraceConfig.TraceName]
-//   - [PTTraceConfig.SetTraceName]
-//   - [PTTraceConfig.OwnerPID]
-//   - [PTTraceConfig.SetOwnerPID]
-//   - [PTTraceConfig.OwnerName]
-//   - [PTTraceConfig.SetOwnerName]
 //   - [PTTraceConfig.CompressWhenFinished]
 //   - [PTTraceConfig.SetCompressWhenFinished]
+//   - [PTTraceConfig.Connection]
+//   - [PTTraceConfig.SetConnection]
+//   - [PTTraceConfig.EnableSwiftUITracing]
+//   - [PTTraceConfig.SetEnableSwiftUITracing]
+//   - [PTTraceConfig.EncodeWithCoder]
+//   - [PTTraceConfig.IncludeKernelStacks]
+//   - [PTTraceConfig.SetIncludeKernelStacks]
 //   - [PTTraceConfig.IncludeOSLogs]
 //   - [PTTraceConfig.SetIncludeOSLogs]
 //   - [PTTraceConfig.IncludeOSSignposts]
 //   - [PTTraceConfig.SetIncludeOSSignposts]
-//   - [PTTraceConfig.TraceTimeoutS]
-//   - [PTTraceConfig.SetTraceTimeoutS]
-//   - [PTTraceConfig.TraceDurationSecs]
-//   - [PTTraceConfig.SetTraceDurationSecs]
-//   - [PTTraceConfig.SkipNotification]
-//   - [PTTraceConfig.SetSkipNotification]
-//   - [PTTraceConfig.UseTraceRecord]
-//   - [PTTraceConfig.SetUseTraceRecord]
-//   - [PTTraceConfig.IncludeKernelStacks]
-//   - [PTTraceConfig.SetIncludeKernelStacks]
-//   - [PTTraceConfig.KernelBufferSizeMB]
-//   - [PTTraceConfig.SetKernelBufferSizeMB]
 //   - [PTTraceConfig.KernelBufferDrainQoS]
 //   - [PTTraceConfig.SetKernelBufferDrainQoS]
 //   - [PTTraceConfig.KernelBufferDrainRateMS]
 //   - [PTTraceConfig.SetKernelBufferDrainRateMS]
-//   - [PTTraceConfig.EnableSwiftUITracing]
-//   - [PTTraceConfig.SetEnableSwiftUITracing]
+//   - [PTTraceConfig.KernelBufferSizeMB]
+//   - [PTTraceConfig.SetKernelBufferSizeMB]
+//   - [PTTraceConfig.OverrideIncludeOSLogs]
+//   - [PTTraceConfig.SetOverrideIncludeOSLogs]
+//   - [PTTraceConfig.OverrideIncludeOSSignposts]
+//   - [PTTraceConfig.SetOverrideIncludeOSSignposts]
+//   - [PTTraceConfig.OverrideSymbolicate]
+//   - [PTTraceConfig.SetOverrideSymbolicate]
+//   - [PTTraceConfig.OwnerName]
+//   - [PTTraceConfig.SetOwnerName]
+//   - [PTTraceConfig.OwnerPID]
+//   - [PTTraceConfig.SetOwnerPID]
+//   - [PTTraceConfig.PlanNameOrPath]
+//   - [PTTraceConfig.SetPlanNameOrPath]
+//   - [PTTraceConfig.SkipNotification]
+//   - [PTTraceConfig.SetSkipNotification]
+//   - [PTTraceConfig.Source]
+//   - [PTTraceConfig.SetSource]
+//   - [PTTraceConfig.StoreConfig]
+//   - [PTTraceConfig.Symbolicate]
+//   - [PTTraceConfig.SetSymbolicate]
+//   - [PTTraceConfig.TraceDirectoryURL]
+//   - [PTTraceConfig.SetTraceDirectoryURL]
+//   - [PTTraceConfig.TraceDurationSecs]
+//   - [PTTraceConfig.SetTraceDurationSecs]
+//   - [PTTraceConfig.TraceGroups]
+//   - [PTTraceConfig.SetTraceGroups]
+//   - [PTTraceConfig.TraceName]
+//   - [PTTraceConfig.SetTraceName]
 //   - [PTTraceConfig.TraceRecordArgs]
 //   - [PTTraceConfig.SetTraceRecordArgs]
+//   - [PTTraceConfig.TraceRecordEndNotificationName]
+//   - [PTTraceConfig.SetTraceRecordEndNotificationName]
+//   - [PTTraceConfig.TraceTimeoutS]
+//   - [PTTraceConfig.SetTraceTimeoutS]
+//   - [PTTraceConfig.TraceType]
+//   - [PTTraceConfig.SetTraceType]
+//   - [PTTraceConfig.TracingActiveTransaction]
+//   - [PTTraceConfig.SetTracingActiveTransaction]
+//   - [PTTraceConfig.UseTraceRecord]
+//   - [PTTraceConfig.SetUseTraceRecord]
+//   - [PTTraceConfig.ValidateConfig]
+//   - [PTTraceConfig.InitWithCoder]
 type PTTraceConfig struct {
 	objectivec.Object
 }
@@ -126,141 +126,141 @@ var _ IPTTraceConfig = PTTraceConfig{}
 //
 // # Methods
 //
-//   - [IPTTraceConfig.EncodeWithCoder]
-//   - [IPTTraceConfig.StoreConfig]
-//   - [IPTTraceConfig._initConnection]
 //   - [IPTTraceConfig._getRemoteObjectProxy]
+//   - [IPTTraceConfig._initConnection]
 //   - [IPTTraceConfig._invalidateSession]
-//   - [IPTTraceConfig.ValidateConfig]
-//   - [IPTTraceConfig.InitWithCoder]
-//   - [IPTTraceConfig.Connection]
-//   - [IPTTraceConfig.SetConnection]
-//   - [IPTTraceConfig.PlanNameOrPath]
-//   - [IPTTraceConfig.SetPlanNameOrPath]
-//   - [IPTTraceConfig.OverrideIncludeOSSignposts]
-//   - [IPTTraceConfig.SetOverrideIncludeOSSignposts]
-//   - [IPTTraceConfig.OverrideIncludeOSLogs]
-//   - [IPTTraceConfig.SetOverrideIncludeOSLogs]
-//   - [IPTTraceConfig.OverrideSymbolicate]
-//   - [IPTTraceConfig.SetOverrideSymbolicate]
-//   - [IPTTraceConfig.TraceRecordEndNotificationName]
-//   - [IPTTraceConfig.SetTraceRecordEndNotificationName]
-//   - [IPTTraceConfig.TracingActiveTransaction]
-//   - [IPTTraceConfig.SetTracingActiveTransaction]
-//   - [IPTTraceConfig.Symbolicate]
-//   - [IPTTraceConfig.SetSymbolicate]
 //   - [IPTTraceConfig.CallstackSamplingRateMS]
 //   - [IPTTraceConfig.SetCallstackSamplingRateMS]
-//   - [IPTTraceConfig.TraceGroups]
-//   - [IPTTraceConfig.SetTraceGroups]
-//   - [IPTTraceConfig.Source]
-//   - [IPTTraceConfig.SetSource]
-//   - [IPTTraceConfig.TraceType]
-//   - [IPTTraceConfig.SetTraceType]
-//   - [IPTTraceConfig.TraceDirectoryURL]
-//   - [IPTTraceConfig.SetTraceDirectoryURL]
-//   - [IPTTraceConfig.TraceName]
-//   - [IPTTraceConfig.SetTraceName]
-//   - [IPTTraceConfig.OwnerPID]
-//   - [IPTTraceConfig.SetOwnerPID]
-//   - [IPTTraceConfig.OwnerName]
-//   - [IPTTraceConfig.SetOwnerName]
 //   - [IPTTraceConfig.CompressWhenFinished]
 //   - [IPTTraceConfig.SetCompressWhenFinished]
+//   - [IPTTraceConfig.Connection]
+//   - [IPTTraceConfig.SetConnection]
+//   - [IPTTraceConfig.EnableSwiftUITracing]
+//   - [IPTTraceConfig.SetEnableSwiftUITracing]
+//   - [IPTTraceConfig.EncodeWithCoder]
+//   - [IPTTraceConfig.IncludeKernelStacks]
+//   - [IPTTraceConfig.SetIncludeKernelStacks]
 //   - [IPTTraceConfig.IncludeOSLogs]
 //   - [IPTTraceConfig.SetIncludeOSLogs]
 //   - [IPTTraceConfig.IncludeOSSignposts]
 //   - [IPTTraceConfig.SetIncludeOSSignposts]
-//   - [IPTTraceConfig.TraceTimeoutS]
-//   - [IPTTraceConfig.SetTraceTimeoutS]
-//   - [IPTTraceConfig.TraceDurationSecs]
-//   - [IPTTraceConfig.SetTraceDurationSecs]
-//   - [IPTTraceConfig.SkipNotification]
-//   - [IPTTraceConfig.SetSkipNotification]
-//   - [IPTTraceConfig.UseTraceRecord]
-//   - [IPTTraceConfig.SetUseTraceRecord]
-//   - [IPTTraceConfig.IncludeKernelStacks]
-//   - [IPTTraceConfig.SetIncludeKernelStacks]
-//   - [IPTTraceConfig.KernelBufferSizeMB]
-//   - [IPTTraceConfig.SetKernelBufferSizeMB]
 //   - [IPTTraceConfig.KernelBufferDrainQoS]
 //   - [IPTTraceConfig.SetKernelBufferDrainQoS]
 //   - [IPTTraceConfig.KernelBufferDrainRateMS]
 //   - [IPTTraceConfig.SetKernelBufferDrainRateMS]
-//   - [IPTTraceConfig.EnableSwiftUITracing]
-//   - [IPTTraceConfig.SetEnableSwiftUITracing]
+//   - [IPTTraceConfig.KernelBufferSizeMB]
+//   - [IPTTraceConfig.SetKernelBufferSizeMB]
+//   - [IPTTraceConfig.OverrideIncludeOSLogs]
+//   - [IPTTraceConfig.SetOverrideIncludeOSLogs]
+//   - [IPTTraceConfig.OverrideIncludeOSSignposts]
+//   - [IPTTraceConfig.SetOverrideIncludeOSSignposts]
+//   - [IPTTraceConfig.OverrideSymbolicate]
+//   - [IPTTraceConfig.SetOverrideSymbolicate]
+//   - [IPTTraceConfig.OwnerName]
+//   - [IPTTraceConfig.SetOwnerName]
+//   - [IPTTraceConfig.OwnerPID]
+//   - [IPTTraceConfig.SetOwnerPID]
+//   - [IPTTraceConfig.PlanNameOrPath]
+//   - [IPTTraceConfig.SetPlanNameOrPath]
+//   - [IPTTraceConfig.SkipNotification]
+//   - [IPTTraceConfig.SetSkipNotification]
+//   - [IPTTraceConfig.Source]
+//   - [IPTTraceConfig.SetSource]
+//   - [IPTTraceConfig.StoreConfig]
+//   - [IPTTraceConfig.Symbolicate]
+//   - [IPTTraceConfig.SetSymbolicate]
+//   - [IPTTraceConfig.TraceDirectoryURL]
+//   - [IPTTraceConfig.SetTraceDirectoryURL]
+//   - [IPTTraceConfig.TraceDurationSecs]
+//   - [IPTTraceConfig.SetTraceDurationSecs]
+//   - [IPTTraceConfig.TraceGroups]
+//   - [IPTTraceConfig.SetTraceGroups]
+//   - [IPTTraceConfig.TraceName]
+//   - [IPTTraceConfig.SetTraceName]
 //   - [IPTTraceConfig.TraceRecordArgs]
 //   - [IPTTraceConfig.SetTraceRecordArgs]
+//   - [IPTTraceConfig.TraceRecordEndNotificationName]
+//   - [IPTTraceConfig.SetTraceRecordEndNotificationName]
+//   - [IPTTraceConfig.TraceTimeoutS]
+//   - [IPTTraceConfig.SetTraceTimeoutS]
+//   - [IPTTraceConfig.TraceType]
+//   - [IPTTraceConfig.SetTraceType]
+//   - [IPTTraceConfig.TracingActiveTransaction]
+//   - [IPTTraceConfig.SetTracingActiveTransaction]
+//   - [IPTTraceConfig.UseTraceRecord]
+//   - [IPTTraceConfig.SetUseTraceRecord]
+//   - [IPTTraceConfig.ValidateConfig]
+//   - [IPTTraceConfig.InitWithCoder]
 type IPTTraceConfig interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	StoreConfig() bool
-	_initConnection()
 	_getRemoteObjectProxy() objectivec.IObject
+	_initConnection()
 	_invalidateSession()
-	ValidateConfig() bool
-	InitWithCoder(coder foundation.INSCoder) PTTraceConfig
-	Connection() foundation.NSXPCConnection
-	SetConnection(value foundation.NSXPCConnection)
-	PlanNameOrPath() string
-	SetPlanNameOrPath(value string)
-	OverrideIncludeOSSignposts() bool
-	SetOverrideIncludeOSSignposts(value bool)
-	OverrideIncludeOSLogs() bool
-	SetOverrideIncludeOSLogs(value bool)
-	OverrideSymbolicate() bool
-	SetOverrideSymbolicate(value bool)
-	TraceRecordEndNotificationName() string
-	SetTraceRecordEndNotificationName(value string)
-	TracingActiveTransaction() objectivec.Object
-	SetTracingActiveTransaction(value objectivec.Object)
-	Symbolicate() bool
-	SetSymbolicate(value bool)
 	CallstackSamplingRateMS() uint64
 	SetCallstackSamplingRateMS(value uint64)
-	TraceGroups() foundation.INSArray
-	SetTraceGroups(value foundation.INSArray)
-	Source() uint64
-	SetSource(value uint64)
-	TraceType() uint64
-	SetTraceType(value uint64)
-	TraceDirectoryURL() foundation.NSURL
-	SetTraceDirectoryURL(value foundation.NSURL)
-	TraceName() string
-	SetTraceName(value string)
-	OwnerPID() int
-	SetOwnerPID(value int)
-	OwnerName() string
-	SetOwnerName(value string)
 	CompressWhenFinished() bool
 	SetCompressWhenFinished(value bool)
+	Connection() foundation.NSXPCConnection
+	SetConnection(value foundation.NSXPCConnection)
+	EnableSwiftUITracing() bool
+	SetEnableSwiftUITracing(value bool)
+	EncodeWithCoder(coder foundation.INSCoder)
+	IncludeKernelStacks() bool
+	SetIncludeKernelStacks(value bool)
 	IncludeOSLogs() bool
 	SetIncludeOSLogs(value bool)
 	IncludeOSSignposts() bool
 	SetIncludeOSSignposts(value bool)
-	TraceTimeoutS() uint64
-	SetTraceTimeoutS(value uint64)
-	TraceDurationSecs() uint64
-	SetTraceDurationSecs(value uint64)
-	SkipNotification() bool
-	SetSkipNotification(value bool)
-	UseTraceRecord() bool
-	SetUseTraceRecord(value bool)
-	IncludeKernelStacks() bool
-	SetIncludeKernelStacks(value bool)
-	KernelBufferSizeMB() uint64
-	SetKernelBufferSizeMB(value uint64)
 	KernelBufferDrainQoS() uint32
 	SetKernelBufferDrainQoS(value uint32)
 	KernelBufferDrainRateMS() uint64
 	SetKernelBufferDrainRateMS(value uint64)
-	EnableSwiftUITracing() bool
-	SetEnableSwiftUITracing(value bool)
+	KernelBufferSizeMB() uint64
+	SetKernelBufferSizeMB(value uint64)
+	OverrideIncludeOSLogs() bool
+	SetOverrideIncludeOSLogs(value bool)
+	OverrideIncludeOSSignposts() bool
+	SetOverrideIncludeOSSignposts(value bool)
+	OverrideSymbolicate() bool
+	SetOverrideSymbolicate(value bool)
+	OwnerName() string
+	SetOwnerName(value string)
+	OwnerPID() int32
+	SetOwnerPID(value int32)
+	PlanNameOrPath() string
+	SetPlanNameOrPath(value string)
+	SkipNotification() bool
+	SetSkipNotification(value bool)
+	Source() uint64
+	SetSource(value uint64)
+	StoreConfig() bool
+	Symbolicate() bool
+	SetSymbolicate(value bool)
+	TraceDirectoryURL() foundation.NSURL
+	SetTraceDirectoryURL(value foundation.NSURL)
+	TraceDurationSecs() uint64
+	SetTraceDurationSecs(value uint64)
+	TraceGroups() foundation.INSArray
+	SetTraceGroups(value foundation.INSArray)
+	TraceName() string
+	SetTraceName(value string)
 	TraceRecordArgs() foundation.INSArray
 	SetTraceRecordArgs(value foundation.INSArray)
+	TraceRecordEndNotificationName() string
+	SetTraceRecordEndNotificationName(value string)
+	TraceTimeoutS() uint64
+	SetTraceTimeoutS(value uint64)
+	TraceType() uint64
+	SetTraceType(value uint64)
+	TracingActiveTransaction() objectivec.Object
+	SetTracingActiveTransaction(value objectivec.Object)
+	UseTraceRecord() bool
+	SetUseTraceRecord(value bool)
+	ValidateConfig() bool
+	InitWithCoder(coder foundation.INSCoder) PTTraceConfig
 }
 
 // Init initializes the instance.
@@ -288,12 +288,23 @@ func NewPTTraceConfigWithCoder(coder objectivec.IObject) PTTraceConfig {
 	return PTTraceConfigFromID(rv)
 }
 
-func (p PTTraceConfig) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+func (p PTTraceConfig) _getRemoteObjectProxy() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_getRemoteObjectProxy"))
+	return objectivec.Object{ID: rv}
 }
-func (p PTTraceConfig) StoreConfig() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("storeConfig"))
-	return rv
+
+// GetRemoteObjectProxy is an exported wrapper for the private method _getRemoteObjectProxy.
+func (p PTTraceConfig) GetRemoteObjectProxy() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("_getRemoteObjectProxy")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_getRemoteObjectProxy"}
+		return nil, err
+	}
+	return p._getRemoteObjectProxy(), nil
+}
+
+// CanGetRemoteObjectProxy reports whether the receiver responds to the private selector _getRemoteObjectProxy.
+func (p PTTraceConfig) CanGetRemoteObjectProxy() bool {
+	return objc.RespondsToSelector(p.ID, objc.Sel("_getRemoteObjectProxy"))
 }
 func (p PTTraceConfig) _initConnection() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_initConnection"))
@@ -313,24 +324,6 @@ func (p PTTraceConfig) InitConnection() error {
 func (p PTTraceConfig) CanInitConnection() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_initConnection"))
 }
-func (p PTTraceConfig) _getRemoteObjectProxy() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_getRemoteObjectProxy"))
-	return objectivec.Object{ID: rv}
-}
-
-// GetRemoteObjectProxy is an exported wrapper for the private method _getRemoteObjectProxy.
-func (p PTTraceConfig) GetRemoteObjectProxy() (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(p.ID, objc.Sel("_getRemoteObjectProxy")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_getRemoteObjectProxy"}
-		return nil, err
-	}
-	return p._getRemoteObjectProxy(), nil
-}
-
-// CanGetRemoteObjectProxy reports whether the receiver responds to the private selector _getRemoteObjectProxy.
-func (p PTTraceConfig) CanGetRemoteObjectProxy() bool {
-	return objc.RespondsToSelector(p.ID, objc.Sel("_getRemoteObjectProxy"))
-}
 func (p PTTraceConfig) _invalidateSession() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_invalidateSession"))
 }
@@ -349,6 +342,13 @@ func (p PTTraceConfig) InvalidateSession() error {
 func (p PTTraceConfig) CanInvalidateSession() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_invalidateSession"))
 }
+func (p PTTraceConfig) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (p PTTraceConfig) StoreConfig() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("storeConfig"))
+	return rv
+}
 func (p PTTraceConfig) ValidateConfig() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("validateConfig"))
 	return rv
@@ -358,10 +358,6 @@ func (p PTTraceConfig) InitWithCoder(coder foundation.INSCoder) PTTraceConfig {
 	return rv
 }
 
-func (_PTTraceConfigClass PTTraceConfigClass) SupportsSecureCoding() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PTTraceConfigClass.class), objc.Sel("supportsSecureCoding"))
-	return rv
-}
 func (_PTTraceConfigClass PTTraceConfigClass) _defaultTraceRecordConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("_defaultTraceRecordConfig"))
 	return objectivec.Object{ID: rv}
@@ -388,8 +384,8 @@ func (_PTTraceConfigClass PTTraceConfigClass) ConfigWithDictionary(dictionary ob
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("configWithDictionary:"), dictionary)
 	return objectivec.Object{ID: rv}
 }
-func (_PTTraceConfigClass PTTraceConfigClass) ConfigWithTemplate(_template uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("configWithTemplate:"), _template)
+func (_PTTraceConfigClass PTTraceConfigClass) ConfigWithTemplate(template uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("configWithTemplate:"), template)
 	return objectivec.Object{ID: rv}
 }
 func (_PTTraceConfigClass PTTraceConfigClass) ConfigWithTracePlanName(name objectivec.IObject) objectivec.IObject {
@@ -433,6 +429,10 @@ func (_PTTraceConfigClass PTTraceConfigClass) SetUserSelectedTracePlanName(name 
 func (_PTTraceConfigClass PTTraceConfigClass) SetUserSpecifiedCustomTracePlanArguments(arguments objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("setUserSpecifiedCustomTracePlanArguments:"), arguments)
 }
+func (_PTTraceConfigClass PTTraceConfigClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PTTraceConfigClass.class), objc.Sel("supportsSecureCoding"))
+	return rv
+}
 func (_PTTraceConfigClass PTTraceConfigClass) UserSelectedTracePlanName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("userSelectedTracePlanName"))
 	return objectivec.Object{ID: rv}
@@ -442,62 +442,6 @@ func (_PTTraceConfigClass PTTraceConfigClass) UserSpecifiedCustomTracePlanArgume
 	return objectivec.Object{ID: rv}
 }
 
-func (p PTTraceConfig) Connection() foundation.NSXPCConnection {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connection"))
-	return foundation.NSXPCConnectionFromID(objc.ID(rv))
-}
-func (p PTTraceConfig) SetConnection(value foundation.NSXPCConnection) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setConnection:"), value)
-}
-func (p PTTraceConfig) PlanNameOrPath() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("planNameOrPath"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PTTraceConfig) SetPlanNameOrPath(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPlanNameOrPath:"), objc.String(value))
-}
-func (p PTTraceConfig) OverrideIncludeOSSignposts() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("overrideIncludeOSSignposts"))
-	return rv
-}
-func (p PTTraceConfig) SetOverrideIncludeOSSignposts(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOverrideIncludeOSSignposts:"), value)
-}
-func (p PTTraceConfig) OverrideIncludeOSLogs() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("overrideIncludeOSLogs"))
-	return rv
-}
-func (p PTTraceConfig) SetOverrideIncludeOSLogs(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOverrideIncludeOSLogs:"), value)
-}
-func (p PTTraceConfig) OverrideSymbolicate() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("overrideSymbolicate"))
-	return rv
-}
-func (p PTTraceConfig) SetOverrideSymbolicate(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOverrideSymbolicate:"), value)
-}
-func (p PTTraceConfig) TraceRecordEndNotificationName() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceRecordEndNotificationName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PTTraceConfig) SetTraceRecordEndNotificationName(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceRecordEndNotificationName:"), objc.String(value))
-}
-func (p PTTraceConfig) TracingActiveTransaction() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("tracingActiveTransaction"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (p PTTraceConfig) SetTracingActiveTransaction(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTracingActiveTransaction:"), value)
-}
-func (p PTTraceConfig) Symbolicate() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("symbolicate"))
-	return rv
-}
-func (p PTTraceConfig) SetSymbolicate(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSymbolicate:"), value)
-}
 func (p PTTraceConfig) CallstackSamplingRateMS() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("callstackSamplingRateMS"))
 	return rv
@@ -505,61 +449,33 @@ func (p PTTraceConfig) CallstackSamplingRateMS() uint64 {
 func (p PTTraceConfig) SetCallstackSamplingRateMS(value uint64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setCallstackSamplingRateMS:"), value)
 }
-func (p PTTraceConfig) TraceGroups() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceGroups"))
-	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (p PTTraceConfig) SetTraceGroups(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceGroups:"), value)
-}
-func (p PTTraceConfig) Source() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("source"))
-	return rv
-}
-func (p PTTraceConfig) SetSource(value uint64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSource:"), value)
-}
-func (p PTTraceConfig) TraceType() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("traceType"))
-	return rv
-}
-func (p PTTraceConfig) SetTraceType(value uint64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceType:"), value)
-}
-func (p PTTraceConfig) TraceDirectoryURL() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceDirectoryURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
-}
-func (p PTTraceConfig) SetTraceDirectoryURL(value foundation.NSURL) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceDirectoryURL:"), value)
-}
-func (p PTTraceConfig) TraceName() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PTTraceConfig) SetTraceName(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceName:"), objc.String(value))
-}
-func (p PTTraceConfig) OwnerPID() int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("ownerPID"))
-	return rv
-}
-func (p PTTraceConfig) SetOwnerPID(value int) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOwnerPID:"), value)
-}
-func (p PTTraceConfig) OwnerName() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("ownerName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (p PTTraceConfig) SetOwnerName(value string) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOwnerName:"), objc.String(value))
-}
 func (p PTTraceConfig) CompressWhenFinished() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("compressWhenFinished"))
 	return rv
 }
 func (p PTTraceConfig) SetCompressWhenFinished(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setCompressWhenFinished:"), value)
+}
+func (p PTTraceConfig) Connection() foundation.NSXPCConnection {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connection"))
+	return foundation.NSXPCConnectionFromID(objc.ID(rv))
+}
+func (p PTTraceConfig) SetConnection(value foundation.NSXPCConnection) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setConnection:"), value)
+}
+func (p PTTraceConfig) EnableSwiftUITracing() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("enableSwiftUITracing"))
+	return rv
+}
+func (p PTTraceConfig) SetEnableSwiftUITracing(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEnableSwiftUITracing:"), value)
+}
+func (p PTTraceConfig) IncludeKernelStacks() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("includeKernelStacks"))
+	return rv
+}
+func (p PTTraceConfig) SetIncludeKernelStacks(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIncludeKernelStacks:"), value)
 }
 func (p PTTraceConfig) IncludeOSLogs() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("includeOSLogs"))
@@ -575,48 +491,6 @@ func (p PTTraceConfig) IncludeOSSignposts() bool {
 func (p PTTraceConfig) SetIncludeOSSignposts(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIncludeOSSignposts:"), value)
 }
-func (p PTTraceConfig) TraceTimeoutS() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("traceTimeoutS"))
-	return rv
-}
-func (p PTTraceConfig) SetTraceTimeoutS(value uint64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceTimeoutS:"), value)
-}
-func (p PTTraceConfig) TraceDurationSecs() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("traceDurationSecs"))
-	return rv
-}
-func (p PTTraceConfig) SetTraceDurationSecs(value uint64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceDurationSecs:"), value)
-}
-func (p PTTraceConfig) SkipNotification() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("skipNotification"))
-	return rv
-}
-func (p PTTraceConfig) SetSkipNotification(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSkipNotification:"), value)
-}
-func (p PTTraceConfig) UseTraceRecord() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("useTraceRecord"))
-	return rv
-}
-func (p PTTraceConfig) SetUseTraceRecord(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setUseTraceRecord:"), value)
-}
-func (p PTTraceConfig) IncludeKernelStacks() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("includeKernelStacks"))
-	return rv
-}
-func (p PTTraceConfig) SetIncludeKernelStacks(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIncludeKernelStacks:"), value)
-}
-func (p PTTraceConfig) KernelBufferSizeMB() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("kernelBufferSizeMB"))
-	return rv
-}
-func (p PTTraceConfig) SetKernelBufferSizeMB(value uint64) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKernelBufferSizeMB:"), value)
-}
 func (p PTTraceConfig) KernelBufferDrainQoS() uint32 {
 	rv := objc.SendIfResponds[uint32](p.ID, objc.Sel("kernelBufferDrainQoS"))
 	return rv
@@ -631,12 +505,103 @@ func (p PTTraceConfig) KernelBufferDrainRateMS() uint64 {
 func (p PTTraceConfig) SetKernelBufferDrainRateMS(value uint64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKernelBufferDrainRateMS:"), value)
 }
-func (p PTTraceConfig) EnableSwiftUITracing() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("enableSwiftUITracing"))
+func (p PTTraceConfig) KernelBufferSizeMB() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("kernelBufferSizeMB"))
 	return rv
 }
-func (p PTTraceConfig) SetEnableSwiftUITracing(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEnableSwiftUITracing:"), value)
+func (p PTTraceConfig) SetKernelBufferSizeMB(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKernelBufferSizeMB:"), value)
+}
+func (p PTTraceConfig) OverrideIncludeOSLogs() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("overrideIncludeOSLogs"))
+	return rv
+}
+func (p PTTraceConfig) SetOverrideIncludeOSLogs(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOverrideIncludeOSLogs:"), value)
+}
+func (p PTTraceConfig) OverrideIncludeOSSignposts() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("overrideIncludeOSSignposts"))
+	return rv
+}
+func (p PTTraceConfig) SetOverrideIncludeOSSignposts(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOverrideIncludeOSSignposts:"), value)
+}
+func (p PTTraceConfig) OverrideSymbolicate() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("overrideSymbolicate"))
+	return rv
+}
+func (p PTTraceConfig) SetOverrideSymbolicate(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOverrideSymbolicate:"), value)
+}
+func (p PTTraceConfig) OwnerName() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("ownerName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PTTraceConfig) SetOwnerName(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOwnerName:"), objc.String(value))
+}
+func (p PTTraceConfig) OwnerPID() int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("ownerPID"))
+	return rv
+}
+func (p PTTraceConfig) SetOwnerPID(value int32) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOwnerPID:"), value)
+}
+func (p PTTraceConfig) PlanNameOrPath() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("planNameOrPath"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PTTraceConfig) SetPlanNameOrPath(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPlanNameOrPath:"), objc.String(value))
+}
+func (p PTTraceConfig) SkipNotification() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("skipNotification"))
+	return rv
+}
+func (p PTTraceConfig) SetSkipNotification(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSkipNotification:"), value)
+}
+func (p PTTraceConfig) Source() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("source"))
+	return rv
+}
+func (p PTTraceConfig) SetSource(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSource:"), value)
+}
+func (p PTTraceConfig) Symbolicate() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("symbolicate"))
+	return rv
+}
+func (p PTTraceConfig) SetSymbolicate(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSymbolicate:"), value)
+}
+func (p PTTraceConfig) TraceDirectoryURL() foundation.NSURL {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceDirectoryURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
+}
+func (p PTTraceConfig) SetTraceDirectoryURL(value foundation.NSURL) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceDirectoryURL:"), value)
+}
+func (p PTTraceConfig) TraceDurationSecs() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("traceDurationSecs"))
+	return rv
+}
+func (p PTTraceConfig) SetTraceDurationSecs(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceDurationSecs:"), value)
+}
+func (p PTTraceConfig) TraceGroups() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceGroups"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (p PTTraceConfig) SetTraceGroups(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceGroups:"), value)
+}
+func (p PTTraceConfig) TraceName() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PTTraceConfig) SetTraceName(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceName:"), objc.String(value))
 }
 func (p PTTraceConfig) TraceRecordArgs() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceRecordArgs"))
@@ -644,4 +609,39 @@ func (p PTTraceConfig) TraceRecordArgs() foundation.INSArray {
 }
 func (p PTTraceConfig) SetTraceRecordArgs(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceRecordArgs:"), value)
+}
+func (p PTTraceConfig) TraceRecordEndNotificationName() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("traceRecordEndNotificationName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PTTraceConfig) SetTraceRecordEndNotificationName(value string) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceRecordEndNotificationName:"), objc.String(value))
+}
+func (p PTTraceConfig) TraceTimeoutS() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("traceTimeoutS"))
+	return rv
+}
+func (p PTTraceConfig) SetTraceTimeoutS(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceTimeoutS:"), value)
+}
+func (p PTTraceConfig) TraceType() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("traceType"))
+	return rv
+}
+func (p PTTraceConfig) SetTraceType(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTraceType:"), value)
+}
+func (p PTTraceConfig) TracingActiveTransaction() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("tracingActiveTransaction"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PTTraceConfig) SetTracingActiveTransaction(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTracingActiveTransaction:"), value)
+}
+func (p PTTraceConfig) UseTraceRecord() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("useTraceRecord"))
+	return rv
+}
+func (p PTTraceConfig) SetUseTraceRecord(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setUseTraceRecord:"), value)
 }

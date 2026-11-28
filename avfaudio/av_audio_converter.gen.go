@@ -384,7 +384,8 @@ func (a AVAudioConverter) InitFromFormatToFormat(fromFormat IAVAudioFormat, toFo
 //
 // [AVAudioConverterOutputStatus]: https://developer.apple.com/documentation/AVFAudio/AVAudioConverterOutputStatus
 func (a AVAudioConverter) ConvertToBufferErrorWithInputFromBlock(outputBuffer IAVAudioBuffer, outError foundation.NSError, inputBlock AVAudioBufferUint32Handler) AVAudioConverterOutputStatus {
-	_block2, _ := NewAVAudioBufferUint32Block(inputBlock)
+	_block2, _cleanup2 := NewAVAudioBufferUint32Block(inputBlock)
+	defer _cleanup2()
 	rv := objc.Send[AVAudioConverterOutputStatus](a.ID, objc.Sel("convertToBuffer:error:withInputFromBlock:"), outputBuffer, outError, _block2)
 	return AVAudioConverterOutputStatus(rv)
 }

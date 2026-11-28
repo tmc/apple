@@ -6,6 +6,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,75 +47,66 @@ func (gc GTReplayMTLFXTemporalScalerClass) Alloc() GTReplayMTLFXTemporalScaler {
 
 // # Methods
 //
-//   - [GTReplayMTLFXTemporalScaler.EncodeToCommandQueue]
-//   - [GTReplayMTLFXTemporalScaler.IsDepthReversed]
-//   - [GTReplayMTLFXTemporalScaler.EncodeToCommandBuffer]
-//   - [GTReplayMTLFXTemporalScaler.InitWithDeviceDescriptor]
-//   - [GTReplayMTLFXTemporalScaler.PreviousJitterOffset]
-//   - [GTReplayMTLFXTemporalScaler.SetPreviousJitterOffset]
-//   - [GTReplayMTLFXTemporalScaler.CurrentWorldToViewMatrix]
-//   - [GTReplayMTLFXTemporalScaler.SetCurrentWorldToViewMatrix]
-//   - [GTReplayMTLFXTemporalScaler.CurrentViewToClipMatrix]
-//   - [GTReplayMTLFXTemporalScaler.SetCurrentViewToClipMatrix]
-//   - [GTReplayMTLFXTemporalScaler.PreviousWorldToViewMatrix]
-//   - [GTReplayMTLFXTemporalScaler.SetPreviousWorldToViewMatrix]
-//   - [GTReplayMTLFXTemporalScaler.PreviousViewToClipMatrix]
-//   - [GTReplayMTLFXTemporalScaler.SetPreviousViewToClipMatrix]
-//   - [GTReplayMTLFXTemporalScaler.DilatedMotionVectors]
-//   - [GTReplayMTLFXTemporalScaler.DebugTexture]
-//   - [GTReplayMTLFXTemporalScaler.SetDebugTexture]
-//   - [GTReplayMTLFXTemporalScaler.ColorTextureUsage]
-//   - [GTReplayMTLFXTemporalScaler.DepthTextureUsage]
-//   - [GTReplayMTLFXTemporalScaler.MotionTextureUsage]
-//   - [GTReplayMTLFXTemporalScaler.ReactiveTextureUsage]
-//   - [GTReplayMTLFXTemporalScaler.OutputTextureUsage]
-//   - [GTReplayMTLFXTemporalScaler.InputContentWidth]
-//   - [GTReplayMTLFXTemporalScaler.SetInputContentWidth]
-//   - [GTReplayMTLFXTemporalScaler.InputContentHeight]
-//   - [GTReplayMTLFXTemporalScaler.SetInputContentHeight]
 //   - [GTReplayMTLFXTemporalScaler.ColorTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetColorTexture]
+//   - [GTReplayMTLFXTemporalScaler.ColorTextureFormat]
+//   - [GTReplayMTLFXTemporalScaler.ColorTextureUsage]
+//   - [GTReplayMTLFXTemporalScaler.DebugTexture]
+//   - [GTReplayMTLFXTemporalScaler.SetDebugTexture]
 //   - [GTReplayMTLFXTemporalScaler.DepthTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetDepthTexture]
-//   - [GTReplayMTLFXTemporalScaler.MotionTexture]
-//   - [GTReplayMTLFXTemporalScaler.SetMotionTexture]
-//   - [GTReplayMTLFXTemporalScaler.OutputTexture]
-//   - [GTReplayMTLFXTemporalScaler.SetOutputTexture]
+//   - [GTReplayMTLFXTemporalScaler.DepthTextureFormat]
+//   - [GTReplayMTLFXTemporalScaler.DepthTextureUsage]
+//   - [GTReplayMTLFXTemporalScaler.DilatedMotionVectors]
+//   - [GTReplayMTLFXTemporalScaler.EncodeToCommandBuffer]
+//   - [GTReplayMTLFXTemporalScaler.EncodeToCommandQueue]
 //   - [GTReplayMTLFXTemporalScaler.ExposureTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetExposureTexture]
-//   - [GTReplayMTLFXTemporalScaler.ReactiveMaskTexture]
-//   - [GTReplayMTLFXTemporalScaler.SetReactiveMaskTexture]
-//   - [GTReplayMTLFXTemporalScaler.PreExposure]
-//   - [GTReplayMTLFXTemporalScaler.SetPreExposure]
+//   - [GTReplayMTLFXTemporalScaler.Fence]
+//   - [GTReplayMTLFXTemporalScaler.SetFence]
+//   - [GTReplayMTLFXTemporalScaler.InputContentHeight]
+//   - [GTReplayMTLFXTemporalScaler.SetInputContentHeight]
+//   - [GTReplayMTLFXTemporalScaler.InputContentMaxScale]
+//   - [GTReplayMTLFXTemporalScaler.InputContentMinScale]
+//   - [GTReplayMTLFXTemporalScaler.InputContentWidth]
+//   - [GTReplayMTLFXTemporalScaler.SetInputContentWidth]
+//   - [GTReplayMTLFXTemporalScaler.InputHeight]
+//   - [GTReplayMTLFXTemporalScaler.InputWidth]
 //   - [GTReplayMTLFXTemporalScaler.JitterOffsetX]
 //   - [GTReplayMTLFXTemporalScaler.SetJitterOffsetX]
 //   - [GTReplayMTLFXTemporalScaler.JitterOffsetY]
 //   - [GTReplayMTLFXTemporalScaler.SetJitterOffsetY]
+//   - [GTReplayMTLFXTemporalScaler.MotionTexture]
+//   - [GTReplayMTLFXTemporalScaler.SetMotionTexture]
+//   - [GTReplayMTLFXTemporalScaler.MotionTextureFormat]
+//   - [GTReplayMTLFXTemporalScaler.MotionTextureUsage]
 //   - [GTReplayMTLFXTemporalScaler.MotionVectorScaleX]
 //   - [GTReplayMTLFXTemporalScaler.SetMotionVectorScaleX]
 //   - [GTReplayMTLFXTemporalScaler.MotionVectorScaleY]
 //   - [GTReplayMTLFXTemporalScaler.SetMotionVectorScaleY]
+//   - [GTReplayMTLFXTemporalScaler.OutputHeight]
+//   - [GTReplayMTLFXTemporalScaler.OutputTexture]
+//   - [GTReplayMTLFXTemporalScaler.SetOutputTexture]
+//   - [GTReplayMTLFXTemporalScaler.OutputTextureFormat]
+//   - [GTReplayMTLFXTemporalScaler.OutputTextureUsage]
+//   - [GTReplayMTLFXTemporalScaler.OutputWidth]
+//   - [GTReplayMTLFXTemporalScaler.PreExposure]
+//   - [GTReplayMTLFXTemporalScaler.SetPreExposure]
+//   - [GTReplayMTLFXTemporalScaler.PreviousJitterOffset]
+//   - [GTReplayMTLFXTemporalScaler.SetPreviousJitterOffset]
+//   - [GTReplayMTLFXTemporalScaler.ReactiveMaskTexture]
+//   - [GTReplayMTLFXTemporalScaler.SetReactiveMaskTexture]
+//   - [GTReplayMTLFXTemporalScaler.ReactiveMaskTextureFormat]
+//   - [GTReplayMTLFXTemporalScaler.ReactiveTextureUsage]
 //   - [GTReplayMTLFXTemporalScaler.Reset]
 //   - [GTReplayMTLFXTemporalScaler.SetReset]
-//   - [GTReplayMTLFXTemporalScaler.DepthReversed]
+//   - [GTReplayMTLFXTemporalScaler.InitWithDeviceDescriptor]
+//   - [GTReplayMTLFXTemporalScaler.DebugDescription]
+//   - [GTReplayMTLFXTemporalScaler.IsDepthReversed]
 //   - [GTReplayMTLFXTemporalScaler.SetDepthReversed]
-//   - [GTReplayMTLFXTemporalScaler.ColorTextureFormat]
-//   - [GTReplayMTLFXTemporalScaler.DepthTextureFormat]
-//   - [GTReplayMTLFXTemporalScaler.MotionTextureFormat]
-//   - [GTReplayMTLFXTemporalScaler.ReactiveMaskTextureFormat]
-//   - [GTReplayMTLFXTemporalScaler.OutputTextureFormat]
-//   - [GTReplayMTLFXTemporalScaler.InputWidth]
-//   - [GTReplayMTLFXTemporalScaler.InputHeight]
-//   - [GTReplayMTLFXTemporalScaler.OutputWidth]
-//   - [GTReplayMTLFXTemporalScaler.OutputHeight]
-//   - [GTReplayMTLFXTemporalScaler.InputContentMinScale]
-//   - [GTReplayMTLFXTemporalScaler.InputContentMaxScale]
-//   - [GTReplayMTLFXTemporalScaler.Fence]
-//   - [GTReplayMTLFXTemporalScaler.SetFence]
+//   - [GTReplayMTLFXTemporalScaler.Description]
 //   - [GTReplayMTLFXTemporalScaler.Hash]
 //   - [GTReplayMTLFXTemporalScaler.Superclass]
-//   - [GTReplayMTLFXTemporalScaler.Description]
-//   - [GTReplayMTLFXTemporalScaler.DebugDescription]
 type GTReplayMTLFXTemporalScaler struct {
 	GTReplayWrapperBase
 }
@@ -131,149 +123,131 @@ var _ IGTReplayMTLFXTemporalScaler = GTReplayMTLFXTemporalScaler{}
 //
 // # Methods
 //
-//   - [IGTReplayMTLFXTemporalScaler.EncodeToCommandQueue]
-//   - [IGTReplayMTLFXTemporalScaler.IsDepthReversed]
-//   - [IGTReplayMTLFXTemporalScaler.EncodeToCommandBuffer]
-//   - [IGTReplayMTLFXTemporalScaler.InitWithDeviceDescriptor]
-//   - [IGTReplayMTLFXTemporalScaler.PreviousJitterOffset]
-//   - [IGTReplayMTLFXTemporalScaler.SetPreviousJitterOffset]
-//   - [IGTReplayMTLFXTemporalScaler.CurrentWorldToViewMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.SetCurrentWorldToViewMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.CurrentViewToClipMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.SetCurrentViewToClipMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.PreviousWorldToViewMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.SetPreviousWorldToViewMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.PreviousViewToClipMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.SetPreviousViewToClipMatrix]
-//   - [IGTReplayMTLFXTemporalScaler.DilatedMotionVectors]
-//   - [IGTReplayMTLFXTemporalScaler.DebugTexture]
-//   - [IGTReplayMTLFXTemporalScaler.SetDebugTexture]
-//   - [IGTReplayMTLFXTemporalScaler.ColorTextureUsage]
-//   - [IGTReplayMTLFXTemporalScaler.DepthTextureUsage]
-//   - [IGTReplayMTLFXTemporalScaler.MotionTextureUsage]
-//   - [IGTReplayMTLFXTemporalScaler.ReactiveTextureUsage]
-//   - [IGTReplayMTLFXTemporalScaler.OutputTextureUsage]
-//   - [IGTReplayMTLFXTemporalScaler.InputContentWidth]
-//   - [IGTReplayMTLFXTemporalScaler.SetInputContentWidth]
-//   - [IGTReplayMTLFXTemporalScaler.InputContentHeight]
-//   - [IGTReplayMTLFXTemporalScaler.SetInputContentHeight]
 //   - [IGTReplayMTLFXTemporalScaler.ColorTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetColorTexture]
+//   - [IGTReplayMTLFXTemporalScaler.ColorTextureFormat]
+//   - [IGTReplayMTLFXTemporalScaler.ColorTextureUsage]
+//   - [IGTReplayMTLFXTemporalScaler.DebugTexture]
+//   - [IGTReplayMTLFXTemporalScaler.SetDebugTexture]
 //   - [IGTReplayMTLFXTemporalScaler.DepthTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetDepthTexture]
-//   - [IGTReplayMTLFXTemporalScaler.MotionTexture]
-//   - [IGTReplayMTLFXTemporalScaler.SetMotionTexture]
-//   - [IGTReplayMTLFXTemporalScaler.OutputTexture]
-//   - [IGTReplayMTLFXTemporalScaler.SetOutputTexture]
+//   - [IGTReplayMTLFXTemporalScaler.DepthTextureFormat]
+//   - [IGTReplayMTLFXTemporalScaler.DepthTextureUsage]
+//   - [IGTReplayMTLFXTemporalScaler.DilatedMotionVectors]
+//   - [IGTReplayMTLFXTemporalScaler.EncodeToCommandBuffer]
+//   - [IGTReplayMTLFXTemporalScaler.EncodeToCommandQueue]
 //   - [IGTReplayMTLFXTemporalScaler.ExposureTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetExposureTexture]
-//   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskTexture]
-//   - [IGTReplayMTLFXTemporalScaler.SetReactiveMaskTexture]
-//   - [IGTReplayMTLFXTemporalScaler.PreExposure]
-//   - [IGTReplayMTLFXTemporalScaler.SetPreExposure]
+//   - [IGTReplayMTLFXTemporalScaler.Fence]
+//   - [IGTReplayMTLFXTemporalScaler.SetFence]
+//   - [IGTReplayMTLFXTemporalScaler.InputContentHeight]
+//   - [IGTReplayMTLFXTemporalScaler.SetInputContentHeight]
+//   - [IGTReplayMTLFXTemporalScaler.InputContentMaxScale]
+//   - [IGTReplayMTLFXTemporalScaler.InputContentMinScale]
+//   - [IGTReplayMTLFXTemporalScaler.InputContentWidth]
+//   - [IGTReplayMTLFXTemporalScaler.SetInputContentWidth]
+//   - [IGTReplayMTLFXTemporalScaler.InputHeight]
+//   - [IGTReplayMTLFXTemporalScaler.InputWidth]
 //   - [IGTReplayMTLFXTemporalScaler.JitterOffsetX]
 //   - [IGTReplayMTLFXTemporalScaler.SetJitterOffsetX]
 //   - [IGTReplayMTLFXTemporalScaler.JitterOffsetY]
 //   - [IGTReplayMTLFXTemporalScaler.SetJitterOffsetY]
+//   - [IGTReplayMTLFXTemporalScaler.MotionTexture]
+//   - [IGTReplayMTLFXTemporalScaler.SetMotionTexture]
+//   - [IGTReplayMTLFXTemporalScaler.MotionTextureFormat]
+//   - [IGTReplayMTLFXTemporalScaler.MotionTextureUsage]
 //   - [IGTReplayMTLFXTemporalScaler.MotionVectorScaleX]
 //   - [IGTReplayMTLFXTemporalScaler.SetMotionVectorScaleX]
 //   - [IGTReplayMTLFXTemporalScaler.MotionVectorScaleY]
 //   - [IGTReplayMTLFXTemporalScaler.SetMotionVectorScaleY]
+//   - [IGTReplayMTLFXTemporalScaler.OutputHeight]
+//   - [IGTReplayMTLFXTemporalScaler.OutputTexture]
+//   - [IGTReplayMTLFXTemporalScaler.SetOutputTexture]
+//   - [IGTReplayMTLFXTemporalScaler.OutputTextureFormat]
+//   - [IGTReplayMTLFXTemporalScaler.OutputTextureUsage]
+//   - [IGTReplayMTLFXTemporalScaler.OutputWidth]
+//   - [IGTReplayMTLFXTemporalScaler.PreExposure]
+//   - [IGTReplayMTLFXTemporalScaler.SetPreExposure]
+//   - [IGTReplayMTLFXTemporalScaler.PreviousJitterOffset]
+//   - [IGTReplayMTLFXTemporalScaler.SetPreviousJitterOffset]
+//   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskTexture]
+//   - [IGTReplayMTLFXTemporalScaler.SetReactiveMaskTexture]
+//   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskTextureFormat]
+//   - [IGTReplayMTLFXTemporalScaler.ReactiveTextureUsage]
 //   - [IGTReplayMTLFXTemporalScaler.Reset]
 //   - [IGTReplayMTLFXTemporalScaler.SetReset]
-//   - [IGTReplayMTLFXTemporalScaler.DepthReversed]
+//   - [IGTReplayMTLFXTemporalScaler.InitWithDeviceDescriptor]
+//   - [IGTReplayMTLFXTemporalScaler.DebugDescription]
+//   - [IGTReplayMTLFXTemporalScaler.IsDepthReversed]
 //   - [IGTReplayMTLFXTemporalScaler.SetDepthReversed]
-//   - [IGTReplayMTLFXTemporalScaler.ColorTextureFormat]
-//   - [IGTReplayMTLFXTemporalScaler.DepthTextureFormat]
-//   - [IGTReplayMTLFXTemporalScaler.MotionTextureFormat]
-//   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskTextureFormat]
-//   - [IGTReplayMTLFXTemporalScaler.OutputTextureFormat]
-//   - [IGTReplayMTLFXTemporalScaler.InputWidth]
-//   - [IGTReplayMTLFXTemporalScaler.InputHeight]
-//   - [IGTReplayMTLFXTemporalScaler.OutputWidth]
-//   - [IGTReplayMTLFXTemporalScaler.OutputHeight]
-//   - [IGTReplayMTLFXTemporalScaler.InputContentMinScale]
-//   - [IGTReplayMTLFXTemporalScaler.InputContentMaxScale]
-//   - [IGTReplayMTLFXTemporalScaler.Fence]
-//   - [IGTReplayMTLFXTemporalScaler.SetFence]
+//   - [IGTReplayMTLFXTemporalScaler.Description]
 //   - [IGTReplayMTLFXTemporalScaler.Hash]
 //   - [IGTReplayMTLFXTemporalScaler.Superclass]
-//   - [IGTReplayMTLFXTemporalScaler.Description]
-//   - [IGTReplayMTLFXTemporalScaler.DebugDescription]
 type IGTReplayMTLFXTemporalScaler interface {
 	IGTReplayWrapperBase
 
 	// Topic: Methods
 
-	EncodeToCommandQueue(queue objectivec.IObject)
-	IsDepthReversed() bool
-	EncodeToCommandBuffer(buffer objectivec.IObject)
-	InitWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) GTReplayMTLFXTemporalScaler
-	PreviousJitterOffset() unsafe.Pointer
-	SetPreviousJitterOffset(value unsafe.Pointer)
-	CurrentWorldToViewMatrix() unsafe.Pointer
-	SetCurrentWorldToViewMatrix(value unsafe.Pointer)
-	CurrentViewToClipMatrix() unsafe.Pointer
-	SetCurrentViewToClipMatrix(value unsafe.Pointer)
-	PreviousWorldToViewMatrix() unsafe.Pointer
-	SetPreviousWorldToViewMatrix(value unsafe.Pointer)
-	PreviousViewToClipMatrix() unsafe.Pointer
-	SetPreviousViewToClipMatrix(value unsafe.Pointer)
-	DilatedMotionVectors() unsafe.Pointer
-	DebugTexture() unsafe.Pointer
-	SetDebugTexture(value unsafe.Pointer)
-	ColorTextureUsage() uint64
-	DepthTextureUsage() uint64
-	MotionTextureUsage() uint64
-	ReactiveTextureUsage() uint64
-	OutputTextureUsage() uint64
-	InputContentWidth() uint64
-	SetInputContentWidth(value uint64)
-	InputContentHeight() uint64
-	SetInputContentHeight(value uint64)
 	ColorTexture() unsafe.Pointer
 	SetColorTexture(value unsafe.Pointer)
+	ColorTextureFormat() uint64
+	ColorTextureUsage() uint64
+	DebugTexture() unsafe.Pointer
+	SetDebugTexture(value unsafe.Pointer)
 	DepthTexture() unsafe.Pointer
 	SetDepthTexture(value unsafe.Pointer)
-	MotionTexture() unsafe.Pointer
-	SetMotionTexture(value unsafe.Pointer)
-	OutputTexture() unsafe.Pointer
-	SetOutputTexture(value unsafe.Pointer)
+	DepthTextureFormat() uint64
+	DepthTextureUsage() uint64
+	DilatedMotionVectors() unsafe.Pointer
+	EncodeToCommandBuffer(buffer objectivec.IObject)
+	EncodeToCommandQueue(queue objectivec.IObject)
 	ExposureTexture() unsafe.Pointer
 	SetExposureTexture(value unsafe.Pointer)
-	ReactiveMaskTexture() unsafe.Pointer
-	SetReactiveMaskTexture(value unsafe.Pointer)
-	PreExposure() float32
-	SetPreExposure(value float32)
+	Fence() unsafe.Pointer
+	SetFence(value unsafe.Pointer)
+	InputContentHeight() uint64
+	SetInputContentHeight(value uint64)
+	InputContentMaxScale() float32
+	InputContentMinScale() float32
+	InputContentWidth() uint64
+	SetInputContentWidth(value uint64)
+	InputHeight() uint64
+	InputWidth() uint64
 	JitterOffsetX() float32
 	SetJitterOffsetX(value float32)
 	JitterOffsetY() float32
 	SetJitterOffsetY(value float32)
+	MotionTexture() unsafe.Pointer
+	SetMotionTexture(value unsafe.Pointer)
+	MotionTextureFormat() uint64
+	MotionTextureUsage() uint64
 	MotionVectorScaleX() float32
 	SetMotionVectorScaleX(value float32)
 	MotionVectorScaleY() float32
 	SetMotionVectorScaleY(value float32)
+	OutputHeight() uint64
+	OutputTexture() unsafe.Pointer
+	SetOutputTexture(value unsafe.Pointer)
+	OutputTextureFormat() uint64
+	OutputTextureUsage() uint64
+	OutputWidth() uint64
+	PreExposure() float32
+	SetPreExposure(value float32)
+	PreviousJitterOffset() corefoundation.CGPoint
+	SetPreviousJitterOffset(value corefoundation.CGPoint)
+	ReactiveMaskTexture() unsafe.Pointer
+	SetReactiveMaskTexture(value unsafe.Pointer)
+	ReactiveMaskTextureFormat() uint64
+	ReactiveTextureUsage() uint64
 	Reset() bool
 	SetReset(value bool)
-	DepthReversed() bool
-	SetDepthReversed(value bool)
-	ColorTextureFormat() uint64
-	DepthTextureFormat() uint64
-	MotionTextureFormat() uint64
-	ReactiveMaskTextureFormat() uint64
-	OutputTextureFormat() uint64
-	InputWidth() uint64
-	InputHeight() uint64
-	OutputWidth() uint64
-	OutputHeight() uint64
-	InputContentMinScale() float32
-	InputContentMaxScale() float32
-	Fence() unsafe.Pointer
-	SetFence(value unsafe.Pointer)
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	InitWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) GTReplayMTLFXTemporalScaler
 	DebugDescription() string
+	IsDepthReversed() bool
+	SetDepthReversed(value bool)
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -301,15 +275,11 @@ func NewGTReplayMTLFXTemporalScalerWithDeviceDescriptor(device objectivec.IObjec
 	return GTReplayMTLFXTemporalScalerFromID(rv)
 }
 
-func (g GTReplayMTLFXTemporalScaler) EncodeToCommandQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeToCommandQueue:"), queue)
-}
-func (g GTReplayMTLFXTemporalScaler) IsDepthReversed() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isDepthReversed"))
-	return rv
-}
 func (g GTReplayMTLFXTemporalScaler) EncodeToCommandBuffer(buffer objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
+}
+func (g GTReplayMTLFXTemporalScaler) EncodeToCommandQueue(queue objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeToCommandQueue:"), queue)
 }
 func (g GTReplayMTLFXTemporalScaler) InitWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) GTReplayMTLFXTemporalScaler {
 	rv := objc.SendIfResponds[GTReplayMTLFXTemporalScaler](g.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
@@ -321,44 +291,24 @@ func (_GTReplayMTLFXTemporalScalerClass GTReplayMTLFXTemporalScalerClass) Wrappe
 	return objectivec.Object{ID: rv}
 }
 
-func (g GTReplayMTLFXTemporalScaler) PreviousJitterOffset() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("previousJitterOffset"))
+func (g GTReplayMTLFXTemporalScaler) ColorTexture() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("colorTexture"))
 	return rv
 }
-func (g GTReplayMTLFXTemporalScaler) SetPreviousJitterOffset(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreviousJitterOffset:"), value)
+func (g GTReplayMTLFXTemporalScaler) SetColorTexture(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColorTexture:"), value)
 }
-func (g GTReplayMTLFXTemporalScaler) CurrentWorldToViewMatrix() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("currentWorldToViewMatrix"))
+func (g GTReplayMTLFXTemporalScaler) ColorTextureFormat() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("colorTextureFormat"))
 	return rv
 }
-func (g GTReplayMTLFXTemporalScaler) SetCurrentWorldToViewMatrix(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCurrentWorldToViewMatrix:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) CurrentViewToClipMatrix() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("currentViewToClipMatrix"))
+func (g GTReplayMTLFXTemporalScaler) ColorTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("colorTextureUsage"))
 	return rv
 }
-func (g GTReplayMTLFXTemporalScaler) SetCurrentViewToClipMatrix(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCurrentViewToClipMatrix:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) PreviousWorldToViewMatrix() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("previousWorldToViewMatrix"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetPreviousWorldToViewMatrix(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreviousWorldToViewMatrix:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) PreviousViewToClipMatrix() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("previousViewToClipMatrix"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetPreviousViewToClipMatrix(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreviousViewToClipMatrix:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) DilatedMotionVectors() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dilatedMotionVectors"))
-	return rv
+func (g GTReplayMTLFXTemporalScaler) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (g GTReplayMTLFXTemporalScaler) DebugTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("debugTexture"))
@@ -367,24 +317,67 @@ func (g GTReplayMTLFXTemporalScaler) DebugTexture() unsafe.Pointer {
 func (g GTReplayMTLFXTemporalScaler) SetDebugTexture(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDebugTexture:"), value)
 }
-func (g GTReplayMTLFXTemporalScaler) ColorTextureUsage() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("colorTextureUsage"))
+func (g GTReplayMTLFXTemporalScaler) IsDepthReversed() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isDepthReversed"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetDepthReversed(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthReversed:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) DepthTexture() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("depthTexture"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetDepthTexture(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthTexture:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) DepthTextureFormat() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("depthTextureFormat"))
 	return rv
 }
 func (g GTReplayMTLFXTemporalScaler) DepthTextureUsage() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("depthTextureUsage"))
 	return rv
 }
-func (g GTReplayMTLFXTemporalScaler) MotionTextureUsage() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("motionTextureUsage"))
+func (g GTReplayMTLFXTemporalScaler) Description() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTReplayMTLFXTemporalScaler) DilatedMotionVectors() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dilatedMotionVectors"))
 	return rv
 }
-func (g GTReplayMTLFXTemporalScaler) ReactiveTextureUsage() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveTextureUsage"))
+func (g GTReplayMTLFXTemporalScaler) ExposureTexture() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("exposureTexture"))
 	return rv
 }
-func (g GTReplayMTLFXTemporalScaler) OutputTextureUsage() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputTextureUsage"))
+func (g GTReplayMTLFXTemporalScaler) SetExposureTexture(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExposureTexture:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) Fence() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("fence"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetFence(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFence:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) InputContentHeight() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("inputContentHeight"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetInputContentHeight(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInputContentHeight:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) InputContentMaxScale() float32 {
+	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("inputContentMaxScale"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) InputContentMinScale() float32 {
+	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("inputContentMinScale"))
 	return rv
 }
 func (g GTReplayMTLFXTemporalScaler) InputContentWidth() uint64 {
@@ -394,61 +387,13 @@ func (g GTReplayMTLFXTemporalScaler) InputContentWidth() uint64 {
 func (g GTReplayMTLFXTemporalScaler) SetInputContentWidth(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInputContentWidth:"), value)
 }
-func (g GTReplayMTLFXTemporalScaler) InputContentHeight() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("inputContentHeight"))
+func (g GTReplayMTLFXTemporalScaler) InputHeight() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("inputHeight"))
 	return rv
 }
-func (g GTReplayMTLFXTemporalScaler) SetInputContentHeight(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInputContentHeight:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) ColorTexture() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("colorTexture"))
+func (g GTReplayMTLFXTemporalScaler) InputWidth() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("inputWidth"))
 	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetColorTexture(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColorTexture:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) DepthTexture() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("depthTexture"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetDepthTexture(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthTexture:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) MotionTexture() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("motionTexture"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetMotionTexture(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMotionTexture:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) OutputTexture() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("outputTexture"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetOutputTexture(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOutputTexture:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) ExposureTexture() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("exposureTexture"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetExposureTexture(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExposureTexture:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) ReactiveMaskTexture() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("reactiveMaskTexture"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetReactiveMaskTexture(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReactiveMaskTexture:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) PreExposure() float32 {
-	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("preExposure"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetPreExposure(value float32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreExposure:"), value)
 }
 func (g GTReplayMTLFXTemporalScaler) JitterOffsetX() float32 {
 	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("jitterOffsetX"))
@@ -464,6 +409,21 @@ func (g GTReplayMTLFXTemporalScaler) JitterOffsetY() float32 {
 func (g GTReplayMTLFXTemporalScaler) SetJitterOffsetY(value float32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setJitterOffsetY:"), value)
 }
+func (g GTReplayMTLFXTemporalScaler) MotionTexture() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("motionTexture"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetMotionTexture(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMotionTexture:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) MotionTextureFormat() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("motionTextureFormat"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) MotionTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("motionTextureUsage"))
+	return rv
+}
 func (g GTReplayMTLFXTemporalScaler) MotionVectorScaleX() float32 {
 	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("motionVectorScaleX"))
 	return rv
@@ -478,6 +438,58 @@ func (g GTReplayMTLFXTemporalScaler) MotionVectorScaleY() float32 {
 func (g GTReplayMTLFXTemporalScaler) SetMotionVectorScaleY(value float32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMotionVectorScaleY:"), value)
 }
+func (g GTReplayMTLFXTemporalScaler) OutputHeight() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputHeight"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) OutputTexture() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("outputTexture"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetOutputTexture(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOutputTexture:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) OutputTextureFormat() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputTextureFormat"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) OutputTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputTextureUsage"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) OutputWidth() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputWidth"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) PreExposure() float32 {
+	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("preExposure"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetPreExposure(value float32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreExposure:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) PreviousJitterOffset() corefoundation.CGPoint {
+	rv := objc.SendIfResponds[corefoundation.CGPoint](g.ID, objc.Sel("previousJitterOffset"))
+	return corefoundation.CGPoint(rv)
+}
+func (g GTReplayMTLFXTemporalScaler) SetPreviousJitterOffset(value corefoundation.CGPoint) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreviousJitterOffset:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) ReactiveMaskTexture() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("reactiveMaskTexture"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetReactiveMaskTexture(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReactiveMaskTexture:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) ReactiveMaskTextureFormat() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskTextureFormat"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) ReactiveTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveTextureUsage"))
+	return rv
+}
 func (g GTReplayMTLFXTemporalScaler) Reset() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("reset"))
 	return rv
@@ -485,77 +497,7 @@ func (g GTReplayMTLFXTemporalScaler) Reset() bool {
 func (g GTReplayMTLFXTemporalScaler) SetReset(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReset:"), value)
 }
-func (g GTReplayMTLFXTemporalScaler) DepthReversed() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("depthReversed"))
+func (g GTReplayMTLFXTemporalScaler) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](g.ID, objc.Sel("superclass"))
 	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetDepthReversed(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthReversed:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) ColorTextureFormat() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("colorTextureFormat"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) DepthTextureFormat() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("depthTextureFormat"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) MotionTextureFormat() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("motionTextureFormat"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) ReactiveMaskTextureFormat() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskTextureFormat"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) OutputTextureFormat() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputTextureFormat"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) InputWidth() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("inputWidth"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) InputHeight() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("inputHeight"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) OutputWidth() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputWidth"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) OutputHeight() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputHeight"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) InputContentMinScale() float32 {
-	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("inputContentMinScale"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) InputContentMaxScale() float32 {
-	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("inputContentMaxScale"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) Fence() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("fence"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) SetFence(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFence:"), value)
-}
-func (g GTReplayMTLFXTemporalScaler) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("hash"))
-	return rv
-}
-func (g GTReplayMTLFXTemporalScaler) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](g.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (g GTReplayMTLFXTemporalScaler) Description() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTReplayMTLFXTemporalScaler) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

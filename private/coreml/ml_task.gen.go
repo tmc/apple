@@ -235,19 +235,19 @@ func (m MLTask) CanCanSuspend() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_canSuspend"))
 }
 func (m MLTask) _resumeWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_resumeWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_resumeWithTaskContext:"), context)
 }
 func (m MLTask) CompleteWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("completeWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("completeWithTaskContext:"), context)
 }
 func (m MLTask) FailWithErrorTaskContext(error_ objectivec.IObject, context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("failWithError:taskContext:"), error_, context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("failWithError:taskContext:"), error_, context)
 }
 func (m MLTask) ResumeWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeWithTaskContext:"), context)
 }
 func (m MLTask) SuspendWithTaskContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("suspendWithTaskContext:"), context)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("suspendWithTaskContext:"), context)
 }
 func (m MLTask) TaskStatesToString(string_ int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("taskStatesToString:"), string_)

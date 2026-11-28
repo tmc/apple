@@ -116,7 +116,7 @@ func NewANEIOSurfaceObjectWithIOSurfaceStartOffsetShouldRetain(iOSurface iosurfa
 }
 
 func (a ANEIOSurfaceObject) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEIOSurfaceObject) InitWithCoder(coder foundation.INSCoder) ANEIOSurfaceObject {
 	rv := objc.SendIfResponds[ANEIOSurfaceObject](a.ID, objc.Sel("initWithCoder:"), coder)

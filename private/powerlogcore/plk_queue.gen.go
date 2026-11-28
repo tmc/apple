@@ -3,9 +3,10 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,23 +47,22 @@ func (pc PLKQueueClass) Alloc() PLKQueue {
 
 // # Methods
 //
-//   - [PLKQueue.InitWithPathWithDispatchQueueWithBlock]
-//   - [PLKQueue.KQueue]
-//   - [PLKQueue.SetKQueue]
-//   - [PLKQueue.FileDescriptor]
-//   - [PLKQueue.SetFileDescriptor]
-//   - [PLKQueue.KqueueDescriptorSource]
-//   - [PLKQueue.SetKqueueDescriptorSource]
-//   - [PLKQueue.KqueueDescriptorRef]
-//   - [PLKQueue.SetKqueueDescriptorRef]
-//   - [PLKQueue.Path]
-//   - [PLKQueue.SetPath]
 //   - [PLKQueue.DispatchQueue]
 //   - [PLKQueue.SetDispatchQueue]
-//   - [PLKQueue.KQueueBlock]
-//   - [PLKQueue.SetKQueueBlock]
 //   - [PLKQueue.Enabled]
 //   - [PLKQueue.SetEnabled]
+//   - [PLKQueue.FileDescriptor]
+//   - [PLKQueue.SetFileDescriptor]
+//   - [PLKQueue.KQueue]
+//   - [PLKQueue.SetKQueue]
+//   - [PLKQueue.KqueueDescriptorRef]
+//   - [PLKQueue.SetKqueueDescriptorRef]
+//   - [PLKQueue.KqueueDescriptorSource]
+//   - [PLKQueue.SetKqueueDescriptorSource]
+//   - [PLKQueue.Path]
+//   - [PLKQueue.SetPath]
+//   - [PLKQueue.SetKQueueBlock]
+//   - [PLKQueue.InitWithPathWithDispatchQueueWithBlock]
 type PLKQueue struct {
 	objectivec.Object
 }
@@ -79,45 +79,43 @@ var _ IPLKQueue = PLKQueue{}
 //
 // # Methods
 //
-//   - [IPLKQueue.InitWithPathWithDispatchQueueWithBlock]
-//   - [IPLKQueue.KQueue]
-//   - [IPLKQueue.SetKQueue]
-//   - [IPLKQueue.FileDescriptor]
-//   - [IPLKQueue.SetFileDescriptor]
-//   - [IPLKQueue.KqueueDescriptorSource]
-//   - [IPLKQueue.SetKqueueDescriptorSource]
-//   - [IPLKQueue.KqueueDescriptorRef]
-//   - [IPLKQueue.SetKqueueDescriptorRef]
-//   - [IPLKQueue.Path]
-//   - [IPLKQueue.SetPath]
 //   - [IPLKQueue.DispatchQueue]
 //   - [IPLKQueue.SetDispatchQueue]
-//   - [IPLKQueue.KQueueBlock]
-//   - [IPLKQueue.SetKQueueBlock]
 //   - [IPLKQueue.Enabled]
 //   - [IPLKQueue.SetEnabled]
+//   - [IPLKQueue.FileDescriptor]
+//   - [IPLKQueue.SetFileDescriptor]
+//   - [IPLKQueue.KQueue]
+//   - [IPLKQueue.SetKQueue]
+//   - [IPLKQueue.KqueueDescriptorRef]
+//   - [IPLKQueue.SetKqueueDescriptorRef]
+//   - [IPLKQueue.KqueueDescriptorSource]
+//   - [IPLKQueue.SetKqueueDescriptorSource]
+//   - [IPLKQueue.Path]
+//   - [IPLKQueue.SetPath]
+//   - [IPLKQueue.SetKQueueBlock]
+//   - [IPLKQueue.InitWithPathWithDispatchQueueWithBlock]
 type IPLKQueue interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithPathWithDispatchQueueWithBlock(path objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer) PLKQueue
-	KQueue() int
-	SetKQueue(value int)
-	FileDescriptor() int
-	SetFileDescriptor(value int)
-	KqueueDescriptorSource() unsafe.Pointer
-	SetKqueueDescriptorSource(value unsafe.Pointer)
-	KqueueDescriptorRef() unsafe.Pointer
-	SetKqueueDescriptorRef(value unsafe.Pointer)
-	Path() string
-	SetPath(value string)
 	DispatchQueue() objectivec.Object
 	SetDispatchQueue(value objectivec.Object)
-	KQueueBlock() unsafe.Pointer
-	SetKQueueBlock(value unsafe.Pointer)
 	Enabled() bool
 	SetEnabled(value bool)
+	FileDescriptor() int32
+	SetFileDescriptor(value int32)
+	KQueue() int32
+	SetKQueue(value int32)
+	KqueueDescriptorRef() corefoundation.CFFileDescriptorRef
+	SetKqueueDescriptorRef(value corefoundation.CFFileDescriptorRef)
+	KqueueDescriptorSource() corefoundation.CFRunLoopSourceRef
+	SetKqueueDescriptorSource(value corefoundation.CFRunLoopSourceRef)
+	Path() string
+	SetPath(value string)
+	SetKQueueBlock(block VoidHandler)
+	InitWithPathWithDispatchQueueWithBlock(path objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLKQueue
 }
 
 // Init initializes the instance.
@@ -139,44 +137,59 @@ func NewPLKQueue() PLKQueue {
 	return rv
 }
 
-func NewPLKQueueWithPathWithDispatchQueueWithBlock(path objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer) PLKQueue {
-	instance := getPLKQueueClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPath:withDispatchQueue:withBlock:"), path, queue, block)
-	return PLKQueueFromID(rv)
+var _plkqueue_setkqueueblock_p0_key byte
+
+func (p PLKQueue) SetKQueueBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setKQueueBlock:"), _block0)
+}
+func (p PLKQueue) InitWithPathWithDispatchQueueWithBlock(path objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLKQueue {
+	_block2, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[PLKQueue](p.ID, objc.Sel("initWithPath:withDispatchQueue:withBlock:"), path, queue, _block2)
+	return rv
 }
 
-func (p PLKQueue) InitWithPathWithDispatchQueueWithBlock(path objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer) PLKQueue {
-	rv := objc.SendIfResponds[PLKQueue](p.ID, objc.Sel("initWithPath:withDispatchQueue:withBlock:"), path, queue, block)
+func (p PLKQueue) DispatchQueue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dispatchQueue"))
+	return objectivec.ObjectFromID(objc.ID(rv))
+}
+func (p PLKQueue) SetDispatchQueue(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setDispatchQueue:"), value)
+}
+func (p PLKQueue) Enabled() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("enabled"))
 	return rv
 }
-
-func (p PLKQueue) KQueue() int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("kQueue"))
+func (p PLKQueue) SetEnabled(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEnabled:"), value)
+}
+func (p PLKQueue) FileDescriptor() int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("fileDescriptor"))
 	return rv
 }
-func (p PLKQueue) SetKQueue(value int) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKQueue:"), value)
-}
-func (p PLKQueue) FileDescriptor() int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("fileDescriptor"))
-	return rv
-}
-func (p PLKQueue) SetFileDescriptor(value int) {
+func (p PLKQueue) SetFileDescriptor(value int32) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFileDescriptor:"), value)
 }
-func (p PLKQueue) KqueueDescriptorSource() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("kqueueDescriptorSource"))
+func (p PLKQueue) KQueue() int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("kQueue"))
 	return rv
 }
-func (p PLKQueue) SetKqueueDescriptorSource(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKqueueDescriptorSource:"), value)
+func (p PLKQueue) SetKQueue(value int32) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKQueue:"), value)
 }
-func (p PLKQueue) KqueueDescriptorRef() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("kqueueDescriptorRef"))
-	return rv
+func (p PLKQueue) KqueueDescriptorRef() corefoundation.CFFileDescriptorRef {
+	rv := objc.SendIfResponds[corefoundation.CFFileDescriptorRef](p.ID, objc.Sel("kqueueDescriptorRef"))
+	return corefoundation.CFFileDescriptorRef(rv)
 }
-func (p PLKQueue) SetKqueueDescriptorRef(value unsafe.Pointer) {
+func (p PLKQueue) SetKqueueDescriptorRef(value corefoundation.CFFileDescriptorRef) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKqueueDescriptorRef:"), value)
+}
+func (p PLKQueue) KqueueDescriptorSource() corefoundation.CFRunLoopSourceRef {
+	rv := objc.SendIfResponds[corefoundation.CFRunLoopSourceRef](p.ID, objc.Sel("kqueueDescriptorSource"))
+	return corefoundation.CFRunLoopSourceRef(rv)
+}
+func (p PLKQueue) SetKqueueDescriptorSource(value corefoundation.CFRunLoopSourceRef) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKqueueDescriptorSource:"), value)
 }
 func (p PLKQueue) Path() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("path"))
@@ -185,24 +198,33 @@ func (p PLKQueue) Path() string {
 func (p PLKQueue) SetPath(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPath:"), objc.String(value))
 }
-func (p PLKQueue) DispatchQueue() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dispatchQueue"))
-	return objectivec.ObjectFromID(objc.ID(rv))
+
+// SetKQueueBlockSync is a synchronous wrapper around [PLKQueue.SetKQueueBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLKQueue) SetKQueueBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	p.SetKQueueBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
-func (p PLKQueue) SetDispatchQueue(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setDispatchQueue:"), value)
-}
-func (p PLKQueue) KQueueBlock() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](p.ID, objc.Sel("kQueueBlock"))
-	return rv
-}
-func (p PLKQueue) SetKQueueBlock(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKQueueBlock:"), value)
-}
-func (p PLKQueue) Enabled() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("enabled"))
-	return rv
-}
-func (p PLKQueue) SetEnabled(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEnabled:"), value)
+
+// InitWithPathWithDispatchQueueWithBlockSync is a synchronous wrapper around [PLKQueue.InitWithPathWithDispatchQueueWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLKQueue) InitWithPathWithDispatchQueueWithBlockSync(ctx context.Context, path objectivec.IObject, queue objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	p.InitWithPathWithDispatchQueueWithBlock(path, queue, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

@@ -44,13 +44,13 @@ func (gc GTReplayRequestTokenClass) Alloc() GTReplayRequestToken {
 
 // # Methods
 //
-//   - [GTReplayRequestToken.WaitUntilCompleted]
-//   - [GTReplayRequestToken.Completed]
-//   - [GTReplayRequestToken.Resume]
 //   - [GTReplayRequestToken.Cancel]
+//   - [GTReplayRequestToken.Completed]
 //   - [GTReplayRequestToken.Pause]
-//   - [GTReplayRequestToken.InitWithServiceAndTokenId]
+//   - [GTReplayRequestToken.Resume]
 //   - [GTReplayRequestToken.TokenId]
+//   - [GTReplayRequestToken.WaitUntilCompleted]
+//   - [GTReplayRequestToken.InitWithServiceAndTokenId]
 type GTReplayRequestToken struct {
 	objectivec.Object
 }
@@ -67,25 +67,25 @@ var _ IGTReplayRequestToken = GTReplayRequestToken{}
 //
 // # Methods
 //
-//   - [IGTReplayRequestToken.WaitUntilCompleted]
-//   - [IGTReplayRequestToken.Completed]
-//   - [IGTReplayRequestToken.Resume]
 //   - [IGTReplayRequestToken.Cancel]
+//   - [IGTReplayRequestToken.Completed]
 //   - [IGTReplayRequestToken.Pause]
-//   - [IGTReplayRequestToken.InitWithServiceAndTokenId]
+//   - [IGTReplayRequestToken.Resume]
 //   - [IGTReplayRequestToken.TokenId]
+//   - [IGTReplayRequestToken.WaitUntilCompleted]
+//   - [IGTReplayRequestToken.InitWithServiceAndTokenId]
 type IGTReplayRequestToken interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	WaitUntilCompleted()
-	Completed()
-	Resume() bool
 	Cancel() bool
+	Completed()
 	Pause() bool
-	InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTReplayRequestToken
+	Resume() bool
 	TokenId() uint64
+	WaitUntilCompleted()
+	InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTReplayRequestToken
 }
 
 // Init initializes the instance.
@@ -113,23 +113,23 @@ func NewGTReplayRequestTokenWithServiceAndTokenId(service objectivec.IObject, id
 	return GTReplayRequestTokenFromID(rv)
 }
 
-func (g GTReplayRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
+func (g GTReplayRequestToken) Cancel() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("cancel"))
+	return rv
 }
 func (g GTReplayRequestToken) Completed() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+}
+func (g GTReplayRequestToken) Pause() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("pause"))
+	return rv
 }
 func (g GTReplayRequestToken) Resume() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("resume"))
 	return rv
 }
-func (g GTReplayRequestToken) Cancel() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("cancel"))
-	return rv
-}
-func (g GTReplayRequestToken) Pause() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("pause"))
-	return rv
+func (g GTReplayRequestToken) WaitUntilCompleted() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTReplayRequestToken) InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTReplayRequestToken {
 	rv := objc.SendIfResponds[GTReplayRequestToken](g.ID, objc.Sel("initWithService:andTokenId:"), service, id)

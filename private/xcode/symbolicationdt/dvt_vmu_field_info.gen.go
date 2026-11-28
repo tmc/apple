@@ -46,56 +46,55 @@ func (dc DvtVMUFieldInfoClass) Alloc() DvtVMUFieldInfo {
 
 // # Methods
 //
-//   - [DvtVMUFieldInfo.InitializeSubFieldArray]
-//   - [DvtVMUFieldInfo.Dealloc]
-//   - [DvtVMUFieldInfo.SerializeWithClassMapSimpleSerializerVersion]
-//   - [DvtVMUFieldInfo.GetLeafFieldAtOffsetLeafOffset]
 //   - [DvtVMUFieldInfo._fullIvarNameAtOffsetLeafOffsetDepth]
-//   - [DvtVMUFieldInfo.FullIvarNameAtOffset]
-//   - [DvtVMUFieldInfo._setIvarName]
-//   - [DvtVMUFieldInfo._setScanType]
-//   - [DvtVMUFieldInfo._setOffset]
-//   - [DvtVMUFieldInfo._setSize]
 //   - [DvtVMUFieldInfo._setFlags]
+//   - [DvtVMUFieldInfo._setIvarName]
 //   - [DvtVMUFieldInfo._setKind]
+//   - [DvtVMUFieldInfo._setOffset]
+//   - [DvtVMUFieldInfo._setScanType]
 //   - [DvtVMUFieldInfo._setScannableSize]
+//   - [DvtVMUFieldInfo._setSize]
 //   - [DvtVMUFieldInfo._setStride]
+//   - [DvtVMUFieldInfo.BitfieldWidth]
 //   - [DvtVMUFieldInfo.DescriptionOfFieldValueInObjectMemoryScanner]
-//   - [DvtVMUFieldInfo.InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit]
-//   - [DvtVMUFieldInfo.InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef]
-//   - [DvtVMUFieldInfo.InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef]
-//   - [DvtVMUFieldInfo.InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
-//   - [DvtVMUFieldInfo.InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
-//   - [DvtVMUFieldInfo.InitWithNameTypeScanOffsetSize]
-//   - [DvtVMUFieldInfo.InitWithSerializerClassMapVersionError]
-//   - [DvtVMUFieldInfo.InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError]
-//   - [DvtVMUFieldInfo.Flags]
-//   - [DvtVMUFieldInfo.IsCapture]
-//   - [DvtVMUFieldInfo.IsByref]
-//   - [DvtVMUFieldInfo.IsStorageImplPointer]
-//   - [DvtVMUFieldInfo.IsArraySize]
-//   - [DvtVMUFieldInfo.IsArrayEntries]
-//   - [DvtVMUFieldInfo.IsStorageBitmapPointer]
-//   - [DvtVMUFieldInfo.IsKeysPointer]
-//   - [DvtVMUFieldInfo.IsValuesPointer]
-//   - [DvtVMUFieldInfo.IsValueField]
-//   - [DvtVMUFieldInfo.IsKeyField]
-//   - [DvtVMUFieldInfo.TypeNameMayDescribeReferencedAllocation]
-//   - [DvtVMUFieldInfo.SwiftTyperef]
 //   - [DvtVMUFieldInfo.DestinationLayout]
 //   - [DvtVMUFieldInfo.SetDestinationLayout]
-//   - [DvtVMUFieldInfo.TypedDescription]
+//   - [DvtVMUFieldInfo.Flags]
+//   - [DvtVMUFieldInfo.FullIvarNameAtOffset]
+//   - [DvtVMUFieldInfo.GetLeafFieldAtOffsetLeafOffset]
+//   - [DvtVMUFieldInfo.InitializeSubFieldArray]
+//   - [DvtVMUFieldInfo.IsArrayEntries]
+//   - [DvtVMUFieldInfo.IsArraySize]
+//   - [DvtVMUFieldInfo.IsByref]
+//   - [DvtVMUFieldInfo.IsCapture]
+//   - [DvtVMUFieldInfo.IsKeyField]
+//   - [DvtVMUFieldInfo.IsKeysPointer]
+//   - [DvtVMUFieldInfo.IsStorageBitmapPointer]
+//   - [DvtVMUFieldInfo.IsStorageImplPointer]
+//   - [DvtVMUFieldInfo.IsValueField]
+//   - [DvtVMUFieldInfo.IsValuesPointer]
 //   - [DvtVMUFieldInfo.IvarName]
-//   - [DvtVMUFieldInfo.TypeName]
-//   - [DvtVMUFieldInfo.ScanType]
-//   - [DvtVMUFieldInfo.Offset]
-//   - [DvtVMUFieldInfo.Size]
 //   - [DvtVMUFieldInfo.Kind]
-//   - [DvtVMUFieldInfo.ScannableSize]
-//   - [DvtVMUFieldInfo.Stride]
-//   - [DvtVMUFieldInfo.BitfieldWidth]
-//   - [DvtVMUFieldInfo.SubFieldArray]
+//   - [DvtVMUFieldInfo.Offset]
 //   - [DvtVMUFieldInfo.PossibleEnumPayloadFieldArray]
+//   - [DvtVMUFieldInfo.ScanType]
+//   - [DvtVMUFieldInfo.ScannableSize]
+//   - [DvtVMUFieldInfo.SerializeWithClassMapSimpleSerializerVersion]
+//   - [DvtVMUFieldInfo.Size]
+//   - [DvtVMUFieldInfo.Stride]
+//   - [DvtVMUFieldInfo.SubFieldArray]
+//   - [DvtVMUFieldInfo.SwiftTyperef]
+//   - [DvtVMUFieldInfo.TypeName]
+//   - [DvtVMUFieldInfo.TypeNameMayDescribeReferencedAllocation]
+//   - [DvtVMUFieldInfo.TypedDescription]
+//   - [DvtVMUFieldInfo.InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
+//   - [DvtVMUFieldInfo.InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
+//   - [DvtVMUFieldInfo.InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef]
+//   - [DvtVMUFieldInfo.InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef]
+//   - [DvtVMUFieldInfo.InitWithNameTypeScanOffsetSize]
+//   - [DvtVMUFieldInfo.InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit]
+//   - [DvtVMUFieldInfo.InitWithSerializerClassMapVersionError]
+//   - [DvtVMUFieldInfo.InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError]
 type DvtVMUFieldInfo struct {
 	objectivec.Object
 }
@@ -115,111 +114,109 @@ var _ IDvtVMUFieldInfo = DvtVMUFieldInfo{}
 //
 // # Methods
 //
-//   - [IDvtVMUFieldInfo.InitializeSubFieldArray]
-//   - [IDvtVMUFieldInfo.Dealloc]
-//   - [IDvtVMUFieldInfo.SerializeWithClassMapSimpleSerializerVersion]
-//   - [IDvtVMUFieldInfo.GetLeafFieldAtOffsetLeafOffset]
 //   - [IDvtVMUFieldInfo._fullIvarNameAtOffsetLeafOffsetDepth]
-//   - [IDvtVMUFieldInfo.FullIvarNameAtOffset]
-//   - [IDvtVMUFieldInfo._setIvarName]
-//   - [IDvtVMUFieldInfo._setScanType]
-//   - [IDvtVMUFieldInfo._setOffset]
-//   - [IDvtVMUFieldInfo._setSize]
 //   - [IDvtVMUFieldInfo._setFlags]
+//   - [IDvtVMUFieldInfo._setIvarName]
 //   - [IDvtVMUFieldInfo._setKind]
+//   - [IDvtVMUFieldInfo._setOffset]
+//   - [IDvtVMUFieldInfo._setScanType]
 //   - [IDvtVMUFieldInfo._setScannableSize]
+//   - [IDvtVMUFieldInfo._setSize]
 //   - [IDvtVMUFieldInfo._setStride]
+//   - [IDvtVMUFieldInfo.BitfieldWidth]
 //   - [IDvtVMUFieldInfo.DescriptionOfFieldValueInObjectMemoryScanner]
-//   - [IDvtVMUFieldInfo.InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit]
-//   - [IDvtVMUFieldInfo.InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef]
-//   - [IDvtVMUFieldInfo.InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef]
-//   - [IDvtVMUFieldInfo.InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
-//   - [IDvtVMUFieldInfo.InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
-//   - [IDvtVMUFieldInfo.InitWithNameTypeScanOffsetSize]
-//   - [IDvtVMUFieldInfo.InitWithSerializerClassMapVersionError]
-//   - [IDvtVMUFieldInfo.InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError]
-//   - [IDvtVMUFieldInfo.Flags]
-//   - [IDvtVMUFieldInfo.IsCapture]
-//   - [IDvtVMUFieldInfo.IsByref]
-//   - [IDvtVMUFieldInfo.IsStorageImplPointer]
-//   - [IDvtVMUFieldInfo.IsArraySize]
-//   - [IDvtVMUFieldInfo.IsArrayEntries]
-//   - [IDvtVMUFieldInfo.IsStorageBitmapPointer]
-//   - [IDvtVMUFieldInfo.IsKeysPointer]
-//   - [IDvtVMUFieldInfo.IsValuesPointer]
-//   - [IDvtVMUFieldInfo.IsValueField]
-//   - [IDvtVMUFieldInfo.IsKeyField]
-//   - [IDvtVMUFieldInfo.TypeNameMayDescribeReferencedAllocation]
-//   - [IDvtVMUFieldInfo.SwiftTyperef]
 //   - [IDvtVMUFieldInfo.DestinationLayout]
 //   - [IDvtVMUFieldInfo.SetDestinationLayout]
-//   - [IDvtVMUFieldInfo.TypedDescription]
+//   - [IDvtVMUFieldInfo.Flags]
+//   - [IDvtVMUFieldInfo.FullIvarNameAtOffset]
+//   - [IDvtVMUFieldInfo.GetLeafFieldAtOffsetLeafOffset]
+//   - [IDvtVMUFieldInfo.InitializeSubFieldArray]
+//   - [IDvtVMUFieldInfo.IsArrayEntries]
+//   - [IDvtVMUFieldInfo.IsArraySize]
+//   - [IDvtVMUFieldInfo.IsByref]
+//   - [IDvtVMUFieldInfo.IsCapture]
+//   - [IDvtVMUFieldInfo.IsKeyField]
+//   - [IDvtVMUFieldInfo.IsKeysPointer]
+//   - [IDvtVMUFieldInfo.IsStorageBitmapPointer]
+//   - [IDvtVMUFieldInfo.IsStorageImplPointer]
+//   - [IDvtVMUFieldInfo.IsValueField]
+//   - [IDvtVMUFieldInfo.IsValuesPointer]
 //   - [IDvtVMUFieldInfo.IvarName]
-//   - [IDvtVMUFieldInfo.TypeName]
-//   - [IDvtVMUFieldInfo.ScanType]
-//   - [IDvtVMUFieldInfo.Offset]
-//   - [IDvtVMUFieldInfo.Size]
 //   - [IDvtVMUFieldInfo.Kind]
-//   - [IDvtVMUFieldInfo.ScannableSize]
-//   - [IDvtVMUFieldInfo.Stride]
-//   - [IDvtVMUFieldInfo.BitfieldWidth]
-//   - [IDvtVMUFieldInfo.SubFieldArray]
+//   - [IDvtVMUFieldInfo.Offset]
 //   - [IDvtVMUFieldInfo.PossibleEnumPayloadFieldArray]
+//   - [IDvtVMUFieldInfo.ScanType]
+//   - [IDvtVMUFieldInfo.ScannableSize]
+//   - [IDvtVMUFieldInfo.SerializeWithClassMapSimpleSerializerVersion]
+//   - [IDvtVMUFieldInfo.Size]
+//   - [IDvtVMUFieldInfo.Stride]
+//   - [IDvtVMUFieldInfo.SubFieldArray]
+//   - [IDvtVMUFieldInfo.SwiftTyperef]
+//   - [IDvtVMUFieldInfo.TypeName]
+//   - [IDvtVMUFieldInfo.TypeNameMayDescribeReferencedAllocation]
+//   - [IDvtVMUFieldInfo.TypedDescription]
+//   - [IDvtVMUFieldInfo.InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
+//   - [IDvtVMUFieldInfo.InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray]
+//   - [IDvtVMUFieldInfo.InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef]
+//   - [IDvtVMUFieldInfo.InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef]
+//   - [IDvtVMUFieldInfo.InitWithNameTypeScanOffsetSize]
+//   - [IDvtVMUFieldInfo.InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit]
+//   - [IDvtVMUFieldInfo.InitWithSerializerClassMapVersionError]
+//   - [IDvtVMUFieldInfo.InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError]
 type IDvtVMUFieldInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitializeSubFieldArray() DvtVMUFieldInfo
-	Dealloc()
-	SerializeWithClassMapSimpleSerializerVersion(map_ objectivec.IObject, serializer objectivec.IObject, version uint32)
-	GetLeafFieldAtOffsetLeafOffset(offset uint32, offset2 *uint32) objectivec.IObject
 	_fullIvarNameAtOffsetLeafOffsetDepth(offset uint32, offset2 *uint32, depth uint32) objectivec.IObject
-	FullIvarNameAtOffset(offset uint32) objectivec.IObject
-	_setIvarName(name objectivec.IObject)
-	_setScanType(type_ uint32)
-	_setOffset(offset uint32)
-	_setSize(size uint32)
 	_setFlags(flags uint32)
+	_setIvarName(name objectivec.IObject)
 	_setKind(kind uint32)
+	_setOffset(offset uint32)
+	_setScanType(type_ uint32)
 	_setScannableSize(size uint32)
+	_setSize(size uint32)
 	_setStride(stride uint32)
+	BitfieldWidth() uint32
 	DescriptionOfFieldValueInObjectMemoryScanner(memory unsafe.Pointer, scanner objectivec.IObject) objectivec.IObject
-	InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar unsafe.Pointer, size uint32, offset uint32, name string, arc bool, bit bool) DvtVMUFieldInfo
-	InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo
-	InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo
-	InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo
-	InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo
-	InitWithNameTypeScanOffsetSize(name objectivec.IObject, type_ objectivec.IObject, scan uint32, offset uint32, size uint32) DvtVMUFieldInfo
-	InitWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUFieldInfo, error)
-	InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (DvtVMUFieldInfo, error)
-	Flags() uint32
-	IsCapture() bool
-	IsByref() bool
-	IsStorageImplPointer() bool
-	IsArraySize() bool
-	IsArrayEntries() bool
-	IsStorageBitmapPointer() bool
-	IsKeysPointer() bool
-	IsValuesPointer() bool
-	IsValueField() bool
-	IsKeyField() bool
-	TypeNameMayDescribeReferencedAllocation() bool
-	SwiftTyperef() unsafe.Pointer
 	DestinationLayout() IDvtVMUClassInfo
 	SetDestinationLayout(value IDvtVMUClassInfo)
-	TypedDescription() string
+	Flags() uint32
+	FullIvarNameAtOffset(offset uint32) objectivec.IObject
+	GetLeafFieldAtOffsetLeafOffset(offset uint32, offset2 *uint32) objectivec.IObject
+	InitializeSubFieldArray()
+	IsArrayEntries() bool
+	IsArraySize() bool
+	IsByref() bool
+	IsCapture() bool
+	IsKeyField() bool
+	IsKeysPointer() bool
+	IsStorageBitmapPointer() bool
+	IsStorageImplPointer() bool
+	IsValueField() bool
+	IsValuesPointer() bool
 	IvarName() string
-	TypeName() string
-	ScanType() uint32
-	Offset() uint32
-	Size() uint32
 	Kind() uint32
-	ScannableSize() uint32
-	Stride() uint32
-	BitfieldWidth() uint32
-	SubFieldArray() foundation.INSArray
+	Offset() uint32
 	PossibleEnumPayloadFieldArray() foundation.INSArray
+	ScanType() uint32
+	ScannableSize() uint32
+	SerializeWithClassMapSimpleSerializerVersion(map_ objectivec.IObject, serializer objectivec.IObject, version uint32)
+	Size() uint32
+	Stride() uint32
+	SubFieldArray() foundation.INSArray
+	SwiftTyperef() unsafe.Pointer
+	TypeName() string
+	TypeNameMayDescribeReferencedAllocation() bool
+	TypedDescription() string
+	InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo
+	InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo
+	InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo
+	InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo
+	InitWithNameTypeScanOffsetSize(name objectivec.IObject, type_ objectivec.IObject, scan uint32, offset uint32, size uint32) DvtVMUFieldInfo
+	InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar ObjcIvarRef, size uint32, offset uint32, name string, arc bool, bit bool) DvtVMUFieldInfo
+	InitWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUFieldInfo, error)
+	InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (DvtVMUFieldInfo, error)
 }
 
 // Init initializes the instance.
@@ -241,43 +238,43 @@ func NewDvtVMUFieldInfo() DvtVMUFieldInfo {
 	return rv
 }
 
-func NewDVT_VMUFieldInfoStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo {
+func NewDvtVMUFieldInfoStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo {
 	instance := getDvtVMUFieldInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initStorageEntryFieldWithName:type:kind:scan:offset:size:stride:subFieldArray:"), name, type_, kind, scan, offset, size, stride, array)
 	return DvtVMUFieldInfoFromID(rv)
 }
 
-func NewDVT_VMUFieldInfoStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo {
+func NewDvtVMUFieldInfoStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo {
 	instance := getDvtVMUFieldInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initStorageInfoFieldWithName:type:kind:scan:offset:size:stride:subFieldArray:"), name, type_, kind, scan, offset, size, stride, array)
 	return DvtVMUFieldInfoFromID(rv)
 }
 
-func NewDVT_VMUFieldInfoSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
+func NewDvtVMUFieldInfoSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
 	instance := getDvtVMUFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
 	return DvtVMUFieldInfoFromID(rv)
 }
 
-func NewDVT_VMUFieldInfoWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
+func NewDvtVMUFieldInfoWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
 	instance := getDvtVMUFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
 	return DvtVMUFieldInfoFromID(rv)
 }
 
-func NewDVT_VMUFieldInfoWithNameTypeScanOffsetSize(name objectivec.IObject, type_ objectivec.IObject, scan uint32, offset uint32, size uint32) DvtVMUFieldInfo {
+func NewDvtVMUFieldInfoWithNameTypeScanOffsetSize(name objectivec.IObject, type_ objectivec.IObject, scan uint32, offset uint32, size uint32) DvtVMUFieldInfo {
 	instance := getDvtVMUFieldInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:scan:offset:size:"), name, type_, scan, offset, size)
 	return DvtVMUFieldInfoFromID(rv)
 }
 
-func NewDVT_VMUFieldInfoWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar unsafe.Pointer, size uint32, offset uint32, name string, arc bool, bit bool) DvtVMUFieldInfo {
+func NewDvtVMUFieldInfoWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar ObjcIvarRef, size uint32, offset uint32, name string, arc bool, bit bool) DvtVMUFieldInfo {
 	instance := getDvtVMUFieldInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjcIvar:size:offset:ivarName:isARC:is64Bit:"), ivar, size, offset, unsafe.Pointer(unsafe.StringData(name+"\x00")), arc, bit)
 	return DvtVMUFieldInfoFromID(rv)
 }
 
-func NewDVT_VMUFieldInfoWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUFieldInfo, error) {
+func NewDvtVMUFieldInfoWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUFieldInfo, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUFieldInfoClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
@@ -291,10 +288,10 @@ func NewDVT_VMUFieldInfoWithSerializerClassMapVersionError(serializer objectivec
 	return DvtVMUFieldInfoFromID(rv), nil
 }
 
-func NewDVT_VMUFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (DvtVMUFieldInfo, error) {
+func NewDvtVMUFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (DvtVMUFieldInfo, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUFieldInfo{}, foundation.NSErrorFrom(errorPtr)
@@ -305,22 +302,8 @@ func NewDVT_VMUFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutCl
 	return DvtVMUFieldInfoFromID(rv), nil
 }
 
-func (d DvtVMUFieldInfo) InitializeSubFieldArray() DvtVMUFieldInfo {
-	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initializeSubFieldArray"))
-	return rv
-}
-func (d DvtVMUFieldInfo) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUFieldInfo) SerializeWithClassMapSimpleSerializerVersion(map_ objectivec.IObject, serializer objectivec.IObject, version uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serializeWithClassMap:simpleSerializer:version:"), map_, serializer, version)
-}
-func (d DvtVMUFieldInfo) GetLeafFieldAtOffsetLeafOffset(offset uint32, offset2 *uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getLeafFieldAtOffset:leafOffset:"), offset, unsafe.Pointer(offset2))
-	return objectivec.Object{ID: rv}
-}
 func (d DvtVMUFieldInfo) _fullIvarNameAtOffsetLeafOffsetDepth(offset uint32, offset2 *uint32, depth uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fullIvarNameAtOffset:leafOffset:depth:"), offset, unsafe.Pointer(offset2), depth)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fullIvarNameAtOffset:leafOffset:depth:"), offset, offset2, depth)
 	return objectivec.Object{ID: rv}
 }
 
@@ -337,30 +320,26 @@ func (d DvtVMUFieldInfo) FullIvarNameAtOffsetLeafOffsetDepth(offset uint32, offs
 func (d DvtVMUFieldInfo) CanFullIvarNameAtOffsetLeafOffsetDepth() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_fullIvarNameAtOffset:leafOffset:depth:"))
 }
-func (d DvtVMUFieldInfo) FullIvarNameAtOffset(offset uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fullIvarNameAtOffset:"), offset)
-	return objectivec.Object{ID: rv}
+func (d DvtVMUFieldInfo) _setFlags(flags uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setFlags:"), flags)
 }
 func (d DvtVMUFieldInfo) _setIvarName(name objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setIvarName:"), name)
 }
-func (d DvtVMUFieldInfo) _setScanType(type_ uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setScanType:"), type_)
+func (d DvtVMUFieldInfo) _setKind(kind uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setKind:"), kind)
 }
 func (d DvtVMUFieldInfo) _setOffset(offset uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setOffset:"), offset)
 }
-func (d DvtVMUFieldInfo) _setSize(size uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setSize:"), size)
-}
-func (d DvtVMUFieldInfo) _setFlags(flags uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setFlags:"), flags)
-}
-func (d DvtVMUFieldInfo) _setKind(kind uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setKind:"), kind)
+func (d DvtVMUFieldInfo) _setScanType(type_ uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setScanType:"), type_)
 }
 func (d DvtVMUFieldInfo) _setScannableSize(size uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setScannableSize:"), size)
+}
+func (d DvtVMUFieldInfo) _setSize(size uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setSize:"), size)
 }
 func (d DvtVMUFieldInfo) _setStride(stride uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setStride:"), stride)
@@ -369,33 +348,47 @@ func (d DvtVMUFieldInfo) DescriptionOfFieldValueInObjectMemoryScanner(memory uns
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("descriptionOfFieldValueInObjectMemory:scanner:"), memory, scanner)
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUFieldInfo) InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar unsafe.Pointer, size uint32, offset uint32, name string, arc bool, bit bool) DvtVMUFieldInfo {
-	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initWithObjcIvar:size:offset:ivarName:isARC:is64Bit:"), ivar, size, offset, unsafe.Pointer(unsafe.StringData(name+"\x00")), arc, bit)
-	return rv
+func (d DvtVMUFieldInfo) FullIvarNameAtOffset(offset uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fullIvarNameAtOffset:"), offset)
+	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUFieldInfo) InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
-	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
-	return rv
+func (d DvtVMUFieldInfo) GetLeafFieldAtOffsetLeafOffset(offset uint32, offset2 *uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getLeafFieldAtOffset:leafOffset:"), offset, offset2)
+	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUFieldInfo) InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
-	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
+func (d DvtVMUFieldInfo) InitializeSubFieldArray() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initializeSubFieldArray"))
+}
+func (d DvtVMUFieldInfo) SerializeWithClassMapSimpleSerializerVersion(map_ objectivec.IObject, serializer objectivec.IObject, version uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serializeWithClassMap:simpleSerializer:version:"), map_, serializer, version)
+}
+func (d DvtVMUFieldInfo) InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo {
+	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initStorageEntryFieldWithName:type:kind:scan:offset:size:stride:subFieldArray:"), name, type_, kind, scan, offset, size, stride, array)
 	return rv
 }
 func (d DvtVMUFieldInfo) InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo {
 	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initStorageInfoFieldWithName:type:kind:scan:offset:size:stride:subFieldArray:"), name, type_, kind, scan, offset, size, stride, array)
 	return rv
 }
-func (d DvtVMUFieldInfo) InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) DvtVMUFieldInfo {
-	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initStorageEntryFieldWithName:type:kind:scan:offset:size:stride:subFieldArray:"), name, type_, kind, scan, offset, size, stride, array)
+func (d DvtVMUFieldInfo) InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
+	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
+	return rv
+}
+func (d DvtVMUFieldInfo) InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUFieldInfo {
+	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
 	return rv
 }
 func (d DvtVMUFieldInfo) InitWithNameTypeScanOffsetSize(name objectivec.IObject, type_ objectivec.IObject, scan uint32, offset uint32, size uint32) DvtVMUFieldInfo {
 	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initWithName:type:scan:offset:size:"), name, type_, scan, offset, size)
 	return rv
 }
+func (d DvtVMUFieldInfo) InitWithObjcIvarSizeOffsetIvarNameIsARCIs64Bit(ivar ObjcIvarRef, size uint32, offset uint32, name string, arc bool, bit bool) DvtVMUFieldInfo {
+	rv := objc.SendIfResponds[DvtVMUFieldInfo](d.ID, objc.Sel("initWithObjcIvar:size:offset:ivarName:isARC:is64Bit:"), ivar, size, offset, unsafe.Pointer(unsafe.StringData(name+"\x00")), arc, bit)
+	return rv
+}
 func (d DvtVMUFieldInfo) InitWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUFieldInfo, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUFieldInfo), foundation.NSErrorFrom(errorPtr)
@@ -405,7 +398,7 @@ func (d DvtVMUFieldInfo) InitWithSerializerClassMapVersionError(serializer objec
 }
 func (d DvtVMUFieldInfo) InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (DvtVMUFieldInfo, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUFieldInfo), foundation.NSErrorFrom(errorPtr)
@@ -414,56 +407,8 @@ func (d DvtVMUFieldInfo) InitWithSerializerClassMapVersionReturnedDestinationLay
 
 }
 
-func (d DvtVMUFieldInfo) Flags() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("flags"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsCapture() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isCapture"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsByref() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isByref"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsStorageImplPointer() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStorageImplPointer"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsArraySize() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isArraySize"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsArrayEntries() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isArrayEntries"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsStorageBitmapPointer() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStorageBitmapPointer"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsKeysPointer() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKeysPointer"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsValuesPointer() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isValuesPointer"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsValueField() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isValueField"))
-	return rv
-}
-func (d DvtVMUFieldInfo) IsKeyField() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKeyField"))
-	return rv
-}
-func (d DvtVMUFieldInfo) TypeNameMayDescribeReferencedAllocation() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("typeNameMayDescribeReferencedAllocation"))
-	return rv
-}
-func (d DvtVMUFieldInfo) SwiftTyperef() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("swiftTyperef"))
+func (d DvtVMUFieldInfo) BitfieldWidth() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("bitfieldWidth"))
 	return rv
 }
 func (d DvtVMUFieldInfo) DestinationLayout() IDvtVMUClassInfo {
@@ -473,51 +418,99 @@ func (d DvtVMUFieldInfo) DestinationLayout() IDvtVMUClassInfo {
 func (d DvtVMUFieldInfo) SetDestinationLayout(value IDvtVMUClassInfo) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDestinationLayout:"), value)
 }
-func (d DvtVMUFieldInfo) TypedDescription() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("typedDescription"))
-	return foundation.NSStringFromID(rv).String()
+func (d DvtVMUFieldInfo) Flags() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("flags"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsArrayEntries() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isArrayEntries"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsArraySize() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isArraySize"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsByref() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isByref"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsCapture() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isCapture"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsKeyField() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKeyField"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsKeysPointer() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isKeysPointer"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsStorageBitmapPointer() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStorageBitmapPointer"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsStorageImplPointer() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStorageImplPointer"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsValueField() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isValueField"))
+	return rv
+}
+func (d DvtVMUFieldInfo) IsValuesPointer() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isValuesPointer"))
+	return rv
 }
 func (d DvtVMUFieldInfo) IvarName() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ivarName"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (d DvtVMUFieldInfo) TypeName() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("typeName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (d DvtVMUFieldInfo) ScanType() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("scanType"))
+func (d DvtVMUFieldInfo) Kind() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("kind"))
 	return rv
 }
 func (d DvtVMUFieldInfo) Offset() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("offset"))
 	return rv
 }
-func (d DvtVMUFieldInfo) Size() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("size"))
-	return rv
+func (d DvtVMUFieldInfo) PossibleEnumPayloadFieldArray() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("possibleEnumPayloadFieldArray"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (d DvtVMUFieldInfo) Kind() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("kind"))
+func (d DvtVMUFieldInfo) ScanType() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("scanType"))
 	return rv
 }
 func (d DvtVMUFieldInfo) ScannableSize() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("scannableSize"))
 	return rv
 }
-func (d DvtVMUFieldInfo) Stride() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("stride"))
+func (d DvtVMUFieldInfo) Size() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("size"))
 	return rv
 }
-func (d DvtVMUFieldInfo) BitfieldWidth() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("bitfieldWidth"))
+func (d DvtVMUFieldInfo) Stride() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("stride"))
 	return rv
 }
 func (d DvtVMUFieldInfo) SubFieldArray() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subFieldArray"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (d DvtVMUFieldInfo) PossibleEnumPayloadFieldArray() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("possibleEnumPayloadFieldArray"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (d DvtVMUFieldInfo) SwiftTyperef() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("swiftTyperef"))
+	return rv
+}
+func (d DvtVMUFieldInfo) TypeName() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("typeName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DvtVMUFieldInfo) TypeNameMayDescribeReferencedAllocation() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("typeNameMayDescribeReferencedAllocation"))
+	return rv
+}
+func (d DvtVMUFieldInfo) TypedDescription() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("typedDescription"))
+	return foundation.NSStringFromID(rv).String()
 }

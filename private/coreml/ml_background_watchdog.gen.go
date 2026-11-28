@@ -96,7 +96,7 @@ func NewMLBackgroundWatchdog() MLBackgroundWatchdog {
 }
 
 func (m MLBackgroundWatchdog) Invalidate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("invalidate"))
 }
 
 func (_MLBackgroundWatchdogClass MLBackgroundWatchdogClass) WatchdogWithTimeoutLabelQueue(timeout float64, label objectivec.IObject, queue objectivec.IObject) objectivec.IObject {

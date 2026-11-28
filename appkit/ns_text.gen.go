@@ -369,8 +369,8 @@ type INSText interface {
 	// Topic: Changing the selection
 
 	// The receiver’s characters within `aRange`.
-	SelectedRange() foundation.Range
-	SetSelectedRange(value foundation.Range)
+	SelectedRange() foundation.NSRange
+	SetSelectedRange(value foundation.NSRange)
 
 	// Topic: Replacing text
 
@@ -1155,11 +1155,11 @@ func (t NSText) IsRulerVisible() bool {
 // The receiver’s characters within `aRange`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/selectedRange
-func (t NSText) SelectedRange() foundation.Range {
+func (t NSText) SelectedRange() foundation.NSRange {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectedRange"))
-	return foundation.Range(rv)
+	return foundation.NSRange(rv)
 }
-func (t NSText) SetSelectedRange(value foundation.Range) {
+func (t NSText) SetSelectedRange(value foundation.NSRange) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSelectedRange:"), value)
 }
 

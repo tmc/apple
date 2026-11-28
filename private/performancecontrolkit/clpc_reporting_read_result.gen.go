@@ -3,6 +3,7 @@
 package performancecontrolkit
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -73,7 +74,7 @@ type ICLPCReportingReadResult interface {
 
 	// Topic: Methods
 
-	Enumerate(enumerate unsafe.Pointer)
+	Enumerate(enumerate VoidHandler)
 	HasRowsForSchemaIDError(id uint64) (uint64, error)
 	RowsForSchemaIDError(id uint64) (objectivec.IObject, error)
 }
@@ -97,12 +98,13 @@ func NewCLPCReportingReadResult() CLPCReportingReadResult {
 	return rv
 }
 
-func (c CLPCReportingReadResult) Enumerate(enumerate unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enumerate:"), enumerate)
+func (c CLPCReportingReadResult) Enumerate(enumerate VoidHandler) {
+	_block0, _ := NewVoidBlock(enumerate)
+	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enumerate:"), _block0)
 }
 func (c CLPCReportingReadResult) HasRowsForSchemaIDError(id uint64) (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](c.ID, objc.Sel("hasRowsForSchemaID:error:"), id, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("hasRowsForSchemaID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -112,11 +114,26 @@ func (c CLPCReportingReadResult) HasRowsForSchemaIDError(id uint64) (uint64, err
 }
 func (c CLPCReportingReadResult) RowsForSchemaIDError(id uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("rowsForSchemaID:error:"), id, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("rowsForSchemaID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
+}
+
+// EnumerateSync is a synchronous wrapper around [CLPCReportingReadResult.Enumerate].
+// It blocks until the completion handler fires or the context is cancelled.
+func (c CLPCReportingReadResult) EnumerateSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	c.Enumerate(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

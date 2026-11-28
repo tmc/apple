@@ -113,6 +113,22 @@ func NewTensorAuxiliaryPlaneType() MTLTensorAuxiliaryPlaneType {
 	return NewMTLTensorAuxiliaryPlaneType()
 }
 
+// NewMTLTensorAuxiliaryPlaneTypeChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewMTLTensorAuxiliaryPlaneTypeChecked() (MTLTensorAuxiliaryPlaneType, error) {
+	if getMTLTensorAuxiliaryPlaneTypeClass().class == 0 {
+		return MTLTensorAuxiliaryPlaneType{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getMTLTensorAuxiliaryPlaneTypeClass().class), objc.Sel("new")) {
+		return MTLTensorAuxiliaryPlaneType{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getMTLTensorAuxiliaryPlaneTypeClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return MTLTensorAuxiliaryPlaneType{}, objc.ErrInitFailed
+	}
+	return MTLTensorAuxiliaryPlaneTypeFromID(rv), nil
+}
+
 // The number of data plane elements that correspond to one element in this
 // plane.
 //
@@ -120,6 +136,15 @@ func NewTensorAuxiliaryPlaneType() MTLTensorAuxiliaryPlaneType {
 func (t MTLTensorAuxiliaryPlaneType) BlockFactors() IMTLTensorExtents {
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("blockFactors"))
 	return MTLTensorExtentsFromID(objc.ID(rv))
+}
+
+// BlockFactorsChecked calls BlockFactors if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneType) BlockFactorsChecked() (IMTLTensorExtents, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("blockFactors")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "blockFactors"}
+	}
+	return t.BlockFactors(), nil
 }
 
 // The data format of all elements in the plane.
@@ -130,10 +155,28 @@ func (t MTLTensorAuxiliaryPlaneType) DataType() MTLTensorDataType {
 	return MTLTensorDataType(rv)
 }
 
+// DataTypeChecked calls DataType if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneType) DataTypeChecked() (MTLTensorDataType, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("dataType")) {
+		return *new(MTLTensorDataType), &objc.UnrecognizedSelectorError{Selector: "dataType"}
+	}
+	return t.DataType(), nil
+}
+
 // The type of information this plane stores.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorAuxiliaryPlaneType/planeType
 func (t MTLTensorAuxiliaryPlaneType) PlaneType() MTLTensorPlaneType {
 	rv := objc.Send[MTLTensorPlaneType](t.ID, objc.Sel("planeType"))
 	return MTLTensorPlaneType(rv)
+}
+
+// PlaneTypeChecked calls PlaneType if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (t MTLTensorAuxiliaryPlaneType) PlaneTypeChecked() (MTLTensorPlaneType, error) {
+	if !objc.RespondsToSelector(t.ID, objc.Sel("planeType")) {
+		return *new(MTLTensorPlaneType), &objc.UnrecognizedSelectorError{Selector: "planeType"}
+	}
+	return t.PlaneType(), nil
 }

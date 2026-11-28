@@ -44,7 +44,6 @@ func (vc VMUFlattenGraphEnumeratorClass) Alloc() VMUFlattenGraphEnumerator {
 
 // # Methods
 //
-//   - [VMUFlattenGraphEnumerator.Dealloc]
 //   - [VMUFlattenGraphEnumerator.InitWithGraphGraphEnumerator]
 type VMUFlattenGraphEnumerator struct {
 	VMUGraphEnumerator
@@ -62,14 +61,12 @@ var _ IVMUFlattenGraphEnumerator = VMUFlattenGraphEnumerator{}
 //
 // # Methods
 //
-//   - [IVMUFlattenGraphEnumerator.Dealloc]
 //   - [IVMUFlattenGraphEnumerator.InitWithGraphGraphEnumerator]
 type IVMUFlattenGraphEnumerator interface {
 	IVMUGraphEnumerator
 
 	// Topic: Methods
 
-	Dealloc()
 	InitWithGraphGraphEnumerator(graph objectivec.IObject, enumerator objectivec.IObject) VMUFlattenGraphEnumerator
 }
 
@@ -104,9 +101,6 @@ func NewVMUFlattenGraphEnumeratorWithGraphGraphEnumerator(graph objectivec.IObje
 	return VMUFlattenGraphEnumeratorFromID(rv)
 }
 
-func (v VMUFlattenGraphEnumerator) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
 func (v VMUFlattenGraphEnumerator) InitWithGraphGraphEnumerator(graph objectivec.IObject, enumerator objectivec.IObject) VMUFlattenGraphEnumerator {
 	rv := objc.SendIfResponds[VMUFlattenGraphEnumerator](v.ID, objc.Sel("initWithGraph:graphEnumerator:"), graph, enumerator)
 	return rv

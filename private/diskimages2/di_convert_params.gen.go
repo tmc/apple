@@ -169,7 +169,7 @@ type IDIConvertParams interface {
 	IsInputURLDevice() bool
 	MaxRawUDIFRunSize() uint64
 	SetMaxRawUDIFRunSize(value uint64)
-	OnConvertCompletionWithInErrorOutError(error_ objectivec.IObject) (bool, error)
+	OnConvertCompletionWithInErrorOutError(inError objectivec.IObject) (bool, error)
 	OpenDeviceAsRootWithError() (objectivec.IObject, error)
 	OutputFormat() int64
 	SetOutputFormat(value int64)
@@ -317,9 +317,9 @@ func (d DIConvertParams) IsInputURLDevice() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isInputURLDevice"))
 	return rv
 }
-func (d DIConvertParams) OnConvertCompletionWithInErrorOutError(error_ objectivec.IObject) (bool, error) {
+func (d DIConvertParams) OnConvertCompletionWithInErrorOutError(inError objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("onConvertCompletionWithInError:outError:"), error_, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("onConvertCompletionWithInError:outError:"), inError, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

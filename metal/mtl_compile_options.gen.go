@@ -484,6 +484,25 @@ func (c MTLCompileOptions) FloatingPointConversionRoundingMode() MTLFloatingPoin
 	rv := objc.Send[MTLFloatingPointConversionRoundingMode](c.ID, objc.Sel("floatingPointConversionRoundingMode"))
 	return MTLFloatingPointConversionRoundingMode(rv)
 }
+
+// FloatingPointConversionRoundingModeChecked calls FloatingPointConversionRoundingMode if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c MTLCompileOptions) FloatingPointConversionRoundingModeChecked() (MTLFloatingPointConversionRoundingMode, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("floatingPointConversionRoundingMode")) {
+		return *new(MTLFloatingPointConversionRoundingMode), &objc.UnrecognizedSelectorError{Selector: "floatingPointConversionRoundingMode"}
+	}
+	return c.FloatingPointConversionRoundingMode(), nil
+}
 func (c MTLCompileOptions) SetFloatingPointConversionRoundingMode(value MTLFloatingPointConversionRoundingMode) {
 	objc.Send[struct{}](c.ID, objc.Sel("setFloatingPointConversionRoundingMode:"), value)
+}
+
+// SetFloatingPointConversionRoundingModeChecked calls SetFloatingPointConversionRoundingMode if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c MTLCompileOptions) SetFloatingPointConversionRoundingModeChecked(value MTLFloatingPointConversionRoundingMode) error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("setFloatingPointConversionRoundingMode:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setFloatingPointConversionRoundingMode:"}
+	}
+	c.SetFloatingPointConversionRoundingMode(value)
+	return nil
 }

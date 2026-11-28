@@ -45,37 +45,37 @@ func (pc PPSSQLStorageClass) Alloc() PPSSQLStorage {
 
 // # Methods
 //
-//   - [PPSSQLStorage.CloseAllConnections]
-//   - [PPSSQLStorage.ConnectionForKey]
 //   - [PPSSQLStorage.BGSQLConnection]
 //   - [PPSSQLStorage.CESQLConnection]
-//   - [PPSSQLStorage.PreUnlockEPSQLConnection]
 //   - [PPSSQLStorage.EPSQLConnection]
 //   - [PPSSQLStorage.PLSQLConnection]
+//   - [PPSSQLStorage.PreUnlockEPSQLConnection]
 //   - [PPSSQLStorage.XCSQLConnection]
-//   - [PPSSQLStorage.PersistMetadata]
-//   - [PPSSQLStorage.SetupTableForEntryKeyWithName]
+//   - [PPSSQLStorage.CloseAllConnections]
+//   - [PPSSQLStorage.ConnectionByStorage]
+//   - [PPSSQLStorage.SetConnectionByStorage]
+//   - [PPSSQLStorage.ConnectionForKey]
 //   - [PPSSQLStorage.CreateMetadataTable]
 //   - [PPSSQLStorage.DeleteOldMetadataStore]
+//   - [PPSSQLStorage.EntryKeysToSetup]
+//   - [PPSSQLStorage.SetEntryKeysToSetup]
 //   - [PPSSQLStorage.HandleMetadataVersionChange]
 //   - [PPSSQLStorage.HandleSchemaMismatchForTable]
 //   - [PPSSQLStorage.MetricsToAddForStorageProcessedMetrics]
 //   - [PPSSQLStorage.MetricsToUpdateForStorageProcessedMetrics]
+//   - [PPSSQLStorage.PersistMetadata]
 //   - [PPSSQLStorage.SetupArrayTableForEntryKeyWithNameWithConnection]
 //   - [PPSSQLStorage.SetupDBConnectionAtPath]
 //   - [PPSSQLStorage.SetupDBConnections]
 //   - [PPSSQLStorage.SetupDynamicTableForEntryKeyWithNameWithConnection]
 //   - [PPSSQLStorage.SetupFolders]
 //   - [PPSSQLStorage.SetupTableForEntryKey]
+//   - [PPSSQLStorage.SetupTableForEntryKeyWithName]
 //   - [PPSSQLStorage.StorageForConnection]
-//   - [PPSSQLStorage.UpdateMetadataUpdateMetricsAddMetrics]
-//   - [PPSSQLStorage.UpdateTableTransferDataForKeys]
 //   - [PPSSQLStorage.StorageStarted]
 //   - [PPSSQLStorage.SetStorageStarted]
-//   - [PPSSQLStorage.ConnectionByStorage]
-//   - [PPSSQLStorage.SetConnectionByStorage]
-//   - [PPSSQLStorage.EntryKeysToSetup]
-//   - [PPSSQLStorage.SetEntryKeysToSetup]
+//   - [PPSSQLStorage.UpdateMetadataUpdateMetricsAddMetrics]
+//   - [PPSSQLStorage.UpdateTableTransferDataForKeys]
 type PPSSQLStorage struct {
 	PPSStorage
 }
@@ -92,73 +92,73 @@ var _ IPPSSQLStorage = PPSSQLStorage{}
 //
 // # Methods
 //
-//   - [IPPSSQLStorage.CloseAllConnections]
-//   - [IPPSSQLStorage.ConnectionForKey]
 //   - [IPPSSQLStorage.BGSQLConnection]
 //   - [IPPSSQLStorage.CESQLConnection]
-//   - [IPPSSQLStorage.PreUnlockEPSQLConnection]
 //   - [IPPSSQLStorage.EPSQLConnection]
 //   - [IPPSSQLStorage.PLSQLConnection]
+//   - [IPPSSQLStorage.PreUnlockEPSQLConnection]
 //   - [IPPSSQLStorage.XCSQLConnection]
-//   - [IPPSSQLStorage.PersistMetadata]
-//   - [IPPSSQLStorage.SetupTableForEntryKeyWithName]
+//   - [IPPSSQLStorage.CloseAllConnections]
+//   - [IPPSSQLStorage.ConnectionByStorage]
+//   - [IPPSSQLStorage.SetConnectionByStorage]
+//   - [IPPSSQLStorage.ConnectionForKey]
 //   - [IPPSSQLStorage.CreateMetadataTable]
 //   - [IPPSSQLStorage.DeleteOldMetadataStore]
+//   - [IPPSSQLStorage.EntryKeysToSetup]
+//   - [IPPSSQLStorage.SetEntryKeysToSetup]
 //   - [IPPSSQLStorage.HandleMetadataVersionChange]
 //   - [IPPSSQLStorage.HandleSchemaMismatchForTable]
 //   - [IPPSSQLStorage.MetricsToAddForStorageProcessedMetrics]
 //   - [IPPSSQLStorage.MetricsToUpdateForStorageProcessedMetrics]
+//   - [IPPSSQLStorage.PersistMetadata]
 //   - [IPPSSQLStorage.SetupArrayTableForEntryKeyWithNameWithConnection]
 //   - [IPPSSQLStorage.SetupDBConnectionAtPath]
 //   - [IPPSSQLStorage.SetupDBConnections]
 //   - [IPPSSQLStorage.SetupDynamicTableForEntryKeyWithNameWithConnection]
 //   - [IPPSSQLStorage.SetupFolders]
 //   - [IPPSSQLStorage.SetupTableForEntryKey]
+//   - [IPPSSQLStorage.SetupTableForEntryKeyWithName]
 //   - [IPPSSQLStorage.StorageForConnection]
-//   - [IPPSSQLStorage.UpdateMetadataUpdateMetricsAddMetrics]
-//   - [IPPSSQLStorage.UpdateTableTransferDataForKeys]
 //   - [IPPSSQLStorage.StorageStarted]
 //   - [IPPSSQLStorage.SetStorageStarted]
-//   - [IPPSSQLStorage.ConnectionByStorage]
-//   - [IPPSSQLStorage.SetConnectionByStorage]
-//   - [IPPSSQLStorage.EntryKeysToSetup]
-//   - [IPPSSQLStorage.SetEntryKeysToSetup]
+//   - [IPPSSQLStorage.UpdateMetadataUpdateMetricsAddMetrics]
+//   - [IPPSSQLStorage.UpdateTableTransferDataForKeys]
 type IPPSSQLStorage interface {
 	IPPSStorage
 
 	// Topic: Methods
 
-	CloseAllConnections()
-	ConnectionForKey(key objectivec.IObject) objectivec.IObject
 	BGSQLConnection() objectivec.IObject
 	CESQLConnection() objectivec.IObject
-	PreUnlockEPSQLConnection() objectivec.IObject
 	EPSQLConnection() objectivec.IObject
 	PLSQLConnection() objectivec.IObject
+	PreUnlockEPSQLConnection() objectivec.IObject
 	XCSQLConnection() objectivec.IObject
-	PersistMetadata()
-	SetupTableForEntryKeyWithName(key objectivec.IObject, name objectivec.IObject)
+	CloseAllConnections()
+	ConnectionByStorage() foundation.INSDictionary
+	SetConnectionByStorage(value foundation.INSDictionary)
+	ConnectionForKey(key objectivec.IObject) objectivec.IObject
 	CreateMetadataTable()
 	DeleteOldMetadataStore()
+	EntryKeysToSetup() foundation.INSSet
+	SetEntryKeysToSetup(value foundation.INSSet)
 	HandleMetadataVersionChange()
 	HandleSchemaMismatchForTable(table objectivec.IObject)
 	MetricsToAddForStorageProcessedMetrics(storage objectivec.IObject, metrics objectivec.IObject) objectivec.IObject
 	MetricsToUpdateForStorageProcessedMetrics(storage objectivec.IObject, metrics objectivec.IObject) objectivec.IObject
+	PersistMetadata()
 	SetupArrayTableForEntryKeyWithNameWithConnection(key objectivec.IObject, name objectivec.IObject, connection objectivec.IObject)
 	SetupDBConnectionAtPath(path objectivec.IObject) objectivec.IObject
 	SetupDBConnections()
 	SetupDynamicTableForEntryKeyWithNameWithConnection(key objectivec.IObject, name objectivec.IObject, connection objectivec.IObject)
 	SetupFolders()
 	SetupTableForEntryKey(key objectivec.IObject)
-	StorageForConnection(connection objectivec.IObject) int
-	UpdateMetadataUpdateMetricsAddMetrics(metadata objectivec.IObject, metrics objectivec.IObject, metrics2 objectivec.IObject)
-	UpdateTableTransferDataForKeys(table objectivec.IObject, keys objectivec.IObject) bool
+	SetupTableForEntryKeyWithName(key objectivec.IObject, name objectivec.IObject)
+	StorageForConnection(connection objectivec.IObject) int32
 	StorageStarted() bool
 	SetStorageStarted(value bool)
-	ConnectionByStorage() foundation.INSDictionary
-	SetConnectionByStorage(value foundation.INSDictionary)
-	EntryKeysToSetup() foundation.INSSet
-	SetEntryKeysToSetup(value foundation.INSSet)
+	UpdateMetadataUpdateMetricsAddMetrics(metadata objectivec.IObject, metrics objectivec.IObject, metrics2 objectivec.IObject)
+	UpdateTableTransferDataForKeys(table objectivec.IObject, keys objectivec.IObject) bool
 }
 
 // Init initializes the instance.
@@ -180,23 +180,12 @@ func NewPPSSQLStorage() PPSSQLStorage {
 	return rv
 }
 
-func (p PPSSQLStorage) CloseAllConnections() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("closeAllConnections"))
-}
-func (p PPSSQLStorage) ConnectionForKey(key objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connectionForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
 func (p PPSSQLStorage) BGSQLConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("BGSQLConnection"))
 	return objectivec.Object{ID: rv}
 }
 func (p PPSSQLStorage) CESQLConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("CESQLConnection"))
-	return objectivec.Object{ID: rv}
-}
-func (p PPSSQLStorage) PreUnlockEPSQLConnection() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("PreUnlockEPSQLConnection"))
 	return objectivec.Object{ID: rv}
 }
 func (p PPSSQLStorage) EPSQLConnection() objectivec.IObject {
@@ -207,15 +196,20 @@ func (p PPSSQLStorage) PLSQLConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("PLSQLConnection"))
 	return objectivec.Object{ID: rv}
 }
+func (p PPSSQLStorage) PreUnlockEPSQLConnection() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("PreUnlockEPSQLConnection"))
+	return objectivec.Object{ID: rv}
+}
 func (p PPSSQLStorage) XCSQLConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("XCSQLConnection"))
 	return objectivec.Object{ID: rv}
 }
-func (p PPSSQLStorage) PersistMetadata() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("persistMetadata"))
+func (p PPSSQLStorage) CloseAllConnections() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("closeAllConnections"))
 }
-func (p PPSSQLStorage) SetupTableForEntryKeyWithName(key objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupTableForEntryKey:withName:"), key, name)
+func (p PPSSQLStorage) ConnectionForKey(key objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connectionForKey:"), key)
+	return objectivec.Object{ID: rv}
 }
 func (p PPSSQLStorage) CreateMetadataTable() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("createMetadataTable"))
@@ -237,6 +231,9 @@ func (p PPSSQLStorage) MetricsToUpdateForStorageProcessedMetrics(storage objecti
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("metricsToUpdateForStorage:processedMetrics:"), storage, metrics)
 	return objectivec.Object{ID: rv}
 }
+func (p PPSSQLStorage) PersistMetadata() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("persistMetadata"))
+}
 func (p PPSSQLStorage) SetupArrayTableForEntryKeyWithNameWithConnection(key objectivec.IObject, name objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupArrayTableForEntryKey:withName:withConnection:"), key, name, connection)
 }
@@ -256,8 +253,11 @@ func (p PPSSQLStorage) SetupFolders() {
 func (p PPSSQLStorage) SetupTableForEntryKey(key objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupTableForEntryKey:"), key)
 }
-func (p PPSSQLStorage) StorageForConnection(connection objectivec.IObject) int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("storageForConnection:"), connection)
+func (p PPSSQLStorage) SetupTableForEntryKeyWithName(key objectivec.IObject, name objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupTableForEntryKey:withName:"), key, name)
+}
+func (p PPSSQLStorage) StorageForConnection(connection objectivec.IObject) int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("storageForConnection:"), connection)
 	return rv
 }
 func (p PPSSQLStorage) UpdateMetadataUpdateMetricsAddMetrics(metadata objectivec.IObject, metrics objectivec.IObject, metrics2 objectivec.IObject) {
@@ -288,7 +288,7 @@ func (_PPSSQLStorageClass PPSSQLStorageClass) TrimConditionsForPLSQLWithTrimDate
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSSQLStorageClass.class), objc.Sel("trimConditionsForPLSQLWithTrimDate:"), date)
 	return objectivec.Object{ID: rv}
 }
-func (_PPSSQLStorageClass PPSSQLStorageClass) TrimConditionsForStorageTrimDate(storage int, date objectivec.IObject) objectivec.IObject {
+func (_PPSSQLStorageClass PPSSQLStorageClass) TrimConditionsForStorageTrimDate(storage int32, date objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSSQLStorageClass.class), objc.Sel("trimConditionsForStorage:trimDate:"), storage, date)
 	return objectivec.Object{ID: rv}
 }
@@ -297,13 +297,6 @@ func (_PPSSQLStorageClass PPSSQLStorageClass) TrimConditionsForXCSQLWithTrimDate
 	return objectivec.Object{ID: rv}
 }
 
-func (p PPSSQLStorage) StorageStarted() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("storageStarted"))
-	return rv
-}
-func (p PPSSQLStorage) SetStorageStarted(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStorageStarted:"), value)
-}
 func (p PPSSQLStorage) ConnectionByStorage() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connectionByStorage"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
@@ -317,4 +310,11 @@ func (p PPSSQLStorage) EntryKeysToSetup() foundation.INSSet {
 }
 func (p PPSSQLStorage) SetEntryKeysToSetup(value foundation.INSSet) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEntryKeysToSetup:"), value)
+}
+func (p PPSSQLStorage) StorageStarted() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("storageStarted"))
+	return rv
+}
+func (p PPSSQLStorage) SetStorageStarted(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStorageStarted:"), value)
 }

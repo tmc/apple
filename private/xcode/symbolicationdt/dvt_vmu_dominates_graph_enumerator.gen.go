@@ -94,13 +94,13 @@ func NewDvtVMUDominatesGraphEnumerator() DvtVMUDominatesGraphEnumerator {
 	return rv
 }
 
-func NewDVT_VMUDominatesGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUDominatesGraphEnumerator {
+func NewDvtVMUDominatesGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUDominatesGraphEnumerator {
 	instance := getDvtVMUDominatesGraphEnumeratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUDominatesGraphEnumeratorFromID(rv)
 }
 
-func NewDVT_VMUDominatesGraphEnumeratorWithGraphDominatorGraph(graph objectivec.IObject, graph2 objectivec.IObject) DvtVMUDominatesGraphEnumerator {
+func NewDvtVMUDominatesGraphEnumeratorWithGraphDominatorGraph(graph objectivec.IObject, graph2 objectivec.IObject) DvtVMUDominatesGraphEnumerator {
 	instance := getDvtVMUDominatesGraphEnumeratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:dominatorGraph:"), graph, graph2)
 	return DvtVMUDominatesGraphEnumeratorFromID(rv)

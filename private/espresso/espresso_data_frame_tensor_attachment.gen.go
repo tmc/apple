@@ -5,6 +5,7 @@ package espresso
 import (
 	"sync"
 
+	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/objc"
 )
 
@@ -41,6 +42,9 @@ func (ec EspressoDataFrameTensorAttachmentClass) Alloc() EspressoDataFrameTensor
 	return rv
 }
 
+// # Methods
+//
+//   - [EspressoDataFrameTensorAttachment.CopyAsEspressoBuffer]
 type EspressoDataFrameTensorAttachment struct {
 	EspressoDataFrameAttachment
 }
@@ -54,8 +58,16 @@ func EspressoDataFrameTensorAttachmentFromID(id objc.ID) EspressoDataFrameTensor
 var _ IEspressoDataFrameTensorAttachment = EspressoDataFrameTensorAttachment{}
 
 // An interface definition for the [EspressoDataFrameTensorAttachment] class.
+//
+// # Methods
+//
+//   - [IEspressoDataFrameTensorAttachment.CopyAsEspressoBuffer]
 type IEspressoDataFrameTensorAttachment interface {
 	IEspressoDataFrameAttachment
+
+	// Topic: Methods
+
+	CopyAsEspressoBuffer() EspressoBuffer
 }
 
 // Init initializes the instance.
@@ -75,4 +87,14 @@ func NewEspressoDataFrameTensorAttachment() EspressoDataFrameTensorAttachment {
 	class := getEspressoDataFrameTensorAttachmentClass()
 	rv := objc.SendIfResponds[EspressoDataFrameTensorAttachment](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+func (e EspressoDataFrameTensorAttachment) CopyAsEspressoBuffer() EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](e.ID, objc.Sel("copyAsEspressoBuffer"))
+	return EspressoBuffer(rv)
+}
+
+func (_EspressoDataFrameTensorAttachmentClass EspressoDataFrameTensorAttachmentClass) CopyFromCVPixelBuffer(buffer corevideo.CVImageBufferRef) EspressoBuffer {
+	rv := objc.SendIfResponds[EspressoBuffer](objc.ID(_EspressoDataFrameTensorAttachmentClass.class), objc.Sel("copyFromCVPixelBuffer:"), buffer)
+	return EspressoBuffer(rv)
 }

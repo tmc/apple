@@ -115,7 +115,7 @@ func NewANEModelInstanceParametersWithProcedureDataProcedureArray(data objective
 }
 
 func (a ANEModelInstanceParameters) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEModelInstanceParameters) InitWithCoder(coder foundation.INSCoder) ANEModelInstanceParameters {
 	rv := objc.SendIfResponds[ANEModelInstanceParameters](a.ID, objc.Sel("initWithCoder:"), coder)

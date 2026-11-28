@@ -4,7 +4,6 @@ package symbolication
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 )
@@ -44,13 +43,11 @@ func (vc VMUTaskStackLogReaderClass) Alloc() VMUTaskStackLogReader {
 
 // # Methods
 //
-//   - [VMUTaskStackLogReader.LiteMSLPayloadforMallocAddressSize]
-//   - [VMUTaskStackLogReader.Dealloc]
-//   - [VMUTaskStackLogReader.LiteMSLPayloadforVMregionAddress]
-//   - [VMUTaskStackLogReader.InitWithTaskSymbolicator]
-//   - [VMUTaskStackLogReader.InitWithTask]
+//   - [VMUTaskStackLogReader.NodesInUniquingTable]
 //   - [VMUTaskStackLogReader.Scanner]
 //   - [VMUTaskStackLogReader.SetScanner]
+//   - [VMUTaskStackLogReader.InitWithTask]
+//   - [VMUTaskStackLogReader.InitWithTaskSymbolicator]
 type VMUTaskStackLogReader struct {
 	VMUStackLogReaderBase
 }
@@ -67,25 +64,21 @@ var _ IVMUTaskStackLogReader = VMUTaskStackLogReader{}
 //
 // # Methods
 //
-//   - [IVMUTaskStackLogReader.LiteMSLPayloadforMallocAddressSize]
-//   - [IVMUTaskStackLogReader.Dealloc]
-//   - [IVMUTaskStackLogReader.LiteMSLPayloadforVMregionAddress]
-//   - [IVMUTaskStackLogReader.InitWithTaskSymbolicator]
-//   - [IVMUTaskStackLogReader.InitWithTask]
+//   - [IVMUTaskStackLogReader.NodesInUniquingTable]
 //   - [IVMUTaskStackLogReader.Scanner]
 //   - [IVMUTaskStackLogReader.SetScanner]
+//   - [IVMUTaskStackLogReader.InitWithTask]
+//   - [IVMUTaskStackLogReader.InitWithTaskSymbolicator]
 type IVMUTaskStackLogReader interface {
 	IVMUStackLogReaderBase
 
 	// Topic: Methods
 
-	LiteMSLPayloadforMallocAddressSize(address uint64, size uint64) unsafe.Pointer
-	Dealloc()
-	LiteMSLPayloadforVMregionAddress(address uint64) unsafe.Pointer
-	InitWithTaskSymbolicator(task uint32, symbolicator unsafe.Pointer) VMUTaskStackLogReader
-	InitWithTask(task uint32) VMUTaskStackLogReader
+	NodesInUniquingTable() uint64
 	Scanner() IVMUTaskMemoryScanner
 	SetScanner(value IVMUTaskMemoryScanner)
+	InitWithTask(task uint32) VMUTaskStackLogReader
+	InitWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) VMUTaskStackLogReader
 }
 
 // Init initializes the instance.
@@ -113,32 +106,25 @@ func NewVMUTaskStackLogReaderWithTask(task uint32) VMUTaskStackLogReader {
 	return VMUTaskStackLogReaderFromID(rv)
 }
 
-func NewVMUTaskStackLogReaderWithTaskSymbolicator(task uint32, symbolicator unsafe.Pointer) VMUTaskStackLogReader {
+func NewVMUTaskStackLogReaderWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) VMUTaskStackLogReader {
 	instance := getVMUTaskStackLogReaderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:symbolicator:"), task, symbolicator)
 	return VMUTaskStackLogReaderFromID(rv)
 }
 
-func (v VMUTaskStackLogReader) LiteMSLPayloadforMallocAddressSize(address uint64, size uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("liteMSLPayloadforMallocAddress:size:"), address, size)
-	return rv
-}
-func (v VMUTaskStackLogReader) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-func (v VMUTaskStackLogReader) LiteMSLPayloadforVMregionAddress(address uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("liteMSLPayloadforVMregionAddress:"), address)
-	return rv
-}
-func (v VMUTaskStackLogReader) InitWithTaskSymbolicator(task uint32, symbolicator unsafe.Pointer) VMUTaskStackLogReader {
-	rv := objc.SendIfResponds[VMUTaskStackLogReader](v.ID, objc.Sel("initWithTask:symbolicator:"), task, symbolicator)
-	return rv
-}
 func (v VMUTaskStackLogReader) InitWithTask(task uint32) VMUTaskStackLogReader {
 	rv := objc.SendIfResponds[VMUTaskStackLogReader](v.ID, objc.Sel("initWithTask:"), task)
 	return rv
 }
+func (v VMUTaskStackLogReader) InitWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) VMUTaskStackLogReader {
+	rv := objc.SendIfResponds[VMUTaskStackLogReader](v.ID, objc.Sel("initWithTask:symbolicator:"), task, symbolicator)
+	return rv
+}
 
+func (v VMUTaskStackLogReader) NodesInUniquingTable() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("nodesInUniquingTable"))
+	return rv
+}
 func (v VMUTaskStackLogReader) Scanner() IVMUTaskMemoryScanner {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("scanner"))
 	return VMUTaskMemoryScannerFromID(objc.ID(rv))

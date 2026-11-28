@@ -44,9 +44,9 @@ func (pc PPSStorageClass) Alloc() PPSStorage {
 
 // # Methods
 //
-//   - [PPSStorage.StartStorage]
-//   - [PPSStorage.SetupStorageForEntryKey]
 //   - [PPSStorage.SetupMetadataStorage]
+//   - [PPSStorage.SetupStorageForEntryKey]
+//   - [PPSStorage.StartStorage]
 type PPSStorage struct {
 	objectivec.Object
 }
@@ -63,17 +63,17 @@ var _ IPPSStorage = PPSStorage{}
 //
 // # Methods
 //
-//   - [IPPSStorage.StartStorage]
-//   - [IPPSStorage.SetupStorageForEntryKey]
 //   - [IPPSStorage.SetupMetadataStorage]
+//   - [IPPSStorage.SetupStorageForEntryKey]
+//   - [IPPSStorage.StartStorage]
 type IPPSStorage interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	StartStorage()
-	SetupStorageForEntryKey(key objectivec.IObject)
 	SetupMetadataStorage()
+	SetupStorageForEntryKey(key objectivec.IObject)
+	StartStorage()
 }
 
 // Init initializes the instance.
@@ -95,12 +95,12 @@ func NewPPSStorage() PPSStorage {
 	return rv
 }
 
-func (p PPSStorage) StartStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startStorage"))
+func (p PPSStorage) SetupMetadataStorage() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupMetadataStorage"))
 }
 func (p PPSStorage) SetupStorageForEntryKey(key objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorageForEntryKey:"), key)
 }
-func (p PPSStorage) SetupMetadataStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupMetadataStorage"))
+func (p PPSStorage) StartStorage() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startStorage"))
 }

@@ -4,6 +4,7 @@ package mtltoolsanalysisengine
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,9 +45,14 @@ func (dc DYMTLAnalyzerHeuristicClass) Alloc() DYMTLAnalyzerHeuristic {
 
 // # Methods
 //
+//   - [DYMTLAnalyzerHeuristic._setGenerationEnvironmentForFinding]
+//   - [DYMTLAnalyzerHeuristic.AddFunctionIndexOfMipFilterChangeTextureID]
+//   - [DYMTLAnalyzerHeuristic.AddFunctionIndicesForTextureCreationAndMipLevelUpdateTextureID]
+//   - [DYMTLAnalyzerHeuristic.AppendObjectDescriptionObjectTypeObjectIDAndShortDesc]
 //   - [DYMTLAnalyzerHeuristic.Finding]
 //   - [DYMTLAnalyzerHeuristic.FindingWithUnsorted]
 //   - [DYMTLAnalyzerHeuristic.ObjectDescriptionObjectID]
+//   - [DYMTLAnalyzerHeuristic.ProcessFunctionStateMirrorRetCode]
 type DYMTLAnalyzerHeuristic struct {
 	objectivec.Object
 }
@@ -56,24 +62,35 @@ func DYMTLAnalyzerHeuristicFromID(id objc.ID) DYMTLAnalyzerHeuristic {
 	return DYMTLAnalyzerHeuristic{objectivec.Object{ID: id}}
 }
 
-// NOTE: DYMTLAnalyzerHeuristic struct embeds objectivec.Object (parent type unavailable) but
-// IDYMTLAnalyzerHeuristic embeds the parent interface; skip compile-time assertion.
+// NOTE: DYMTLAnalyzerHeuristic embeds objectivec.Object because the parent type is
+// unavailable, but IDYMTLAnalyzerHeuristic embeds IDYAnalyzerHeuristic, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [DYMTLAnalyzerHeuristic] class.
 //
 // # Methods
 //
+//   - [IDYMTLAnalyzerHeuristic._setGenerationEnvironmentForFinding]
+//   - [IDYMTLAnalyzerHeuristic.AddFunctionIndexOfMipFilterChangeTextureID]
+//   - [IDYMTLAnalyzerHeuristic.AddFunctionIndicesForTextureCreationAndMipLevelUpdateTextureID]
+//   - [IDYMTLAnalyzerHeuristic.AppendObjectDescriptionObjectTypeObjectIDAndShortDesc]
 //   - [IDYMTLAnalyzerHeuristic.Finding]
 //   - [IDYMTLAnalyzerHeuristic.FindingWithUnsorted]
 //   - [IDYMTLAnalyzerHeuristic.ObjectDescriptionObjectID]
+//   - [IDYMTLAnalyzerHeuristic.ProcessFunctionStateMirrorRetCode]
 type IDYMTLAnalyzerHeuristic interface {
 	IDYAnalyzerHeuristic
 
 	// Topic: Methods
 
+	_setGenerationEnvironmentForFinding(finding objectivec.IObject)
+	AddFunctionIndexOfMipFilterChangeTextureID(change objectivec.IObject, id uint64)
+	AddFunctionIndicesForTextureCreationAndMipLevelUpdateTextureID(update objectivec.IObject, id uint64)
+	AppendObjectDescriptionObjectTypeObjectIDAndShortDesc(description objectivec.IObject, type_ int64, id uint64, desc bool)
 	Finding() objectivec.IObject
 	FindingWithUnsorted(unsorted bool) objectivec.IObject
-	ObjectDescriptionObjectID(objectDescription int64, objectID uint64) objectivec.IObject
+	ObjectDescriptionObjectID(description int64, id uint64) objectivec.IObject
+	ProcessFunctionStateMirrorRetCode(function *Function, code uint32)
 }
 
 // Init initializes the instance.
@@ -95,6 +112,33 @@ func NewDYMTLAnalyzerHeuristic() DYMTLAnalyzerHeuristic {
 	return rv
 }
 
+func (d DYMTLAnalyzerHeuristic) _setGenerationEnvironmentForFinding(finding objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setGenerationEnvironmentForFinding:"), finding)
+}
+
+// SetGenerationEnvironmentForFinding is an exported wrapper for the private method _setGenerationEnvironmentForFinding.
+func (d DYMTLAnalyzerHeuristic) SetGenerationEnvironmentForFinding(finding objectivec.IObject) error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_setGenerationEnvironmentForFinding:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_setGenerationEnvironmentForFinding:"}
+		return err
+	}
+	d._setGenerationEnvironmentForFinding(finding)
+	return nil
+}
+
+// CanSetGenerationEnvironmentForFinding reports whether the receiver responds to the private selector _setGenerationEnvironmentForFinding:.
+func (d DYMTLAnalyzerHeuristic) CanSetGenerationEnvironmentForFinding() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_setGenerationEnvironmentForFinding:"))
+}
+func (d DYMTLAnalyzerHeuristic) AddFunctionIndexOfMipFilterChangeTextureID(change objectivec.IObject, id uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addFunctionIndexOfMipFilterChange:textureID:"), change, id)
+}
+func (d DYMTLAnalyzerHeuristic) AddFunctionIndicesForTextureCreationAndMipLevelUpdateTextureID(update objectivec.IObject, id uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addFunctionIndicesForTextureCreationAndMipLevelUpdate:textureID:"), update, id)
+}
+func (d DYMTLAnalyzerHeuristic) AppendObjectDescriptionObjectTypeObjectIDAndShortDesc(description objectivec.IObject, type_ int64, id uint64, desc bool) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("appendObjectDescription:objectType:objectID:andShortDesc:"), description, type_, id, desc)
+}
 func (d DYMTLAnalyzerHeuristic) Finding() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("finding"))
 	return objectivec.Object{ID: rv}
@@ -103,9 +147,12 @@ func (d DYMTLAnalyzerHeuristic) FindingWithUnsorted(unsorted bool) objectivec.IO
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("findingWithUnsorted:"), unsorted)
 	return objectivec.Object{ID: rv}
 }
-func (d DYMTLAnalyzerHeuristic) ObjectDescriptionObjectID(objectDescription int64, objectID uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("objectDescription:objectID:"), objectDescription, objectID)
+func (d DYMTLAnalyzerHeuristic) ObjectDescriptionObjectID(description int64, id uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("objectDescription:objectID:"), description, id)
 	return objectivec.Object{ID: rv}
+}
+func (d DYMTLAnalyzerHeuristic) ProcessFunctionStateMirrorRetCode(function *Function, code uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processFunction:stateMirrorRetCode:"), unsafe.Pointer(function), code)
 }
 
 func (_DYMTLAnalyzerHeuristicClass DYMTLAnalyzerHeuristicClass) SupportsAPI(api uint32) bool {

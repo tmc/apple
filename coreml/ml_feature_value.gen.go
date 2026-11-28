@@ -685,7 +685,7 @@ func (f MLFeatureValue) InitWithCoder(coder foundation.INSCoder) MLFeatureValue 
 	return rv
 }
 func (f MLFeatureValue) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The type of the feature value.

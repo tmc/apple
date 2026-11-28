@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -47,9 +48,9 @@ func (dc DvtVMUAnalyzerBaseClass) Alloc() DvtVMUAnalyzerBase {
 // # Methods
 //
 //   - [DvtVMUAnalyzerBase.AnalysisSummaryWithError]
+//   - [DvtVMUAnalyzerBase.AnalyzerName]
 //   - [DvtVMUAnalyzerBase.FullAnalysisWithBlock]
 //   - [DvtVMUAnalyzerBase.InitWithGraphRegionIdentifierDebugTimer]
-//   - [DvtVMUAnalyzerBase.AnalyzerName]
 type DvtVMUAnalyzerBase struct {
 	objectivec.Object
 }
@@ -70,18 +71,18 @@ var _ IDvtVMUAnalyzerBase = DvtVMUAnalyzerBase{}
 // # Methods
 //
 //   - [IDvtVMUAnalyzerBase.AnalysisSummaryWithError]
+//   - [IDvtVMUAnalyzerBase.AnalyzerName]
 //   - [IDvtVMUAnalyzerBase.FullAnalysisWithBlock]
 //   - [IDvtVMUAnalyzerBase.InitWithGraphRegionIdentifierDebugTimer]
-//   - [IDvtVMUAnalyzerBase.AnalyzerName]
 type IDvtVMUAnalyzerBase interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	AnalysisSummaryWithError() (objectivec.IObject, error)
-	FullAnalysisWithBlock(block unsafe.Pointer)
+	AnalyzerName() objectivec.IObject
+	FullAnalysisWithBlock(block VoidHandler)
 	InitWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAnalyzerBase
-	AnalyzerName() string
 }
 
 // Init initializes the instance.
@@ -103,7 +104,7 @@ func NewDvtVMUAnalyzerBase() DvtVMUAnalyzerBase {
 	return rv
 }
 
-func NewDVT_VMUAnalyzerBaseWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAnalyzerBase {
+func NewDvtVMUAnalyzerBaseWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAnalyzerBase {
 	instance := getDvtVMUAnalyzerBaseClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUAnalyzerBaseFromID(rv)
@@ -111,7 +112,7 @@ func NewDVT_VMUAnalyzerBaseWithGraphRegionIdentifierDebugTimer(graph objectivec.
 
 func (d DvtVMUAnalyzerBase) AnalysisSummaryWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](d.ID, objc.Sel("analysisSummaryWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analysisSummaryWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -119,8 +120,9 @@ func (d DvtVMUAnalyzerBase) AnalysisSummaryWithError() (objectivec.IObject, erro
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (d DvtVMUAnalyzerBase) FullAnalysisWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fullAnalysisWithBlock:"), block)
+func (d DvtVMUAnalyzerBase) FullAnalysisWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fullAnalysisWithBlock:"), _block0)
 }
 func (d DvtVMUAnalyzerBase) InitWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAnalyzerBase {
 	rv := objc.SendIfResponds[DvtVMUAnalyzerBase](d.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
@@ -132,7 +134,22 @@ func (_DvtVMUAnalyzerBaseClass DvtVMUAnalyzerBaseClass) AnalyzerClasses() object
 	return objectivec.Object{ID: rv}
 }
 
-func (d DvtVMUAnalyzerBase) AnalyzerName() string {
-	rv := objc.SendIfResponds[*byte](d.ID, objc.Sel("analyzerName"))
-	return objc.GoString(rv)
+func (d DvtVMUAnalyzerBase) AnalyzerName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analyzerName"))
+	return objectivec.Object{ID: rv}
+}
+
+// FullAnalysisWithBlockSync is a synchronous wrapper around [DvtVMUAnalyzerBase.FullAnalysisWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUAnalyzerBase) FullAnalysisWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.FullAnalysisWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

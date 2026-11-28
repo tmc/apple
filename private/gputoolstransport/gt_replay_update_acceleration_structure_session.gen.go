@@ -45,10 +45,10 @@ func (gc GTReplayUpdateAccelerationStructureSessionClass) Alloc() GTReplayUpdate
 
 // # Methods
 //
-//   - [GTReplayUpdateAccelerationStructureSession.SessionsID]
-//   - [GTReplayUpdateAccelerationStructureSession.SetSessionsID]
 //   - [GTReplayUpdateAccelerationStructureSession.Data]
 //   - [GTReplayUpdateAccelerationStructureSession.SetData]
+//   - [GTReplayUpdateAccelerationStructureSession.SessionsID]
+//   - [GTReplayUpdateAccelerationStructureSession.SetSessionsID]
 type GTReplayUpdateAccelerationStructureSession struct {
 	GTReplayRequest
 }
@@ -65,19 +65,19 @@ var _ IGTReplayUpdateAccelerationStructureSession = GTReplayUpdateAccelerationSt
 //
 // # Methods
 //
-//   - [IGTReplayUpdateAccelerationStructureSession.SessionsID]
-//   - [IGTReplayUpdateAccelerationStructureSession.SetSessionsID]
 //   - [IGTReplayUpdateAccelerationStructureSession.Data]
 //   - [IGTReplayUpdateAccelerationStructureSession.SetData]
+//   - [IGTReplayUpdateAccelerationStructureSession.SessionsID]
+//   - [IGTReplayUpdateAccelerationStructureSession.SetSessionsID]
 type IGTReplayUpdateAccelerationStructureSession interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	SessionsID() uint64
-	SetSessionsID(value uint64)
 	Data() foundation.NSData
 	SetData(value foundation.NSData)
+	SessionsID() uint64
+	SetSessionsID(value uint64)
 }
 
 // Init initializes the instance.
@@ -111,17 +111,17 @@ func NewGTReplayUpdateAccelerationStructureSessionWithCoder(coder objectivec.IOb
 	return GTReplayUpdateAccelerationStructureSessionFromID(rv)
 }
 
-func (g GTReplayUpdateAccelerationStructureSession) SessionsID() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sessionsID"))
-	return rv
-}
-func (g GTReplayUpdateAccelerationStructureSession) SetSessionsID(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionsID:"), value)
-}
 func (g GTReplayUpdateAccelerationStructureSession) Data() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("data"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (g GTReplayUpdateAccelerationStructureSession) SetData(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setData:"), value)
+}
+func (g GTReplayUpdateAccelerationStructureSession) SessionsID() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("sessionsID"))
+	return rv
+}
+func (g GTReplayUpdateAccelerationStructureSession) SetSessionsID(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSessionsID:"), value)
 }

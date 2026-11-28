@@ -133,7 +133,7 @@ func (s MLStateConstraint) InitWithCoder(coder foundation.INSCoder) MLStateConst
 	return rv
 }
 func (s MLStateConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The shape of the state buffer.

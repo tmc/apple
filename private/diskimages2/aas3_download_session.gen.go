@@ -278,6 +278,6 @@ func (a AAS3DownloadSession) Url() foundation.NSURL {
 	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (a AAS3DownloadSession) UrlSession() foundation.URLSession {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("urlSession"))
-	return foundation.URLSessionFromID(objc.ID(rv))
+	rv := objc.SendIfResponds[foundation.NSURLSession](a.ID, objc.Sel("urlSession"))
+	return foundation.URLSession(rv)
 }

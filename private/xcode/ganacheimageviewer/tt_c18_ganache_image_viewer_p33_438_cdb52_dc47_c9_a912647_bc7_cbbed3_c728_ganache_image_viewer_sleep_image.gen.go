@@ -51,29 +51,16 @@ func GanacheImageViewerSleepImageFromID(id objc.ID) GanacheImageViewerSleepImage
 	return GanacheImageViewerSleepImage{objectivec.Object{ID: id}}
 }
 
-// NOTE: GanacheImageViewerSleepImage struct embeds objectivec.Object (parent type unavailable) but
-// IGanacheImageViewerSleepImage embeds the parent interface; skip compile-time assertion.
+// Ensure GanacheImageViewerSleepImage implements IGanacheImageViewerSleepImage.
+var _ IGanacheImageViewerSleepImage = GanacheImageViewerSleepImage{}
 
 // An interface definition for the [GanacheImageViewerSleepImage] class.
 type IGanacheImageViewerSleepImage interface {
 	objectivec.IObject
 }
 
-// Init initializes the instance.
-func (g GanacheImageViewerSleepImage) Init() GanacheImageViewerSleepImage {
-	rv := objc.SendIfResponds[GanacheImageViewerSleepImage](g.ID, objc.Sel("init"))
-	return rv
-}
-
 // Autorelease adds the receiver to the current autorelease pool.
 func (g GanacheImageViewerSleepImage) Autorelease() GanacheImageViewerSleepImage {
 	rv := objc.SendIfResponds[GanacheImageViewerSleepImage](g.ID, objc.Sel("autorelease"))
-	return rv
-}
-
-// NewGanacheImageViewerSleepImage creates a new GanacheImageViewerSleepImage instance.
-func NewGanacheImageViewerSleepImage() GanacheImageViewerSleepImage {
-	class := getGanacheImageViewerSleepImageClass()
-	rv := objc.SendIfResponds[GanacheImageViewerSleepImage](objc.ID(class.class), objc.Sel("new"))
 	return rv
 }

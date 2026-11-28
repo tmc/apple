@@ -126,7 +126,7 @@ type JSTypedArrayBytesDeallocator = func(bytes unsafe.Pointer, deallocatorContex
 // JSValueProperty is a type that identifies a property of a JavaScript value.
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValueProperty
-type JSValueProperty = objectivec.Object
+type JSValueProperty = objectivec.Id
 
 // JSValueRef is a JavaScript value.
 //

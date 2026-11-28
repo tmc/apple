@@ -4,7 +4,6 @@ package gputoolsreplay
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -43,9 +42,6 @@ func (gc GTMTLReplayActivityDebugFuncStopClass) Alloc() GTMTLReplayActivityDebug
 	return rv
 }
 
-// # Methods
-//
-//   - [GTMTLReplayActivityDebugFuncStop.InitWithCurrentIndexTargetIndex]
 type GTMTLReplayActivityDebugFuncStop struct {
 	GTMTLReplayActivity
 }
@@ -59,16 +55,8 @@ func GTMTLReplayActivityDebugFuncStopFromID(id objc.ID) GTMTLReplayActivityDebug
 var _ IGTMTLReplayActivityDebugFuncStop = GTMTLReplayActivityDebugFuncStop{}
 
 // An interface definition for the [GTMTLReplayActivityDebugFuncStop] class.
-//
-// # Methods
-//
-//   - [IGTMTLReplayActivityDebugFuncStop.InitWithCurrentIndexTargetIndex]
 type IGTMTLReplayActivityDebugFuncStop interface {
 	IGTMTLReplayActivity
-
-	// Topic: Methods
-
-	InitWithCurrentIndexTargetIndex(index unsafe.Pointer, index2 unsafe.Pointer) GTMTLReplayActivityDebugFuncStop
 }
 
 // Init initializes the instance.
@@ -90,19 +78,8 @@ func NewGTMTLReplayActivityDebugFuncStop() GTMTLReplayActivityDebugFuncStop {
 	return rv
 }
 
-func NewGTMTLReplayActivityDebugFuncStopWithCurrentIndexTargetIndex(index unsafe.Pointer, index2 unsafe.Pointer) GTMTLReplayActivityDebugFuncStop {
-	instance := getGTMTLReplayActivityDebugFuncStopClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCurrentIndex:targetIndex:"), index, index2)
-	return GTMTLReplayActivityDebugFuncStopFromID(rv)
-}
-
 func NewGTMTLReplayActivityDebugFuncStopWithType(type_ objectivec.IObject) GTMTLReplayActivityDebugFuncStop {
 	instance := getGTMTLReplayActivityDebugFuncStopClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityDebugFuncStopFromID(rv)
-}
-
-func (g GTMTLReplayActivityDebugFuncStop) InitWithCurrentIndexTargetIndex(index unsafe.Pointer, index2 unsafe.Pointer) GTMTLReplayActivityDebugFuncStop {
-	rv := objc.SendIfResponds[GTMTLReplayActivityDebugFuncStop](g.ID, objc.Sel("initWithCurrentIndex:targetIndex:"), index, index2)
-	return rv
 }

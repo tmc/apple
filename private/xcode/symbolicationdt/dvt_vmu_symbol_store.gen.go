@@ -47,24 +47,23 @@ func (dc DvtVMUSymbolStoreClass) Alloc() DvtVMUSymbolStore {
 
 // # Methods
 //
-//   - [DvtVMUSymbolStore.Dealloc]
-//   - [DvtVMUSymbolStore.EncodeWithCoder]
+//   - [DvtVMUSymbolStore._createResymbolicatedSignature]
+//   - [DvtVMUSymbolStore._createSymbolicatorSignature]
+//   - [DvtVMUSymbolStore._extractAddressesFromSymbolicator]
+//   - [DvtVMUSymbolStore._flagSymbolOwnersForResymbolication]
+//   - [DvtVMUSymbolStore._getDsymPathsForUUIDsAndReportProgress]
+//   - [DvtVMUSymbolStore._groupAddressTrackerByUuid]
+//   - [DvtVMUSymbolStore._readContentsOfDsymFileError]
+//   - [DvtVMUSymbolStore._refillSymbolOwnersWithDataAndReportProgress]
 //   - [DvtVMUSymbolStore.AddAddressOrigin]
 //   - [DvtVMUSymbolStore.AddBacktraceOrigin]
-//   - [DvtVMUSymbolStore._groupAddressTrackerByUuid]
-//   - [DvtVMUSymbolStore._createSymbolicatorSignature]
-//   - [DvtVMUSymbolStore._createResymbolicatedSignature]
-//   - [DvtVMUSymbolStore.ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError]
-//   - [DvtVMUSymbolStore._extractAddressesFromSymbolicator]
-//   - [DvtVMUSymbolStore._readContentsOfDsymFileError]
-//   - [DvtVMUSymbolStore._getDsymPathsForUUIDsAndReportProgress]
-//   - [DvtVMUSymbolStore._flagSymbolOwnersForResymbolication]
-//   - [DvtVMUSymbolStore._refillSymbolOwnersWithDataAndReportProgress]
-//   - [DvtVMUSymbolStore.InitWithSymbolicatorDebugTimer]
-//   - [DvtVMUSymbolStore.InitWithCoder]
+//   - [DvtVMUSymbolStore.EncodeWithCoder]
 //   - [DvtVMUSymbolStore.Graph]
 //   - [DvtVMUSymbolStore.SetGraph]
+//   - [DvtVMUSymbolStore.ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError]
 //   - [DvtVMUSymbolStore.Symbolicator]
+//   - [DvtVMUSymbolStore.InitWithCoder]
+//   - [DvtVMUSymbolStore.InitWithSymbolicatorDebugTimer]
 type DvtVMUSymbolStore struct {
 	objectivec.Object
 }
@@ -84,47 +83,45 @@ var _ IDvtVMUSymbolStore = DvtVMUSymbolStore{}
 //
 // # Methods
 //
-//   - [IDvtVMUSymbolStore.Dealloc]
-//   - [IDvtVMUSymbolStore.EncodeWithCoder]
+//   - [IDvtVMUSymbolStore._createResymbolicatedSignature]
+//   - [IDvtVMUSymbolStore._createSymbolicatorSignature]
+//   - [IDvtVMUSymbolStore._extractAddressesFromSymbolicator]
+//   - [IDvtVMUSymbolStore._flagSymbolOwnersForResymbolication]
+//   - [IDvtVMUSymbolStore._getDsymPathsForUUIDsAndReportProgress]
+//   - [IDvtVMUSymbolStore._groupAddressTrackerByUuid]
+//   - [IDvtVMUSymbolStore._readContentsOfDsymFileError]
+//   - [IDvtVMUSymbolStore._refillSymbolOwnersWithDataAndReportProgress]
 //   - [IDvtVMUSymbolStore.AddAddressOrigin]
 //   - [IDvtVMUSymbolStore.AddBacktraceOrigin]
-//   - [IDvtVMUSymbolStore._groupAddressTrackerByUuid]
-//   - [IDvtVMUSymbolStore._createSymbolicatorSignature]
-//   - [IDvtVMUSymbolStore._createResymbolicatedSignature]
-//   - [IDvtVMUSymbolStore.ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError]
-//   - [IDvtVMUSymbolStore._extractAddressesFromSymbolicator]
-//   - [IDvtVMUSymbolStore._readContentsOfDsymFileError]
-//   - [IDvtVMUSymbolStore._getDsymPathsForUUIDsAndReportProgress]
-//   - [IDvtVMUSymbolStore._flagSymbolOwnersForResymbolication]
-//   - [IDvtVMUSymbolStore._refillSymbolOwnersWithDataAndReportProgress]
-//   - [IDvtVMUSymbolStore.InitWithSymbolicatorDebugTimer]
-//   - [IDvtVMUSymbolStore.InitWithCoder]
+//   - [IDvtVMUSymbolStore.EncodeWithCoder]
 //   - [IDvtVMUSymbolStore.Graph]
 //   - [IDvtVMUSymbolStore.SetGraph]
+//   - [IDvtVMUSymbolStore.ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError]
 //   - [IDvtVMUSymbolStore.Symbolicator]
+//   - [IDvtVMUSymbolStore.InitWithCoder]
+//   - [IDvtVMUSymbolStore.InitWithSymbolicatorDebugTimer]
 type IDvtVMUSymbolStore interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	EncodeWithCoder(coder foundation.INSCoder)
-	AddAddressOrigin(address uint64, origin int)
-	AddBacktraceOrigin(backtrace objectivec.IObject, origin int)
-	_groupAddressTrackerByUuid()
-	_createSymbolicatorSignature() objectivec.IObject
 	_createResymbolicatedSignature() objectivec.IObject
-	ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError(path objectivec.IObject, names objectivec.IObject, all bool, progress objectivec.IObject, info bool) (bool, error)
+	_createSymbolicatorSignature() objectivec.IObject
 	_extractAddressesFromSymbolicator()
-	_readContentsOfDsymFileError(file objectivec.IObject) (bool, error)
-	_getDsymPathsForUUIDsAndReportProgress(uuids objectivec.IObject, progress objectivec.IObject) bool
 	_flagSymbolOwnersForResymbolication()
+	_getDsymPathsForUUIDsAndReportProgress(uUIDs objectivec.IObject, progress objectivec.IObject) bool
+	_groupAddressTrackerByUuid()
+	_readContentsOfDsymFileError(file objectivec.IObject) (bool, error)
 	_refillSymbolOwnersWithDataAndReportProgress(progress objectivec.IObject) bool
-	InitWithSymbolicatorDebugTimer(symbolicator unsafe.Pointer, timer objectivec.IObject) DvtVMUSymbolStore
-	InitWithCoder(coder foundation.INSCoder) DvtVMUSymbolStore
+	AddAddressOrigin(address uint64, origin int32)
+	AddBacktraceOrigin(backtrace objectivec.IObject, origin int32)
+	EncodeWithCoder(coder foundation.INSCoder)
 	Graph() IDvtVMUProcessObjectGraph
 	SetGraph(value IDvtVMUProcessObjectGraph)
-	Symbolicator() unsafe.Pointer
+	ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError(path objectivec.IObject, names objectivec.IObject, all bool, progress objectivec.IObject, info bool) (bool, error)
+	Symbolicator() CSTypeRef
+	InitWithCoder(coder foundation.INSCoder) DvtVMUSymbolStore
+	InitWithSymbolicatorDebugTimer(symbolicator CSTypeRef, timer objectivec.IObject) DvtVMUSymbolStore
 }
 
 // Init initializes the instance.
@@ -146,47 +143,35 @@ func NewDvtVMUSymbolStore() DvtVMUSymbolStore {
 	return rv
 }
 
-func NewDVT_VMUSymbolStoreWithCoder(coder objectivec.IObject) DvtVMUSymbolStore {
+func NewDvtVMUSymbolStoreWithCoder(coder objectivec.IObject) DvtVMUSymbolStore {
 	instance := getDvtVMUSymbolStoreClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUSymbolStoreFromID(rv)
 }
 
-func NewDVT_VMUSymbolStoreWithSymbolicatorDebugTimer(symbolicator unsafe.Pointer, timer objectivec.IObject) DvtVMUSymbolStore {
+func NewDvtVMUSymbolStoreWithSymbolicatorDebugTimer(symbolicator CSTypeRef, timer objectivec.IObject) DvtVMUSymbolStore {
 	instance := getDvtVMUSymbolStoreClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:debugTimer:"), symbolicator, timer)
 	return DvtVMUSymbolStoreFromID(rv)
 }
 
-func (d DvtVMUSymbolStore) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUSymbolStore) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (d DvtVMUSymbolStore) AddAddressOrigin(address uint64, origin int) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addAddress:origin:"), address, origin)
-}
-func (d DvtVMUSymbolStore) AddBacktraceOrigin(backtrace objectivec.IObject, origin int) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addBacktrace:origin:"), backtrace, origin)
-}
-func (d DvtVMUSymbolStore) _groupAddressTrackerByUuid() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_groupAddressTrackerByUuid"))
+func (d DvtVMUSymbolStore) _createResymbolicatedSignature() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_createResymbolicatedSignature"))
+	return objectivec.Object{ID: rv}
 }
 
-// GroupAddressTrackerByUuid is an exported wrapper for the private method _groupAddressTrackerByUuid.
-func (d DvtVMUSymbolStore) GroupAddressTrackerByUuid() error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_groupAddressTrackerByUuid")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_groupAddressTrackerByUuid"}
-		return err
+// CreateResymbolicatedSignature is an exported wrapper for the private method _createResymbolicatedSignature.
+func (d DvtVMUSymbolStore) CreateResymbolicatedSignature() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_createResymbolicatedSignature")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_createResymbolicatedSignature"}
+		return nil, err
 	}
-	d._groupAddressTrackerByUuid()
-	return nil
+	return d._createResymbolicatedSignature(), nil
 }
 
-// CanGroupAddressTrackerByUuid reports whether the receiver responds to the private selector _groupAddressTrackerByUuid.
-func (d DvtVMUSymbolStore) CanGroupAddressTrackerByUuid() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_groupAddressTrackerByUuid"))
+// CanCreateResymbolicatedSignature reports whether the receiver responds to the private selector _createResymbolicatedSignature.
+func (d DvtVMUSymbolStore) CanCreateResymbolicatedSignature() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_createResymbolicatedSignature"))
 }
 func (d DvtVMUSymbolStore) _createSymbolicatorSignature() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_createSymbolicatorSignature"))
@@ -206,37 +191,6 @@ func (d DvtVMUSymbolStore) CreateSymbolicatorSignature() (objectivec.IObject, er
 func (d DvtVMUSymbolStore) CanCreateSymbolicatorSignature() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_createSymbolicatorSignature"))
 }
-func (d DvtVMUSymbolStore) _createResymbolicatedSignature() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_createResymbolicatedSignature"))
-	return objectivec.Object{ID: rv}
-}
-
-// CreateResymbolicatedSignature is an exported wrapper for the private method _createResymbolicatedSignature.
-func (d DvtVMUSymbolStore) CreateResymbolicatedSignature() (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_createResymbolicatedSignature")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_createResymbolicatedSignature"}
-		return nil, err
-	}
-	return d._createResymbolicatedSignature(), nil
-}
-
-// CanCreateResymbolicatedSignature reports whether the receiver responds to the private selector _createResymbolicatedSignature.
-func (d DvtVMUSymbolStore) CanCreateResymbolicatedSignature() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_createResymbolicatedSignature"))
-}
-func (d DvtVMUSymbolStore) ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError(path objectivec.IObject, names objectivec.IObject, all bool, progress objectivec.IObject, info bool) (bool, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("resymbolicateWithDsymPath:libraryNames:all:progress:showDebugInfo:error:"), path, names, all, progress, info, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return false, foundation.NSErrorFrom(errorPtr)
-	}
-	if !rv {
-		return false, errors.New("resymbolicateWithDsymPath:libraryNames:all:progress:showDebugInfo:error: returned NO with nil NSError")
-	}
-	return rv, nil
-
-}
 func (d DvtVMUSymbolStore) _extractAddressesFromSymbolicator() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_extractAddressesFromSymbolicator"))
 }
@@ -255,9 +209,63 @@ func (d DvtVMUSymbolStore) ExtractAddressesFromSymbolicator() error {
 func (d DvtVMUSymbolStore) CanExtractAddressesFromSymbolicator() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_extractAddressesFromSymbolicator"))
 }
+func (d DvtVMUSymbolStore) _flagSymbolOwnersForResymbolication() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_flagSymbolOwnersForResymbolication"))
+}
+
+// FlagSymbolOwnersForResymbolication is an exported wrapper for the private method _flagSymbolOwnersForResymbolication.
+func (d DvtVMUSymbolStore) FlagSymbolOwnersForResymbolication() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_flagSymbolOwnersForResymbolication")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_flagSymbolOwnersForResymbolication"}
+		return err
+	}
+	d._flagSymbolOwnersForResymbolication()
+	return nil
+}
+
+// CanFlagSymbolOwnersForResymbolication reports whether the receiver responds to the private selector _flagSymbolOwnersForResymbolication.
+func (d DvtVMUSymbolStore) CanFlagSymbolOwnersForResymbolication() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_flagSymbolOwnersForResymbolication"))
+}
+func (d DvtVMUSymbolStore) _getDsymPathsForUUIDsAndReportProgress(uUIDs objectivec.IObject, progress objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_getDsymPathsForUUIDs:andReportProgress:"), uUIDs, progress)
+	return rv
+}
+
+// GetDsymPathsForUUIDsAndReportProgress is an exported wrapper for the private method _getDsymPathsForUUIDsAndReportProgress.
+func (d DvtVMUSymbolStore) GetDsymPathsForUUIDsAndReportProgress(uUIDs objectivec.IObject, progress objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_getDsymPathsForUUIDs:andReportProgress:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_getDsymPathsForUUIDs:andReportProgress:"}
+		return false, err
+	}
+	return d._getDsymPathsForUUIDsAndReportProgress(uUIDs, progress), nil
+}
+
+// CanGetDsymPathsForUUIDsAndReportProgress reports whether the receiver responds to the private selector _getDsymPathsForUUIDs:andReportProgress:.
+func (d DvtVMUSymbolStore) CanGetDsymPathsForUUIDsAndReportProgress() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_getDsymPathsForUUIDs:andReportProgress:"))
+}
+func (d DvtVMUSymbolStore) _groupAddressTrackerByUuid() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_groupAddressTrackerByUuid"))
+}
+
+// GroupAddressTrackerByUuid is an exported wrapper for the private method _groupAddressTrackerByUuid.
+func (d DvtVMUSymbolStore) GroupAddressTrackerByUuid() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_groupAddressTrackerByUuid")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_groupAddressTrackerByUuid"}
+		return err
+	}
+	d._groupAddressTrackerByUuid()
+	return nil
+}
+
+// CanGroupAddressTrackerByUuid reports whether the receiver responds to the private selector _groupAddressTrackerByUuid.
+func (d DvtVMUSymbolStore) CanGroupAddressTrackerByUuid() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_groupAddressTrackerByUuid"))
+}
 func (d DvtVMUSymbolStore) _readContentsOfDsymFileError(file objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](d.ID, objc.Sel("_readContentsOfDsymFile:error:"), file, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_readContentsOfDsymFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -282,42 +290,6 @@ func (d DvtVMUSymbolStore) ReadContentsOfDsymFileError(file objectivec.IObject) 
 func (d DvtVMUSymbolStore) CanReadContentsOfDsymFileError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_readContentsOfDsymFile:error:"))
 }
-func (d DvtVMUSymbolStore) _getDsymPathsForUUIDsAndReportProgress(uuids objectivec.IObject, progress objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_getDsymPathsForUUIDs:andReportProgress:"), uuids, progress)
-	return rv
-}
-
-// GetDsymPathsForUUIDsAndReportProgress is an exported wrapper for the private method _getDsymPathsForUUIDsAndReportProgress.
-func (d DvtVMUSymbolStore) GetDsymPathsForUUIDsAndReportProgress(uuids objectivec.IObject, progress objectivec.IObject) (bool, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_getDsymPathsForUUIDs:andReportProgress:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_getDsymPathsForUUIDs:andReportProgress:"}
-		return false, err
-	}
-	return d._getDsymPathsForUUIDsAndReportProgress(uuids, progress), nil
-}
-
-// CanGetDsymPathsForUUIDsAndReportProgress reports whether the receiver responds to the private selector _getDsymPathsForUUIDs:andReportProgress:.
-func (d DvtVMUSymbolStore) CanGetDsymPathsForUUIDsAndReportProgress() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_getDsymPathsForUUIDs:andReportProgress:"))
-}
-func (d DvtVMUSymbolStore) _flagSymbolOwnersForResymbolication() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_flagSymbolOwnersForResymbolication"))
-}
-
-// FlagSymbolOwnersForResymbolication is an exported wrapper for the private method _flagSymbolOwnersForResymbolication.
-func (d DvtVMUSymbolStore) FlagSymbolOwnersForResymbolication() error {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_flagSymbolOwnersForResymbolication")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_flagSymbolOwnersForResymbolication"}
-		return err
-	}
-	d._flagSymbolOwnersForResymbolication()
-	return nil
-}
-
-// CanFlagSymbolOwnersForResymbolication reports whether the receiver responds to the private selector _flagSymbolOwnersForResymbolication.
-func (d DvtVMUSymbolStore) CanFlagSymbolOwnersForResymbolication() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_flagSymbolOwnersForResymbolication"))
-}
 func (d DvtVMUSymbolStore) _refillSymbolOwnersWithDataAndReportProgress(progress objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_refillSymbolOwnersWithDataAndReportProgress:"), progress)
 	return rv
@@ -336,12 +308,34 @@ func (d DvtVMUSymbolStore) RefillSymbolOwnersWithDataAndReportProgress(progress 
 func (d DvtVMUSymbolStore) CanRefillSymbolOwnersWithDataAndReportProgress() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_refillSymbolOwnersWithDataAndReportProgress:"))
 }
-func (d DvtVMUSymbolStore) InitWithSymbolicatorDebugTimer(symbolicator unsafe.Pointer, timer objectivec.IObject) DvtVMUSymbolStore {
-	rv := objc.SendIfResponds[DvtVMUSymbolStore](d.ID, objc.Sel("initWithSymbolicator:debugTimer:"), symbolicator, timer)
-	return rv
+func (d DvtVMUSymbolStore) AddAddressOrigin(address uint64, origin int32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addAddress:origin:"), address, origin)
+}
+func (d DvtVMUSymbolStore) AddBacktraceOrigin(backtrace objectivec.IObject, origin int32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addBacktrace:origin:"), backtrace, origin)
+}
+func (d DvtVMUSymbolStore) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (d DvtVMUSymbolStore) ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError(path objectivec.IObject, names objectivec.IObject, all bool, progress objectivec.IObject, info bool) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resymbolicateWithDsymPath:libraryNames:all:progress:showDebugInfo:error:"), path, names, all, progress, info, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("resymbolicateWithDsymPath:libraryNames:all:progress:showDebugInfo:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
 }
 func (d DvtVMUSymbolStore) InitWithCoder(coder foundation.INSCoder) DvtVMUSymbolStore {
 	rv := objc.SendIfResponds[DvtVMUSymbolStore](d.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+func (d DvtVMUSymbolStore) InitWithSymbolicatorDebugTimer(symbolicator CSTypeRef, timer objectivec.IObject) DvtVMUSymbolStore {
+	rv := objc.SendIfResponds[DvtVMUSymbolStore](d.ID, objc.Sel("initWithSymbolicator:debugTimer:"), symbolicator, timer)
 	return rv
 }
 
@@ -357,7 +351,7 @@ func (d DvtVMUSymbolStore) Graph() IDvtVMUProcessObjectGraph {
 func (d DvtVMUSymbolStore) SetGraph(value IDvtVMUProcessObjectGraph) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setGraph:"), value)
 }
-func (d DvtVMUSymbolStore) Symbolicator() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("symbolicator"))
-	return rv
+func (d DvtVMUSymbolStore) Symbolicator() CSTypeRef {
+	rv := objc.SendIfResponds[CSTypeRef](d.ID, objc.Sel("symbolicator"))
+	return CSTypeRef(rv)
 }

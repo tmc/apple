@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,33 +46,33 @@ func (pc PLTimeManagerClass) Alloc() PLTimeManager {
 
 // # Methods
 //
-//   - [PLTimeManager.TimeZoneHourBucketShift]
-//   - [PLTimeManager.ConvertTimeFromTimeReferenceToTimeReference]
-//   - [PLTimeManager.LogTimeEntry]
 //   - [PLTimeManager.BucketNSDateWithBucketInterval]
-//   - [PLTimeManager.GetBootSessionUUID]
-//   - [PLTimeManager.StorageQueue]
 //   - [PLTimeManager.BucketTimeStampForDateWithTimeReferenceWithBucketInterval]
-//   - [PLTimeManager.InitialMonotonicTime]
-//   - [PLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTime]
-//   - [PLTimeManager.InitializeTimeOffsets]
-//   - [PLTimeManager.CurrentTimeFromTimeReferenceToTimeReference]
-//   - [PLTimeManager.UnregisterForTimeChangedCallbackWithIdentifierForTimeReference]
-//   - [PLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTimeNow]
-//   - [PLTimeManager.TimeOffsetForTimeReference]
-//   - [PLTimeManager.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock]
 //   - [PLTimeManager.Connection]
 //   - [PLTimeManager.SetConnection]
-//   - [PLTimeManager.TimeReferences]
-//   - [PLTimeManager.SetTimeReferences]
+//   - [PLTimeManager.ConvertTimeFromTimeReferenceToTimeReference]
+//   - [PLTimeManager.CurrentTimeFromTimeReferenceToTimeReference]
+//   - [PLTimeManager.GetBootSessionUUID]
+//   - [PLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTime]
+//   - [PLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTimeNow]
+//   - [PLTimeManager.InitialMonotonicTime]
+//   - [PLTimeManager.InitializeTimeOffsets]
+//   - [PLTimeManager.LogTimeEntry]
 //   - [PLTimeManager.NotificationsToTimeReferences]
 //   - [PLTimeManager.SetNotificationsToTimeReferences]
+//   - [PLTimeManager.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock]
 //   - [PLTimeManager.StorageOperator]
 //   - [PLTimeManager.SetStorageOperator]
+//   - [PLTimeManager.StorageQueue]
+//   - [PLTimeManager.TimeOffsetForTimeReference]
+//   - [PLTimeManager.TimeReferences]
+//   - [PLTimeManager.SetTimeReferences]
+//   - [PLTimeManager.TimeZoneHourBucketShift]
+//   - [PLTimeManager.UnregisterForTimeChangedCallbackWithIdentifierForTimeReference]
+//   - [PLTimeManager.DebugDescription]
+//   - [PLTimeManager.Description]
 //   - [PLTimeManager.Hash]
 //   - [PLTimeManager.Superclass]
-//   - [PLTimeManager.Description]
-//   - [PLTimeManager.DebugDescription]
 type PLTimeManager struct {
 	objectivec.Object
 }
@@ -89,65 +89,65 @@ var _ IPLTimeManager = PLTimeManager{}
 //
 // # Methods
 //
-//   - [IPLTimeManager.TimeZoneHourBucketShift]
-//   - [IPLTimeManager.ConvertTimeFromTimeReferenceToTimeReference]
-//   - [IPLTimeManager.LogTimeEntry]
 //   - [IPLTimeManager.BucketNSDateWithBucketInterval]
-//   - [IPLTimeManager.GetBootSessionUUID]
-//   - [IPLTimeManager.StorageQueue]
 //   - [IPLTimeManager.BucketTimeStampForDateWithTimeReferenceWithBucketInterval]
-//   - [IPLTimeManager.InitialMonotonicTime]
-//   - [IPLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTime]
-//   - [IPLTimeManager.InitializeTimeOffsets]
-//   - [IPLTimeManager.CurrentTimeFromTimeReferenceToTimeReference]
-//   - [IPLTimeManager.UnregisterForTimeChangedCallbackWithIdentifierForTimeReference]
-//   - [IPLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTimeNow]
-//   - [IPLTimeManager.TimeOffsetForTimeReference]
-//   - [IPLTimeManager.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock]
 //   - [IPLTimeManager.Connection]
 //   - [IPLTimeManager.SetConnection]
-//   - [IPLTimeManager.TimeReferences]
-//   - [IPLTimeManager.SetTimeReferences]
+//   - [IPLTimeManager.ConvertTimeFromTimeReferenceToTimeReference]
+//   - [IPLTimeManager.CurrentTimeFromTimeReferenceToTimeReference]
+//   - [IPLTimeManager.GetBootSessionUUID]
+//   - [IPLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTime]
+//   - [IPLTimeManager.HourBucketBaseSnapOffsetWithMonotonicTimeNow]
+//   - [IPLTimeManager.InitialMonotonicTime]
+//   - [IPLTimeManager.InitializeTimeOffsets]
+//   - [IPLTimeManager.LogTimeEntry]
 //   - [IPLTimeManager.NotificationsToTimeReferences]
 //   - [IPLTimeManager.SetNotificationsToTimeReferences]
+//   - [IPLTimeManager.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock]
 //   - [IPLTimeManager.StorageOperator]
 //   - [IPLTimeManager.SetStorageOperator]
+//   - [IPLTimeManager.StorageQueue]
+//   - [IPLTimeManager.TimeOffsetForTimeReference]
+//   - [IPLTimeManager.TimeReferences]
+//   - [IPLTimeManager.SetTimeReferences]
+//   - [IPLTimeManager.TimeZoneHourBucketShift]
+//   - [IPLTimeManager.UnregisterForTimeChangedCallbackWithIdentifierForTimeReference]
+//   - [IPLTimeManager.DebugDescription]
+//   - [IPLTimeManager.Description]
 //   - [IPLTimeManager.Hash]
 //   - [IPLTimeManager.Superclass]
-//   - [IPLTimeManager.Description]
-//   - [IPLTimeManager.DebugDescription]
 type IPLTimeManager interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	TimeZoneHourBucketShift(shift float64) float64
-	ConvertTimeFromTimeReferenceToTimeReference(time objectivec.IObject, reference int64, reference2 int64) objectivec.IObject
-	LogTimeEntry()
-	BucketNSDateWithBucketInterval(nsdate objectivec.IObject, interval int) objectivec.IObject
-	GetBootSessionUUID()
-	StorageQueue() objectivec.IObject
-	BucketTimeStampForDateWithTimeReferenceWithBucketInterval(date objectivec.IObject, reference int64, interval int) int
-	InitialMonotonicTime() PLTimeManager
-	HourBucketBaseSnapOffsetWithMonotonicTime(time int64) float64
-	InitializeTimeOffsets() PLTimeManager
-	CurrentTimeFromTimeReferenceToTimeReference(reference int64, reference2 int64) objectivec.IObject
-	UnregisterForTimeChangedCallbackWithIdentifierForTimeReference(identifier objectivec.IObject, reference int64)
-	HourBucketBaseSnapOffsetWithMonotonicTimeNow(now int64) float64
-	TimeOffsetForTimeReference(reference int64) float64
-	RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier objectivec.IObject, reference int64, block unsafe.Pointer)
+	BucketNSDateWithBucketInterval(nSDate objectivec.IObject, interval int32) objectivec.IObject
+	BucketTimeStampForDateWithTimeReferenceWithBucketInterval(date objectivec.IObject, reference int64, interval int32) int32
 	Connection() IPLSQLiteConnection
 	SetConnection(value IPLSQLiteConnection)
-	TimeReferences() foundation.INSDictionary
-	SetTimeReferences(value foundation.INSDictionary)
+	ConvertTimeFromTimeReferenceToTimeReference(time objectivec.IObject, reference int64, reference2 int64) objectivec.IObject
+	CurrentTimeFromTimeReferenceToTimeReference(reference int64, reference2 int64) objectivec.IObject
+	GetBootSessionUUID()
+	HourBucketBaseSnapOffsetWithMonotonicTime(time int64) float64
+	HourBucketBaseSnapOffsetWithMonotonicTimeNow(now int64) float64
+	InitialMonotonicTime() objectivec.IObject
+	InitializeTimeOffsets()
+	LogTimeEntry()
 	NotificationsToTimeReferences() foundation.INSDictionary
 	SetNotificationsToTimeReferences(value foundation.INSDictionary)
+	RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier objectivec.IObject, reference int64, block VoidHandler)
 	StorageOperator() IPLStorageOperator
 	SetStorageOperator(value IPLStorageOperator)
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	StorageQueue() objectivec.IObject
+	TimeOffsetForTimeReference(reference int64) float64
+	TimeReferences() foundation.INSDictionary
+	SetTimeReferences(value foundation.INSDictionary)
+	TimeZoneHourBucketShift(shift float64) float64
+	UnregisterForTimeChangedCallbackWithIdentifierForTimeReference(identifier objectivec.IObject, reference int64)
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -169,67 +169,61 @@ func NewPLTimeManager() PLTimeManager {
 	return rv
 }
 
-func NewPLTimeManagerialMonotonicTime() PLTimeManager {
-	instance := getPLTimeManagerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initialMonotonicTime"))
-	return PLTimeManagerFromID(rv)
+func (p PLTimeManager) BucketNSDateWithBucketInterval(nSDate objectivec.IObject, interval int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("bucketNSDate:withBucketInterval:"), nSDate, interval)
+	return objectivec.Object{ID: rv}
 }
-
-func (p PLTimeManager) TimeZoneHourBucketShift(shift float64) float64 {
-	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("timeZoneHourBucketShift:"), shift)
+func (p PLTimeManager) BucketTimeStampForDateWithTimeReferenceWithBucketInterval(date objectivec.IObject, reference int64, interval int32) int32 {
+	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("bucketTimeStampForDate:withTimeReference:withBucketInterval:"), date, reference, interval)
 	return rv
 }
 func (p PLTimeManager) ConvertTimeFromTimeReferenceToTimeReference(time objectivec.IObject, reference int64, reference2 int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("convertTime:fromTimeReference:toTimeReference:"), time, reference, reference2)
 	return objectivec.Object{ID: rv}
 }
-func (p PLTimeManager) LogTimeEntry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logTimeEntry"))
-}
-func (p PLTimeManager) BucketNSDateWithBucketInterval(nsdate objectivec.IObject, interval int) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("bucketNSDate:withBucketInterval:"), nsdate, interval)
+func (p PLTimeManager) CurrentTimeFromTimeReferenceToTimeReference(reference int64, reference2 int64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currentTimeFromTimeReference:toTimeReference:"), reference, reference2)
 	return objectivec.Object{ID: rv}
 }
 func (p PLTimeManager) GetBootSessionUUID() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getBootSessionUUID"))
 }
-func (p PLTimeManager) StorageQueue() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageQueue"))
-	return objectivec.Object{ID: rv}
-}
-func (p PLTimeManager) BucketTimeStampForDateWithTimeReferenceWithBucketInterval(date objectivec.IObject, reference int64, interval int) int {
-	rv := objc.SendIfResponds[int](p.ID, objc.Sel("bucketTimeStampForDate:withTimeReference:withBucketInterval:"), date, reference, interval)
-	return rv
-}
-func (p PLTimeManager) InitialMonotonicTime() PLTimeManager {
-	rv := objc.SendIfResponds[PLTimeManager](p.ID, objc.Sel("initialMonotonicTime"))
-	return rv
-}
 func (p PLTimeManager) HourBucketBaseSnapOffsetWithMonotonicTime(time int64) float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("hourBucketBaseSnapOffsetWithMonotonicTime:"), time)
 	return rv
-}
-func (p PLTimeManager) InitializeTimeOffsets() PLTimeManager {
-	rv := objc.SendIfResponds[PLTimeManager](p.ID, objc.Sel("initializeTimeOffsets"))
-	return rv
-}
-func (p PLTimeManager) CurrentTimeFromTimeReferenceToTimeReference(reference int64, reference2 int64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currentTimeFromTimeReference:toTimeReference:"), reference, reference2)
-	return objectivec.Object{ID: rv}
-}
-func (p PLTimeManager) UnregisterForTimeChangedCallbackWithIdentifierForTimeReference(identifier objectivec.IObject, reference int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:forTimeReference:"), identifier, reference)
 }
 func (p PLTimeManager) HourBucketBaseSnapOffsetWithMonotonicTimeNow(now int64) float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("hourBucketBaseSnapOffsetWithMonotonicTimeNow:"), now)
 	return rv
 }
+func (p PLTimeManager) InitialMonotonicTime() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initialMonotonicTime"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLTimeManager) InitializeTimeOffsets() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeTimeOffsets"))
+}
+func (p PLTimeManager) LogTimeEntry() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logTimeEntry"))
+}
+func (p PLTimeManager) RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier objectivec.IObject, reference int64, block VoidHandler) {
+	_block2, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:forTimeReference:usingBlock:"), identifier, reference, _block2)
+}
+func (p PLTimeManager) StorageQueue() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageQueue"))
+	return objectivec.Object{ID: rv}
+}
 func (p PLTimeManager) TimeOffsetForTimeReference(reference int64) float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("timeOffsetForTimeReference:"), reference)
 	return rv
 }
-func (p PLTimeManager) RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier objectivec.IObject, reference int64, block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:forTimeReference:usingBlock:"), identifier, reference, block)
+func (p PLTimeManager) TimeZoneHourBucketShift(shift float64) float64 {
+	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("timeZoneHourBucketShift:"), shift)
+	return rv
+}
+func (p PLTimeManager) UnregisterForTimeChangedCallbackWithIdentifierForTimeReference(identifier objectivec.IObject, reference int64) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:forTimeReference:"), identifier, reference)
 }
 
 func (_PLTimeManagerClass PLTimeManagerClass) SharedInstance() PLTimeManager {
@@ -244,12 +238,17 @@ func (p PLTimeManager) Connection() IPLSQLiteConnection {
 func (p PLTimeManager) SetConnection(value IPLSQLiteConnection) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setConnection:"), value)
 }
-func (p PLTimeManager) TimeReferences() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timeReferences"))
-	return foundation.NSDictionaryFromID(objc.ID(rv))
+func (p PLTimeManager) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (p PLTimeManager) SetTimeReferences(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTimeReferences:"), value)
+func (p PLTimeManager) Description() string {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (p PLTimeManager) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("hash"))
+	return rv
 }
 func (p PLTimeManager) NotificationsToTimeReferences() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notificationsToTimeReferences"))
@@ -265,19 +264,29 @@ func (p PLTimeManager) StorageOperator() IPLStorageOperator {
 func (p PLTimeManager) SetStorageOperator(value IPLStorageOperator) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setStorageOperator:"), value)
 }
-func (p PLTimeManager) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("hash"))
+func (p PLTimeManager) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](p.ID, objc.Sel("superclass"))
 	return rv
 }
-func (p PLTimeManager) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](p.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
+func (p PLTimeManager) TimeReferences() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timeReferences"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (p PLTimeManager) Description() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
+func (p PLTimeManager) SetTimeReferences(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTimeReferences:"), value)
 }
-func (p PLTimeManager) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
+
+// RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlockSync is a synchronous wrapper around [PLTimeManager.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLTimeManager) RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlockSync(ctx context.Context, identifier objectivec.IObject, reference int64) error {
+	done := make(chan struct{}, 1)
+	p.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier, reference, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

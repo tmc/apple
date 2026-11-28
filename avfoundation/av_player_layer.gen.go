@@ -237,6 +237,17 @@ func (p AVPlayerLayer) SetCaptionPreviewProfileIDPositionText(profileID string, 
 	objc.Send[objc.ID](p.ID, objc.Sel("setCaptionPreviewProfileID:position:text:"), objc.String(profileID), position, objc.String(text))
 }
 
+// SetCaptionPreviewProfileIDPositionTextChecked calls SetCaptionPreviewProfileIDPositionText if the receiver responds to setCaptionPreviewProfileID:position:text:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayerLayer) SetCaptionPreviewProfileIDPositionTextChecked(profileID string, position corefoundation.CGPoint, text string) error {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("setCaptionPreviewProfileID:position:text:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "setCaptionPreviewProfileID:position:text:"}
+		return err
+	}
+	p.SetCaptionPreviewProfileIDPositionText(profileID, position, text)
+	return nil
+}
+
 // Stops showing the caption preview.
 //
 // # Discussion
@@ -247,6 +258,17 @@ func (p AVPlayerLayer) SetCaptionPreviewProfileIDPositionText(profileID string, 
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLayer/stopShowingCaptionPreview()
 func (p AVPlayerLayer) StopShowingCaptionPreview() {
 	objc.Send[objc.ID](p.ID, objc.Sel("stopShowingCaptionPreview"))
+}
+
+// StopShowingCaptionPreviewChecked calls StopShowingCaptionPreview if the receiver responds to stopShowingCaptionPreview.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlayerLayer) StopShowingCaptionPreviewChecked() error {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("stopShowingCaptionPreview")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "stopShowingCaptionPreview"}
+		return err
+	}
+	p.StopShowingCaptionPreview()
+	return nil
 }
 
 // The current size and position of the video image that displays within the

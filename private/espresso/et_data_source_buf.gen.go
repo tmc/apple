@@ -112,5 +112,5 @@ func (e ETDataSourceBuf) NumberOfDataPoints() int32 {
 	return rv
 }
 func (e ETDataSourceBuf) SetBlobsNumberOfDataPointsNonBatches(blobs unsafe.Pointer, points int32, batches unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("setBlobs:numberOfDataPoints:nonBatches:"), blobs, points, batches)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setBlobs:numberOfDataPoints:nonBatches:"), blobs, points, batches)
 }

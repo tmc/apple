@@ -45,13 +45,12 @@ func (vc VMUTaskThreadStatesClass) Alloc() VMUTaskThreadStates {
 
 // # Methods
 //
-//   - [VMUTaskThreadStates.ThreadStateForThreadNum]
 //   - [VMUTaskThreadStates.StackPointerForThreadNum]
-//   - [VMUTaskThreadStates.Dealloc]
-//   - [VMUTaskThreadStates.InitWithVMUTask]
-//   - [VMUTaskThreadStates.InitWithPidTask]
 //   - [VMUTaskThreadStates.ThreadCount]
+//   - [VMUTaskThreadStates.ThreadStateForThreadNum]
 //   - [VMUTaskThreadStates.ThreadStateSize]
+//   - [VMUTaskThreadStates.InitWithPidTask]
+//   - [VMUTaskThreadStates.InitWithVMUTask]
 type VMUTaskThreadStates struct {
 	objectivec.Object
 }
@@ -68,25 +67,23 @@ var _ IVMUTaskThreadStates = VMUTaskThreadStates{}
 //
 // # Methods
 //
-//   - [IVMUTaskThreadStates.ThreadStateForThreadNum]
 //   - [IVMUTaskThreadStates.StackPointerForThreadNum]
-//   - [IVMUTaskThreadStates.Dealloc]
-//   - [IVMUTaskThreadStates.InitWithVMUTask]
-//   - [IVMUTaskThreadStates.InitWithPidTask]
 //   - [IVMUTaskThreadStates.ThreadCount]
+//   - [IVMUTaskThreadStates.ThreadStateForThreadNum]
 //   - [IVMUTaskThreadStates.ThreadStateSize]
+//   - [IVMUTaskThreadStates.InitWithPidTask]
+//   - [IVMUTaskThreadStates.InitWithVMUTask]
 type IVMUTaskThreadStates interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ThreadStateForThreadNum(num uint32) unsafe.Pointer
 	StackPointerForThreadNum(num uint32) uint64
-	Dealloc()
-	InitWithVMUTask(vmutask objectivec.IObject) VMUTaskThreadStates
-	InitWithPidTask(pid int, task uint32) VMUTaskThreadStates
 	ThreadCount() uint32
+	ThreadStateForThreadNum(num uint32) unsafe.Pointer
 	ThreadStateSize() uint32
+	InitWithPidTask(pid int32, task uint32) VMUTaskThreadStates
+	InitWithVMUTask(vMUTask objectivec.IObject) VMUTaskThreadStates
 }
 
 // Init initializes the instance.
@@ -108,35 +105,32 @@ func NewVMUTaskThreadStates() VMUTaskThreadStates {
 	return rv
 }
 
-func NewVMUTaskThreadStatesWithPidTask(pid int, task uint32) VMUTaskThreadStates {
+func NewVMUTaskThreadStatesWithPidTask(pid int32, task uint32) VMUTaskThreadStates {
 	instance := getVMUTaskThreadStatesClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPid:task:"), pid, task)
 	return VMUTaskThreadStatesFromID(rv)
 }
 
-func NewVMUTaskThreadStatesWithVMUTask(vmutask objectivec.IObject) VMUTaskThreadStates {
+func NewVMUTaskThreadStatesWithVMUTask(vMUTask objectivec.IObject) VMUTaskThreadStates {
 	instance := getVMUTaskThreadStatesClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:"), vmutask)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:"), vMUTask)
 	return VMUTaskThreadStatesFromID(rv)
 }
 
-func (v VMUTaskThreadStates) ThreadStateForThreadNum(num uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("threadStateForThreadNum:"), num)
-	return rv
-}
 func (v VMUTaskThreadStates) StackPointerForThreadNum(num uint32) uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("stackPointerForThreadNum:"), num)
 	return rv
 }
-func (v VMUTaskThreadStates) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
-}
-func (v VMUTaskThreadStates) InitWithVMUTask(vmutask objectivec.IObject) VMUTaskThreadStates {
-	rv := objc.SendIfResponds[VMUTaskThreadStates](v.ID, objc.Sel("initWithVMUTask:"), vmutask)
+func (v VMUTaskThreadStates) ThreadStateForThreadNum(num uint32) unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("threadStateForThreadNum:"), num)
 	return rv
 }
-func (v VMUTaskThreadStates) InitWithPidTask(pid int, task uint32) VMUTaskThreadStates {
+func (v VMUTaskThreadStates) InitWithPidTask(pid int32, task uint32) VMUTaskThreadStates {
 	rv := objc.SendIfResponds[VMUTaskThreadStates](v.ID, objc.Sel("initWithPid:task:"), pid, task)
+	return rv
+}
+func (v VMUTaskThreadStates) InitWithVMUTask(vMUTask objectivec.IObject) VMUTaskThreadStates {
+	rv := objc.SendIfResponds[VMUTaskThreadStates](v.ID, objc.Sel("initWithVMUTask:"), vMUTask)
 	return rv
 }
 

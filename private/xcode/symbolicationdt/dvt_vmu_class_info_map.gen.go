@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,24 +47,24 @@ func (dc DvtVMUClassInfoMapClass) Alloc() DvtVMUClassInfoMap {
 
 // # Methods
 //
-//   - [DvtVMUClassInfoMap.EncodeWithCoder]
-//   - [DvtVMUClassInfoMap.AddClassInfosFromMap]
+//   - [DvtVMUClassInfoMap._applyTypeOverlay]
+//   - [DvtVMUClassInfoMap._retainedLinearArrayWithReturnedCount]
 //   - [DvtVMUClassInfoMap.AddClassInfoForAddress]
-//   - [DvtVMUClassInfoMap.IndexForClassInfo]
+//   - [DvtVMUClassInfoMap.AddClassInfosFromMap]
+//   - [DvtVMUClassInfoMap.AddFieldInfo]
 //   - [DvtVMUClassInfoMap.ClassInfoForAddress]
 //   - [DvtVMUClassInfoMap.ClassInfoForIndex]
-//   - [DvtVMUClassInfoMap.EnumerateInfosWithBlock]
-//   - [DvtVMUClassInfoMap._retainedLinearArrayWithReturnedCount]
-//   - [DvtVMUClassInfoMap.AddFieldInfo]
-//   - [DvtVMUClassInfoMap.IndexForFieldInfo]
-//   - [DvtVMUClassInfoMap.FieldInfoForIndex]
-//   - [DvtVMUClassInfoMap.SwiftFieldWithNameOffsetKindTyperef]
-//   - [DvtVMUClassInfoMap.MemoizeSwiftFieldWithNameOffsetKindTyperef]
-//   - [DvtVMUClassInfoMap._applyTypeOverlay]
-//   - [DvtVMUClassInfoMap.InitWithCoder]
 //   - [DvtVMUClassInfoMap.Count]
+//   - [DvtVMUClassInfoMap.EncodeWithCoder]
+//   - [DvtVMUClassInfoMap.EnumerateInfosWithBlock]
 //   - [DvtVMUClassInfoMap.FieldInfoCount]
+//   - [DvtVMUClassInfoMap.FieldInfoForIndex]
 //   - [DvtVMUClassInfoMap.HasClassInfosDerivedFromStackBacktraces]
+//   - [DvtVMUClassInfoMap.IndexForClassInfo]
+//   - [DvtVMUClassInfoMap.IndexForFieldInfo]
+//   - [DvtVMUClassInfoMap.MemoizeSwiftFieldWithNameOffsetKindTyperef]
+//   - [DvtVMUClassInfoMap.SwiftFieldWithNameOffsetKindTyperef]
+//   - [DvtVMUClassInfoMap.InitWithCoder]
 type DvtVMUClassInfoMap struct {
 	objectivec.Object
 }
@@ -83,47 +84,47 @@ var _ IDvtVMUClassInfoMap = DvtVMUClassInfoMap{}
 //
 // # Methods
 //
-//   - [IDvtVMUClassInfoMap.EncodeWithCoder]
-//   - [IDvtVMUClassInfoMap.AddClassInfosFromMap]
+//   - [IDvtVMUClassInfoMap._applyTypeOverlay]
+//   - [IDvtVMUClassInfoMap._retainedLinearArrayWithReturnedCount]
 //   - [IDvtVMUClassInfoMap.AddClassInfoForAddress]
-//   - [IDvtVMUClassInfoMap.IndexForClassInfo]
+//   - [IDvtVMUClassInfoMap.AddClassInfosFromMap]
+//   - [IDvtVMUClassInfoMap.AddFieldInfo]
 //   - [IDvtVMUClassInfoMap.ClassInfoForAddress]
 //   - [IDvtVMUClassInfoMap.ClassInfoForIndex]
-//   - [IDvtVMUClassInfoMap.EnumerateInfosWithBlock]
-//   - [IDvtVMUClassInfoMap._retainedLinearArrayWithReturnedCount]
-//   - [IDvtVMUClassInfoMap.AddFieldInfo]
-//   - [IDvtVMUClassInfoMap.IndexForFieldInfo]
-//   - [IDvtVMUClassInfoMap.FieldInfoForIndex]
-//   - [IDvtVMUClassInfoMap.SwiftFieldWithNameOffsetKindTyperef]
-//   - [IDvtVMUClassInfoMap.MemoizeSwiftFieldWithNameOffsetKindTyperef]
-//   - [IDvtVMUClassInfoMap._applyTypeOverlay]
-//   - [IDvtVMUClassInfoMap.InitWithCoder]
 //   - [IDvtVMUClassInfoMap.Count]
+//   - [IDvtVMUClassInfoMap.EncodeWithCoder]
+//   - [IDvtVMUClassInfoMap.EnumerateInfosWithBlock]
 //   - [IDvtVMUClassInfoMap.FieldInfoCount]
+//   - [IDvtVMUClassInfoMap.FieldInfoForIndex]
 //   - [IDvtVMUClassInfoMap.HasClassInfosDerivedFromStackBacktraces]
+//   - [IDvtVMUClassInfoMap.IndexForClassInfo]
+//   - [IDvtVMUClassInfoMap.IndexForFieldInfo]
+//   - [IDvtVMUClassInfoMap.MemoizeSwiftFieldWithNameOffsetKindTyperef]
+//   - [IDvtVMUClassInfoMap.SwiftFieldWithNameOffsetKindTyperef]
+//   - [IDvtVMUClassInfoMap.InitWithCoder]
 type IDvtVMUClassInfoMap interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	AddClassInfosFromMap(map_ objectivec.IObject)
+	_applyTypeOverlay(overlay objectivec.IObject)
+	_retainedLinearArrayWithReturnedCount(count *uint32) []objectivec.IObject
 	AddClassInfoForAddress(info objectivec.IObject, address uint64) uint32
-	IndexForClassInfo(info objectivec.IObject) uint32
+	AddClassInfosFromMap(map_ objectivec.IObject)
+	AddFieldInfo(info objectivec.IObject) uint32
 	ClassInfoForAddress(address uint64) objectivec.IObject
 	ClassInfoForIndex(index uint32) objectivec.IObject
-	EnumerateInfosWithBlock(block unsafe.Pointer)
-	_retainedLinearArrayWithReturnedCount(count *uint32) []objectivec.IObject
-	AddFieldInfo(info objectivec.IObject) uint32
-	IndexForFieldInfo(info objectivec.IObject) uint32
-	FieldInfoForIndex(index uint32) objectivec.IObject
-	SwiftFieldWithNameOffsetKindTyperef(name string, offset uint32, kind uint32, typeref uint64) objectivec.IObject
-	MemoizeSwiftFieldWithNameOffsetKindTyperef(field objectivec.IObject, name string, offset uint32, kind uint32, typeref uint64)
-	_applyTypeOverlay(overlay objectivec.IObject)
-	InitWithCoder(coder foundation.INSCoder) DvtVMUClassInfoMap
 	Count() uint32
+	EncodeWithCoder(coder foundation.INSCoder)
+	EnumerateInfosWithBlock(block VoidHandler)
 	FieldInfoCount() uint32
+	FieldInfoForIndex(index uint32) objectivec.IObject
 	HasClassInfosDerivedFromStackBacktraces() bool
+	IndexForClassInfo(info objectivec.IObject) uint32
+	IndexForFieldInfo(info objectivec.IObject) uint32
+	MemoizeSwiftFieldWithNameOffsetKindTyperef(field objectivec.IObject, name string, offset uint32, kind uint32, typeref uint64)
+	SwiftFieldWithNameOffsetKindTyperef(name string, offset uint32, kind uint32, typeref uint64) objectivec.IObject
+	InitWithCoder(coder foundation.INSCoder) DvtVMUClassInfoMap
 }
 
 // Init initializes the instance.
@@ -145,76 +146,12 @@ func NewDvtVMUClassInfoMap() DvtVMUClassInfoMap {
 	return rv
 }
 
-func NewDVT_VMUClassInfoMapWithCoder(coder objectivec.IObject) DvtVMUClassInfoMap {
+func NewDvtVMUClassInfoMapWithCoder(coder objectivec.IObject) DvtVMUClassInfoMap {
 	instance := getDvtVMUClassInfoMapClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUClassInfoMapFromID(rv)
 }
 
-func (d DvtVMUClassInfoMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
-}
-func (d DvtVMUClassInfoMap) AddClassInfosFromMap(map_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addClassInfosFromMap:"), map_)
-}
-func (d DvtVMUClassInfoMap) AddClassInfoForAddress(info objectivec.IObject, address uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addClassInfo:forAddress:"), info, address)
-	return rv
-}
-func (d DvtVMUClassInfoMap) IndexForClassInfo(info objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("indexForClassInfo:"), info)
-	return rv
-}
-func (d DvtVMUClassInfoMap) ClassInfoForAddress(address uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForAddress:"), address)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUClassInfoMap) ClassInfoForIndex(index uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForIndex:"), index)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUClassInfoMap) EnumerateInfosWithBlock(block unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateInfosWithBlock:"), block)
-}
-func (d DvtVMUClassInfoMap) _retainedLinearArrayWithReturnedCount(count *uint32) []objectivec.IObject {
-	rv := objc.SendIfResponds[[]objc.ID](d.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:"), unsafe.Pointer(count))
-	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
-		return objectivec.Object{ID: id}
-	})
-}
-
-// RetainedLinearArrayWithReturnedCount is an exported wrapper for the private method _retainedLinearArrayWithReturnedCount.
-func (d DvtVMUClassInfoMap) RetainedLinearArrayWithReturnedCount(count *uint32) ([]objectivec.IObject, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_retainedLinearArrayWithReturnedCount:"}
-		return nil, err
-	}
-	return d._retainedLinearArrayWithReturnedCount(count), nil
-}
-
-// CanRetainedLinearArrayWithReturnedCount reports whether the receiver responds to the private selector _retainedLinearArrayWithReturnedCount:.
-func (d DvtVMUClassInfoMap) CanRetainedLinearArrayWithReturnedCount() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:"))
-}
-func (d DvtVMUClassInfoMap) AddFieldInfo(info objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addFieldInfo:"), info)
-	return rv
-}
-func (d DvtVMUClassInfoMap) IndexForFieldInfo(info objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("indexForFieldInfo:"), info)
-	return rv
-}
-func (d DvtVMUClassInfoMap) FieldInfoForIndex(index uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fieldInfoForIndex:"), index)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUClassInfoMap) SwiftFieldWithNameOffsetKindTyperef(name string, offset uint32, kind uint32, typeref uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swiftFieldWithName:offset:kind:typeref:"), unsafe.Pointer(unsafe.StringData(name+"\x00")), offset, kind, typeref)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUClassInfoMap) MemoizeSwiftFieldWithNameOffsetKindTyperef(field objectivec.IObject, name string, offset uint32, kind uint32, typeref uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("memoizeSwiftField:withName:offset:kind:typeref:"), field, unsafe.Pointer(unsafe.StringData(name+"\x00")), offset, kind, typeref)
-}
 func (d DvtVMUClassInfoMap) _applyTypeOverlay(overlay objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_applyTypeOverlay:"), overlay)
 }
@@ -233,15 +170,76 @@ func (d DvtVMUClassInfoMap) ApplyTypeOverlay(overlay objectivec.IObject) error {
 func (d DvtVMUClassInfoMap) CanApplyTypeOverlay() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_applyTypeOverlay:"))
 }
+func (d DvtVMUClassInfoMap) _retainedLinearArrayWithReturnedCount(count *uint32) []objectivec.IObject {
+	rv := objc.SendIfResponds[[]objc.ID](d.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:"), count)
+	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
+		return objectivec.Object{ID: id}
+	})
+}
+
+// RetainedLinearArrayWithReturnedCount is an exported wrapper for the private method _retainedLinearArrayWithReturnedCount.
+func (d DvtVMUClassInfoMap) RetainedLinearArrayWithReturnedCount(count *uint32) ([]objectivec.IObject, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_retainedLinearArrayWithReturnedCount:"}
+		return nil, err
+	}
+	return d._retainedLinearArrayWithReturnedCount(count), nil
+}
+
+// CanRetainedLinearArrayWithReturnedCount reports whether the receiver responds to the private selector _retainedLinearArrayWithReturnedCount:.
+func (d DvtVMUClassInfoMap) CanRetainedLinearArrayWithReturnedCount() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:"))
+}
+func (d DvtVMUClassInfoMap) AddClassInfoForAddress(info objectivec.IObject, address uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addClassInfo:forAddress:"), info, address)
+	return rv
+}
+func (d DvtVMUClassInfoMap) AddClassInfosFromMap(map_ objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addClassInfosFromMap:"), map_)
+}
+func (d DvtVMUClassInfoMap) AddFieldInfo(info objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addFieldInfo:"), info)
+	return rv
+}
+func (d DvtVMUClassInfoMap) ClassInfoForAddress(address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForAddress:"), address)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUClassInfoMap) ClassInfoForIndex(index uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForIndex:"), index)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUClassInfoMap) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (d DvtVMUClassInfoMap) EnumerateInfosWithBlock(block VoidHandler) {
+	_block0, _ := NewVoidBlock(block)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateInfosWithBlock:"), _block0)
+}
+func (d DvtVMUClassInfoMap) FieldInfoForIndex(index uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fieldInfoForIndex:"), index)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUClassInfoMap) IndexForClassInfo(info objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("indexForClassInfo:"), info)
+	return rv
+}
+func (d DvtVMUClassInfoMap) IndexForFieldInfo(info objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("indexForFieldInfo:"), info)
+	return rv
+}
+func (d DvtVMUClassInfoMap) MemoizeSwiftFieldWithNameOffsetKindTyperef(field objectivec.IObject, name string, offset uint32, kind uint32, typeref uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("memoizeSwiftField:withName:offset:kind:typeref:"), field, unsafe.Pointer(unsafe.StringData(name+"\x00")), offset, kind, typeref)
+}
+func (d DvtVMUClassInfoMap) SwiftFieldWithNameOffsetKindTyperef(name string, offset uint32, kind uint32, typeref uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swiftFieldWithName:offset:kind:typeref:"), unsafe.Pointer(unsafe.StringData(name+"\x00")), offset, kind, typeref)
+	return objectivec.Object{ID: rv}
+}
 func (d DvtVMUClassInfoMap) InitWithCoder(coder foundation.INSCoder) DvtVMUClassInfoMap {
 	rv := objc.SendIfResponds[DvtVMUClassInfoMap](d.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
 
-func (_DvtVMUClassInfoMapClass DvtVMUClassInfoMapClass) SupportsSecureCoding() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_DvtVMUClassInfoMapClass.class), objc.Sel("supportsSecureCoding"))
-	return rv
-}
 func (_DvtVMUClassInfoMapClass DvtVMUClassInfoMapClass) _destroyRetainedLinearArrayWithCount(array []objectivec.IObject, count uint32) {
 	objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUClassInfoMapClass.class), objc.Sel("_destroyRetainedLinearArray:withCount:"), objectivec.IObjectSliceToNSArray(array), count)
 }
@@ -260,6 +258,10 @@ func (_DvtVMUClassInfoMapClass DvtVMUClassInfoMapClass) DestroyRetainedLinearArr
 func (_DvtVMUClassInfoMapClass DvtVMUClassInfoMapClass) CanDestroyRetainedLinearArrayWithCount() bool {
 	return objc.RespondsToSelector(objc.ID(_DvtVMUClassInfoMapClass.class), objc.Sel("_destroyRetainedLinearArray:withCount:"))
 }
+func (_DvtVMUClassInfoMapClass DvtVMUClassInfoMapClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DvtVMUClassInfoMapClass.class), objc.Sel("supportsSecureCoding"))
+	return rv
+}
 
 func (d DvtVMUClassInfoMap) Count() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("count"))
@@ -272,4 +274,19 @@ func (d DvtVMUClassInfoMap) FieldInfoCount() uint32 {
 func (d DvtVMUClassInfoMap) HasClassInfosDerivedFromStackBacktraces() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasClassInfosDerivedFromStackBacktraces"))
 	return rv
+}
+
+// EnumerateInfosWithBlockSync is a synchronous wrapper around [DvtVMUClassInfoMap.EnumerateInfosWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUClassInfoMap) EnumerateInfosWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateInfosWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

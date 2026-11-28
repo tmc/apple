@@ -115,7 +115,7 @@ func NewANEProcedureDataWithProcedureWeightArray(procedure objectivec.IObject, a
 }
 
 func (a ANEProcedureData) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a ANEProcedureData) InitWithCoder(coder foundation.INSCoder) ANEProcedureData {
 	rv := objc.SendIfResponds[ANEProcedureData](a.ID, objc.Sel("initWithCoder:"), coder)

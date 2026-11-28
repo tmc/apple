@@ -184,6 +184,46 @@ type AVPixelAspectRatio struct {
 
 }
 
+// AVPlannedVideoSegmentBoundaryGuidelines - AVPlannedVideoSegmentBoundaryGuidelines provides guidance on determining planned segment boundaries for a video track in an incremental writing session executed by the AVAssetWritingPlanner.
+//
+// [Full Topic]
+// [Full Topic]: https://developer.apple.com/documentation/AVFoundation/AVAssetWritingPlanner/SegmentBoundaryGuidelines
+type AVPlannedVideoSegmentBoundaryGuidelines struct {
+	// storage holds the record exactly as the C compiler lays it out. Its
+	// members are reached through the accessors below, which slice it at
+	// their measured offsets.
+	//
+	// The members cannot be ordinary Go fields: Go would place at least one
+	// of them somewhere other than where C measured it, and every member
+	// after that one would move with it.
+
+	// A storage array alone has alignment 1. This zero-length array carries
+	// the alignment C measured without contributing any size, so an
+	// embedding record places this one where C does.
+	_       [0]uint64
+	storage [32]byte
+}
+
+// MinimumFrameCount returns the MinimumFrameCount field from the record's packed storage.
+func (s *AVPlannedVideoSegmentBoundaryGuidelines) MinimumFrameCount() int {
+	return int(binary.NativeEndian.Uint64(s.storage[0:8]))
+}
+
+// SetMinimumFrameCount updates the MinimumFrameCount field in the record's packed storage.
+func (s *AVPlannedVideoSegmentBoundaryGuidelines) SetMinimumFrameCount(v int) {
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
+}
+
+// MinimumDuration returns the MinimumDuration field from the record's packed storage.
+func (s *AVPlannedVideoSegmentBoundaryGuidelines) MinimumDuration() coremedia.CMTime {
+	return *(*coremedia.CMTime)(unsafe.Pointer(&s.storage[8]))
+}
+
+// SetMinimumDuration updates the MinimumDuration field in the record's packed storage.
+func (s *AVPlannedVideoSegmentBoundaryGuidelines) SetMinimumDuration(v coremedia.CMTime) {
+	*(*coremedia.CMTime)(unsafe.Pointer(&s.storage[8])) = v
+}
+
 // AVSampleCursorAudioDependencyInfo - A structure that describes the independent decodability of audio samples.
 //
 // [Full Topic]

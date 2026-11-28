@@ -130,76 +130,75 @@ type GTMioShaderExecutionHistoryParserDelegateConfig struct {
 
 // NewGTMioShaderExecutionHistoryParserDelegate creates an Objective-C object implementing the [GTMioShaderExecutionHistoryParserDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [GTMioShaderExecutionHistoryParserDelegateObject] satisfies the [GTMioShaderExecutionHistoryParserDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
 func NewGTMioShaderExecutionHistoryParserDelegate(config GTMioShaderExecutionHistoryParserDelegateConfig) GTMioShaderExecutionHistoryParserDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoGTMioShaderExecutionHistoryParserDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.CliqueExecutionHistoryStyle != nil {
-		fn := config.CliqueExecutionHistoryStyle
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("cliqueExecutionHistoryStyle"),
-			Fn: func(self objc.ID, _cmd objc.SEL) uint32 {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("GTMioShaderExecutionHistoryParserDelegate", "cliqueExecutionHistoryStyle")
-					}
-				}()
-				_delegateResult := fn()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.TimestampNextInstructionCount != nil {
-		fn := config.TimestampNextInstructionCount
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("timestamp:next:instructionCount:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, timestamp uint64, next uint64, count uint32) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("GTMioShaderExecutionHistoryParserDelegate", "timestamp:next:instructionCount:")
-					}
-				}()
-				fn(timestamp, next, count)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("GTMioShaderExecutionHistoryParserDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassGTMioShaderExecutionHistoryParserDelegate.New(&config, []bool{
+		config.CliqueExecutionHistoryStyle != nil,
+		config.TimestampNextInstructionCount != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewGTMioShaderExecutionHistoryParserDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewGTMioShaderExecutionHistoryParserDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return GTMioShaderExecutionHistoryParserDelegateObjectFromID(instance)
 }
+
+// delegateClassGTMioShaderExecutionHistoryParserDelegate holds the Objective-C classes behind
+// [NewGTMioShaderExecutionHistoryParserDelegate]. Its methods are shared by every object and find the
+// object's [GTMioShaderExecutionHistoryParserDelegateConfig] with [objc.DelegateConfig].
+var delegateClassGTMioShaderExecutionHistoryParserDelegate = objc.NewDelegateClass("GTMioShaderExecutionHistoryParserDelegate",
+	objc.DelegateMethod{
+		Selector: "cliqueExecutionHistoryStyle",
+		Fn: func(self objc.ID, _cmd objc.SEL) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*GTMioShaderExecutionHistoryParserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.CliqueExecutionHistoryStyle == nil {
+				return
+			}
+			fn := _delegateConfig.CliqueExecutionHistoryStyle
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("GTMioShaderExecutionHistoryParserDelegate", "cliqueExecutionHistoryStyle")
+				}
+			}()
+			_delegateResult = fn()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "timestamp:next:instructionCount:",
+		Fn: func(self objc.ID, _cmd objc.SEL, timestamp uint64, next uint64, count uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*GTMioShaderExecutionHistoryParserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TimestampNextInstructionCount == nil {
+				return
+			}
+			fn := _delegateConfig.TimestampNextInstructionCount
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("GTMioShaderExecutionHistoryParserDelegate", "timestamp:next:instructionCount:")
+				}
+			}()
+			fn(timestamp, next, count)
+			_delegateDone = true
+		},
+	},
+)

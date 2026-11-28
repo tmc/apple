@@ -4,7 +4,6 @@ package espresso
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -102,12 +101,6 @@ func NewEspressoContext() EspressoContext {
 	return rv
 }
 
-func NewEspressoContextWithContext(context unsafe.Pointer) EspressoContext {
-	instance := getEspressoContextClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContext:"), context)
-	return EspressoContextFromID(rv)
-}
-
 func NewEspressoContextWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext {
 	instance := getEspressoContextClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:andWisdomParams:"), device, params)
@@ -127,7 +120,7 @@ func NewEspressoContextWithPlatform(platform int32) EspressoContext {
 }
 
 func (e EspressoContext) Set_priorityLow_priority_max_ms_per_command_bufferGpu_priority(set_priority bool, low_priority_max_ms_per_command_buffer float32, gpu_priority uint32) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("set_priority:low_priority_max_ms_per_command_buffer:gpu_priority:"), set_priority, low_priority_max_ms_per_command_buffer, gpu_priority)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("set_priority:low_priority_max_ms_per_command_buffer:gpu_priority:"), set_priority, low_priority_max_ms_per_command_buffer, gpu_priority)
 }
 func (e EspressoContext) InitWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext {
 	rv := objc.SendIfResponds[EspressoContext](e.ID, objc.Sel("initWithDevice:andWisdomParams:"), device, params)

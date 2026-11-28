@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,8 +45,10 @@ func (cc CaptureICBSnapshotMapClass) Alloc() CaptureICBSnapshotMap {
 
 // # Methods
 //
-//   - [CaptureICBSnapshotMap.Remove]
 //   - [CaptureICBSnapshotMap.ClearOnBarrier]
+//   - [CaptureICBSnapshotMap.Create]
+//   - [CaptureICBSnapshotMap.Find]
+//   - [CaptureICBSnapshotMap.Remove]
 type CaptureICBSnapshotMap struct {
 	objectivec.Object
 }
@@ -62,15 +65,19 @@ var _ ICaptureICBSnapshotMap = CaptureICBSnapshotMap{}
 //
 // # Methods
 //
-//   - [ICaptureICBSnapshotMap.Remove]
 //   - [ICaptureICBSnapshotMap.ClearOnBarrier]
+//   - [ICaptureICBSnapshotMap.Create]
+//   - [ICaptureICBSnapshotMap.Find]
+//   - [ICaptureICBSnapshotMap.Remove]
 type ICaptureICBSnapshotMap interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Remove(snapshot objectivec.IObject)
 	ClearOnBarrier(barrier uint64)
+	Create(create objectivec.IObject) *CaptureFuncSnapshot
+	Find(find objectivec.IObject) *CaptureFuncSnapshot
+	Remove(remove objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -92,9 +99,17 @@ func NewCaptureICBSnapshotMap() CaptureICBSnapshotMap {
 	return rv
 }
 
-func (c CaptureICBSnapshotMap) Remove(snapshot objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("remove:"), snapshot)
-}
 func (c CaptureICBSnapshotMap) ClearOnBarrier(barrier uint64) {
 	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clearOnBarrier:"), barrier)
+}
+func (c CaptureICBSnapshotMap) Create(create objectivec.IObject) *CaptureFuncSnapshot {
+	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("create:"), create)
+	return (*CaptureFuncSnapshot)(rv)
+}
+func (c CaptureICBSnapshotMap) Find(find objectivec.IObject) *CaptureFuncSnapshot {
+	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("find:"), find)
+	return (*CaptureFuncSnapshot)(rv)
+}
+func (c CaptureICBSnapshotMap) Remove(remove objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("remove:"), remove)
 }

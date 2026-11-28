@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayDecodeGenericAccelerationStructureClass) Alloc() GTReplayDecode
 
 // # Methods
 //
-//   - [GTReplayDecodeGenericAccelerationStructure.DispatchUID]
-//   - [GTReplayDecodeGenericAccelerationStructure.SetDispatchUID]
 //   - [GTReplayDecodeGenericAccelerationStructure.StreamRef]
 //   - [GTReplayDecodeGenericAccelerationStructure.SetStreamRef]
 type GTReplayDecodeGenericAccelerationStructure struct {
@@ -65,8 +62,6 @@ var _ IGTReplayDecodeGenericAccelerationStructure = GTReplayDecodeGenericAcceler
 //
 // # Methods
 //
-//   - [IGTReplayDecodeGenericAccelerationStructure.DispatchUID]
-//   - [IGTReplayDecodeGenericAccelerationStructure.SetDispatchUID]
 //   - [IGTReplayDecodeGenericAccelerationStructure.StreamRef]
 //   - [IGTReplayDecodeGenericAccelerationStructure.SetStreamRef]
 type IGTReplayDecodeGenericAccelerationStructure interface {
@@ -74,8 +69,6 @@ type IGTReplayDecodeGenericAccelerationStructure interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
 }
@@ -111,13 +104,6 @@ func NewGTReplayDecodeGenericAccelerationStructureWithCoder(coder objectivec.IOb
 	return GTReplayDecodeGenericAccelerationStructureFromID(rv)
 }
 
-func (g GTReplayDecodeGenericAccelerationStructure) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayDecodeGenericAccelerationStructure) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayDecodeGenericAccelerationStructure) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
 	return rv

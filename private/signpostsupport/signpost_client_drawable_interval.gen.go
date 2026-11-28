@@ -45,13 +45,13 @@ func (sc SignpostClientDrawableIntervalClass) Alloc() SignpostClientDrawableInte
 
 // # Methods
 //
-//   - [SignpostClientDrawableInterval.InitWithClientDrawableInterval]
+//   - [SignpostClientDrawableInterval.ExecutablePath]
+//   - [SignpostClientDrawableInterval.Pid]
+//   - [SignpostClientDrawableInterval.ProcessName]
 //   - [SignpostClientDrawableInterval.QueueID]
 //   - [SignpostClientDrawableInterval.SurfaceID]
 //   - [SignpostClientDrawableInterval.ThreadID]
-//   - [SignpostClientDrawableInterval.Pid]
-//   - [SignpostClientDrawableInterval.ProcessName]
-//   - [SignpostClientDrawableInterval.ExecutablePath]
+//   - [SignpostClientDrawableInterval.InitWithClientDrawableInterval]
 type SignpostClientDrawableInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -68,25 +68,25 @@ var _ ISignpostClientDrawableInterval = SignpostClientDrawableInterval{}
 //
 // # Methods
 //
-//   - [ISignpostClientDrawableInterval.InitWithClientDrawableInterval]
+//   - [ISignpostClientDrawableInterval.ExecutablePath]
+//   - [ISignpostClientDrawableInterval.Pid]
+//   - [ISignpostClientDrawableInterval.ProcessName]
 //   - [ISignpostClientDrawableInterval.QueueID]
 //   - [ISignpostClientDrawableInterval.SurfaceID]
 //   - [ISignpostClientDrawableInterval.ThreadID]
-//   - [ISignpostClientDrawableInterval.Pid]
-//   - [ISignpostClientDrawableInterval.ProcessName]
-//   - [ISignpostClientDrawableInterval.ExecutablePath]
+//   - [ISignpostClientDrawableInterval.InitWithClientDrawableInterval]
 type ISignpostClientDrawableInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	InitWithClientDrawableInterval(interval objectivec.IObject) SignpostClientDrawableInterval
+	ExecutablePath() string
+	Pid() int32
+	ProcessName() string
 	QueueID() uint32
 	SurfaceID() uint32
 	ThreadID() uint64
-	Pid() int
-	ProcessName() string
-	ExecutablePath() string
+	InitWithClientDrawableInterval(interval objectivec.IObject) SignpostClientDrawableInterval
 }
 
 // Init initializes the instance.
@@ -131,6 +131,18 @@ func (s SignpostClientDrawableInterval) InitWithClientDrawableInterval(interval 
 	return rv
 }
 
+func (s SignpostClientDrawableInterval) ExecutablePath() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePath"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SignpostClientDrawableInterval) Pid() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("pid"))
+	return rv
+}
+func (s SignpostClientDrawableInterval) ProcessName() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
+	return foundation.NSStringFromID(rv).String()
+}
 func (s SignpostClientDrawableInterval) QueueID() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("queueID"))
 	return rv
@@ -142,16 +154,4 @@ func (s SignpostClientDrawableInterval) SurfaceID() uint32 {
 func (s SignpostClientDrawableInterval) ThreadID() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("threadID"))
 	return rv
-}
-func (s SignpostClientDrawableInterval) Pid() int {
-	rv := objc.SendIfResponds[int](s.ID, objc.Sel("pid"))
-	return rv
-}
-func (s SignpostClientDrawableInterval) ProcessName() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processName"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (s SignpostClientDrawableInterval) ExecutablePath() string {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("executablePath"))
-	return foundation.NSStringFromID(rv).String()
 }

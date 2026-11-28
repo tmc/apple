@@ -44,9 +44,9 @@ func (dc DvtVMUFieldValueClass) Alloc() DvtVMUFieldValue {
 
 // # Methods
 //
-//   - [DvtVMUFieldValue.InitWithFieldValue]
 //   - [DvtVMUFieldValue.Field]
 //   - [DvtVMUFieldValue.Value]
+//   - [DvtVMUFieldValue.InitWithFieldValue]
 type DvtVMUFieldValue struct {
 	objectivec.Object
 }
@@ -66,17 +66,17 @@ var _ IDvtVMUFieldValue = DvtVMUFieldValue{}
 //
 // # Methods
 //
-//   - [IDvtVMUFieldValue.InitWithFieldValue]
 //   - [IDvtVMUFieldValue.Field]
 //   - [IDvtVMUFieldValue.Value]
+//   - [IDvtVMUFieldValue.InitWithFieldValue]
 type IDvtVMUFieldValue interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithFieldValue(field objectivec.IObject, value uint64) DvtVMUFieldValue
 	Field() IDvtVMUFieldInfo
 	Value() uint64
+	InitWithFieldValue(field objectivec.IObject, value uint64) DvtVMUFieldValue
 }
 
 // Init initializes the instance.
@@ -98,7 +98,7 @@ func NewDvtVMUFieldValue() DvtVMUFieldValue {
 	return rv
 }
 
-func NewDVT_VMUFieldValueWithFieldValue(field objectivec.IObject, value uint64) DvtVMUFieldValue {
+func NewDvtVMUFieldValueWithFieldValue(field objectivec.IObject, value uint64) DvtVMUFieldValue {
 	instance := getDvtVMUFieldValueClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithField:value:"), field, value)
 	return DvtVMUFieldValueFromID(rv)

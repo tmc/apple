@@ -44,10 +44,10 @@ func (gc GTCaptureUpdateHighlightClass) Alloc() GTCaptureUpdateHighlight {
 
 // # Methods
 //
-//   - [GTCaptureUpdateHighlight.StreamRef]
-//   - [GTCaptureUpdateHighlight.SetStreamRef]
 //   - [GTCaptureUpdateHighlight.Enable]
 //   - [GTCaptureUpdateHighlight.SetEnable]
+//   - [GTCaptureUpdateHighlight.StreamRef]
+//   - [GTCaptureUpdateHighlight.SetStreamRef]
 type GTCaptureUpdateHighlight struct {
 	GTCaptureRequest
 }
@@ -64,19 +64,19 @@ var _ IGTCaptureUpdateHighlight = GTCaptureUpdateHighlight{}
 //
 // # Methods
 //
-//   - [IGTCaptureUpdateHighlight.StreamRef]
-//   - [IGTCaptureUpdateHighlight.SetStreamRef]
 //   - [IGTCaptureUpdateHighlight.Enable]
 //   - [IGTCaptureUpdateHighlight.SetEnable]
+//   - [IGTCaptureUpdateHighlight.StreamRef]
+//   - [IGTCaptureUpdateHighlight.SetStreamRef]
 type IGTCaptureUpdateHighlight interface {
 	IGTCaptureRequest
 
 	// Topic: Methods
 
-	StreamRef() uint64
-	SetStreamRef(value uint64)
 	Enable() bool
 	SetEnable(value bool)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
 }
 
 // Init initializes the instance.
@@ -110,17 +110,17 @@ func NewGTCaptureUpdateHighlightWithRequestID(id uint64) GTCaptureUpdateHighligh
 	return GTCaptureUpdateHighlightFromID(rv)
 }
 
-func (g GTCaptureUpdateHighlight) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
-	return rv
-}
-func (g GTCaptureUpdateHighlight) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
-}
 func (g GTCaptureUpdateHighlight) Enable() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("enable"))
 	return rv
 }
 func (g GTCaptureUpdateHighlight) SetEnable(value bool) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEnable:"), value)
+}
+func (g GTCaptureUpdateHighlight) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (g GTCaptureUpdateHighlight) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }

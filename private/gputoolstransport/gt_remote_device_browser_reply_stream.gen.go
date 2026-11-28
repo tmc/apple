@@ -55,8 +55,8 @@ func GTRemoteDeviceBrowserReplyStreamFromID(id objc.ID) GTRemoteDeviceBrowserRep
 	return GTRemoteDeviceBrowserReplyStream{objectivec.Object{ID: id}}
 }
 
-// NOTE: GTRemoteDeviceBrowserReplyStream struct embeds objectivec.Object (parent type unavailable) but
-// IGTRemoteDeviceBrowserReplyStream embeds the parent interface; skip compile-time assertion.
+// Ensure GTRemoteDeviceBrowserReplyStream implements IGTRemoteDeviceBrowserReplyStream.
+var _ IGTRemoteDeviceBrowserReplyStream = GTRemoteDeviceBrowserReplyStream{}
 
 // An interface definition for the [GTRemoteDeviceBrowserReplyStream] class.
 //
@@ -65,7 +65,7 @@ func GTRemoteDeviceBrowserReplyStreamFromID(id objc.ID) GTRemoteDeviceBrowserRep
 //   - [IGTRemoteDeviceBrowserReplyStream.NotifyDeviceListChanged_ReplyConnection]
 //   - [IGTRemoteDeviceBrowserReplyStream.InitWithObserver]
 type IGTRemoteDeviceBrowserReplyStream interface {
-	IGTXPCDispatcher
+	objectivec.IObject
 
 	// Topic: Methods
 

@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,14 +46,11 @@ func (gc GTReplayShaderDebugRequestClass) Alloc() GTReplayShaderDebugRequest {
 
 // # Methods
 //
-//   - [GTReplayShaderDebugRequest.CompletionHandler]
-//   - [GTReplayShaderDebugRequest.SetCompletionHandler]
-//   - [GTReplayShaderDebugRequest.DispatchUID]
-//   - [GTReplayShaderDebugRequest.SetDispatchUID]
-//   - [GTReplayShaderDebugRequest.ProgramDataVersion]
-//   - [GTReplayShaderDebugRequest.SetProgramDataVersion]
 //   - [GTReplayShaderDebugRequest.ProgramData]
 //   - [GTReplayShaderDebugRequest.SetProgramData]
+//   - [GTReplayShaderDebugRequest.ProgramDataVersion]
+//   - [GTReplayShaderDebugRequest.SetProgramDataVersion]
+//   - [GTReplayShaderDebugRequest.SetCompletionHandler]
 type GTReplayShaderDebugRequest struct {
 	GTReplayRequest
 }
@@ -70,27 +67,21 @@ var _ IGTReplayShaderDebugRequest = GTReplayShaderDebugRequest{}
 //
 // # Methods
 //
-//   - [IGTReplayShaderDebugRequest.CompletionHandler]
-//   - [IGTReplayShaderDebugRequest.SetCompletionHandler]
-//   - [IGTReplayShaderDebugRequest.DispatchUID]
-//   - [IGTReplayShaderDebugRequest.SetDispatchUID]
-//   - [IGTReplayShaderDebugRequest.ProgramDataVersion]
-//   - [IGTReplayShaderDebugRequest.SetProgramDataVersion]
 //   - [IGTReplayShaderDebugRequest.ProgramData]
 //   - [IGTReplayShaderDebugRequest.SetProgramData]
+//   - [IGTReplayShaderDebugRequest.ProgramDataVersion]
+//   - [IGTReplayShaderDebugRequest.SetProgramDataVersion]
+//   - [IGTReplayShaderDebugRequest.SetCompletionHandler]
 type IGTReplayShaderDebugRequest interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	CompletionHandler() unsafe.Pointer
-	SetCompletionHandler(value unsafe.Pointer)
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
-	ProgramDataVersion() int
-	SetProgramDataVersion(value int)
 	ProgramData() foundation.NSData
 	SetProgramData(value foundation.NSData)
+	ProgramDataVersion() int32
+	SetProgramDataVersion(value int32)
+	SetCompletionHandler(handler ErrorHandler)
 }
 
 // Init initializes the instance.
@@ -124,31 +115,37 @@ func NewGTReplayShaderDebugRequestWithCoder(coder objectivec.IObject) GTReplaySh
 	return GTReplayShaderDebugRequestFromID(rv)
 }
 
-func (g GTReplayShaderDebugRequest) CompletionHandler() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("completionHandler"))
-	return rv
+func (g GTReplayShaderDebugRequest) SetCompletionHandler(handler ErrorHandler) {
+	_block0, _ := NewErrorBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
-func (g GTReplayShaderDebugRequest) SetCompletionHandler(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), value)
-}
-func (g GTReplayShaderDebugRequest) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayShaderDebugRequest) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
-func (g GTReplayShaderDebugRequest) ProgramDataVersion() int {
-	rv := objc.SendIfResponds[int](g.ID, objc.Sel("programDataVersion"))
-	return rv
-}
-func (g GTReplayShaderDebugRequest) SetProgramDataVersion(value int) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProgramDataVersion:"), value)
-}
+
 func (g GTReplayShaderDebugRequest) ProgramData() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("programData"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (g GTReplayShaderDebugRequest) SetProgramData(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProgramData:"), value)
+}
+func (g GTReplayShaderDebugRequest) ProgramDataVersion() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("programDataVersion"))
+	return rv
+}
+func (g GTReplayShaderDebugRequest) SetProgramDataVersion(value int32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setProgramDataVersion:"), value)
+}
+
+// Set is a synchronous wrapper around [GTReplayShaderDebugRequest.SetCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTReplayShaderDebugRequest) Set(ctx context.Context) error {
+	done := make(chan error, 1)
+	g.SetCompletionHandler(func(err error) {
+		done <- err
+	})
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

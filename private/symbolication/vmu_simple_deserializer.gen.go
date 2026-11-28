@@ -120,7 +120,7 @@ func NewVMUSimpleDeserializerWithData(data objectivec.IObject) VMUSimpleDeserial
 
 func (v VMUSimpleDeserializer) _deserializeValuesError(values uint32) (unsafe.Pointer, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[unsafe.Pointer](v.ID, objc.Sel("_deserializeValues:error:"), values, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("_deserializeValues:error:"), values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -144,7 +144,7 @@ func (v VMUSimpleDeserializer) CanDeserializeValuesError() bool {
 }
 func (v VMUSimpleDeserializer) CopyDeserializedNullTerminatedBytesWithError() (string, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("copyDeserializedNullTerminatedBytesWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("copyDeserializedNullTerminatedBytesWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return "", foundation.NSErrorFrom(errorPtr)
@@ -154,7 +154,7 @@ func (v VMUSimpleDeserializer) CopyDeserializedNullTerminatedBytesWithError() (s
 }
 func (v VMUSimpleDeserializer) CopyDeserializedStringWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("copyDeserializedStringWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("copyDeserializedStringWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -164,7 +164,7 @@ func (v VMUSimpleDeserializer) CopyDeserializedStringWithError() (objectivec.IOb
 }
 func (v VMUSimpleDeserializer) CopyDeserializedStringWithIDError(id uint32) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](v.ID, objc.Sel("copyDeserializedStringWithID:error:"), id, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("copyDeserializedStringWithID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -174,7 +174,7 @@ func (v VMUSimpleDeserializer) CopyDeserializedStringWithIDError(id uint32) (obj
 }
 func (v VMUSimpleDeserializer) Deserialize32WithError() (uint32, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint32](v.ID, objc.Sel("deserialize32WithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("deserialize32WithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -184,7 +184,7 @@ func (v VMUSimpleDeserializer) Deserialize32WithError() (uint32, error) {
 }
 func (v VMUSimpleDeserializer) Deserialize64WithError() (uint64, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[uint64](v.ID, objc.Sel("deserialize64WithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("deserialize64WithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)

@@ -5,6 +5,8 @@ package iousbhost
 import (
 	"encoding/binary"
 	"unsafe"
+
+	"github.com/tmc/apple/kernel"
 )
 
 // C struct types
@@ -85,33 +87,33 @@ func (s *IOUSBHostIOSourceDescriptors) SetBcdUSB(v uint16) {
 }
 
 // Descriptor returns the Descriptor field from the record's packed storage.
-func (s *IOUSBHostIOSourceDescriptors) Descriptor() [7]byte {
-	return *(*[7]byte)(unsafe.Pointer(&s.storage[2]))
+func (s *IOUSBHostIOSourceDescriptors) Descriptor() kernel.IOUSBEndpointDescriptor {
+	return *(*kernel.IOUSBEndpointDescriptor)(unsafe.Pointer(&s.storage[2]))
 }
 
 // SetDescriptor updates the Descriptor field in the record's packed storage.
-func (s *IOUSBHostIOSourceDescriptors) SetDescriptor(v [7]byte) {
-	*(*[7]byte)(unsafe.Pointer(&s.storage[2])) = v
+func (s *IOUSBHostIOSourceDescriptors) SetDescriptor(v kernel.IOUSBEndpointDescriptor) {
+	*(*kernel.IOUSBEndpointDescriptor)(unsafe.Pointer(&s.storage[2])) = v
 }
 
 // SsCompanionDescriptor returns the SsCompanionDescriptor field from the record's packed storage.
-func (s *IOUSBHostIOSourceDescriptors) SsCompanionDescriptor() [6]byte {
-	return *(*[6]byte)(unsafe.Pointer(&s.storage[9]))
+func (s *IOUSBHostIOSourceDescriptors) SsCompanionDescriptor() kernel.IOUSBSuperSpeedEndpointCompanionDescriptor {
+	return *(*kernel.IOUSBSuperSpeedEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[9]))
 }
 
 // SetSsCompanionDescriptor updates the SsCompanionDescriptor field in the record's packed storage.
-func (s *IOUSBHostIOSourceDescriptors) SetSsCompanionDescriptor(v [6]byte) {
-	*(*[6]byte)(unsafe.Pointer(&s.storage[9])) = v
+func (s *IOUSBHostIOSourceDescriptors) SetSsCompanionDescriptor(v kernel.IOUSBSuperSpeedEndpointCompanionDescriptor) {
+	*(*kernel.IOUSBSuperSpeedEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[9])) = v
 }
 
 // SspCompanionDescriptor returns the SspCompanionDescriptor field from the record's packed storage.
-func (s *IOUSBHostIOSourceDescriptors) SspCompanionDescriptor() [8]byte {
-	return *(*[8]byte)(unsafe.Pointer(&s.storage[15]))
+func (s *IOUSBHostIOSourceDescriptors) SspCompanionDescriptor() kernel.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor {
+	return *(*kernel.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[15]))
 }
 
 // SetSspCompanionDescriptor updates the SspCompanionDescriptor field in the record's packed storage.
-func (s *IOUSBHostIOSourceDescriptors) SetSspCompanionDescriptor(v [8]byte) {
-	*(*[8]byte)(unsafe.Pointer(&s.storage[15])) = v
+func (s *IOUSBHostIOSourceDescriptors) SetSspCompanionDescriptor(v kernel.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor) {
+	*(*kernel.IOUSBSuperSpeedPlusIsochronousEndpointCompanionDescriptor)(unsafe.Pointer(&s.storage[15])) = v
 }
 
 // IOUSBHostIsochronousFrame - A structure that represents a single frame in an isochronous transfer.

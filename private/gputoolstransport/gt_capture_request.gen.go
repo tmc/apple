@@ -46,9 +46,9 @@ func (gc GTCaptureRequestClass) Alloc() GTCaptureRequest {
 // # Methods
 //
 //   - [GTCaptureRequest.EncodeWithCoder]
-//   - [GTCaptureRequest.InitWithRequestID]
-//   - [GTCaptureRequest.InitWithCoder]
 //   - [GTCaptureRequest.RequestID]
+//   - [GTCaptureRequest.InitWithCoder]
+//   - [GTCaptureRequest.InitWithRequestID]
 type GTCaptureRequest struct {
 	objectivec.Object
 }
@@ -66,18 +66,18 @@ var _ IGTCaptureRequest = GTCaptureRequest{}
 // # Methods
 //
 //   - [IGTCaptureRequest.EncodeWithCoder]
-//   - [IGTCaptureRequest.InitWithRequestID]
-//   - [IGTCaptureRequest.InitWithCoder]
 //   - [IGTCaptureRequest.RequestID]
+//   - [IGTCaptureRequest.InitWithCoder]
+//   - [IGTCaptureRequest.InitWithRequestID]
 type IGTCaptureRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithRequestID(id uint64) GTCaptureRequest
-	InitWithCoder(coder foundation.INSCoder) GTCaptureRequest
 	RequestID() uint64
+	InitWithCoder(coder foundation.INSCoder) GTCaptureRequest
+	InitWithRequestID(id uint64) GTCaptureRequest
 }
 
 // Init initializes the instance.
@@ -114,12 +114,12 @@ func NewGTCaptureRequestWithRequestID(id uint64) GTCaptureRequest {
 func (g GTCaptureRequest) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
-func (g GTCaptureRequest) InitWithRequestID(id uint64) GTCaptureRequest {
-	rv := objc.SendIfResponds[GTCaptureRequest](g.ID, objc.Sel("initWithRequestID:"), id)
-	return rv
-}
 func (g GTCaptureRequest) InitWithCoder(coder foundation.INSCoder) GTCaptureRequest {
 	rv := objc.SendIfResponds[GTCaptureRequest](g.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+func (g GTCaptureRequest) InitWithRequestID(id uint64) GTCaptureRequest {
+	rv := objc.SendIfResponds[GTCaptureRequest](g.ID, objc.Sel("initWithRequestID:"), id)
 	return rv
 }
 

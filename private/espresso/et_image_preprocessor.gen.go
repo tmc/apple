@@ -109,10 +109,10 @@ func NewETImagePreprocessorWithImagePreprocessParams(params objectivec.IObject) 
 }
 
 func (e ETImagePreprocessor) LoadSrcBufferWithCGImage(cGImage coregraphics.CGImageRef) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("loadSrcBufferWithCGImage:"), cGImage)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("loadSrcBufferWithCGImage:"), cGImage)
 }
 func (e ETImagePreprocessor) Preprocess() {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("preprocess"))
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("preprocess"))
 }
 func (e ETImagePreprocessor) TensorWithCGImage(cGImage coregraphics.CGImageRef) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("tensorWithCGImage:"), cGImage)

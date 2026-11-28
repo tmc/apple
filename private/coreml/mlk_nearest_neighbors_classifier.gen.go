@@ -153,7 +153,7 @@ type IMLKNearestNeighborsClassifier interface {
 	// Topic: Methods
 
 	CancelUpdate()
-	ComputeClassProbabilitiesFrom(probabilities []objectivec.IObject, from unsafe.Pointer)
+	ComputeClassProbabilitiesFrom(probabilities *objc.ID, from unsafe.Pointer)
 	ContinueWithUpdate() bool
 	SetContinueWithUpdate(value bool)
 	DefaultLabel() objectivec.Object
@@ -288,10 +288,10 @@ func NewMLKNearestNeighborsClassifierWithNameInputDescriptionOutputDescriptionOr
 }
 
 func (m MLKNearestNeighborsClassifier) CancelUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("cancelUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("cancelUpdate"))
 }
-func (m MLKNearestNeighborsClassifier) ComputeClassProbabilitiesFrom(probabilities []objectivec.IObject, from unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("computeClassProbabilities:from:"), objectivec.IObjectSliceToNSArray(probabilities), from)
+func (m MLKNearestNeighborsClassifier) ComputeClassProbabilitiesFrom(probabilities *objc.ID, from unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("computeClassProbabilities:from:"), unsafe.Pointer(probabilities), from)
 }
 func (m MLKNearestNeighborsClassifier) InputMultiArrayError(array objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -328,16 +328,16 @@ func (m MLKNearestNeighborsClassifier) PredictionFromFeaturesOptionsError(featur
 
 }
 func (m MLKNearestNeighborsClassifier) ResumeUpdate() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdate"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdate"))
 }
 func (m MLKNearestNeighborsClassifier) ResumeUpdateWithParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resumeUpdateWithParameters:"), parameters)
 }
 func (m MLKNearestNeighborsClassifier) SetUpdateProgressHandlersDispatchQueue(handlers objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUpdateProgressHandlers:dispatchQueue:"), handlers, queue)
 }
 func (m MLKNearestNeighborsClassifier) UpdateModelWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateModelWithData:"), data)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelWithData:"), data)
 }
 func (m MLKNearestNeighborsClassifier) WriteToURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID

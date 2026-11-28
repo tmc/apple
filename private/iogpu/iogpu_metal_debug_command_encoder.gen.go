@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	"github.com/tmc/apple/private/gputoolscapture"
 )
 
 // The class instance for the [IOGPUMetalDebugCommandEncoder] class.
@@ -45,52 +46,45 @@ func (ic IOGPUMetalDebugCommandEncoderClass) Alloc() IOGPUMetalDebugCommandEncod
 
 // # Methods
 //
-//   - [IOGPUMetalDebugCommandEncoder.IOLogBytesLength]
 //   - [IOGPUMetalDebugCommandEncoder.AddAPIResource]
 //   - [IOGPUMetalDebugCommandEncoder.AddDebugResourceListInfoFlag]
 //   - [IOGPUMetalDebugCommandEncoder.DebugBytesLengthOutput_type]
 //   - [IOGPUMetalDebugCommandEncoder.EndEncoding]
-//   - [IOGPUMetalDebugCommandEncoder.KprintfBytesLength]
 //   - [IOGPUMetalDebugCommandEncoder.ReserveKernelCommandBufferSpace]
 //   - [IOGPUMetalDebugCommandEncoder.RestartDebugPass]
 //   - [IOGPUMetalDebugCommandEncoder.InitWithCommandBuffer]
 type IOGPUMetalDebugCommandEncoder struct {
-	objectivec.Object
+	gputoolscapture.MTLDebugCommandEncoderObject
 }
 
 // IOGPUMetalDebugCommandEncoderFromID constructs a [IOGPUMetalDebugCommandEncoder] from an objc.ID.
 func IOGPUMetalDebugCommandEncoderFromID(id objc.ID) IOGPUMetalDebugCommandEncoder {
-	return IOGPUMetalDebugCommandEncoder{objectivec.Object{ID: id}}
+	return IOGPUMetalDebugCommandEncoder{MTLDebugCommandEncoderObject: gputoolscapture.MTLDebugCommandEncoderObjectFromID(id)}
 }
 
-// NOTE: IOGPUMetalDebugCommandEncoder embeds objectivec.Object because the parent type is
-// unavailable, but IIOGPUMetalDebugCommandEncoder embeds IMTLDebugCommandEncoder, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure IOGPUMetalDebugCommandEncoder implements IIOGPUMetalDebugCommandEncoder.
+var _ IIOGPUMetalDebugCommandEncoder = IOGPUMetalDebugCommandEncoder{}
 
 // An interface definition for the [IOGPUMetalDebugCommandEncoder] class.
 //
 // # Methods
 //
-//   - [IIOGPUMetalDebugCommandEncoder.IOLogBytesLength]
 //   - [IIOGPUMetalDebugCommandEncoder.AddAPIResource]
 //   - [IIOGPUMetalDebugCommandEncoder.AddDebugResourceListInfoFlag]
 //   - [IIOGPUMetalDebugCommandEncoder.DebugBytesLengthOutput_type]
 //   - [IIOGPUMetalDebugCommandEncoder.EndEncoding]
-//   - [IIOGPUMetalDebugCommandEncoder.KprintfBytesLength]
 //   - [IIOGPUMetalDebugCommandEncoder.ReserveKernelCommandBufferSpace]
 //   - [IIOGPUMetalDebugCommandEncoder.RestartDebugPass]
 //   - [IIOGPUMetalDebugCommandEncoder.InitWithCommandBuffer]
 type IIOGPUMetalDebugCommandEncoder interface {
-	IMTLDebugCommandEncoder
+	gputoolscapture.MTLDebugCommandEncoder
 
 	// Topic: Methods
 
-	IOLogBytesLength(bytes string, length uint64)
 	AddAPIResource(aPIResource objectivec.IObject)
 	AddDebugResourceListInfoFlag(info *IOGPUResourceInfo, flag uint32) uint32
 	DebugBytesLengthOutput_type(bytes string, length uint64, output_type uint32)
 	EndEncoding()
-	KprintfBytesLength(bytes string, length uint64)
 	ReserveKernelCommandBufferSpace(space uint64) unsafe.Pointer
 	RestartDebugPass()
 	InitWithCommandBuffer(buffer objectivec.IObject) IOGPUMetalDebugCommandEncoder
@@ -121,9 +115,6 @@ func NewIOGPUMetalDebugCommandEncoderWithCommandBuffer(buffer objectivec.IObject
 	return IOGPUMetalDebugCommandEncoderFromID(rv)
 }
 
-func (i IOGPUMetalDebugCommandEncoder) IOLogBytesLength(bytes string, length uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("IOLogBytes:length:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")), length)
-}
 func (i IOGPUMetalDebugCommandEncoder) AddAPIResource(aPIResource objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addAPIResource:"), aPIResource)
 }
@@ -136,9 +127,6 @@ func (i IOGPUMetalDebugCommandEncoder) DebugBytesLengthOutput_type(bytes string,
 }
 func (i IOGPUMetalDebugCommandEncoder) EndEncoding() {
 	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("endEncoding"))
-}
-func (i IOGPUMetalDebugCommandEncoder) KprintfBytesLength(bytes string, length uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("kprintfBytes:length:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")), length)
 }
 func (i IOGPUMetalDebugCommandEncoder) ReserveKernelCommandBufferSpace(space uint64) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("reserveKernelCommandBufferSpace:"), space)

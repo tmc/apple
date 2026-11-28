@@ -231,7 +231,7 @@ func (d MLDictionaryFeatureProvider) InitWithCoder(coder foundation.INSCoder) ML
 	return rv
 }
 func (d MLDictionaryFeatureProvider) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The backing dictionary.

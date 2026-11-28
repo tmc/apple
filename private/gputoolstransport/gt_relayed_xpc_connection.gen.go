@@ -3,6 +3,7 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,23 +47,23 @@ func (gc GTRelayedXPCConnectionClass) Alloc() GTRelayedXPCConnection {
 
 // # Methods
 //
-//   - [GTRelayedXPCConnection.Cancel]
-//   - [GTRelayedXPCConnection.IsTrusted]
-//   - [GTRelayedXPCConnection.SendMessage]
-//   - [GTRelayedXPCConnection.SendMessageReplyHandler]
-//   - [GTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
-//   - [GTRelayedXPCConnection.DispatchMessageReplyConnection]
-//   - [GTRelayedXPCConnection.RegisterDispatcherForPort]
-//   - [GTRelayedXPCConnection.SendMessageWithReplySyncError]
 //   - [GTRelayedXPCConnection._setRoutingPropertiesForMessage]
-//   - [GTRelayedXPCConnection.DeregisterDispatcher]
-//   - [GTRelayedXPCConnection.RegisterDispatcher]
-//   - [GTRelayedXPCConnection.SendMessageAndWaitForDelivery]
-//   - [GTRelayedXPCConnection.SetHandleDeviceLocally]
-//   - [GTRelayedXPCConnection.InitWithConnectionRoutingInfo]
+//   - [GTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
+//   - [GTRelayedXPCConnection.Cancel]
 //   - [GTRelayedXPCConnection.Connection]
+//   - [GTRelayedXPCConnection.DeregisterDispatcher]
+//   - [GTRelayedXPCConnection.DispatchMessageReplyConnection]
 //   - [GTRelayedXPCConnection.Error]
 //   - [GTRelayedXPCConnection.SetError]
+//   - [GTRelayedXPCConnection.IsTrusted]
+//   - [GTRelayedXPCConnection.RegisterDispatcher]
+//   - [GTRelayedXPCConnection.RegisterDispatcherForPort]
+//   - [GTRelayedXPCConnection.SendMessage]
+//   - [GTRelayedXPCConnection.SendMessageReplyHandler]
+//   - [GTRelayedXPCConnection.SendMessageAndWaitForDelivery]
+//   - [GTRelayedXPCConnection.SendMessageWithReplySyncError]
+//   - [GTRelayedXPCConnection.SetHandleDeviceLocally]
+//   - [GTRelayedXPCConnection.InitWithConnectionRoutingInfo]
 type GTRelayedXPCConnection struct {
 	objectivec.Object
 }
@@ -79,45 +80,45 @@ var _ IGTRelayedXPCConnection = GTRelayedXPCConnection{}
 //
 // # Methods
 //
-//   - [IGTRelayedXPCConnection.Cancel]
-//   - [IGTRelayedXPCConnection.IsTrusted]
-//   - [IGTRelayedXPCConnection.SendMessage]
-//   - [IGTRelayedXPCConnection.SendMessageReplyHandler]
-//   - [IGTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
-//   - [IGTRelayedXPCConnection.DispatchMessageReplyConnection]
-//   - [IGTRelayedXPCConnection.RegisterDispatcherForPort]
-//   - [IGTRelayedXPCConnection.SendMessageWithReplySyncError]
 //   - [IGTRelayedXPCConnection._setRoutingPropertiesForMessage]
-//   - [IGTRelayedXPCConnection.DeregisterDispatcher]
-//   - [IGTRelayedXPCConnection.RegisterDispatcher]
-//   - [IGTRelayedXPCConnection.SendMessageAndWaitForDelivery]
-//   - [IGTRelayedXPCConnection.SetHandleDeviceLocally]
-//   - [IGTRelayedXPCConnection.InitWithConnectionRoutingInfo]
+//   - [IGTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
+//   - [IGTRelayedXPCConnection.Cancel]
 //   - [IGTRelayedXPCConnection.Connection]
+//   - [IGTRelayedXPCConnection.DeregisterDispatcher]
+//   - [IGTRelayedXPCConnection.DispatchMessageReplyConnection]
 //   - [IGTRelayedXPCConnection.Error]
 //   - [IGTRelayedXPCConnection.SetError]
+//   - [IGTRelayedXPCConnection.IsTrusted]
+//   - [IGTRelayedXPCConnection.RegisterDispatcher]
+//   - [IGTRelayedXPCConnection.RegisterDispatcherForPort]
+//   - [IGTRelayedXPCConnection.SendMessage]
+//   - [IGTRelayedXPCConnection.SendMessageReplyHandler]
+//   - [IGTRelayedXPCConnection.SendMessageAndWaitForDelivery]
+//   - [IGTRelayedXPCConnection.SendMessageWithReplySyncError]
+//   - [IGTRelayedXPCConnection.SetHandleDeviceLocally]
+//   - [IGTRelayedXPCConnection.InitWithConnectionRoutingInfo]
 type IGTRelayedXPCConnection interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Cancel()
-	IsTrusted() bool
-	SendMessage(message objectivec.IObject)
-	SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer)
-	ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer)
-	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
-	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
-	SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error)
 	_setRoutingPropertiesForMessage(message objectivec.IObject)
-	DeregisterDispatcher(dispatcher uint64)
-	RegisterDispatcher(dispatcher objectivec.IObject) uint64
-	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
-	SetHandleDeviceLocally()
-	InitWithConnectionRoutingInfo(connection objectivec.IObject, info unsafe.Pointer) GTRelayedXPCConnection
+	ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler)
+	Cancel()
 	Connection() objectivec.Object
+	DeregisterDispatcher(dispatcher uint64)
+	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
 	Error() objectivec.Object
 	SetError(value objectivec.Object)
+	IsTrusted() bool
+	RegisterDispatcher(dispatcher objectivec.IObject) uint64
+	RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64)
+	SendMessage(message objectivec.IObject)
+	SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler)
+	SendMessageAndWaitForDelivery(delivery objectivec.IObject)
+	SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error)
+	SetHandleDeviceLocally()
+	InitWithConnectionRoutingInfo(connection objectivec.IObject, info MessageRemoteRoutingInfo) GTRelayedXPCConnection
 }
 
 // Init initializes the instance.
@@ -139,44 +140,12 @@ func NewGTRelayedXPCConnection() GTRelayedXPCConnection {
 	return rv
 }
 
-func NewGTRelayedXPCConnectionWithConnectionRoutingInfo(connection objectivec.IObject, info unsafe.Pointer) GTRelayedXPCConnection {
+func NewGTRelayedXPCConnectionWithConnectionRoutingInfo(connection objectivec.IObject, info MessageRemoteRoutingInfo) GTRelayedXPCConnection {
 	instance := getGTRelayedXPCConnectionClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:routingInfo:"), connection, info)
 	return GTRelayedXPCConnectionFromID(rv)
 }
 
-func (g GTRelayedXPCConnection) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
-}
-func (g GTRelayedXPCConnection) IsTrusted() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
-	return rv
-}
-func (g GTRelayedXPCConnection) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
-}
-func (g GTRelayedXPCConnection) SendMessageReplyHandler(message objectivec.IObject, handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, handler)
-}
-func (g GTRelayedXPCConnection) ActivateWithMessageHandlerAndErrorHandler(handler unsafe.Pointer, handler2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), handler, handler2)
-}
-func (g GTRelayedXPCConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
-}
-func (g GTRelayedXPCConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
-}
-func (g GTRelayedXPCConnection) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
-	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
-	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
-		return nil, foundation.NSErrorFrom(errorPtr)
-	}
-	return objectivec.Object{ID: rv}, nil
-
-}
 func (g GTRelayedXPCConnection) _setRoutingPropertiesForMessage(message objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setRoutingPropertiesForMessage:"), message)
 }
@@ -195,20 +164,55 @@ func (g GTRelayedXPCConnection) SetRoutingPropertiesForMessage(message objective
 func (g GTRelayedXPCConnection) CanSetRoutingPropertiesForMessage() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setRoutingPropertiesForMessage:"))
 }
+func (g GTRelayedXPCConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
+	_block0, _ := NewVoidBlock(handler)
+	_block1, _ := NewVoidBlock(handler2)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
+}
+func (g GTRelayedXPCConnection) Cancel() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+}
 func (g GTRelayedXPCConnection) DeregisterDispatcher(dispatcher uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
+}
+func (g GTRelayedXPCConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+}
+func (g GTRelayedXPCConnection) IsTrusted() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
+	return rv
 }
 func (g GTRelayedXPCConnection) RegisterDispatcher(dispatcher objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerDispatcher:"), dispatcher)
 	return rv
 }
+func (g GTRelayedXPCConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
+}
+func (g GTRelayedXPCConnection) SendMessage(message objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
+}
+func (g GTRelayedXPCConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
+	_block1, _ := NewVoidBlock(handler)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
+}
 func (g GTRelayedXPCConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
+}
+func (g GTRelayedXPCConnection) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
 }
 func (g GTRelayedXPCConnection) SetHandleDeviceLocally() {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setHandleDeviceLocally"))
 }
-func (g GTRelayedXPCConnection) InitWithConnectionRoutingInfo(connection objectivec.IObject, info unsafe.Pointer) GTRelayedXPCConnection {
+func (g GTRelayedXPCConnection) InitWithConnectionRoutingInfo(connection objectivec.IObject, info MessageRemoteRoutingInfo) GTRelayedXPCConnection {
 	rv := objc.SendIfResponds[GTRelayedXPCConnection](g.ID, objc.Sel("initWithConnection:routingInfo:"), connection, info)
 	return rv
 }
@@ -223,4 +227,34 @@ func (g GTRelayedXPCConnection) Error() objectivec.Object {
 }
 func (g GTRelayedXPCConnection) SetError(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), value)
+}
+
+// ActivateWithMessageHandlerAndErrorHandlerSync is a synchronous wrapper around [GTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTRelayedXPCConnection) ActivateWithMessageHandlerAndErrorHandlerSync(ctx context.Context, handler VoidHandler) error {
+	done := make(chan struct{}, 1)
+	g.ActivateWithMessageHandlerAndErrorHandler(handler, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SendMessageReplyHandlerSync is a synchronous wrapper around [GTRelayedXPCConnection.SendMessageReplyHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTRelayedXPCConnection) SendMessageReplyHandlerSync(ctx context.Context, message objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	g.SendMessageReplyHandler(message, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

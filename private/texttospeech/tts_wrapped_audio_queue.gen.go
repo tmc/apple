@@ -207,8 +207,8 @@ type ITTSWrappedAudioQueue interface {
 	AudioQueueFlags() uint32
 	SetAudioQueueFlags(value uint32)
 	BufferCallback(callback *audiotoolbox.AudioQueueBuffer)
-	CachedAudioConverter() unsafe.Pointer
-	SetCachedAudioConverter(value unsafe.Pointer)
+	CachedAudioConverter() avfaudio.AVAudioConverter
+	SetCachedAudioConverter(value avfaudio.AVAudioConverter)
 	CallbackQueue() objectivec.Object
 	SetCallbackQueue(value objectivec.Object)
 	ConvertBufferIfNecessary(necessary objectivec.IObject) objectivec.IObject
@@ -548,11 +548,11 @@ func (t TTSWrappedAudioQueue) AudioQueueFlags() uint32 {
 func (t TTSWrappedAudioQueue) SetAudioQueueFlags(value uint32) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioQueueFlags:"), value)
 }
-func (t TTSWrappedAudioQueue) CachedAudioConverter() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](t.ID, objc.Sel("cachedAudioConverter"))
-	return rv
+func (t TTSWrappedAudioQueue) CachedAudioConverter() avfaudio.AVAudioConverter {
+	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("cachedAudioConverter"))
+	return avfaudio.AVAudioConverterFromID(objc.ID(rv))
 }
-func (t TTSWrappedAudioQueue) SetCachedAudioConverter(value unsafe.Pointer) {
+func (t TTSWrappedAudioQueue) SetCachedAudioConverter(value avfaudio.AVAudioConverter) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setCachedAudioConverter:"), value)
 }
 func (t TTSWrappedAudioQueue) CallbackQueue() objectivec.Object {

@@ -220,7 +220,7 @@ func (m MLModelConfiguration) InitWithCoder(coder foundation.INSCoder) MLModelCo
 	return rv
 }
 func (m MLModelConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Function name that [MLModel] will use.

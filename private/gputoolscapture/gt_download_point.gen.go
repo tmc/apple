@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,16 +47,16 @@ func (gc GTDownloadPointClass) Alloc() GTDownloadPoint {
 //
 //   - [GTDownloadPoint.CreateContext]
 //   - [GTDownloadPoint.DownloadContext]
-//   - [GTDownloadPoint.DownloadValue]
-//   - [GTDownloadPoint.SetDownloadValue]
 //   - [GTDownloadPoint.DownloadEvent]
 //   - [GTDownloadPoint.SetDownloadEvent]
 //   - [GTDownloadPoint.DownloadQueue]
 //   - [GTDownloadPoint.SetDownloadQueue]
-//   - [GTDownloadPoint.WaitValue]
-//   - [GTDownloadPoint.SetWaitValue]
+//   - [GTDownloadPoint.DownloadValue]
+//   - [GTDownloadPoint.SetDownloadValue]
 //   - [GTDownloadPoint.WaitEvent]
 //   - [GTDownloadPoint.SetWaitEvent]
+//   - [GTDownloadPoint.WaitValue]
+//   - [GTDownloadPoint.SetWaitValue]
 type GTDownloadPoint struct {
 	objectivec.Object
 }
@@ -74,16 +75,16 @@ var _ IGTDownloadPoint = GTDownloadPoint{}
 //
 //   - [IGTDownloadPoint.CreateContext]
 //   - [IGTDownloadPoint.DownloadContext]
-//   - [IGTDownloadPoint.DownloadValue]
-//   - [IGTDownloadPoint.SetDownloadValue]
 //   - [IGTDownloadPoint.DownloadEvent]
 //   - [IGTDownloadPoint.SetDownloadEvent]
 //   - [IGTDownloadPoint.DownloadQueue]
 //   - [IGTDownloadPoint.SetDownloadQueue]
-//   - [IGTDownloadPoint.WaitValue]
-//   - [IGTDownloadPoint.SetWaitValue]
+//   - [IGTDownloadPoint.DownloadValue]
+//   - [IGTDownloadPoint.SetDownloadValue]
 //   - [IGTDownloadPoint.WaitEvent]
 //   - [IGTDownloadPoint.SetWaitEvent]
+//   - [IGTDownloadPoint.WaitValue]
+//   - [IGTDownloadPoint.SetWaitValue]
 type IGTDownloadPoint interface {
 	objectivec.IObject
 
@@ -91,16 +92,16 @@ type IGTDownloadPoint interface {
 
 	CreateContext(context *AprArrayHeader)
 	DownloadContext() IGTDownloadContext
+	DownloadEvent() unsafe.Pointer
+	SetDownloadEvent(value unsafe.Pointer)
+	DownloadQueue() unsafe.Pointer
+	SetDownloadQueue(value unsafe.Pointer)
 	DownloadValue() uint64
 	SetDownloadValue(value uint64)
-	DownloadEvent() objectivec.IObject
-	SetDownloadEvent(value objectivec.IObject)
-	DownloadQueue() objectivec.IObject
-	SetDownloadQueue(value objectivec.IObject)
+	WaitEvent() unsafe.Pointer
+	SetWaitEvent(value unsafe.Pointer)
 	WaitValue() uint64
 	SetWaitValue(value uint64)
-	WaitEvent() objectivec.IObject
-	SetWaitEvent(value objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -123,12 +124,26 @@ func NewGTDownloadPoint() GTDownloadPoint {
 }
 
 func (g GTDownloadPoint) CreateContext(context *AprArrayHeader) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("createContext:"), context)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("createContext:"), unsafe.Pointer(context))
 }
 
 func (g GTDownloadPoint) DownloadContext() IGTDownloadContext {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadContext"))
 	return GTDownloadContextFromID(objc.ID(rv))
+}
+func (g GTDownloadPoint) DownloadEvent() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("downloadEvent"))
+	return rv
+}
+func (g GTDownloadPoint) SetDownloadEvent(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDownloadEvent:"), value)
+}
+func (g GTDownloadPoint) DownloadQueue() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("downloadQueue"))
+	return rv
+}
+func (g GTDownloadPoint) SetDownloadQueue(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDownloadQueue:"), value)
 }
 func (g GTDownloadPoint) DownloadValue() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("downloadValue"))
@@ -137,19 +152,12 @@ func (g GTDownloadPoint) DownloadValue() uint64 {
 func (g GTDownloadPoint) SetDownloadValue(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDownloadValue:"), value)
 }
-func (g GTDownloadPoint) DownloadEvent() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadEvent"))
-	return objectivec.Object{ID: rv}
+func (g GTDownloadPoint) WaitEvent() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("waitEvent"))
+	return rv
 }
-func (g GTDownloadPoint) SetDownloadEvent(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDownloadEvent:"), value)
-}
-func (g GTDownloadPoint) DownloadQueue() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadQueue"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTDownloadPoint) SetDownloadQueue(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDownloadQueue:"), value)
+func (g GTDownloadPoint) SetWaitEvent(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWaitEvent:"), value)
 }
 func (g GTDownloadPoint) WaitValue() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("waitValue"))
@@ -157,11 +165,4 @@ func (g GTDownloadPoint) WaitValue() uint64 {
 }
 func (g GTDownloadPoint) SetWaitValue(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWaitValue:"), value)
-}
-func (g GTDownloadPoint) WaitEvent() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitEvent"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTDownloadPoint) SetWaitEvent(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWaitEvent:"), value)
 }

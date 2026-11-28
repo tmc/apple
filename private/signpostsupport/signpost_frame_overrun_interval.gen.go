@@ -44,12 +44,12 @@ func (sc SignpostFrameOverrunIntervalClass) Alloc() SignpostFrameOverrunInterval
 
 // # Methods
 //
-//   - [SignpostFrameOverrunInterval.InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass]
-//   - [SignpostFrameOverrunInterval.OverrunType]
-//   - [SignpostFrameOverrunInterval.SetOverrunType]
+//   - [SignpostFrameOverrunInterval.FrameLifetime]
 //   - [SignpostFrameOverrunInterval.OverrunClass]
 //   - [SignpostFrameOverrunInterval.SetOverrunClass]
-//   - [SignpostFrameOverrunInterval.FrameLifetime]
+//   - [SignpostFrameOverrunInterval.OverrunType]
+//   - [SignpostFrameOverrunInterval.SetOverrunType]
+//   - [SignpostFrameOverrunInterval.InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass]
 type SignpostFrameOverrunInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -66,23 +66,23 @@ var _ ISignpostFrameOverrunInterval = SignpostFrameOverrunInterval{}
 //
 // # Methods
 //
-//   - [ISignpostFrameOverrunInterval.InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass]
-//   - [ISignpostFrameOverrunInterval.OverrunType]
-//   - [ISignpostFrameOverrunInterval.SetOverrunType]
+//   - [ISignpostFrameOverrunInterval.FrameLifetime]
 //   - [ISignpostFrameOverrunInterval.OverrunClass]
 //   - [ISignpostFrameOverrunInterval.SetOverrunClass]
-//   - [ISignpostFrameOverrunInterval.FrameLifetime]
+//   - [ISignpostFrameOverrunInterval.OverrunType]
+//   - [ISignpostFrameOverrunInterval.SetOverrunType]
+//   - [ISignpostFrameOverrunInterval.InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass]
 type ISignpostFrameOverrunInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass(lifetime objectivec.IObject, mct uint64, mct2 uint64, ratio float64, _class uint64) SignpostFrameOverrunInterval
-	OverrunType() uint64
-	SetOverrunType(value uint64)
+	FrameLifetime() ISignpostFrameLifetimeInterval
 	OverrunClass() uint64
 	SetOverrunClass(value uint64)
-	FrameLifetime() ISignpostFrameLifetimeInterval
+	OverrunType() uint64
+	SetOverrunType(value uint64)
+	InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass(lifetime objectivec.IObject, mct uint64, mct2 uint64, ratio float64, class uint64) SignpostFrameOverrunInterval
 }
 
 // Init initializes the instance.
@@ -104,9 +104,9 @@ func NewSignpostFrameOverrunInterval() SignpostFrameOverrunInterval {
 	return rv
 }
 
-func NewSignpostFrameOverrunIntervalWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass(lifetime objectivec.IObject, mct uint64, mct2 uint64, ratio float64, _class uint64) SignpostFrameOverrunInterval {
+func NewSignpostFrameOverrunIntervalWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass(lifetime objectivec.IObject, mct uint64, mct2 uint64, ratio float64, class uint64) SignpostFrameOverrunInterval {
 	instance := getSignpostFrameOverrunIntervalClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLifetime:startMCT:endMCT:timebaseRatio:class:"), lifetime, mct, mct2, ratio, _class)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLifetime:startMCT:endMCT:timebaseRatio:class:"), lifetime, mct, mct2, ratio, class)
 	return SignpostFrameOverrunIntervalFromID(rv)
 }
 
@@ -122,17 +122,14 @@ func NewSignpostFrameOverrunIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, 
 	return SignpostFrameOverrunIntervalFromID(rv)
 }
 
-func (s SignpostFrameOverrunInterval) InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass(lifetime objectivec.IObject, mct uint64, mct2 uint64, ratio float64, _class uint64) SignpostFrameOverrunInterval {
-	rv := objc.SendIfResponds[SignpostFrameOverrunInterval](s.ID, objc.Sel("initWithFrameLifetime:startMCT:endMCT:timebaseRatio:class:"), lifetime, mct, mct2, ratio, _class)
+func (s SignpostFrameOverrunInterval) InitWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass(lifetime objectivec.IObject, mct uint64, mct2 uint64, ratio float64, class uint64) SignpostFrameOverrunInterval {
+	rv := objc.SendIfResponds[SignpostFrameOverrunInterval](s.ID, objc.Sel("initWithFrameLifetime:startMCT:endMCT:timebaseRatio:class:"), lifetime, mct, mct2, ratio, class)
 	return rv
 }
 
-func (s SignpostFrameOverrunInterval) OverrunType() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overrunType"))
-	return rv
-}
-func (s SignpostFrameOverrunInterval) SetOverrunType(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverrunType:"), value)
+func (s SignpostFrameOverrunInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
+	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
 }
 func (s SignpostFrameOverrunInterval) OverrunClass() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overrunClass"))
@@ -141,7 +138,10 @@ func (s SignpostFrameOverrunInterval) OverrunClass() uint64 {
 func (s SignpostFrameOverrunInterval) SetOverrunClass(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverrunClass:"), value)
 }
-func (s SignpostFrameOverrunInterval) FrameLifetime() ISignpostFrameLifetimeInterval {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("frameLifetime"))
-	return SignpostFrameLifetimeIntervalFromID(objc.ID(rv))
+func (s SignpostFrameOverrunInterval) OverrunType() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("overrunType"))
+	return rv
+}
+func (s SignpostFrameOverrunInterval) SetOverrunType(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOverrunType:"), value)
 }

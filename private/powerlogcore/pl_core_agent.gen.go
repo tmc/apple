@@ -43,8 +43,8 @@ func (pc PLCoreAgentClass) Alloc() PLCoreAgent {
 
 // # Methods
 //
-//   - [PLCoreAgent.StopAgents]
 //   - [PLCoreAgent.StartAgents]
+//   - [PLCoreAgent.StopAgents]
 type PLCoreAgent struct {
 	PLCoreOperator
 }
@@ -61,15 +61,15 @@ var _ IPLCoreAgent = PLCoreAgent{}
 //
 // # Methods
 //
-//   - [IPLCoreAgent.StopAgents]
 //   - [IPLCoreAgent.StartAgents]
+//   - [IPLCoreAgent.StopAgents]
 type IPLCoreAgent interface {
 	IPLCoreOperator
 
 	// Topic: Methods
 
-	StopAgents()
 	StartAgents()
+	StopAgents()
 }
 
 // Init initializes the instance.
@@ -91,9 +91,9 @@ func NewPLCoreAgent() PLCoreAgent {
 	return rv
 }
 
-func (p PLCoreAgent) StopAgents() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopAgents"))
-}
 func (p PLCoreAgent) StartAgents() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startAgents"))
+}
+func (p PLCoreAgent) StopAgents() {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopAgents"))
 }

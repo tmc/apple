@@ -87,11 +87,11 @@ func (_DvtVMUTerminalColorizerClass DvtVMUTerminalColorizerClass) ColorizeWithCo
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUTerminalColorizerClass.class), objc.Sel("colorize:withColor:bold:"), colorize, color, bold)
 	return objectivec.Object{ID: rv}
 }
-func (_DvtVMUTerminalColorizerClass DvtVMUTerminalColorizerClass) StartColorCodeString(string_ uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUTerminalColorizerClass.class), objc.Sel("startColorCodeString:"), string_)
-	return objectivec.Object{ID: rv}
-}
 func (_DvtVMUTerminalColorizerClass DvtVMUTerminalColorizerClass) ControlCodeResetString() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUTerminalColorizerClass.class), objc.Sel("controlCodeResetString"))
+	return objectivec.Object{ID: rv}
+}
+func (_DvtVMUTerminalColorizerClass DvtVMUTerminalColorizerClass) StartColorCodeString(string_ uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUTerminalColorizerClass.class), objc.Sel("startColorCodeString:"), string_)
 	return objectivec.Object{ID: rv}
 }

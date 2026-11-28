@@ -165,6 +165,46 @@ func NewAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaTyp
 	return NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType, segmentConfigurations, trackID)
 }
 
+// NewAVAssetTrackPlanChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAssetTrackPlanChecked() (AVAssetTrackPlan, error) {
+	if getAVAssetTrackPlanClass().class == 0 {
+		return AVAssetTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAssetTrackPlanClass().class), objc.Sel("new")) {
+		return AVAssetTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVAssetTrackPlanClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVAssetTrackPlan{}, objc.ErrInitFailed
+	}
+	return AVAssetTrackPlanFromID(rv), nil
+}
+
+// NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackIDChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackIDChecked(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) (AVAssetTrackPlan, error) {
+	if getAVAssetTrackPlanClass().class == 0 {
+		return AVAssetTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "initWithMediaType:segmentConfigurations:assemblyTrackID:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAssetTrackPlanClass().class), objc.Sel("alloc")) {
+		return AVAssetTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVAssetTrackPlanClass().Alloc()
+	if instance.ID == 0 {
+		return AVAssetTrackPlan{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMediaType:segmentConfigurations:assemblyTrackID:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVAssetTrackPlan{}, &objc.UnrecognizedSelectorError{Selector: "initWithMediaType:segmentConfigurations:assemblyTrackID:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMediaType:segmentConfigurations:assemblyTrackID:"), objc.String(string(mediaType)), objectivec.IObjectSliceToNSArray(segmentConfigurations), trackID)
+	if rv == 0 {
+		return AVAssetTrackPlan{}, objc.ErrInitFailed
+	}
+	return AVAssetTrackPlanFromID(rv), nil
+}
+
 // Returns an instance of AVAssetTrackPlan
 //
 // mediaType: Media type of the track
@@ -186,12 +226,31 @@ func (a AVAssetTrackPlan) InitWithMediaTypeSegmentConfigurationsAssemblyTrackID(
 	return rv
 }
 
+// InitWithMediaTypeSegmentConfigurationsAssemblyTrackIDChecked calls InitWithMediaTypeSegmentConfigurationsAssemblyTrackID if the receiver responds to initWithMediaType:segmentConfigurations:assemblyTrackID:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetTrackPlan) InitWithMediaTypeSegmentConfigurationsAssemblyTrackIDChecked(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) (AVAssetTrackPlan, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("initWithMediaType:segmentConfigurations:assemblyTrackID:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithMediaType:segmentConfigurations:assemblyTrackID:"}
+		return AVAssetTrackPlan{}, err
+	}
+	return a.InitWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType, segmentConfigurations, trackID), nil
+}
+
 // The media type of this track.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrackPlan/mediaType
 func (a AVAssetTrackPlan) MediaType() AVMediaType {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("mediaType"))
 	return AVMediaType(foundation.NSStringFromID(rv).String())
+}
+
+// MediaTypeChecked calls MediaType if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetTrackPlan) MediaTypeChecked() (AVMediaType, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("mediaType")) {
+		return *new(AVMediaType), &objc.UnrecognizedSelectorError{Selector: "mediaType"}
+	}
+	return a.MediaType(), nil
 }
 
 // Array of AVPlannedSegmentConfigurations, each element specifying the
@@ -203,6 +262,15 @@ func (a AVAssetTrackPlan) SegmentConfigurations() []AVPlannedSegmentConfiguratio
 	return objc.ConvertSlice(rv, func(id objc.ID) AVPlannedSegmentConfiguration {
 		return AVPlannedSegmentConfigurationFromID(id)
 	})
+}
+
+// SegmentConfigurationsChecked calls SegmentConfigurations if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetTrackPlan) SegmentConfigurationsChecked() ([]AVPlannedSegmentConfiguration, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("segmentConfigurations")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "segmentConfigurations"}
+	}
+	return a.SegmentConfigurations(), nil
 }
 
 // This is the track ID of this track when it is included in the
@@ -220,4 +288,13 @@ func (a AVAssetTrackPlan) SegmentConfigurations() []AVPlannedSegmentConfiguratio
 func (a AVAssetTrackPlan) AssemblyTrackID() coremedia.CMPersistentTrackID {
 	rv := objc.Send[coremedia.CMPersistentTrackID](a.ID, objc.Sel("assemblyTrackID"))
 	return coremedia.CMPersistentTrackID(rv)
+}
+
+// AssemblyTrackIDChecked calls AssemblyTrackID if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAssetTrackPlan) AssemblyTrackIDChecked() (coremedia.CMPersistentTrackID, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("assemblyTrackID")) {
+		return *new(coremedia.CMPersistentTrackID), &objc.UnrecognizedSelectorError{Selector: "assemblyTrackID"}
+	}
+	return a.AssemblyTrackID(), nil
 }

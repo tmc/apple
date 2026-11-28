@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,27 +47,24 @@ func (dc DvtVMUDominatorCallTreeCreatorClass) Alloc() DvtVMUDominatorCallTreeCre
 
 // # Methods
 //
-//   - [DvtVMUDominatorCallTreeCreator.RemoveJunkEdges]
-//   - [DvtVMUDominatorCallTreeCreator.RemoveJunkNodes]
-//   - [DvtVMUDominatorCallTreeCreator.SizeForNodeNameNodeInfo]
-//   - [DvtVMUDominatorCallTreeCreator.CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer]
-//   - [DvtVMUDominatorCallTreeCreator.BuildCallTreeWithRootNodeNames]
-//   - [DvtVMUDominatorCallTreeCreator.RemainingNodeNames]
-//   - [DvtVMUDominatorCallTreeCreator._addNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference]
 //   - [DvtVMUDominatorCallTreeCreator.BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter]
-//   - [DvtVMUDominatorCallTreeCreator.ReferenceDecriptionForSourceNodeAddressReferenceInfo]
-//   - [DvtVMUDominatorCallTreeCreator.GroupByTypeNameForNode]
-//   - [DvtVMUDominatorCallTreeCreator.GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference]
-//   - [DvtVMUDominatorCallTreeCreator.ProcessObjectGraph]
-//   - [DvtVMUDominatorCallTreeCreator.SetProcessObjectGraph]
-//   - [DvtVMUDominatorCallTreeCreator.DominatorGraph]
-//   - [DvtVMUDominatorCallTreeCreator.SetDominatorGraph]
+//   - [DvtVMUDominatorCallTreeCreator.BuildCallTreeWithRootNodeNames]
 //   - [DvtVMUDominatorCallTreeCreator.CallTreeRoot]
 //   - [DvtVMUDominatorCallTreeCreator.SetCallTreeRoot]
+//   - [DvtVMUDominatorCallTreeCreator.CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer]
 //   - [DvtVMUDominatorCallTreeCreator.DesiredAddress]
 //   - [DvtVMUDominatorCallTreeCreator.SetDesiredAddress]
 //   - [DvtVMUDominatorCallTreeCreator.DesiredClassesPattern]
 //   - [DvtVMUDominatorCallTreeCreator.SetDesiredClassesPattern]
+//   - [DvtVMUDominatorCallTreeCreator.DominatorGraph]
+//   - [DvtVMUDominatorCallTreeCreator.SetDominatorGraph]
+//   - [DvtVMUDominatorCallTreeCreator.GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference]
+//   - [DvtVMUDominatorCallTreeCreator.GroupByTypeNameForNode]
+//   - [DvtVMUDominatorCallTreeCreator.ProcessObjectGraph]
+//   - [DvtVMUDominatorCallTreeCreator.SetProcessObjectGraph]
+//   - [DvtVMUDominatorCallTreeCreator.RemainingNodeNames]
+//   - [DvtVMUDominatorCallTreeCreator.RemoveJunkEdges]
+//   - [DvtVMUDominatorCallTreeCreator.RemoveJunkNodes]
 type DvtVMUDominatorCallTreeCreator struct {
 	objectivec.Object
 }
@@ -88,53 +86,47 @@ var _ IDvtVMUDominatorCallTreeCreator = DvtVMUDominatorCallTreeCreator{}
 //
 // # Methods
 //
-//   - [IDvtVMUDominatorCallTreeCreator.RemoveJunkEdges]
-//   - [IDvtVMUDominatorCallTreeCreator.RemoveJunkNodes]
-//   - [IDvtVMUDominatorCallTreeCreator.SizeForNodeNameNodeInfo]
-//   - [IDvtVMUDominatorCallTreeCreator.CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer]
-//   - [IDvtVMUDominatorCallTreeCreator.BuildCallTreeWithRootNodeNames]
-//   - [IDvtVMUDominatorCallTreeCreator.RemainingNodeNames]
-//   - [IDvtVMUDominatorCallTreeCreator._addNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference]
 //   - [IDvtVMUDominatorCallTreeCreator.BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter]
-//   - [IDvtVMUDominatorCallTreeCreator.ReferenceDecriptionForSourceNodeAddressReferenceInfo]
-//   - [IDvtVMUDominatorCallTreeCreator.GroupByTypeNameForNode]
-//   - [IDvtVMUDominatorCallTreeCreator.GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference]
-//   - [IDvtVMUDominatorCallTreeCreator.ProcessObjectGraph]
-//   - [IDvtVMUDominatorCallTreeCreator.SetProcessObjectGraph]
-//   - [IDvtVMUDominatorCallTreeCreator.DominatorGraph]
-//   - [IDvtVMUDominatorCallTreeCreator.SetDominatorGraph]
+//   - [IDvtVMUDominatorCallTreeCreator.BuildCallTreeWithRootNodeNames]
 //   - [IDvtVMUDominatorCallTreeCreator.CallTreeRoot]
 //   - [IDvtVMUDominatorCallTreeCreator.SetCallTreeRoot]
+//   - [IDvtVMUDominatorCallTreeCreator.CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer]
 //   - [IDvtVMUDominatorCallTreeCreator.DesiredAddress]
 //   - [IDvtVMUDominatorCallTreeCreator.SetDesiredAddress]
 //   - [IDvtVMUDominatorCallTreeCreator.DesiredClassesPattern]
 //   - [IDvtVMUDominatorCallTreeCreator.SetDesiredClassesPattern]
+//   - [IDvtVMUDominatorCallTreeCreator.DominatorGraph]
+//   - [IDvtVMUDominatorCallTreeCreator.SetDominatorGraph]
+//   - [IDvtVMUDominatorCallTreeCreator.GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference]
+//   - [IDvtVMUDominatorCallTreeCreator.GroupByTypeNameForNode]
+//   - [IDvtVMUDominatorCallTreeCreator.ProcessObjectGraph]
+//   - [IDvtVMUDominatorCallTreeCreator.SetProcessObjectGraph]
+//   - [IDvtVMUDominatorCallTreeCreator.RemainingNodeNames]
+//   - [IDvtVMUDominatorCallTreeCreator.RemoveJunkEdges]
+//   - [IDvtVMUDominatorCallTreeCreator.RemoveJunkNodes]
 type IDvtVMUDominatorCallTreeCreator interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	RemoveJunkEdges()
-	RemoveJunkNodes() unsafe.Pointer
-	SizeForNodeNameNodeInfo(name uint32, info unsafe.Pointer) uint64
-	CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer(graph objectivec.IObject, type_ bool, size bool, timer objectivec.IObject) objectivec.IObject
+	BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter(name uint32, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer, filter VoidHandler)
 	BuildCallTreeWithRootNodeNames(names objectivec.IObject)
-	RemainingNodeNames() objectivec.IObject
-	_addNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference(name uint32, info unsafe.Pointer, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer) objectivec.IObject
-	BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter(name uint32, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer, filter unsafe.Pointer)
-	ReferenceDecriptionForSourceNodeAddressReferenceInfo(address uint64, info unsafe.Pointer) objectivec.IObject
-	GroupByTypeNameForNode(node uint32) objectivec.IObject
-	GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference(node uint32, name uint32, type_ uint32, reference unsafe.Pointer) objectivec.IObject
-	ProcessObjectGraph() IDvtVMUProcessObjectGraph
-	SetProcessObjectGraph(value IDvtVMUProcessObjectGraph)
-	DominatorGraph() IDvtVMUDominatorGraph
-	SetDominatorGraph(value IDvtVMUDominatorGraph)
 	CallTreeRoot() IDvtVMUCallTreeRoot
 	SetCallTreeRoot(value IDvtVMUCallTreeRoot)
+	CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer(graph objectivec.IObject, type_ bool, size bool, timer objectivec.IObject) objectivec.IObject
 	DesiredAddress() foundation.NSNumber
 	SetDesiredAddress(value foundation.NSNumber)
 	DesiredClassesPattern() IDvtVMUClassPatternMatcher
 	SetDesiredClassesPattern(value IDvtVMUClassPatternMatcher)
+	DominatorGraph() IDvtVMUDominatorGraph
+	SetDominatorGraph(value IDvtVMUDominatorGraph)
+	GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference(node uint32, name uint32, type_ uint32, reference unsafe.Pointer) objectivec.IObject
+	GroupByTypeNameForNode(node uint32) objectivec.IObject
+	ProcessObjectGraph() IDvtVMUProcessObjectGraph
+	SetProcessObjectGraph(value IDvtVMUProcessObjectGraph)
+	RemainingNodeNames() objectivec.IObject
+	RemoveJunkEdges()
+	RemoveJunkNodes() unsafe.Pointer
 }
 
 // Init initializes the instance.
@@ -156,6 +148,29 @@ func NewDvtVMUDominatorCallTreeCreator() DvtVMUDominatorCallTreeCreator {
 	return rv
 }
 
+func (d DvtVMUDominatorCallTreeCreator) BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter(name uint32, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer, filter VoidHandler) {
+	_block5, _ := NewVoidBlock(filter)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildCallTreeWithNodeName:callTreeParentNode:parentNodeName:parentNodeType:reference:rootNodeFilter:"), name, node, name2, type_, reference, _block5)
+}
+func (d DvtVMUDominatorCallTreeCreator) BuildCallTreeWithRootNodeNames(names objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildCallTreeWithRootNodeNames:"), names)
+}
+func (d DvtVMUDominatorCallTreeCreator) CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer(graph objectivec.IObject, type_ bool, size bool, timer objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("callTreeWithGraph:groupByType:showRegionVirtualSize:debugTimer:"), graph, type_, size, timer)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDominatorCallTreeCreator) GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference(node uint32, name uint32, type_ uint32, reference unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("groupByNodeNameForNode:parentNodeName:parentNodeType:reference:"), node, name, type_, reference)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDominatorCallTreeCreator) GroupByTypeNameForNode(node uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("groupByTypeNameForNode:"), node)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUDominatorCallTreeCreator) RemainingNodeNames() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("remainingNodeNames"))
+	return objectivec.Object{ID: rv}
+}
 func (d DvtVMUDominatorCallTreeCreator) RemoveJunkEdges() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeJunkEdges"))
 }
@@ -163,69 +178,7 @@ func (d DvtVMUDominatorCallTreeCreator) RemoveJunkNodes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("removeJunkNodes"))
 	return rv
 }
-func (d DvtVMUDominatorCallTreeCreator) SizeForNodeNameNodeInfo(name uint32, info unsafe.Pointer) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("sizeForNodeName:nodeInfo:"), name, info)
-	return rv
-}
-func (d DvtVMUDominatorCallTreeCreator) CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer(graph objectivec.IObject, type_ bool, size bool, timer objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("callTreeWithGraph:groupByType:showRegionVirtualSize:debugTimer:"), graph, type_, size, timer)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUDominatorCallTreeCreator) BuildCallTreeWithRootNodeNames(names objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildCallTreeWithRootNodeNames:"), names)
-}
-func (d DvtVMUDominatorCallTreeCreator) RemainingNodeNames() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("remainingNodeNames"))
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUDominatorCallTreeCreator) _addNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference(name uint32, info unsafe.Pointer, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_addNodeWithNodeName:nodeInfo:callTreeParentNode:parentNodeName:parentNodeType:reference:"), name, info, node, name2, type_, reference)
-	return objectivec.Object{ID: rv}
-}
 
-// AddNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference is an exported wrapper for the private method _addNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference.
-func (d DvtVMUDominatorCallTreeCreator) AddNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference(name uint32, info unsafe.Pointer, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_addNodeWithNodeName:nodeInfo:callTreeParentNode:parentNodeName:parentNodeType:reference:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_addNodeWithNodeName:nodeInfo:callTreeParentNode:parentNodeName:parentNodeType:reference:"}
-		return nil, err
-	}
-	return d._addNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference(name, info, node, name2, type_, reference), nil
-}
-
-// CanAddNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference reports whether the receiver responds to the private selector _addNodeWithNodeName:nodeInfo:callTreeParentNode:parentNodeName:parentNodeType:reference:.
-func (d DvtVMUDominatorCallTreeCreator) CanAddNodeWithNodeNameNodeInfoCallTreeParentNodeParentNodeNameParentNodeTypeReference() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_addNodeWithNodeName:nodeInfo:callTreeParentNode:parentNodeName:parentNodeType:reference:"))
-}
-func (d DvtVMUDominatorCallTreeCreator) BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter(name uint32, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer, filter unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildCallTreeWithNodeName:callTreeParentNode:parentNodeName:parentNodeType:reference:rootNodeFilter:"), name, node, name2, type_, reference, filter)
-}
-func (d DvtVMUDominatorCallTreeCreator) ReferenceDecriptionForSourceNodeAddressReferenceInfo(address uint64, info unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("referenceDecriptionForSourceNodeAddress:referenceInfo:"), address, info)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUDominatorCallTreeCreator) GroupByTypeNameForNode(node uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("groupByTypeNameForNode:"), node)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUDominatorCallTreeCreator) GroupByNodeNameForNodeParentNodeNameParentNodeTypeReference(node uint32, name uint32, type_ uint32, reference unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("groupByNodeNameForNode:parentNodeName:parentNodeType:reference:"), node, name, type_, reference)
-	return objectivec.Object{ID: rv}
-}
-
-func (d DvtVMUDominatorCallTreeCreator) ProcessObjectGraph() IDvtVMUProcessObjectGraph {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processObjectGraph"))
-	return DvtVMUProcessObjectGraphFromID(objc.ID(rv))
-}
-func (d DvtVMUDominatorCallTreeCreator) SetProcessObjectGraph(value IDvtVMUProcessObjectGraph) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProcessObjectGraph:"), value)
-}
-func (d DvtVMUDominatorCallTreeCreator) DominatorGraph() IDvtVMUDominatorGraph {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dominatorGraph"))
-	return DvtVMUDominatorGraphFromID(objc.ID(rv))
-}
-func (d DvtVMUDominatorCallTreeCreator) SetDominatorGraph(value IDvtVMUDominatorGraph) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDominatorGraph:"), value)
-}
 func (d DvtVMUDominatorCallTreeCreator) CallTreeRoot() IDvtVMUCallTreeRoot {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("callTreeRoot"))
 	return DvtVMUCallTreeRootFromID(objc.ID(rv))
@@ -246,4 +199,33 @@ func (d DvtVMUDominatorCallTreeCreator) DesiredClassesPattern() IDvtVMUClassPatt
 }
 func (d DvtVMUDominatorCallTreeCreator) SetDesiredClassesPattern(value IDvtVMUClassPatternMatcher) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDesiredClassesPattern:"), value)
+}
+func (d DvtVMUDominatorCallTreeCreator) DominatorGraph() IDvtVMUDominatorGraph {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dominatorGraph"))
+	return DvtVMUDominatorGraphFromID(objc.ID(rv))
+}
+func (d DvtVMUDominatorCallTreeCreator) SetDominatorGraph(value IDvtVMUDominatorGraph) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDominatorGraph:"), value)
+}
+func (d DvtVMUDominatorCallTreeCreator) ProcessObjectGraph() IDvtVMUProcessObjectGraph {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processObjectGraph"))
+	return DvtVMUProcessObjectGraphFromID(objc.ID(rv))
+}
+func (d DvtVMUDominatorCallTreeCreator) SetProcessObjectGraph(value IDvtVMUProcessObjectGraph) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProcessObjectGraph:"), value)
+}
+
+// BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilterSync is a synchronous wrapper around [DvtVMUDominatorCallTreeCreator.BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUDominatorCallTreeCreator) BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilterSync(ctx context.Context, name uint32, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer) error {
+	done := make(chan struct{}, 1)
+	d.BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter(name, node, name2, type_, reference, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

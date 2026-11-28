@@ -508,6 +508,30 @@ func NewAudioFormatWithStreamDescriptionChannelLayout(asbd *coreaudiotypes.Audio
 	return NewAVAudioFormatWithStreamDescriptionChannelLayout(asbd, layout)
 }
 
+// NewAVAudioFormatWithFormatDescriptionChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVAudioFormatWithFormatDescriptionChecked(formatDescription coremedia.CMAudioFormatDescriptionRef) (AVAudioFormat, error) {
+	if getAVAudioFormatClass().class == 0 {
+		return AVAudioFormat{}, &objc.UnrecognizedSelectorError{Selector: "initWithFormatDescription:"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVAudioFormatClass().class), objc.Sel("alloc")) {
+		return AVAudioFormat{}, &objc.UnrecognizedSelectorError{Selector: "alloc"}
+	}
+	instance := getAVAudioFormatClass().Alloc()
+	if instance.ID == 0 {
+		return AVAudioFormat{}, objc.ErrInitFailed
+	}
+	if !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFormatDescription:")) {
+		objc.Send[objc.ID](instance.ID, objc.Sel("release"))
+		return AVAudioFormat{}, &objc.UnrecognizedSelectorError{Selector: "initWithFormatDescription:"}
+	}
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormatDescription:"), formatDescription)
+	if rv == 0 {
+		return AVAudioFormat{}, objc.ErrInitFailed
+	}
+	return AVAudioFormatFromID(rv), nil
+}
+
 // Creates an audio format instance as a deinterleaved float with the
 // specified sample rate and channel layout.
 //
@@ -712,6 +736,16 @@ func (a AVAudioFormat) InitWithCoder(coder foundation.INSCoder) AVAudioFormat {
 func (a AVAudioFormat) InitWithFormatDescription(formatDescription coremedia.CMAudioFormatDescriptionRef) AVAudioFormat {
 	rv := objc.Send[AVAudioFormat](a.ID, objc.Sel("initWithFormatDescription:"), formatDescription)
 	return rv
+}
+
+// InitWithFormatDescriptionChecked calls InitWithFormatDescription if the receiver responds to initWithFormatDescription:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (a AVAudioFormat) InitWithFormatDescriptionChecked(formatDescription coremedia.CMAudioFormatDescriptionRef) (AVAudioFormat, error) {
+	if !objc.RespondsToSelector(a.ID, objc.Sel("initWithFormatDescription:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "initWithFormatDescription:"}
+		return AVAudioFormat{}, err
+	}
+	return a.InitWithFormatDescription(formatDescription), nil
 }
 func (a AVAudioFormat) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)

@@ -84,9 +84,9 @@ func NewGTShaderProfilerStreamDataForMetadataWithCoder(coder objectivec.IObject)
 	return GTShaderProfilerStreamDataForMetadataFromID(rv)
 }
 
-func NewGTShaderProfilerStreamDataForMetadataWithNewFileFormatV2Support(support bool) GTShaderProfilerStreamDataForMetadata {
+func NewGTShaderProfilerStreamDataForMetadataWithNewFileFormatV2Support(v2Support bool) GTShaderProfilerStreamDataForMetadata {
 	instance := getGTShaderProfilerStreamDataForMetadataClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), support)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return GTShaderProfilerStreamDataForMetadataFromID(rv)
 }
 

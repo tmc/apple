@@ -3,8 +3,6 @@
 package ganachetensorviewer
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -13,8 +11,14 @@ import (
 type GanacheBufferViewerValueNumber interface {
 	objectivec.IObject
 
-	// AsyncValueWithCompletion protocol.
-	AsyncValueWithCompletion(completion unsafe.Pointer)
+	// Imaginary protocol.
+	Imaginary() objectivec.IObject
+
+	// Number protocol.
+	Number() objectivec.IObject
+
+	// Tooltip protocol.
+	Tooltip() objectivec.IObject
 }
 
 // GanacheBufferViewerValueNumberObject wraps an existing Objective-C object that conforms to the GanacheBufferViewerValueNumber protocol.
@@ -34,6 +38,15 @@ func GanacheBufferViewerValueNumberObjectFromID(id objc.ID) GanacheBufferViewerV
 	}
 }
 
-func (o GanacheBufferViewerValueNumberObject) AsyncValueWithCompletion(completion unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("asyncValueWithCompletion:"), completion)
+func (o GanacheBufferViewerValueNumberObject) Imaginary() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("imaginary"))
+	return objectivec.Object{ID: rv}
+}
+func (o GanacheBufferViewerValueNumberObject) Number() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("number"))
+	return objectivec.Object{ID: rv}
+}
+func (o GanacheBufferViewerValueNumberObject) Tooltip() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("tooltip"))
+	return objectivec.Object{ID: rv}
 }

@@ -47,16 +47,16 @@ func (cc CLPCReportingSchemaColumnClass) Alloc() CLPCReportingSchemaColumn {
 //
 //   - [CLPCReportingSchemaColumn.Format]
 //   - [CLPCReportingSchemaColumn.SetFormat]
-//   - [CLPCReportingSchemaColumn.Type]
-//   - [CLPCReportingSchemaColumn.SetType]
-//   - [CLPCReportingSchemaColumn.StatID]
-//   - [CLPCReportingSchemaColumn.SetStatID]
 //   - [CLPCReportingSchemaColumn.MetadataType]
 //   - [CLPCReportingSchemaColumn.SetMetadataType]
-//   - [CLPCReportingSchemaColumn.ValueID]
-//   - [CLPCReportingSchemaColumn.SetValueID]
 //   - [CLPCReportingSchemaColumn.Name]
 //   - [CLPCReportingSchemaColumn.SetName]
+//   - [CLPCReportingSchemaColumn.StatID]
+//   - [CLPCReportingSchemaColumn.SetStatID]
+//   - [CLPCReportingSchemaColumn.Type]
+//   - [CLPCReportingSchemaColumn.SetType]
+//   - [CLPCReportingSchemaColumn.ValueID]
+//   - [CLPCReportingSchemaColumn.SetValueID]
 type CLPCReportingSchemaColumn struct {
 	objectivec.Object
 }
@@ -75,16 +75,16 @@ var _ ICLPCReportingSchemaColumn = CLPCReportingSchemaColumn{}
 //
 //   - [ICLPCReportingSchemaColumn.Format]
 //   - [ICLPCReportingSchemaColumn.SetFormat]
-//   - [ICLPCReportingSchemaColumn.Type]
-//   - [ICLPCReportingSchemaColumn.SetType]
-//   - [ICLPCReportingSchemaColumn.StatID]
-//   - [ICLPCReportingSchemaColumn.SetStatID]
 //   - [ICLPCReportingSchemaColumn.MetadataType]
 //   - [ICLPCReportingSchemaColumn.SetMetadataType]
-//   - [ICLPCReportingSchemaColumn.ValueID]
-//   - [ICLPCReportingSchemaColumn.SetValueID]
 //   - [ICLPCReportingSchemaColumn.Name]
 //   - [ICLPCReportingSchemaColumn.SetName]
+//   - [ICLPCReportingSchemaColumn.StatID]
+//   - [ICLPCReportingSchemaColumn.SetStatID]
+//   - [ICLPCReportingSchemaColumn.Type]
+//   - [ICLPCReportingSchemaColumn.SetType]
+//   - [ICLPCReportingSchemaColumn.ValueID]
+//   - [ICLPCReportingSchemaColumn.SetValueID]
 type ICLPCReportingSchemaColumn interface {
 	objectivec.IObject
 
@@ -92,16 +92,16 @@ type ICLPCReportingSchemaColumn interface {
 
 	Format() uint64
 	SetFormat(value uint64)
-	Type() uint64
-	SetType(value uint64)
-	StatID() uint64
-	SetStatID(value uint64)
 	MetadataType() uint64
 	SetMetadataType(value uint64)
-	ValueID() foundation.NSNumber
-	SetValueID(value foundation.NSNumber)
 	Name() string
 	SetName(value string)
+	StatID() uint64
+	SetStatID(value uint64)
+	Type() uint64
+	SetType(value uint64)
+	ValueID() foundation.NSNumber
+	SetValueID(value foundation.NSNumber)
 }
 
 // Init initializes the instance.
@@ -130,12 +130,19 @@ func (c CLPCReportingSchemaColumn) Format() uint64 {
 func (c CLPCReportingSchemaColumn) SetFormat(value uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFormat:"), value)
 }
-func (c CLPCReportingSchemaColumn) Type() uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("type"))
+func (c CLPCReportingSchemaColumn) MetadataType() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("metadataType"))
 	return rv
 }
-func (c CLPCReportingSchemaColumn) SetType(value uint64) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setType:"), value)
+func (c CLPCReportingSchemaColumn) SetMetadataType(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMetadataType:"), value)
+}
+func (c CLPCReportingSchemaColumn) Name() string {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (c CLPCReportingSchemaColumn) SetName(value string) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setName:"), objc.String(value))
 }
 func (c CLPCReportingSchemaColumn) StatID() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("statID"))
@@ -144,12 +151,12 @@ func (c CLPCReportingSchemaColumn) StatID() uint64 {
 func (c CLPCReportingSchemaColumn) SetStatID(value uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setStatID:"), value)
 }
-func (c CLPCReportingSchemaColumn) MetadataType() uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("metadataType"))
+func (c CLPCReportingSchemaColumn) Type() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("type"))
 	return rv
 }
-func (c CLPCReportingSchemaColumn) SetMetadataType(value uint64) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMetadataType:"), value)
+func (c CLPCReportingSchemaColumn) SetType(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setType:"), value)
 }
 func (c CLPCReportingSchemaColumn) ValueID() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("valueID"))
@@ -157,11 +164,4 @@ func (c CLPCReportingSchemaColumn) ValueID() foundation.NSNumber {
 }
 func (c CLPCReportingSchemaColumn) SetValueID(value foundation.NSNumber) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setValueID:"), value)
-}
-func (c CLPCReportingSchemaColumn) Name() string {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (c CLPCReportingSchemaColumn) SetName(value string) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setName:"), objc.String(value))
 }

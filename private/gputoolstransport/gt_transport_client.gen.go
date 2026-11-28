@@ -44,12 +44,12 @@ func (gc GTTransportClientClass) Alloc() GTTransportClient {
 
 // # Methods
 //
-//   - [GTTransportClient.Capture]
 //   - [GTTransportClient.AllServices]
-//   - [GTTransportClient.ServiceProvider]
-//   - [GTTransportClient.Replayer]
-//   - [GTTransportClient.Loopback]
+//   - [GTTransportClient.Capture]
 //   - [GTTransportClient.Launcher]
+//   - [GTTransportClient.Loopback]
+//   - [GTTransportClient.Replayer]
+//   - [GTTransportClient.ServiceProvider]
 //   - [GTTransportClient.InitWithConnection]
 type GTTransportClient struct {
 	objectivec.Object
@@ -67,24 +67,24 @@ var _ IGTTransportClient = GTTransportClient{}
 //
 // # Methods
 //
-//   - [IGTTransportClient.Capture]
 //   - [IGTTransportClient.AllServices]
-//   - [IGTTransportClient.ServiceProvider]
-//   - [IGTTransportClient.Replayer]
-//   - [IGTTransportClient.Loopback]
+//   - [IGTTransportClient.Capture]
 //   - [IGTTransportClient.Launcher]
+//   - [IGTTransportClient.Loopback]
+//   - [IGTTransportClient.Replayer]
+//   - [IGTTransportClient.ServiceProvider]
 //   - [IGTTransportClient.InitWithConnection]
 type IGTTransportClient interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Capture() objectivec.IObject
 	AllServices() objectivec.IObject
-	ServiceProvider() objectivec.IObject
-	Replayer() objectivec.IObject
-	Loopback() objectivec.IObject
+	Capture() objectivec.IObject
 	Launcher() objectivec.IObject
+	Loopback() objectivec.IObject
+	Replayer() objectivec.IObject
+	ServiceProvider() objectivec.IObject
 	InitWithConnection(connection objectivec.IObject) GTTransportClient
 }
 
@@ -113,28 +113,28 @@ func NewGTTransportClientWithConnection(connection objectivec.IObject) GTTranspo
 	return GTTransportClientFromID(rv)
 }
 
-func (g GTTransportClient) Capture() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("capture"))
-	return objectivec.Object{ID: rv}
-}
 func (g GTTransportClient) AllServices() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("allServices"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTTransportClient) ServiceProvider() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("serviceProvider"))
+func (g GTTransportClient) Capture() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("capture"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTTransportClient) Replayer() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("replayer"))
+func (g GTTransportClient) Launcher() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("launcher"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTTransportClient) Loopback() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("loopback"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTTransportClient) Launcher() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("launcher"))
+func (g GTTransportClient) Replayer() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("replayer"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTTransportClient) ServiceProvider() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("serviceProvider"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTTransportClient) InitWithConnection(connection objectivec.IObject) GTTransportClient {

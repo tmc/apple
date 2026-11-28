@@ -4,7 +4,6 @@ package gputoolsreplay
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -93,12 +92,6 @@ func NewGTTransportMessageReplyContinuationReplayer() GTTransportMessageReplyCon
 	class := getGTTransportMessageReplyContinuationReplayerClass()
 	rv := objc.SendIfResponds[GTTransportMessageReplyContinuationReplayer](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewGTTransportMessageReplyContinuation_replayerWithQueueBlock(queue objectivec.IObject, block unsafe.Pointer) GTTransportMessageReplyContinuationReplayer {
-	instance := getGTTransportMessageReplyContinuationReplayerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:block:"), queue, block)
-	return GTTransportMessageReplyContinuationReplayerFromID(rv)
 }
 
 func (g GTTransportMessageReplyContinuationReplayer) DispatchError(error_ objectivec.IObject) {

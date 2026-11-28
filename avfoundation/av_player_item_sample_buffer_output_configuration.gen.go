@@ -99,3 +99,19 @@ func NewAVPlayerItemSampleBufferOutputConfiguration() AVPlayerItemSampleBufferOu
 func NewPlayerItemSampleBufferOutputConfiguration() AVPlayerItemSampleBufferOutputConfiguration {
 	return NewAVPlayerItemSampleBufferOutputConfiguration()
 }
+
+// NewAVPlayerItemSampleBufferOutputConfigurationChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlayerItemSampleBufferOutputConfigurationChecked() (AVPlayerItemSampleBufferOutputConfiguration, error) {
+	if getAVPlayerItemSampleBufferOutputConfigurationClass().class == 0 {
+		return AVPlayerItemSampleBufferOutputConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlayerItemSampleBufferOutputConfigurationClass().class), objc.Sel("new")) {
+		return AVPlayerItemSampleBufferOutputConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVPlayerItemSampleBufferOutputConfigurationClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVPlayerItemSampleBufferOutputConfiguration{}, objc.ErrInitFailed
+	}
+	return AVPlayerItemSampleBufferOutputConfigurationFromID(rv), nil
+}

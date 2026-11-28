@@ -669,13 +669,41 @@ func (e MPSDeviceOptions) String() string {
 type MPSFColorConversionOptions uint64
 
 const (
-	MPSFColorConversionOptionsPrecisionDefault MPSFColorConversionOptions = 0
+	MPSFColorConversionOptionsNone                 MPSFColorConversionOptions = 0
+	MPSFColorConversionOptionsPrecisionDefault     MPSFColorConversionOptions = 0
+	MPSFColorConversionOptionsPrecisionMask        MPSFColorConversionOptions = 0x3f
+	MPSFColorConversionOptionsReturnGrayscaleAsRGB MPSFColorConversionOptions = 0x100
+	MPSFColorConversionOptionsVerboseLogging       MPSFColorConversionOptions = 0x200
+	MPSFConverisonOptionsPrecisionFloat16          MPSFColorConversionOptions = 11
+	MPSFConverisonOptionsPrecisionFloat32          MPSFColorConversionOptions = 24
+	MPSFConverisonOptionsPrecisionSnorm16          MPSFColorConversionOptions = 15
+	MPSFConverisonOptionsPrecisionSnorm8           MPSFColorConversionOptions = 7
+	MPSFConverisonOptionsPrecisionUnorm16          MPSFColorConversionOptions = 16
+	MPSFConverisonOptionsPrecisionUnorm8           MPSFColorConversionOptions = 8
 )
 
 func (e MPSFColorConversionOptions) String() string {
 	switch e {
-	case MPSFColorConversionOptionsPrecisionDefault:
-		return "MPSFColorConversionOptionsPrecisionDefault"
+	case MPSFColorConversionOptionsNone:
+		return "MPSFColorConversionOptionsNone"
+	case MPSFColorConversionOptionsPrecisionMask:
+		return "MPSFColorConversionOptionsPrecisionMask"
+	case MPSFColorConversionOptionsReturnGrayscaleAsRGB:
+		return "MPSFColorConversionOptionsReturnGrayscaleAsRGB"
+	case MPSFColorConversionOptionsVerboseLogging:
+		return "MPSFColorConversionOptionsVerboseLogging"
+	case MPSFConverisonOptionsPrecisionFloat16:
+		return "MPSFConverisonOptionsPrecisionFloat16"
+	case MPSFConverisonOptionsPrecisionFloat32:
+		return "MPSFConverisonOptionsPrecisionFloat32"
+	case MPSFConverisonOptionsPrecisionSnorm16:
+		return "MPSFConverisonOptionsPrecisionSnorm16"
+	case MPSFConverisonOptionsPrecisionSnorm8:
+		return "MPSFConverisonOptionsPrecisionSnorm8"
+	case MPSFConverisonOptionsPrecisionUnorm16:
+		return "MPSFConverisonOptionsPrecisionUnorm16"
+	case MPSFConverisonOptionsPrecisionUnorm8:
+		return "MPSFConverisonOptionsPrecisionUnorm8"
 	default:
 		return fmt.Sprintf("MPSFColorConversionOptions(%d)", e)
 	}

@@ -1,6 +1,10 @@
 // Code generated from Apple documentation for gputoolsdiagnostics. DO NOT EDIT.
 
 // Package gputoolsdiagnostics provides Go bindings for the gputoolsdiagnostics framework.
+//
+// # Key Types
+//
+//   - [GTSwizzleMTLTrackerLibraryWrapper]
 package gputoolsdiagnostics
 
 import (

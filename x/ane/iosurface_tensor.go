@@ -53,7 +53,7 @@ func NewIOSurfaceTensor(shape []int) (*IOSurfaceTensor, error) {
 
 	// Create IOSurface-backed CVPixelBuffer.
 	attrs := iosurfacePixelBufferAttrs()
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(attrs))
+	defer cfRelease(uintptr(attrs))
 
 	var pixelBuf corevideo.CVPixelBufferRef
 	status := corevideo.CVPixelBufferCreate(
@@ -74,7 +74,7 @@ func NewIOSurfaceTensor(shape []int) (*IOSurfaceTensor, error) {
 	// Verify IOSurface backing.
 	ioSurf := corevideo.CVPixelBufferGetIOSurface(pixelBuf)
 	if ioSurf == nil {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(pixelBuf))
+		cfRelease(uintptr(pixelBuf))
 		return nil, fmt.Errorf("ane: pixel buffer is not IOSurface-backed for shape %v", shape)
 	}
 
@@ -92,7 +92,7 @@ func NewIOSurfaceTensor(shape []int) (*IOSurfaceTensor, error) {
 // Close releases the CVPixelBuffer and its backing IOSurface.
 func (t *IOSurfaceTensor) Close() {
 	if t.pixelBuf != 0 {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(t.pixelBuf))
+		cfRelease(uintptr(t.pixelBuf))
 		t.pixelBuf = 0
 	}
 }
@@ -118,7 +118,7 @@ func (t *IOSurfaceTensor) MLMultiArray() (coreml.MLMultiArray, error) {
 		nsShape[i] = foundation.GetNSNumberClass().NumberWithInteger(d)
 	}
 
-	arr := coreml.NewMultiArrayWithPixelBufferShape(
+	arr := coreml.NewMLMultiArrayWithPixelBufferShape(
 		corevideo.CVImageBufferRef(t.pixelBuf),
 		nsShape,
 	)
@@ -254,9 +254,9 @@ func (t *IOSurfaceTensor) MLFeatureValue() (coreml.MLFeatureValue, error) {
 	if err != nil {
 		return coreml.MLFeatureValue{}, err
 	}
-	fv := coreml.NewFeatureValueWithMultiArray(arr)
+	fv := coreml.NewMLFeatureValueWithMultiArray(arr)
 	if fv.ID == 0 {
-		return coreml.MLFeatureValue{}, fmt.Errorf("ane: NewFeatureValueWithMultiArray returned nil")
+		return coreml.MLFeatureValue{}, fmt.Errorf("ane: NewMLFeatureValueWithMultiArray returned nil")
 	}
 	return fv, nil
 }
@@ -266,9 +266,9 @@ func (t *IOSurfaceTensor) MLFeatureValue() (coreml.MLFeatureValue, error) {
 // Useful when passing the pixel buffer to CoreML and needing to ensure it
 // survives until prediction completes.
 func (t *IOSurfaceTensor) Retain() func() {
-	corefoundation.CFRetain(corefoundation.CFTypeRef(t.pixelBuf))
+	cfRetain(uintptr(t.pixelBuf))
 	return func() {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(t.pixelBuf))
+		cfRelease(uintptr(t.pixelBuf))
 	}
 }
 
@@ -278,21 +278,17 @@ func (t *IOSurfaceTensor) Retain() func() {
 func iosurfacePixelBufferAttrs() corefoundation.CFDictionaryRef {
 	key := cfString("IOSurfacePropertiesKey")
 	emptyDict := corefoundation.CFDictionaryCreate(0, nil, nil, 0, nil, nil)
-	// Convert CFDictionaryRef (uintptr) to unsafe.Pointer via a local,
-	// matching the pattern in surface.go's cfString/cfInt helpers.
-	emptyDictPtr := uintptr(emptyDict)
-	val := *(*unsafe.Pointer)(unsafe.Pointer(&emptyDictPtr))
 
 	dict := corefoundation.CFDictionaryCreate(
 		0,
 		unsafe.Pointer(&key),
-		unsafe.Pointer(&val),
+		unsafe.Pointer(&emptyDict),
 		1,
 		nil,
 		nil,
 	)
 
-	corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(key)))
-	corefoundation.CFRelease(corefoundation.CFTypeRef(emptyDict))
+	cfRelease(uintptr(key))
+	cfRelease(uintptr(emptyDict))
 	return dict
 }

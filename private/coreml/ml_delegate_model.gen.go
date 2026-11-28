@@ -207,7 +207,7 @@ func NewMLDelegateModelWithNameInputDescriptionOutputDescriptionOrderedInputFeat
 }
 
 func (m MLDelegateModel) _finishPredictionAndDispatchPendingPredictions() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_finishPredictionAndDispatchPendingPredictions"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_finishPredictionAndDispatchPendingPredictions"))
 }
 
 // FinishPredictionAndDispatchPendingPredictions is an exported wrapper for the private method _finishPredictionAndDispatchPendingPredictions.
@@ -226,7 +226,7 @@ func (m MLDelegateModel) CanFinishPredictionAndDispatchPendingPredictions() bool
 }
 func (m MLDelegateModel) _predictionFromFeaturesUsingStateOptionsCompletionHandler(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_predictionFromFeatures:usingState:options:completionHandler:"), features, state, options, _block3)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_predictionFromFeatures:usingState:options:completionHandler:"), features, state, options, _block3)
 }
 func (m MLDelegateModel) _predictionFromFeaturesUsingStateOptionsError(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -250,7 +250,7 @@ func (m MLDelegateModel) _predictionsFromBatchOptionsError(batch objectivec.IObj
 }
 func (m MLDelegateModel) _schedulePredictionRequestCompletionHandler(request objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_schedulePredictionRequest:completionHandler:"), request, _block1)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_schedulePredictionRequest:completionHandler:"), request, _block1)
 }
 
 // SchedulePredictionRequestCompletionHandler is an exported wrapper for the private method _schedulePredictionRequestCompletionHandler.
@@ -269,10 +269,10 @@ func (m MLDelegateModel) CanSchedulePredictionRequestCompletionHandler() bool {
 }
 func (m MLDelegateModel) _submitPredictionRequestCompletionHandler(request objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_submitPredictionRequest:completionHandler:"), request, _block1)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_submitPredictionRequest:completionHandler:"), request, _block1)
 }
 func (m MLDelegateModel) _validateStateFeatureNamedBackingMultiArray(named objectivec.IObject, array objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_validateStateFeatureNamed:backingMultiArray:"), named, array)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_validateStateFeatureNamed:backingMultiArray:"), named, array)
 }
 
 // ValidateStateFeatureNamedBackingMultiArray is an exported wrapper for the private method _validateStateFeatureNamedBackingMultiArray.
@@ -301,7 +301,7 @@ func (m MLDelegateModel) ParameterValueForKeyError(key objectivec.IObject) (obje
 }
 func (m MLDelegateModel) PredictionFromFeaturesOptionsCompletionHandler(features objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:options:completionHandler:"), features, options, _block2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("predictionFromFeatures:options:completionHandler:"), features, options, _block2)
 }
 func (m MLDelegateModel) PredictionFromFeaturesOptionsError(features objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -315,7 +315,7 @@ func (m MLDelegateModel) PredictionFromFeaturesOptionsError(features objectivec.
 }
 func (m MLDelegateModel) PredictionFromFeaturesUsingStateOptionsCompletionHandler(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("predictionFromFeatures:usingState:options:completionHandler:"), features, state, options, _block3)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("predictionFromFeatures:usingState:options:completionHandler:"), features, state, options, _block3)
 }
 func (m MLDelegateModel) PredictionFromFeaturesUsingStateOptionsError(features objectivec.IObject, state objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

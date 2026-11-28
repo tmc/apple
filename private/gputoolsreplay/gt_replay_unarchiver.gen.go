@@ -81,14 +81,6 @@ func NewGTReplayUnarchiver() GTReplayUnarchiver {
 	return rv
 }
 
-func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) ProfileClassSet() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("profileClassSet"))
-	return objectivec.Object{ID: rv}
-}
-func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) SessionClassSet() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("sessionClassSet"))
-	return objectivec.Object{ID: rv}
-}
 func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) ASVClassSet() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("ASVClassSet"))
 	return objectivec.Object{ID: rv}
@@ -107,7 +99,7 @@ func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) BatchQueryClassSet() obj
 }
 func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) FirstTopLevelResponseError(response objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("firstTopLevelResponse:error:"), response, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("firstTopLevelResponse:error:"), response, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -115,8 +107,16 @@ func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) FirstTopLevelResponseErr
 	return objectivec.Object{ID: rv}, nil
 
 }
+func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) ProfileClassSet() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("profileClassSet"))
+	return objectivec.Object{ID: rv}
+}
 func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) RootResponseClassSet() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("rootResponseClassSet"))
+	return objectivec.Object{ID: rv}
+}
+func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) SessionClassSet() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("sessionClassSet"))
 	return objectivec.Object{ID: rv}
 }
 func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) ShaderDebugClassSet() objectivec.IObject {
@@ -129,7 +129,7 @@ func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) StreamResponseClassSet()
 }
 func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) TopLevelResponsesError(responses objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("topLevelResponses:error:"), responses, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("topLevelResponses:error:"), responses, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

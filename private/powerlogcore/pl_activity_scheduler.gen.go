@@ -3,8 +3,8 @@
 package powerlogcore
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -46,11 +46,11 @@ func (pc PLActivitySchedulerClass) Alloc() PLActivityScheduler {
 
 // # Methods
 //
+//   - [PLActivityScheduler.Activities]
+//   - [PLActivityScheduler.SetActivities]
 //   - [PLActivityScheduler.CancelActivityWithIdentifier]
 //   - [PLActivityScheduler.LastCompletedDateWithIdentifier]
 //   - [PLActivityScheduler.ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock]
-//   - [PLActivityScheduler.Activities]
-//   - [PLActivityScheduler.SetActivities]
 //   - [PLActivityScheduler.WorkQueue]
 //   - [PLActivityScheduler.SetWorkQueue]
 type PLActivityScheduler struct {
@@ -69,11 +69,11 @@ var _ IPLActivityScheduler = PLActivityScheduler{}
 //
 // # Methods
 //
+//   - [IPLActivityScheduler.Activities]
+//   - [IPLActivityScheduler.SetActivities]
 //   - [IPLActivityScheduler.CancelActivityWithIdentifier]
 //   - [IPLActivityScheduler.LastCompletedDateWithIdentifier]
 //   - [IPLActivityScheduler.ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock]
-//   - [IPLActivityScheduler.Activities]
-//   - [IPLActivityScheduler.SetActivities]
 //   - [IPLActivityScheduler.WorkQueue]
 //   - [IPLActivityScheduler.SetWorkQueue]
 type IPLActivityScheduler interface {
@@ -81,11 +81,11 @@ type IPLActivityScheduler interface {
 
 	// Topic: Methods
 
-	CancelActivityWithIdentifier(identifier objectivec.IObject)
-	LastCompletedDateWithIdentifier(identifier objectivec.IObject) objectivec.IObject
-	ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer, block2 unsafe.Pointer)
 	Activities() foundation.INSDictionary
 	SetActivities(value foundation.INSDictionary)
+	CancelActivityWithIdentifier(identifier objectivec.IObject)
+	LastCompletedDateWithIdentifier(identifier objectivec.IObject) objectivec.IObject
+	ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler, block2 VoidHandler)
 	WorkQueue() objectivec.Object
 	SetWorkQueue(value objectivec.Object)
 }
@@ -116,8 +116,10 @@ func (p PLActivityScheduler) LastCompletedDateWithIdentifier(identifier objectiv
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastCompletedDateWithIdentifier:"), identifier)
 	return objectivec.Object{ID: rv}
 }
-func (p PLActivityScheduler) ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block unsafe.Pointer, block2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleActivityWithIdentifier:withCriteria:withMustRunCriterion:withQueue:withInterruptBlock:withActivityBlock:"), identifier, criteria, criterion, queue, block, block2)
+func (p PLActivityScheduler) ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler, block2 VoidHandler) {
+	_block4, _ := NewVoidBlock(block)
+	_block5, _ := NewVoidBlock(block2)
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleActivityWithIdentifier:withCriteria:withMustRunCriterion:withQueue:withInterruptBlock:withActivityBlock:"), identifier, criteria, criterion, queue, _block4, _block5)
 }
 
 func (_PLActivitySchedulerClass PLActivitySchedulerClass) SharedInstance() PLActivityScheduler {
@@ -138,4 +140,19 @@ func (p PLActivityScheduler) WorkQueue() objectivec.Object {
 }
 func (p PLActivityScheduler) SetWorkQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setWorkQueue:"), value)
+}
+
+// ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlockSync is a synchronous wrapper around [PLActivityScheduler.ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (p PLActivityScheduler) ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlockSync(ctx context.Context, identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler) error {
+	done := make(chan struct{}, 1)
+	p.ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier, criteria, criterion, queue, block, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

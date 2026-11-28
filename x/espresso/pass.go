@@ -2,12 +2,7 @@
 
 package espresso
 
-import (
-	"errors"
-	"fmt"
-
-	"github.com/tmc/apple/private/espresso"
-)
+import "github.com/tmc/apple/private/espresso"
 
 // pass wraps an Espresso pass class.
 type pass struct {
@@ -17,18 +12,19 @@ type pass struct {
 
 func (p *pass) Name() string { return p.name }
 
-// Run reports false without running the pass; see errPassNetwork.
 func (p *pass) Run(n *Network) bool {
-	return false
+	if n == nil || n.closed {
+		return false
+	}
+	// Read the raw Espresso::net* pointer directly from EspressoNetwork._net
+	// (__ptr_) instead of calling EspressoNetwork.Net(), which returns a C++
+	// std::shared_ptr by value (unsupported ABI).
+	netPtr, found := networkNetPointer(n.net)
+	if !found || netPtr == nil {
+		return false
+	}
+	return p.p.RunOnNetwork(netPtr)
 }
-
-// errPassNetwork is why the built-in passes cannot run.
-// -[EspressoCustomPass runOnNetwork:] takes a void * to the network's C++
-// state, which these bindings have no verified way to obtain: -[EspressoNetwork
-// net] returns a std::shared_ptr<Espresso::net> through a caller-supplied
-// buffer, so its binding read x0 instead of the pointer, and the generator
-// now withholds it.
-var errPassNetwork = errors.New("espresso: built-in passes need the network's C++ state, which the bindings cannot obtain")
 
 // Fusion passes.
 
@@ -167,15 +163,15 @@ func Optimize(n *Network) error {
 
 // OptimizeWith applies the given passes in order.
 func OptimizeWith(n *Network, passes ...Pass) error {
+	if n == nil {
+		return ErrNilNetwork
+	}
 	n.mu.Lock()
 	defer n.mu.Unlock()
 	if n.closed {
 		return ErrClosed
 	}
 	for _, p := range passes {
-		if _, ok := p.(*pass); ok {
-			return fmt.Errorf("espresso: pass %s: %w", p.Name(), errPassNetwork)
-		}
 		p.Run(n)
 	}
 	return nil

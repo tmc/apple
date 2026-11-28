@@ -150,8 +150,8 @@ type INSPersistentStoreDescription interface {
 	Configuration() string
 	SetConfiguration(value string)
 	// The connection timeout for the associated store.
-	Timeout() foundation.TimeInterval
-	SetTimeout(value foundation.TimeInterval)
+	Timeout() foundation.NSTimeInterval
+	SetTimeout(value foundation.NSTimeInterval)
 	// The type of store this description represents.
 	Type() string
 	SetType(value string)
@@ -326,11 +326,11 @@ func (p NSPersistentStoreDescription) SetConfiguration(value string) {
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreDescription/timeout
 //
 // [NSPersistentStoreTimeoutOption]: https://developer.apple.com/documentation/CoreData/NSPersistentStoreTimeoutOption
-func (p NSPersistentStoreDescription) Timeout() foundation.TimeInterval {
+func (p NSPersistentStoreDescription) Timeout() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("timeout"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }
-func (p NSPersistentStoreDescription) SetTimeout(value foundation.TimeInterval) {
+func (p NSPersistentStoreDescription) SetTimeout(value foundation.NSTimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setTimeout:"), value)
 }
 

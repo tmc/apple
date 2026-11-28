@@ -44,12 +44,11 @@ func (sc SignpostGPURenderIntervalClass) Alloc() SignpostGPURenderInterval {
 
 // # Methods
 //
-//   - [SignpostGPURenderInterval.IsPotentiallyLong]
-//   - [SignpostGPURenderInterval.InitWithIntervalFrameSeed]
 //   - [SignpostGPURenderInterval.FrameLifetime]
 //   - [SignpostGPURenderInterval.SetFrameLifetime]
 //   - [SignpostGPURenderInterval.FrameSeed]
-//   - [SignpostGPURenderInterval.PotentiallyLong]
+//   - [SignpostGPURenderInterval.InitWithIntervalFrameSeed]
+//   - [SignpostGPURenderInterval.IsPotentiallyLong]
 type SignpostGPURenderInterval struct {
 	SignpostAnimationSubInterval
 }
@@ -66,23 +65,21 @@ var _ ISignpostGPURenderInterval = SignpostGPURenderInterval{}
 //
 // # Methods
 //
-//   - [ISignpostGPURenderInterval.IsPotentiallyLong]
-//   - [ISignpostGPURenderInterval.InitWithIntervalFrameSeed]
 //   - [ISignpostGPURenderInterval.FrameLifetime]
 //   - [ISignpostGPURenderInterval.SetFrameLifetime]
 //   - [ISignpostGPURenderInterval.FrameSeed]
-//   - [ISignpostGPURenderInterval.PotentiallyLong]
+//   - [ISignpostGPURenderInterval.InitWithIntervalFrameSeed]
+//   - [ISignpostGPURenderInterval.IsPotentiallyLong]
 type ISignpostGPURenderInterval interface {
 	ISignpostAnimationSubInterval
 
 	// Topic: Methods
 
-	IsPotentiallyLong() bool
-	InitWithIntervalFrameSeed(interval objectivec.IObject, seed uint32) SignpostGPURenderInterval
 	FrameLifetime() ISignpostFrameLifetimeInterval
 	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
 	FrameSeed() uint32
-	PotentiallyLong() bool
+	InitWithIntervalFrameSeed(interval objectivec.IObject, seed uint32) SignpostGPURenderInterval
+	IsPotentiallyLong() bool
 }
 
 // Init initializes the instance.
@@ -122,10 +119,6 @@ func NewSignpostGPURenderIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct
 	return SignpostGPURenderIntervalFromID(rv)
 }
 
-func (s SignpostGPURenderInterval) IsPotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
-	return rv
-}
 func (s SignpostGPURenderInterval) InitWithIntervalFrameSeed(interval objectivec.IObject, seed uint32) SignpostGPURenderInterval {
 	rv := objc.SendIfResponds[SignpostGPURenderInterval](s.ID, objc.Sel("initWithInterval:frameSeed:"), interval, seed)
 	return rv
@@ -142,7 +135,7 @@ func (s SignpostGPURenderInterval) FrameSeed() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("frameSeed"))
 	return rv
 }
-func (s SignpostGPURenderInterval) PotentiallyLong() bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("potentiallyLong"))
+func (s SignpostGPURenderInterval) IsPotentiallyLong() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
 	return rv
 }

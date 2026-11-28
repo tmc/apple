@@ -11,8 +11,14 @@ import (
 type GanacheBufferViewerSingleFieldDataSource interface {
 	objectivec.IObject
 
+	// Field protocol.
+	Field() objectivec.IObject
+
+	// NumberOfFields protocol.
+	NumberOfFields() uint64
+
 	// ValueForFieldAtIndexRowTypeDataRowDataComponentError protocol.
-	ValueForFieldAtIndexRowTypeDataRowDataComponentError(index uint64, row uint64, type_ uint64, row2 uint64, component uint64, error_ []objectivec.IObject) objectivec.IObject
+	ValueForFieldAtIndexRowTypeDataRowDataComponentError(index uint64, row uint64, type_ uint64, row2 uint64, component uint64) (objectivec.IObject, error)
 }
 
 // GanacheBufferViewerSingleFieldDataSourceObject wraps an existing Objective-C object that conforms to the GanacheBufferViewerSingleFieldDataSource protocol.
@@ -32,7 +38,18 @@ func GanacheBufferViewerSingleFieldDataSourceObjectFromID(id objc.ID) GanacheBuf
 	}
 }
 
-func (o GanacheBufferViewerSingleFieldDataSourceObject) ValueForFieldAtIndexRowTypeDataRowDataComponentError(index uint64, row uint64, type_ uint64, row2 uint64, component uint64, error_ []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("valueForFieldAtIndex:row:type:dataRow:dataComponent:error:"), index, row, type_, row2, component, objectivec.IObjectSliceToNSArray(error_))
+func (o GanacheBufferViewerSingleFieldDataSourceObject) Field() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("field"))
 	return objectivec.Object{ID: rv}
+}
+func (o GanacheBufferViewerSingleFieldDataSourceObject) NumberOfFields() uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("numberOfFields"))
+	return rv
+}
+func (o GanacheBufferViewerSingleFieldDataSourceObject) ValueForFieldAtIndexRowTypeDataRowDataComponentError(index uint64, row uint64, type_ uint64, row2 uint64, component uint64) (objectivec.IObject, error) {
+	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("valueForFieldAtIndex:row:type:dataRow:dataComponent:error:"), index, row, type_, row2, component)
+	if err != nil {
+		return nil, err
+	}
+	return objectivec.Object{ID: rv}, nil
 }

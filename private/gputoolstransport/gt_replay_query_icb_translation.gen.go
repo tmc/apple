@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -43,10 +42,6 @@ func (gc GTReplayQueryICBTranslationClass) Alloc() GTReplayQueryICBTranslation {
 	return rv
 }
 
-// # Methods
-//
-//   - [GTReplayQueryICBTranslation.DispatchUID]
-//   - [GTReplayQueryICBTranslation.SetDispatchUID]
 type GTReplayQueryICBTranslation struct {
 	GTReplayRequest
 }
@@ -60,18 +55,8 @@ func GTReplayQueryICBTranslationFromID(id objc.ID) GTReplayQueryICBTranslation {
 var _ IGTReplayQueryICBTranslation = GTReplayQueryICBTranslation{}
 
 // An interface definition for the [GTReplayQueryICBTranslation] class.
-//
-// # Methods
-//
-//   - [IGTReplayQueryICBTranslation.DispatchUID]
-//   - [IGTReplayQueryICBTranslation.SetDispatchUID]
 type IGTReplayQueryICBTranslation interface {
 	IGTReplayRequest
-
-	// Topic: Methods
-
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -103,12 +88,4 @@ func NewGTReplayQueryICBTranslationWithCoder(coder objectivec.IObject) GTReplayQ
 	instance := getGTReplayQueryICBTranslationClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayQueryICBTranslationFromID(rv)
-}
-
-func (g GTReplayQueryICBTranslation) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayQueryICBTranslation) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
 }

@@ -1,5 +1,3 @@
-//go:build darwin
-
 // Package mil generates MIL (Model Intermediate Language) programs and weight
 // blobs for Apple Neural Engine compilation.
 //

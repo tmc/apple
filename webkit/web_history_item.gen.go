@@ -127,7 +127,7 @@ type IWebHistoryItem interface {
 	// The icon for the receiver’s page, or `nil` if none exists.
 	Icon() appkit.NSImage
 	// The last time and date the receiver’s page was visited.
-	LastVisitedTimeInterval() foundation.TimeInterval
+	LastVisitedTimeInterval() foundation.NSTimeInterval
 }
 
 // Init initializes the instance.
@@ -234,7 +234,7 @@ func (w WebHistoryItem) Icon() appkit.NSImage {
 // See: https://developer.apple.com/documentation/WebKit/WebHistoryItem/lastVisitedTimeInterval
 //
 // [NSDate]: https://developer.apple.com/documentation/Foundation/NSDate
-func (w WebHistoryItem) LastVisitedTimeInterval() foundation.TimeInterval {
+func (w WebHistoryItem) LastVisitedTimeInterval() foundation.NSTimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](w.ID, objc.Sel("lastVisitedTimeInterval"))
-	return foundation.TimeInterval(rv)
+	return foundation.NSTimeInterval(rv)
 }

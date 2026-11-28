@@ -48,27 +48,27 @@ func (gc GTMTLReplayServiceXPCProxyClass) Alloc() GTMTLReplayServiceXPCProxy {
 // # Methods
 //
 //   - [GTMTLReplayServiceXPCProxy.Cancel]
-//   - [GTMTLReplayServiceXPCProxy.Pause]
-//   - [GTMTLReplayServiceXPCProxy.Fetch]
-//   - [GTMTLReplayServiceXPCProxy.Update]
-//   - [GTMTLReplayServiceXPCProxy.RegisterObserver]
-//   - [GTMTLReplayServiceXPCProxy.Display]
-//   - [GTMTLReplayServiceXPCProxy.TerminateProcess]
-//   - [GTMTLReplayServiceXPCProxy.Resume]
 //   - [GTMTLReplayServiceXPCProxy.Decode]
-//   - [GTMTLReplayServiceXPCProxy.LoadError]
-//   - [GTMTLReplayServiceXPCProxy.Query]
 //   - [GTMTLReplayServiceXPCProxy.DeregisterObserver]
-//   - [GTMTLReplayServiceXPCProxy.FetchInto]
-//   - [GTMTLReplayServiceXPCProxy.Profile]
-//   - [GTMTLReplayServiceXPCProxy.Raytrace]
-//   - [GTMTLReplayServiceXPCProxy.Shaderdebug]
-//   - [GTMTLReplayServiceXPCProxy.FlushRpackets]
-//   - [GTMTLReplayServiceXPCProxy.InitWithConnectionServiceInfo]
-//   - [GTMTLReplayServiceXPCProxy.ProcessInfo]
-//   - [GTMTLReplayServiceXPCProxy.ServiceProperties]
 //   - [GTMTLReplayServiceXPCProxy.DeviceUDID]
+//   - [GTMTLReplayServiceXPCProxy.Display]
+//   - [GTMTLReplayServiceXPCProxy.Fetch]
+//   - [GTMTLReplayServiceXPCProxy.FetchInto]
+//   - [GTMTLReplayServiceXPCProxy.FlushRpackets]
+//   - [GTMTLReplayServiceXPCProxy.LoadError]
+//   - [GTMTLReplayServiceXPCProxy.Pause]
+//   - [GTMTLReplayServiceXPCProxy.ProcessInfo]
+//   - [GTMTLReplayServiceXPCProxy.Profile]
+//   - [GTMTLReplayServiceXPCProxy.Query]
+//   - [GTMTLReplayServiceXPCProxy.Raytrace]
+//   - [GTMTLReplayServiceXPCProxy.RegisterObserver]
+//   - [GTMTLReplayServiceXPCProxy.Resume]
 //   - [GTMTLReplayServiceXPCProxy.ServicePort]
+//   - [GTMTLReplayServiceXPCProxy.ServiceProperties]
+//   - [GTMTLReplayServiceXPCProxy.Shaderdebug]
+//   - [GTMTLReplayServiceXPCProxy.TerminateProcess]
+//   - [GTMTLReplayServiceXPCProxy.Update]
+//   - [GTMTLReplayServiceXPCProxy.InitWithConnectionServiceInfo]
 type GTMTLReplayServiceXPCProxy struct {
 	objectivec.Object
 }
@@ -86,54 +86,54 @@ var _ IGTMTLReplayServiceXPCProxy = GTMTLReplayServiceXPCProxy{}
 // # Methods
 //
 //   - [IGTMTLReplayServiceXPCProxy.Cancel]
-//   - [IGTMTLReplayServiceXPCProxy.Pause]
-//   - [IGTMTLReplayServiceXPCProxy.Fetch]
-//   - [IGTMTLReplayServiceXPCProxy.Update]
-//   - [IGTMTLReplayServiceXPCProxy.RegisterObserver]
-//   - [IGTMTLReplayServiceXPCProxy.Display]
-//   - [IGTMTLReplayServiceXPCProxy.TerminateProcess]
-//   - [IGTMTLReplayServiceXPCProxy.Resume]
 //   - [IGTMTLReplayServiceXPCProxy.Decode]
-//   - [IGTMTLReplayServiceXPCProxy.LoadError]
-//   - [IGTMTLReplayServiceXPCProxy.Query]
 //   - [IGTMTLReplayServiceXPCProxy.DeregisterObserver]
-//   - [IGTMTLReplayServiceXPCProxy.FetchInto]
-//   - [IGTMTLReplayServiceXPCProxy.Profile]
-//   - [IGTMTLReplayServiceXPCProxy.Raytrace]
-//   - [IGTMTLReplayServiceXPCProxy.Shaderdebug]
-//   - [IGTMTLReplayServiceXPCProxy.FlushRpackets]
-//   - [IGTMTLReplayServiceXPCProxy.InitWithConnectionServiceInfo]
-//   - [IGTMTLReplayServiceXPCProxy.ProcessInfo]
-//   - [IGTMTLReplayServiceXPCProxy.ServiceProperties]
 //   - [IGTMTLReplayServiceXPCProxy.DeviceUDID]
+//   - [IGTMTLReplayServiceXPCProxy.Display]
+//   - [IGTMTLReplayServiceXPCProxy.Fetch]
+//   - [IGTMTLReplayServiceXPCProxy.FetchInto]
+//   - [IGTMTLReplayServiceXPCProxy.FlushRpackets]
+//   - [IGTMTLReplayServiceXPCProxy.LoadError]
+//   - [IGTMTLReplayServiceXPCProxy.Pause]
+//   - [IGTMTLReplayServiceXPCProxy.ProcessInfo]
+//   - [IGTMTLReplayServiceXPCProxy.Profile]
+//   - [IGTMTLReplayServiceXPCProxy.Query]
+//   - [IGTMTLReplayServiceXPCProxy.Raytrace]
+//   - [IGTMTLReplayServiceXPCProxy.RegisterObserver]
+//   - [IGTMTLReplayServiceXPCProxy.Resume]
 //   - [IGTMTLReplayServiceXPCProxy.ServicePort]
+//   - [IGTMTLReplayServiceXPCProxy.ServiceProperties]
+//   - [IGTMTLReplayServiceXPCProxy.Shaderdebug]
+//   - [IGTMTLReplayServiceXPCProxy.TerminateProcess]
+//   - [IGTMTLReplayServiceXPCProxy.Update]
+//   - [IGTMTLReplayServiceXPCProxy.InitWithConnectionServiceInfo]
 type IGTMTLReplayServiceXPCProxy interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	Cancel(cancel uint64) bool
-	Pause(pause uint64) bool
-	Fetch(fetch objectivec.IObject) objectivec.IObject
-	Update(update objectivec.IObject) objectivec.IObject
-	RegisterObserver(observer objectivec.IObject) uint64
-	Display(display objectivec.IObject)
-	TerminateProcess()
-	Resume(resume uint64) bool
 	Decode(decode objectivec.IObject) objectivec.IObject
-	LoadError(load objectivec.IObject) (bool, error)
-	Query(query objectivec.IObject) objectivec.IObject
 	DeregisterObserver(observer uint64)
-	FetchInto(into objectivec.IObject) objectivec.IObject
-	Profile(profile objectivec.IObject) objectivec.IObject
-	Raytrace(raytrace objectivec.IObject) objectivec.IObject
-	Shaderdebug(shaderdebug objectivec.IObject) objectivec.IObject
-	FlushRpackets() objectivec.IObject
-	InitWithConnectionServiceInfo(connection objectivec.IObject, info objectivec.IObject) GTMTLReplayServiceXPCProxy
-	ProcessInfo() IGTProcessInfo
-	ServiceProperties() IGTServiceProperties
 	DeviceUDID() string
+	Display(display objectivec.IObject)
+	Fetch(fetch objectivec.IObject) objectivec.IObject
+	FetchInto(into objectivec.IObject) objectivec.IObject
+	FlushRpackets() objectivec.IObject
+	LoadError(load objectivec.IObject) (bool, error)
+	Pause(pause uint64) bool
+	ProcessInfo() IGTProcessInfo
+	Profile(profile objectivec.IObject) objectivec.IObject
+	Query(query objectivec.IObject) objectivec.IObject
+	Raytrace(raytrace objectivec.IObject) objectivec.IObject
+	RegisterObserver(observer objectivec.IObject) uint64
+	Resume(resume uint64) bool
 	ServicePort() uint64
+	ServiceProperties() IGTServiceProperties
+	Shaderdebug(shaderdebug objectivec.IObject) objectivec.IObject
+	TerminateProcess()
+	Update(update objectivec.IObject) objectivec.IObject
+	InitWithConnectionServiceInfo(connection objectivec.IObject, info objectivec.IObject) GTMTLReplayServiceXPCProxy
 }
 
 // Init initializes the instance.
@@ -165,39 +165,31 @@ func (g GTMTLReplayServiceXPCProxy) Cancel(cancel uint64) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("cancel:"), cancel)
 	return rv
 }
-func (g GTMTLReplayServiceXPCProxy) Pause(pause uint64) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("pause:"), pause)
-	return rv
+func (g GTMTLReplayServiceXPCProxy) Decode(decode objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("decode:"), decode)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayServiceXPCProxy) DeregisterObserver(observer uint64) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+}
+func (g GTMTLReplayServiceXPCProxy) Display(display objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("display:"), display)
 }
 func (g GTMTLReplayServiceXPCProxy) Fetch(fetch objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fetch:"), fetch)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayServiceXPCProxy) Update(update objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:"), update)
+func (g GTMTLReplayServiceXPCProxy) FetchInto(into objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fetchInto:"), into)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
-	return rv
-}
-func (g GTMTLReplayServiceXPCProxy) Display(display objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("display:"), display)
-}
-func (g GTMTLReplayServiceXPCProxy) TerminateProcess() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("terminateProcess"))
-}
-func (g GTMTLReplayServiceXPCProxy) Resume(resume uint64) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("resume:"), resume)
-	return rv
-}
-func (g GTMTLReplayServiceXPCProxy) Decode(decode objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("decode:"), decode)
+func (g GTMTLReplayServiceXPCProxy) FlushRpackets() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flushRpackets"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayServiceXPCProxy) LoadError(load objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("load:error:"), load, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("load:error:"), load, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -208,31 +200,39 @@ func (g GTMTLReplayServiceXPCProxy) LoadError(load objectivec.IObject) (bool, er
 	return rv, nil
 
 }
-func (g GTMTLReplayServiceXPCProxy) Query(query objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("query:"), query)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayServiceXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
-}
-func (g GTMTLReplayServiceXPCProxy) FetchInto(into objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fetchInto:"), into)
-	return objectivec.Object{ID: rv}
+func (g GTMTLReplayServiceXPCProxy) Pause(pause uint64) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("pause:"), pause)
+	return rv
 }
 func (g GTMTLReplayServiceXPCProxy) Profile(profile objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("profile:"), profile)
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayServiceXPCProxy) Query(query objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("query:"), query)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayServiceXPCProxy) Raytrace(raytrace objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("raytrace:"), raytrace)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
+	return rv
+}
+func (g GTMTLReplayServiceXPCProxy) Resume(resume uint64) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("resume:"), resume)
+	return rv
+}
 func (g GTMTLReplayServiceXPCProxy) Shaderdebug(shaderdebug objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shaderdebug:"), shaderdebug)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayServiceXPCProxy) FlushRpackets() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flushRpackets"))
+func (g GTMTLReplayServiceXPCProxy) TerminateProcess() {
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("terminateProcess"))
+}
+func (g GTMTLReplayServiceXPCProxy) Update(update objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:"), update)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayServiceXPCProxy) InitWithConnectionServiceInfo(connection objectivec.IObject, info objectivec.IObject) GTMTLReplayServiceXPCProxy {
@@ -240,19 +240,19 @@ func (g GTMTLReplayServiceXPCProxy) InitWithConnectionServiceInfo(connection obj
 	return rv
 }
 
-func (g GTMTLReplayServiceXPCProxy) ProcessInfo() IGTProcessInfo {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processInfo"))
-	return GTProcessInfoFromID(objc.ID(rv))
-}
-func (g GTMTLReplayServiceXPCProxy) ServiceProperties() IGTServiceProperties {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("serviceProperties"))
-	return GTServicePropertiesFromID(objc.ID(rv))
-}
 func (g GTMTLReplayServiceXPCProxy) DeviceUDID() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceUDID"))
 	return foundation.NSStringFromID(rv).String()
 }
+func (g GTMTLReplayServiceXPCProxy) ProcessInfo() IGTProcessInfo {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processInfo"))
+	return GTProcessInfoFromID(objc.ID(rv))
+}
 func (g GTMTLReplayServiceXPCProxy) ServicePort() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("servicePort"))
 	return rv
+}
+func (g GTMTLReplayServiceXPCProxy) ServiceProperties() IGTServiceProperties {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("serviceProperties"))
+	return GTServicePropertiesFromID(objc.ID(rv))
 }

@@ -3,6 +3,7 @@
 package symbolicationdt
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -46,37 +47,34 @@ func (dc DvtVMUObjectGraphClass) Alloc() DvtVMUObjectGraph {
 
 // # Methods
 //
+//   - [DvtVMUObjectGraph._commonHighAddressBit]
+//   - [DvtVMUObjectGraph._compareWithGraphAndMarkOnMatch]
+//   - [DvtVMUObjectGraph._modifyDerivativeGraphCount]
+//   - [DvtVMUObjectGraph._refineTypesWithOverlay]
+//   - [DvtVMUObjectGraph.AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset]
+//   - [DvtVMUObjectGraph.CreateMapForIntersectGraph]
+//   - [DvtVMUObjectGraph.CreateMapForMinusGraph]
+//   - [DvtVMUObjectGraph.EnumerateMarkedObjectsWithBlock]
+//   - [DvtVMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock]
+//   - [DvtVMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock]
+//   - [DvtVMUObjectGraph.EnumerateObjectsWithBlock]
+//   - [DvtVMUObjectGraph.EnumerateReferencesOfNodeWithBlock]
+//   - [DvtVMUObjectGraph.EnumerateReferencesWithBlock]
+//   - [DvtVMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
+//   - [DvtVMUObjectGraph.IndexedClassInfos]
+//   - [DvtVMUObjectGraph.SetIndexedClassInfos]
+//   - [DvtVMUObjectGraph.InternalizeNodes]
+//   - [DvtVMUObjectGraph.IsGroupNode]
+//   - [DvtVMUObjectGraph.IsRootNode]
+//   - [DvtVMUObjectGraph.NodeForAddress]
+//   - [DvtVMUObjectGraph.NodeReferencedFromSourceNodeByIvarWithName]
+//   - [DvtVMUObjectGraph.ScanTypeOfReferenceWithName]
+//   - [DvtVMUObjectGraph.SetClassInfoIndexForNode]
 //   - [DvtVMUObjectGraph.StronglyConnectedComponentSearchWithRecorder]
 //   - [DvtVMUObjectGraph.SubgraphWithShortestPathsFromNodeToNodes]
 //   - [DvtVMUObjectGraph.SubgraphWithUniquePathsFromNodeToNodes]
-//   - [DvtVMUObjectGraph.IsGroupNode]
-//   - [DvtVMUObjectGraph.IsRootNode]
-//   - [DvtVMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
-//   - [DvtVMUObjectGraph.InternalizeNodes]
-//   - [DvtVMUObjectGraph._commonHighAddressBit]
-//   - [DvtVMUObjectGraph.SetClassInfoIndexForNode]
-//   - [DvtVMUObjectGraph.AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset]
-//   - [DvtVMUObjectGraph.ScanTypeOfReferenceWithName]
-//   - [DvtVMUObjectGraph.NodeForAddress]
-//   - [DvtVMUObjectGraph.EnumerateObjectsWithBlock]
-//   - [DvtVMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock]
-//   - [DvtVMUObjectGraph.EnumerateMarkedObjectsWithBlock]
-//   - [DvtVMUObjectGraph.EnumerateReferencesWithBlock]
-//   - [DvtVMUObjectGraph.EnumerateReferencesOfNodeWithBlock]
-//   - [DvtVMUObjectGraph.NodeReferencedFromSourceNodeByIvarWithName]
-//   - [DvtVMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock]
-//   - [DvtVMUObjectGraph.NodeDetails]
-//   - [DvtVMUObjectGraph.ReferenceInfoWithName]
-//   - [DvtVMUObjectGraph._rawReferenceInfoWithName]
-//   - [DvtVMUObjectGraph._modifyDerivativeGraphCount]
-//   - [DvtVMUObjectGraph._refineTypesWithOverlay]
-//   - [DvtVMUObjectGraph._compareWithGraphAndMarkOnMatch]
-//   - [DvtVMUObjectGraph.CreateMapForMinusGraph]
-//   - [DvtVMUObjectGraph.CreateMapForIntersectGraph]
 //   - [DvtVMUObjectGraph.InitWithNodeCountNodeProvider]
 //   - [DvtVMUObjectGraph.InitWithNodesNoCopyNodeCount]
-//   - [DvtVMUObjectGraph.IndexedClassInfos]
-//   - [DvtVMUObjectGraph.SetIndexedClassInfos]
 type DvtVMUObjectGraph struct {
 	DvtVMUDirectedGraph
 }
@@ -96,73 +94,67 @@ var _ IDvtVMUObjectGraph = DvtVMUObjectGraph{}
 //
 // # Methods
 //
+//   - [IDvtVMUObjectGraph._commonHighAddressBit]
+//   - [IDvtVMUObjectGraph._compareWithGraphAndMarkOnMatch]
+//   - [IDvtVMUObjectGraph._modifyDerivativeGraphCount]
+//   - [IDvtVMUObjectGraph._refineTypesWithOverlay]
+//   - [IDvtVMUObjectGraph.AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset]
+//   - [IDvtVMUObjectGraph.CreateMapForIntersectGraph]
+//   - [IDvtVMUObjectGraph.CreateMapForMinusGraph]
+//   - [IDvtVMUObjectGraph.EnumerateMarkedObjectsWithBlock]
+//   - [IDvtVMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock]
+//   - [IDvtVMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock]
+//   - [IDvtVMUObjectGraph.EnumerateObjectsWithBlock]
+//   - [IDvtVMUObjectGraph.EnumerateReferencesOfNodeWithBlock]
+//   - [IDvtVMUObjectGraph.EnumerateReferencesWithBlock]
+//   - [IDvtVMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
+//   - [IDvtVMUObjectGraph.IndexedClassInfos]
+//   - [IDvtVMUObjectGraph.SetIndexedClassInfos]
+//   - [IDvtVMUObjectGraph.InternalizeNodes]
+//   - [IDvtVMUObjectGraph.IsGroupNode]
+//   - [IDvtVMUObjectGraph.IsRootNode]
+//   - [IDvtVMUObjectGraph.NodeForAddress]
+//   - [IDvtVMUObjectGraph.NodeReferencedFromSourceNodeByIvarWithName]
+//   - [IDvtVMUObjectGraph.ScanTypeOfReferenceWithName]
+//   - [IDvtVMUObjectGraph.SetClassInfoIndexForNode]
 //   - [IDvtVMUObjectGraph.StronglyConnectedComponentSearchWithRecorder]
 //   - [IDvtVMUObjectGraph.SubgraphWithShortestPathsFromNodeToNodes]
 //   - [IDvtVMUObjectGraph.SubgraphWithUniquePathsFromNodeToNodes]
-//   - [IDvtVMUObjectGraph.IsGroupNode]
-//   - [IDvtVMUObjectGraph.IsRootNode]
-//   - [IDvtVMUObjectGraph.HasClassInfosDerivedFromStackBacktraces]
-//   - [IDvtVMUObjectGraph.InternalizeNodes]
-//   - [IDvtVMUObjectGraph._commonHighAddressBit]
-//   - [IDvtVMUObjectGraph.SetClassInfoIndexForNode]
-//   - [IDvtVMUObjectGraph.AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset]
-//   - [IDvtVMUObjectGraph.ScanTypeOfReferenceWithName]
-//   - [IDvtVMUObjectGraph.NodeForAddress]
-//   - [IDvtVMUObjectGraph.EnumerateObjectsWithBlock]
-//   - [IDvtVMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock]
-//   - [IDvtVMUObjectGraph.EnumerateMarkedObjectsWithBlock]
-//   - [IDvtVMUObjectGraph.EnumerateReferencesWithBlock]
-//   - [IDvtVMUObjectGraph.EnumerateReferencesOfNodeWithBlock]
-//   - [IDvtVMUObjectGraph.NodeReferencedFromSourceNodeByIvarWithName]
-//   - [IDvtVMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock]
-//   - [IDvtVMUObjectGraph.NodeDetails]
-//   - [IDvtVMUObjectGraph.ReferenceInfoWithName]
-//   - [IDvtVMUObjectGraph._rawReferenceInfoWithName]
-//   - [IDvtVMUObjectGraph._modifyDerivativeGraphCount]
-//   - [IDvtVMUObjectGraph._refineTypesWithOverlay]
-//   - [IDvtVMUObjectGraph._compareWithGraphAndMarkOnMatch]
-//   - [IDvtVMUObjectGraph.CreateMapForMinusGraph]
-//   - [IDvtVMUObjectGraph.CreateMapForIntersectGraph]
 //   - [IDvtVMUObjectGraph.InitWithNodeCountNodeProvider]
 //   - [IDvtVMUObjectGraph.InitWithNodesNoCopyNodeCount]
-//   - [IDvtVMUObjectGraph.IndexedClassInfos]
-//   - [IDvtVMUObjectGraph.SetIndexedClassInfos]
 type IDvtVMUObjectGraph interface {
 	IDvtVMUDirectedGraph
 
 	// Topic: Methods
 
-	StronglyConnectedComponentSearchWithRecorder(search uint32, recorder unsafe.Pointer)
-	SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
-	SubgraphWithUniquePathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
-	IsGroupNode(node uint32) bool
-	IsRootNode(node uint32) bool
-	HasClassInfosDerivedFromStackBacktraces() bool
-	InternalizeNodes()
 	_commonHighAddressBit() bool
-	SetClassInfoIndexForNode(index uint32, node uint32)
-	AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset(node uint32, offset uint64, type_ uint32, node2 uint32, offset2 uint64) uint32
-	ScanTypeOfReferenceWithName(name uint32) uint32
-	NodeForAddress(address uint64) uint32
-	EnumerateObjectsWithBlock(block unsafe.Pointer) uint32
-	EnumerateObjectsOfGroupNodeWithBlock(node uint32, block unsafe.Pointer) uint32
-	EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block unsafe.Pointer) uint32
-	EnumerateReferencesWithBlock(block unsafe.Pointer) uint32
-	EnumerateReferencesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32
-	NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32
-	EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block unsafe.Pointer) uint32
-	NodeDetails(details uint32) unsafe.Pointer
-	ReferenceInfoWithName(name uint32) unsafe.Pointer
-	_rawReferenceInfoWithName(name uint32) unsafe.Pointer
-	_modifyDerivativeGraphCount(count int)
-	_refineTypesWithOverlay(overlay objectivec.IObject)
 	_compareWithGraphAndMarkOnMatch(graph objectivec.IObject, match bool) unsafe.Pointer
-	CreateMapForMinusGraph(graph objectivec.IObject) unsafe.Pointer
+	_modifyDerivativeGraphCount(count int32)
+	_refineTypesWithOverlay(overlay objectivec.IObject)
+	AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset(node uint32, offset uint64, type_ uint32, node2 uint32, offset2 uint64) uint32
 	CreateMapForIntersectGraph(graph objectivec.IObject) unsafe.Pointer
-	InitWithNodeCountNodeProvider(count uint32, provider unsafe.Pointer) DvtVMUObjectGraph
-	InitWithNodesNoCopyNodeCount(copy_ *uintptr, count uint32) DvtVMUObjectGraph
+	CreateMapForMinusGraph(graph objectivec.IObject) unsafe.Pointer
+	EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block VoidHandler) uint32
+	EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block VoidHandler) uint32
+	EnumerateObjectsOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32
+	EnumerateObjectsWithBlock(block VoidHandler) uint32
+	EnumerateReferencesOfNodeWithBlock(node uint32, block VoidHandler) uint32
+	EnumerateReferencesWithBlock(block VoidHandler) uint32
+	HasClassInfosDerivedFromStackBacktraces() bool
 	IndexedClassInfos() IDvtVMUClassInfoMap
 	SetIndexedClassInfos(value IDvtVMUClassInfoMap)
+	InternalizeNodes()
+	IsGroupNode(node uint32) bool
+	IsRootNode(node uint32) bool
+	NodeForAddress(address uint64) uint32
+	NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32
+	ScanTypeOfReferenceWithName(name uint32) uint32
+	SetClassInfoIndexForNode(index uint32, node uint32)
+	StronglyConnectedComponentSearchWithRecorder(search uint32, recorder VoidHandler)
+	SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
+	SubgraphWithUniquePathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject
+	InitWithNodeCountNodeProvider(count uint32, provider VoidHandler) DvtVMUObjectGraph
+	InitWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) DvtVMUObjectGraph
 }
 
 // Init initializes the instance.
@@ -184,7 +176,7 @@ func NewDvtVMUObjectGraph() DvtVMUObjectGraph {
 	return rv
 }
 
-func NewDVT_VMUObjectGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUObjectGraph, error) {
+func NewDvtVMUObjectGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUObjectGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUObjectGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
@@ -198,31 +190,25 @@ func NewDVT_VMUObjectGraphWithArchivedVersionOptionsDiskLogsError(archived objec
 	return DvtVMUObjectGraphFromID(rv), nil
 }
 
-func NewDVT_VMUObjectGraphWithNodeCountNodeProvider(count uint32, provider unsafe.Pointer) DvtVMUObjectGraph {
-	instance := getDvtVMUObjectGraphClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodeCount:nodeProvider:"), count, provider)
-	return DvtVMUObjectGraphFromID(rv)
-}
-
-func NewDVT_VMUObjectGraphWithNodes(nodes uint32) DvtVMUObjectGraph {
+func NewDvtVMUObjectGraphWithNodes(nodes uint32) DvtVMUObjectGraph {
 	instance := getDvtVMUObjectGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodes:"), nodes)
 	return DvtVMUObjectGraphFromID(rv)
 }
 
-func NewDVT_VMUObjectGraphWithNodesNoCopyNodeCount(copy_ *uintptr, count uint32) DvtVMUObjectGraph {
+func NewDvtVMUObjectGraphWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) DvtVMUObjectGraph {
 	instance := getDvtVMUObjectGraphClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), copy_, count)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), unsafe.Pointer(copy_), count)
 	return DvtVMUObjectGraphFromID(rv)
 }
 
-func NewDVT_VMUObjectGraphWithPlistRepresentation(representation objectivec.IObject) DvtVMUObjectGraph {
+func NewDvtVMUObjectGraphWithPlistRepresentation(representation objectivec.IObject) DvtVMUObjectGraph {
 	instance := getDvtVMUObjectGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:"), representation)
 	return DvtVMUObjectGraphFromID(rv)
 }
 
-func NewDVT_VMUObjectGraphWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUObjectGraph, error) {
+func NewDvtVMUObjectGraphWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUObjectGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUObjectGraphClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
@@ -236,32 +222,6 @@ func NewDVT_VMUObjectGraphWithPlistRepresentationError(representation objectivec
 	return DvtVMUObjectGraphFromID(rv), nil
 }
 
-func (d DvtVMUObjectGraph) StronglyConnectedComponentSearchWithRecorder(search uint32, recorder unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stronglyConnectedComponentSearch:withRecorder:"), search, recorder)
-}
-func (d DvtVMUObjectGraph) SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subgraphWithShortestPathsFromNode:toNodes:"), node, nodes)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUObjectGraph) SubgraphWithUniquePathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subgraphWithUniquePathsFromNode:toNodes:"), node, nodes)
-	return objectivec.Object{ID: rv}
-}
-func (d DvtVMUObjectGraph) IsGroupNode(node uint32) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isGroupNode:"), node)
-	return rv
-}
-func (d DvtVMUObjectGraph) IsRootNode(node uint32) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRootNode:"), node)
-	return rv
-}
-func (d DvtVMUObjectGraph) HasClassInfosDerivedFromStackBacktraces() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasClassInfosDerivedFromStackBacktraces"))
-	return rv
-}
-func (d DvtVMUObjectGraph) InternalizeNodes() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("internalizeNodes"))
-}
 func (d DvtVMUObjectGraph) _commonHighAddressBit() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_commonHighAddressBit"))
 	return rv
@@ -280,81 +240,30 @@ func (d DvtVMUObjectGraph) CommonHighAddressBit() (bool, error) {
 func (d DvtVMUObjectGraph) CanCommonHighAddressBit() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_commonHighAddressBit"))
 }
-func (d DvtVMUObjectGraph) SetClassInfoIndexForNode(index uint32, node uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setClassInfoIndex:forNode:"), index, node)
-}
-func (d DvtVMUObjectGraph) AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset(node uint32, offset uint64, type_ uint32, node2 uint32, offset2 uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addEdgeFromNode:sourceOffset:withScanType:toNode:destinationOffset:"), node, offset, type_, node2, offset2)
-	return rv
-}
-func (d DvtVMUObjectGraph) ScanTypeOfReferenceWithName(name uint32) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("scanTypeOfReferenceWithName:"), name)
-	return rv
-}
-func (d DvtVMUObjectGraph) NodeForAddress(address uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeForAddress:"), address)
-	return rv
-}
-func (d DvtVMUObjectGraph) EnumerateObjectsWithBlock(block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsWithBlock:"), block)
-	return rv
-}
-func (d DvtVMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlock(node uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsOfGroupNode:withBlock:"), node, block)
-	return rv
-}
-func (d DvtVMUObjectGraph) EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateMarkedObjects:withBlock:"), objects, block)
-	return rv
-}
-func (d DvtVMUObjectGraph) EnumerateReferencesWithBlock(block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateReferencesWithBlock:"), block)
-	return rv
-}
-func (d DvtVMUObjectGraph) EnumerateReferencesOfNodeWithBlock(node uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateReferencesOfNode:withBlock:"), node, block)
-	return rv
-}
-func (d DvtVMUObjectGraph) NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeReferencedFromSourceNode:byIvarWithName:"), node, name)
-	return rv
-}
-func (d DvtVMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block unsafe.Pointer) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsContainedInCollection:withBlock:"), collection, block)
-	return rv
-}
-func (d DvtVMUObjectGraph) NodeDetails(details uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("nodeDetails:"), details)
-	return rv
-}
-func (d DvtVMUObjectGraph) ReferenceInfoWithName(name uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("referenceInfoWithName:"), name)
-	return rv
-}
-func (d DvtVMUObjectGraph) _rawReferenceInfoWithName(name uint32) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("_rawReferenceInfoWithName:"), name)
+func (d DvtVMUObjectGraph) _compareWithGraphAndMarkOnMatch(graph objectivec.IObject, match bool) unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:"), graph, match)
 	return rv
 }
 
-// RawReferenceInfoWithName is an exported wrapper for the private method _rawReferenceInfoWithName.
-func (d DvtVMUObjectGraph) RawReferenceInfoWithName(name uint32) (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_rawReferenceInfoWithName:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_rawReferenceInfoWithName:"}
+// CompareWithGraphAndMarkOnMatch is an exported wrapper for the private method _compareWithGraphAndMarkOnMatch.
+func (d DvtVMUObjectGraph) CompareWithGraphAndMarkOnMatch(graph objectivec.IObject, match bool) (unsafe.Pointer, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_compareWithGraph:andMarkOnMatch:"}
 		return nil, err
 	}
-	return d._rawReferenceInfoWithName(name), nil
+	return d._compareWithGraphAndMarkOnMatch(graph, match), nil
 }
 
-// CanRawReferenceInfoWithName reports whether the receiver responds to the private selector _rawReferenceInfoWithName:.
-func (d DvtVMUObjectGraph) CanRawReferenceInfoWithName() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_rawReferenceInfoWithName:"))
+// CanCompareWithGraphAndMarkOnMatch reports whether the receiver responds to the private selector _compareWithGraph:andMarkOnMatch:.
+func (d DvtVMUObjectGraph) CanCompareWithGraphAndMarkOnMatch() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:"))
 }
-func (d DvtVMUObjectGraph) _modifyDerivativeGraphCount(count int) {
+func (d DvtVMUObjectGraph) _modifyDerivativeGraphCount(count int32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_modifyDerivativeGraphCount:"), count)
 }
 
 // ModifyDerivativeGraphCount is an exported wrapper for the private method _modifyDerivativeGraphCount.
-func (d DvtVMUObjectGraph) ModifyDerivativeGraphCount(count int) error {
+func (d DvtVMUObjectGraph) ModifyDerivativeGraphCount(count int32) error {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_modifyDerivativeGraphCount:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_modifyDerivativeGraphCount:"}
 		return err
@@ -385,38 +294,97 @@ func (d DvtVMUObjectGraph) RefineTypesWithOverlay(overlay objectivec.IObject) er
 func (d DvtVMUObjectGraph) CanRefineTypesWithOverlay() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_refineTypesWithOverlay:"))
 }
-func (d DvtVMUObjectGraph) _compareWithGraphAndMarkOnMatch(graph objectivec.IObject, match bool) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:"), graph, match)
-	return rv
-}
-
-// CompareWithGraphAndMarkOnMatch is an exported wrapper for the private method _compareWithGraphAndMarkOnMatch.
-func (d DvtVMUObjectGraph) CompareWithGraphAndMarkOnMatch(graph objectivec.IObject, match bool) (unsafe.Pointer, error) {
-	if !objc.RespondsToSelector(d.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_compareWithGraph:andMarkOnMatch:"}
-		return nil, err
-	}
-	return d._compareWithGraphAndMarkOnMatch(graph, match), nil
-}
-
-// CanCompareWithGraphAndMarkOnMatch reports whether the receiver responds to the private selector _compareWithGraph:andMarkOnMatch:.
-func (d DvtVMUObjectGraph) CanCompareWithGraphAndMarkOnMatch() bool {
-	return objc.RespondsToSelector(d.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:"))
-}
-func (d DvtVMUObjectGraph) CreateMapForMinusGraph(graph objectivec.IObject) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("createMapForMinusGraph:"), graph)
+func (d DvtVMUObjectGraph) AddEdgeFromNodeSourceOffsetWithScanTypeToNodeDestinationOffset(node uint32, offset uint64, type_ uint32, node2 uint32, offset2 uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("addEdgeFromNode:sourceOffset:withScanType:toNode:destinationOffset:"), node, offset, type_, node2, offset2)
 	return rv
 }
 func (d DvtVMUObjectGraph) CreateMapForIntersectGraph(graph objectivec.IObject) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("createMapForIntersectGraph:"), graph)
 	return rv
 }
-func (d DvtVMUObjectGraph) InitWithNodeCountNodeProvider(count uint32, provider unsafe.Pointer) DvtVMUObjectGraph {
-	rv := objc.SendIfResponds[DvtVMUObjectGraph](d.ID, objc.Sel("initWithNodeCount:nodeProvider:"), count, provider)
+func (d DvtVMUObjectGraph) CreateMapForMinusGraph(graph objectivec.IObject) unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("createMapForMinusGraph:"), graph)
 	return rv
 }
-func (d DvtVMUObjectGraph) InitWithNodesNoCopyNodeCount(copy_ *uintptr, count uint32) DvtVMUObjectGraph {
-	rv := objc.SendIfResponds[DvtVMUObjectGraph](d.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), copy_, count)
+func (d DvtVMUObjectGraph) EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateMarkedObjects:withBlock:"), objects, _block1)
+	return rv
+}
+func (d DvtVMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsContainedInCollection:withBlock:"), collection, _block1)
+	return rv
+}
+func (d DvtVMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsOfGroupNode:withBlock:"), node, _block1)
+	return rv
+}
+func (d DvtVMUObjectGraph) EnumerateObjectsWithBlock(block VoidHandler) uint32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsWithBlock:"), _block0)
+	return rv
+}
+func (d DvtVMUObjectGraph) EnumerateReferencesOfNodeWithBlock(node uint32, block VoidHandler) uint32 {
+	_block1, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateReferencesOfNode:withBlock:"), node, _block1)
+	return rv
+}
+func (d DvtVMUObjectGraph) EnumerateReferencesWithBlock(block VoidHandler) uint32 {
+	_block0, _ := NewVoidBlock(block)
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateReferencesWithBlock:"), _block0)
+	return rv
+}
+func (d DvtVMUObjectGraph) HasClassInfosDerivedFromStackBacktraces() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasClassInfosDerivedFromStackBacktraces"))
+	return rv
+}
+func (d DvtVMUObjectGraph) InternalizeNodes() {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("internalizeNodes"))
+}
+func (d DvtVMUObjectGraph) IsGroupNode(node uint32) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isGroupNode:"), node)
+	return rv
+}
+func (d DvtVMUObjectGraph) IsRootNode(node uint32) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRootNode:"), node)
+	return rv
+}
+func (d DvtVMUObjectGraph) NodeForAddress(address uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeForAddress:"), address)
+	return rv
+}
+func (d DvtVMUObjectGraph) NodeReferencedFromSourceNodeByIvarWithName(node uint32, name objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("nodeReferencedFromSourceNode:byIvarWithName:"), node, name)
+	return rv
+}
+func (d DvtVMUObjectGraph) ScanTypeOfReferenceWithName(name uint32) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("scanTypeOfReferenceWithName:"), name)
+	return rv
+}
+func (d DvtVMUObjectGraph) SetClassInfoIndexForNode(index uint32, node uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setClassInfoIndex:forNode:"), index, node)
+}
+func (d DvtVMUObjectGraph) StronglyConnectedComponentSearchWithRecorder(search uint32, recorder VoidHandler) {
+	_block1, _ := NewVoidBlock(recorder)
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stronglyConnectedComponentSearch:withRecorder:"), search, _block1)
+}
+func (d DvtVMUObjectGraph) SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subgraphWithShortestPathsFromNode:toNodes:"), node, nodes)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUObjectGraph) SubgraphWithUniquePathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subgraphWithUniquePathsFromNode:toNodes:"), node, nodes)
+	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUObjectGraph) InitWithNodeCountNodeProvider(count uint32, provider VoidHandler) DvtVMUObjectGraph {
+	_block1, _ := NewVoidBlock(provider)
+	rv := objc.SendIfResponds[DvtVMUObjectGraph](d.ID, objc.Sel("initWithNodeCount:nodeProvider:"), count, _block1)
+	return rv
+}
+func (d DvtVMUObjectGraph) InitWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) DvtVMUObjectGraph {
+	rv := objc.SendIfResponds[DvtVMUObjectGraph](d.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), unsafe.Pointer(copy_), count)
 	return rv
 }
 
@@ -426,4 +394,124 @@ func (d DvtVMUObjectGraph) IndexedClassInfos() IDvtVMUClassInfoMap {
 }
 func (d DvtVMUObjectGraph) SetIndexedClassInfos(value IDvtVMUClassInfoMap) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIndexedClassInfos:"), value)
+}
+
+// EnumerateMarkedObjectsWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateMarkedObjectsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) EnumerateMarkedObjectsWithBlockSync(ctx context.Context, objects unsafe.Pointer) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateMarkedObjectsWithBlock(objects, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateObjectsContainedInCollectionWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlockSync(ctx context.Context, collection uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateObjectsContainedInCollectionWithBlock(collection, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateObjectsOfGroupNodeWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateObjectsOfGroupNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateObjectsWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateObjectsWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) EnumerateObjectsWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateObjectsWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateReferencesOfNodeWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateReferencesOfNodeWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) EnumerateReferencesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateReferencesOfNodeWithBlock(node, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// EnumerateReferencesWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateReferencesWithBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) EnumerateReferencesWithBlockSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	d.EnumerateReferencesWithBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// StronglyConnectedComponentSearchWithRecorderSync is a synchronous wrapper around [DvtVMUObjectGraph.StronglyConnectedComponentSearchWithRecorder].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) StronglyConnectedComponentSearchWithRecorderSync(ctx context.Context, search uint32) error {
+	done := make(chan struct{}, 1)
+	d.StronglyConnectedComponentSearchWithRecorder(search, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitWithNodeCountNodeProviderSync is a synchronous wrapper around [DvtVMUObjectGraph.InitWithNodeCountNodeProvider].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DvtVMUObjectGraph) InitWithNodeCountNodeProviderSync(ctx context.Context, count uint32) error {
+	done := make(chan struct{}, 1)
+	d.InitWithNodeCountNodeProvider(count, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

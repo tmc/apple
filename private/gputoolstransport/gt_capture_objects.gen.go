@@ -45,16 +45,16 @@ func (gc GTCaptureObjectsClass) Alloc() GTCaptureObjects {
 
 // # Methods
 //
-//   - [GTCaptureObjects.EncodeWithCoder]
-//   - [GTCaptureObjects.InitWithCoder]
-//   - [GTCaptureObjects.Devices]
-//   - [GTCaptureObjects.SetDevices]
-//   - [GTCaptureObjects.CommandQueues]
-//   - [GTCaptureObjects.SetCommandQueues]
 //   - [GTCaptureObjects.CaptureScopes]
 //   - [GTCaptureObjects.SetCaptureScopes]
+//   - [GTCaptureObjects.CommandQueues]
+//   - [GTCaptureObjects.SetCommandQueues]
+//   - [GTCaptureObjects.Devices]
+//   - [GTCaptureObjects.SetDevices]
+//   - [GTCaptureObjects.EncodeWithCoder]
 //   - [GTCaptureObjects.MetalLayers]
 //   - [GTCaptureObjects.SetMetalLayers]
+//   - [GTCaptureObjects.InitWithCoder]
 type GTCaptureObjects struct {
 	objectivec.Object
 }
@@ -71,31 +71,31 @@ var _ IGTCaptureObjects = GTCaptureObjects{}
 //
 // # Methods
 //
-//   - [IGTCaptureObjects.EncodeWithCoder]
-//   - [IGTCaptureObjects.InitWithCoder]
-//   - [IGTCaptureObjects.Devices]
-//   - [IGTCaptureObjects.SetDevices]
-//   - [IGTCaptureObjects.CommandQueues]
-//   - [IGTCaptureObjects.SetCommandQueues]
 //   - [IGTCaptureObjects.CaptureScopes]
 //   - [IGTCaptureObjects.SetCaptureScopes]
+//   - [IGTCaptureObjects.CommandQueues]
+//   - [IGTCaptureObjects.SetCommandQueues]
+//   - [IGTCaptureObjects.Devices]
+//   - [IGTCaptureObjects.SetDevices]
+//   - [IGTCaptureObjects.EncodeWithCoder]
 //   - [IGTCaptureObjects.MetalLayers]
 //   - [IGTCaptureObjects.SetMetalLayers]
+//   - [IGTCaptureObjects.InitWithCoder]
 type IGTCaptureObjects interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureObjects
-	Devices() foundation.INSArray
-	SetDevices(value foundation.INSArray)
-	CommandQueues() foundation.INSArray
-	SetCommandQueues(value foundation.INSArray)
 	CaptureScopes() foundation.INSArray
 	SetCaptureScopes(value foundation.INSArray)
+	CommandQueues() foundation.INSArray
+	SetCommandQueues(value foundation.INSArray)
+	Devices() foundation.INSArray
+	SetDevices(value foundation.INSArray)
+	EncodeWithCoder(coder foundation.INSCoder)
 	MetalLayers() foundation.INSArray
 	SetMetalLayers(value foundation.INSArray)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureObjects
 }
 
 // Init initializes the instance.
@@ -136,12 +136,12 @@ func (_GTCaptureObjectsClass GTCaptureObjectsClass) SupportsSecureCoding() bool 
 	return rv
 }
 
-func (g GTCaptureObjects) Devices() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("devices"))
+func (g GTCaptureObjects) CaptureScopes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("captureScopes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (g GTCaptureObjects) SetDevices(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDevices:"), value)
+func (g GTCaptureObjects) SetCaptureScopes(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCaptureScopes:"), value)
 }
 func (g GTCaptureObjects) CommandQueues() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandQueues"))
@@ -150,12 +150,12 @@ func (g GTCaptureObjects) CommandQueues() foundation.INSArray {
 func (g GTCaptureObjects) SetCommandQueues(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCommandQueues:"), value)
 }
-func (g GTCaptureObjects) CaptureScopes() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("captureScopes"))
+func (g GTCaptureObjects) Devices() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("devices"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (g GTCaptureObjects) SetCaptureScopes(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCaptureScopes:"), value)
+func (g GTCaptureObjects) SetDevices(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDevices:"), value)
 }
 func (g GTCaptureObjects) MetalLayers() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("metalLayers"))

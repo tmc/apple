@@ -121,14 +121,14 @@ func NewMLFeatureFlags() MLFeatureFlags {
 }
 
 func (m MLFeatureFlags) AddFeatureWithControlNameDefaultValue(feature objectivec.IObject, name objectivec.IObject, value bool) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("addFeature:withControlName:defaultValue:"), feature, name, value)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("addFeature:withControlName:defaultValue:"), feature, name, value)
 }
 func (m MLFeatureFlags) ControlKeyForFeature(feature objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("controlKeyForFeature:"), feature)
 	return objectivec.Object{ID: rv}
 }
 func (m MLFeatureFlags) DefineFeatures() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("defineFeatures"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("defineFeatures"))
 }
 func (m MLFeatureFlags) IsFeatureEnabled(enabled objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("isFeatureEnabled:"), enabled)
@@ -165,6 +165,6 @@ func (m MLFeatureFlags) OverrideOriginalValues() foundation.INSDictionary {
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
 func (m MLFeatureFlags) UserDefaults() foundation.UserDefaults {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("userDefaults"))
-	return foundation.UserDefaultsFromID(objc.ID(rv))
+	rv := objc.SendIfResponds[foundation.NSUserDefaults](m.ID, objc.Sel("userDefaults"))
+	return foundation.UserDefaults(rv)
 }

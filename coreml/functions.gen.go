@@ -4,7 +4,6 @@ package coreml
 
 import (
 	"fmt"
-	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/objc"
@@ -126,31 +125,31 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _mLAllComputeDevices func() []unsafe.Pointer
+var _mLAllComputeDevices func() objc.ID
 var _mLAllComputeDevicesErr error
 
-// TryMLAllComputeDevices is like [MLAllComputeDevices] but returns an error
-// instead of panicking if MLAllComputeDevices is unavailable at run time.
-func TryMLAllComputeDevices() ([]MLComputeDeviceProtocolObject, error) {
+func tryMLAllComputeDevices() ([]MLComputeDeviceProtocolObject, error) {
 	if _mLAllComputeDevices == nil {
 		return nil, symbolCallError("MLAllComputeDevices", "14.0", _mLAllComputeDevicesErr)
 	}
-	ptrs := _mLAllComputeDevices()
-	result := make([]MLComputeDeviceProtocolObject, len(ptrs))
-	for i, p := range ptrs {
-		result[i] = MLComputeDeviceProtocolObjectFromID(objc.IDFrom(p))
+	arrID := _mLAllComputeDevices()
+	if arrID == 0 {
+		return nil, nil
+	}
+	count := objc.Send[uint](arrID, objc.Sel("count"))
+	result := make([]MLComputeDeviceProtocolObject, count)
+	for i := uint(0); i < count; i++ {
+		elemID := objc.Send[objc.ID](arrID, objc.Sel("objectAtIndex:"), i)
+		result[i] = MLComputeDeviceProtocolObjectFromID(elemID)
 	}
 	return result, nil
 }
 
 // MLAllComputeDevices returns an array that contains all of the compute devices that are accessible.
 //
-// It panics if MLAllComputeDevices is unavailable at run time;
-// use [TryMLAllComputeDevices] to get an error instead.
-//
 // See: https://developer.apple.com/documentation/CoreML/MLAllComputeDevices
 func MLAllComputeDevices() []MLComputeDeviceProtocolObject {
-	result, callErr := TryMLAllComputeDevices()
+	result, callErr := tryMLAllComputeDevices()
 	if callErr != nil {
 		panic(callErr)
 	}

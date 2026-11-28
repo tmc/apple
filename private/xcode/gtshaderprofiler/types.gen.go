@@ -523,6 +523,10 @@ type MCAOutput struct {
 	Field2 objectivec.Object
 }
 
+// NSZone
+type NSZone struct {
+}
+
 // OpaqueJSString
 type OpaqueJSString struct {
 }

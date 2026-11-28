@@ -6,7 +6,6 @@ import (
 	"context"
 	"sync"
 
-	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -47,7 +46,6 @@ func (ac AVAudioUnitComponentClass) Alloc() AVAudioUnitComponent {
 // # Methods
 //
 //   - [AVAudioUnitComponent.GetTypeName]
-//   - [AVAudioUnitComponent.ComponentURL]
 //   - [AVAudioUnitComponent.LocaleChanged]
 //   - [AVAudioUnitComponent.ValidateWithResultsInCompletionHandler]
 //   - [AVAudioUnitComponent.IsSandboxSafe]
@@ -68,7 +66,6 @@ var _ IAVAudioUnitComponent = AVAudioUnitComponent{}
 // # Methods
 //
 //   - [IAVAudioUnitComponent.GetTypeName]
-//   - [IAVAudioUnitComponent.ComponentURL]
 //   - [IAVAudioUnitComponent.LocaleChanged]
 //   - [IAVAudioUnitComponent.ValidateWithResultsInCompletionHandler]
 //   - [IAVAudioUnitComponent.IsSandboxSafe]
@@ -78,7 +75,6 @@ type IAVAudioUnitComponent interface {
 	// Topic: Methods
 
 	GetTypeName(name uint32) objectivec.IObject
-	ComponentURL() foundation.NSURL
 	LocaleChanged()
 	ValidateWithResultsInCompletionHandler(results objectivec.IObject, handler ErrorHandler) bool
 	IsSandboxSafe() bool
@@ -116,10 +112,6 @@ func (a AVAudioUnitComponent) ValidateWithResultsInCompletionHandler(results obj
 	return rv
 }
 
-func (a AVAudioUnitComponent) ComponentURL() foundation.NSURL {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("componentURL"))
-	return foundation.NSURLFromID(objc.ID(rv))
-}
 func (a AVAudioUnitComponent) IsSandboxSafe() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSandboxSafe"))
 	return rv

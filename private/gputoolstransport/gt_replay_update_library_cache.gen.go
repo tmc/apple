@@ -45,10 +45,10 @@ func (gc GTReplayUpdateLibraryCacheClass) Alloc() GTReplayUpdateLibraryCache {
 
 // # Methods
 //
-//   - [GTReplayUpdateLibraryCache.Uuid]
-//   - [GTReplayUpdateLibraryCache.SetUuid]
 //   - [GTReplayUpdateLibraryCache.Data]
 //   - [GTReplayUpdateLibraryCache.SetData]
+//   - [GTReplayUpdateLibraryCache.Uuid]
+//   - [GTReplayUpdateLibraryCache.SetUuid]
 type GTReplayUpdateLibraryCache struct {
 	GTReplayRequest
 }
@@ -65,19 +65,19 @@ var _ IGTReplayUpdateLibraryCache = GTReplayUpdateLibraryCache{}
 //
 // # Methods
 //
-//   - [IGTReplayUpdateLibraryCache.Uuid]
-//   - [IGTReplayUpdateLibraryCache.SetUuid]
 //   - [IGTReplayUpdateLibraryCache.Data]
 //   - [IGTReplayUpdateLibraryCache.SetData]
+//   - [IGTReplayUpdateLibraryCache.Uuid]
+//   - [IGTReplayUpdateLibraryCache.SetUuid]
 type IGTReplayUpdateLibraryCache interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	Uuid() string
-	SetUuid(value string)
 	Data() foundation.NSData
 	SetData(value foundation.NSData)
+	Uuid() string
+	SetUuid(value string)
 }
 
 // Init initializes the instance.
@@ -111,17 +111,17 @@ func NewGTReplayUpdateLibraryCacheWithCoder(coder objectivec.IObject) GTReplayUp
 	return GTReplayUpdateLibraryCacheFromID(rv)
 }
 
-func (g GTReplayUpdateLibraryCache) Uuid() string {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("uuid"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (g GTReplayUpdateLibraryCache) SetUuid(value string) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUuid:"), objc.String(value))
-}
 func (g GTReplayUpdateLibraryCache) Data() foundation.NSData {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("data"))
 	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (g GTReplayUpdateLibraryCache) SetData(value foundation.NSData) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setData:"), value)
+}
+func (g GTReplayUpdateLibraryCache) Uuid() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("uuid"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTReplayUpdateLibraryCache) SetUuid(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setUuid:"), objc.String(value))
 }

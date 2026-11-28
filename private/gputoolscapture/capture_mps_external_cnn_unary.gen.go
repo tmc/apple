@@ -4,6 +4,7 @@ package gputoolscapture
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -44,6 +45,9 @@ func (cc CaptureMPSExternalCNNUnaryClass) Alloc() CaptureMPSExternalCNNUnary {
 
 // # Methods
 //
+//   - [CaptureMPSExternalCNNUnary.EncodeBatchToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoPredicationBufferPredicationOffset]
+//   - [CaptureMPSExternalCNNUnary.EncodeToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo]
+//   - [CaptureMPSExternalCNNUnary.EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo]
 //   - [CaptureMPSExternalCNNUnary.MaxBatchSize]
 type CaptureMPSExternalCNNUnary struct {
 	CaptureMPSExternalPluginBase
@@ -61,12 +65,18 @@ var _ ICaptureMPSExternalCNNUnary = CaptureMPSExternalCNNUnary{}
 //
 // # Methods
 //
+//   - [ICaptureMPSExternalCNNUnary.EncodeBatchToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoPredicationBufferPredicationOffset]
+//   - [ICaptureMPSExternalCNNUnary.EncodeToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo]
+//   - [ICaptureMPSExternalCNNUnary.EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo]
 //   - [ICaptureMPSExternalCNNUnary.MaxBatchSize]
 type ICaptureMPSExternalCNNUnary interface {
 	ICaptureMPSExternalPluginBase
 
 	// Topic: Methods
 
+	EncodeBatchToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, options2 uint64, textures objectivec.IObject, info unsafe.Pointer, textures2 objectivec.IObject, info2 unsafe.Pointer, buffer2 objectivec.IObject, offset uint64) uint64
+	EncodeToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, options2 uint64, texture objectivec.IObject, info unsafe.Pointer, texture2 objectivec.IObject, info2 unsafe.Pointer) uint64
+	EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, texture objectivec.IObject, info unsafe.Pointer, texture2 objectivec.IObject, info2 unsafe.Pointer) uint64
 	MaxBatchSize() uint64
 }
 
@@ -95,6 +105,18 @@ func NewCaptureMPSExternalCNNUnaryWithBaseObjectCaptureDevice(object objectivec.
 	return CaptureMPSExternalCNNUnaryFromID(rv)
 }
 
+func (c CaptureMPSExternalCNNUnary) EncodeBatchToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTexturesSourceInfoDestinationTexturesDestinationInfoPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, options2 uint64, textures objectivec.IObject, info unsafe.Pointer, textures2 objectivec.IObject, info2 unsafe.Pointer, buffer2 objectivec.IObject, offset uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeBatchToCommandBuffer:computeCommandEncoder:options:pluginOptions:sourceTextures:sourceInfo:destinationTextures:destinationInfo:predicationBuffer:predicationOffset:"), buffer, encoder, options, options2, textures, info, textures2, info2, buffer2, offset)
+	return rv
+}
+func (c CaptureMPSExternalCNNUnary) EncodeToCommandBufferComputeCommandEncoderOptionsPluginOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, options2 uint64, texture objectivec.IObject, info unsafe.Pointer, texture2 objectivec.IObject, info2 unsafe.Pointer) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeToCommandBuffer:computeCommandEncoder:options:pluginOptions:sourceTexture:sourceInfo:destinationTexture:destinationInfo:"), buffer, encoder, options, options2, texture, info, texture2, info2)
+	return rv
+}
+func (c CaptureMPSExternalCNNUnary) EncodeToCommandBufferComputeCommandEncoderOptionsSourceTextureSourceInfoDestinationTextureDestinationInfo(buffer objectivec.IObject, encoder objectivec.IObject, options uint64, texture objectivec.IObject, info unsafe.Pointer, texture2 objectivec.IObject, info2 unsafe.Pointer) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("encodeToCommandBuffer:computeCommandEncoder:options:sourceTexture:sourceInfo:destinationTexture:destinationInfo:"), buffer, encoder, options, texture, info, texture2, info2)
+	return rv
+}
 func (c CaptureMPSExternalCNNUnary) MaxBatchSize() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("maxBatchSize"))
 	return rv

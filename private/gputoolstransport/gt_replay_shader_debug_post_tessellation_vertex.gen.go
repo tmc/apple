@@ -45,12 +45,12 @@ func (gc GTReplayShaderDebugPostTessellationVertexClass) Alloc() GTReplayShaderD
 
 // # Methods
 //
-//   - [GTReplayShaderDebugPostTessellationVertex.PatchIDs]
-//   - [GTReplayShaderDebugPostTessellationVertex.SetPatchIDs]
-//   - [GTReplayShaderDebugPostTessellationVertex.InstanceID]
-//   - [GTReplayShaderDebugPostTessellationVertex.SetInstanceID]
 //   - [GTReplayShaderDebugPostTessellationVertex.AmplificationID]
 //   - [GTReplayShaderDebugPostTessellationVertex.SetAmplificationID]
+//   - [GTReplayShaderDebugPostTessellationVertex.InstanceID]
+//   - [GTReplayShaderDebugPostTessellationVertex.SetInstanceID]
+//   - [GTReplayShaderDebugPostTessellationVertex.PatchIDs]
+//   - [GTReplayShaderDebugPostTessellationVertex.SetPatchIDs]
 type GTReplayShaderDebugPostTessellationVertex struct {
 	GTReplayShaderDebugRequest
 }
@@ -67,23 +67,23 @@ var _ IGTReplayShaderDebugPostTessellationVertex = GTReplayShaderDebugPostTessel
 //
 // # Methods
 //
-//   - [IGTReplayShaderDebugPostTessellationVertex.PatchIDs]
-//   - [IGTReplayShaderDebugPostTessellationVertex.SetPatchIDs]
-//   - [IGTReplayShaderDebugPostTessellationVertex.InstanceID]
-//   - [IGTReplayShaderDebugPostTessellationVertex.SetInstanceID]
 //   - [IGTReplayShaderDebugPostTessellationVertex.AmplificationID]
 //   - [IGTReplayShaderDebugPostTessellationVertex.SetAmplificationID]
+//   - [IGTReplayShaderDebugPostTessellationVertex.InstanceID]
+//   - [IGTReplayShaderDebugPostTessellationVertex.SetInstanceID]
+//   - [IGTReplayShaderDebugPostTessellationVertex.PatchIDs]
+//   - [IGTReplayShaderDebugPostTessellationVertex.SetPatchIDs]
 type IGTReplayShaderDebugPostTessellationVertex interface {
 	IGTReplayShaderDebugRequest
 
 	// Topic: Methods
 
-	PatchIDs() foundation.INSArray
-	SetPatchIDs(value foundation.INSArray)
-	InstanceID() uint32
-	SetInstanceID(value uint32)
 	AmplificationID() uint32
 	SetAmplificationID(value uint32)
+	InstanceID() uint32
+	SetInstanceID(value uint32)
+	PatchIDs() foundation.INSArray
+	SetPatchIDs(value foundation.INSArray)
 }
 
 // Init initializes the instance.
@@ -117,12 +117,12 @@ func NewGTReplayShaderDebugPostTessellationVertexWithCoder(coder objectivec.IObj
 	return GTReplayShaderDebugPostTessellationVertexFromID(rv)
 }
 
-func (g GTReplayShaderDebugPostTessellationVertex) PatchIDs() foundation.INSArray {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("patchIDs"))
-	return foundation.NSArrayFromID(objc.ID(rv))
+func (g GTReplayShaderDebugPostTessellationVertex) AmplificationID() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("amplificationID"))
+	return rv
 }
-func (g GTReplayShaderDebugPostTessellationVertex) SetPatchIDs(value foundation.INSArray) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPatchIDs:"), value)
+func (g GTReplayShaderDebugPostTessellationVertex) SetAmplificationID(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAmplificationID:"), value)
 }
 func (g GTReplayShaderDebugPostTessellationVertex) InstanceID() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("instanceID"))
@@ -131,10 +131,10 @@ func (g GTReplayShaderDebugPostTessellationVertex) InstanceID() uint32 {
 func (g GTReplayShaderDebugPostTessellationVertex) SetInstanceID(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInstanceID:"), value)
 }
-func (g GTReplayShaderDebugPostTessellationVertex) AmplificationID() uint32 {
-	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("amplificationID"))
-	return rv
+func (g GTReplayShaderDebugPostTessellationVertex) PatchIDs() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("patchIDs"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (g GTReplayShaderDebugPostTessellationVertex) SetAmplificationID(value uint32) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAmplificationID:"), value)
+func (g GTReplayShaderDebugPostTessellationVertex) SetPatchIDs(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPatchIDs:"), value)
 }

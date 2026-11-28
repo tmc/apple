@@ -44,10 +44,9 @@ func (pc PLTimeReferenceSystemClass) Alloc() PLTimeReferenceSystem {
 
 // # Methods
 //
-//   - [PLTimeReferenceSystem.TimeZoneChangedNotificationReceived]
-//   - [PLTimeReferenceSystem.TimeChangedToMidnightLocalTime]
 //   - [PLTimeReferenceSystem.DayChangedNotificationReceived]
-//   - [PLTimeReferenceSystem.Dealloc]
+//   - [PLTimeReferenceSystem.TimeChangedToMidnightLocalTime]
+//   - [PLTimeReferenceSystem.TimeZoneChangedNotificationReceived]
 type PLTimeReferenceSystem struct {
 	PLTimeReferenceDynamic
 }
@@ -64,19 +63,17 @@ var _ IPLTimeReferenceSystem = PLTimeReferenceSystem{}
 //
 // # Methods
 //
-//   - [IPLTimeReferenceSystem.TimeZoneChangedNotificationReceived]
-//   - [IPLTimeReferenceSystem.TimeChangedToMidnightLocalTime]
 //   - [IPLTimeReferenceSystem.DayChangedNotificationReceived]
-//   - [IPLTimeReferenceSystem.Dealloc]
+//   - [IPLTimeReferenceSystem.TimeChangedToMidnightLocalTime]
+//   - [IPLTimeReferenceSystem.TimeZoneChangedNotificationReceived]
 type IPLTimeReferenceSystem interface {
 	IPLTimeReferenceDynamic
 
 	// Topic: Methods
 
-	TimeZoneChangedNotificationReceived(received objectivec.IObject)
-	TimeChangedToMidnightLocalTime()
 	DayChangedNotificationReceived(received objectivec.IObject)
-	Dealloc()
+	TimeChangedToMidnightLocalTime()
+	TimeZoneChangedNotificationReceived(received objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -104,15 +101,12 @@ func NewPLTimeReferenceSystemWithTimeManagerEntryDefinitionKeyTimeReferenceType(
 	return PLTimeReferenceSystemFromID(rv)
 }
 
-func (p PLTimeReferenceSystem) TimeZoneChangedNotificationReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timeZoneChangedNotificationReceived:"), received)
+func (p PLTimeReferenceSystem) DayChangedNotificationReceived(received objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dayChangedNotificationReceived:"), received)
 }
 func (p PLTimeReferenceSystem) TimeChangedToMidnightLocalTime() {
 	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timeChangedToMidnightLocalTime"))
 }
-func (p PLTimeReferenceSystem) DayChangedNotificationReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dayChangedNotificationReceived:"), received)
-}
-func (p PLTimeReferenceSystem) Dealloc() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dealloc"))
+func (p PLTimeReferenceSystem) TimeZoneChangedNotificationReceived(received objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timeZoneChangedNotificationReceived:"), received)
 }

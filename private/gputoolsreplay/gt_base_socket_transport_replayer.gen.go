@@ -100,7 +100,7 @@ type IGTBaseSocketTransportReplayer interface {
 	CreateNewSharedMemoryTransportWithURL(url foundation.NSURL) objectivec.IObject
 	DestroySharedMemoryTransport()
 	RelayMessageOverSharedMemoryTransportError(transport objectivec.IObject) (bool, error)
-	RunWithSocket(socket int)
+	RunWithSocket(socket int32)
 	ScheduleReadOnWritableSocket()
 	SmTransport() IGTSharedMemoryTransportReplayer
 }
@@ -161,7 +161,7 @@ func (g GTBaseSocketTransportReplayer) DestroySharedMemoryTransport() {
 }
 func (g GTBaseSocketTransportReplayer) RelayMessageOverSharedMemoryTransportError(transport objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[bool](g.ID, objc.Sel("relayMessageOverSharedMemoryTransport:error:"), transport, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("relayMessageOverSharedMemoryTransport:error:"), transport, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -172,7 +172,7 @@ func (g GTBaseSocketTransportReplayer) RelayMessageOverSharedMemoryTransportErro
 	return rv, nil
 
 }
-func (g GTBaseSocketTransportReplayer) RunWithSocket(socket int) {
+func (g GTBaseSocketTransportReplayer) RunWithSocket(socket int32) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("runWithSocket:"), socket)
 }
 func (g GTBaseSocketTransportReplayer) ScheduleReadOnWritableSocket() {

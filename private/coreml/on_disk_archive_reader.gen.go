@@ -93,7 +93,7 @@ type IOnDiskArchiveReader interface {
 
 	CopyLayerShapesToContainer(container objectivec.IObject)
 	LayerInfos() foundation.INSArray
-	LoadUpdatableParams(params []objectivec.IObject) objectivec.IObject
+	LoadUpdatableParams(params *objc.ID) objectivec.IObject
 	ModelPath() string
 	NetJson() foundation.INSDictionary
 	ShapeJson() foundation.INSDictionary
@@ -131,10 +131,10 @@ func NewOnDiskArchiveReaderWithNetJsonShapeJsonModelPath(json objectivec.IObject
 }
 
 func (o OnDiskArchiveReader) CopyLayerShapesToContainer(container objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](o.ID, objc.Sel("copyLayerShapesToContainer:"), container)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyLayerShapesToContainer:"), container)
 }
-func (o OnDiskArchiveReader) LoadUpdatableParams(params []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("loadUpdatableParams:"), objectivec.IObjectSliceToNSArray(params))
+func (o OnDiskArchiveReader) LoadUpdatableParams(params *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("loadUpdatableParams:"), unsafe.Pointer(params))
 	return objectivec.Object{ID: rv}
 }
 func (o OnDiskArchiveReader) TransformParams() objectivec.IObject {

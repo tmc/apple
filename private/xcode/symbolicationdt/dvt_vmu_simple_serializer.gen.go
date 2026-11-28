@@ -45,13 +45,12 @@ func (dc DvtVMUSimpleSerializerClass) Alloc() DvtVMUSimpleSerializer {
 
 // # Methods
 //
-//   - [DvtVMUSimpleSerializer.Dealloc]
-//   - [DvtVMUSimpleSerializer.Serialize32]
-//   - [DvtVMUSimpleSerializer.Serialize64]
-//   - [DvtVMUSimpleSerializer.SerializeString]
-//   - [DvtVMUSimpleSerializer.SerializeNullTerminatedBytes]
 //   - [DvtVMUSimpleSerializer._serializeValuesCount]
 //   - [DvtVMUSimpleSerializer.CopyContiguousData]
+//   - [DvtVMUSimpleSerializer.Serialize32]
+//   - [DvtVMUSimpleSerializer.Serialize64]
+//   - [DvtVMUSimpleSerializer.SerializeNullTerminatedBytes]
+//   - [DvtVMUSimpleSerializer.SerializeString]
 type DvtVMUSimpleSerializer struct {
 	DvtVMUAbstractSerializer
 }
@@ -73,25 +72,23 @@ var _ IDvtVMUSimpleSerializer = DvtVMUSimpleSerializer{}
 //
 // # Methods
 //
-//   - [IDvtVMUSimpleSerializer.Dealloc]
-//   - [IDvtVMUSimpleSerializer.Serialize32]
-//   - [IDvtVMUSimpleSerializer.Serialize64]
-//   - [IDvtVMUSimpleSerializer.SerializeString]
-//   - [IDvtVMUSimpleSerializer.SerializeNullTerminatedBytes]
 //   - [IDvtVMUSimpleSerializer._serializeValuesCount]
 //   - [IDvtVMUSimpleSerializer.CopyContiguousData]
+//   - [IDvtVMUSimpleSerializer.Serialize32]
+//   - [IDvtVMUSimpleSerializer.Serialize64]
+//   - [IDvtVMUSimpleSerializer.SerializeNullTerminatedBytes]
+//   - [IDvtVMUSimpleSerializer.SerializeString]
 type IDvtVMUSimpleSerializer interface {
 	IDvtVMUAbstractSerializer
 
 	// Topic: Methods
 
-	Dealloc()
-	Serialize32(serialize32 uint32)
-	Serialize64(serialize64 uint64)
-	SerializeString(string_ objectivec.IObject) uint32
-	SerializeNullTerminatedBytes(bytes string) uint32
 	_serializeValuesCount(values []uint32, count uint32)
 	CopyContiguousData() objectivec.IObject
+	Serialize32(serialize32 uint32)
+	Serialize64(serialize64 uint64)
+	SerializeNullTerminatedBytes(bytes string) uint32
+	SerializeString(string_ objectivec.IObject) uint32
 }
 
 // Init initializes the instance.
@@ -113,23 +110,6 @@ func NewDvtVMUSimpleSerializer() DvtVMUSimpleSerializer {
 	return rv
 }
 
-func (d DvtVMUSimpleSerializer) Dealloc() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dealloc"))
-}
-func (d DvtVMUSimpleSerializer) Serialize32(serialize32 uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serialize32:"), serialize32)
-}
-func (d DvtVMUSimpleSerializer) Serialize64(serialize64 uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serialize64:"), serialize64)
-}
-func (d DvtVMUSimpleSerializer) SerializeString(string_ objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("serializeString:"), string_)
-	return rv
-}
-func (d DvtVMUSimpleSerializer) SerializeNullTerminatedBytes(bytes string) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("serializeNullTerminatedBytes:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")))
-	return rv
-}
 func (d DvtVMUSimpleSerializer) _serializeValuesCount(values []uint32, count uint32) {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_serializeValues:count:"), objc.CArray(values), count)
 }
@@ -151,4 +131,18 @@ func (d DvtVMUSimpleSerializer) CanSerializeValuesCount() bool {
 func (d DvtVMUSimpleSerializer) CopyContiguousData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyContiguousData"))
 	return objectivec.Object{ID: rv}
+}
+func (d DvtVMUSimpleSerializer) Serialize32(serialize32 uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serialize32:"), serialize32)
+}
+func (d DvtVMUSimpleSerializer) Serialize64(serialize64 uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serialize64:"), serialize64)
+}
+func (d DvtVMUSimpleSerializer) SerializeNullTerminatedBytes(bytes string) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("serializeNullTerminatedBytes:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")))
+	return rv
+}
+func (d DvtVMUSimpleSerializer) SerializeString(string_ objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("serializeString:"), string_)
+	return rv
 }

@@ -1104,13 +1104,16 @@ func (e IOUSBHostIsochronousTransferOptions) String() string {
 type IOUSBHostObjectDataOptions uint
 
 const (
-	IOUSBHostObjectDataOptionsKernelUserShared IOUSBHostObjectDataOptions = 0
+	IOUSBHostObjectDataOptionsKernelUserShared IOUSBHostObjectDataOptions = 1
+	IOUSBHostObjectDataOptionsNone             IOUSBHostObjectDataOptions = 0
 )
 
 func (e IOUSBHostObjectDataOptions) String() string {
 	switch e {
 	case IOUSBHostObjectDataOptionsKernelUserShared:
 		return "IOUSBHostObjectDataOptionsKernelUserShared"
+	case IOUSBHostObjectDataOptionsNone:
+		return "IOUSBHostObjectDataOptionsNone"
 	default:
 		return fmt.Sprintf("IOUSBHostObjectDataOptions(%d)", e)
 	}

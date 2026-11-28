@@ -45,13 +45,12 @@ func (vc VMUSimpleSerializerClass) Alloc() VMUSimpleSerializer {
 
 // # Methods
 //
-//   - [VMUSimpleSerializer.SerializeNullTerminatedBytes]
+//   - [VMUSimpleSerializer._serializeValuesCount]
+//   - [VMUSimpleSerializer.CopyContiguousData]
 //   - [VMUSimpleSerializer.Serialize32]
 //   - [VMUSimpleSerializer.Serialize64]
-//   - [VMUSimpleSerializer.CopyContiguousData]
+//   - [VMUSimpleSerializer.SerializeNullTerminatedBytes]
 //   - [VMUSimpleSerializer.SerializeString]
-//   - [VMUSimpleSerializer._serializeValuesCount]
-//   - [VMUSimpleSerializer.Dealloc]
 type VMUSimpleSerializer struct {
 	VMUAbstractSerializer
 }
@@ -68,25 +67,23 @@ var _ IVMUSimpleSerializer = VMUSimpleSerializer{}
 //
 // # Methods
 //
-//   - [IVMUSimpleSerializer.SerializeNullTerminatedBytes]
+//   - [IVMUSimpleSerializer._serializeValuesCount]
+//   - [IVMUSimpleSerializer.CopyContiguousData]
 //   - [IVMUSimpleSerializer.Serialize32]
 //   - [IVMUSimpleSerializer.Serialize64]
-//   - [IVMUSimpleSerializer.CopyContiguousData]
+//   - [IVMUSimpleSerializer.SerializeNullTerminatedBytes]
 //   - [IVMUSimpleSerializer.SerializeString]
-//   - [IVMUSimpleSerializer._serializeValuesCount]
-//   - [IVMUSimpleSerializer.Dealloc]
 type IVMUSimpleSerializer interface {
 	IVMUAbstractSerializer
 
 	// Topic: Methods
 
-	SerializeNullTerminatedBytes(bytes string) uint32
+	_serializeValuesCount(values []uint32, count uint32)
+	CopyContiguousData() objectivec.IObject
 	Serialize32(serialize32 uint32)
 	Serialize64(serialize64 uint64)
-	CopyContiguousData() objectivec.IObject
+	SerializeNullTerminatedBytes(bytes string) uint32
 	SerializeString(string_ objectivec.IObject) uint32
-	_serializeValuesCount(values []uint32, count uint32)
-	Dealloc()
 }
 
 // Init initializes the instance.
@@ -108,24 +105,6 @@ func NewVMUSimpleSerializer() VMUSimpleSerializer {
 	return rv
 }
 
-func (v VMUSimpleSerializer) SerializeNullTerminatedBytes(bytes string) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("serializeNullTerminatedBytes:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")))
-	return rv
-}
-func (v VMUSimpleSerializer) Serialize32(serialize32 uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("serialize32:"), serialize32)
-}
-func (v VMUSimpleSerializer) Serialize64(serialize64 uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("serialize64:"), serialize64)
-}
-func (v VMUSimpleSerializer) CopyContiguousData() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("copyContiguousData"))
-	return objectivec.Object{ID: rv}
-}
-func (v VMUSimpleSerializer) SerializeString(string_ objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("serializeString:"), string_)
-	return rv
-}
 func (v VMUSimpleSerializer) _serializeValuesCount(values []uint32, count uint32) {
 	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_serializeValues:count:"), objc.CArray(values), count)
 }
@@ -144,6 +123,21 @@ func (v VMUSimpleSerializer) SerializeValuesCount(values []uint32, count uint32)
 func (v VMUSimpleSerializer) CanSerializeValuesCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_serializeValues:count:"))
 }
-func (v VMUSimpleSerializer) Dealloc() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("dealloc"))
+func (v VMUSimpleSerializer) CopyContiguousData() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("copyContiguousData"))
+	return objectivec.Object{ID: rv}
+}
+func (v VMUSimpleSerializer) Serialize32(serialize32 uint32) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("serialize32:"), serialize32)
+}
+func (v VMUSimpleSerializer) Serialize64(serialize64 uint64) {
+	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("serialize64:"), serialize64)
+}
+func (v VMUSimpleSerializer) SerializeNullTerminatedBytes(bytes string) uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("serializeNullTerminatedBytes:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")))
+	return rv
+}
+func (v VMUSimpleSerializer) SerializeString(string_ objectivec.IObject) uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("serializeString:"), string_)
+	return rv
 }

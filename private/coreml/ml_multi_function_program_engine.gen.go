@@ -229,10 +229,10 @@ func (m MLMultiFunctionProgramEngine) RegressOptionsError(regress objectivec.IOb
 
 }
 func (m MLMultiFunctionProgramEngine) RemoveEngineForFunctionName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("removeEngineForFunctionName:"), name)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("removeEngineForFunctionName:"), name)
 }
 func (m MLMultiFunctionProgramEngine) UpdateModelFilePath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateModelFilePath:"), path)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateModelFilePath:"), path)
 }
 func (m MLMultiFunctionProgramEngine) VerifyArgumentNamesFunctionNameError(names objectivec.IObject, name objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID

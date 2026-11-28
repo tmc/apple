@@ -3,8 +3,8 @@
 package gputoolstransport
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,9 +45,9 @@ func (gc GTErrorReportServiceXPCProxyClass) Alloc() GTErrorReportServiceXPCProxy
 
 // # Methods
 //
-//   - [GTErrorReportServiceXPCProxy.RegisterObserver]
 //   - [GTErrorReportServiceXPCProxy.DeregisterObserver]
 //   - [GTErrorReportServiceXPCProxy.FetchRejectedConnections]
+//   - [GTErrorReportServiceXPCProxy.RegisterObserver]
 //   - [GTErrorReportServiceXPCProxy.ReturnRejectedConnections]
 //   - [GTErrorReportServiceXPCProxy.InitWithConnectionRemoteProperties]
 type GTErrorReportServiceXPCProxy struct {
@@ -66,9 +66,9 @@ var _ IGTErrorReportServiceXPCProxy = GTErrorReportServiceXPCProxy{}
 //
 // # Methods
 //
-//   - [IGTErrorReportServiceXPCProxy.RegisterObserver]
 //   - [IGTErrorReportServiceXPCProxy.DeregisterObserver]
 //   - [IGTErrorReportServiceXPCProxy.FetchRejectedConnections]
+//   - [IGTErrorReportServiceXPCProxy.RegisterObserver]
 //   - [IGTErrorReportServiceXPCProxy.ReturnRejectedConnections]
 //   - [IGTErrorReportServiceXPCProxy.InitWithConnectionRemoteProperties]
 type IGTErrorReportServiceXPCProxy interface {
@@ -76,9 +76,9 @@ type IGTErrorReportServiceXPCProxy interface {
 
 	// Topic: Methods
 
-	RegisterObserver(observer objectivec.IObject) uint64
 	DeregisterObserver(observer uint64)
-	FetchRejectedConnections(connections unsafe.Pointer)
+	FetchRejectedConnections(connections VoidHandler)
+	RegisterObserver(observer objectivec.IObject) uint64
 	ReturnRejectedConnections(connections []objectivec.IObject) objectivec.IObject
 	InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTErrorReportServiceXPCProxy
 }
@@ -108,15 +108,16 @@ func NewGTErrorReportServiceXPCProxyWithConnectionRemoteProperties(connection ob
 	return GTErrorReportServiceXPCProxyFromID(rv)
 }
 
-func (g GTErrorReportServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
-	return rv
-}
 func (g GTErrorReportServiceXPCProxy) DeregisterObserver(observer uint64) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
-func (g GTErrorReportServiceXPCProxy) FetchRejectedConnections(connections unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fetchRejectedConnections:"), connections)
+func (g GTErrorReportServiceXPCProxy) FetchRejectedConnections(connections VoidHandler) {
+	_block0, _ := NewVoidBlock(connections)
+	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fetchRejectedConnections:"), _block0)
+}
+func (g GTErrorReportServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
+	return rv
 }
 func (g GTErrorReportServiceXPCProxy) ReturnRejectedConnections(connections []objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("returnRejectedConnections:"), objectivec.IObjectSliceToNSArray(connections))
@@ -125,4 +126,19 @@ func (g GTErrorReportServiceXPCProxy) ReturnRejectedConnections(connections []ob
 func (g GTErrorReportServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTErrorReportServiceXPCProxy {
 	rv := objc.SendIfResponds[GTErrorReportServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return rv
+}
+
+// FetchRejectedConnectionsSync is a synchronous wrapper around [GTErrorReportServiceXPCProxy.FetchRejectedConnections].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTErrorReportServiceXPCProxy) FetchRejectedConnectionsSync(ctx context.Context) error {
+	done := make(chan struct{}, 1)
+	g.FetchRejectedConnections(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

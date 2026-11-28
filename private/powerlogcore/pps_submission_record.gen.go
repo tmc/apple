@@ -52,13 +52,13 @@ func (pc PPSSubmissionRecordClass) Alloc() PPSSubmissionRecord {
 //   - [PPSSubmissionRecord.SetFilePath]
 //   - [PPSSubmissionRecord.FileType]
 //   - [PPSSubmissionRecord.SetFileType]
+//   - [PPSSubmissionRecord.IsExpedited]
+//   - [PPSSubmissionRecord.SetIsExpedited]
+//   - [PPSSubmissionRecord.IsValid]
 //   - [PPSSubmissionRecord.IssueCategory]
 //   - [PPSSubmissionRecord.SetIssueCategory]
 //   - [PPSSubmissionRecord.IssueDescription]
 //   - [PPSSubmissionRecord.SetIssueDescription]
-//   - [PPSSubmissionRecord.IsExpedited]
-//   - [PPSSubmissionRecord.SetIsExpedited]
-//   - [PPSSubmissionRecord.IsValid]
 //   - [PPSSubmissionRecord.RecordType]
 //   - [PPSSubmissionRecord.SetRecordType]
 //   - [PPSSubmissionRecord.TargetContainer]
@@ -86,13 +86,13 @@ var _ IPPSSubmissionRecord = PPSSubmissionRecord{}
 //   - [IPPSSubmissionRecord.SetFilePath]
 //   - [IPPSSubmissionRecord.FileType]
 //   - [IPPSSubmissionRecord.SetFileType]
+//   - [IPPSSubmissionRecord.IsExpedited]
+//   - [IPPSSubmissionRecord.SetIsExpedited]
+//   - [IPPSSubmissionRecord.IsValid]
 //   - [IPPSSubmissionRecord.IssueCategory]
 //   - [IPPSSubmissionRecord.SetIssueCategory]
 //   - [IPPSSubmissionRecord.IssueDescription]
 //   - [IPPSSubmissionRecord.SetIssueDescription]
-//   - [IPPSSubmissionRecord.IsExpedited]
-//   - [IPPSSubmissionRecord.SetIsExpedited]
-//   - [IPPSSubmissionRecord.IsValid]
 //   - [IPPSSubmissionRecord.RecordType]
 //   - [IPPSSubmissionRecord.SetRecordType]
 //   - [IPPSSubmissionRecord.TargetContainer]
@@ -109,13 +109,13 @@ type IPPSSubmissionRecord interface {
 	SetFilePath(value foundation.NSURL)
 	FileType() string
 	SetFileType(value string)
+	IsExpedited() bool
+	SetIsExpedited(value bool)
+	IsValid() bool
 	IssueCategory() string
 	SetIssueCategory(value string)
 	IssueDescription() string
 	SetIssueDescription(value string)
-	IsExpedited() bool
-	SetIsExpedited(value bool)
-	IsValid() bool
 	RecordType() string
 	SetRecordType(value string)
 	TargetContainer() string
@@ -166,6 +166,17 @@ func (p PPSSubmissionRecord) FileType() string {
 func (p PPSSubmissionRecord) SetFileType(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFileType:"), objc.String(value))
 }
+func (p PPSSubmissionRecord) IsExpedited() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isExpedited"))
+	return rv
+}
+func (p PPSSubmissionRecord) SetIsExpedited(value bool) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIsExpedited:"), value)
+}
+func (p PPSSubmissionRecord) IsValid() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isValid"))
+	return rv
+}
 func (p PPSSubmissionRecord) IssueCategory() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("issueCategory"))
 	return foundation.NSStringFromID(rv).String()
@@ -179,17 +190,6 @@ func (p PPSSubmissionRecord) IssueDescription() string {
 }
 func (p PPSSubmissionRecord) SetIssueDescription(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIssueDescription:"), objc.String(value))
-}
-func (p PPSSubmissionRecord) IsExpedited() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isExpedited"))
-	return rv
-}
-func (p PPSSubmissionRecord) SetIsExpedited(value bool) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setIsExpedited:"), value)
-}
-func (p PPSSubmissionRecord) IsValid() bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isValid"))
-	return rv
 }
 func (p PPSSubmissionRecord) RecordType() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recordType"))

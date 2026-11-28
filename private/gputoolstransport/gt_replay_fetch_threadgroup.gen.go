@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,8 +44,6 @@ func (gc GTReplayFetchThreadgroupClass) Alloc() GTReplayFetchThreadgroup {
 
 // # Methods
 //
-//   - [GTReplayFetchThreadgroup.DispatchUID]
-//   - [GTReplayFetchThreadgroup.SetDispatchUID]
 //   - [GTReplayFetchThreadgroup.Index]
 //   - [GTReplayFetchThreadgroup.SetIndex]
 type GTReplayFetchThreadgroup struct {
@@ -65,8 +62,6 @@ var _ IGTReplayFetchThreadgroup = GTReplayFetchThreadgroup{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchThreadgroup.DispatchUID]
-//   - [IGTReplayFetchThreadgroup.SetDispatchUID]
 //   - [IGTReplayFetchThreadgroup.Index]
 //   - [IGTReplayFetchThreadgroup.SetIndex]
 type IGTReplayFetchThreadgroup interface {
@@ -74,8 +69,6 @@ type IGTReplayFetchThreadgroup interface {
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
 	Index() uint32
 	SetIndex(value uint32)
 }
@@ -111,13 +104,6 @@ func NewGTReplayFetchThreadgroupWithCoder(coder objectivec.IObject) GTReplayFetc
 	return GTReplayFetchThreadgroupFromID(rv)
 }
 
-func (g GTReplayFetchThreadgroup) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
-}
-func (g GTReplayFetchThreadgroup) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
-}
 func (g GTReplayFetchThreadgroup) Index() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("index"))
 	return rv

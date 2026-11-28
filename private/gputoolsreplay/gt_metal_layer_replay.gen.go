@@ -6,9 +6,11 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
+	"github.com/tmc/apple/quartzcore"
 )
 
 // The class instance for the [GTMetalLayerReplay] class.
@@ -46,27 +48,27 @@ func (gc GTMetalLayerReplayClass) Alloc() GTMetalLayerReplay {
 
 // # Methods
 //
-//   - [GTMetalLayerReplay.NextDrawable]
-//   - [GTMetalLayerReplay.Device]
-//   - [GTMetalLayerReplay.SetDevice]
-//   - [GTMetalLayerReplay.Transform]
-//   - [GTMetalLayerReplay.SetTransform]
-//   - [GTMetalLayerReplay.PixelFormat]
-//   - [GTMetalLayerReplay.SetPixelFormat]
-//   - [GTMetalLayerReplay.DrawableSize]
-//   - [GTMetalLayerReplay.SetDrawableSize]
 //   - [GTMetalLayerReplay.AnchorPoint]
 //   - [GTMetalLayerReplay.SetAnchorPoint]
-//   - [GTMetalLayerReplay.FramebufferOnly]
-//   - [GTMetalLayerReplay.SetFramebufferOnly]
-//   - [GTMetalLayerReplay.WantsExtendedDynamicRangeContent]
-//   - [GTMetalLayerReplay.SetWantsExtendedDynamicRangeContent]
 //   - [GTMetalLayerReplay.Bounds]
 //   - [GTMetalLayerReplay.SetBounds]
-//   - [GTMetalLayerReplay.ContentsScale]
-//   - [GTMetalLayerReplay.SetContentsScale]
 //   - [GTMetalLayerReplay.Colorspace]
 //   - [GTMetalLayerReplay.SetColorspace]
+//   - [GTMetalLayerReplay.ContentsScale]
+//   - [GTMetalLayerReplay.SetContentsScale]
+//   - [GTMetalLayerReplay.Device]
+//   - [GTMetalLayerReplay.SetDevice]
+//   - [GTMetalLayerReplay.DrawableSize]
+//   - [GTMetalLayerReplay.SetDrawableSize]
+//   - [GTMetalLayerReplay.FramebufferOnly]
+//   - [GTMetalLayerReplay.SetFramebufferOnly]
+//   - [GTMetalLayerReplay.NextDrawable]
+//   - [GTMetalLayerReplay.PixelFormat]
+//   - [GTMetalLayerReplay.SetPixelFormat]
+//   - [GTMetalLayerReplay.Transform]
+//   - [GTMetalLayerReplay.SetTransform]
+//   - [GTMetalLayerReplay.WantsExtendedDynamicRangeContent]
+//   - [GTMetalLayerReplay.SetWantsExtendedDynamicRangeContent]
 type GTMetalLayerReplay struct {
 	objectivec.Object
 }
@@ -83,53 +85,53 @@ var _ IGTMetalLayerReplay = GTMetalLayerReplay{}
 //
 // # Methods
 //
-//   - [IGTMetalLayerReplay.NextDrawable]
-//   - [IGTMetalLayerReplay.Device]
-//   - [IGTMetalLayerReplay.SetDevice]
-//   - [IGTMetalLayerReplay.Transform]
-//   - [IGTMetalLayerReplay.SetTransform]
-//   - [IGTMetalLayerReplay.PixelFormat]
-//   - [IGTMetalLayerReplay.SetPixelFormat]
-//   - [IGTMetalLayerReplay.DrawableSize]
-//   - [IGTMetalLayerReplay.SetDrawableSize]
 //   - [IGTMetalLayerReplay.AnchorPoint]
 //   - [IGTMetalLayerReplay.SetAnchorPoint]
-//   - [IGTMetalLayerReplay.FramebufferOnly]
-//   - [IGTMetalLayerReplay.SetFramebufferOnly]
-//   - [IGTMetalLayerReplay.WantsExtendedDynamicRangeContent]
-//   - [IGTMetalLayerReplay.SetWantsExtendedDynamicRangeContent]
 //   - [IGTMetalLayerReplay.Bounds]
 //   - [IGTMetalLayerReplay.SetBounds]
-//   - [IGTMetalLayerReplay.ContentsScale]
-//   - [IGTMetalLayerReplay.SetContentsScale]
 //   - [IGTMetalLayerReplay.Colorspace]
 //   - [IGTMetalLayerReplay.SetColorspace]
+//   - [IGTMetalLayerReplay.ContentsScale]
+//   - [IGTMetalLayerReplay.SetContentsScale]
+//   - [IGTMetalLayerReplay.Device]
+//   - [IGTMetalLayerReplay.SetDevice]
+//   - [IGTMetalLayerReplay.DrawableSize]
+//   - [IGTMetalLayerReplay.SetDrawableSize]
+//   - [IGTMetalLayerReplay.FramebufferOnly]
+//   - [IGTMetalLayerReplay.SetFramebufferOnly]
+//   - [IGTMetalLayerReplay.NextDrawable]
+//   - [IGTMetalLayerReplay.PixelFormat]
+//   - [IGTMetalLayerReplay.SetPixelFormat]
+//   - [IGTMetalLayerReplay.Transform]
+//   - [IGTMetalLayerReplay.SetTransform]
+//   - [IGTMetalLayerReplay.WantsExtendedDynamicRangeContent]
+//   - [IGTMetalLayerReplay.SetWantsExtendedDynamicRangeContent]
 type IGTMetalLayerReplay interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	NextDrawable(drawable *uintptr) objectivec.IObject
-	Device() unsafe.Pointer
-	SetDevice(value unsafe.Pointer)
-	Transform() unsafe.Pointer
-	SetTransform(value unsafe.Pointer)
-	PixelFormat() uint64
-	SetPixelFormat(value uint64)
-	DrawableSize() unsafe.Pointer
-	SetDrawableSize(value unsafe.Pointer)
-	AnchorPoint() unsafe.Pointer
-	SetAnchorPoint(value unsafe.Pointer)
-	FramebufferOnly() bool
-	SetFramebufferOnly(value bool)
-	WantsExtendedDynamicRangeContent() bool
-	SetWantsExtendedDynamicRangeContent(value bool)
-	Bounds() unsafe.Pointer
-	SetBounds(value unsafe.Pointer)
+	AnchorPoint() corefoundation.CGPoint
+	SetAnchorPoint(value corefoundation.CGPoint)
+	Bounds() corefoundation.CGRect
+	SetBounds(value corefoundation.CGRect)
+	Colorspace() coregraphics.CGColorSpaceRef
+	SetColorspace(value coregraphics.CGColorSpaceRef)
 	ContentsScale() float64
 	SetContentsScale(value float64)
-	Colorspace() *coregraphics.CGColorSpaceRef
-	SetColorspace(value *coregraphics.CGColorSpaceRef)
+	Device() unsafe.Pointer
+	SetDevice(value unsafe.Pointer)
+	DrawableSize() corefoundation.CGSize
+	SetDrawableSize(value corefoundation.CGSize)
+	FramebufferOnly() bool
+	SetFramebufferOnly(value bool)
+	NextDrawable(drawable *GTNextDrawableConfig) objectivec.IObject
+	PixelFormat() uint64
+	SetPixelFormat(value uint64)
+	Transform() quartzcore.CATransform3D
+	SetTransform(value quartzcore.CATransform3D)
+	WantsExtendedDynamicRangeContent() bool
+	SetWantsExtendedDynamicRangeContent(value bool)
 }
 
 // Init initializes the instance.
@@ -151,66 +153,31 @@ func NewGTMetalLayerReplay() GTMetalLayerReplay {
 	return rv
 }
 
-func (g GTMetalLayerReplay) NextDrawable(drawable *uintptr) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextDrawable:"), drawable)
+func (g GTMetalLayerReplay) NextDrawable(drawable *GTNextDrawableConfig) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextDrawable:"), unsafe.Pointer(drawable))
 	return objectivec.Object{ID: rv}
 }
 
-func (g GTMetalLayerReplay) Device() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("device"))
-	return rv
+func (g GTMetalLayerReplay) AnchorPoint() corefoundation.CGPoint {
+	rv := objc.SendIfResponds[corefoundation.CGPoint](g.ID, objc.Sel("anchorPoint"))
+	return corefoundation.CGPoint(rv)
 }
-func (g GTMetalLayerReplay) SetDevice(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDevice:"), value)
-}
-func (g GTMetalLayerReplay) Transform() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("transform"))
-	return rv
-}
-func (g GTMetalLayerReplay) SetTransform(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTransform:"), value)
-}
-func (g GTMetalLayerReplay) PixelFormat() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pixelFormat"))
-	return rv
-}
-func (g GTMetalLayerReplay) SetPixelFormat(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPixelFormat:"), value)
-}
-func (g GTMetalLayerReplay) DrawableSize() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("drawableSize"))
-	return rv
-}
-func (g GTMetalLayerReplay) SetDrawableSize(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDrawableSize:"), value)
-}
-func (g GTMetalLayerReplay) AnchorPoint() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("anchorPoint"))
-	return rv
-}
-func (g GTMetalLayerReplay) SetAnchorPoint(value unsafe.Pointer) {
+func (g GTMetalLayerReplay) SetAnchorPoint(value corefoundation.CGPoint) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAnchorPoint:"), value)
 }
-func (g GTMetalLayerReplay) FramebufferOnly() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("framebufferOnly"))
-	return rv
+func (g GTMetalLayerReplay) Bounds() corefoundation.CGRect {
+	rv := objc.SendIfResponds[corefoundation.CGRect](g.ID, objc.Sel("bounds"))
+	return corefoundation.CGRect(rv)
 }
-func (g GTMetalLayerReplay) SetFramebufferOnly(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFramebufferOnly:"), value)
-}
-func (g GTMetalLayerReplay) WantsExtendedDynamicRangeContent() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("wantsExtendedDynamicRangeContent"))
-	return rv
-}
-func (g GTMetalLayerReplay) SetWantsExtendedDynamicRangeContent(value bool) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWantsExtendedDynamicRangeContent:"), value)
-}
-func (g GTMetalLayerReplay) Bounds() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("bounds"))
-	return rv
-}
-func (g GTMetalLayerReplay) SetBounds(value unsafe.Pointer) {
+func (g GTMetalLayerReplay) SetBounds(value corefoundation.CGRect) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBounds:"), value)
+}
+func (g GTMetalLayerReplay) Colorspace() coregraphics.CGColorSpaceRef {
+	rv := objc.SendIfResponds[coregraphics.CGColorSpaceRef](g.ID, objc.Sel("colorspace"))
+	return coregraphics.CGColorSpaceRef(rv)
+}
+func (g GTMetalLayerReplay) SetColorspace(value coregraphics.CGColorSpaceRef) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColorspace:"), value)
 }
 func (g GTMetalLayerReplay) ContentsScale() float64 {
 	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("contentsScale"))
@@ -219,10 +186,45 @@ func (g GTMetalLayerReplay) ContentsScale() float64 {
 func (g GTMetalLayerReplay) SetContentsScale(value float64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setContentsScale:"), value)
 }
-func (g GTMetalLayerReplay) Colorspace() *coregraphics.CGColorSpaceRef {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("colorspace"))
-	return (*coregraphics.CGColorSpaceRef)(rv)
+func (g GTMetalLayerReplay) Device() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("device"))
+	return rv
 }
-func (g GTMetalLayerReplay) SetColorspace(value *coregraphics.CGColorSpaceRef) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColorspace:"), value)
+func (g GTMetalLayerReplay) SetDevice(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDevice:"), value)
+}
+func (g GTMetalLayerReplay) DrawableSize() corefoundation.CGSize {
+	rv := objc.SendIfResponds[corefoundation.CGSize](g.ID, objc.Sel("drawableSize"))
+	return corefoundation.CGSize(rv)
+}
+func (g GTMetalLayerReplay) SetDrawableSize(value corefoundation.CGSize) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDrawableSize:"), value)
+}
+func (g GTMetalLayerReplay) FramebufferOnly() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("framebufferOnly"))
+	return rv
+}
+func (g GTMetalLayerReplay) SetFramebufferOnly(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFramebufferOnly:"), value)
+}
+func (g GTMetalLayerReplay) PixelFormat() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("pixelFormat"))
+	return rv
+}
+func (g GTMetalLayerReplay) SetPixelFormat(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPixelFormat:"), value)
+}
+func (g GTMetalLayerReplay) Transform() quartzcore.CATransform3D {
+	rv := objc.SendIfResponds[quartzcore.CATransform3D](g.ID, objc.Sel("transform"))
+	return quartzcore.CATransform3D(rv)
+}
+func (g GTMetalLayerReplay) SetTransform(value quartzcore.CATransform3D) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTransform:"), value)
+}
+func (g GTMetalLayerReplay) WantsExtendedDynamicRangeContent() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("wantsExtendedDynamicRangeContent"))
+	return rv
+}
+func (g GTMetalLayerReplay) SetWantsExtendedDynamicRangeContent(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWantsExtendedDynamicRangeContent:"), value)
 }

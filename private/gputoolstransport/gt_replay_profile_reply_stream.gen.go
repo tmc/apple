@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,9 +45,9 @@ func (gc GTReplayProfileReplyStreamClass) Alloc() GTReplayProfileReplyStream {
 // # Methods
 //
 //   - [GTReplayProfileReplyStream.DispatchMessageReplyConnection]
-//   - [GTReplayProfileReplyStream.InitWithCallbackBulkDataProxyAndToken]
 //   - [GTReplayProfileReplyStream.DispatcherId]
 //   - [GTReplayProfileReplyStream.SetDispatcherId]
+//   - [GTReplayProfileReplyStream.InitWithCallbackBulkDataProxyAndToken]
 type GTReplayProfileReplyStream struct {
 	objectivec.Object
 }
@@ -66,18 +65,18 @@ var _ IGTReplayProfileReplyStream = GTReplayProfileReplyStream{}
 // # Methods
 //
 //   - [IGTReplayProfileReplyStream.DispatchMessageReplyConnection]
-//   - [IGTReplayProfileReplyStream.InitWithCallbackBulkDataProxyAndToken]
 //   - [IGTReplayProfileReplyStream.DispatcherId]
 //   - [IGTReplayProfileReplyStream.SetDispatcherId]
+//   - [IGTReplayProfileReplyStream.InitWithCallbackBulkDataProxyAndToken]
 type IGTReplayProfileReplyStream interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject)
-	InitWithCallbackBulkDataProxyAndToken(callback unsafe.Pointer, proxy objectivec.IObject, token objectivec.IObject) GTReplayProfileReplyStream
 	DispatcherId() uint64
 	SetDispatcherId(value uint64)
+	InitWithCallbackBulkDataProxyAndToken(callback VoidHandler, proxy objectivec.IObject, token objectivec.IObject) GTReplayProfileReplyStream
 }
 
 // Init initializes the instance.
@@ -99,17 +98,12 @@ func NewGTReplayProfileReplyStream() GTReplayProfileReplyStream {
 	return rv
 }
 
-func NewGTReplayProfileReplyStreamWithCallbackBulkDataProxyAndToken(callback unsafe.Pointer, proxy objectivec.IObject, token objectivec.IObject) GTReplayProfileReplyStream {
-	instance := getGTReplayProfileReplyStreamClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallback:bulkDataProxy:andToken:"), callback, proxy, token)
-	return GTReplayProfileReplyStreamFromID(rv)
-}
-
 func (g GTReplayProfileReplyStream) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
-func (g GTReplayProfileReplyStream) InitWithCallbackBulkDataProxyAndToken(callback unsafe.Pointer, proxy objectivec.IObject, token objectivec.IObject) GTReplayProfileReplyStream {
-	rv := objc.SendIfResponds[GTReplayProfileReplyStream](g.ID, objc.Sel("initWithCallback:bulkDataProxy:andToken:"), callback, proxy, token)
+func (g GTReplayProfileReplyStream) InitWithCallbackBulkDataProxyAndToken(callback VoidHandler, proxy objectivec.IObject, token objectivec.IObject) GTReplayProfileReplyStream {
+	_block0, _ := NewVoidBlock(callback)
+	rv := objc.SendIfResponds[GTReplayProfileReplyStream](g.ID, objc.Sel("initWithCallback:bulkDataProxy:andToken:"), _block0, proxy, token)
 	return rv
 }
 

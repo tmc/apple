@@ -4,7 +4,6 @@ package gputoolstransport
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -45,12 +44,10 @@ func (gc GTReplayFetchBufferClass) Alloc() GTReplayFetchBuffer {
 
 // # Methods
 //
-//   - [GTReplayFetchBuffer.DispatchUID]
-//   - [GTReplayFetchBuffer.SetDispatchUID]
-//   - [GTReplayFetchBuffer.StreamRef]
-//   - [GTReplayFetchBuffer.SetStreamRef]
 //   - [GTReplayFetchBuffer.Range]
 //   - [GTReplayFetchBuffer.SetRange]
+//   - [GTReplayFetchBuffer.StreamRef]
+//   - [GTReplayFetchBuffer.SetStreamRef]
 type GTReplayFetchBuffer struct {
 	GTReplayRequest
 }
@@ -67,23 +64,19 @@ var _ IGTReplayFetchBuffer = GTReplayFetchBuffer{}
 //
 // # Methods
 //
-//   - [IGTReplayFetchBuffer.DispatchUID]
-//   - [IGTReplayFetchBuffer.SetDispatchUID]
-//   - [IGTReplayFetchBuffer.StreamRef]
-//   - [IGTReplayFetchBuffer.SetStreamRef]
 //   - [IGTReplayFetchBuffer.Range]
 //   - [IGTReplayFetchBuffer.SetRange]
+//   - [IGTReplayFetchBuffer.StreamRef]
+//   - [IGTReplayFetchBuffer.SetStreamRef]
 type IGTReplayFetchBuffer interface {
 	IGTReplayRequest
 
 	// Topic: Methods
 
-	DispatchUID() unsafe.Pointer
-	SetDispatchUID(value unsafe.Pointer)
+	Range() GTRange
+	SetRange(value GTRange)
 	StreamRef() uint64
 	SetStreamRef(value uint64)
-	Range() unsafe.Pointer
-	SetRange(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -117,12 +110,12 @@ func NewGTReplayFetchBufferWithCoder(coder objectivec.IObject) GTReplayFetchBuff
 	return GTReplayFetchBufferFromID(rv)
 }
 
-func (g GTReplayFetchBuffer) DispatchUID() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("dispatchUID"))
-	return rv
+func (g GTReplayFetchBuffer) Range() GTRange {
+	rv := objc.SendIfResponds[GTRange](g.ID, objc.Sel("range"))
+	return GTRange(rv)
 }
-func (g GTReplayFetchBuffer) SetDispatchUID(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatchUID:"), value)
+func (g GTReplayFetchBuffer) SetRange(value GTRange) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRange:"), value)
 }
 func (g GTReplayFetchBuffer) StreamRef() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
@@ -130,11 +123,4 @@ func (g GTReplayFetchBuffer) StreamRef() uint64 {
 }
 func (g GTReplayFetchBuffer) SetStreamRef(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
-}
-func (g GTReplayFetchBuffer) Range() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("range"))
-	return rv
-}
-func (g GTReplayFetchBuffer) SetRange(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRange:"), value)
 }

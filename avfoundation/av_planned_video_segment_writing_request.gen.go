@@ -117,6 +117,22 @@ func NewPlannedVideoSegmentWritingRequest() AVPlannedVideoSegmentWritingRequest 
 	return NewAVPlannedVideoSegmentWritingRequest()
 }
 
+// NewAVPlannedVideoSegmentWritingRequestChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVPlannedVideoSegmentWritingRequestChecked() (AVPlannedVideoSegmentWritingRequest, error) {
+	if getAVPlannedVideoSegmentWritingRequestClass().class == 0 {
+		return AVPlannedVideoSegmentWritingRequest{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVPlannedVideoSegmentWritingRequestClass().class), objc.Sel("new")) {
+		return AVPlannedVideoSegmentWritingRequest{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVPlannedVideoSegmentWritingRequestClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVPlannedVideoSegmentWritingRequest{}, objc.ErrInitFailed
+	}
+	return AVPlannedVideoSegmentWritingRequestFromID(rv), nil
+}
+
 // The number of frames in this planned video segment. This is provided for
 // convenience, and is the same value that was configured for the segment in
 // AVPlannedVideoSegmentConfiguration.
@@ -125,4 +141,13 @@ func NewPlannedVideoSegmentWritingRequest() AVPlannedVideoSegmentWritingRequest 
 func (p AVPlannedVideoSegmentWritingRequest) FrameCount() int {
 	rv := objc.Send[int](p.ID, objc.Sel("frameCount"))
 	return rv
+}
+
+// FrameCountChecked calls FrameCount if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (p AVPlannedVideoSegmentWritingRequest) FrameCountChecked() (int, error) {
+	if !objc.RespondsToSelector(p.ID, objc.Sel("frameCount")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "frameCount"}
+	}
+	return p.FrameCount(), nil
 }

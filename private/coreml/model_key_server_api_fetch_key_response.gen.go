@@ -146,17 +146,17 @@ func (m ModelKeyServerAPIFetchKeyResponse) StringAsResult(result objectivec.IObj
 	return rv
 }
 func (m ModelKeyServerAPIFetchKeyResponse) ClearOneofValuesForResult() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("clearOneofValuesForResult"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("clearOneofValuesForResult"))
 }
 func (m ModelKeyServerAPIFetchKeyResponse) CopyTo(to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyTo:"), to)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyTo:"), to)
 }
 func (m ModelKeyServerAPIFetchKeyResponse) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
 }
 func (m ModelKeyServerAPIFetchKeyResponse) MergeFrom(from objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("mergeFrom:"), from)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("mergeFrom:"), from)
 }
 func (m ModelKeyServerAPIFetchKeyResponse) ReadFrom(from objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("readFrom:"), from)
@@ -167,7 +167,7 @@ func (m ModelKeyServerAPIFetchKeyResponse) ResultAsString(string_ int32) objecti
 	return objectivec.Object{ID: rv}
 }
 func (m ModelKeyServerAPIFetchKeyResponse) WriteTo(to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("writeTo:"), to)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("writeTo:"), to)
 }
 
 func (m ModelKeyServerAPIFetchKeyResponse) Error() IModelKeyServerAPIResultError {

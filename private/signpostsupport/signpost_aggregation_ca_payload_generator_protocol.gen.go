@@ -11,24 +11,6 @@ import (
 type SignpostAggregationCAPayloadGenerator interface {
 	objectivec.IObject
 
-	// Max protocol.
-	Max() objectivec.IObject
-
-	// Unit protocol.
-	Unit() objectivec.IObject
-
-	// GroupName protocol.
-	GroupName() objectivec.IObject
-
-	// Total protocol.
-	Total() objectivec.IObject
-
-	// Min protocol.
-	Min() objectivec.IObject
-
-	// Type protocol.
-	Type() objectivec.IObject
-
 	// _coreAnalyticsMaxFieldName protocol.
 	_coreAnalyticsMaxFieldName() objectivec.IObject
 
@@ -41,11 +23,29 @@ type SignpostAggregationCAPayloadGenerator interface {
 	// _coreAnalyticsTotalFieldName protocol.
 	_coreAnalyticsTotalFieldName() objectivec.IObject
 
+	// GroupName protocol.
+	GroupName() objectivec.IObject
+
+	// Max protocol.
+	Max() objectivec.IObject
+
+	// Min protocol.
+	Min() objectivec.IObject
+
 	// ShouldAdd protocol.
 	ShouldAdd() bool
 
 	// Stddev protocol.
 	Stddev() objectivec.IObject
+
+	// Total protocol.
+	Total() objectivec.IObject
+
+	// Type protocol.
+	Type() objectivec.IObject
+
+	// Unit protocol.
+	Unit() objectivec.IObject
 }
 
 // SignpostAggregationCAPayloadGeneratorObject wraps an existing Objective-C object that conforms to the SignpostAggregationCAPayloadGenerator protocol.
@@ -65,30 +65,6 @@ func SignpostAggregationCAPayloadGeneratorObjectFromID(id objc.ID) SignpostAggre
 	}
 }
 
-func (o SignpostAggregationCAPayloadGeneratorObject) Max() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("max"))
-	return objectivec.Object{ID: rv}
-}
-func (o SignpostAggregationCAPayloadGeneratorObject) Unit() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("unit"))
-	return objectivec.Object{ID: rv}
-}
-func (o SignpostAggregationCAPayloadGeneratorObject) GroupName() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("groupName"))
-	return objectivec.Object{ID: rv}
-}
-func (o SignpostAggregationCAPayloadGeneratorObject) Total() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("total"))
-	return objectivec.Object{ID: rv}
-}
-func (o SignpostAggregationCAPayloadGeneratorObject) Min() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("min"))
-	return objectivec.Object{ID: rv}
-}
-func (o SignpostAggregationCAPayloadGeneratorObject) Type() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("type"))
-	return objectivec.Object{ID: rv}
-}
 func (o SignpostAggregationCAPayloadGeneratorObject) _coreAnalyticsMaxFieldName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("_coreAnalyticsMaxFieldName"))
 	return objectivec.Object{ID: rv}
@@ -105,11 +81,35 @@ func (o SignpostAggregationCAPayloadGeneratorObject) _coreAnalyticsTotalFieldNam
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("_coreAnalyticsTotalFieldName"))
 	return objectivec.Object{ID: rv}
 }
+func (o SignpostAggregationCAPayloadGeneratorObject) GroupName() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("groupName"))
+	return objectivec.Object{ID: rv}
+}
+func (o SignpostAggregationCAPayloadGeneratorObject) Max() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("max"))
+	return objectivec.Object{ID: rv}
+}
+func (o SignpostAggregationCAPayloadGeneratorObject) Min() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("min"))
+	return objectivec.Object{ID: rv}
+}
 func (o SignpostAggregationCAPayloadGeneratorObject) ShouldAdd() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("shouldAdd"))
 	return rv
 }
 func (o SignpostAggregationCAPayloadGeneratorObject) Stddev() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("stddev"))
+	return objectivec.Object{ID: rv}
+}
+func (o SignpostAggregationCAPayloadGeneratorObject) Total() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("total"))
+	return objectivec.Object{ID: rv}
+}
+func (o SignpostAggregationCAPayloadGeneratorObject) Type() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("type"))
+	return objectivec.Object{ID: rv}
+}
+func (o SignpostAggregationCAPayloadGeneratorObject) Unit() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("unit"))
 	return objectivec.Object{ID: rv}
 }

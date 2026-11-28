@@ -45,17 +45,17 @@ func (vc VMUIOSurfaceDebugDescriptionClass) Alloc() VMUIOSurfaceDebugDescription
 
 // # Methods
 //
-//   - [VMUIOSurfaceDebugDescription.InitWithVirtualAddressAllocationSizeSurfaceIDPixelFormatPixelFormatStringWidthHeightDirtySizeResidentSizeName]
-//   - [VMUIOSurfaceDebugDescription.VirtualAddress]
 //   - [VMUIOSurfaceDebugDescription.AllocationSize]
-//   - [VMUIOSurfaceDebugDescription.SurfaceID]
+//   - [VMUIOSurfaceDebugDescription.DirtySize]
+//   - [VMUIOSurfaceDebugDescription.Height]
+//   - [VMUIOSurfaceDebugDescription.Name]
 //   - [VMUIOSurfaceDebugDescription.PixelFormat]
 //   - [VMUIOSurfaceDebugDescription.PixelFormatString]
-//   - [VMUIOSurfaceDebugDescription.Width]
-//   - [VMUIOSurfaceDebugDescription.Height]
-//   - [VMUIOSurfaceDebugDescription.DirtySize]
 //   - [VMUIOSurfaceDebugDescription.ResidentSize]
-//   - [VMUIOSurfaceDebugDescription.Name]
+//   - [VMUIOSurfaceDebugDescription.SurfaceID]
+//   - [VMUIOSurfaceDebugDescription.VirtualAddress]
+//   - [VMUIOSurfaceDebugDescription.Width]
+//   - [VMUIOSurfaceDebugDescription.InitWithVirtualAddressAllocationSizeSurfaceIDPixelFormatPixelFormatStringWidthHeightDirtySizeResidentSizeName]
 type VMUIOSurfaceDebugDescription struct {
 	objectivec.Object
 }
@@ -72,33 +72,33 @@ var _ IVMUIOSurfaceDebugDescription = VMUIOSurfaceDebugDescription{}
 //
 // # Methods
 //
-//   - [IVMUIOSurfaceDebugDescription.InitWithVirtualAddressAllocationSizeSurfaceIDPixelFormatPixelFormatStringWidthHeightDirtySizeResidentSizeName]
-//   - [IVMUIOSurfaceDebugDescription.VirtualAddress]
 //   - [IVMUIOSurfaceDebugDescription.AllocationSize]
-//   - [IVMUIOSurfaceDebugDescription.SurfaceID]
+//   - [IVMUIOSurfaceDebugDescription.DirtySize]
+//   - [IVMUIOSurfaceDebugDescription.Height]
+//   - [IVMUIOSurfaceDebugDescription.Name]
 //   - [IVMUIOSurfaceDebugDescription.PixelFormat]
 //   - [IVMUIOSurfaceDebugDescription.PixelFormatString]
-//   - [IVMUIOSurfaceDebugDescription.Width]
-//   - [IVMUIOSurfaceDebugDescription.Height]
-//   - [IVMUIOSurfaceDebugDescription.DirtySize]
 //   - [IVMUIOSurfaceDebugDescription.ResidentSize]
-//   - [IVMUIOSurfaceDebugDescription.Name]
+//   - [IVMUIOSurfaceDebugDescription.SurfaceID]
+//   - [IVMUIOSurfaceDebugDescription.VirtualAddress]
+//   - [IVMUIOSurfaceDebugDescription.Width]
+//   - [IVMUIOSurfaceDebugDescription.InitWithVirtualAddressAllocationSizeSurfaceIDPixelFormatPixelFormatStringWidthHeightDirtySizeResidentSizeName]
 type IVMUIOSurfaceDebugDescription interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	InitWithVirtualAddressAllocationSizeSurfaceIDPixelFormatPixelFormatStringWidthHeightDirtySizeResidentSizeName(address uint64, size uint64, id uint32, format uint32, string_ objectivec.IObject, width uint64, height uint64, size2 uint64, size3 uint64, name objectivec.IObject) VMUIOSurfaceDebugDescription
-	VirtualAddress() uint64
 	AllocationSize() uint64
-	SurfaceID() uint32
+	DirtySize() uint64
+	Height() uint64
+	Name() string
 	PixelFormat() uint32
 	PixelFormatString() string
-	Width() uint64
-	Height() uint64
-	DirtySize() uint64
 	ResidentSize() uint64
-	Name() string
+	SurfaceID() uint32
+	VirtualAddress() uint64
+	Width() uint64
+	InitWithVirtualAddressAllocationSizeSurfaceIDPixelFormatPixelFormatStringWidthHeightDirtySizeResidentSizeName(address uint64, size uint64, id uint32, format uint32, string_ objectivec.IObject, width uint64, height uint64, size2 uint64, size3 uint64, name objectivec.IObject) VMUIOSurfaceDebugDescription
 }
 
 // Init initializes the instance.
@@ -131,17 +131,21 @@ func (v VMUIOSurfaceDebugDescription) InitWithVirtualAddressAllocationSizeSurfac
 	return rv
 }
 
-func (v VMUIOSurfaceDebugDescription) VirtualAddress() uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("virtualAddress"))
-	return rv
-}
 func (v VMUIOSurfaceDebugDescription) AllocationSize() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("allocationSize"))
 	return rv
 }
-func (v VMUIOSurfaceDebugDescription) SurfaceID() uint32 {
-	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("surfaceID"))
+func (v VMUIOSurfaceDebugDescription) DirtySize() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("dirtySize"))
 	return rv
+}
+func (v VMUIOSurfaceDebugDescription) Height() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("height"))
+	return rv
+}
+func (v VMUIOSurfaceDebugDescription) Name() string {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("name"))
+	return foundation.NSStringFromID(rv).String()
 }
 func (v VMUIOSurfaceDebugDescription) PixelFormat() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("pixelFormat"))
@@ -151,23 +155,19 @@ func (v VMUIOSurfaceDebugDescription) PixelFormatString() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("pixelFormatString"))
 	return foundation.NSStringFromID(rv).String()
 }
-func (v VMUIOSurfaceDebugDescription) Width() uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("width"))
-	return rv
-}
-func (v VMUIOSurfaceDebugDescription) Height() uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("height"))
-	return rv
-}
-func (v VMUIOSurfaceDebugDescription) DirtySize() uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("dirtySize"))
-	return rv
-}
 func (v VMUIOSurfaceDebugDescription) ResidentSize() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("residentSize"))
 	return rv
 }
-func (v VMUIOSurfaceDebugDescription) Name() string {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("name"))
-	return foundation.NSStringFromID(rv).String()
+func (v VMUIOSurfaceDebugDescription) SurfaceID() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("surfaceID"))
+	return rv
+}
+func (v VMUIOSurfaceDebugDescription) VirtualAddress() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("virtualAddress"))
+	return rv
+}
+func (v VMUIOSurfaceDebugDescription) Width() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("width"))
+	return rv
 }

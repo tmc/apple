@@ -159,6 +159,22 @@ func NewCaptureBroadcastVideoOutput() AVCaptureBroadcastVideoOutput {
 	return NewAVCaptureBroadcastVideoOutput()
 }
 
+// NewAVCaptureBroadcastVideoOutputChecked checks runtime availability before creating an instance.
+// It returns an error matching objc.ErrUnrecognizedSelector when the class or selector is absent.
+func NewAVCaptureBroadcastVideoOutputChecked() (AVCaptureBroadcastVideoOutput, error) {
+	if getAVCaptureBroadcastVideoOutputClass().class == 0 {
+		return AVCaptureBroadcastVideoOutput{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	if !objc.RespondsToSelector(objc.ID(getAVCaptureBroadcastVideoOutputClass().class), objc.Sel("new")) {
+		return AVCaptureBroadcastVideoOutput{}, &objc.UnrecognizedSelectorError{Selector: "new"}
+	}
+	rv := objc.Send[objc.ID](objc.ID(getAVCaptureBroadcastVideoOutputClass().class), objc.Sel("new"))
+	if rv == 0 {
+		return AVCaptureBroadcastVideoOutput{}, objc.ErrInitFailed
+	}
+	return AVCaptureBroadcastVideoOutputFromID(rv), nil
+}
+
 // Sets the receiver’s delegate and the dispatch queue on which the delegate
 // will be called.
 //
@@ -171,6 +187,17 @@ func NewCaptureBroadcastVideoOutput() AVCaptureBroadcastVideoOutput {
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureBroadcastVideoOutput/setDelegate(_:queue:)
 func (c AVCaptureBroadcastVideoOutput) SetDelegateQueue(delegate AVCaptureBroadcastVideoOutputDelegate, delegateCallbackQueue dispatch.Queue) {
 	objc.Send[objc.ID](c.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateCallbackQueue.Handle()))
+}
+
+// SetDelegateQueueChecked calls SetDelegateQueue if the receiver responds to setDelegate:queue:.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) SetDelegateQueueChecked(delegate AVCaptureBroadcastVideoOutputDelegate, delegateCallbackQueue dispatch.Queue) error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("setDelegate:queue:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "setDelegate:queue:"}
+		return err
+	}
+	c.SetDelegateQueue(delegate, delegateCallbackQueue)
+	return nil
 }
 
 // Tells the broadcast video output to reset the frame buffer and drop all
@@ -194,6 +221,17 @@ func (c AVCaptureBroadcastVideoOutput) ResetFrameBuffer() {
 	objc.Send[objc.ID](c.ID, objc.Sel("resetFrameBuffer"))
 }
 
+// ResetFrameBufferChecked calls ResetFrameBuffer if the receiver responds to resetFrameBuffer.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) ResetFrameBufferChecked() error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("resetFrameBuffer")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "resetFrameBuffer"}
+		return err
+	}
+	c.ResetFrameBuffer()
+	return nil
+}
+
 // The receiver’s delegate.
 //
 // # Discussion
@@ -206,6 +244,15 @@ func (c AVCaptureBroadcastVideoOutput) ResetFrameBuffer() {
 func (c AVCaptureBroadcastVideoOutput) Delegate() AVCaptureBroadcastVideoOutputDelegate {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("delegate"))
 	return AVCaptureBroadcastVideoOutputDelegateObjectFromID(rv)
+}
+
+// DelegateChecked calls Delegate if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) DelegateChecked() (AVCaptureBroadcastVideoOutputDelegate, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("delegate")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "delegate"}
+	}
+	return c.Delegate(), nil
 }
 
 // The dispatch queue on which all [AVCaptureBroadcastVideoOutputDelegate]
@@ -222,6 +269,15 @@ func (c AVCaptureBroadcastVideoOutput) Delegate() AVCaptureBroadcastVideoOutputD
 func (c AVCaptureBroadcastVideoOutput) DelegateCallbackQueue() dispatch.Queue {
 	rv := objc.Send[uintptr](c.ID, objc.Sel("delegateCallbackQueue"))
 	return dispatch.QueueFromHandle(rv)
+}
+
+// DelegateCallbackQueueChecked calls DelegateCallbackQueue if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) DelegateCallbackQueueChecked() (dispatch.Queue, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("delegateCallbackQueue")) {
+		return dispatch.Queue{}, &objc.UnrecognizedSelectorError{Selector: "delegateCallbackQueue"}
+	}
+	return c.DelegateCallbackQueue(), nil
 }
 
 // The current video output settings for the broadcast video output.
@@ -249,6 +305,15 @@ func (c AVCaptureBroadcastVideoOutput) DelegateCallbackQueue() dispatch.Queue {
 func (c AVCaptureBroadcastVideoOutput) VideoSettings() foundation.INSDictionary {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("videoSettings"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+
+// VideoSettingsChecked calls VideoSettings if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) VideoSettingsChecked() (foundation.INSDictionary, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("videoSettings")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "videoSettings"}
+	}
+	return c.VideoSettings(), nil
 }
 
 // This represents the maximum count of buffered frames. By default the value
@@ -279,8 +344,27 @@ func (c AVCaptureBroadcastVideoOutput) MaxBufferedFrameCount() int {
 	rv := objc.Send[int](c.ID, objc.Sel("maxBufferedFrameCount"))
 	return rv
 }
+
+// MaxBufferedFrameCountChecked calls MaxBufferedFrameCount if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) MaxBufferedFrameCountChecked() (int, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("maxBufferedFrameCount")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "maxBufferedFrameCount"}
+	}
+	return c.MaxBufferedFrameCount(), nil
+}
 func (c AVCaptureBroadcastVideoOutput) SetMaxBufferedFrameCount(value int) {
 	objc.Send[struct{}](c.ID, objc.Sel("setMaxBufferedFrameCount:"), value)
+}
+
+// SetMaxBufferedFrameCountChecked calls SetMaxBufferedFrameCount if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) SetMaxBufferedFrameCountChecked(value int) error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("setMaxBufferedFrameCount:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setMaxBufferedFrameCount:"}
+	}
+	c.SetMaxBufferedFrameCount(value)
+	return nil
 }
 
 // The strategy used to replace dropped video frames.
@@ -296,8 +380,27 @@ func (c AVCaptureBroadcastVideoOutput) DroppedFrameReplacementPolicy() AVCapture
 	rv := objc.Send[AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy](c.ID, objc.Sel("droppedFrameReplacementPolicy"))
 	return AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy(rv)
 }
+
+// DroppedFrameReplacementPolicyChecked calls DroppedFrameReplacementPolicy if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) DroppedFrameReplacementPolicyChecked() (AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy, error) {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("droppedFrameReplacementPolicy")) {
+		return *new(AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy), &objc.UnrecognizedSelectorError{Selector: "droppedFrameReplacementPolicy"}
+	}
+	return c.DroppedFrameReplacementPolicy(), nil
+}
 func (c AVCaptureBroadcastVideoOutput) SetDroppedFrameReplacementPolicy(value AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy) {
 	objc.Send[struct{}](c.ID, objc.Sel("setDroppedFrameReplacementPolicy:"), value)
+}
+
+// SetDroppedFrameReplacementPolicyChecked calls SetDroppedFrameReplacementPolicy if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (c AVCaptureBroadcastVideoOutput) SetDroppedFrameReplacementPolicyChecked(value AVCaptureBroadcastVideoOutputDroppedFrameReplacementPolicy) error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("setDroppedFrameReplacementPolicy:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setDroppedFrameReplacementPolicy:"}
+	}
+	c.SetDroppedFrameReplacementPolicy(value)
+	return nil
 }
 
 // The maximum value supported for maxBufferedFrameCount.
@@ -312,4 +415,13 @@ func (c AVCaptureBroadcastVideoOutput) SetDroppedFrameReplacementPolicy(value AV
 func (_AVCaptureBroadcastVideoOutputClass AVCaptureBroadcastVideoOutputClass) MaxSupportedBufferedFrameCount() int {
 	rv := objc.Send[int](objc.ID(_AVCaptureBroadcastVideoOutputClass.class), objc.Sel("maxSupportedBufferedFrameCount"))
 	return rv
+}
+
+// MaxSupportedBufferedFrameCountChecked calls MaxSupportedBufferedFrameCount if the receiver responds to the getter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (_AVCaptureBroadcastVideoOutputClass AVCaptureBroadcastVideoOutputClass) MaxSupportedBufferedFrameCountChecked() (int, error) {
+	if !objc.RespondsToSelector(objc.ID(_AVCaptureBroadcastVideoOutputClass.class), objc.Sel("maxSupportedBufferedFrameCount")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "maxSupportedBufferedFrameCount"}
+	}
+	return _AVCaptureBroadcastVideoOutputClass.MaxSupportedBufferedFrameCount(), nil
 }

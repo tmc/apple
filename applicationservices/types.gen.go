@@ -7,7 +7,8 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/tmc/apple/kernel"
+	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/coreservices"
 )
 
 // C struct types
@@ -906,42 +907,24 @@ func (s *ATSFontQuerySourceContext) SetRefCon(v uintptr) {
 	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
 }
 
-// Retain returns a raw C code address from the record's packed storage.
-// The address is not callable from Go. To call C through it, use purego to
-// bind a Go function value to the address.
-func (s *ATSFontQuerySourceContext) Retain() uintptr {
-	return uintptr(binary.NativeEndian.Uint64(s.storage[12:20]))
+// Retain returns the Retain field from the record's packed storage.
+func (s *ATSFontQuerySourceContext) Retain() corefoundation.CFAllocatorRetainCallBack {
+	return *(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[12]))
 }
 
-// SetRetain stores a raw C code address in the record's packed storage.
-// Use purego.NewCallback to obtain the address for a Go callback. The callback
-// and its address must outlive every use C can make through this record.
-//
-// v is stored as a raw address. The storage is a byte array, so the garbage
-// collector scans it as integers and an address written here keeps nothing
-// alive. v must name C-owned memory, or Go memory the caller pins with
-// runtime.Pinner for as long as C reads the record.
-func (s *ATSFontQuerySourceContext) SetRetain(v uintptr) {
-	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
+// SetRetain updates the Retain field in the record's packed storage.
+func (s *ATSFontQuerySourceContext) SetRetain(v corefoundation.CFAllocatorRetainCallBack) {
+	*(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[12])) = v
 }
 
-// Release returns a raw C code address from the record's packed storage.
-// The address is not callable from Go. To call C through it, use purego to
-// bind a Go function value to the address.
-func (s *ATSFontQuerySourceContext) Release() uintptr {
-	return uintptr(binary.NativeEndian.Uint64(s.storage[20:28]))
+// Release returns the Release field from the record's packed storage.
+func (s *ATSFontQuerySourceContext) Release() corefoundation.CFAllocatorReleaseCallBack {
+	return *(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[20]))
 }
 
-// SetRelease stores a raw C code address in the record's packed storage.
-// Use purego.NewCallback to obtain the address for a Go callback. The callback
-// and its address must outlive every use C can make through this record.
-//
-// v is stored as a raw address. The storage is a byte array, so the garbage
-// collector scans it as integers and an address written here keeps nothing
-// alive. v must name C-owned memory, or Go memory the caller pins with
-// runtime.Pinner for as long as C reads the record.
-func (s *ATSFontQuerySourceContext) SetRelease(v uintptr) {
-	binary.NativeEndian.PutUint64(s.storage[20:28], uint64(v))
+// SetRelease updates the Release field in the record's packed storage.
+func (s *ATSFontQuerySourceContext) SetRelease(v corefoundation.CFAllocatorReleaseCallBack) {
+	*(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[20])) = v
 }
 
 // ATSGlyphIdealMetrics
@@ -2877,13 +2860,18 @@ func (s *GDevice) SetGdType(v int16) {
 }
 
 // GdITable returns the GdITable field from the record's packed storage.
-func (s *GDevice) GdITable() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[6]))
+func (s *GDevice) GdITable() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[6:14]))
 }
 
 // SetGdITable updates the GdITable field in the record's packed storage.
-func (s *GDevice) SetGdITable(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[6])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *GDevice) SetGdITable(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[6:14], uint64(v))
 }
 
 // GdResPref returns the GdResPref field from the record's packed storage.
@@ -2897,23 +2885,33 @@ func (s *GDevice) SetGdResPref(v int16) {
 }
 
 // GdSearchProc returns the GdSearchProc field from the record's packed storage.
-func (s *GDevice) GdSearchProc() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[16]))
+func (s *GDevice) GdSearchProc() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[16:24]))
 }
 
 // SetGdSearchProc updates the GdSearchProc field in the record's packed storage.
-func (s *GDevice) SetGdSearchProc(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[16])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *GDevice) SetGdSearchProc(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
 // GdCompProc returns the GdCompProc field from the record's packed storage.
-func (s *GDevice) GdCompProc() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[24]))
+func (s *GDevice) GdCompProc() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[24:32]))
 }
 
 // SetGdCompProc updates the GdCompProc field in the record's packed storage.
-func (s *GDevice) SetGdCompProc(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[24])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *GDevice) SetGdCompProc(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
 // GdFlags returns the GdFlags field from the record's packed storage.
@@ -3007,33 +3005,48 @@ func (s *GDevice) SetGdCCDepth(v int16) {
 }
 
 // GdCCXData returns the GdCCXData field from the record's packed storage.
-func (s *GDevice) GdCCXData() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[70]))
+func (s *GDevice) GdCCXData() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[70:78]))
 }
 
 // SetGdCCXData updates the GdCCXData field in the record's packed storage.
-func (s *GDevice) SetGdCCXData(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[70])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *GDevice) SetGdCCXData(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[70:78], uint64(v))
 }
 
 // GdCCXMask returns the GdCCXMask field from the record's packed storage.
-func (s *GDevice) GdCCXMask() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[78]))
+func (s *GDevice) GdCCXMask() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[78:86]))
 }
 
 // SetGdCCXMask updates the GdCCXMask field in the record's packed storage.
-func (s *GDevice) SetGdCCXMask(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[78])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *GDevice) SetGdCCXMask(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[78:86], uint64(v))
 }
 
 // GdExt returns the GdExt field from the record's packed storage.
-func (s *GDevice) GdExt() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[86]))
+func (s *GDevice) GdExt() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[86:94]))
 }
 
 // SetGdExt updates the GdExt field in the record's packed storage.
-func (s *GDevice) SetGdExt(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[86])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *GDevice) SetGdExt(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[86:94], uint64(v))
 }
 
 // GrafPort
@@ -3143,23 +3156,23 @@ func (s *ICFileSpec) SetVolCreationDate(v int32) {
 }
 
 // Fss returns the Fss field from the record's packed storage.
-func (s *ICFileSpec) Fss() [70]byte {
-	return *(*[70]byte)(unsafe.Pointer(&s.storage[36]))
+func (s *ICFileSpec) Fss() coreservices.FSSpec {
+	return *(*coreservices.FSSpec)(unsafe.Pointer(&s.storage[36]))
 }
 
 // SetFss updates the Fss field in the record's packed storage.
-func (s *ICFileSpec) SetFss(v [70]byte) {
-	*(*[70]byte)(unsafe.Pointer(&s.storage[36])) = v
+func (s *ICFileSpec) SetFss(v coreservices.FSSpec) {
+	*(*coreservices.FSSpec)(unsafe.Pointer(&s.storage[36])) = v
 }
 
 // Alias returns the Alias field from the record's packed storage.
-func (s *ICFileSpec) Alias() [6]byte {
-	return *(*[6]byte)(unsafe.Pointer(&s.storage[106]))
+func (s *ICFileSpec) Alias() coreservices.AliasRecord {
+	return *(*coreservices.AliasRecord)(unsafe.Pointer(&s.storage[106]))
 }
 
 // SetAlias updates the Alias field in the record's packed storage.
-func (s *ICFileSpec) SetAlias(v [6]byte) {
-	*(*[6]byte)(unsafe.Pointer(&s.storage[106])) = v
+func (s *ICFileSpec) SetAlias(v coreservices.AliasRecord) {
+	*(*coreservices.AliasRecord)(unsafe.Pointer(&s.storage[106])) = v
 }
 
 // ICFontRecord
@@ -3919,23 +3932,33 @@ func (s *PixPat) SetPatMap(v uintptr) {
 }
 
 // PatData returns the PatData field from the record's packed storage.
-func (s *PixPat) PatData() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[10]))
+func (s *PixPat) PatData() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[10:18]))
 }
 
 // SetPatData updates the PatData field in the record's packed storage.
-func (s *PixPat) SetPatData(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[10])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *PixPat) SetPatData(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[10:18], uint64(v))
 }
 
 // PatXData returns the PatXData field from the record's packed storage.
-func (s *PixPat) PatXData() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[18]))
+func (s *PixPat) PatXData() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[18:26]))
 }
 
 // SetPatXData updates the PatXData field in the record's packed storage.
-func (s *PixPat) SetPatXData(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[18])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *PixPat) SetPatXData(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[18:26], uint64(v))
 }
 
 // PatXValid returns the PatXValid field from the record's packed storage.
@@ -3949,13 +3972,18 @@ func (s *PixPat) SetPatXValid(v int16) {
 }
 
 // PatXMap returns the PatXMap field from the record's packed storage.
-func (s *PixPat) PatXMap() kernel.Pointer {
-	return *(*kernel.Pointer)(unsafe.Pointer(&s.storage[28]))
+func (s *PixPat) PatXMap() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[28:36]))
 }
 
 // SetPatXMap updates the PatXMap field in the record's packed storage.
-func (s *PixPat) SetPatXMap(v kernel.Pointer) {
-	*(*kernel.Pointer)(unsafe.Pointer(&s.storage[28])) = v
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *PixPat) SetPatXMap(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[28:36], uint64(v))
 }
 
 // Pat1Data returns the Pat1Data field from the record's packed storage.
@@ -4906,8 +4934,8 @@ func (s *VoiceDescription) SetReserved(v [4]int32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/applicationservices/voicefileinfo
 type VoiceFileInfo struct {
-	FileSpec [70]byte // A file system specification structure that contains the volume, directory, and name of the file containing the voice. Generally, files containing a single voice are of type `kTextToSpeechVoiceFileType`, and files containing multiple voices are of type `kTextToSpeechVoiceBundleType`.
-	ResID    int16    // The resource ID of the voice in the file. Voices are stored in resources of type `kTextToSpeechVoiceType`.
+	FileSpec coreservices.FSSpec // A file system specification structure that contains the volume, directory, and name of the file containing the voice. Generally, files containing a single voice are of type `kTextToSpeechVoiceFileType`, and files containing multiple voices are of type `kTextToSpeechVoiceBundleType`.
+	ResID    int16               // The resource ID of the voice in the file. Voices are stored in resources of type `kTextToSpeechVoiceType`.
 
 }
 

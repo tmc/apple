@@ -4,9 +4,9 @@ package metalserializer
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,34 +46,22 @@ func (mc MTLSerializerParallelRenderCommandEncoderClass) Alloc() MTLSerializerPa
 
 // # Methods
 //
-//   - [MTLSerializerParallelRenderCommandEncoder.SetStencilStoreAction]
-//   - [MTLSerializerParallelRenderCommandEncoder.SetDepthStoreAction]
-//   - [MTLSerializerParallelRenderCommandEncoder.SetColorStoreActionOptionsAtIndex]
-//   - [MTLSerializerParallelRenderCommandEncoder.SetDepthStoreActionOptions]
-//   - [MTLSerializerParallelRenderCommandEncoder.SetColorStoreActionAtIndex]
-//   - [MTLSerializerParallelRenderCommandEncoder.SetStencilStoreActionOptions]
-//   - [MTLSerializerParallelRenderCommandEncoder.Dealloc]
-//   - [MTLSerializerParallelRenderCommandEncoder.EndEncoding]
-//   - [MTLSerializerParallelRenderCommandEncoder.RenderCommandEncoder]
-//   - [MTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptor]
-//   - [MTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptorSerializer]
-//   - [MTLSerializerParallelRenderCommandEncoder.Serializer]
 //   - [MTLSerializerParallelRenderCommandEncoder.SeparateCommits]
 //   - [MTLSerializerParallelRenderCommandEncoder.SetSeparateCommits]
-//   - [MTLSerializerParallelRenderCommandEncoder.Device]
-//   - [MTLSerializerParallelRenderCommandEncoder.Label]
-//   - [MTLSerializerParallelRenderCommandEncoder.SetLabel]
+//   - [MTLSerializerParallelRenderCommandEncoder.Serializer]
+//   - [MTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptor]
+//   - [MTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptorSerializer]
+//   - [MTLSerializerParallelRenderCommandEncoder.DebugDescription]
+//   - [MTLSerializerParallelRenderCommandEncoder.Description]
 //   - [MTLSerializerParallelRenderCommandEncoder.Hash]
 //   - [MTLSerializerParallelRenderCommandEncoder.Superclass]
-//   - [MTLSerializerParallelRenderCommandEncoder.Description]
-//   - [MTLSerializerParallelRenderCommandEncoder.DebugDescription]
 type MTLSerializerParallelRenderCommandEncoder struct {
-	objectivec.Object
+	metal.MTLParallelRenderCommandEncoderObject
 }
 
 // MTLSerializerParallelRenderCommandEncoderFromID constructs a [MTLSerializerParallelRenderCommandEncoder] from an objc.ID.
 func MTLSerializerParallelRenderCommandEncoderFromID(id objc.ID) MTLSerializerParallelRenderCommandEncoder {
-	return MTLSerializerParallelRenderCommandEncoder{objectivec.Object{ID: id}}
+	return MTLSerializerParallelRenderCommandEncoder{MTLParallelRenderCommandEncoderObject: metal.MTLParallelRenderCommandEncoderObjectFromID(id)}
 }
 
 // Ensure MTLSerializerParallelRenderCommandEncoder implements IMTLSerializerParallelRenderCommandEncoder.
@@ -83,53 +71,29 @@ var _ IMTLSerializerParallelRenderCommandEncoder = MTLSerializerParallelRenderCo
 //
 // # Methods
 //
-//   - [IMTLSerializerParallelRenderCommandEncoder.SetStencilStoreAction]
-//   - [IMTLSerializerParallelRenderCommandEncoder.SetDepthStoreAction]
-//   - [IMTLSerializerParallelRenderCommandEncoder.SetColorStoreActionOptionsAtIndex]
-//   - [IMTLSerializerParallelRenderCommandEncoder.SetDepthStoreActionOptions]
-//   - [IMTLSerializerParallelRenderCommandEncoder.SetColorStoreActionAtIndex]
-//   - [IMTLSerializerParallelRenderCommandEncoder.SetStencilStoreActionOptions]
-//   - [IMTLSerializerParallelRenderCommandEncoder.Dealloc]
-//   - [IMTLSerializerParallelRenderCommandEncoder.EndEncoding]
-//   - [IMTLSerializerParallelRenderCommandEncoder.RenderCommandEncoder]
-//   - [IMTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptor]
-//   - [IMTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptorSerializer]
-//   - [IMTLSerializerParallelRenderCommandEncoder.Serializer]
 //   - [IMTLSerializerParallelRenderCommandEncoder.SeparateCommits]
 //   - [IMTLSerializerParallelRenderCommandEncoder.SetSeparateCommits]
-//   - [IMTLSerializerParallelRenderCommandEncoder.Device]
-//   - [IMTLSerializerParallelRenderCommandEncoder.Label]
-//   - [IMTLSerializerParallelRenderCommandEncoder.SetLabel]
+//   - [IMTLSerializerParallelRenderCommandEncoder.Serializer]
+//   - [IMTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptor]
+//   - [IMTLSerializerParallelRenderCommandEncoder.InitWithCommandBufferRenderPassDescriptorSerializer]
+//   - [IMTLSerializerParallelRenderCommandEncoder.DebugDescription]
+//   - [IMTLSerializerParallelRenderCommandEncoder.Description]
 //   - [IMTLSerializerParallelRenderCommandEncoder.Hash]
 //   - [IMTLSerializerParallelRenderCommandEncoder.Superclass]
-//   - [IMTLSerializerParallelRenderCommandEncoder.Description]
-//   - [IMTLSerializerParallelRenderCommandEncoder.DebugDescription]
 type IMTLSerializerParallelRenderCommandEncoder interface {
-	objectivec.IObject
+	metal.MTLParallelRenderCommandEncoder
 
 	// Topic: Methods
 
-	SetStencilStoreAction(action uint64)
-	SetDepthStoreAction(action uint64)
-	SetColorStoreActionOptionsAtIndex(options uint64, index uint64)
-	SetDepthStoreActionOptions(options uint64)
-	SetColorStoreActionAtIndex(action uint64, index uint64)
-	SetStencilStoreActionOptions(options uint64)
-	Dealloc()
-	EndEncoding()
-	RenderCommandEncoder() objectivec.IObject
-	InitWithCommandBufferRenderPassDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) MTLSerializerParallelRenderCommandEncoder
-	InitWithCommandBufferRenderPassDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerParallelRenderCommandEncoder
-	Serializer() IMTLSerializer
 	SeparateCommits() bool
 	SetSeparateCommits(value bool)
-	Device() unsafe.Pointer
-	Label() string
-	SetLabel(value string)
-	Hash() uint64
-	Superclass() objectivec.Class
-	Description() string
+	Serializer() IMTLSerializer
+	InitWithCommandBufferRenderPassDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) MTLSerializerParallelRenderCommandEncoder
+	InitWithCommandBufferRenderPassDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerParallelRenderCommandEncoder
 	DebugDescription() string
+	Description() string
+	Hash() uint64
+	Superclass() objc.Class
 }
 
 // Init initializes the instance.
@@ -151,46 +115,18 @@ func NewMTLSerializerParallelRenderCommandEncoder() MTLSerializerParallelRenderC
 	return rv
 }
 
-func NewSerializerParallelRenderCommandEncoderWithCommandBufferRenderPassDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) MTLSerializerParallelRenderCommandEncoder {
+func NewMTLSerializerParallelRenderCommandEncoderWithCommandBufferRenderPassDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) MTLSerializerParallelRenderCommandEncoder {
 	instance := getMTLSerializerParallelRenderCommandEncoderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:"), buffer, descriptor)
 	return MTLSerializerParallelRenderCommandEncoderFromID(rv)
 }
 
-func NewSerializerParallelRenderCommandEncoderWithCommandBufferRenderPassDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerParallelRenderCommandEncoder {
+func NewMTLSerializerParallelRenderCommandEncoderWithCommandBufferRenderPassDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerParallelRenderCommandEncoder {
 	instance := getMTLSerializerParallelRenderCommandEncoderClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:serializer:"), buffer, descriptor, serializer)
 	return MTLSerializerParallelRenderCommandEncoderFromID(rv)
 }
 
-func (m MTLSerializerParallelRenderCommandEncoder) SetStencilStoreAction(action uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setStencilStoreAction:"), action)
-}
-func (m MTLSerializerParallelRenderCommandEncoder) SetDepthStoreAction(action uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setDepthStoreAction:"), action)
-}
-func (m MTLSerializerParallelRenderCommandEncoder) SetColorStoreActionOptionsAtIndex(options uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setColorStoreActionOptions:atIndex:"), options, index)
-}
-func (m MTLSerializerParallelRenderCommandEncoder) SetDepthStoreActionOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setDepthStoreActionOptions:"), options)
-}
-func (m MTLSerializerParallelRenderCommandEncoder) SetColorStoreActionAtIndex(action uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setColorStoreAction:atIndex:"), action, index)
-}
-func (m MTLSerializerParallelRenderCommandEncoder) SetStencilStoreActionOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setStencilStoreActionOptions:"), options)
-}
-func (m MTLSerializerParallelRenderCommandEncoder) Dealloc() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("dealloc"))
-}
-func (m MTLSerializerParallelRenderCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("endEncoding"))
-}
-func (m MTLSerializerParallelRenderCommandEncoder) RenderCommandEncoder() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("renderCommandEncoder"))
-	return objectivec.Object{ID: rv}
-}
 func (m MTLSerializerParallelRenderCommandEncoder) InitWithCommandBufferRenderPassDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) MTLSerializerParallelRenderCommandEncoder {
 	rv := objc.SendIfResponds[MTLSerializerParallelRenderCommandEncoder](m.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:"), buffer, descriptor)
 	return rv
@@ -200,9 +136,17 @@ func (m MTLSerializerParallelRenderCommandEncoder) InitWithCommandBufferRenderPa
 	return rv
 }
 
-func (m MTLSerializerParallelRenderCommandEncoder) Serializer() IMTLSerializer {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("serializer"))
-	return MTLSerializerFromID(objc.ID(rv))
+func (m MTLSerializerParallelRenderCommandEncoder) DebugDescription() string {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (m MTLSerializerParallelRenderCommandEncoder) Description() string {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (m MTLSerializerParallelRenderCommandEncoder) Hash() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
+	return rv
 }
 func (m MTLSerializerParallelRenderCommandEncoder) SeparateCommits() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("separateCommits"))
@@ -211,30 +155,11 @@ func (m MTLSerializerParallelRenderCommandEncoder) SeparateCommits() bool {
 func (m MTLSerializerParallelRenderCommandEncoder) SetSeparateCommits(value bool) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSeparateCommits:"), value)
 }
-func (m MTLSerializerParallelRenderCommandEncoder) Device() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("device"))
+func (m MTLSerializerParallelRenderCommandEncoder) Serializer() IMTLSerializer {
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("serializer"))
+	return MTLSerializerFromID(objc.ID(rv))
+}
+func (m MTLSerializerParallelRenderCommandEncoder) Superclass() objc.Class {
+	rv := objc.SendIfResponds[objc.Class](m.ID, objc.Sel("superclass"))
 	return rv
-}
-func (m MTLSerializerParallelRenderCommandEncoder) Label() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("label"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (m MTLSerializerParallelRenderCommandEncoder) SetLabel(value string) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLabel:"), objc.String(value))
-}
-func (m MTLSerializerParallelRenderCommandEncoder) Hash() uint64 {
-	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("hash"))
-	return rv
-}
-func (m MTLSerializerParallelRenderCommandEncoder) Superclass() objectivec.Class {
-	rv := objc.SendIfResponds[objectivec.Class](m.ID, objc.Sel("superclass"))
-	return objectivec.Class(rv)
-}
-func (m MTLSerializerParallelRenderCommandEncoder) Description() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("description"))
-	return foundation.NSStringFromID(rv).String()
-}
-func (m MTLSerializerParallelRenderCommandEncoder) DebugDescription() string {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("debugDescription"))
-	return foundation.NSStringFromID(rv).String()
 }

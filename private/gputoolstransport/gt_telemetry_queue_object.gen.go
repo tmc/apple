@@ -45,14 +45,14 @@ func (gc GTTelemetryQueueObjectClass) Alloc() GTTelemetryQueueObject {
 
 // # Methods
 //
-//   - [GTTelemetryQueueObject.EncodeWithCoder]
-//   - [GTTelemetryQueueObject.InitWithCoder]
-//   - [GTTelemetryQueueObject.StreamRef]
-//   - [GTTelemetryQueueObject.SetStreamRef]
 //   - [GTTelemetryQueueObject.Commits]
 //   - [GTTelemetryQueueObject.SetCommits]
+//   - [GTTelemetryQueueObject.EncodeWithCoder]
 //   - [GTTelemetryQueueObject.GpuTime]
 //   - [GTTelemetryQueueObject.SetGpuTime]
+//   - [GTTelemetryQueueObject.StreamRef]
+//   - [GTTelemetryQueueObject.SetStreamRef]
+//   - [GTTelemetryQueueObject.InitWithCoder]
 type GTTelemetryQueueObject struct {
 	objectivec.Object
 }
@@ -69,27 +69,27 @@ var _ IGTTelemetryQueueObject = GTTelemetryQueueObject{}
 //
 // # Methods
 //
-//   - [IGTTelemetryQueueObject.EncodeWithCoder]
-//   - [IGTTelemetryQueueObject.InitWithCoder]
-//   - [IGTTelemetryQueueObject.StreamRef]
-//   - [IGTTelemetryQueueObject.SetStreamRef]
 //   - [IGTTelemetryQueueObject.Commits]
 //   - [IGTTelemetryQueueObject.SetCommits]
+//   - [IGTTelemetryQueueObject.EncodeWithCoder]
 //   - [IGTTelemetryQueueObject.GpuTime]
 //   - [IGTTelemetryQueueObject.SetGpuTime]
+//   - [IGTTelemetryQueueObject.StreamRef]
+//   - [IGTTelemetryQueueObject.SetStreamRef]
+//   - [IGTTelemetryQueueObject.InitWithCoder]
 type IGTTelemetryQueueObject interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTelemetryQueueObject
-	StreamRef() uint64
-	SetStreamRef(value uint64)
 	Commits() uint64
 	SetCommits(value uint64)
+	EncodeWithCoder(coder foundation.INSCoder)
 	GpuTime() IGTTelemetryRecordObject
 	SetGpuTime(value IGTTelemetryRecordObject)
+	StreamRef() uint64
+	SetStreamRef(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryQueueObject
 }
 
 // Init initializes the instance.
@@ -130,13 +130,6 @@ func (_GTTelemetryQueueObjectClass GTTelemetryQueueObjectClass) SupportsSecureCo
 	return rv
 }
 
-func (g GTTelemetryQueueObject) StreamRef() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
-	return rv
-}
-func (g GTTelemetryQueueObject) SetStreamRef(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
-}
 func (g GTTelemetryQueueObject) Commits() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("commits"))
 	return rv
@@ -150,4 +143,11 @@ func (g GTTelemetryQueueObject) GpuTime() IGTTelemetryRecordObject {
 }
 func (g GTTelemetryQueueObject) SetGpuTime(value IGTTelemetryRecordObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGpuTime:"), value)
+}
+func (g GTTelemetryQueueObject) StreamRef() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("streamRef"))
+	return rv
+}
+func (g GTTelemetryQueueObject) SetStreamRef(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamRef:"), value)
 }

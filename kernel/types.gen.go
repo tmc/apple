@@ -3867,7 +3867,7 @@ type Embedded_panic_header struct {
 	// The members cannot be ordinary Go fields: Go would place at least one
 	// of them somewhere other than where C measured it, and every member
 	// after that one would move with it.
-	storage [225]byte
+	storage [817]byte
 }
 
 // Eph_magic returns the Eph_magic field from the record's packed storage.
@@ -4090,24 +4090,104 @@ func (s *Embedded_panic_header) SetEph_panic_initiator_len(v uint32) {
 	binary.NativeEndian.PutUint32(s.storage[173:177], uint32(v))
 }
 
+// Eph_soc_id returns the Eph_soc_id field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_soc_id() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[177:181]))
+}
+
+// SetEph_soc_id updates the Eph_soc_id field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_soc_id(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[177:181], uint32(v))
+}
+
+// Eph_soc_rev returns the Eph_soc_rev field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_soc_rev() uint32 {
+	return uint32(binary.NativeEndian.Uint32(s.storage[181:185]))
+}
+
+// SetEph_soc_rev updates the Eph_soc_rev field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_soc_rev(v uint32) {
+	binary.NativeEndian.PutUint32(s.storage[181:185], uint32(v))
+}
+
+// Eph_product returns the Eph_product field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_product() [32]int8 {
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[185]))
+}
+
+// SetEph_product updates the Eph_product field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_product(v [32]int8) {
+	*(*[32]int8)(unsafe.Pointer(&s.storage[185])) = v
+}
+
+// Eph_kernel_version returns the Eph_kernel_version field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_kernel_version() [512]int8 {
+	return *(*[512]int8)(unsafe.Pointer(&s.storage[217]))
+}
+
+// SetEph_kernel_version updates the Eph_kernel_version field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_kernel_version(v [512]int8) {
+	*(*[512]int8)(unsafe.Pointer(&s.storage[217])) = v
+}
+
+// Eph_platformECID returns the Eph_platformECID field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_platformECID() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[729:737]))
+}
+
+// SetEph_platformECID updates the Eph_platformECID field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_platformECID(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[729:737], uint64(v))
+}
+
+// Eph_time_secs returns the Eph_time_secs field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_time_secs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[737:745]))
+}
+
+// SetEph_time_secs updates the Eph_time_secs field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_time_secs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[737:745], uint64(v))
+}
+
+// Eph_time_usecs returns the Eph_time_usecs field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_time_usecs() uint64 {
+	return uint64(binary.NativeEndian.Uint64(s.storage[745:753]))
+}
+
+// SetEph_time_usecs updates the Eph_time_usecs field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_time_usecs(v uint64) {
+	binary.NativeEndian.PutUint64(s.storage[745:753], uint64(v))
+}
+
 // Eph_device_target_type returns the Eph_device_target_type field from the record's packed storage.
 func (s *Embedded_panic_header) Eph_device_target_type() [16]int8 {
-	return *(*[16]int8)(unsafe.Pointer(&s.storage[177]))
+	return *(*[16]int8)(unsafe.Pointer(&s.storage[753]))
 }
 
 // SetEph_device_target_type updates the Eph_device_target_type field in the record's packed storage.
 func (s *Embedded_panic_header) SetEph_device_target_type(v [16]int8) {
-	*(*[16]int8)(unsafe.Pointer(&s.storage[177])) = v
+	*(*[16]int8)(unsafe.Pointer(&s.storage[753])) = v
 }
 
 // Eph_device_model_type returns the Eph_device_model_type field from the record's packed storage.
 func (s *Embedded_panic_header) Eph_device_model_type() [32]int8 {
-	return *(*[32]int8)(unsafe.Pointer(&s.storage[193]))
+	return *(*[32]int8)(unsafe.Pointer(&s.storage[769]))
 }
 
 // SetEph_device_model_type updates the Eph_device_model_type field in the record's packed storage.
 func (s *Embedded_panic_header) SetEph_device_model_type(v [32]int8) {
-	*(*[32]int8)(unsafe.Pointer(&s.storage[193])) = v
+	*(*[32]int8)(unsafe.Pointer(&s.storage[769])) = v
+}
+
+// Eph_panic_info_tracker returns the Eph_panic_info_tracker field from the record's packed storage.
+func (s *Embedded_panic_header) Eph_panic_info_tracker() [16]byte {
+	return *(*[16]byte)(unsafe.Pointer(&s.storage[801]))
+}
+
+// SetEph_panic_info_tracker updates the Eph_panic_info_tracker field in the record's packed storage.
+func (s *Embedded_panic_header) SetEph_panic_info_tracker(v [16]byte) {
+	*(*[16]byte)(unsafe.Pointer(&s.storage[801])) = v
 }
 
 // Encryption_info_command
@@ -8645,6 +8725,9 @@ type Image_params struct {
 	Ip_px_pcred_info              unsafe.Pointer
 	Ip_cs_error                   unsafe.Pointer
 	Ip_inherited_shared_region_id *byte
+	Ip_shared_region_namespace    uint64
+	Ip_shared_region_loc          uint8
+	Ip_shared_region_stubs        uint8
 	Ip_dyld_fsid                  uint64
 	Ip_dyld_fsobjid               uint64
 	Ip_inherited_jop_pid          uint64
@@ -10143,6 +10226,7 @@ type Ipsecstat struct {
 	Out_esphist    [256]U_quad_t
 	Out_ahhist     [256]U_quad_t
 	Out_comphist   [256]U_quad_t
+	Out_notmature  U_quad_t
 }
 
 // Ipstat
@@ -13532,39 +13616,8 @@ type Pshminfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/kernel/radvisory
 type Radvisory struct {
-	// storage holds the record exactly as the C compiler lays it out. Its
-	// members are reached through the accessors below, which slice it at
-	// their measured offsets.
-	//
-	// The members cannot be ordinary Go fields: Go would place at least one
-	// of them somewhere other than where C measured it, and every member
-	// after that one would move with it.
-
-	// A storage array alone has alignment 1. This zero-length array carries
-	// the alignment C measured without contributing any size, so an
-	// embedding record places this one where C does.
-	_       [0]uint32
-	storage [12]byte
-}
-
-// Ra_offset returns the Ra_offset field from the record's packed storage.
-func (s *Radvisory) Ra_offset() int64 {
-	return int64(binary.NativeEndian.Uint64(s.storage[0:8]))
-}
-
-// SetRa_offset updates the Ra_offset field in the record's packed storage.
-func (s *Radvisory) SetRa_offset(v int64) {
-	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
-}
-
-// Ra_count returns the Ra_count field from the record's packed storage.
-func (s *Radvisory) Ra_count() int32 {
-	return int32(binary.NativeEndian.Uint32(s.storage[8:12]))
-}
-
-// SetRa_count updates the Ra_count field in the record's packed storage.
-func (s *Radvisory) SetRa_count(v int32) {
-	binary.NativeEndian.PutUint32(s.storage[8:12], uint32(v))
+	Ra_offset int64
+	Ra_count  int32
 }
 
 // Receive_sysdiagnose_notification_subsystem

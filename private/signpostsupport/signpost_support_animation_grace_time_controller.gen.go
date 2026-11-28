@@ -44,15 +44,15 @@ func (sc SignpostSupportAnimationGraceTimeControllerClass) Alloc() SignpostSuppo
 
 // # Methods
 //
-//   - [SignpostSupportAnimationGraceTimeController.SetFirstFrameGraceTimeMsForSubsystemCategoryName]
-//   - [SignpostSupportAnimationGraceTimeController.GracetimeMsForSubsystemCategoryName]
-//   - [SignpostSupportAnimationGraceTimeController.SetAnimationTypeForSubsystemCategoryName]
-//   - [SignpostSupportAnimationGraceTimeController.UserInteractiveGraceTimeMs]
-//   - [SignpostSupportAnimationGraceTimeController.SetUserInteractiveGraceTimeMs]
-//   - [SignpostSupportAnimationGraceTimeController.UserInitiatedGraceTimeMs]
-//   - [SignpostSupportAnimationGraceTimeController.SetUserInitiatedGraceTimeMs]
 //   - [SignpostSupportAnimationGraceTimeController.DefaultGraceTimeMs]
 //   - [SignpostSupportAnimationGraceTimeController.SetDefaultGraceTimeMs]
+//   - [SignpostSupportAnimationGraceTimeController.GracetimeMsForSubsystemCategoryName]
+//   - [SignpostSupportAnimationGraceTimeController.SetAnimationTypeForSubsystemCategoryName]
+//   - [SignpostSupportAnimationGraceTimeController.SetFirstFrameGraceTimeMsForSubsystemCategoryName]
+//   - [SignpostSupportAnimationGraceTimeController.UserInitiatedGraceTimeMs]
+//   - [SignpostSupportAnimationGraceTimeController.SetUserInitiatedGraceTimeMs]
+//   - [SignpostSupportAnimationGraceTimeController.UserInteractiveGraceTimeMs]
+//   - [SignpostSupportAnimationGraceTimeController.SetUserInteractiveGraceTimeMs]
 type SignpostSupportAnimationGraceTimeController struct {
 	objectivec.Object
 }
@@ -69,29 +69,29 @@ var _ ISignpostSupportAnimationGraceTimeController = SignpostSupportAnimationGra
 //
 // # Methods
 //
-//   - [ISignpostSupportAnimationGraceTimeController.SetFirstFrameGraceTimeMsForSubsystemCategoryName]
-//   - [ISignpostSupportAnimationGraceTimeController.GracetimeMsForSubsystemCategoryName]
-//   - [ISignpostSupportAnimationGraceTimeController.SetAnimationTypeForSubsystemCategoryName]
-//   - [ISignpostSupportAnimationGraceTimeController.UserInteractiveGraceTimeMs]
-//   - [ISignpostSupportAnimationGraceTimeController.SetUserInteractiveGraceTimeMs]
-//   - [ISignpostSupportAnimationGraceTimeController.UserInitiatedGraceTimeMs]
-//   - [ISignpostSupportAnimationGraceTimeController.SetUserInitiatedGraceTimeMs]
 //   - [ISignpostSupportAnimationGraceTimeController.DefaultGraceTimeMs]
 //   - [ISignpostSupportAnimationGraceTimeController.SetDefaultGraceTimeMs]
+//   - [ISignpostSupportAnimationGraceTimeController.GracetimeMsForSubsystemCategoryName]
+//   - [ISignpostSupportAnimationGraceTimeController.SetAnimationTypeForSubsystemCategoryName]
+//   - [ISignpostSupportAnimationGraceTimeController.SetFirstFrameGraceTimeMsForSubsystemCategoryName]
+//   - [ISignpostSupportAnimationGraceTimeController.UserInitiatedGraceTimeMs]
+//   - [ISignpostSupportAnimationGraceTimeController.SetUserInitiatedGraceTimeMs]
+//   - [ISignpostSupportAnimationGraceTimeController.UserInteractiveGraceTimeMs]
+//   - [ISignpostSupportAnimationGraceTimeController.SetUserInteractiveGraceTimeMs]
 type ISignpostSupportAnimationGraceTimeController interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	SetFirstFrameGraceTimeMsForSubsystemCategoryName(ms uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject)
-	GracetimeMsForSubsystemCategoryName(subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) uint64
-	SetAnimationTypeForSubsystemCategoryName(type_ uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject)
-	UserInteractiveGraceTimeMs() uint64
-	SetUserInteractiveGraceTimeMs(value uint64)
-	UserInitiatedGraceTimeMs() uint64
-	SetUserInitiatedGraceTimeMs(value uint64)
 	DefaultGraceTimeMs() uint64
 	SetDefaultGraceTimeMs(value uint64)
+	GracetimeMsForSubsystemCategoryName(subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) uint64
+	SetAnimationTypeForSubsystemCategoryName(type_ uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject)
+	SetFirstFrameGraceTimeMsForSubsystemCategoryName(ms uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject)
+	UserInitiatedGraceTimeMs() uint64
+	SetUserInitiatedGraceTimeMs(value uint64)
+	UserInteractiveGraceTimeMs() uint64
+	SetUserInteractiveGraceTimeMs(value uint64)
 }
 
 // Init initializes the instance.
@@ -113,9 +113,6 @@ func NewSignpostSupportAnimationGraceTimeController() SignpostSupportAnimationGr
 	return rv
 }
 
-func (s SignpostSupportAnimationGraceTimeController) SetFirstFrameGraceTimeMsForSubsystemCategoryName(ms uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFirstFrameGraceTimeMs:forSubsystem:category:name:"), ms, subsystem, category, name)
-}
 func (s SignpostSupportAnimationGraceTimeController) GracetimeMsForSubsystemCategoryName(subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("gracetimeMsForSubsystem:category:name:"), subsystem, category, name)
 	return rv
@@ -123,13 +120,16 @@ func (s SignpostSupportAnimationGraceTimeController) GracetimeMsForSubsystemCate
 func (s SignpostSupportAnimationGraceTimeController) SetAnimationTypeForSubsystemCategoryName(type_ uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) {
 	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setAnimationType:forSubsystem:category:name:"), type_, subsystem, category, name)
 }
+func (s SignpostSupportAnimationGraceTimeController) SetFirstFrameGraceTimeMsForSubsystemCategoryName(ms uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFirstFrameGraceTimeMs:forSubsystem:category:name:"), ms, subsystem, category, name)
+}
 
-func (s SignpostSupportAnimationGraceTimeController) UserInteractiveGraceTimeMs() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("userInteractiveGraceTimeMs"))
+func (s SignpostSupportAnimationGraceTimeController) DefaultGraceTimeMs() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("defaultGraceTimeMs"))
 	return rv
 }
-func (s SignpostSupportAnimationGraceTimeController) SetUserInteractiveGraceTimeMs(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUserInteractiveGraceTimeMs:"), value)
+func (s SignpostSupportAnimationGraceTimeController) SetDefaultGraceTimeMs(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDefaultGraceTimeMs:"), value)
 }
 func (s SignpostSupportAnimationGraceTimeController) UserInitiatedGraceTimeMs() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("userInitiatedGraceTimeMs"))
@@ -138,10 +138,10 @@ func (s SignpostSupportAnimationGraceTimeController) UserInitiatedGraceTimeMs() 
 func (s SignpostSupportAnimationGraceTimeController) SetUserInitiatedGraceTimeMs(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUserInitiatedGraceTimeMs:"), value)
 }
-func (s SignpostSupportAnimationGraceTimeController) DefaultGraceTimeMs() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("defaultGraceTimeMs"))
+func (s SignpostSupportAnimationGraceTimeController) UserInteractiveGraceTimeMs() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("userInteractiveGraceTimeMs"))
 	return rv
 }
-func (s SignpostSupportAnimationGraceTimeController) SetDefaultGraceTimeMs(value uint64) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDefaultGraceTimeMs:"), value)
+func (s SignpostSupportAnimationGraceTimeController) SetUserInteractiveGraceTimeMs(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUserInteractiveGraceTimeMs:"), value)
 }

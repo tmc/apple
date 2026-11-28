@@ -94,13 +94,13 @@ func NewDvtVMUInverseDepthGraphEnumerator() DvtVMUInverseDepthGraphEnumerator {
 	return rv
 }
 
-func NewDVT_VMUInverseDepthGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUInverseDepthGraphEnumerator {
+func NewDvtVMUInverseDepthGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUInverseDepthGraphEnumerator {
 	instance := getDvtVMUInverseDepthGraphEnumeratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUInverseDepthGraphEnumeratorFromID(rv)
 }
 
-func NewDVT_VMUInverseDepthGraphEnumeratorWithGraphDepthGraph(graph objectivec.IObject, graph2 objectivec.IObject) DvtVMUInverseDepthGraphEnumerator {
+func NewDvtVMUInverseDepthGraphEnumeratorWithGraphDepthGraph(graph objectivec.IObject, graph2 objectivec.IObject) DvtVMUInverseDepthGraphEnumerator {
 	instance := getDvtVMUInverseDepthGraphEnumeratorClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:depthGraph:"), graph, graph2)
 	return DvtVMUInverseDepthGraphEnumeratorFromID(rv)

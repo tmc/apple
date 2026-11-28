@@ -45,14 +45,13 @@ func (ic IOAccelMTLEventClass) Alloc() IOAccelMTLEvent {
 
 // # Methods
 //
-//   - [IOAccelMTLEvent.Dealloc]
 //   - [IOAccelMTLEvent.EncodeKernelSignalEventCommandArgsValue]
 //   - [IOAccelMTLEvent.EncodeKernelWaitEventCommandArgs]
 //   - [IOAccelMTLEvent.EncodeKernelWaitEventCommandArgsValue]
 //   - [IOAccelMTLEvent.EncodeKernelWaitEventCommandArgsValueTimeout]
+//   - [IOAccelMTLEvent.SupportsRollback]
 //   - [IOAccelMTLEvent.InitWithShared]
 //   - [IOAccelMTLEvent.InitWithSharedOptions]
-//   - [IOAccelMTLEvent.SupportsRollback]
 type IOAccelMTLEvent struct {
 	objectivec.Object
 }
@@ -69,27 +68,25 @@ var _ IIOAccelMTLEvent = IOAccelMTLEvent{}
 //
 // # Methods
 //
-//   - [IIOAccelMTLEvent.Dealloc]
 //   - [IIOAccelMTLEvent.EncodeKernelSignalEventCommandArgsValue]
 //   - [IIOAccelMTLEvent.EncodeKernelWaitEventCommandArgs]
 //   - [IIOAccelMTLEvent.EncodeKernelWaitEventCommandArgsValue]
 //   - [IIOAccelMTLEvent.EncodeKernelWaitEventCommandArgsValueTimeout]
+//   - [IIOAccelMTLEvent.SupportsRollback]
 //   - [IIOAccelMTLEvent.InitWithShared]
 //   - [IIOAccelMTLEvent.InitWithSharedOptions]
-//   - [IIOAccelMTLEvent.SupportsRollback]
 type IIOAccelMTLEvent interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Dealloc()
-	EncodeKernelSignalEventCommandArgsValue(args *uintptr, value uint64) uint32
-	EncodeKernelWaitEventCommandArgs(args *uintptr) uint32
-	EncodeKernelWaitEventCommandArgsValue(args *uintptr, value uint64) uint32
-	EncodeKernelWaitEventCommandArgsValueTimeout(args *uintptr, value uint64, timeout uint32) uint32
-	InitWithShared(shared unsafe.Pointer) IOAccelMTLEvent
-	InitWithSharedOptions(shared unsafe.Pointer, options uint64) IOAccelMTLEvent
+	EncodeKernelSignalEventCommandArgsValue(args *IOAccelKernelCommandSignalOrWaitEventArgs, value uint64) uint32
+	EncodeKernelWaitEventCommandArgs(args *IOAccelKernelCommandSignalOrWaitEventArgs) uint32
+	EncodeKernelWaitEventCommandArgsValue(args *IOAccelKernelCommandSignalOrWaitEventArgs, value uint64) uint32
+	EncodeKernelWaitEventCommandArgsValueTimeout(args *IOAccelKernelCommandSignalOrWaitEventArgs, value uint64, timeout uint32) uint32
 	SupportsRollback() bool
+	InitWithShared(shared *IOAccelShared) IOAccelMTLEvent
+	InitWithSharedOptions(shared *IOAccelShared, options uint64) IOAccelMTLEvent
 }
 
 // Init initializes the instance.
@@ -111,42 +108,39 @@ func NewIOAccelMTLEvent() IOAccelMTLEvent {
 	return rv
 }
 
-func NewAccelMTLEventWithShared(shared unsafe.Pointer) IOAccelMTLEvent {
+func NewIOAccelMTLEventWithShared(shared *IOAccelShared) IOAccelMTLEvent {
 	instance := getIOAccelMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShared:"), shared)
 	return IOAccelMTLEventFromID(rv)
 }
 
-func NewAccelMTLEventWithSharedOptions(shared unsafe.Pointer, options uint64) IOAccelMTLEvent {
+func NewIOAccelMTLEventWithSharedOptions(shared *IOAccelShared, options uint64) IOAccelMTLEvent {
 	instance := getIOAccelMTLEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShared:options:"), shared, options)
 	return IOAccelMTLEventFromID(rv)
 }
 
-func (i IOAccelMTLEvent) Dealloc() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("dealloc"))
-}
-func (i IOAccelMTLEvent) EncodeKernelSignalEventCommandArgsValue(args *uintptr, value uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelSignalEventCommandArgs:value:"), args, value)
+func (i IOAccelMTLEvent) EncodeKernelSignalEventCommandArgsValue(args *IOAccelKernelCommandSignalOrWaitEventArgs, value uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelSignalEventCommandArgs:value:"), unsafe.Pointer(args), value)
 	return rv
 }
-func (i IOAccelMTLEvent) EncodeKernelWaitEventCommandArgs(args *uintptr) uint32 {
-	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelWaitEventCommandArgs:"), args)
+func (i IOAccelMTLEvent) EncodeKernelWaitEventCommandArgs(args *IOAccelKernelCommandSignalOrWaitEventArgs) uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelWaitEventCommandArgs:"), unsafe.Pointer(args))
 	return rv
 }
-func (i IOAccelMTLEvent) EncodeKernelWaitEventCommandArgsValue(args *uintptr, value uint64) uint32 {
-	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelWaitEventCommandArgs:value:"), args, value)
+func (i IOAccelMTLEvent) EncodeKernelWaitEventCommandArgsValue(args *IOAccelKernelCommandSignalOrWaitEventArgs, value uint64) uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelWaitEventCommandArgs:value:"), unsafe.Pointer(args), value)
 	return rv
 }
-func (i IOAccelMTLEvent) EncodeKernelWaitEventCommandArgsValueTimeout(args *uintptr, value uint64, timeout uint32) uint32 {
-	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelWaitEventCommandArgs:value:timeout:"), args, value, timeout)
+func (i IOAccelMTLEvent) EncodeKernelWaitEventCommandArgsValueTimeout(args *IOAccelKernelCommandSignalOrWaitEventArgs, value uint64, timeout uint32) uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("encodeKernelWaitEventCommandArgs:value:timeout:"), unsafe.Pointer(args), value, timeout)
 	return rv
 }
-func (i IOAccelMTLEvent) InitWithShared(shared unsafe.Pointer) IOAccelMTLEvent {
+func (i IOAccelMTLEvent) InitWithShared(shared *IOAccelShared) IOAccelMTLEvent {
 	rv := objc.SendIfResponds[IOAccelMTLEvent](i.ID, objc.Sel("initWithShared:"), shared)
 	return rv
 }
-func (i IOAccelMTLEvent) InitWithSharedOptions(shared unsafe.Pointer, options uint64) IOAccelMTLEvent {
+func (i IOAccelMTLEvent) InitWithSharedOptions(shared *IOAccelShared, options uint64) IOAccelMTLEvent {
 	rv := objc.SendIfResponds[IOAccelMTLEvent](i.ID, objc.Sel("initWithShared:options:"), shared, options)
 	return rv
 }

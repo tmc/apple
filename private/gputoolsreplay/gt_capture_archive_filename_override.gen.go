@@ -46,13 +46,13 @@ func (gc GTCaptureArchiveFilenameOverrideClass) Alloc() GTCaptureArchiveFilename
 // # Methods
 //
 //   - [GTCaptureArchiveFilenameOverride.EncodeWithCoder]
-//   - [GTCaptureArchiveFilenameOverride.InitWithCoder]
+//   - [GTCaptureArchiveFilenameOverride.ExportToolVersion]
+//   - [GTCaptureArchiveFilenameOverride.SetExportToolVersion]
 //   - [GTCaptureArchiveFilenameOverride.OriginalFilename]
 //   - [GTCaptureArchiveFilenameOverride.SetOriginalFilename]
 //   - [GTCaptureArchiveFilenameOverride.OverrideFilename]
 //   - [GTCaptureArchiveFilenameOverride.SetOverrideFilename]
-//   - [GTCaptureArchiveFilenameOverride.ExportToolVersion]
-//   - [GTCaptureArchiveFilenameOverride.SetExportToolVersion]
+//   - [GTCaptureArchiveFilenameOverride.InitWithCoder]
 type GTCaptureArchiveFilenameOverride struct {
 	objectivec.Object
 }
@@ -70,26 +70,26 @@ var _ IGTCaptureArchiveFilenameOverride = GTCaptureArchiveFilenameOverride{}
 // # Methods
 //
 //   - [IGTCaptureArchiveFilenameOverride.EncodeWithCoder]
-//   - [IGTCaptureArchiveFilenameOverride.InitWithCoder]
+//   - [IGTCaptureArchiveFilenameOverride.ExportToolVersion]
+//   - [IGTCaptureArchiveFilenameOverride.SetExportToolVersion]
 //   - [IGTCaptureArchiveFilenameOverride.OriginalFilename]
 //   - [IGTCaptureArchiveFilenameOverride.SetOriginalFilename]
 //   - [IGTCaptureArchiveFilenameOverride.OverrideFilename]
 //   - [IGTCaptureArchiveFilenameOverride.SetOverrideFilename]
-//   - [IGTCaptureArchiveFilenameOverride.ExportToolVersion]
-//   - [IGTCaptureArchiveFilenameOverride.SetExportToolVersion]
+//   - [IGTCaptureArchiveFilenameOverride.InitWithCoder]
 type IGTCaptureArchiveFilenameOverride interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveFilenameOverride
+	ExportToolVersion() uint64
+	SetExportToolVersion(value uint64)
 	OriginalFilename() string
 	SetOriginalFilename(value string)
 	OverrideFilename() string
 	SetOverrideFilename(value string)
-	ExportToolVersion() uint64
-	SetExportToolVersion(value uint64)
+	InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveFilenameOverride
 }
 
 // Init initializes the instance.
@@ -130,6 +130,13 @@ func (_GTCaptureArchiveFilenameOverrideClass GTCaptureArchiveFilenameOverrideCla
 	return rv
 }
 
+func (g GTCaptureArchiveFilenameOverride) ExportToolVersion() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("exportToolVersion"))
+	return rv
+}
+func (g GTCaptureArchiveFilenameOverride) SetExportToolVersion(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExportToolVersion:"), value)
+}
 func (g GTCaptureArchiveFilenameOverride) OriginalFilename() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("originalFilename"))
 	return foundation.NSStringFromID(rv).String()
@@ -143,11 +150,4 @@ func (g GTCaptureArchiveFilenameOverride) OverrideFilename() string {
 }
 func (g GTCaptureArchiveFilenameOverride) SetOverrideFilename(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOverrideFilename:"), objc.String(value))
-}
-func (g GTCaptureArchiveFilenameOverride) ExportToolVersion() uint64 {
-	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("exportToolVersion"))
-	return rv
-}
-func (g GTCaptureArchiveFilenameOverride) SetExportToolVersion(value uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExportToolVersion:"), value)
 }

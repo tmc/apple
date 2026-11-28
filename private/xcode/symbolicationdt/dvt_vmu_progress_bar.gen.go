@@ -44,11 +44,11 @@ func (dc DvtVMUProgressBarClass) Alloc() DvtVMUProgressBar {
 
 // # Methods
 //
+//   - [DvtVMUProgressBar._printProgressBar]
+//   - [DvtVMUProgressBar.Colorize]
+//   - [DvtVMUProgressBar.ItemCompleteWithStatus]
 //   - [DvtVMUProgressBar.SetTitleWithTotalItems]
 //   - [DvtVMUProgressBar.UpdateItemName]
-//   - [DvtVMUProgressBar.ItemCompleteWithStatus]
-//   - [DvtVMUProgressBar.Colorize]
-//   - [DvtVMUProgressBar._printProgressBar]
 type DvtVMUProgressBar struct {
 	objectivec.Object
 }
@@ -68,21 +68,21 @@ var _ IDvtVMUProgressBar = DvtVMUProgressBar{}
 //
 // # Methods
 //
+//   - [IDvtVMUProgressBar._printProgressBar]
+//   - [IDvtVMUProgressBar.Colorize]
+//   - [IDvtVMUProgressBar.ItemCompleteWithStatus]
 //   - [IDvtVMUProgressBar.SetTitleWithTotalItems]
 //   - [IDvtVMUProgressBar.UpdateItemName]
-//   - [IDvtVMUProgressBar.ItemCompleteWithStatus]
-//   - [IDvtVMUProgressBar.Colorize]
-//   - [IDvtVMUProgressBar._printProgressBar]
 type IDvtVMUProgressBar interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	_printProgressBar()
+	Colorize(colorize uint32)
+	ItemCompleteWithStatus(status bool)
 	SetTitleWithTotalItems(title objectivec.IObject, items uint64)
 	UpdateItemName(name objectivec.IObject)
-	ItemCompleteWithStatus(status bool)
-	Colorize(colorize uint32)
-	_printProgressBar()
 }
 
 // Init initializes the instance.
@@ -104,18 +104,6 @@ func NewDvtVMUProgressBar() DvtVMUProgressBar {
 	return rv
 }
 
-func (d DvtVMUProgressBar) SetTitleWithTotalItems(title objectivec.IObject, items uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTitle:withTotalItems:"), title, items)
-}
-func (d DvtVMUProgressBar) UpdateItemName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("updateItemName:"), name)
-}
-func (d DvtVMUProgressBar) ItemCompleteWithStatus(status bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("itemCompleteWithStatus:"), status)
-}
-func (d DvtVMUProgressBar) Colorize(colorize uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("colorize:"), colorize)
-}
 func (d DvtVMUProgressBar) _printProgressBar() {
 	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_printProgressBar"))
 }
@@ -133,4 +121,16 @@ func (d DvtVMUProgressBar) PrintProgressBar() error {
 // CanPrintProgressBar reports whether the receiver responds to the private selector _printProgressBar.
 func (d DvtVMUProgressBar) CanPrintProgressBar() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_printProgressBar"))
+}
+func (d DvtVMUProgressBar) Colorize(colorize uint32) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("colorize:"), colorize)
+}
+func (d DvtVMUProgressBar) ItemCompleteWithStatus(status bool) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("itemCompleteWithStatus:"), status)
+}
+func (d DvtVMUProgressBar) SetTitleWithTotalItems(title objectivec.IObject, items uint64) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTitle:withTotalItems:"), title, items)
+}
+func (d DvtVMUProgressBar) UpdateItemName(name objectivec.IObject) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("updateItemName:"), name)
 }

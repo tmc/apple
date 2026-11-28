@@ -5,6 +5,7 @@ package gputoolsshaderprofiler
 import (
 	"sync"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -44,22 +45,24 @@ func (dc DYShaderDiassemlyInfoClass) Alloc() DYShaderDiassemlyInfo {
 
 // # Methods
 //
-//   - [DYShaderDiassemlyInfo.Offset]
-//   - [DYShaderDiassemlyInfo.SetOffset]
 //   - [DYShaderDiassemlyInfo.Cost]
 //   - [DYShaderDiassemlyInfo.SetCost]
-//   - [DYShaderDiassemlyInfo.DisasmSource]
-//   - [DYShaderDiassemlyInfo.SetDisasmSource]
 //   - [DYShaderDiassemlyInfo.CostPercentage]
 //   - [DYShaderDiassemlyInfo.SetCostPercentage]
+//   - [DYShaderDiassemlyInfo.DisasmSource]
+//   - [DYShaderDiassemlyInfo.SetDisasmSource]
+//   - [DYShaderDiassemlyInfo.EncodeWithCoder]
 //   - [DYShaderDiassemlyInfo.IrSource]
 //   - [DYShaderDiassemlyInfo.SetIrSource]
+//   - [DYShaderDiassemlyInfo.Offset]
+//   - [DYShaderDiassemlyInfo.SetOffset]
 //   - [DYShaderDiassemlyInfo.Opcode]
 //   - [DYShaderDiassemlyInfo.SetOpcode]
 //   - [DYShaderDiassemlyInfo.OpcodeSubType]
 //   - [DYShaderDiassemlyInfo.SetOpcodeSubType]
 //   - [DYShaderDiassemlyInfo.OpcodeType]
 //   - [DYShaderDiassemlyInfo.SetOpcodeType]
+//   - [DYShaderDiassemlyInfo.InitWithCoder]
 type DYShaderDiassemlyInfo struct {
 	objectivec.Object
 }
@@ -76,43 +79,47 @@ var _ IDYShaderDiassemlyInfo = DYShaderDiassemlyInfo{}
 //
 // # Methods
 //
-//   - [IDYShaderDiassemlyInfo.Offset]
-//   - [IDYShaderDiassemlyInfo.SetOffset]
 //   - [IDYShaderDiassemlyInfo.Cost]
 //   - [IDYShaderDiassemlyInfo.SetCost]
-//   - [IDYShaderDiassemlyInfo.DisasmSource]
-//   - [IDYShaderDiassemlyInfo.SetDisasmSource]
 //   - [IDYShaderDiassemlyInfo.CostPercentage]
 //   - [IDYShaderDiassemlyInfo.SetCostPercentage]
+//   - [IDYShaderDiassemlyInfo.DisasmSource]
+//   - [IDYShaderDiassemlyInfo.SetDisasmSource]
+//   - [IDYShaderDiassemlyInfo.EncodeWithCoder]
 //   - [IDYShaderDiassemlyInfo.IrSource]
 //   - [IDYShaderDiassemlyInfo.SetIrSource]
+//   - [IDYShaderDiassemlyInfo.Offset]
+//   - [IDYShaderDiassemlyInfo.SetOffset]
 //   - [IDYShaderDiassemlyInfo.Opcode]
 //   - [IDYShaderDiassemlyInfo.SetOpcode]
 //   - [IDYShaderDiassemlyInfo.OpcodeSubType]
 //   - [IDYShaderDiassemlyInfo.SetOpcodeSubType]
 //   - [IDYShaderDiassemlyInfo.OpcodeType]
 //   - [IDYShaderDiassemlyInfo.SetOpcodeType]
+//   - [IDYShaderDiassemlyInfo.InitWithCoder]
 type IDYShaderDiassemlyInfo interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	Offset() int
-	SetOffset(value int)
 	Cost() float64
 	SetCost(value float64)
-	DisasmSource() objectivec.IObject
-	SetDisasmSource(value objectivec.IObject)
 	CostPercentage() float64
 	SetCostPercentage(value float64)
-	IrSource() objectivec.IObject
-	SetIrSource(value objectivec.IObject)
+	DisasmSource() string
+	SetDisasmSource(value string)
+	EncodeWithCoder(coder foundation.INSCoder)
+	IrSource() string
+	SetIrSource(value string)
+	Offset() int32
+	SetOffset(value int32)
 	Opcode() uint32
 	SetOpcode(value uint32)
 	OpcodeSubType() uint32
 	SetOpcodeSubType(value uint32)
 	OpcodeType() uint32
 	SetOpcodeType(value uint32)
+	InitWithCoder(coder foundation.INSCoder) DYShaderDiassemlyInfo
 }
 
 // Init initializes the instance.
@@ -134,31 +141,31 @@ func NewDYShaderDiassemlyInfo() DYShaderDiassemlyInfo {
 	return rv
 }
 
+func NewDYShaderDiassemlyInfoWithCoder(coder objectivec.IObject) DYShaderDiassemlyInfo {
+	instance := getDYShaderDiassemlyInfoClass().Alloc()
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
+	return DYShaderDiassemlyInfoFromID(rv)
+}
+
+func (d DYShaderDiassemlyInfo) EncodeWithCoder(coder foundation.INSCoder) {
+	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (d DYShaderDiassemlyInfo) InitWithCoder(coder foundation.INSCoder) DYShaderDiassemlyInfo {
+	rv := objc.SendIfResponds[DYShaderDiassemlyInfo](d.ID, objc.Sel("initWithCoder:"), coder)
+	return rv
+}
+
 func (_DYShaderDiassemlyInfoClass DYShaderDiassemlyInfoClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_DYShaderDiassemlyInfoClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
-func (d DYShaderDiassemlyInfo) Offset() int {
-	rv := objc.SendIfResponds[int](d.ID, objc.Sel("offset"))
-	return rv
-}
-func (d DYShaderDiassemlyInfo) SetOffset(value int) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOffset:"), value)
-}
 func (d DYShaderDiassemlyInfo) Cost() float64 {
 	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("cost"))
 	return rv
 }
 func (d DYShaderDiassemlyInfo) SetCost(value float64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCost:"), value)
-}
-func (d DYShaderDiassemlyInfo) DisasmSource() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("disasmSource"))
-	return objectivec.Object{ID: rv}
-}
-func (d DYShaderDiassemlyInfo) SetDisasmSource(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDisasmSource:"), value)
 }
 func (d DYShaderDiassemlyInfo) CostPercentage() float64 {
 	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("costPercentage"))
@@ -167,12 +174,26 @@ func (d DYShaderDiassemlyInfo) CostPercentage() float64 {
 func (d DYShaderDiassemlyInfo) SetCostPercentage(value float64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCostPercentage:"), value)
 }
-func (d DYShaderDiassemlyInfo) IrSource() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("irSource"))
-	return objectivec.Object{ID: rv}
+func (d DYShaderDiassemlyInfo) DisasmSource() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("disasmSource"))
+	return foundation.NSStringFromID(rv).String()
 }
-func (d DYShaderDiassemlyInfo) SetIrSource(value objectivec.IObject) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIrSource:"), value)
+func (d DYShaderDiassemlyInfo) SetDisasmSource(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDisasmSource:"), objc.String(value))
+}
+func (d DYShaderDiassemlyInfo) IrSource() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("irSource"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DYShaderDiassemlyInfo) SetIrSource(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIrSource:"), objc.String(value))
+}
+func (d DYShaderDiassemlyInfo) Offset() int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("offset"))
+	return rv
+}
+func (d DYShaderDiassemlyInfo) SetOffset(value int32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOffset:"), value)
 }
 func (d DYShaderDiassemlyInfo) Opcode() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("opcode"))

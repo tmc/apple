@@ -4,7 +4,6 @@ package gputoolsreplay
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -47,11 +46,11 @@ func (gc GTReplayQueryRasterMapReplyClass) Alloc() GTReplayQueryRasterMapReply {
 // # Methods
 //
 //   - [GTReplayQueryRasterMapReply.EncodeWithCoder]
-//   - [GTReplayQueryRasterMapReply.InitWithCoder]
-//   - [GTReplayQueryRasterMapReply.PhysicalGranularity]
-//   - [GTReplayQueryRasterMapReply.SetPhysicalGranularity]
 //   - [GTReplayQueryRasterMapReply.Layers]
 //   - [GTReplayQueryRasterMapReply.SetLayers]
+//   - [GTReplayQueryRasterMapReply.PhysicalGranularity]
+//   - [GTReplayQueryRasterMapReply.SetPhysicalGranularity]
+//   - [GTReplayQueryRasterMapReply.InitWithCoder]
 type GTReplayQueryRasterMapReply struct {
 	objectivec.Object
 }
@@ -69,22 +68,22 @@ var _ IGTReplayQueryRasterMapReply = GTReplayQueryRasterMapReply{}
 // # Methods
 //
 //   - [IGTReplayQueryRasterMapReply.EncodeWithCoder]
-//   - [IGTReplayQueryRasterMapReply.InitWithCoder]
-//   - [IGTReplayQueryRasterMapReply.PhysicalGranularity]
-//   - [IGTReplayQueryRasterMapReply.SetPhysicalGranularity]
 //   - [IGTReplayQueryRasterMapReply.Layers]
 //   - [IGTReplayQueryRasterMapReply.SetLayers]
+//   - [IGTReplayQueryRasterMapReply.PhysicalGranularity]
+//   - [IGTReplayQueryRasterMapReply.SetPhysicalGranularity]
+//   - [IGTReplayQueryRasterMapReply.InitWithCoder]
 type IGTReplayQueryRasterMapReply interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTReplayQueryRasterMapReply
-	PhysicalGranularity() unsafe.Pointer
-	SetPhysicalGranularity(value unsafe.Pointer)
 	Layers() foundation.INSArray
 	SetLayers(value foundation.INSArray)
+	PhysicalGranularity() GTSize
+	SetPhysicalGranularity(value GTSize)
+	InitWithCoder(coder foundation.INSCoder) GTReplayQueryRasterMapReply
 }
 
 // Init initializes the instance.
@@ -125,17 +124,17 @@ func (_GTReplayQueryRasterMapReplyClass GTReplayQueryRasterMapReplyClass) Suppor
 	return rv
 }
 
-func (g GTReplayQueryRasterMapReply) PhysicalGranularity() unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("physicalGranularity"))
-	return rv
-}
-func (g GTReplayQueryRasterMapReply) SetPhysicalGranularity(value unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPhysicalGranularity:"), value)
-}
 func (g GTReplayQueryRasterMapReply) Layers() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("layers"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (g GTReplayQueryRasterMapReply) SetLayers(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLayers:"), value)
+}
+func (g GTReplayQueryRasterMapReply) PhysicalGranularity() GTSize {
+	rv := objc.SendIfResponds[GTSize](g.ID, objc.Sel("physicalGranularity"))
+	return GTSize(rv)
+}
+func (g GTReplayQueryRasterMapReply) SetPhysicalGranularity(value GTSize) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPhysicalGranularity:"), value)
 }

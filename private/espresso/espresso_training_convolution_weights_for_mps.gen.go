@@ -7,7 +7,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [EspressoTrainingConvolutionWeightsForMPS] class.
@@ -83,7 +82,7 @@ type IEspressoTrainingConvolutionWeightsForMPS interface {
 	WeightsBuffer() unsafe.Pointer
 	SetWeightsBuffer(value unsafe.Pointer)
 	WeightsLayout() uint32
-	InitWithParamsForMode(params appleneuralengine.ConvolutionUniforms, mode bool) EspressoTrainingConvolutionWeightsForMPS
+	InitWithParamsForMode(params ConvolutionUniforms, mode bool) EspressoTrainingConvolutionWeightsForMPS
 }
 
 // Init initializes the instance.
@@ -105,13 +104,13 @@ func NewEspressoTrainingConvolutionWeightsForMPS() EspressoTrainingConvolutionWe
 	return rv
 }
 
-func NewEspressoTrainingConvolutionWeightsForMPSWithParams(params appleneuralengine.ConvolutionUniforms) EspressoTrainingConvolutionWeightsForMPS {
+func NewEspressoTrainingConvolutionWeightsForMPSWithParams(params ConvolutionUniforms) EspressoTrainingConvolutionWeightsForMPS {
 	instance := getEspressoTrainingConvolutionWeightsForMPSClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return EspressoTrainingConvolutionWeightsForMPSFromID(rv)
 }
 
-func NewEspressoTrainingConvolutionWeightsForMPSWithParamsForMode(params appleneuralengine.ConvolutionUniforms, mode bool) EspressoTrainingConvolutionWeightsForMPS {
+func NewEspressoTrainingConvolutionWeightsForMPSWithParamsForMode(params ConvolutionUniforms, mode bool) EspressoTrainingConvolutionWeightsForMPS {
 	instance := getEspressoTrainingConvolutionWeightsForMPSClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:forMode:"), params, mode)
 	return EspressoTrainingConvolutionWeightsForMPSFromID(rv)
@@ -121,7 +120,7 @@ func (e EspressoTrainingConvolutionWeightsForMPS) WeightsLayout() uint32 {
 	rv := objc.SendIfResponds[uint32](e.ID, objc.Sel("weightsLayout"))
 	return rv
 }
-func (e EspressoTrainingConvolutionWeightsForMPS) InitWithParamsForMode(params appleneuralengine.ConvolutionUniforms, mode bool) EspressoTrainingConvolutionWeightsForMPS {
+func (e EspressoTrainingConvolutionWeightsForMPS) InitWithParamsForMode(params ConvolutionUniforms, mode bool) EspressoTrainingConvolutionWeightsForMPS {
 	rv := objc.SendIfResponds[EspressoTrainingConvolutionWeightsForMPS](e.ID, objc.Sel("initWithParams:forMode:"), params, mode)
 	return rv
 }

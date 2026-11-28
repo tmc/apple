@@ -46,9 +46,9 @@ func (gc GTTelemetryConfigurationClass) Alloc() GTTelemetryConfiguration {
 // # Methods
 //
 //   - [GTTelemetryConfiguration.EncodeWithCoder]
-//   - [GTTelemetryConfiguration.InitWithCoder]
 //   - [GTTelemetryConfiguration.ReportFrequencyInSeconds]
 //   - [GTTelemetryConfiguration.SetReportFrequencyInSeconds]
+//   - [GTTelemetryConfiguration.InitWithCoder]
 type GTTelemetryConfiguration struct {
 	objectivec.Object
 }
@@ -66,18 +66,18 @@ var _ IGTTelemetryConfiguration = GTTelemetryConfiguration{}
 // # Methods
 //
 //   - [IGTTelemetryConfiguration.EncodeWithCoder]
-//   - [IGTTelemetryConfiguration.InitWithCoder]
 //   - [IGTTelemetryConfiguration.ReportFrequencyInSeconds]
 //   - [IGTTelemetryConfiguration.SetReportFrequencyInSeconds]
+//   - [IGTTelemetryConfiguration.InitWithCoder]
 type IGTTelemetryConfiguration interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
 	EncodeWithCoder(coder foundation.INSCoder)
-	InitWithCoder(coder foundation.INSCoder) GTTelemetryConfiguration
 	ReportFrequencyInSeconds() float32
 	SetReportFrequencyInSeconds(value float32)
+	InitWithCoder(coder foundation.INSCoder) GTTelemetryConfiguration
 }
 
 // Init initializes the instance.

@@ -502,6 +502,16 @@ func (m NSMutableURLRequest) SetAllowsUltraConstrainedNetworkAccess(value bool) 
 	objc.Send[struct{}](m.ID, objc.Sel("setAllowsUltraConstrainedNetworkAccess:"), value)
 }
 
+// SetAllowsUltraConstrainedNetworkAccessChecked calls SetAllowsUltraConstrainedNetworkAccess if the receiver responds to the setter selector.
+// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
+func (m NSMutableURLRequest) SetAllowsUltraConstrainedNetworkAccessChecked(value bool) error {
+	if !objc.RespondsToSelector(m.ID, objc.Sel("setAllowsUltraConstrainedNetworkAccess:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setAllowsUltraConstrainedNetworkAccess:"}
+	}
+	m.SetAllowsUltraConstrainedNetworkAccess(value)
+	return nil
+}
+
 // SetAssumesHTTP3Capable sets the assumesHTTP3Capable property. The superclass provides its getter.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableURLRequest/assumesHTTP3Capable
