@@ -95,6 +95,20 @@ func (v *SwiftDurationUnitsFormatStyle) Locale() *Locale {
 	return nil
 }
 
+// Swift.Duration.UnitsFormatStyle.unitWidth
+var planSwiftDurationUnitsFormatStyleUnitWidth = swiftcall.Plan{Symbol: "$ss8DurationV10FoundationE16UnitsFormatStyleV9unitWidthAE04UnitG0Vvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// UnitWidth reads Swift property Swift.Duration.UnitsFormatStyle.unitWidth.
+func (v *SwiftDurationUnitsFormatStyle) UnitWidth() *SwiftDurationUnitsFormatStyleUnitWidth {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	if res, err := v.lib.lib.CallValueOn(v.val, false, planSwiftDurationUnitsFormatStyleUnitWidth, "$ss8DurationV10FoundationE16UnitsFormatStyleV9UnitWidthVMa", 0); err == nil {
+		return &SwiftDurationUnitsFormatStyleUnitWidth{lib: v.lib, val: res}
+	}
+	return nil
+}
+
 // Swift.Duration.UnitsFormatStyle.maximumUnitCount
 var planSwiftDurationUnitsFormatStyleMaximumUnitCount = swiftcall.Plan{Symbol: "$ss8DurationV10FoundationE16UnitsFormatStyleV16maximumUnitCountSiSgvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2}}
 
@@ -115,6 +129,56 @@ func (v *SwiftDurationUnitsFormatStyle) MaximumUnitCount() (int, bool) {
 		return 0, false
 	}
 	return int(res.R1), true
+}
+
+// Swift.Duration.UnitsFormatStyle.zeroValueUnitsDisplay
+var planSwiftDurationUnitsFormatStyleZeroValueUnitsDisplay = swiftcall.Plan{Symbol: "$ss8DurationV10FoundationE16UnitsFormatStyleV09zeroValueC7DisplayAE04ZerogcH8StrategyVvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// ZeroValueUnitsDisplay reads Swift property Swift.Duration.UnitsFormatStyle.zeroValueUnitsDisplay.
+func (v *SwiftDurationUnitsFormatStyle) ZeroValueUnitsDisplay() *SwiftDurationUnitsFormatStyleZeroValueUnitsDisplayStrategy {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	if res, err := v.lib.lib.CallValueOn(v.val, false, planSwiftDurationUnitsFormatStyleZeroValueUnitsDisplay, "$ss8DurationV10FoundationE16UnitsFormatStyleV09ZeroValueC15DisplayStrategyVMa", 0); err == nil {
+		return &SwiftDurationUnitsFormatStyleZeroValueUnitsDisplayStrategy{lib: v.lib, val: res}
+	}
+	return nil
+}
+
+// Swift.Duration.UnitsFormatStyle.fractionalPartDisplay
+var planSwiftDurationUnitsFormatStyleFractionalPartDisplay = swiftcall.Plan{Symbol: "$ss8DurationV10FoundationE16UnitsFormatStyleV21fractionalPartDisplayAE010FractionalgH8StrategyVvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// FractionalPartDisplay reads Swift property Swift.Duration.UnitsFormatStyle.fractionalPartDisplay.
+func (v *SwiftDurationUnitsFormatStyle) FractionalPartDisplay() *SwiftDurationUnitsFormatStyleFractionalPartDisplayStrategy {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	if res, err := v.lib.lib.CallValueOn(v.val, false, planSwiftDurationUnitsFormatStyleFractionalPartDisplay, "$ss8DurationV10FoundationE16UnitsFormatStyleV29FractionalPartDisplayStrategyVMa", 0); err == nil {
+		return &SwiftDurationUnitsFormatStyleFractionalPartDisplayStrategy{lib: v.lib, val: res}
+	}
+	return nil
+}
+
+// Swift.Duration.UnitsFormatStyle.valueLengthLimits
+var planSwiftDurationUnitsFormatStyleValueLengthLimits = swiftcall.Plan{Symbol: "$ss8DurationV10FoundationE16UnitsFormatStyleV17valueLengthLimitsSnySiGSgvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3}}
+
+// ValueLengthLimits reads Swift property Swift.Duration.UnitsFormatStyle.valueLengthLimits.
+func (v *SwiftDurationUnitsFormatStyle) ValueLengthLimits() ([2]int, bool) {
+	if v == nil || v.val == nil {
+		return [2]int{}, false
+	}
+	bp, err := v.lib.bind(planSwiftDurationUnitsFormatStyleValueLengthLimits)
+	if err != nil {
+		return [2]int{}, false
+	}
+	res, err := bp.ExecuteOn(v.val, 0, nil)
+	if err != nil {
+		return [2]int{}, false
+	}
+	if res.R3&0xff != 0 {
+		return [2]int{}, false
+	}
+	return [2]int{int(res.R1), int(res.R2)}, true
 }
 
 // Swift.Duration.UnitsFormatStyle.format(_:)

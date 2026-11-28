@@ -6,10 +6,12 @@ package foundation
 
 import (
 	"runtime"
+	"unsafe"
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
 	"github.com/tmc/swiftgo/swiftruntime"
+	"github.com/tmc/swiftgo/swiftstring"
 )
 
 // SwiftStringLocalizationValueType exposes static Swift Swift.String.LocalizationValue members on a specific [Library].
@@ -77,6 +79,164 @@ func (v *SwiftStringLocalizationValue) SwiftType() (swiftruntime.Type, error) {
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// Swift.String.LocalizationValue.init(_:)
+var planSwiftStringLocalizationValueTypeNew = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueVyACSScfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// New calls Swift Swift.String.LocalizationValue.init(_:).
+func (t SwiftStringLocalizationValueType) New(value string) *SwiftStringLocalizationValue {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNew(value)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t SwiftStringLocalizationValueType) swiftgenCallNew(value string) (*SwiftStringLocalizationValue, error) {
+	bp, err := t.lib.bind(planSwiftStringLocalizationValueTypeNew)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	sarg0, err := swiftstring.FromUTF8(value)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = sarg0.Release()
+		}
+	}()
+	args := []swiftcall.Arg{
+		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$sSS10FoundationE17LocalizationValueVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &SwiftStringLocalizationValue{lib: t.lib, val: retVal}, nil
+}
+
+// NewSwiftStringLocalizationValue calls Swift Swift.String.LocalizationValue.init(_:).
+func NewSwiftStringLocalizationValue(value string) *SwiftStringLocalizationValue {
+	return Default().SwiftStringLocalizationValue().New(value)
+}
+
+// Swift.String.LocalizationValue.init(stringLiteral:)
+var planSwiftStringLocalizationValueTypeNewStringLiteral = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueV13stringLiteralACSS_tcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewStringLiteral calls Swift Swift.String.LocalizationValue.init(stringLiteral:).
+func (t SwiftStringLocalizationValueType) NewStringLiteral(value string) *SwiftStringLocalizationValue {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNewStringLiteral(value)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t SwiftStringLocalizationValueType) swiftgenCallNewStringLiteral(value string) (*SwiftStringLocalizationValue, error) {
+	bp, err := t.lib.bind(planSwiftStringLocalizationValueTypeNewStringLiteral)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	sarg0, err := swiftstring.FromUTF8(value)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = sarg0.Release()
+		}
+	}()
+	args := []swiftcall.Arg{
+		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$sSS10FoundationE17LocalizationValueVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &SwiftStringLocalizationValue{lib: t.lib, val: retVal}, nil
+}
+
+// NewSwiftStringLocalizationValueStringLiteral calls Swift Swift.String.LocalizationValue.init(stringLiteral:).
+func NewSwiftStringLocalizationValueStringLiteral(value string) *SwiftStringLocalizationValue {
+	return Default().SwiftStringLocalizationValue().NewStringLiteral(value)
+}
+
+// Swift.String.LocalizationValue.init(stringInterpolation:)
+var planSwiftStringLocalizationValueTypeNewStringInterpolation = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueV19stringInterpolationA2C06StringE0V_tcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewStringInterpolation calls Swift Swift.String.LocalizationValue.init(stringInterpolation:).
+func (t SwiftStringLocalizationValueType) NewStringInterpolation(stringInterpolation *SwiftStringLocalizationValueStringInterpolation) *SwiftStringLocalizationValue {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNewStringInterpolation(stringInterpolation)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t SwiftStringLocalizationValueType) swiftgenCallNewStringInterpolation(stringInterpolation *SwiftStringLocalizationValueStringInterpolation) (*SwiftStringLocalizationValue, error) {
+	bp, err := t.lib.bind(planSwiftStringLocalizationValueTypeNewStringInterpolation)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	vcopy0, vptr0, err := t.lib.valClone(stringInterpolation.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$sSS10FoundationE17LocalizationValueVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		called = callErr == nil
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &SwiftStringLocalizationValue{lib: t.lib, val: retVal}, nil
+}
+
+// NewSwiftStringLocalizationValueStringInterpolation calls Swift Swift.String.LocalizationValue.init(stringInterpolation:).
+func NewSwiftStringLocalizationValueStringInterpolation(stringInterpolation *SwiftStringLocalizationValueStringInterpolation) *SwiftStringLocalizationValue {
+	return Default().SwiftStringLocalizationValue().NewStringInterpolation(stringInterpolation)
 }
 
 // Equal calls the corresponding Swift operator.

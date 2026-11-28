@@ -295,62 +295,46 @@ var planSortDescriptorCompare = swiftcall.Plan{
 }
 
 // Compare calls Swift method SortDescriptor.compare(_:_:).
-func (v *SortDescriptor[Compared]) Compare(lhs Compared, rhs Compared) (*ComparisonResult, error) {
+func (v *SortDescriptor[Compared]) Compare(lhs Compared, rhs Compared) (int, error) {
 	if v == nil || v.val == nil {
-		return nil, swiftgo.ErrClosed
+		return 0, swiftgo.ErrClosed
 	}
 	bp, err := v.lib.bind(planSortDescriptorCompare)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	gval0 := lhs.SwiftValue()
 	if gval0 == nil {
-		return nil, swiftgo.ErrClosed
+		return 0, swiftgo.ErrClosed
 	}
 	vptr0, err := gval0.Pointer()
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	gval1 := rhs.SwiftValue()
 	if gval1 == nil {
-		return nil, swiftgo.ErrClosed
+		return 0, swiftgo.ErrClosed
 	}
 	vptr1, err := gval1.Pointer()
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(vptr0)),
 		swiftcall.Int(uintptr(vptr1)),
 	}
 	if !v.typeArgs[0].Valid() {
-		return nil, swiftgo.ErrClosed
+		return 0, swiftgo.ErrClosed
 	}
 	hidden := make([]uintptr, 0, 1)
 	hidden = append(hidden, v.val.Type().Pointer())
-	retType, err := v.lib.lib.TypeByAccessor("$sSo18NSComparisonResultVMa")
-	if err != nil {
-		return nil, err
-	}
 	res, err := bp.ExecuteOn(v.val, 0, args, hidden...)
 	runtime.KeepAlive(gval0)
 	runtime.KeepAlive(gval1)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
-	retSize := retType.Layout().Size
-	if retSize > 8 {
-		return nil, fmt.Errorf("direct value size %d exceeds 8 register bytes", retSize)
-	}
-	retVal, err := v.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
-		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	return &ComparisonResult{lib: v.lib, val: retVal}, nil
+	return int(res.R1), nil
 }
 
 // SortDescriptor.hashValue

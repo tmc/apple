@@ -472,6 +472,68 @@ func (v *URLQueryItem) CustomMirror() *Mirror {
 	return nil
 }
 
+// URLQueryItem._conditionallyBridgeFromObjectiveC(_:result:)
+var planURLQueryItemTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation12URLQueryItemV34_conditionallyBridgeFromObjectiveC_6resultSbSo010NSURLQueryC0C_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method URLQueryItem._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t URLQueryItemType) ConditionallyBridgeFromObjectiveC(source *NSURLQueryItem, seed *URLQueryItem) (*URLQueryItem, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planURLQueryItemTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation12URLQueryItemVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &URLQueryItem{lib: t.lib, val: value}, nil
+}
+
+// URLQueryItemConditionallyBridgeFromObjectiveC calls Swift method URLQueryItem._conditionallyBridgeFromObjectiveC(_:result:).
+func URLQueryItemConditionallyBridgeFromObjectiveC(x *NSURLQueryItem, result *URLQueryItem) (*URLQueryItem, error) {
+	return Default().URLQueryItem().ConditionallyBridgeFromObjectiveC(x, result)
+}
+
 // URLQueryItem._unconditionallyBridgeFromObjectiveC(_:)
 var planURLQueryItemTypeUnconditionallyBridgeFromObjectiveC = swiftcall.Plan{
 	Symbol: "$s10Foundation12URLQueryItemV36_unconditionallyBridgeFromObjectiveCyACSo010NSURLQueryC0CSgFZ", IndirectResult: true,

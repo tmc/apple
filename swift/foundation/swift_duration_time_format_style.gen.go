@@ -109,6 +109,34 @@ func (v *SwiftDurationTimeFormatStyle) Locale() *Locale {
 	return nil
 }
 
+// Swift.Duration.TimeFormatStyle.pattern set
+var planSwiftDurationTimeFormatStyleSetPattern = swiftcall.Plan{
+	Symbol: "$ss8DurationV10FoundationE15TimeFormatStyleV7patternAE7PatternVvs", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+}
+
+// SetPattern writes Swift property Swift.Duration.TimeFormatStyle.pattern.
+func (v *SwiftDurationTimeFormatStyle) SetPattern(newValue *SwiftDurationTimeFormatStylePattern) {
+	if v == nil || v.val == nil {
+		return
+	}
+	_, _ = v.lib.lib.CallScalar(planSwiftDurationTimeFormatStyleSetPattern, v.val, false, swiftgo.ValTakePtr(newValue.SwiftValue()))
+}
+
+// Swift.Duration.TimeFormatStyle.pattern
+var planSwiftDurationTimeFormatStylePattern = swiftcall.Plan{Symbol: "$ss8DurationV10FoundationE15TimeFormatStyleV7patternAE7PatternVvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// Pattern reads Swift property Swift.Duration.TimeFormatStyle.pattern.
+func (v *SwiftDurationTimeFormatStyle) Pattern() *SwiftDurationTimeFormatStylePattern {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	if res, err := v.lib.lib.CallValueOn(v.val, false, planSwiftDurationTimeFormatStylePattern, "$ss8DurationV10FoundationE15TimeFormatStyleV7PatternVMa", 0); err == nil {
+		return &SwiftDurationTimeFormatStylePattern{lib: v.lib, val: res}
+	}
+	return nil
+}
+
 // Swift.Duration.TimeFormatStyle.attributed
 var planSwiftDurationTimeFormatStyleAttributed = swiftcall.Plan{Symbol: "$ss8DurationV10FoundationE15TimeFormatStyleV10attributedAE10AttributedVvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
 
@@ -121,6 +149,31 @@ func (v *SwiftDurationTimeFormatStyle) Attributed() *SwiftDurationTimeFormatStyl
 		return &SwiftDurationTimeFormatStyleAttributed{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// Swift.Duration.TimeFormatStyle.init(pattern:locale:)
+var planSwiftDurationTimeFormatStyleTypeNewPatternLocale = swiftcall.Plan{
+	Symbol: "$ss8DurationV10FoundationE15TimeFormatStyleV7pattern6localeA2E7PatternV_AC6LocaleVtcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewPatternLocale calls Swift Swift.Duration.TimeFormatStyle.init(pattern:locale:).
+func (t SwiftDurationTimeFormatStyleType) NewPatternLocale(pattern *SwiftDurationTimeFormatStylePattern, locale *Locale) *SwiftDurationTimeFormatStyle {
+	if err := t.lib.ready(); err != nil {
+		return nil
+	}
+	res, err := t.lib.lib.CallIndirectValue(planSwiftDurationTimeFormatStyleTypeNewPatternLocale, "$ss8DurationV10FoundationE15TimeFormatStyleVMa", swiftgo.ValTakePtr(pattern.SwiftValue()), swiftgo.ValTakePtr(locale.SwiftValue()))
+	if err != nil {
+		t.lib.recordError(err)
+		return nil
+	}
+	return &SwiftDurationTimeFormatStyle{lib: t.lib, val: res}
+}
+
+// NewSwiftDurationTimeFormatStylePatternLocale calls Swift Swift.Duration.TimeFormatStyle.init(pattern:locale:).
+func NewSwiftDurationTimeFormatStylePatternLocale(pattern *SwiftDurationTimeFormatStylePattern, locale *Locale) *SwiftDurationTimeFormatStyle {
+	return Default().SwiftDurationTimeFormatStyle().NewPatternLocale(pattern, locale)
 }
 
 // Swift.Duration.TimeFormatStyle.format(_:)
@@ -278,6 +331,66 @@ func (v *SwiftDurationTimeFormatStyle) HashValue() (int, error) {
 		return 0, err
 	}
 	return int(res.R1), nil
+}
+
+// Foundation.FormatStyle.time(pattern:)
+var planSwiftDurationTimeFormatStyleTypeTime = swiftcall.Plan{
+	Symbol: "$s10Foundation11FormatStylePAAs8DurationVAAE04TimebC0VRszrlE4time7patternA2G7PatternV_tFZ", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// Time calls Swift method Foundation.FormatStyle.time(pattern:).
+//
+// Returns a style for formatting a duration using a provided pattern.
+//
+// Use the dot-notation form of this type method when the call point allows the use of Duration.TimeFormatStyle. You typically do this when calling the formatted(_:) method of Duration.
+//
+// The following example creates a duration to represent 1 hour, 10 minutes, 32 seconds, and 400 milliseconds. It then uses time(pattern:) to customize a Duration.TimeFormatStyle to show hours, minutes, and seconds, padding the hours part to two digits and limiting the fractional seconds to two digits. When used with the formatted(_:) method, the resulting string is 01:10:32.40.
+//
+// # Swift parameters
+//
+//   - pattern: A Duration.TimeFormatStyle.Pattern that specifies the units to include in the displayed string and the behavior of the units.
+//
+// # Return value
+//
+// A duration time format style customized with the specified pattern.
+//
+// Introduced in macOS 13.0.
+//
+// See https://developer.apple.com/documentation/foundation/formatstyle/time%28pattern:%29 for the Swift documentation.
+func (t SwiftDurationTimeFormatStyleType) Time(pattern *SwiftDurationTimeFormatStylePattern) (*SwiftDurationTimeFormatStyle, error) {
+	if err := t.lib.ready(); err != nil {
+		return nil, err
+	}
+	res, err := t.lib.lib.CallIndirectValue(planSwiftDurationTimeFormatStyleTypeTime, "$ss8DurationV10FoundationE15TimeFormatStyleVMa", swiftgo.ValPtr(pattern.SwiftValue()))
+	if err != nil {
+		return nil, err
+	}
+	return &SwiftDurationTimeFormatStyle{lib: t.lib, val: res}, nil
+}
+
+// SwiftDurationTimeFormatStyleTime calls Swift method Foundation.FormatStyle.time(pattern:).
+//
+// Returns a style for formatting a duration using a provided pattern.
+//
+// Use the dot-notation form of this type method when the call point allows the use of Duration.TimeFormatStyle. You typically do this when calling the formatted(_:) method of Duration.
+//
+// The following example creates a duration to represent 1 hour, 10 minutes, 32 seconds, and 400 milliseconds. It then uses time(pattern:) to customize a Duration.TimeFormatStyle to show hours, minutes, and seconds, padding the hours part to two digits and limiting the fractional seconds to two digits. When used with the formatted(_:) method, the resulting string is 01:10:32.40.
+//
+// # Swift parameters
+//
+//   - pattern: A Duration.TimeFormatStyle.Pattern that specifies the units to include in the displayed string and the behavior of the units.
+//
+// # Return value
+//
+// A duration time format style customized with the specified pattern.
+//
+// Introduced in macOS 13.0.
+//
+// See https://developer.apple.com/documentation/foundation/formatstyle/time%28pattern:%29 for the Swift documentation.
+func SwiftDurationTimeFormatStyleTime(pattern *SwiftDurationTimeFormatStylePattern) (*SwiftDurationTimeFormatStyle, error) {
+	return Default().SwiftDurationTimeFormatStyle().Time(pattern)
 }
 
 // Swift.Duration.TimeFormatStyle.grouping(_:)

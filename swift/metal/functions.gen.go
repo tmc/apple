@@ -7,6 +7,7 @@ package metal
 import (
 	"context"
 	"fmt"
+	"math"
 	"runtime"
 	"unsafe"
 
@@ -15,6 +16,7 @@ import (
 	"github.com/tmc/swiftgo/swiftarray"
 	"github.com/tmc/swiftgo/swiftasync"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftruntime"
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
@@ -565,6 +567,76 @@ func (l *Library) MTLCommandBufferUseResidencySets(swiftgenReceiver applemetal.M
 	return err
 }
 
+// MTLAccelerationStructureCommandEncoder.useResources(_:usage:)
+var planMTLAccelerationStructureCommandEncoderUseResources = swiftcall.Plan{
+	Symbol: "$sSo38MTLAccelerationStructureCommandEncoderP5MetalE12useResources_5usageySaySo11MTLResource_pG_So0I5UsageVtF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+}
+
+// MTLAccelerationStructureCommandEncoderUseResources calls Swift method MTLAccelerationStructureCommandEncoder.useResources(_:usage:).
+//
+// Makes multiple resources available to the acceleration structure pass.
+//
+// This method makes the resources resident for the duration of a compute pass and ensures that they are in a format compatible with the compute function.
+//
+// Call this method before issuing any dispatch calls that may access the resource. Calling this method again, or calling useHeap(_:), overwrites any previously specified usage options for future dispatch calls within the same compute command encoder.
+//
+// You can track resource access and dependency hazards with MTLFence instances.
+//
+// # Swift parameters
+//
+//   - resources: An array of resources within an argument buffer.
+//   - usage: Options that indicate how a GPU function accesses each resource in resources.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/metal/mtlaccelerationstructurecommandencoder/useresources%28_:usage:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLAccelerationStructureCommandEncoderUseResources(swiftgenReceiver applemetal.MTLAccelerationStructureCommandEncoder, arg0 []uintptr, arg1 uint64) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	bp, err := l.bind(planMTLAccelerationStructureCommandEncoderUseResources)
+	if err != nil {
+		return err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return err
+	}
+	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
+	if err != nil {
+		return err
+	}
+	array0, err := builder0.BuildObjCObjects(arg0)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if releaseErr := array0.Close(); resultErr == nil {
+			resultErr = releaseErr
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(array0.Word()),
+		swiftcall.Int(uintptr(arg1)),
+	}
+	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
+	return err
+}
+
 // MTLAccelerationStructureCommandEncoder.useHeaps(_:)
 var planMTLAccelerationStructureCommandEncoderUseHeaps = swiftcall.Plan{
 	Symbol: "$sSo38MTLAccelerationStructureCommandEncoderP5MetalE8useHeapsyySaySo7MTLHeap_pGF", Self: swiftcall.SelfPointer,
@@ -928,6 +1000,80 @@ func (l *Library) MTLIntersectionFunctionTableSetVisibleFunctionTables(swiftgenR
 	args := []swiftcall.Arg{
 		swiftcall.Int(array0.Word()),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
+	}
+	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
+	return err
+}
+
+// MTLComputeCommandEncoder.useResources(_:usage:)
+var planMTLComputeCommandEncoderUseResources = swiftcall.Plan{
+	Symbol: "$sSo24MTLComputeCommandEncoderP5MetalE12useResources_5usageySaySo11MTLResource_pG_So0H5UsageVtF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+}
+
+// MTLComputeCommandEncoderUseResources calls Swift method MTLComputeCommandEncoder.useResources(_:usage:).
+//
+// Ensures kernel calls that the system encodes in subsequent commands have access to multiple resources.
+//
+// You can make many resources  (available in GPU memory) for the remaining duration of the compute pass by calling this method. Call the method before encoding function calls that may access these resources through an argument buffer. The method ensures the resource is in a format that’s compatible with the kernels that depend on it.
+//
+// You don’t need to call this method if you bind a resource for compute kernels to access.
+//
+// The method also informs Metal when to apply hazard tracking for a resource you create with MTLHazardTrackingMode.tracked. For a resource you create with MTLHazardTrackingMode.untracked, you need to apply an MTLFence or an MTLEvent to account for potential reading and writing hazards.
+//
+// You can reconfigure an individual resource’s usage options for subsequent draw calls with the useResource(_:usage:) method.
+//
+// Apps typically call this method for a resource in an argument buffer as a part of their  implementation. For more information about argument buffers and bindless implementations, see Improving CPU performance by using argument buffers and Go bindless with Metal 3, respectively.
+//
+// # Swift parameters
+//
+//   - resources: A list of MTLResource instances used in one or more argument buffers.
+//   - usage: All the applicable access types for use of these resources, including read and write. Your resource usage type applies to all resources passed to this method call. For applicable resources, you may be able to prevent the GPU from unnecessarily decompressing color attachments on some devices by setting usage to read.
+//
+// Introduced in macOS 10.13.
+//
+// See https://developer.apple.com/documentation/metal/mtlcomputecommandencoder/useresources%28_:usage:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLComputeCommandEncoderUseResources(swiftgenReceiver applemetal.MTLComputeCommandEncoder, arg0 []uintptr, arg1 uint64) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	bp, err := l.bind(planMTLComputeCommandEncoderUseResources)
+	if err != nil {
+		return err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return err
+	}
+	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
+	if err != nil {
+		return err
+	}
+	array0, err := builder0.BuildObjCObjects(arg0)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if releaseErr := array0.Close(); resultErr == nil {
+			resultErr = releaseErr
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(array0.Word()),
+		swiftcall.Int(uintptr(arg1)),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
 	return err
@@ -1683,6 +1829,145 @@ func (l *Library) MTLComputeCommandEncoderSetIntersectionFunctionTables(swiftgen
 	return err
 }
 
+// MTLDevice.getDefaultSamplePositions(sampleCount:)
+var planMTLDeviceGetDefaultSamplePositions = swiftcall.Plan{
+	Symbol: "$sSo9MTLDeviceP5MetalE25getDefaultSamplePositions11sampleCountSaySo17MTLSamplePositionaGSi_tF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTLDeviceGetDefaultSamplePositions calls Swift method MTLDevice.getDefaultSamplePositions(sampleCount:).
+//
+// Returns the default sample locations based on the number of samples.
+//
+// The default sample positions are the same on all GPUs that support programmable sample positions (see areProgrammableSamplePositionsSupported).
+//
+// GPUs that don’t support programmable sample positions may have different default sample positions that you can’t retrieve.
+//
+// The default sample position for GPUs that can sample one time is at the pixel’s center.
+//
+// The default sample positions for GPUs that can sample two times have locations in the center of the pixel’s second quadrant and fourth quadrants.
+//
+// The default sample positions for GPUs that can sample four times have one location in each of the pixel’s quadrants. Each location is at the center of one of that quadrant’s subquadrants.
+//
+// The default sample positions for GPUs that can sample eight times have two locations in each of the pixel’s quadrants.
+//
+// The table lists the indices and default locations for GPUs that support 1, 2, 4, or 8 sample positions.
+//
+// # Swift parameters
+//
+//   - sampleCount: The number of points a GPU can sample from a texture. Ensure the GPU can support the sampleCount value by first calling the device’s supportsTextureSampleCount(_:) method.
+//
+// # Return value
+//
+// An array of MTLSamplePosition instances.
+//
+// Introduced in macOS 10.13.
+//
+// See https://developer.apple.com/documentation/metal/mtldevice/getdefaultsamplepositions%28samplecount:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLDeviceGetDefaultSamplePositions(receiver uintptr, arg0 int) (value []MTLSamplePosition, resultErr error) {
+	if receiver == 0 {
+		return nil, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return nil, err
+	}
+	bp, err := l.bind(planMTLDeviceGetDefaultSamplePositions)
+	if err != nil {
+		return nil, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return nil, err
+	}
+	arrBRuntime, err := l.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	arrBType, err := arrBRuntime.TypeByMangledName("So17MTLSamplePositiona")
+	if err != nil {
+		return nil, err
+	}
+	arrBLayout := arrBType.Layout()
+	var arrBSample MTLSamplePosition
+	if !arrBLayout.Trivial || !arrBLayout.BitwiseTakable ||
+		arrBLayout.Size != unsafe.Sizeof(arrBSample) || arrBLayout.Stride != unsafe.Sizeof(arrBSample) ||
+		arrBLayout.Alignment != unsafe.Alignof(arrBSample) {
+		err := fmt.Errorf("Swift array element layout does not match MTLSamplePosition")
+		return nil, err
+	}
+	arrB, err := l.lib.ArrayBuilder("So17MTLSamplePositiona")
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(arg0)),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return nil, err
+	}
+	arr := arrB.Wrap(res.R1)
+	defer arr.Close()
+	out := make([]MTLSamplePosition, 0, arr.Len())
+	for _, p := range arr.All() {
+		out = append(out, *(*MTLSamplePosition)(p))
+	}
+	return out, nil
+}
+
+// MTLDevice.sampleTimestamps()
+var planMTLDeviceSampleTimestamps = swiftcall.Plan{
+	Symbol: "$sSo9MTLDeviceP5MetalE16sampleTimestampss6UInt64V3cpu_AF3gputyF", Self: swiftcall.SelfPointer,
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2},
+}
+
+// MTLDeviceSampleTimestamps calls Swift method MTLDevice.sampleTimestamps().
+//
+// Captures and returns a CPU timestamp and a GPU timestamp from the same moment in time.
+//
+// For an example of how and when to use corresponding timestamps from the CPU and GPU, see Converting GPU timestamps into CPU time.
+//
+// # Return value
+//
+// A tuple that contains the CPU and GPU timestamps.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/metal/mtldevice/sampletimestamps%28%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLDeviceSampleTimestamps(receiver uintptr) (uint64, uint64, error) {
+	if receiver == 0 {
+		return 0, 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, 0, err
+	}
+	bp, err := l.bind(planMTLDeviceSampleTimestamps)
+	if err != nil {
+		return 0, 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, 0, err
+	}
+	args := []swiftcall.Arg{}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, 0, err
+	}
+	return uint64(res.R1), uint64(res.R2), nil
+}
+
 // MTLCounterSampleBuffer.resolveCounterRange(_:)
 var planMTLCounterSampleBufferResolveCounterRange = swiftcall.Plan{
 	Symbol: "$sSo22MTLCounterSampleBufferP5MetalE19resolveCounterRangey10Foundation4DataVSgSnySiGKF", Self: swiftcall.SelfPointer, Throws: true,
@@ -1771,6 +2056,99 @@ func (l *Library) MTLCounterSampleBufferResolveCounterRange(swiftgenReceiver app
 		return nil, err
 	}
 	return &Data{lib: l, val: val}, nil
+}
+
+// MTLIOCreateCompressionContext(_:_:_:)
+var planMTLIOCreateCompressionContext = swiftcall.Plan{
+	Symbol: "$s5Metal29MTLIOCreateCompressionContextySvSgSS_So22MTLIOCompressionMethodVSitF",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// MTLIOCreateCompressionContext calls Swift method MTLIOCreateCompressionContext(_:_:_:).
+//
+// Creates a compression context that you use to compress data into a single file.
+//
+// # Swift parameters
+//
+//   - path: A location in the file system where the function creates the new, compressed file.
+//   - type: A compression codec the function uses to compress data resource file’s compression format.
+//   - chunkSize: The number of uncompressed bytes the compression codec compresses at a time.
+//
+// Introduced in macOS 13.0.
+//
+// See https://developer.apple.com/documentation/metal/mtliocreatecompressioncontext%28_:_:_:%29 for the Swift documentation.
+func (l *Library) MTLIOCreateCompressionContext(path string, typeArg int, chunkSize int) (uintptr, error) {
+	bp, err := l.bind(planMTLIOCreateCompressionContext)
+	if err != nil {
+		return 0, err
+	}
+	sarg0, err := swiftstring.FromUTF8(path)
+	if err != nil {
+		return 0, err
+	}
+	defer sarg0.Release()
+	args := []swiftcall.Arg{
+		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
+		swiftcall.Int(uintptr(typeArg)),
+		swiftcall.Int(uintptr(chunkSize)),
+	}
+	res, err := bp.Execute(0, 0, args)
+	if err != nil {
+		return 0, err
+	}
+	return res.R1, nil
+}
+
+// MTLFunctionConstantValues.setConstantValues(_:type:range:)
+var planMTLFunctionConstantValuesSetConstantValues = swiftcall.Plan{
+	Symbol: "$sSo25MTLFunctionConstantValuesC5MetalE03setbC0_4type5rangeySV_So11MTLDataTypeVSnySiGtF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2}},
+}
+
+// MTLFunctionConstantValuesSetConstantValues calls Swift method MTLFunctionConstantValues.setConstantValues(_:type:range:).
+//
+// Sets values for a group of function constants within a specific index range.
+//
+// Declare multiple function constants in Metal Shading Language (MSL).
+//
+// Set their values by assigning an index range of an array.
+//
+// # Swift parameters
+//
+//   - values: A pointer to the constant values.
+//   - type: The data type of the function constants.
+//   - range: The range of the function constant indices.
+//
+// Introduced in macOS 10.12.
+//
+// See https://developer.apple.com/documentation/metal/mtlfunctionconstantvalues/setconstantvalues%28_:type:range:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLFunctionConstantValuesSetConstantValues(receiver uintptr, arg0 *UnsafeRawPointer, arg1 uint64, arg2 [2]int) (resultErr error) {
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if arg2[0] > arg2[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	bp, err := l.bind(planMTLFunctionConstantValuesSetConstantValues)
+	if err != nil {
+		return err
+	}
+	vcopy0, vptr0, err := l.valClone(arg0.SwiftValue())
+	if err != nil {
+		return err
+	}
+	defer vcopy0.Close()
+	args := []swiftcall.Arg{
+		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planMTLFunctionConstantValuesSetConstantValues.Args[0]),
+		swiftcall.Int(uintptr(arg1)),
+		{Kind: swiftcall.KindInt, Lo: uintptr(arg2[0]), Hi: uintptr(arg2[1])},
+	}
+	_, err = bp.Execute(receiver, 0, args)
+	return err
 }
 
 // MTLResidencySet.addAllocations(_:)
@@ -2612,6 +2990,84 @@ func (l *Library) MTLArgumentEncoderSetDepthStencilStates(swiftgenReceiver apple
 	return err
 }
 
+// MTLRenderCommandEncoder.useResources(_:usage:)
+var planMTLRenderCommandEncoderUseResources = swiftcall.Plan{
+	Symbol: "$sSo23MTLRenderCommandEncoderP5MetalE12useResources_5usageySaySo11MTLResource_pG_So0H5UsageVtF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+}
+
+// MTLRenderCommandEncoderUseResources calls Swift method MTLRenderCommandEncoder.useResources(_:usage:).
+//
+// Ensures the shaders in the render pass’s subsequent draw commands have access to multiple resources.
+//
+// You can make a resource  (available in GPU memory) for the remaining duration of the render pass by calling this method. Call the method before encoding draw calls that may access resource through an argument buffer. The method ensures the resource is in a format that’s compatible with the shaders that depend on it.
+//
+// You don’t need to call this method if you bind a resource to a shader stage.
+//
+// For example, you can explicitly bind resources for the vertex stage with the methods in the Vertex shader resource preparation commands collection.
+//
+// The method also informs Metal when to apply hazard tracking for a resource you create with MTLHazardTrackingMode.tracked. For a resource you create with MTLHazardTrackingMode.untracked, you need to apply an MTLFence or an MTLEvent to account for potential reading and writing hazards.
+//
+// You can reconfigure an individual resource’s usage options for subsequent draw calls in the same render pass by calling this method again.
+//
+// Apps typically call the method for a resource in an argument buffer as a part of their  implementation. For more information about argument buffers and bindless implementations, see Improving CPU performance by using argument buffers and Go bindless with Metal 3, respectively.
+//
+// # Swift parameters
+//
+//   - resources: An array of MTLResource instances that subsequent draw commands depend on.
+//   - usage: All the applicable access types the render pass’s shaders use for resources, including read and write. For applicable resources, you may be able to prevent the GPU from unnecessarily decompressing color attachments on some devices by setting usage to read.
+//
+// Introduced in macOS 10.13.
+//
+// Deprecated: Call useResources(_:usage:stages:) instead.
+//
+// See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/useresources%28_:usage:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLRenderCommandEncoderUseResources(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 uint64) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	bp, err := l.bind(planMTLRenderCommandEncoderUseResources)
+	if err != nil {
+		return err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return err
+	}
+	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
+	if err != nil {
+		return err
+	}
+	array0, err := builder0.BuildObjCObjects(arg0)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if releaseErr := array0.Close(); resultErr == nil {
+			resultErr = releaseErr
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(array0.Word()),
+		swiftcall.Int(uintptr(arg1)),
+	}
+	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
+	return err
+}
+
 // MTLRenderCommandEncoder.useHeaps(_:)
 var planMTLRenderCommandEncoderUseHeaps = swiftcall.Plan{
 	Symbol: "$sSo23MTLRenderCommandEncoderP5MetalE8useHeapsyySaySo7MTLHeap_pGF", Self: swiftcall.SelfPointer,
@@ -2777,6 +3233,62 @@ func (l *Library) MTLRenderCommandEncoderSetVertexBuffersOffsetsRange(swiftgenRe
 		swiftcall.Int(array0.Word()),
 		swiftcall.Int(arrArg1.Word()),
 		{Kind: swiftcall.KindInt, Lo: uintptr(arg2[0]), Hi: uintptr(arg2[1])},
+	}
+	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
+	return err
+}
+
+// MTLRenderCommandEncoder.setDepthTestBounds(_:)
+var planMTLRenderCommandEncoderSetDepthTestBounds = swiftcall.Plan{
+	Symbol: "$sSo23MTLRenderCommandEncoderP5MetalE18setDepthTestBoundsyySNySfGF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindFloat, Width: 4, Align: 4, Reg: 0, Stack: -1, Count: 2}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+}
+
+// MTLRenderCommandEncoderSetDepthTestBounds calls Swift method MTLRenderCommandEncoder.setDepthTestBounds(_:).
+//
+// Configures the range for depth bounds testing.
+//
+// The render command encoder disables depth bounds testing by default. The render command encoder also disables depth bounds testing when the bounds property equals 0.0...1.0. bounds.lowerBound needs to be greater than or equal to 0.0. bounds.upperBound needs to be less than or equal to 1.0.
+//
+// # Swift parameters
+//
+//   - bounds: A closed range the renderer applies to depth bounds testing. The renderer discards fragments with a stored depth that is outside bounds.
+//
+// See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/setdepthtestbounds%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTLRenderCommandEncoderSetDepthTestBounds(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 [2]float32) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if !(arg0[0] <= arg0[1]) {
+		return fmt.Errorf("invalid Swift closed range bounds")
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTLRenderCommandEncoderSetDepthTestBounds)
+	if err != nil {
+		return err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return err
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindFloat, Lo: uintptr(math.Float32bits(arg0[0])), Hi: uintptr(math.Float32bits(arg0[1]))},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
 	return err
@@ -4195,6 +4707,76 @@ func (l *Library) MTLRenderCommandEncoderSetMeshSamplerStatesLodMinClamps(swiftg
 	return err
 }
 
+// MTLRenderCommandEncoder.memoryBarrier(resources:after:before:)
+var planMTLRenderCommandEncoderMemoryBarrier = swiftcall.Plan{
+	Symbol: "$sSo23MTLRenderCommandEncoderP5MetalE13memoryBarrier9resources5after6beforeySaySo11MTLResource_pG_So0A6StagesVAKtF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}},
+}
+
+// MTLRenderCommandEncoderMemoryBarrier calls Swift method MTLRenderCommandEncoder.memoryBarrier(resources:after:before:).
+//
+// Creates a memory barrier that enforces the order of write and read operations for specific resources.
+//
+// Memory barriers ensure the relevant stages of prior draw commands finish modifying resources before starting the stages of subsequent commands that depend on those resources.
+//
+// To determine whether a GPU supports memory barriers, see the Metal feature set tables (PDF).
+//
+// # Swift parameters
+//
+//   - resources: An array of MTLResource instances the barrier applies to.
+//   - after: The render stages of previous draw commands that modify resources.
+//   - before: The render stages of subsequent draw commands that read or modify resources.
+//
+// Introduced in macOS 10.14.
+//
+// See https://developer.apple.com/documentation/metal/mtlrendercommandencoder/memorybarrier%28resources:after:before:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLRenderCommandEncoderMemoryBarrier(swiftgenReceiver applemetal.MTLRenderCommandEncoder, arg0 []uintptr, arg1 uint64, arg2 uint64) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	bp, err := l.bind(planMTLRenderCommandEncoderMemoryBarrier)
+	if err != nil {
+		return err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return err
+	}
+	builder0, err := l.lib.ArrayBuilder("So11MTLResource_p")
+	if err != nil {
+		return err
+	}
+	array0, err := builder0.BuildObjCObjects(arg0)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if releaseErr := array0.Close(); resultErr == nil {
+			resultErr = releaseErr
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(array0.Word()),
+		swiftcall.Int(uintptr(arg1)),
+		swiftcall.Int(uintptr(arg2)),
+	}
+	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
+	return err
+}
+
 // MTLRenderCommandEncoder.executeCommandsInBuffer(_:range:)
 var planMTLRenderCommandEncoderExecuteCommandsInBufferRange = swiftcall.Plan{
 	Symbol: "$sSo23MTLRenderCommandEncoderP5MetalE23executeCommandsInBuffer_5rangeySo011MTLIndirectbH0_p_SnySiGtF", Self: swiftcall.SelfPointer,
@@ -4807,6 +5389,260 @@ func (l *Library) MTLIndirectCommandBufferReset(swiftgenReceiver applemetal.MTLI
 	return err
 }
 
+// MTLRenderPassDescriptor.setSamplePositions(_:)
+var planMTLRenderPassDescriptorSetSamplePositions = swiftcall.Plan{
+	Symbol: "$sSo23MTLRenderPassDescriptorC5MetalE18setSamplePositionsyySaySo17MTLSamplePositionaGF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// MTLRenderPassDescriptorSetSamplePositions calls Swift method MTLRenderPassDescriptor.setSamplePositions(_:).
+//
+// Sets the programmable sample positions for a render pass.
+//
+// Programmable sample positions need to be floating-point values in the [0.0, 1.0) range along each axis, with the origin (0,0) defined at the top-left corner. Values can be set from 0/16 up to 15/16, inclusive, in 1/16 increments along each axis.
+//
+// If the length of the array is 0, the GPU uses the default sample positions for the render pass.
+//
+// Call the supportsTextureSampleCount(_:) method to determine whether the device object supports a specific sample count.
+//
+// # Swift parameters
+//
+//   - positions: An array of programmable sample positions for the render pass with the the same number of elements as the render pass sample count, or an empty array to disable custom sample positions.
+//
+// Introduced in macOS 10.13.
+//
+// See https://developer.apple.com/documentation/metal/mtlrenderpassdescriptor/setsamplepositions%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLRenderPassDescriptorSetSamplePositions(receiver uintptr, arg0 []MTLSamplePosition) (resultErr error) {
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	bp, err := l.bind(planMTLRenderPassDescriptorSetSamplePositions)
+	if err != nil {
+		return err
+	}
+	arrB0Runtime, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	arrB0Type, err := arrB0Runtime.TypeByMangledName("So17MTLSamplePositiona")
+	if err != nil {
+		return err
+	}
+	arrB0Layout := arrB0Type.Layout()
+	var arrB0Sample MTLSamplePosition
+	if !arrB0Layout.Trivial || !arrB0Layout.BitwiseTakable ||
+		arrB0Layout.Size != unsafe.Sizeof(arrB0Sample) || arrB0Layout.Stride != unsafe.Sizeof(arrB0Sample) ||
+		arrB0Layout.Alignment != unsafe.Alignof(arrB0Sample) {
+		err := fmt.Errorf("Swift array element layout does not match MTLSamplePosition")
+		return err
+	}
+	arrB0, err := l.lib.ArrayBuilder("So17MTLSamplePositiona")
+	if err != nil {
+		return err
+	}
+	arrArg0, err := arrB0.Build(len(arg0), func(elems unsafe.Pointer) {
+		for j, item := range arg0 {
+			*(*MTLSamplePosition)(unsafe.Add(elems, uintptr(j)*arrB0.Stride())) = item
+		}
+	})
+	if err != nil {
+		return err
+	}
+	defer arrArg0.Close()
+	args := []swiftcall.Arg{
+		swiftcall.Int(arrArg0.Word()),
+	}
+	_, err = bp.Execute(receiver, 0, args)
+	return err
+}
+
+// MTLRenderPassDescriptor.getSamplePositions()
+var planMTLRenderPassDescriptorGetSamplePositions = swiftcall.Plan{Symbol: "$sSo23MTLRenderPassDescriptorC5MetalE18getSamplePositionsSaySo17MTLSamplePositionaGyF", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// MTLRenderPassDescriptorGetSamplePositions calls Swift method MTLRenderPassDescriptor.getSamplePositions().
+//
+// Returns the programmable sample positions set for a render pass.
+//
+// # Return value
+//
+// An array of programmable sample positions.
+//
+// Introduced in macOS 10.13.
+//
+// See https://developer.apple.com/documentation/metal/mtlrenderpassdescriptor/getsamplepositions%28%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLRenderPassDescriptorGetSamplePositions(receiver uintptr) (value []MTLSamplePosition, resultErr error) {
+	if receiver == 0 {
+		return nil, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return nil, err
+	}
+	bp, err := l.bind(planMTLRenderPassDescriptorGetSamplePositions)
+	if err != nil {
+		return nil, err
+	}
+	arrBRuntime, err := l.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	arrBType, err := arrBRuntime.TypeByMangledName("So17MTLSamplePositiona")
+	if err != nil {
+		return nil, err
+	}
+	arrBLayout := arrBType.Layout()
+	var arrBSample MTLSamplePosition
+	if !arrBLayout.Trivial || !arrBLayout.BitwiseTakable ||
+		arrBLayout.Size != unsafe.Sizeof(arrBSample) || arrBLayout.Stride != unsafe.Sizeof(arrBSample) ||
+		arrBLayout.Alignment != unsafe.Alignof(arrBSample) {
+		err := fmt.Errorf("Swift array element layout does not match MTLSamplePosition")
+		return nil, err
+	}
+	arrB, err := l.lib.ArrayBuilder("So17MTLSamplePositiona")
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{}
+	res, err := bp.Execute(receiver, 0, args)
+	if err != nil {
+		return nil, err
+	}
+	arr := arrB.Wrap(res.R1)
+	defer arr.Close()
+	out := make([]MTLSamplePosition, 0, arr.Len())
+	for _, p := range arr.All() {
+		out = append(out, *(*MTLSamplePosition)(p))
+	}
+	return out, nil
+}
+
+// MTLTexture.makeTextureView(pixelFormat:textureType:levels:slices:)
+var planMTLTextureMakeTextureView = swiftcall.Plan{
+	Symbol: "$sSo10MTLTextureP5MetalE15makeTextureView11pixelFormat11textureType6levels6slicesSoAA_pSgSo08MTLPixelG0V_So0aI0VSnySiGANtF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Count: 2}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTLTextureMakeTextureView calls Swift method MTLTexture.makeTextureView(pixelFormat:textureType:levels:slices:).
+//
+// Creates a new view of the texture, reinterpreting a subset of its data using a different type and pixel format.
+//
+// The texture type can be cast between the targets listed in the following table.
+//
+// The length value of the sliceRange parameter needs to be 6 if the new texture type value is MTLTextureType.typeCube, or a multiple of 6 if the new texture type value is MTLTextureType.typeCubeArray.
+//
+// For more information on pixel format restrictions, see makeTextureView(pixelFormat:)
+//
+// # Swift parameters
+//
+//   - pixelFormat: A new pixel format, which needs to be compatible with the original pixel format.
+//   - textureType: A new texture type, which can be cast according to the original texture type as listed the table below.
+//   - levelRange: A new base level range that restricts which mipmap levels are visible in the new texture.
+//   - sliceRange: A new base slice range that restricts which array slices are visible in the new texture.
+//
+// # Return value
+//
+// A new texture object that shares the same storage allocation of the calling texture object.
+//
+// Introduced in macOS 10.11.
+//
+// See https://developer.apple.com/documentation/metal/mtltexture/maketextureview%28pixelformat:texturetype:levels:slices:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+func (l *Library) MTLTextureMakeTextureView(receiver uintptr, arg0 uint64, arg1 uint64, arg2 [2]int, arg3 [2]int) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg2[0] > arg2[1] {
+		return 0, fmt.Errorf("invalid Swift range bounds")
+	}
+	if arg3[0] > arg3[1] {
+		return 0, fmt.Errorf("invalid Swift range bounds")
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	bp, err := l.bind(planMTLTextureMakeTextureView)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(arg0)),
+		swiftcall.Int(uintptr(arg1)),
+		{Kind: swiftcall.KindInt, Lo: uintptr(arg2[0]), Hi: uintptr(arg2[1])},
+		{Kind: swiftcall.KindInt, Lo: uintptr(arg3[0]), Hi: uintptr(arg3[1])},
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	return res.R1, nil
+}
+
+// MTLRasterizationRateSampleArray.(_:) get
+var planMTLRasterizationRateSampleArrayGetAt = swiftcall.Plan{
+	Symbol: "$sSo31MTLRasterizationRateSampleArrayC5MetalEySfSicig", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultFloat},
+}
+
+// MTLRasterizationRateSampleArrayGetAt reads Swift MTLRasterizationRateSampleArray.(_:). The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLRasterizationRateSampleArrayGetAt(receiver uintptr, arg0 int) (value float32, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	bp, err := l.bind(planMTLRasterizationRateSampleArrayGetAt)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(arg0)),
+	}
+	res, err := bp.Execute(receiver, 0, args)
+	if err != nil {
+		return 0, err
+	}
+	return math.Float32frombits(uint32(res.F[0][0])), nil
+}
+
+// MTLRasterizationRateSampleArray.(_:) set
+var planMTLRasterizationRateSampleArraySetAt = swiftcall.Plan{
+	Symbol: "$sSo31MTLRasterizationRateSampleArrayC5MetalEySfSicis", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindFloat, Width: 4, Align: 4, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+}
+
+// MTLRasterizationRateSampleArraySetAt writes Swift MTLRasterizationRateSampleArray.(_:). The caller must keep the receiver and object arguments alive during the call.
+func (l *Library) MTLRasterizationRateSampleArraySetAt(receiver uintptr, arg0 float32, arg1 int) (resultErr error) {
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	bp, err := l.bind(planMTLRasterizationRateSampleArraySetAt)
+	if err != nil {
+		return err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Float32(arg0),
+		swiftcall.Int(uintptr(arg1)),
+	}
+	_, err = bp.Execute(receiver, 0, args)
+	return err
+}
+
 // MTL4RenderCommandEncoder.setVertexAmplificationCount(_:)
 var planMTL4RenderCommandEncoderSetVertexAmplificationCount = swiftcall.Plan{
 	Symbol: "$sSo24MTL4RenderCommandEncoderP5MetalE27setVertexAmplificationCountyySiF", Self: swiftcall.SelfPointer,
@@ -4855,6 +5691,62 @@ func (l *Library) MTL4RenderCommandEncoderSetVertexAmplificationCount(swiftgenRe
 	}
 	args := []swiftcall.Arg{
 		swiftcall.Int(uintptr(arg0)),
+	}
+	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
+	return err
+}
+
+// MTL4RenderCommandEncoder.setDepthTestBounds(_:)
+var planMTL4RenderCommandEncoderSetDepthTestBounds = swiftcall.Plan{
+	Symbol: "$sSo24MTL4RenderCommandEncoderP5MetalE18setDepthTestBoundsyySNySfGF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindFloat, Width: 4, Align: 4, Reg: 0, Stack: -1, Count: 2}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+}
+
+// MTL4RenderCommandEncoderSetDepthTestBounds calls Swift method MTL4RenderCommandEncoder.setDepthTestBounds(_:).
+//
+// Configures the range for depth bounds testing.
+//
+// The render command encoder disables depth bounds testing by default. The render command encoder also disables depth bounds testing when the bounds property equals 0.0...1.0. bounds.lowerBound needs to be greater than or equal to 0.0. bounds.upperBound needs to be less than or equal to 1.0.
+//
+// # Swift parameters
+//
+//   - bounds: A closed range the renderer applies to depth bounds testing. The renderer discards fragments with a stored depth that is outside bounds.
+//
+// See https://developer.apple.com/documentation/metal/mtl4rendercommandencoder/setdepthtestbounds%28_:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4RenderCommandEncoderSetDepthTestBounds(swiftgenReceiver applemetal.MTL4RenderCommandEncoder, arg0 [2]float32) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if !(arg0[0] <= arg0[1]) {
+		return fmt.Errorf("invalid Swift closed range bounds")
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4RenderCommandEncoderSetDepthTestBounds)
+	if err != nil {
+		return err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return err
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindFloat, Lo: uintptr(math.Float32bits(arg0[0])), Hi: uintptr(math.Float32bits(arg0[1]))},
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
 	return err
@@ -5490,6 +6382,88 @@ func (l *Library) MTL4CommandBufferUseResidencySets(swiftgenReceiver applemetal.
 	}()
 	args := []swiftcall.Arg{
 		swiftcall.Int(array0.Word()),
+	}
+	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
+	return err
+}
+
+// MTL4CommandBuffer.resolveCounterHeap(_:range:buffer:fenceToWait:fenceToUpdate:)
+var planMTL4CommandBufferResolveCounterHeap = swiftcall.Plan{
+	Symbol: "$sSo17MTL4CommandBufferP5MetalE18resolveCounterHeap_5range6buffer11fenceToWait0jK6UpdateySo0afG0_p_SnySiGSo0aC5RangeVSo8MTLFence_pSgANtF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 5, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 7, Stack: -1}},
+}
+
+// MTL4CommandBufferResolveCounterHeap calls Swift method MTL4CommandBuffer.resolveCounterHeap(_:range:buffer:fenceToWait:fenceToUpdate:).
+//
+// Encodes a command that resolves an opaque counter heap into a buffer.
+//
+// The command this method encodes converts the data within a counter heap into a common format and stores it into the buffer parameter.
+//
+// The command places each entry in the counter heap within range sequentially, starting at offset. Each entry needs to be a fixed size that you can query by calling the size(ofCounterHeapEntry:) method.
+//
+// This command runs during the MTLStageBlit stage of the GPU timeline. Barrier against this stage to ensure the data is present in the resolve buffer parameter before you access it.
+//
+// Your app needs ensure the GPU places data in the heap before you resolve it by synchronizing this stage with other GPU operations.
+//
+// Similarly, your app needs to synchronize any GPU accesses to buffer after the command completes with barrier.
+//
+// If your app needs to access buffer from the CPU, signal an MTLSharedEvent to notify the CPU when it’s ready. Alternatively, you can resolve the heap’s data from the CPU by calling the heap’s resolveCounterRange: method.
+//
+// # Swift parameters
+//
+//   - counterHeap: A heap the command resolves.
+//   - range: A range of index values within the heap the command resolves.
+//   - buffer: A buffer the command saves the data it resolves into.
+//   - fenceToWait: A fence the GPU waits for before starting, if applicable; otherwise nil.
+//   - fenceToUpdate: A fence the system updates after the command finishes resolving the data; otherwise nil.
+//
+// See https://developer.apple.com/documentation/metal/mtl4commandbuffer/resolvecounterheap%28_:range:buffer:fencetowait:fencetoupdate:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CommandBufferResolveCounterHeap(swiftgenReceiver applemetal.MTL4CommandBuffer, arg0 uintptr, arg1 [2]int, arg2 *MTL4BufferRange, arg3 uintptr, arg4 uintptr) (resultErr error) {
+	if swiftgenReceiver == nil {
+		return swiftgo.ErrClosed
+	}
+	receiver := uintptr(swiftgenReceiver.GetID())
+	defer runtime.KeepAlive(swiftgenReceiver)
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return swiftgo.ErrClosed
+	}
+	if arg1[0] > arg1[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4CommandBufferResolveCounterHeap)
+	if err != nil {
+		return err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return err
+	}
+	vcopy2, vptr2, err := l.valClone(arg2.SwiftValue())
+	if err != nil {
+		return err
+	}
+	defer vcopy2.Close()
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
+		readDirectArg(vptr2, vcopy2.Type().Layout().Size, planMTL4CommandBufferResolveCounterHeap.Args[2]),
+		swiftcall.Int(arg3),
+		swiftcall.Int(arg4),
 	}
 	_, err = bp.Execute(receiver, 0, args, meta.Pointer())
 	return err
@@ -6216,7 +7190,7 @@ func (l *Library) MTL4CompilerMakeLibrary(ctx context.Context, receiver uintptr,
 }
 
 // MTL4Compiler.makeDynamicLibrary(library:)
-var planMTL4CompilerMakeDynamicLibrary = swiftasync.Plan{
+var planMTL4CompilerMakeDynamicLibraryLibrary = swiftasync.Plan{
 	Symbol:    "$sSo12MTL4CompilerP5MetalE18makeDynamicLibrary7librarySo010MTLDynamicF0_pSo10MTLLibrary_p_tYaKFTu",
 	Args:      2,
 	Result:    swiftasync.ResultWord,
@@ -6224,9 +7198,9 @@ var planMTL4CompilerMakeDynamicLibrary = swiftasync.Plan{
 	ValueSelf: true,
 }
 
-// MTL4CompilerMakeDynamicLibrary calls Swift method MTL4Compiler.makeDynamicLibrary(library:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// MTL4CompilerMakeDynamicLibraryLibrary calls Swift method MTL4Compiler.makeDynamicLibrary(library:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
 // Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
-func (l *Library) MTL4CompilerMakeDynamicLibrary(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
+func (l *Library) MTL4CompilerMakeDynamicLibraryLibrary(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
 	if receiver == 0 {
 		return 0, swiftgo.ErrClosed
 	}
@@ -6251,11 +7225,177 @@ func (l *Library) MTL4CompilerMakeDynamicLibrary(ctx context.Context, receiver u
 	if err != nil {
 		return 0, err
 	}
-	fn, err := l.asyncFunc(planMTL4CompilerMakeDynamicLibrary.Symbol)
+	fn, err := l.asyncFunc(planMTL4CompilerMakeDynamicLibraryLibrary.Symbol)
 	if err != nil {
 		return 0, err
 	}
-	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeDynamicLibrary, fn, receiver, arg0, meta.Pointer())
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeDynamicLibraryLibrary, fn, receiver, arg0, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Compiler.makeDynamicLibrary(url:)
+var planMTL4CompilerMakeDynamicLibraryURL = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE18makeDynamicLibrary3urlSo010MTLDynamicF0_p10Foundation3URLV_tYaKFTu",
+	Args:      2,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeDynamicLibraryURL calls Swift method MTL4Compiler.makeDynamicLibrary(url:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeDynamicLibraryURL(ctx context.Context, receiver uintptr, arg0 *URL) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeDynamicLibraryURL.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	vcopy0, vptr0, err := l.valClone(arg0.SwiftValue())
+	if err != nil {
+		return 0, err
+	}
+	defer vcopy0.Close()
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeDynamicLibraryURL, fn, receiver, uintptr(vptr0), meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if value == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return value, nil
+}
+
+// MTL4Compiler.makeMachineLearningPipelineState(descriptor:)
+var planMTL4CompilerMakeMachineLearningPipelineStateDescriptor = swiftcall.Plan{
+	Symbol: "$sSo12MTL4CompilerP5MetalE32makeMachineLearningPipelineState10descriptorSo0aefgH0_pSo0aefG10DescriptorC_tKF", Self: swiftcall.SelfPointer, Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// MTL4CompilerMakeMachineLearningPipelineStateDescriptor calls Swift method MTL4Compiler.makeMachineLearningPipelineState(descriptor:).
+//
+// Creates a new ML pipeline state with descriptor.
+//
+// # Swift parameters
+//
+//   - descriptor: A machine learning pipeline state descriptor to use for creating the new pipeline state.
+//
+// # Return value
+//
+// A machine learning pipeline state upon success, otherwise this function throws.
+//
+// # Swift errors
+//
+// The Swift declaration can throw.
+//
+// See https://developer.apple.com/documentation/metal/mtl4compiler/makemachinelearningpipelinestate%28descriptor:%29-909v1 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call. The caller must release a nonzero Objective-C result.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptor(receiver uintptr, arg0 uintptr) (value uintptr, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4CompilerMakeMachineLearningPipelineStateDescriptor)
+	if err != nil {
+		return 0, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return 0, err
+	}
+	if res.R1 == 0 {
+		return 0, swiftgo.ErrNotInitialized
+	}
+	return res.R1, nil
+}
+
+// MTL4Compiler.makeMachineLearningPipelineState(descriptor:)
+var planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject = swiftasync.Plan{
+	Symbol:    "$sSo12MTL4CompilerP5MetalE32makeMachineLearningPipelineState10descriptorSo0aefgH0_pSo0aefG10DescriptorC_tYaKFTu",
+	Args:      2,
+	Result:    swiftasync.ResultWord,
+	Throws:    true,
+	ValueSelf: true,
+}
+
+// MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject calls Swift method MTL4Compiler.makeMachineLearningPipelineState(descriptor:). The caller must keep the Objective-C receiver and arguments alive until the call returns. The caller must release the returned Objective-C object.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject(ctx context.Context, receiver uintptr, arg0 uintptr) (uintptr, error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return 0, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return 0, err
+	}
+	asyncRT, err := l.asyncRuntime()
+	if err != nil {
+		return 0, err
+	}
+	fn, err := l.asyncFunc(planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject.Symbol)
+	if err != nil {
+		return 0, err
+	}
+	value, err := asyncRT.CallWord(ctx, planMTL4CompilerMakeMachineLearningPipelineStateDescriptorBorrowedObjcObject, fn, receiver, arg0, meta.Pointer())
 	if err != nil {
 		return 0, err
 	}
@@ -6403,6 +7543,405 @@ func (l *Library) MTL4ArchiveMakeRenderPipelineState(receiver uintptr, arg0 uint
 		return 0, swiftgo.ErrNotInitialized
 	}
 	return res.R1, nil
+}
+
+// MTL4RenderPassDescriptor.samplePositions
+var planMTL4RenderPassDescriptorSamplePositions = swiftcall.Plan{Symbol: "$sSo24MTL4RenderPassDescriptorC5MetalE15samplePositionsSaySo17MTLSamplePositionaGvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// MTL4RenderPassDescriptorSamplePositions reads Swift property MTL4RenderPassDescriptor.samplePositions.
+//
+// Configures the custom sample positions to use in MSAA rendering.
+//
+// Set to an empty array to disable custom sample positions.
+//
+// See https://developer.apple.com/documentation/metal/mtl4renderpassdescriptor/samplepositions for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4RenderPassDescriptorSamplePositions(receiver uintptr) (value []MTLSamplePosition, resultErr error) {
+	if receiver == 0 {
+		return nil, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return nil, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4RenderPassDescriptorSamplePositions)
+	if err != nil {
+		return nil, err
+	}
+	arrBRuntime, err := l.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	arrBType, err := arrBRuntime.TypeByMangledName("So17MTLSamplePositiona")
+	if err != nil {
+		return nil, err
+	}
+	arrBLayout := arrBType.Layout()
+	var arrBSample MTLSamplePosition
+	if !arrBLayout.Trivial || !arrBLayout.BitwiseTakable ||
+		arrBLayout.Size != unsafe.Sizeof(arrBSample) || arrBLayout.Stride != unsafe.Sizeof(arrBSample) ||
+		arrBLayout.Alignment != unsafe.Alignof(arrBSample) {
+		err := fmt.Errorf("Swift array element layout does not match MTLSamplePosition")
+		return nil, err
+	}
+	arrB, err := l.lib.ArrayBuilder("So17MTLSamplePositiona")
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{}
+	res, err := bp.Execute(receiver, 0, args)
+	if err != nil {
+		return nil, err
+	}
+	arr := arrB.Wrap(res.R1)
+	defer arr.Close()
+	out := make([]MTLSamplePosition, 0, arr.Len())
+	for _, p := range arr.All() {
+		out = append(out, *(*MTLSamplePosition)(p))
+	}
+	return out, nil
+}
+
+// MTLLogicalToPhysicalColorAttachmentMap.(_:) get
+var planMTLLogicalToPhysicalColorAttachmentMapGetAt = swiftcall.Plan{
+	Symbol: "$sSo38MTLLogicalToPhysicalColorAttachmentMapC5MetalEyS2icig", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// MTLLogicalToPhysicalColorAttachmentMapGetAt reads Swift MTLLogicalToPhysicalColorAttachmentMap.(_:). The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTLLogicalToPhysicalColorAttachmentMapGetAt(receiver uintptr, arg0 int) (value int, resultErr error) {
+	if receiver == 0 {
+		return 0, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return 0, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return 0, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTLLogicalToPhysicalColorAttachmentMapGetAt)
+	if err != nil {
+		return 0, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(arg0)),
+	}
+	res, err := bp.Execute(receiver, 0, args)
+	if err != nil {
+		return 0, err
+	}
+	return int(res.R1), nil
+}
+
+// MTLLogicalToPhysicalColorAttachmentMap.(_:) set
+var planMTLLogicalToPhysicalColorAttachmentMapSetAt = swiftcall.Plan{
+	Symbol: "$sSo38MTLLogicalToPhysicalColorAttachmentMapC5MetalEyS2icis", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+}
+
+// MTLLogicalToPhysicalColorAttachmentMapSetAt writes Swift MTLLogicalToPhysicalColorAttachmentMap.(_:). The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTLLogicalToPhysicalColorAttachmentMapSetAt(receiver uintptr, arg0 int, arg1 int) (resultErr error) {
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTLLogicalToPhysicalColorAttachmentMapSetAt)
+	if err != nil {
+		return err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(arg0)),
+		swiftcall.Int(uintptr(arg1)),
+	}
+	_, err = bp.Execute(receiver, 0, args)
+	return err
+}
+
+// MTLTensorExtents.extents
+var planMTLTensorExtentsExtents = swiftcall.Plan{Symbol: "$sSo16MTLTensorExtentsC5MetalE7extentsSaySiGvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// MTLTensorExtentsExtents reads Swift property MTLTensorExtents.extents.
+//
+// Retrieves the extents for this object.
+//
+// See https://developer.apple.com/documentation/metal/mtltensorextents/extents for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTLTensorExtentsExtents(receiver uintptr) (value []int, resultErr error) {
+	if receiver == 0 {
+		return nil, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return nil, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTLTensorExtentsExtents)
+	if err != nil {
+		return nil, err
+	}
+	arrB, err := l.lib.ArrayBuilder("Si")
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{}
+	res, err := bp.Execute(receiver, 0, args)
+	if err != nil {
+		return nil, err
+	}
+	arr := arrB.Wrap(res.R1)
+	defer arr.Close()
+	out := make([]int, 0, arr.Len())
+	for _, p := range arr.All() {
+		out = append(out, *(*int)(p))
+	}
+	return out, nil
+}
+
+// MTL4MachineLearningPipelineDescriptor.setInputDimensions(_:bufferIndex:)
+var planMTL4MachineLearningPipelineDescriptorSetInputDimensions = swiftcall.Plan{
+	Symbol: "$sSo37MTL4MachineLearningPipelineDescriptorC5MetalE18setInputDimensions_11bufferIndexySaySo16MTLTensorExtentsCG_SitF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+}
+
+// MTL4MachineLearningPipelineDescriptorSetInputDimensions calls Swift method MTL4MachineLearningPipelineDescriptor.setInputDimensions(_:bufferIndex:).
+//
+// Sets the dimensions of multiple input tensors on a range of buffer bindings.
+//
+// # Swift parameters
+//
+//   - dimensions: An array of tensor extents.
+//   - bufferIndex: The index of the first input to modify. Subsequent array elements affect subsequent indices.
+//
+// See https://developer.apple.com/documentation/metal/mtl4machinelearningpipelinedescriptor/setinputdimensions%28_:bufferindex:%29-8fnq7 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTL4MachineLearningPipelineDescriptorSetInputDimensions(receiver uintptr, arg0 []uintptr, arg1 int) (resultErr error) {
+	if receiver == 0 {
+		return swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTL4MachineLearningPipelineDescriptorSetInputDimensions)
+	if err != nil {
+		return err
+	}
+	array0, err := func() (*swiftarray.Value, error) {
+		rt, err := l.lib.Runtime()
+		if err != nil {
+			return nil, err
+		}
+		typ, err := rt.TypeByMangledName("So16MTLTensorExtentsC")
+		if err != nil {
+			return nil, err
+		}
+		layout := typ.Layout()
+		if (typ.Kind() != swiftruntime.KindClass && typ.Kind() != swiftruntime.KindObjCClassWrapper) ||
+			layout.Trivial || !layout.BitwiseTakable || layout.Size != unsafe.Sizeof(uintptr(0)) ||
+			layout.Stride != layout.Size || layout.Alignment != unsafe.Alignof(uintptr(0)) {
+			return nil, fmt.Errorf("unexpected Swift object array element layout for So16MTLTensorExtentsC")
+		}
+		builder, err := l.lib.ArrayBuilder("So16MTLTensorExtentsC")
+		if err != nil {
+			return nil, err
+		}
+		refs := make([]uintptr, len(arg0))
+		var pin runtime.Pinner
+		defer pin.Unpin()
+		var handle uintptr
+		pin.Pin(&handle)
+		if len(refs) != 0 {
+			pin.Pin(&refs[0])
+		}
+		initialized := 0
+		defer func() {
+			for j := range initialized {
+				_ = typ.Destroy(unsafe.Pointer(&refs[j]))
+			}
+		}()
+		for j := range arg0 {
+			handle = arg0[j]
+			if handle == 0 {
+				return nil, fmt.Errorf("nil Swift array object at index %d", j)
+			}
+			actual, err := rt.ObjectType(handle)
+			if err != nil {
+				return nil, err
+			}
+			matches, err := actual.IsSubtypeOf(typ)
+			if err != nil {
+				return nil, err
+			}
+			if !matches {
+				return nil, fmt.Errorf("incorrect Swift array object type at index %d", j)
+			}
+			if err := typ.Copy(unsafe.Pointer(&refs[j]), unsafe.Pointer(&handle)); err != nil {
+				return nil, err
+			}
+			initialized++
+		}
+		// Transfer the witness-initialized words into Swift array storage.
+		value, err := builder.Build(len(refs), func(elements unsafe.Pointer) {
+			copy(unsafe.Slice((*uintptr)(elements), len(refs)), refs)
+		})
+		if err == nil {
+			initialized = 0
+		}
+		return value, err
+	}()
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if releaseErr := array0.Close(); resultErr == nil {
+			resultErr = releaseErr
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(array0.Word()),
+		swiftcall.Int(uintptr(arg1)),
+	}
+	_, err = bp.Execute(receiver, 0, args)
+	return err
+}
+
+// MTLResourceViewPool.copyResourceViews(sourcePool:sourceRange:destinationIndex:)
+var planMTLResourceViewPoolCopyResourceViews = swiftcall.Plan{
+	Symbol: "$sSo19MTLResourceViewPoolP5MetalE17copyResourceViews06sourceC00H5Range16destinationIndexSo0A2IDVSoAA_p_SnySiGSitF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// MTLResourceViewPoolCopyResourceViews calls Swift method MTLResourceViewPool.copyResourceViews(sourcePool:sourceRange:destinationIndex:).
+//
+// Copies a range of resource views from a source view pool to a destination location in this view pool.
+//
+// # Swift parameters
+//
+//   - sourcePool: Resource view pool from which to copy resource views.
+//   - sourceRange: The range in the source resource view pool to copy.
+//   - destinationIndex: The starting index in this destination view pool into which to copy the source range of resource views.
+//
+// # Return value
+//
+// The MTLResourceID of the resource view corresponding to destinationIndex of the copy in this resource view pool.
+//
+// See https://developer.apple.com/documentation/metal/mtlresourceviewpool/copyresourceviews%28sourcepool:sourcerange:destinationindex:%29 for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTLResourceViewPoolCopyResourceViews(receiver uintptr, arg0 uintptr, arg1 [2]int, arg2 int) (value MTLResourceID, resultErr error) {
+	if receiver == 0 {
+		return MTLResourceID{}, swiftgo.ErrClosed
+	}
+	if arg0 == 0 {
+		return MTLResourceID{}, swiftgo.ErrClosed
+	}
+	if arg1[0] > arg1[1] {
+		return MTLResourceID{}, fmt.Errorf("invalid Swift range bounds")
+	}
+	if err := l.ready(); err != nil {
+		return MTLResourceID{}, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return MTLResourceID{}, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTLResourceViewPoolCopyResourceViews)
+	if err != nil {
+		return MTLResourceID{}, err
+	}
+	rt, err := l.lib.Runtime()
+	if err != nil {
+		return MTLResourceID{}, err
+	}
+	meta, err := rt.ObjectType(receiver)
+	if err != nil {
+		return MTLResourceID{}, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(arg0),
+		{Kind: swiftcall.KindInt, Lo: uintptr(arg1[0]), Hi: uintptr(arg1[1])},
+		swiftcall.Int(uintptr(arg2)),
+	}
+	res, err := bp.Execute(receiver, 0, args, meta.Pointer())
+	if err != nil {
+		return MTLResourceID{}, err
+	}
+	return MTLResourceID{Lane0: uint64(res.R1)}, nil
+}
+
+// MTLTextureViewDescriptor.levelRange
+var planMTLTextureViewDescriptorLevelRange = swiftcall.Plan{Symbol: "$sSo24MTLTextureViewDescriptorC5MetalE10levelRangeSnySiGvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2}}
+
+// MTLTextureViewDescriptorLevelRange reads Swift property MTLTextureViewDescriptor.levelRange.
+//
+// A desired range of mip levels of a texture view.
+//
+// See https://developer.apple.com/documentation/metal/mtltextureviewdescriptor/levelrange-55q8m for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTLTextureViewDescriptorLevelRange(receiver uintptr) (value [2]int, resultErr error) {
+	if receiver == 0 {
+		return [2]int{}, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return [2]int{}, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return [2]int{}, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTLTextureViewDescriptorLevelRange)
+	if err != nil {
+		return [2]int{}, err
+	}
+	args := []swiftcall.Arg{}
+	res, err := bp.Execute(receiver, 0, args)
+	if err != nil {
+		return [2]int{}, err
+	}
+	return [2]int{int(res.R1), int(res.R2)}, nil
+}
+
+// MTLTextureViewDescriptor.sliceRange
+var planMTLTextureViewDescriptorSliceRange = swiftcall.Plan{Symbol: "$sSo24MTLTextureViewDescriptorC5MetalE10sliceRangeSnySiGvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2}}
+
+// MTLTextureViewDescriptorSliceRange reads Swift property MTLTextureViewDescriptor.sliceRange.
+//
+// A desired range of slices of a texture view.
+//
+// See https://developer.apple.com/documentation/metal/mtltextureviewdescriptor/slicerange-6nq6v for the Swift documentation. The caller must keep the receiver and object arguments alive during the call.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (l *Library) MTLTextureViewDescriptorSliceRange(receiver uintptr) (value [2]int, resultErr error) {
+	if receiver == 0 {
+		return [2]int{}, swiftgo.ErrClosed
+	}
+	if err := l.ready(); err != nil {
+		return [2]int{}, err
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return [2]int{}, swiftgo.ErrUnavailable
+	}
+	bp, err := l.bind(planMTLTextureViewDescriptorSliceRange)
+	if err != nil {
+		return [2]int{}, err
+	}
+	args := []swiftcall.Arg{}
+	res, err := bp.Execute(receiver, 0, args)
+	if err != nil {
+		return [2]int{}, err
+	}
+	return [2]int{int(res.R1), int(res.R2)}, nil
 }
 
 // MTL4CounterHeap.resolveCounterRange(_:)

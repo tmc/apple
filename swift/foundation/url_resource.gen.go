@@ -12,6 +12,7 @@ import (
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
 	"github.com/tmc/swiftgo/swiftruntime"
+	"github.com/tmc/swiftgo/swiftstring"
 )
 
 // URLResourceType exposes static Swift Foundation.URLResource members on a specific [Library].
@@ -186,6 +187,121 @@ func (v *URLResource) Locale() *Locale {
 		return &Locale{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// URLResource.init(name:subdirectory:locale:bundle:)
+var planURLResourceTypeNewNameSubdirectoryLocaleBundle = swiftcall.Plan{
+	Symbol: "$s10Foundation11URLResourceV4name12subdirectory6locale6bundleACSS_SSSgAA6LocaleVSo8NSBundleCtcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 5, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewNameSubdirectoryLocaleBundle calls Swift URLResource.init(name:subdirectory:locale:bundle:).
+//
+// Creates a URL resource from the given bundle, name, and subdirectory, optionally specifying a locale.
+//
+// # Swift parameters
+//
+//   - name: The name of the resource in the bundle. This should include both the resource name and its extension, to avoid confusion.
+//   - subdirectory: The subdirectory, if any, of the resource.
+//   - locale: The locale of the resource, as provided by the process that creates the resource. This defaults to current.
+//   - bundle: The bundle containing the resource. This defaults to main.
+//
+// Introduced in macOS 13.0.
+//
+// See https://developer.apple.com/documentation/foundation/urlresource/init%28name:subdirectory:locale:bundle:%29 for the Swift documentation.
+func (t URLResourceType) NewNameSubdirectoryLocaleBundle(name string, subdirectory *string, locale *Locale, bundle *Bundle) *URLResource {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNewNameSubdirectoryLocaleBundle(name, subdirectory, locale, bundle)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t URLResourceType) swiftgenCallNewNameSubdirectoryLocaleBundle(name string, subdirectory *string, locale *Locale, bundle *Bundle) (*URLResource, error) {
+	bp, err := t.lib.bind(planURLResourceTypeNewNameSubdirectoryLocaleBundle)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	sarg0, err := swiftstring.FromUTF8(name)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = sarg0.Release()
+		}
+	}()
+	var sarg1 swiftstring.String
+	if subdirectory != nil {
+		sarg1, err = swiftstring.FromUTF8(*subdirectory)
+	}
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = sarg1.Release()
+		}
+	}()
+	vcopy2, vptr2, err := t.lib.valClone(locale.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy2.Close()
+		} else {
+			vcopy2.Discard()
+		}
+	}()
+	vcopy3, vptr3, err := t.lib.valClone(bundle.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy3.Close()
+		} else {
+			vcopy3.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
+		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
+		swiftcall.Int(uintptr(vptr2)),
+		readDirectArg(vptr3, vcopy3.Type().Layout().Size, planURLResourceTypeNewNameSubdirectoryLocaleBundle.Args[3]),
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$s10Foundation11URLResourceVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &URLResource{lib: t.lib, val: retVal}, nil
+}
+
+// NewURLResourceNameSubdirectoryLocaleBundle calls Swift URLResource.init(name:subdirectory:locale:bundle:).
+//
+// Creates a URL resource from the given bundle, name, and subdirectory, optionally specifying a locale.
+//
+// # Swift parameters
+//
+//   - name: The name of the resource in the bundle. This should include both the resource name and its extension, to avoid confusion.
+//   - subdirectory: The subdirectory, if any, of the resource.
+//   - locale: The locale of the resource, as provided by the process that creates the resource. This defaults to current.
+//   - bundle: The bundle containing the resource. This defaults to main.
+//
+// Introduced in macOS 13.0.
+//
+// See https://developer.apple.com/documentation/foundation/urlresource/init%28name:subdirectory:locale:bundle:%29 for the Swift documentation.
+func NewURLResourceNameSubdirectoryLocaleBundle(name string, subdirectory *string, locale *Locale, bundle *Bundle) *URLResource {
+	return Default().URLResource().NewNameSubdirectoryLocaleBundle(name, subdirectory, locale, bundle)
 }
 
 // Equal calls the corresponding Swift operator.

@@ -6,13 +6,76 @@ package foundation
 
 import (
 	"fmt"
+	"sync"
 	"unsafe"
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
+	"github.com/tmc/swiftgo/swiftobjc"
 	"github.com/tmc/swiftgo/swiftruntime"
 	"github.com/tmc/swiftgo/swiftstring"
 )
+
+// ImportedObjectValue owns the Objective-C storage of an imported Swift newtype.
+// Close releases its ownership. Use WithPointer to borrow the object.
+type ImportedObjectValue struct {
+	state     *importedObjectValueState
+	swiftType string
+}
+
+type importedObjectValueState struct {
+	mu  sync.Mutex
+	ptr uintptr
+}
+
+func newImportedObjectValue(ptr uintptr, swiftType string) *ImportedObjectValue {
+	return &ImportedObjectValue{state: &importedObjectValueState{ptr: ptr}, swiftType: swiftType}
+}
+
+// SwiftTypeName returns the Swift declaration's result type spelling.
+func (v *ImportedObjectValue) SwiftTypeName() string {
+	if v == nil {
+		return ""
+	}
+	return v.swiftType
+}
+
+// WithPointer borrows a retained Objective-C object for f.
+// The pointer must not be used after f returns.
+func (v *ImportedObjectValue) WithPointer(f func(uintptr) error) (err error) {
+	if v == nil || v.state == nil || f == nil {
+		return fmt.Errorf("imported object value: missing value or callback")
+	}
+	s := v.state
+	s.mu.Lock()
+	ptr, err := swiftobjc.Retain(s.ptr)
+	s.mu.Unlock()
+	if err != nil {
+		return err
+	}
+	if ptr == 0 {
+		return fmt.Errorf("imported object value is closed")
+	}
+	defer func() {
+		if releaseErr := swiftobjc.Release(ptr); err == nil {
+			err = releaseErr
+		}
+	}()
+	return f(ptr)
+}
+
+// Close releases the owned reference. Repeated calls are safe.
+func (v *ImportedObjectValue) Close() error {
+	if v == nil || v.state == nil {
+		return nil
+	}
+	s := v.state
+	s.mu.Lock()
+	ptr := s.ptr
+	s.ptr = 0
+	s.mu.Unlock()
+	return swiftobjc.Release(ptr)
+}
 
 func readDirectArg(p unsafe.Pointer, size uintptr, spec swiftcall.ArgSpec) swiftcall.Arg {
 	count := spec.Count

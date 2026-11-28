@@ -826,15 +826,11 @@ var planTimeZoneLocalizedName = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/timezone/localizedname%28for:locale:%29 for the Swift documentation.
-func (v *TimeZone) LocalizedName(style *NSTimeZoneNameStyle, locale *Locale) (string, bool) {
+func (v *TimeZone) LocalizedName(style int, locale *Locale) (string, bool) {
 	if v == nil || v.val == nil {
 		return "", false
 	}
 	bp, err := v.lib.bind(planTimeZoneLocalizedName)
-	if err != nil {
-		return "", false
-	}
-	varg0, err := v.lib.valArgDirect(style.SwiftValue(), planTimeZoneLocalizedName.Args[0])
 	if err != nil {
 		return "", false
 	}
@@ -856,11 +852,10 @@ func (v *TimeZone) LocalizedName(style *NSTimeZoneNameStyle, locale *Locale) (st
 	defer optarg1.Destroy()
 	defer runtime.KeepAlive(optarg1)
 	args := []swiftcall.Arg{
-		varg0,
+		swiftcall.Int(uintptr(style)),
 		swiftcall.Int(uintptr(optarg1.Pointer())),
 	}
 	res, err := bp.ExecuteOn(v.val, 0, args)
-	runtime.KeepAlive(style.val)
 	if err != nil {
 		return "", false
 	}
@@ -1032,6 +1027,68 @@ func (v *TimeZone) DebugDescription() string {
 	strOut, strErr := swiftgo.DecodeStringResult(res.R1, res.R2, true)
 	_ = strErr
 	return strOut
+}
+
+// TimeZone._conditionallyBridgeFromObjectiveC(_:result:)
+var planTimeZoneTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation8TimeZoneV34_conditionallyBridgeFromObjectiveC_6resultSbSo06NSTimeC0C_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method TimeZone._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t TimeZoneType) ConditionallyBridgeFromObjectiveC(source *NSTimeZone, seed *TimeZone) (*TimeZone, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planTimeZoneTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation8TimeZoneVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &TimeZone{lib: t.lib, val: value}, nil
+}
+
+// TimeZoneConditionallyBridgeFromObjectiveC calls Swift method TimeZone._conditionallyBridgeFromObjectiveC(_:result:).
+func TimeZoneConditionallyBridgeFromObjectiveC(input *NSTimeZone, result *TimeZone) (*TimeZone, error) {
+	return Default().TimeZone().ConditionallyBridgeFromObjectiveC(input, result)
 }
 
 // TimeZone._unconditionallyBridgeFromObjectiveC(_:)

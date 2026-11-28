@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -97,6 +98,35 @@ func (v *CalendarCalendarDayChangedMessage) SwiftType() (swiftruntime.Type, erro
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// Calendar.CalendarDayChangedMessage.name
+var planCalendarCalendarDayChangedMessageTypeName = swiftcall.Plan{Symbol: "$s10Foundation8CalendarV0B17DayChangedMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property Calendar.CalendarDayChangedMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t CalendarCalendarDayChangedMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planCalendarCalendarDayChangedMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// CalendarCalendarDayChangedMessageName reads Swift property Calendar.CalendarDayChangedMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func CalendarCalendarDayChangedMessageName() (*ImportedObjectValue, error) {
+	return Default().CalendarCalendarDayChangedMessage().Name()
 }
 
 // Calendar.CalendarDayChangedMessage.init()

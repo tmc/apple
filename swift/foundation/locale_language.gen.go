@@ -749,14 +749,15 @@ var planLocaleLanguageLineLayoutDirection = swiftcall.Plan{Symbol: "$s10Foundati
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/foundation/locale/language-swift.struct/linelayoutdirection for the Swift documentation.
-func (v *LocaleLanguage) LineLayoutDirection() *NSLocaleLanguageDirection {
+func (v *LocaleLanguage) LineLayoutDirection() uint64 {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planLocaleLanguageLineLayoutDirection, "$sSo25NSLocaleLanguageDirectionVMa", 8); err == nil {
-		return &NSLocaleLanguageDirection{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planLocaleLanguageLineLayoutDirection, v.val, false)
+	if err != nil {
+		return 0
 	}
-	return nil
+	return uint64(res.R1)
 }
 
 // Locale.Language.characterDirection
@@ -771,14 +772,15 @@ var planLocaleLanguageCharacterDirection = swiftcall.Plan{Symbol: "$s10Foundatio
 // Introduced in macOS 13.0.
 //
 // See https://developer.apple.com/documentation/foundation/locale/language-swift.struct/characterdirection for the Swift documentation.
-func (v *LocaleLanguage) CharacterDirection() *NSLocaleLanguageDirection {
+func (v *LocaleLanguage) CharacterDirection() uint64 {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planLocaleLanguageCharacterDirection, "$sSo25NSLocaleLanguageDirectionVMa", 8); err == nil {
-		return &NSLocaleLanguageDirection{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planLocaleLanguageCharacterDirection, v.val, false)
+	if err != nil {
+		return 0
 	}
-	return nil
+	return uint64(res.R1)
 }
 
 // Locale.Language.parent

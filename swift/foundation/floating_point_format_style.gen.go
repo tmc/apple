@@ -424,3 +424,39 @@ func (v *FloatingPointFormatStyle[Value]) LocaleLocale(locale *Locale) (*Floatin
 	}
 	return &FloatingPointFormatStyle[Value]{lib: v.lib, val: retVal, typeArgs: [1]swiftruntime.Type{v.typeArgs[0]}}, nil
 }
+
+// FloatingPointFormatStyle.parseStrategy
+var planFloatingPointFormatStyleParseStrategy = swiftcall.Plan{
+	Symbol: "$s10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACyxGGvg", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// ParseStrategy reads Swift property FloatingPointFormatStyle.parseStrategy.
+func (v *FloatingPointFormatStyle[Value]) ParseStrategy() (*FloatingPointParseStrategy[*FloatingPointFormatStyle[Value]], error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planFloatingPointFormatStyleParseStrategy)
+	if err != nil {
+		return nil, err
+	}
+	if !v.typeArgs[0].Valid() {
+		return nil, swiftgo.ErrClosed
+	}
+	hidden := make([]uintptr, 0, 1)
+	hidden = append(hidden, v.val.Type().Pointer())
+	fixedResultType0, err := v.lib.FloatingPointFormatStyle().SwiftType(v.typeArgs[0])
+	if err != nil {
+		return nil, err
+	}
+	retType, err := v.lib.FloatingPointParseStrategy().SwiftType(fixedResultType0)
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, nil, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &FloatingPointParseStrategy[*FloatingPointFormatStyle[Value]]{lib: v.lib, val: retVal, typeArgs: [1]swiftruntime.Type{fixedResultType0}}, nil
+}

@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -93,6 +94,35 @@ func (v *FileHandleReadToEndOfFileCompletionMessage) SwiftType() (swiftruntime.T
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// FileHandle.ReadToEndOfFileCompletionMessage.name
+var planFileHandleReadToEndOfFileCompletionMessageTypeName = swiftcall.Plan{Symbol: "$sSo12NSFileHandleC10FoundationE32ReadToEndOfFileCompletionMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property FileHandle.ReadToEndOfFileCompletionMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t FileHandleReadToEndOfFileCompletionMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planFileHandleReadToEndOfFileCompletionMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// FileHandleReadToEndOfFileCompletionMessageName reads Swift property FileHandle.ReadToEndOfFileCompletionMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func FileHandleReadToEndOfFileCompletionMessageName() (*ImportedObjectValue, error) {
+	return Default().FileHandleReadToEndOfFileCompletionMessage().Name()
 }
 
 // FileHandle.ReadToEndOfFileCompletionMessage.makeMessage(_:)

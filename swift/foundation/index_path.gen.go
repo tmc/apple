@@ -601,17 +601,92 @@ func (v *IndexPath) GetAt(index int) int {
 }
 
 // IndexPath.(_:) set
-var planIndexPathSetAt = swiftcall.Plan{
+var planIndexPathSetAtNewValue = swiftcall.Plan{
 	Symbol: "$s10Foundation9IndexPathVyS2icis", Self: swiftcall.SelfPointer,
 	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
 }
 
-// SetAt writes Swift IndexPath.(_:).
-func (v *IndexPath) SetAt(newValue int, index int) {
+// SetAtNewValue writes Swift IndexPath.(_:).
+func (v *IndexPath) SetAtNewValue(newValue int, index int) {
 	if v == nil || v.val == nil {
 		return
 	}
-	_, _ = v.lib.lib.CallScalar(planIndexPathSetAt, v.val, false, swiftgo.RawArg(swiftcall.Int(uintptr(newValue))), swiftgo.RawArg(swiftcall.Int(uintptr(index))))
+	_, _ = v.lib.lib.CallScalar(planIndexPathSetAtNewValue, v.val, false, swiftgo.RawArg(swiftcall.Int(uintptr(newValue))), swiftgo.RawArg(swiftcall.Int(uintptr(index))))
+}
+
+// IndexPath.(_:) get
+var planIndexPathGetAtIntRange = swiftcall.Plan{
+	Symbol: "$s10Foundation9IndexPathVyACSnySiGcig", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// GetAtIntRange reads Swift IndexPath.(_:).
+func (v *IndexPath) GetAtIntRange(rangeArg [2]int) (*IndexPath, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexPathGetAtIntRange)
+	if err != nil {
+		return nil, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return nil, fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	retType, err := v.lib.lib.TypeByAccessor("$s10Foundation9IndexPathVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args)
+	if err != nil {
+		return nil, err
+	}
+	return &IndexPath{lib: v.lib, val: retVal}, nil
+}
+
+// IndexPath.(_:) set
+var planIndexPathSetAtNewValueIndexPathIntRange = swiftcall.Plan{
+	Symbol: "$s10Foundation9IndexPathVyACSnySiGcis", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2}},
+}
+
+// SetAtNewValueIndexPathIntRange writes Swift IndexPath.(_:).
+func (v *IndexPath) SetAtNewValueIndexPathIntRange(newValue *IndexPath, rangeArg [2]int) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexPathSetAtNewValueIndexPathIntRange)
+	if err != nil {
+		return err
+	}
+	called := false
+	vcopy0, vptr0, err := v.lib.valClone(newValue.SwiftValue())
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	if rangeArg[0] > rangeArg[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	called = true
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 // IndexPath.count
@@ -711,14 +786,15 @@ var planIndexPathCompare = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/indexpath/compare%28_:%29 for the Swift documentation.
-func (v *IndexPath) Compare(other *IndexPath) *ComparisonResult {
+func (v *IndexPath) Compare(other *IndexPath) int {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planIndexPathCompare, "$sSo18NSComparisonResultVMa", 8, swiftgo.ValPtr(other.SwiftValue())); err == nil {
-		return &ComparisonResult{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planIndexPathCompare, v.val, false, swiftgo.ValPtr(other.SwiftValue()))
+	if err != nil {
+		return 0
 	}
-	return nil
+	return int(res.R1)
 }
 
 // IndexPath.hash(into:)
@@ -1016,6 +1092,68 @@ func (v *IndexPath) CustomMirror() *Mirror {
 		return &Mirror{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// IndexPath._conditionallyBridgeFromObjectiveC(_:result:)
+var planIndexPathTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation9IndexPathV34_conditionallyBridgeFromObjectiveC_6resultSbSo07NSIndexC0C_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method IndexPath._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t IndexPathType) ConditionallyBridgeFromObjectiveC(source *NSIndexPath, seed *IndexPath) (*IndexPath, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planIndexPathTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation9IndexPathVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &IndexPath{lib: t.lib, val: value}, nil
+}
+
+// IndexPathConditionallyBridgeFromObjectiveC calls Swift method IndexPath._conditionallyBridgeFromObjectiveC(_:result:).
+func IndexPathConditionallyBridgeFromObjectiveC(x *NSIndexPath, result *IndexPath) (*IndexPath, error) {
+	return Default().IndexPath().ConditionallyBridgeFromObjectiveC(x, result)
 }
 
 // IndexPath._unconditionallyBridgeFromObjectiveC(_:)

@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -99,6 +100,35 @@ func (v *TimeZoneSystemTimeZoneDidChangeMessage) SwiftType() (swiftruntime.Type,
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// TimeZone.SystemTimeZoneDidChangeMessage.name
+var planTimeZoneSystemTimeZoneDidChangeMessageTypeName = swiftcall.Plan{Symbol: "$s10Foundation8TimeZoneV06SystembC16DidChangeMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property TimeZone.SystemTimeZoneDidChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t TimeZoneSystemTimeZoneDidChangeMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planTimeZoneSystemTimeZoneDidChangeMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// TimeZoneSystemTimeZoneDidChangeMessageName reads Swift property TimeZone.SystemTimeZoneDidChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func TimeZoneSystemTimeZoneDidChangeMessageName() (*ImportedObjectValue, error) {
+	return Default().TimeZoneSystemTimeZoneDidChangeMessage().Name()
 }
 
 // TimeZone.SystemTimeZoneDidChangeMessage.previousTimeZone

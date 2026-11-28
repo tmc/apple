@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -97,6 +98,35 @@ func (v *UndoManagerDidOpenUndoGroupMessage) SwiftType() (swiftruntime.Type, err
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// UndoManager.DidOpenUndoGroupMessage.name
+var planUndoManagerDidOpenUndoGroupMessageTypeName = swiftcall.Plan{Symbol: "$sSo13NSUndoManagerC10FoundationE23DidOpenUndoGroupMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property UndoManager.DidOpenUndoGroupMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t UndoManagerDidOpenUndoGroupMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planUndoManagerDidOpenUndoGroupMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// UndoManagerDidOpenUndoGroupMessageName reads Swift property UndoManager.DidOpenUndoGroupMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func UndoManagerDidOpenUndoGroupMessageName() (*ImportedObjectValue, error) {
+	return Default().UndoManagerDidOpenUndoGroupMessage().Name()
 }
 
 // UndoManager.DidOpenUndoGroupMessage.init()

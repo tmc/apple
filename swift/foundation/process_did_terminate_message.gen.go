@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -89,6 +90,35 @@ func (v *ProcessDidTerminateMessage) SwiftType() (swiftruntime.Type, error) {
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// Process.DidTerminateMessage.name
+var planProcessDidTerminateMessageTypeName = swiftcall.Plan{Symbol: "$sSo6NSTaskC10FoundationE19DidTerminateMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property Process.DidTerminateMessage.name.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t ProcessDidTerminateMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planProcessDidTerminateMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// ProcessDidTerminateMessageName reads Swift property Process.DidTerminateMessage.name.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func ProcessDidTerminateMessageName() (*ImportedObjectValue, error) {
+	return Default().ProcessDidTerminateMessage().Name()
 }
 
 // Process.DidTerminateMessage.init()

@@ -6,6 +6,7 @@ package foundation
 
 import (
 	"github.com/tmc/swiftgo"
+	"github.com/tmc/swiftgo/swiftcall"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
 
@@ -74,4 +75,25 @@ func (v *SwiftStringLocalizationOptions) SwiftType() (swiftruntime.Type, error) 
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// Swift.String.LocalizationOptions.init()
+var planSwiftStringLocalizationOptionsTypeNew = swiftcall.Plan{Symbol: "$sSS10FoundationE19LocalizationOptionsVACycfC", IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// New calls Swift Swift.String.LocalizationOptions.init().
+func (t SwiftStringLocalizationOptionsType) New() *SwiftStringLocalizationOptions {
+	if err := t.lib.ready(); err != nil {
+		return nil
+	}
+	res, err := t.lib.lib.CallIndirectValue(planSwiftStringLocalizationOptionsTypeNew, "$sSS10FoundationE19LocalizationOptionsVMa")
+	if err != nil {
+		t.lib.recordError(err)
+		return nil
+	}
+	return &SwiftStringLocalizationOptions{lib: t.lib, val: res}
+}
+
+// NewSwiftStringLocalizationOptions calls Swift Swift.String.LocalizationOptions.init().
+func NewSwiftStringLocalizationOptions() *SwiftStringLocalizationOptions {
+	return Default().SwiftStringLocalizationOptions().New()
 }

@@ -6,6 +6,7 @@ package foundation
 
 import (
 	"runtime"
+	"unsafe"
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
@@ -13,22 +14,22 @@ import (
 	"github.com/tmc/swiftgo/swiftstring"
 )
 
-// SwiftStringLocalizationValueStringInterpolationType exposes static Swift Swift.String.StringInterpolation members on a specific [Library].
+// SwiftStringLocalizationValueStringInterpolationType exposes static Swift Swift.String.LocalizationValue.StringInterpolation members on a specific [Library].
 type SwiftStringLocalizationValueStringInterpolationType struct {
 	lib *Library
 }
 
-// SwiftStringLocalizationValueStringInterpolation returns the static namespace for Swift Swift.String.StringInterpolation.
+// SwiftStringLocalizationValueStringInterpolation returns the static namespace for Swift Swift.String.LocalizationValue.StringInterpolation.
 func (l *Library) SwiftStringLocalizationValueStringInterpolation() SwiftStringLocalizationValueStringInterpolationType {
 	return SwiftStringLocalizationValueStringInterpolationType{lib: l}
 }
 
-// SwiftType resolves the Swift runtime type metadata for Swift.String.StringInterpolation.
+// SwiftType resolves the Swift runtime type metadata for Swift.String.LocalizationValue.StringInterpolation.
 func (t SwiftStringLocalizationValueStringInterpolationType) SwiftType() (swiftruntime.Type, error) {
 	if err := t.lib.ready(); err != nil {
 		return swiftruntime.Type{}, err
 	}
-	return t.lib.lib.TypeByAccessor("$ss26DefaultStringInterpolationVMa")
+	return t.lib.lib.TypeByAccessor("$sSS10FoundationE17LocalizationValueV19StringInterpolationVMa")
 }
 
 // AdoptSwiftValue transfers ownership of an initialized SwiftStringLocalizationValueStringInterpolation value.
@@ -41,13 +42,13 @@ func (t SwiftStringLocalizationValueStringInterpolationType) AdoptSwiftValue(own
 	return &SwiftStringLocalizationValueStringInterpolation{lib: t.lib, val: owned}, nil
 }
 
-// SwiftStringLocalizationValueStringInterpolation holds a live Swift Swift.String.StringInterpolation value. Call Close when done to run its destroy witness.
+// SwiftStringLocalizationValueStringInterpolation holds a live Swift Swift.String.LocalizationValue.StringInterpolation value. Call Close when done to run its destroy witness.
 type SwiftStringLocalizationValueStringInterpolation struct {
 	lib *Library
 	val *swiftgo.Value
 }
 
-// Close destroys the underlying Swift Swift.String.StringInterpolation value and releases its pinned storage.
+// Close destroys the underlying Swift Swift.String.LocalizationValue.StringInterpolation value and releases its pinned storage.
 // Close is idempotent and safe to call on a nil or zero SwiftStringLocalizationValueStringInterpolation.
 func (v *SwiftStringLocalizationValueStringInterpolation) Close() error {
 	if v == nil || v.val == nil {
@@ -56,7 +57,7 @@ func (v *SwiftStringLocalizationValueStringInterpolation) Close() error {
 	return v.val.Close()
 }
 
-// String formats the underlying Swift Swift.String.StringInterpolation value via CustomStringConvertible.
+// String formats the underlying Swift Swift.String.LocalizationValue.StringInterpolation value via CustomStringConvertible.
 func (v *SwiftStringLocalizationValueStringInterpolation) String() string {
 	if v == nil || v.val == nil {
 		return ""
@@ -72,7 +73,7 @@ func (v *SwiftStringLocalizationValueStringInterpolation) SwiftValue() *swiftgo.
 	return v.val
 }
 
-// SwiftType returns the Swift runtime type metadata for Swift.String.StringInterpolation.
+// SwiftType returns the Swift runtime type metadata for Swift.String.LocalizationValue.StringInterpolation.
 func (v *SwiftStringLocalizationValueStringInterpolation) SwiftType() (swiftruntime.Type, error) {
 	if v == nil || v.val == nil {
 		return swiftruntime.Type{}, swiftgo.ErrClosed
@@ -80,9 +81,34 @@ func (v *SwiftStringLocalizationValueStringInterpolation) SwiftType() (swiftrunt
 	return v.val.Type(), nil
 }
 
+// Swift.String.LocalizationValue.StringInterpolation.init(literalCapacity:interpolationCount:)
+var planSwiftStringLocalizationValueStringInterpolationTypeNewLiteralCapacityInterpolationCount = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueV19StringInterpolationV15literalCapacity18interpolationCountAESi_SitcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewLiteralCapacityInterpolationCount calls Swift Swift.String.LocalizationValue.StringInterpolation.init(literalCapacity:interpolationCount:).
+func (t SwiftStringLocalizationValueStringInterpolationType) NewLiteralCapacityInterpolationCount(literalCapacity int, interpolationCount int) *SwiftStringLocalizationValueStringInterpolation {
+	if err := t.lib.ready(); err != nil {
+		return nil
+	}
+	res, err := t.lib.lib.CallIndirectValue(planSwiftStringLocalizationValueStringInterpolationTypeNewLiteralCapacityInterpolationCount, "$sSS10FoundationE17LocalizationValueV19StringInterpolationVMa", swiftgo.RawArg(swiftcall.Int(uintptr(literalCapacity))), swiftgo.RawArg(swiftcall.Int(uintptr(interpolationCount))))
+	if err != nil {
+		t.lib.recordError(err)
+		return nil
+	}
+	return &SwiftStringLocalizationValueStringInterpolation{lib: t.lib, val: res}
+}
+
+// NewSwiftStringLocalizationValueStringInterpolationLiteralCapacityInterpolationCount calls Swift Swift.String.LocalizationValue.StringInterpolation.init(literalCapacity:interpolationCount:).
+func NewSwiftStringLocalizationValueStringInterpolationLiteralCapacityInterpolationCount(literalCapacity int, interpolationCount int) *SwiftStringLocalizationValueStringInterpolation {
+	return Default().SwiftStringLocalizationValueStringInterpolation().NewLiteralCapacityInterpolationCount(literalCapacity, interpolationCount)
+}
+
 // Swift.String.LocalizationValue.StringInterpolation.appendLiteral(_:)
 var planSwiftStringLocalizationValueStringInterpolationAppendLiteral = swiftcall.Plan{
-	Symbol: "$ss26DefaultStringInterpolationV13appendLiteralyySSF", Self: swiftcall.SelfPointer,
+	Symbol: "$sSS10FoundationE17LocalizationValueV19StringInterpolationV13appendLiteralyySSF", Self: swiftcall.SelfPointer,
 	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
 }
 
@@ -110,22 +136,76 @@ func (v *SwiftStringLocalizationValueStringInterpolation) AppendLiteral(literal 
 }
 
 // Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:)
-var planSwiftStringLocalizationValueStringInterpolationAppendInterpolation = swiftcall.Plan{
-	Symbol: "$ss26DefaultStringInterpolationV06appendC0yyxlF", Self: swiftcall.SelfPointer,
-	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+var planSwiftStringLocalizationValueStringInterpolationAppendInterpolationStep1 = swiftcall.Plan{
+	Symbol: "$sSS10describingSSx_tclufC",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
 	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:)
+var planSwiftStringLocalizationValueStringInterpolationAppendInterpolationStep2 = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0yySSF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
 }
 
 // AppendInterpolation calls Swift method Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:).
-func (v *SwiftStringLocalizationValueStringInterpolation) AppendInterpolation[T SwiftValue](object T) error {
+func (v *SwiftStringLocalizationValueStringInterpolation) AppendInterpolation(object SwiftValue) error {
 	if v == nil || v.val == nil {
 		return swiftgo.ErrClosed
 	}
-	bp, err := v.lib.bind(planSwiftStringLocalizationValueStringInterpolationAppendInterpolation)
+	bp1, err := v.lib.bind(planSwiftStringLocalizationValueStringInterpolationAppendInterpolationStep1)
 	if err != nil {
 		return err
 	}
-	gval0 := object.SwiftValue()
+	bp2, err := v.lib.bind(planSwiftStringLocalizationValueStringInterpolationAppendInterpolationStep2)
+	if err != nil {
+		return err
+	}
+	if object == nil {
+		return swiftgo.ErrClosed
+	}
+	value, ptr, err := v.lib.valClone(object.SwiftValue())
+	if err != nil {
+		return err
+	}
+	res, err := bp1.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(uintptr(ptr))}, value.Type().Pointer())
+	if err != nil {
+		_ = value.Close()
+		return err
+	}
+	value.Discard()
+	defer (swiftstring.String{CountAndFlags: uint64(res.R1), Object: res.R2}).Release()
+	if _, err := v.val.PointerFor(v.lib.lib); err != nil {
+		return err
+	}
+	err = v.val.Mutate(func(self unsafe.Pointer) error {
+		_, err := bp2.Execute(uintptr(self), 0, []swiftcall.Arg{{Kind: swiftcall.KindInt, Lo: res.R1, Hi: res.R2}})
+		return err
+	})
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:specifier:)
+var planSwiftStringLocalizationValueStringInterpolationAppendInterpolationSpecifier = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0_9specifieryx_SStAA18_FormatSpecifiableRzlF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 4, Stack: -1}},
+}
+
+// AppendInterpolationSpecifier calls Swift method Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:specifier:).
+func (v *SwiftStringLocalizationValueStringInterpolation) AppendInterpolationSpecifier[T FormatSpecifiable](value T, specifier string) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planSwiftStringLocalizationValueStringInterpolationAppendInterpolationSpecifier)
+	if err != nil {
+		return err
+	}
+	gval0 := value.SwiftValue()
 	if gval0 == nil {
 		return swiftgo.ErrClosed
 	}
@@ -133,19 +213,137 @@ func (v *SwiftStringLocalizationValueStringInterpolation) AppendInterpolation[T 
 	if err != nil {
 		return err
 	}
-	args := []swiftcall.Arg{
-		swiftcall.Int(uintptr(vptr0)),
-	}
-	genMeta0, err := validSwiftType(object)
+	sarg1, err := swiftstring.FromUTF8(specifier)
 	if err != nil {
 		return err
 	}
-	hidden := make([]uintptr, 0, 1)
-	hidden = append(hidden, genMeta0.Pointer())
+	defer sarg1.Release()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
+	}
+	genMeta0, genWT0, err := v.lib.typeAndWitness(value, "$s10Foundation18_FormatSpecifiableMp")
+	if err != nil {
+		return err
+	}
+	hidden := []uintptr{genMeta0.Pointer(), genWT0}
 	_, err = bp.ExecuteOn(v.val, 0, args, hidden...)
 	runtime.KeepAlive(gval0)
 	if err != nil {
 		return err
 	}
 	return nil
+}
+
+// Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(placeholder:specifier:)
+var planSwiftStringLocalizationValueStringInterpolationAppendInterpolationPlaceholder = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE011placeholder9specifieryAC11PlaceholderO_SStF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// AppendInterpolationPlaceholder calls Swift method Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(placeholder:specifier:).
+func (v *SwiftStringLocalizationValueStringInterpolation) AppendInterpolationPlaceholder(placeholder *SwiftStringLocalizationValuePlaceholder, specifier string) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp, err := v.lib.bind(planSwiftStringLocalizationValueStringInterpolationAppendInterpolationPlaceholder)
+	if err != nil {
+		return
+	}
+	varg0, err := v.lib.valArgPtr(placeholder.SwiftValue())
+	if err != nil {
+		return
+	}
+	sarg1, err := swiftstring.FromUTF8(specifier)
+	if err != nil {
+		return
+	}
+	defer sarg1.Release()
+	args := []swiftcall.Arg{
+		varg0,
+		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
+	}
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	runtime.KeepAlive(placeholder.val)
+	if err != nil {
+		return
+	}
+}
+
+// Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:options:)
+var planSwiftStringLocalizationValueStringInterpolationAppendInterpolationOptionsStep1 = swiftcall.Plan{
+	Symbol: "$s10Foundation16AttributedStringVyAcA0B9SubstringVcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:options:)
+var planSwiftStringLocalizationValueStringInterpolationAppendInterpolationOptionsStep2 = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0_7optionsyAA010AttributedD0V_AI0E7OptionsVtF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// AppendInterpolationOptions calls Swift method Swift.String.LocalizationValue.StringInterpolation.appendInterpolation(_:options:).
+func (v *SwiftStringLocalizationValueStringInterpolation) AppendInterpolationOptions(attributedSubstring *AttributedSubstring, options *AttributedStringInterpolationOptions) {
+	if v == nil || v.val == nil {
+		return
+	}
+	bp1, err := v.lib.bind(planSwiftStringLocalizationValueStringInterpolationAppendInterpolationOptionsStep1)
+	if err != nil {
+		return
+	}
+	bp2, err := v.lib.bind(planSwiftStringLocalizationValueStringInterpolationAppendInterpolationOptionsStep2)
+	if err != nil {
+		return
+	}
+	midType, err := v.lib.lib.TypeByAccessor("$s10Foundation16AttributedStringVMa")
+	if err != nil {
+		return
+	}
+	called1 := false
+	if attributedSubstring == nil {
+		return
+	}
+	vcopy_s1_0, vptr_s1_0, err := v.lib.valClone(attributedSubstring.SwiftValue())
+	if err != nil {
+		return
+	}
+	defer func() {
+		if !called1 {
+			_ = vcopy_s1_0.Close()
+		} else {
+			vcopy_s1_0.Discard()
+		}
+	}()
+	if options == nil {
+		return
+	}
+	varg_s2_1, err := v.lib.valArgPtr(options.SwiftValue())
+	if err != nil {
+		return
+	}
+	s1Args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr_s1_0)),
+	}
+	midVal, err := v.lib.lib.NewValue(midType, func(dst unsafe.Pointer) error {
+		called1 = true
+		_, callErr := bp1.Execute(0, uintptr(dst), s1Args)
+		return callErr
+	})
+	if err != nil {
+		return
+	}
+	defer midVal.Close()
+	midArg, err := v.lib.valArgPtr(midVal)
+	if err != nil {
+		return
+	}
+	s2Args := []swiftcall.Arg{
+		midArg,
+		varg_s2_1,
+	}
+	_, err = bp2.ExecuteOn(v.val, 0, s2Args)
+	if err != nil {
+		return
+	}
 }

@@ -42,6 +42,7 @@
   "prompt.gen.go",
   "prompt_builder.gen.go",
   "protocols.gen.go",
+  "structs.gen.go",
   "system_language_model.gen.go",
   "system_language_model_adapter.gen.go",
   "system_language_model_adapter_asset_error.gen.go",

@@ -6,7 +6,6 @@ package applearchive
 
 import (
 	"runtime"
-	"unsafe"
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
@@ -117,28 +116,14 @@ func (v *ArchiveHeaderEntryAttributes) SetMtm(newValue *Timespec) {
 	if err != nil {
 		return
 	}
-	optElemType0, err := v.lib.lib.TypeByAccessor("$sSo8timespecVMa")
-	if err != nil {
-		return
-	}
-	var optVal0 *swiftgo.Value
+	optPair0 := swiftcall.Arg{Kind: swiftcall.KindInt, W3: 1}
 	if newValue != nil {
-		if newValue.val == nil {
-			return
-		}
-		optVal0 = newValue.val
-	}
-	optarg0, err := v.lib.lib.WrapOptionalValue(optElemType0, optVal0)
-	if err != nil {
-		return
-	}
-	defer optarg0.Destroy()
-	defer runtime.KeepAlive(optarg0)
-	if layout := optarg0.Type().Layout(); layout.Size != 17 || layout.Alignment != 8 || !layout.Trivial {
-		return
+		optPair0.Lo = uintptr(newValue.Lane0)
+		optPair0.Hi = uintptr(newValue.Lane1)
+		optPair0.W3 = 0
 	}
 	args := []swiftcall.Arg{
-		{Kind: swiftcall.KindInt, Lo: *(*uintptr)(optarg0.Pointer()), Hi: *(*uintptr)(unsafe.Add(optarg0.Pointer(), 8)), W3: uintptr(*(*uint8)(unsafe.Add(optarg0.Pointer(), 16)))},
+		optPair0,
 	}
 	selfPtr, err := v.val.PointerFor(v.lib.lib)
 	if err != nil {
@@ -149,6 +134,39 @@ func (v *ArchiveHeaderEntryAttributes) SetMtm(newValue *Timespec) {
 	if err != nil {
 		return
 	}
+}
+
+// ArchiveHeader.EntryAttributes.mtm
+var planArchiveHeaderEntryAttributesMtm = swiftcall.Plan{Symbol: "$s12AppleArchive0B6HeaderC15EntryAttributesC3mtmSo8timespecVSgvgTj", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3}}
+
+// Mtm reads Swift property ArchiveHeader.EntryAttributes.mtm.
+//
+// A time specification value that represents the modification time of the entry.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/applearchive/archiveheader/entryattributes/mtm for the Swift documentation.
+func (v *ArchiveHeaderEntryAttributes) Mtm() (Timespec, bool) {
+	if v == nil || v.val == nil {
+		return Timespec{}, false
+	}
+	bp, err := v.lib.bind(planArchiveHeaderEntryAttributesMtm)
+	if err != nil {
+		return Timespec{}, false
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return Timespec{}, false
+	}
+	res, err := bp.Execute(*(*uintptr)(selfPtr), 0, nil)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return Timespec{}, false
+	}
+	if res.R3&0xff != 0 {
+		return Timespec{}, false
+	}
+	return Timespec{Lane0: int(res.R1), Lane1: int(res.R2)}, true
 }
 
 // ArchiveHeader.EntryAttributes.ctm set
@@ -172,28 +190,14 @@ func (v *ArchiveHeaderEntryAttributes) SetCtm(newValue *Timespec) {
 	if err != nil {
 		return
 	}
-	optElemType0, err := v.lib.lib.TypeByAccessor("$sSo8timespecVMa")
-	if err != nil {
-		return
-	}
-	var optVal0 *swiftgo.Value
+	optPair0 := swiftcall.Arg{Kind: swiftcall.KindInt, W3: 1}
 	if newValue != nil {
-		if newValue.val == nil {
-			return
-		}
-		optVal0 = newValue.val
-	}
-	optarg0, err := v.lib.lib.WrapOptionalValue(optElemType0, optVal0)
-	if err != nil {
-		return
-	}
-	defer optarg0.Destroy()
-	defer runtime.KeepAlive(optarg0)
-	if layout := optarg0.Type().Layout(); layout.Size != 17 || layout.Alignment != 8 || !layout.Trivial {
-		return
+		optPair0.Lo = uintptr(newValue.Lane0)
+		optPair0.Hi = uintptr(newValue.Lane1)
+		optPair0.W3 = 0
 	}
 	args := []swiftcall.Arg{
-		{Kind: swiftcall.KindInt, Lo: *(*uintptr)(optarg0.Pointer()), Hi: *(*uintptr)(unsafe.Add(optarg0.Pointer(), 8)), W3: uintptr(*(*uint8)(unsafe.Add(optarg0.Pointer(), 16)))},
+		optPair0,
 	}
 	selfPtr, err := v.val.PointerFor(v.lib.lib)
 	if err != nil {
@@ -204,6 +208,39 @@ func (v *ArchiveHeaderEntryAttributes) SetCtm(newValue *Timespec) {
 	if err != nil {
 		return
 	}
+}
+
+// ArchiveHeader.EntryAttributes.ctm
+var planArchiveHeaderEntryAttributesCtm = swiftcall.Plan{Symbol: "$s12AppleArchive0B6HeaderC15EntryAttributesC3ctmSo8timespecVSgvgTj", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3}}
+
+// Ctm reads Swift property ArchiveHeader.EntryAttributes.ctm.
+//
+// A time specification value that represents the creation time of the entry.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/applearchive/archiveheader/entryattributes/ctm for the Swift documentation.
+func (v *ArchiveHeaderEntryAttributes) Ctm() (Timespec, bool) {
+	if v == nil || v.val == nil {
+		return Timespec{}, false
+	}
+	bp, err := v.lib.bind(planArchiveHeaderEntryAttributesCtm)
+	if err != nil {
+		return Timespec{}, false
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return Timespec{}, false
+	}
+	res, err := bp.Execute(*(*uintptr)(selfPtr), 0, nil)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return Timespec{}, false
+	}
+	if res.R3&0xff != 0 {
+		return Timespec{}, false
+	}
+	return Timespec{Lane0: int(res.R1), Lane1: int(res.R2)}, true
 }
 
 // ArchiveHeader.EntryAttributes.btm set
@@ -227,28 +264,14 @@ func (v *ArchiveHeaderEntryAttributes) SetBtm(newValue *Timespec) {
 	if err != nil {
 		return
 	}
-	optElemType0, err := v.lib.lib.TypeByAccessor("$sSo8timespecVMa")
-	if err != nil {
-		return
-	}
-	var optVal0 *swiftgo.Value
+	optPair0 := swiftcall.Arg{Kind: swiftcall.KindInt, W3: 1}
 	if newValue != nil {
-		if newValue.val == nil {
-			return
-		}
-		optVal0 = newValue.val
-	}
-	optarg0, err := v.lib.lib.WrapOptionalValue(optElemType0, optVal0)
-	if err != nil {
-		return
-	}
-	defer optarg0.Destroy()
-	defer runtime.KeepAlive(optarg0)
-	if layout := optarg0.Type().Layout(); layout.Size != 17 || layout.Alignment != 8 || !layout.Trivial {
-		return
+		optPair0.Lo = uintptr(newValue.Lane0)
+		optPair0.Hi = uintptr(newValue.Lane1)
+		optPair0.W3 = 0
 	}
 	args := []swiftcall.Arg{
-		{Kind: swiftcall.KindInt, Lo: *(*uintptr)(optarg0.Pointer()), Hi: *(*uintptr)(unsafe.Add(optarg0.Pointer(), 8)), W3: uintptr(*(*uint8)(unsafe.Add(optarg0.Pointer(), 16)))},
+		optPair0,
 	}
 	selfPtr, err := v.val.PointerFor(v.lib.lib)
 	if err != nil {
@@ -259,4 +282,37 @@ func (v *ArchiveHeaderEntryAttributes) SetBtm(newValue *Timespec) {
 	if err != nil {
 		return
 	}
+}
+
+// ArchiveHeader.EntryAttributes.btm
+var planArchiveHeaderEntryAttributesBtm = swiftcall.Plan{Symbol: "$s12AppleArchive0B6HeaderC15EntryAttributesC3btmSo8timespecVSgvgTj", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3}}
+
+// Btm reads Swift property ArchiveHeader.EntryAttributes.btm.
+//
+// A time specification value that represents the backup time of the entry.
+//
+// Introduced in macOS 11.0.
+//
+// See https://developer.apple.com/documentation/applearchive/archiveheader/entryattributes/btm for the Swift documentation.
+func (v *ArchiveHeaderEntryAttributes) Btm() (Timespec, bool) {
+	if v == nil || v.val == nil {
+		return Timespec{}, false
+	}
+	bp, err := v.lib.bind(planArchiveHeaderEntryAttributesBtm)
+	if err != nil {
+		return Timespec{}, false
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return Timespec{}, false
+	}
+	res, err := bp.Execute(*(*uintptr)(selfPtr), 0, nil)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return Timespec{}, false
+	}
+	if res.R3&0xff != 0 {
+		return Timespec{}, false
+	}
+	return Timespec{Lane0: int(res.R1), Lane1: int(res.R2)}, true
 }

@@ -916,14 +916,15 @@ var planDateCompare = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/date/compare%28_:%29 for the Swift documentation.
-func (v *Date) Compare(other *Date) *ComparisonResult {
+func (v *Date) Compare(other *Date) int {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planDateCompare, "$sSo18NSComparisonResultVMa", 8, swiftgo.ValPtr(other.SwiftValue())); err == nil {
-		return &ComparisonResult{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planDateCompare, v.val, false, swiftgo.ValPtr(other.SwiftValue()))
+	if err != nil {
+		return 0
 	}
-	return nil
+	return int(res.R1)
 }
 
 // Equal calls the corresponding Swift operator.
@@ -1216,6 +1217,68 @@ func (v *Date) CustomMirror() *Mirror {
 		return &Mirror{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// Date._conditionallyBridgeFromObjectiveC(_:result:)
+var planDateTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation4DateV34_conditionallyBridgeFromObjectiveC_6resultSbSo6NSDateC_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method Date._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t DateType) ConditionallyBridgeFromObjectiveC(source *NSDate, seed *Date) (*Date, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planDateTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation4DateVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &Date{lib: t.lib, val: value}, nil
+}
+
+// DateConditionallyBridgeFromObjectiveC calls Swift method Date._conditionallyBridgeFromObjectiveC(_:result:).
+func DateConditionallyBridgeFromObjectiveC(x *NSDate, result *Date) (*Date, error) {
+	return Default().Date().ConditionallyBridgeFromObjectiveC(x, result)
 }
 
 // Date._unconditionallyBridgeFromObjectiveC(_:)

@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -99,6 +100,35 @@ func (v *NSExtensionContextDidEnterBackgroundMessage) SwiftType() (swiftruntime.
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// NSExtensionContext.DidEnterBackgroundMessage.name
+var planNSExtensionContextDidEnterBackgroundMessageTypeName = swiftcall.Plan{Symbol: "$sSo18NSExtensionContextC10FoundationE25DidEnterBackgroundMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property NSExtensionContext.DidEnterBackgroundMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t NSExtensionContextDidEnterBackgroundMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planNSExtensionContextDidEnterBackgroundMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// NSExtensionContextDidEnterBackgroundMessageName reads Swift property NSExtensionContext.DidEnterBackgroundMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func NSExtensionContextDidEnterBackgroundMessageName() (*ImportedObjectValue, error) {
+	return Default().NSExtensionContextDidEnterBackgroundMessage().Name()
 }
 
 // NSExtensionContext.DidEnterBackgroundMessage.init()

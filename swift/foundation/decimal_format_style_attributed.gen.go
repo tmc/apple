@@ -99,6 +99,50 @@ func (v *DecimalFormatStyleAttributed) SwiftType() (swiftruntime.Type, error) {
 	return v.val.Type(), nil
 }
 
+// Decimal.FormatStyle.Attributed.format(_:)
+var planDecimalFormatStyleAttributedFormat = swiftcall.Plan{
+	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV10AttributedV6formatyAC0E6StringVABF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 3}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// Format calls Swift method Decimal.FormatStyle.Attributed.format(_:).
+//
+// Formats a decimal value, using this style.
+//
+// # Swift parameters
+//
+//   - value: The decimal value to format.
+//
+// # Return value
+//
+// An attributed string representation of value, formatted according to the style’s configuration. The returned string contains attributes from the AttributeScopes.FoundationAttributes.NumberFormatAttributes attribute scope to indicate runs formatted by this format style.
+//
+// Introduced in macOS 12.0.
+//
+// See https://developer.apple.com/documentation/foundation/decimal/formatstyle/attributed-swift.struct/format%28_:%29 for the Swift documentation.
+func (v *DecimalFormatStyleAttributed) Format(value Decimal) *AttributedString {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	bp, err := v.lib.bind(planDecimalFormatStyleAttributedFormat)
+	if err != nil {
+		return nil
+	}
+	args := []swiftcall.Arg{
+		{Lo: uintptr(value.Lane0), Hi: uintptr(value.Lane1), W3: uintptr(value.Lane2), Kind: swiftcall.KindInt},
+	}
+	retType, err := v.lib.lib.TypeByAccessor("$s10Foundation16AttributedStringVMa")
+	if err != nil {
+		return nil
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args)
+	if err != nil {
+		return nil
+	}
+	return &AttributedString{lib: v.lib, val: retVal}
+}
+
 // Decimal.FormatStyle.Attributed.locale(_:)
 var planDecimalFormatStyleAttributedLocale = swiftcall.Plan{
 	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV10AttributedV6localeyAgC6LocaleVF", Self: swiftcall.SelfPointer, IndirectResult: true,

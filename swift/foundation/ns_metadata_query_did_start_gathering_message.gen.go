@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -89,6 +90,35 @@ func (v *NSMetadataQueryDidStartGatheringMessage) SwiftType() (swiftruntime.Type
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// NSMetadataQuery.DidStartGatheringMessage.name
+var planNSMetadataQueryDidStartGatheringMessageTypeName = swiftcall.Plan{Symbol: "$sSo15NSMetadataQueryC10FoundationE24DidStartGatheringMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property NSMetadataQuery.DidStartGatheringMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t NSMetadataQueryDidStartGatheringMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planNSMetadataQueryDidStartGatheringMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// NSMetadataQueryDidStartGatheringMessageName reads Swift property NSMetadataQuery.DidStartGatheringMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func NSMetadataQueryDidStartGatheringMessageName() (*ImportedObjectValue, error) {
+	return Default().NSMetadataQueryDidStartGatheringMessage().Name()
 }
 
 // NSMetadataQuery.DidStartGatheringMessage.init()

@@ -10,6 +10,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/swiftgo"
+	"github.com/tmc/swiftgo/swiftarray"
 	"github.com/tmc/swiftgo/swiftcall"
 	"github.com/tmc/swiftgo/swiftruntime"
 )
@@ -154,6 +155,1008 @@ func (v *NWParameters) SwiftType() (swiftruntime.Type, error) {
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// NWParameters.requiredInterface(_:)
+var planNWParametersWithRequiredInterface = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE17requiredInterfaceyxAA11NWInterfaceVF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithRequiredInterface calls Swift method NWParameters.requiredInterface(_:).
+//
+// Require an interface when connecting, listening, and browsing.
+//
+// # Swift parameters
+//
+//   - interface: The interface to require.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/requiredinterface%28_:%29-tfqe for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithRequiredInterface(interfaceArg *NWInterface) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithRequiredInterface)
+	if err != nil {
+		return nil, err
+	}
+	varg0, err := v.lib.valArgPtr(interfaceArg.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		varg0,
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	runtime.KeepAlive(interfaceArg.val)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.requiredInterfaceType(_:)
+var planNWParametersWithRequiredInterfaceType = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE21requiredInterfaceTypeyxAA11NWInterfaceV0eF0OF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithRequiredInterfaceType calls Swift method NWParameters.requiredInterfaceType(_:).
+//
+// Require an interface type when connecting, listening, and browsing.
+//
+// # Swift parameters
+//
+//   - type: The interface type to require.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/requiredinterfacetype%28_:%29-8w0cb for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithRequiredInterfaceType(typeArg NWInterfaceInterfaceType) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithRequiredInterfaceType)
+	if err != nil {
+		return nil, err
+	}
+	enumArg0, err := v.lib.enumTagNWInterfaceInterfaceType(typeArg)
+	if err != nil {
+		return nil, err
+	}
+	enumType0, err := v.lib.lib.TypeByAccessor("$s7Network11NWInterfaceV13InterfaceTypeOMa")
+	if err != nil {
+		return nil, err
+	}
+	enumValue0, err := swiftruntime.NewManagedValue(enumType0)
+	if err != nil {
+		return nil, err
+	}
+	if err := enumValue0.InjectEnumTag(enumArg0); err != nil {
+		enumValue0.Discard()
+		return nil, err
+	}
+	defer enumValue0.Destroy()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(enumValue0.Pointer())),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.prohibitedInterfaces(_:)
+var planNWParametersWithProhibitedInterfaces = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE20prohibitedInterfacesyxSayAA11NWInterfaceVGF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithProhibitedInterfaces calls Swift method NWParameters.prohibitedInterfaces(_:).
+//
+// Prohibit certain interfaces from being used to connect, listen, and browse.
+//
+// # Swift parameters
+//
+//   - interfaces: An array of interfaces to prohibit.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/prohibitedinterfaces%28_:%29-99pe0 for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithProhibitedInterfaces(interfaces []*NWInterface) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithProhibitedInterfaces)
+	if err != nil {
+		return nil, err
+	}
+	arrB0, err := v.lib.lib.ArrayBuilder("7Network11NWInterfaceV")
+	if err != nil {
+		return nil, err
+	}
+	arrElemType0, err := v.lib.lib.TypeByAccessor("$s7Network11NWInterfaceVMa")
+	if err != nil {
+		return nil, err
+	}
+	arrPtrs0 := make([]unsafe.Pointer, len(interfaces))
+	for j, item := range interfaces {
+		if item == nil || item.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		p, err := item.val.PointerFor(v.lib.lib)
+		if err != nil {
+			return nil, err
+		}
+		arrPtrs0[j] = p
+	}
+	var arrCopyErr0 error
+	arrArg0, err := arrB0.Build(len(interfaces), func(elems unsafe.Pointer) {
+		for j, src := range arrPtrs0 {
+			dst := swiftarray.ElementPointer(elems, j, arrB0.Stride())
+			if err := arrElemType0.Copy(dst, src); err != nil && arrCopyErr0 == nil {
+				arrCopyErr0 = err
+			}
+		}
+	})
+	runtime.KeepAlive(interfaces)
+	if err != nil {
+		return nil, err
+	}
+	if arrCopyErr0 != nil {
+		_ = arrArg0.Close()
+		return nil, arrCopyErr0
+	}
+	defer arrArg0.Close()
+	args := []swiftcall.Arg{
+		swiftcall.Int(arrArg0.Word()),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.expensivePathsProhibited(_:)
+var planNWParametersWithExpensivePathsProhibited = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE24expensivePathsProhibitedyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithExpensivePathsProhibited calls Swift method NWParameters.expensivePathsProhibited(_:).
+//
+// Prohibit using expensive paths.
+//
+// Prohibit connections and listeners from using a network interface that is considered expensive by the system, for example some cellular interfaces.
+//
+// # Swift parameters
+//
+//   - prohibited: True if expensive paths are prohibited, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/expensivepathsprohibited%28_:%29-53yp0 for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithExpensivePathsProhibited(prohibited bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithExpensivePathsProhibited)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(prohibited),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.constrainedPathsProhibited(_:)
+var planNWParametersWithConstrainedPathsProhibited = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE26constrainedPathsProhibitedyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithConstrainedPathsProhibited calls Swift method NWParameters.constrainedPathsProhibited(_:).
+//
+// Prohibit using constrained paths.
+//
+// Prohibit connections and listeners from using a network interface that is considered constrained by the system, for example an interface in Low Data Mode.
+//
+// # Swift parameters
+//
+//   - prohibited: True if constrained paths are prohibited, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/constrainedpathsprohibited%28_:%29-5anfr for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithConstrainedPathsProhibited(prohibited bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithConstrainedPathsProhibited)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(prohibited),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.noProxiesPreferred(_:)
+var planNWParametersWithNoProxiesPreferred = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE18noProxiesPreferredyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithNoProxiesPreferred calls Swift method NWParameters.noProxiesPreferred(_:).
+//
+// Prefer not using proxies when making connections.
+//
+// Attempt connections without using proxies, only using any configured proxies if the connection cannot otherwise be completed.
+//
+// # Swift parameters
+//
+//   - noProxies: True if connections should not use proxies, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/noproxiespreferred%28_:%29-ostv for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithNoProxiesPreferred(noProxies bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithNoProxiesPreferred)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(noProxies),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.localEndpoint(_:)
+var planNWParametersWithLocalEndpoint = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE13localEndpointyxAA10NWEndpointOSgF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithLocalEndpoint calls Swift method NWParameters.localEndpoint(_:).
+//
+// Specify a specific endpoint to use as the local endpoint.
+//
+// For connections, this will be used to initiate traffic; for listeners, this will be used for receiving incoming connections.
+//
+// # Swift parameters
+//
+//   - endpoint: The local endpoint to require, or nil if none.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/localendpoint%28_:%29-64i45 for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithLocalEndpoint(endpoint *NWEndpoint) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithLocalEndpoint)
+	if err != nil {
+		return nil, err
+	}
+	optElemType0, err := v.lib.lib.TypeByAccessor("$s7Network10NWEndpointOMa")
+	if err != nil {
+		return nil, err
+	}
+	var optVal0 *swiftgo.Value
+	if endpoint != nil {
+		if endpoint.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		optVal0 = endpoint.val
+	}
+	optarg0, err := v.lib.lib.WrapOptionalValue(optElemType0, optVal0)
+	if err != nil {
+		return nil, err
+	}
+	defer optarg0.Destroy()
+	defer runtime.KeepAlive(optarg0)
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(optarg0.Pointer())),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.localPort(_:)
+var planNWParametersWithLocalPort = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE9localPortyxAA10NWEndpointO0E0VF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithLocalPort calls Swift method NWParameters.localPort(_:).
+//
+// Specify a specific port to use as the local endpoint, letting the system select the address.
+//
+// For connections, this will be used to initiate traffic; for listeners, this will be used for receiving incoming connections.
+//
+// # Swift parameters
+//
+//   - port: The local port to require. Force a specific local port to be used.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/localport%28_:%29-9twr6 for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithLocalPort(port *NWEndpointPort) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithLocalPort)
+	if err != nil {
+		return nil, err
+	}
+	varg0, err := v.lib.valArgPtr(port.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		varg0,
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	runtime.KeepAlive(port.val)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.localEndpointReuseAllowed(_:)
+var planNWParametersWithLocalEndpointReuseAllowed = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE25localEndpointReuseAllowedyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithLocalEndpointReuseAllowed calls Swift method NWParameters.localEndpointReuseAllowed(_:).
+//
+// Allow local endpoint reuse.
+//
+// Allow multiple connections to use the same local address and port (SO_REUSEADDR and SO_REUSEPORT).
+//
+// # Swift parameters
+//
+//   - allowed: True if allowed, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/localendpointreuseallowed%28_:%29-1x9ep for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithLocalEndpointReuseAllowed(allowed bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithLocalEndpointReuseAllowed)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(allowed),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.localOnly(_:)
+var planNWParametersWithLocalOnly = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE9localOnlyyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithLocalOnly calls Swift method NWParameters.localOnly(_:).
+//
+// Limit inbound connections to peers attached to the local link.
+//
+// Listeners will only advertise services on the local link and will only accept connections from the local link.
+//
+// # Swift parameters
+//
+//   - local: True if limited to local peers, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/localonly%28_:%29-8osdn for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithLocalOnly(local bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithLocalOnly)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(local),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.peerToPeerIncluded(_:)
+var planNWParametersWithPeerToPeerIncluded = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE18peerToPeerIncludedyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithPeerToPeerIncluded calls Swift method NWParameters.peerToPeerIncluded(_:).
+//
+// Include peer-to-peer interfaces when connecting, listening, and browsing.
+//
+// Connections, Listeners, and Browsers using peer-to-peer interfaces can consume significantly more power and should not be kept running for longer than necessary.
+//
+// This will not take effect if a specific interface is required. Applicable when advertising a Bonjour service on a listener, or connecting to a Bonjour service.
+//
+// # Swift parameters
+//
+//   - included: True if peer-to-peer interfaces should be included, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/peertopeerincluded%28_:%29-60331 for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithPeerToPeerIncluded(included bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithPeerToPeerIncluded)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(included),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.dnssecValidationRequired(_:)
+var planNWParametersWithDnssecValidationRequired = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE24dnssecValidationRequiredyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithDnssecValidationRequired calls Swift method NWParameters.dnssecValidationRequired(_:).
+//
+// Require DNSSEC validation when resolving an endpoint before making a connection.
+//
+// DNSSEC validation only takes effect if making a connection to an endpoint that requires domain name resolution, such as a host or URL endpoint.
+//
+//   - If this is not set or is set to false, DNSSEC validation will not be required.
+//
+//   - If this is set to true and no additional DNSSEC configuration is set, the default behavior will be followed: Only DNSSEC secure and DNSSEC insecure resolved results will be used to establish a connection.
+//
+//   - If this is set to true and additional DNSSEC configuration is set on the parameters, the behavior specified by that configuration will be used.
+//
+// # Swift parameters
+//
+//   - required: True if DNSSEC validation is required, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/dnssecvalidationrequired%28_:%29-6re5y for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithDnssecValidationRequired(required bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithDnssecValidationRequired)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(required),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.serviceClass(_:)
+var planNWParametersWithServiceClass = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE12serviceClassyxAA0B0C07ServiceE0OF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithServiceClass calls Swift method NWParameters.serviceClass(_:).
+//
+// Set the data service class to use for connections.
+//
+// # Swift parameters
+//
+//   - serviceClass: The service class to use.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/serviceclass%28_:%29-42fh6 for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithServiceClass(serviceClass NWParametersServiceClass) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithServiceClass)
+	if err != nil {
+		return nil, err
+	}
+	enumArg0, err := v.lib.enumTagNWParametersServiceClass(serviceClass)
+	if err != nil {
+		return nil, err
+	}
+	enumType0, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersC12ServiceClassOMa")
+	if err != nil {
+		return nil, err
+	}
+	enumValue0, err := swiftruntime.NewManagedValue(enumType0)
+	if err != nil {
+		return nil, err
+	}
+	if err := enumValue0.InjectEnumTag(enumArg0); err != nil {
+		enumValue0.Discard()
+		return nil, err
+	}
+	defer enumValue0.Destroy()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(enumValue0.Pointer())),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.multipathServiceType(_:)
+var planNWParametersWithMultipathServiceType = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE20multipathServiceTypeyxAA0B0C09MultipatheF0OF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithMultipathServiceType calls Swift method NWParameters.multipathServiceType(_:).
+//
+// Set the multipath service to use for connections.
+//
+// # Swift parameters
+//
+//   - type: The multipath service type to use.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/multipathservicetype%28_:%29-11gez for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithMultipathServiceType(typeArg NWParametersMultipathServiceType) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithMultipathServiceType)
+	if err != nil {
+		return nil, err
+	}
+	enumArg0, err := v.lib.enumTagNWParametersMultipathServiceType(typeArg)
+	if err != nil {
+		return nil, err
+	}
+	enumType0, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersC20MultipathServiceTypeOMa")
+	if err != nil {
+		return nil, err
+	}
+	enumValue0, err := swiftruntime.NewManagedValue(enumType0)
+	if err != nil {
+		return nil, err
+	}
+	if err := enumValue0.InjectEnumTag(enumArg0); err != nil {
+		enumValue0.Discard()
+		return nil, err
+	}
+	defer enumValue0.Destroy()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(enumValue0.Pointer())),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.fastOpenAllowed(_:)
+var planNWParametersWithFastOpenAllowed = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE15fastOpenAllowedyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithFastOpenAllowed calls Swift method NWParameters.fastOpenAllowed(_:).
+//
+// Allow fast open to be used on a connection.
+//
+// Use fast open for an outbound connection, which may be done at any protocol level. Use of fast open requires that the caller send idempotent data on the connection before the connection may move into the ready state.
+//
+// This may have security implications for application data. In particular, TLS early data is replayable by a network attacker. You must account for this when sending data before the handshake is confirmed. See RFC 8446 for more information. You MUST NOT enable fast open without a specific application profile that defines its use.
+//
+// As a side effect, this may implicitly enable fast open or early data for protocols in the stack, even if they did not have fast open explicitly enabled on them (such as the option to enable TCP Fast Open).
+//
+// # Swift parameters
+//
+//   - allowed: True if fast open should be used, false otherwise.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/fastopenallowed%28_:%29-29iom for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithFastOpenAllowed(allowed bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithFastOpenAllowed)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(allowed),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.expiredDNSBehavior(_:)
+var planNWParametersWithExpiredDNSBehavior = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE18expiredDNSBehavioryxAA0B0C07ExpiredE0OF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithExpiredDNSBehavior calls Swift method NWParameters.expiredDNSBehavior(_:).
+//
+// Allow or prohibit the use of expired DNS answers during connection establishment.
+//
+// If allowed, a DNS answer that was previously returned may be re-used for new connections even after the answers are considered expired. A query for fresh answers will be sent in parallel, and the fresh answers will be used as alternate addresses in case the expired answers do not result in successful connections.
+//
+// By default, this value is .systemDefault, which allows the system to determine if it is appropriate to use expired answers.
+//
+// # Swift parameters
+//
+//   - behavior: The expired DNS behavior to use.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/expireddnsbehavior%28_:%29-3w6lp for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithExpiredDNSBehavior(behavior *NWParametersExpiredDNSBehavior) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithExpiredDNSBehavior)
+	if err != nil {
+		return nil, err
+	}
+	varg0, err := v.lib.valArgPtr(behavior.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		varg0,
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	runtime.KeepAlive(behavior.val)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
+}
+
+// NWParameters.ultraConstrainedPathsAllowed(_:)
+var planNWParametersWithUltraConstrainedPathsAllowed = swiftcall.Plan{
+	Symbol: "$s7Network20NWParametersProviderPAAE28ultraConstrainedPathsAllowedyxSbF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}},
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// WithUltraConstrainedPathsAllowed calls Swift method NWParameters.ultraConstrainedPathsAllowed(_:).
+//
+// Allow connection to use interfaces considered to be ultra-constrained by the system.
+//
+// See https://developer.apple.com/documentation/network/nwparametersprovider/ultraconstrainedpathsallowed%28_:%29-34tzk for the Swift documentation.
+// Requires macOS 26.0 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (v *NWParameters) WithUltraConstrainedPathsAllowed(valArg bool) (*NWParameters, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := v.lib.bind(planNWParametersWithUltraConstrainedPathsAllowed)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Bool(valArg),
+	}
+	hidden := make([]uintptr, 0, 2)
+	hidden = append(hidden, v.val.Type().Pointer())
+	genWT0, err := v.lib.witnessTable(v.val.Type(), "$s7Network20NWParametersProviderMp")
+	if err != nil {
+		return nil, err
+	}
+	hidden = append(hidden, genWT0)
+	retType, err := v.lib.lib.TypeByAccessor("$s7Network12NWParametersCMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &NWParameters{lib: v.lib, val: retVal}, nil
 }
 
 // NWParameters.parameters

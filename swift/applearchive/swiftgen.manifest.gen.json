@@ -48,5 +48,5 @@
   "helpers.gen.go",
   "library.gen.go",
   "protocols.gen.go",
-  "timespec.gen.go"
+  "structs.gen.go"
 ]

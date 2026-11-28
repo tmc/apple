@@ -107,6 +107,34 @@ func (v *Notification) SwiftType() (swiftruntime.Type, error) {
 	return v.val.Type(), nil
 }
 
+// Notification.name
+var planNotificationName = swiftcall.Plan{Symbol: "$s10Foundation12NotificationV4nameSo18NSNotificationNameavg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property Notification.name.
+//
+// A tag identifying the notification.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/notification/name-swift.property for the Swift documentation.
+func (v *Notification) Name() *ImportedObjectValue {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	bp, err := v.lib.bind(planNotificationName)
+	if err != nil {
+		return nil
+	}
+	res, err := bp.ExecuteOn(v.val, 0, nil)
+	if err != nil {
+		return nil
+	}
+	if res.R1 == 0 {
+		return nil
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name")
+}
+
 // Notification.hash(into:)
 var planNotificationHash = swiftcall.Plan{
 	Symbol: "$s10Foundation12NotificationV4hash4intoys6HasherVz_tF", Self: swiftcall.SelfPointer,
@@ -283,6 +311,68 @@ func (v *Notification) CustomMirror() *Mirror {
 		return &Mirror{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// Notification._conditionallyBridgeFromObjectiveC(_:result:)
+var planNotificationTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation12NotificationV34_conditionallyBridgeFromObjectiveC_6resultSbSo14NSNotificationC_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method Notification._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t NotificationType) ConditionallyBridgeFromObjectiveC(source *NSNotification, seed *Notification) (*Notification, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planNotificationTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation12NotificationVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &Notification{lib: t.lib, val: value}, nil
+}
+
+// NotificationConditionallyBridgeFromObjectiveC calls Swift method Notification._conditionallyBridgeFromObjectiveC(_:result:).
+func NotificationConditionallyBridgeFromObjectiveC(x *NSNotification, result *Notification) (*Notification, error) {
+	return Default().Notification().ConditionallyBridgeFromObjectiveC(x, result)
 }
 
 // Notification._unconditionallyBridgeFromObjectiveC(_:)

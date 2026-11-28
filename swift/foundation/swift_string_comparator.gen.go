@@ -86,14 +86,15 @@ func (v *SwiftStringComparator) SwiftType() (swiftruntime.Type, error) {
 var planSwiftStringComparatorOptions = swiftcall.Plan{Symbol: "$sSS10FoundationE10ComparatorV7optionsSo22NSStringCompareOptionsVvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt}}
 
 // Options reads Swift property Swift.String.Comparator.options.
-func (v *SwiftStringComparator) Options() *StringCompareOptions {
+func (v *SwiftStringComparator) Options() uint64 {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planSwiftStringComparatorOptions, "$sSo22NSStringCompareOptionsVMa", 8); err == nil {
-		return &StringCompareOptions{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planSwiftStringComparatorOptions, v.val, false)
+	if err != nil {
+		return 0
 	}
-	return nil
+	return uint64(res.R1)
 }
 
 // Swift.String.Comparator.locale
@@ -154,6 +155,132 @@ func (v *SwiftStringComparator) Order() SortOrder {
 	return 0
 }
 
+// Swift.String.Comparator.init(options:locale:order:)
+var planSwiftStringComparatorTypeNewOptions = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE10ComparatorV7options6locale5orderACSo22NSStringCompareOptionsV_AA6LocaleVSgAA9SortOrderOtcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 2, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewOptions calls Swift Swift.String.Comparator.init(options:locale:order:).
+func (t SwiftStringComparatorType) NewOptions(options uint64, locale *Locale, order SortOrder) *SwiftStringComparator {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNewOptions(options, locale, order)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t SwiftStringComparatorType) swiftgenCallNewOptions(options uint64, locale *Locale, order SortOrder) (*SwiftStringComparator, error) {
+	bp, err := t.lib.bind(planSwiftStringComparatorTypeNewOptions)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	optElemType1, err := t.lib.lib.TypeByAccessor("$s10Foundation6LocaleVMa")
+	if err != nil {
+		return nil, err
+	}
+	var optVal1 *swiftgo.Value
+	if locale != nil {
+		if locale.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		optVal1 = locale.val
+	}
+	optarg1, err := t.lib.lib.WrapOptionalValue(optElemType1, optVal1)
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = optarg1.Destroy()
+		} else {
+			optarg1.Discard()
+		}
+	}()
+	defer runtime.KeepAlive(optarg1)
+	enumArg2, err := t.lib.enumTagSortOrder(order)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(options)),
+		swiftcall.Int(uintptr(optarg1.Pointer())),
+		swiftcall.Uint8(uint8(enumArg2)),
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$sSS10FoundationE10ComparatorVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &SwiftStringComparator{lib: t.lib, val: retVal}, nil
+}
+
+// NewSwiftStringComparatorOptions calls Swift Swift.String.Comparator.init(options:locale:order:).
+func NewSwiftStringComparatorOptions(options uint64, locale *Locale, order SortOrder) *SwiftStringComparator {
+	return Default().SwiftStringComparator().NewOptions(options, locale, order)
+}
+
+// Swift.String.Comparator.init(_:)
+var planSwiftStringComparatorTypeNew = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE10ComparatorVyACSSAAE08StandardB0VcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// New calls Swift Swift.String.Comparator.init(_:).
+func (t SwiftStringComparatorType) New(standardComparison *SwiftStringStandardComparator) *SwiftStringComparator {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNew(standardComparison)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t SwiftStringComparatorType) swiftgenCallNew(standardComparison *SwiftStringStandardComparator) (*SwiftStringComparator, error) {
+	bp, err := t.lib.bind(planSwiftStringComparatorTypeNew)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	vcopy0, vptr0, err := t.lib.valClone(standardComparison.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$sSS10FoundationE10ComparatorVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		called = callErr == nil
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &SwiftStringComparator{lib: t.lib, val: retVal}, nil
+}
+
+// NewSwiftStringComparator calls Swift Swift.String.Comparator.init(_:).
+func NewSwiftStringComparator(standardComparison *SwiftStringStandardComparator) *SwiftStringComparator {
+	return Default().SwiftStringComparator().New(standardComparison)
+}
+
 // Swift.String.Comparator.compare(_:_:)
 var planSwiftStringComparatorCompare = swiftcall.Plan{
 	Symbol: "$sSS10FoundationE10ComparatorV7compareySo18NSComparisonResultVSS_SStF", Self: swiftcall.SelfPointer,
@@ -162,49 +289,33 @@ var planSwiftStringComparatorCompare = swiftcall.Plan{
 }
 
 // Compare calls Swift method Swift.String.Comparator.compare(_:_:).
-func (v *SwiftStringComparator) Compare(lhs string, rhs string) *ComparisonResult {
+func (v *SwiftStringComparator) Compare(lhs string, rhs string) int {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
 	bp, err := v.lib.bind(planSwiftStringComparatorCompare)
 	if err != nil {
-		return nil
+		return 0
 	}
 	sarg0, err := swiftstring.FromUTF8(lhs)
 	if err != nil {
-		return nil
+		return 0
 	}
 	defer sarg0.Release()
 	sarg1, err := swiftstring.FromUTF8(rhs)
 	if err != nil {
-		return nil
+		return 0
 	}
 	defer sarg1.Release()
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
 	}
-	retType, err := v.lib.lib.TypeByAccessor("$sSo18NSComparisonResultVMa")
-	if err != nil {
-		return nil
-	}
 	res, err := bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
-		return nil
+		return 0
 	}
-	retSize := retType.Layout().Size
-	if retSize > 8 {
-		return nil
-	}
-	retVal, err := v.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
-		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
-		return nil
-	})
-	if err != nil {
-		return nil
-	}
-	return &ComparisonResult{lib: v.lib, val: retVal}
+	return int(res.R1)
 }
 
 // Swift.String.Comparator.hash(into:)

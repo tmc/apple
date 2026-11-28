@@ -3,7 +3,7 @@
   "packages": [
     {
       "directory": "applearchive",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -22,11 +22,11 @@
         "generated type": 39,
         "skipped": 102
       },
-      "matchedOperations": 170
+      "matchedOperations": 173
     },
     {
       "directory": "cryptokit",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -49,7 +49,7 @@
     },
     {
       "directory": "foundation",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -71,17 +71,17 @@
       "population": 6291,
       "available": 6273,
       "counts": {
-        "generated": 3220,
-        "generated type": 382,
+        "generated": 3592,
+        "generated type": 404,
         "not callable": 6,
-        "skipped": 2665,
+        "skipped": 2271,
         "unavailable": 18
       },
-      "matchedOperations": 3393
+      "matchedOperations": 3780
     },
     {
       "directory": "foundationmodels",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos26.0",
       "minimumMacOS": "26.0",
       "interfaces": [
@@ -96,17 +96,17 @@
       "population": 369,
       "available": 352,
       "counts": {
-        "generated": 196,
+        "generated": 202,
         "generated type": 54,
         "not callable": 4,
-        "skipped": 98,
+        "skipped": 92,
         "unavailable": 17
       },
-      "matchedOperations": 240
+      "matchedOperations": 246
     },
     {
       "directory": "metal",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -121,16 +121,16 @@
       "population": 162,
       "available": 159,
       "counts": {
-        "generated": 93,
+        "generated": 123,
         "generated type": 2,
-        "skipped": 64,
+        "skipped": 34,
         "unavailable": 3
       },
-      "matchedOperations": 93
+      "matchedOperations": 128
     },
     {
       "directory": "network",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -145,16 +145,16 @@
       "population": 1007,
       "available": 1000,
       "counts": {
-        "generated": 584,
+        "generated": 601,
         "generated type": 166,
-        "skipped": 250,
+        "skipped": 233,
         "unavailable": 7
       },
-      "matchedOperations": 665
+      "matchedOperations": 682
     },
     {
       "directory": "observation",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -178,7 +178,7 @@
     },
     {
       "directory": "spatial",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -193,15 +193,15 @@
       "population": 1033,
       "available": 1033,
       "counts": {
-        "generated": 12,
+        "generated": 363,
         "generated type": 25,
-        "skipped": 996
+        "skipped": 645
       },
-      "matchedOperations": 12
+      "matchedOperations": 369
     },
     {
       "directory": "translation",
-      "generatorRevision": "596cb3f2bcf1e1d6efe30c0f45bce2382e020127",
+      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [

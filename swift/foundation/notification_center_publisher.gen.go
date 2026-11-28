@@ -95,6 +95,34 @@ func (v *NotificationCenterPublisher) SwiftType() (swiftruntime.Type, error) {
 	return v.val.Type(), nil
 }
 
+// NotificationCenter.Publisher.name
+var planNotificationCenterPublisherName = swiftcall.Plan{Symbol: "$sSo20NSNotificationCenterC10FoundationE9PublisherV4nameSo0A4Nameavg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property NotificationCenter.Publisher.name.
+//
+// The name of notifications published by this publisher.
+//
+// Introduced in macOS 10.15.
+//
+// See https://developer.apple.com/documentation/foundation/notificationcenter/publisher/name for the Swift documentation.
+func (v *NotificationCenterPublisher) Name() *ImportedObjectValue {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	bp, err := v.lib.bind(planNotificationCenterPublisherName)
+	if err != nil {
+		return nil
+	}
+	res, err := bp.ExecuteOn(v.val, 0, nil)
+	if err != nil {
+		return nil
+	}
+	if res.R1 == 0 {
+		return nil
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name")
+}
+
 // NotificationCenter.Publisher.object
 var planNotificationCenterPublisherObject = swiftcall.Plan{Symbol: "$sSo20NSNotificationCenterC10FoundationE9PublisherV6objectyXlSgvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
 

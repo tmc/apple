@@ -81,6 +81,57 @@ func (l *Library) BoolGetGeneratedContent(receiver bool) (*GeneratedContent, err
 	return &GeneratedContent{lib: l, val: res}, nil
 }
 
+// Swift.String.generationSchema
+var planStringGenerationSchema = swiftcall.Plan{Symbol: "$sSS16FoundationModelsE16generationSchemaAA010GenerationD0VvgZ", IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// StringGenerationSchema reads Swift property Swift.String.generationSchema.
+func (l *Library) StringGenerationSchema() (*GenerationSchema, error) {
+	if err := l.ready(); err != nil {
+		return nil, err
+	}
+	res, err := l.lib.CallIndirectValue(planStringGenerationSchema, "$s16FoundationModels16GenerationSchemaVMa")
+	if err != nil {
+		return nil, err
+	}
+	return &GenerationSchema{lib: l, val: res}, nil
+}
+
+// Swift.String.init(_:)
+var planNewString = swiftcall.Plan{
+	Symbol: "$sSS16FoundationModelsEySSAA16GeneratedContentVKcfC", Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// NewString calls Swift Swift.String.init(_:).
+func (l *Library) NewString(content *GeneratedContent) (string, error) {
+	bp, err := l.bind(planNewString)
+	if err != nil {
+		return "", err
+	}
+	called := false
+	vcopy0, vptr0, err := l.valClone(content.SwiftValue())
+	if err != nil {
+		return "", err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	called = true
+	res, err := bp.Execute(0, 0, args)
+	if err != nil {
+		return "", err
+	}
+	return swiftgo.DecodeStringResult(res.R1, res.R2, true)
+}
+
 // Swift.Int.generationSchema
 var planIntGenerationSchema = swiftcall.Plan{Symbol: "$sSi16FoundationModelsE16generationSchemaAA010GenerationD0VvgZ", IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
 
@@ -289,4 +340,82 @@ func (l *Library) DoubleGetGeneratedContent(receiver float64) (*GeneratedContent
 		return nil, err
 	}
 	return &GeneratedContent{lib: l, val: res}, nil
+}
+
+// Decimal.generationSchema
+var planDecimalGenerationSchema = swiftcall.Plan{Symbol: "$sSo9NSDecimala16FoundationModelsE16generationSchemaAC010GenerationE0VvgZ", IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// DecimalGenerationSchema reads Swift property Decimal.generationSchema.
+func (l *Library) DecimalGenerationSchema() (*GenerationSchema, error) {
+	if err := l.ready(); err != nil {
+		return nil, err
+	}
+	res, err := l.lib.CallIndirectValue(planDecimalGenerationSchema, "$s16FoundationModels16GenerationSchemaVMa")
+	if err != nil {
+		return nil, err
+	}
+	return &GenerationSchema{lib: l, val: res}, nil
+}
+
+// Decimal.init(_:)
+var planNewDecimal = swiftcall.Plan{
+	Symbol: "$sSo9NSDecimala16FoundationModelsEyAbC16GeneratedContentVKcfC", Throws: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3},
+}
+
+// NewDecimal calls Swift Decimal.init(_:).
+func (l *Library) NewDecimal(content *GeneratedContent) (Decimal, error) {
+	bp, err := l.bind(planNewDecimal)
+	if err != nil {
+		return Decimal{}, err
+	}
+	called := false
+	vcopy0, vptr0, err := l.valClone(content.SwiftValue())
+	if err != nil {
+		return Decimal{}, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	called = true
+	res, err := bp.Execute(0, 0, args)
+	if err != nil {
+		return Decimal{}, err
+	}
+	return Decimal{Lane0: uint64(res.R1), Lane1: uint64(res.R2), Lane2: uint32(res.R3)}, nil
+}
+
+// Decimal.generatedContent
+var planDecimalGetGeneratedContent = swiftcall.Plan{
+	Symbol: "$sSo9NSDecimala16FoundationModelsE16generatedContentAC09GeneratedE0Vvg", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 3}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// DecimalGetGeneratedContent reads Swift property Decimal.generatedContent.
+func (l *Library) DecimalGetGeneratedContent(receiver Decimal) (*GeneratedContent, error) {
+	bp, err := l.bind(planDecimalGetGeneratedContent)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		{Lo: uintptr(receiver.Lane0), Hi: uintptr(receiver.Lane1), W3: uintptr(receiver.Lane2), Kind: swiftcall.KindInt},
+	}
+	retType, err := l.lib.TypeByAccessor("$s16FoundationModels16GeneratedContentVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := l.callBoundIndirectValue(bp, nil, retType, args)
+	if err != nil {
+		return nil, err
+	}
+	return &GeneratedContent{lib: l, val: retVal}, nil
 }

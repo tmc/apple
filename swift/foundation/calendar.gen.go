@@ -577,6 +577,170 @@ func (v *Calendar) MinimumDaysInFirstWeek() int {
 	return int(res.R1)
 }
 
+// Calendar.minimumRange(of:)
+var planCalendarMinimumRange = swiftcall.Plan{
+	Symbol: "$s10Foundation8CalendarV12minimumRange2ofSnySiGSgAC9ComponentO_tF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3},
+}
+
+// MinimumRange calls Swift method Calendar.minimumRange(of:).
+//
+// Returns the minimum range limits of the values that a given component can take on.
+//
+// As an example, in the Gregorian calendar the minimum range of values for the Day component is 1-28.
+//
+// # Swift parameters
+//
+//   - component: A component to calculate a range for.
+//
+// # Return value
+//
+// The range, or nil if it could not be calculated.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/calendar/minimumrange%28of:%29 for the Swift documentation.
+func (v *Calendar) MinimumRange(component *CalendarComponent) ([2]int, bool) {
+	if v == nil || v.val == nil {
+		return [2]int{}, false
+	}
+	bp, err := v.lib.bind(planCalendarMinimumRange)
+	if err != nil {
+		return [2]int{}, false
+	}
+	varg0, err := v.lib.valArgPtr(component.SwiftValue())
+	if err != nil {
+		return [2]int{}, false
+	}
+	args := []swiftcall.Arg{
+		varg0,
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	runtime.KeepAlive(component.val)
+	if err != nil {
+		return [2]int{}, false
+	}
+	if res.R3&0xff != 0 {
+		return [2]int{}, false
+	}
+	return [2]int{int(res.R1), int(res.R2)}, true
+}
+
+// Calendar.maximumRange(of:)
+var planCalendarMaximumRange = swiftcall.Plan{
+	Symbol: "$s10Foundation8CalendarV12maximumRange2ofSnySiGSgAC9ComponentO_tF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3},
+}
+
+// MaximumRange calls Swift method Calendar.maximumRange(of:).
+//
+// The maximum range limits of the values that a given component can take on.
+//
+// As an example, in the Gregorian calendar the maximum range of values for the Day component is 1-31.
+//
+// # Swift parameters
+//
+//   - component: A component to calculate a range for.
+//
+// # Return value
+//
+// The range, or nil if it could not be calculated.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/calendar/maximumrange%28of:%29 for the Swift documentation.
+func (v *Calendar) MaximumRange(component *CalendarComponent) ([2]int, bool) {
+	if v == nil || v.val == nil {
+		return [2]int{}, false
+	}
+	bp, err := v.lib.bind(planCalendarMaximumRange)
+	if err != nil {
+		return [2]int{}, false
+	}
+	varg0, err := v.lib.valArgPtr(component.SwiftValue())
+	if err != nil {
+		return [2]int{}, false
+	}
+	args := []swiftcall.Arg{
+		varg0,
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	runtime.KeepAlive(component.val)
+	if err != nil {
+		return [2]int{}, false
+	}
+	if res.R3&0xff != 0 {
+		return [2]int{}, false
+	}
+	return [2]int{int(res.R1), int(res.R2)}, true
+}
+
+// Calendar.range(of:in:for:)
+var planCalendarRange = swiftcall.Plan{
+	Symbol: "$s10Foundation8CalendarV5range2of2in3forSnySiGSgAC9ComponentO_AkA4DateVtF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3},
+}
+
+// Range calls Swift method Calendar.range(of:in:for:).
+//
+// Returns the range of absolute time values that a smaller calendar component (such as a day) can take on in a larger calendar component (such as a month) that includes a specified absolute time.
+//
+// You can use this method to calculate, for example, the range the day component can take on in the month in which date lies.
+//
+// # Swift parameters
+//
+//   - smaller: The smaller calendar component.
+//   - larger: The larger calendar component.
+//   - date: The absolute time for which the calculation is performed.
+//
+// # Return value
+//
+// The range of absolute time values smaller can take on in larger at the time specified by date. Returns nil if larger is not logically bigger than smaller in the calendar, or the given combination of components does not make sense (or is a computation which is undefined).
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/calendar/range%28of:in:for:%29 for the Swift documentation.
+func (v *Calendar) Range(smaller *CalendarComponent, larger *CalendarComponent, date *Date) ([2]int, bool) {
+	if v == nil || v.val == nil {
+		return [2]int{}, false
+	}
+	bp, err := v.lib.bind(planCalendarRange)
+	if err != nil {
+		return [2]int{}, false
+	}
+	varg0, err := v.lib.valArgPtr(smaller.SwiftValue())
+	if err != nil {
+		return [2]int{}, false
+	}
+	varg1, err := v.lib.valArgPtr(larger.SwiftValue())
+	if err != nil {
+		return [2]int{}, false
+	}
+	varg2, err := v.lib.valArgPtr(date.SwiftValue())
+	if err != nil {
+		return [2]int{}, false
+	}
+	args := []swiftcall.Arg{
+		varg0,
+		varg1,
+		varg2,
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	runtime.KeepAlive(smaller.val)
+	runtime.KeepAlive(larger.val)
+	runtime.KeepAlive(date.val)
+	if err != nil {
+		return [2]int{}, false
+	}
+	if res.R3&0xff != 0 {
+		return [2]int{}, false
+	}
+	return [2]int{int(res.R1), int(res.R2)}, true
+}
+
 // Calendar.dateInterval(of:for:)
 var planCalendarDateInterval = swiftcall.Plan{
 	Symbol: "$s10Foundation8CalendarV12dateInterval2of3forAA04DateD0VSgAC9ComponentO_AA0G0VtF", Self: swiftcall.SelfPointer, IndirectResult: true,
@@ -1137,14 +1301,15 @@ var planCalendarCompare = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/calendar/compare%28_:to:togranularity:%29 for the Swift documentation.
-func (v *Calendar) Compare(date1 *Date, date2 *Date, component *CalendarComponent) *ComparisonResult {
+func (v *Calendar) Compare(date1 *Date, date2 *Date, component *CalendarComponent) int {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planCalendarCompare, "$sSo18NSComparisonResultVMa", 8, swiftgo.ValPtr(date1.SwiftValue()), swiftgo.ValPtr(date2.SwiftValue()), swiftgo.ValPtr(component.SwiftValue())); err == nil {
-		return &ComparisonResult{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planCalendarCompare, v.val, false, swiftgo.ValPtr(date1.SwiftValue()), swiftgo.ValPtr(date2.SwiftValue()), swiftgo.ValPtr(component.SwiftValue()))
+	if err != nil {
+		return 0
 	}
-	return nil
+	return int(res.R1)
 }
 
 // Calendar.isDate(_:equalTo:toGranularity:)
@@ -1973,6 +2138,68 @@ func (v *Calendar) CustomMirror() *Mirror {
 		return &Mirror{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// Calendar._conditionallyBridgeFromObjectiveC(_:result:)
+var planCalendarTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation8CalendarV34_conditionallyBridgeFromObjectiveC_6resultSbSo10NSCalendarC_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method Calendar._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t CalendarType) ConditionallyBridgeFromObjectiveC(source *NSCalendar, seed *Calendar) (*Calendar, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planCalendarTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation8CalendarVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &Calendar{lib: t.lib, val: value}, nil
+}
+
+// CalendarConditionallyBridgeFromObjectiveC calls Swift method Calendar._conditionallyBridgeFromObjectiveC(_:result:).
+func CalendarConditionallyBridgeFromObjectiveC(input *NSCalendar, result *Calendar) (*Calendar, error) {
+	return Default().Calendar().ConditionallyBridgeFromObjectiveC(input, result)
 }
 
 // Calendar._unconditionallyBridgeFromObjectiveC(_:)

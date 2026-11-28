@@ -37,3 +37,123 @@ type MTLSamplePosition struct {
 	// See https://developer.apple.com/documentation/metal/mtlsampleposition/y for the Swift documentation.
 	Y float32
 }
+
+// MTLOrigin passes the Swift Metal.MTLOrigin record as ordered ABI lanes.
+//
+// The coordinates for the front upper-left corner of a region.
+//
+// # Creating origin points
+//
+//   - init()
+//   - init(x:y:z:)
+//   - MTLOriginMake(_:_:_:)
+//
+// # Getting and setting coordinate values
+//
+//   - x
+//   - y
+//   - z
+//
+// See https://developer.apple.com/documentation/metal/mtlorigin for the Swift documentation.
+type MTLOrigin struct {
+	Lane0 int
+	Lane1 int
+	Lane2 int
+}
+
+// MTLResourceID passes the Swift Metal.MTLResourceID record as ordered ABI lanes.
+//
+// # Initializers
+//
+//   - init()
+//
+// Introduced in macOS 13.0.
+//
+// See https://developer.apple.com/documentation/metal/mtlresourceid for the Swift documentation.
+type MTLResourceID struct {
+	Lane0 uint64
+}
+
+// MTLScissorRect passes the Swift Metal.MTLScissorRect record as ordered ABI lanes.
+//
+// A rectangle for the scissor fragment test.
+//
+// # Creating a scissor rectangle
+//
+//   - init()
+//   - init(x:y:width:height:)
+//
+// # Specifying scissor boundaries
+//
+//   - height
+//   - width
+//   - x
+//   - y
+//
+// See https://developer.apple.com/documentation/metal/mtlscissorrect for the Swift documentation.
+type MTLScissorRect struct {
+	Lane0 int
+	Lane1 int
+	Lane2 int
+	Lane3 int
+}
+
+// MTLSize passes the Swift Metal.MTLSize record as ordered ABI lanes.
+//
+// A type that represents one, two, or three dimensions of a type instance, such as an array or texture.
+//
+// Metal has many types that represent arrays of discrete elements, such as:
+//
+//   - A texture, which has an array of pixel elements
+//
+//   - A thread grid, which has an array of computational threads
+//
+// Types and methods that work with these array-like types frequently have an MTLSize property or parameter that refers to the extents of a specific instance of the type, or a region within the instance.
+//
+// Treat each size instance as a measure of something in 3D, even if it represents something with only one or two dimensions, by assigning 1 to the irrelevant dimensions.
+//
+// The following are some examples for setting a size for an instance that has less than three dimentions:
+//
+//   - For a 2D texture that has a height and width of 5, set a size’s depth property to 1 so that it represents [5, 5, 1].
+//
+//   - For a 1D array with length 42, set a size’s height, depth properties to 1, so that it represents [42, 1, 1].
+//
+// # Creating a size instance
+//
+//   - init()
+//   - init(width:height:depth:)
+//   - MTLSizeMake(_:_:_:)
+//
+// # Accessing a size’s dimensions
+//
+//   - width
+//   - height
+//   - depth
+//
+// See https://developer.apple.com/documentation/metal/mtlsize for the Swift documentation.
+type MTLSize struct {
+	Lane0 int
+	Lane1 int
+	Lane2 int
+}
+
+// MTLVertexAmplificationViewMapping passes the Swift Metal.MTLVertexAmplificationViewMapping record as ordered ABI lanes.
+//
+// An offset applied to a render target index and viewport index.
+//
+// # Creating a view mapping
+//
+//   - init()
+//   - init(viewportArrayIndexOffset:renderTargetArrayIndexOffset:)
+//
+// # Specifying mapping offsets
+//
+//   - renderTargetArrayIndexOffset
+//   - viewportArrayIndexOffset
+//
+// Introduced in macOS 10.15.4.
+//
+// See https://developer.apple.com/documentation/metal/mtlvertexamplificationviewmapping for the Swift documentation.
+type MTLVertexAmplificationViewMapping struct {
+	Lane0 uint64
+}

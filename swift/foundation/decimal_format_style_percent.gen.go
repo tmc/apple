@@ -530,6 +530,33 @@ func (v *DecimalFormatStylePercent) Notation(notation *DecimalFormatStylePercent
 	return nil
 }
 
+// Decimal.FormatStyle.Percent.format(_:)
+var planDecimalFormatStylePercentFormat = swiftcall.Plan{
+	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV6formatySSABF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 3}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// Format calls Swift method Decimal.FormatStyle.Percent.format(_:).
+func (v *DecimalFormatStylePercent) Format(value Decimal) string {
+	if v == nil || v.val == nil {
+		return ""
+	}
+	bp, err := v.lib.bind(planDecimalFormatStylePercentFormat)
+	if err != nil {
+		return ""
+	}
+	args := []swiftcall.Arg{
+		{Lo: uintptr(value.Lane0), Hi: uintptr(value.Lane1), W3: uintptr(value.Lane2), Kind: swiftcall.KindInt},
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return ""
+	}
+	strOut, _ := swiftgo.DecodeStringResult(res.R1, res.R2, true)
+	return strOut
+}
+
 // Decimal.FormatStyle.Percent.locale(_:)
 var planDecimalFormatStylePercentLocaleLocale = swiftcall.Plan{
 	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV6localeyAgC6LocaleVF", Self: swiftcall.SelfPointer, IndirectResult: true,
@@ -664,6 +691,29 @@ func (v *DecimalFormatStylePercent) HashValue() (int, error) {
 		return 0, err
 	}
 	return int(res.R1), nil
+}
+
+// Decimal.FormatStyle.Percent.parseStrategy
+var planDecimalFormatStylePercentParseStrategy = swiftcall.Plan{Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV13parseStrategyAbCE05ParseG0Vy_AGGvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// ParseStrategy reads Swift property Decimal.FormatStyle.Percent.parseStrategy.
+func (v *DecimalFormatStylePercent) ParseStrategy() *DecimalParseStrategyDecimalFormatStylePercent {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	bp, err := v.lib.bind(planDecimalFormatStylePercentParseStrategy)
+	if err != nil {
+		return nil
+	}
+	retType, err := v.lib.lib.TypeByMangledName("So9NSDecimala10FoundationE13ParseStrategyVy_AbCE11FormatStyleV7PercentVG")
+	if err != nil {
+		return nil
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, nil)
+	if err != nil {
+		return nil
+	}
+	return &DecimalParseStrategyDecimalFormatStylePercent{lib: v.lib, val: retVal}
 }
 
 // Foundation.ParseableFormatStyle.percent

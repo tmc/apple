@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -89,6 +90,35 @@ func (v *FileHandleDataAvailableMessage) SwiftType() (swiftruntime.Type, error) 
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// FileHandle.DataAvailableMessage.name
+var planFileHandleDataAvailableMessageTypeName = swiftcall.Plan{Symbol: "$sSo12NSFileHandleC10FoundationE20DataAvailableMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property FileHandle.DataAvailableMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t FileHandleDataAvailableMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planFileHandleDataAvailableMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// FileHandleDataAvailableMessageName reads Swift property FileHandle.DataAvailableMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func FileHandleDataAvailableMessageName() (*ImportedObjectValue, error) {
+	return Default().FileHandleDataAvailableMessage().Name()
 }
 
 // FileHandle.DataAvailableMessage.init()
