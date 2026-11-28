@@ -2,7 +2,11 @@
 set -euo pipefail
 
 selected=
-if [[ ${1:-} == --framework && $# -ge 2 ]]; then
+if [[ ${1:-} == --framework ]]; then
+	if [[ -z ${2:-} ]]; then
+		echo "--framework requires a Swift module name" >&2
+		exit 2
+	fi
 	selected=$2
 	shift 2
 fi
@@ -93,6 +97,9 @@ generate FoundationModels foundationmodels 26.0 -external-types "$root/internal/
 generate Observation observation 14.0 -protocol Swift.Encoder -protocol Swift.Decoder
 generate Metal metal 14.0 -external-types "$root/internal/gen/metal-external-types.json"
 generate Network network 14.0
+generate Spatial spatial 14.0
+generate AppleArchive applearchive 14.0
+generate Translation translation 14.0
 
 if ((${#packages[@]} == 0)); then
 	echo "unknown Swift framework: $selected" >&2
