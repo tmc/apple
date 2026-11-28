@@ -3,7 +3,7 @@
   "packages": [
     {
       "directory": "applearchive",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -26,7 +26,7 @@
     },
     {
       "directory": "cryptokit",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -49,7 +49,7 @@
     },
     {
       "directory": "foundation",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -81,7 +81,7 @@
     },
     {
       "directory": "foundationmodels",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos26.0",
       "minimumMacOS": "26.0",
       "interfaces": [
@@ -106,7 +106,7 @@
     },
     {
       "directory": "metal",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -130,7 +130,7 @@
     },
     {
       "directory": "network",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -154,7 +154,7 @@
     },
     {
       "directory": "observation",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -178,7 +178,7 @@
     },
     {
       "directory": "spatial",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
@@ -201,7 +201,7 @@
     },
     {
       "directory": "translation",
-      "generatorRevision": "7b21ed88d42fa62b54b2e8a89312955dd9be714a",
+      "generatorRevision": "dc1a5df571b4c7e3cc46b2150f73e8abd836ffd4",
       "generationTarget": "arm64-apple-macos14.0",
       "minimumMacOS": "14.0",
       "interfaces": [
