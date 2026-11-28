@@ -11,6 +11,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/metal"
+	"github.com/tmc/apple/x/unifiedtrace"
 )
 
 const metalKernelSource = `
@@ -151,6 +152,7 @@ type GPUContext struct {
 	Device     metal.MTLDeviceObject
 	DeviceName string
 	Queue      metal.MTLCommandQueue
+	Recorder   *unifiedtrace.Recorder
 	fillPipe   metal.MTLComputePipelineState
 	reducePipe metal.MTLComputePipelineState
 }
@@ -222,8 +224,18 @@ func (g *GPUContext) FillTensor(slab *MetalSlab, rank uint32) error {
 		metal.MTLSize{Width: tg, Height: 1, Depth: 1},
 	)
 	enc.EndEncoding()
+	var commitNS uint64
+	if g.Recorder != nil {
+		commitNS = g.Recorder.Clock().AbsoluteNowNS()
+	}
 	cb.Commit()
 	cb.WaitUntilCompleted()
+	if g.Recorder != nil {
+		g.Recorder.RecordCommandBuffer("metal.fill_tensor", commitNS, cb, map[string]any{
+			"rank":  rank,
+			"elems": slab.elemLen,
+		})
+	}
 	return nil
 }
 
@@ -254,8 +266,17 @@ func (g *GPUContext) ReduceAdd(dst, src *MetalSlab) error {
 		metal.MTLSize{Width: tg, Height: 1, Depth: 1},
 	)
 	enc.EndEncoding()
+	var commitNS uint64
+	if g.Recorder != nil {
+		commitNS = g.Recorder.Clock().AbsoluteNowNS()
+	}
 	cb.Commit()
 	cb.WaitUntilCompleted()
+	if g.Recorder != nil {
+		g.Recorder.RecordCommandBuffer("metal.reduce_add", commitNS, cb, map[string]any{
+			"elems": dst.elemLen,
+		})
+	}
 	return nil
 }
 

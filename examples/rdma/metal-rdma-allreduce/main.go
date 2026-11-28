@@ -17,6 +17,8 @@ import (
 	"log"
 	"os"
 	"time"
+
+	"github.com/tmc/apple/x/unifiedtrace"
 )
 
 func main() {
@@ -29,6 +31,7 @@ func main() {
 	chunk := flag.Int("chunk", defaultRDMAFrameBytes, "RDMA frame size in bytes for two-node mode")
 	allowRTR := flag.Bool("allow-rtr", false, "explicitly allow QP INIT->RTR transition in two-node mode")
 	timeout := flag.Duration("timeout", 30*time.Second, "two-node OOB/transfer timeout")
+	unifiedTrace := flag.String("unified-trace", "", "optional path to write Perfetto/Chrome unified trace JSON (GPU + RDMA + GC)")
 	flag.Parse()
 
 	gpu, err := NewGPUContext()
@@ -36,9 +39,24 @@ func main() {
 		log.Fatalf("metal-rdma-allreduce: %v", err)
 	}
 
+	var rec *unifiedtrace.Recorder
+	if *unifiedTrace != "" {
+		rec, err = unifiedtrace.NewRecorder(gpu.Device, nil)
+		if err != nil {
+			log.Fatalf("metal-rdma-allreduce: unifiedtrace.NewRecorder: %v", err)
+		}
+		if err := rec.Start(); err != nil {
+			log.Fatalf("metal-rdma-allreduce: unifiedtrace.Start: %v", err)
+		}
+		gpu.Recorder = rec
+	}
+
 	switch *mode {
 	case "loopback":
 		if err := runLoopback(gpu, *elems, *device); err != nil {
+			if rec != nil {
+				_, _ = rec.Stop()
+			}
 			log.Fatalf("metal-rdma-allreduce: %v", err)
 		}
 	case "two-node":
@@ -52,8 +70,12 @@ func main() {
 			FrameSize: *chunk,
 			AllowRTR:  *allowRTR,
 			Timeout:   *timeout,
+			Recorder:  rec,
 		})
 		if err != nil {
+			if rec != nil {
+				_, _ = rec.Stop()
+			}
 			log.Fatalf("metal-rdma-allreduce: %v", err)
 		}
 		bw := float64(res.PayloadBytes) / res.ExchangeTime.Seconds() / (1 << 20)
@@ -62,9 +84,42 @@ func main() {
 		fmt.Printf("allreduce: bytes=%d exchange=%v (%.2f MiB/s) gpu_reduce=%v checksum=%.2f\n",
 			res.PayloadBytes, res.ExchangeTime.Round(time.Microsecond), bw, res.ReduceTime.Round(time.Microsecond), res.TensorSum)
 	default:
+		if rec != nil {
+			_, _ = rec.Stop()
+		}
 		fmt.Fprintf(os.Stderr, "unknown -mode %q (want loopback or two-node)\n", *mode)
 		os.Exit(2)
 	}
+
+	if rec != nil {
+		tl, err := writeUnifiedTrace(rec, *unifiedTrace)
+		if err != nil {
+			log.Fatalf("metal-rdma-allreduce: %v", err)
+		}
+		sum := tl.Summarize()
+		fmt.Printf("unified_trace: path=%s gpu_events=%d signposts=%d stw_pauses=%d stw_overlap_gpu=%v\n",
+			*unifiedTrace, sum.GPUEventCount, sum.SignpostCount, sum.STWCount, time.Duration(sum.STWOverlapGPUNS))
+	}
+}
+
+func writeUnifiedTrace(rec *unifiedtrace.Recorder, path string) (*unifiedtrace.Timeline, error) {
+	tl, err := rec.Stop()
+	if err != nil {
+		return nil, fmt.Errorf("stop unified trace: %w", err)
+	}
+	f, err := os.Create(path)
+	if err != nil {
+		return nil, fmt.Errorf("create unified trace %s: %w", path, err)
+	}
+	writeErr := tl.WriteChromeTrace(f)
+	closeErr := f.Close()
+	if writeErr != nil {
+		return nil, fmt.Errorf("write unified trace %s: %w", path, writeErr)
+	}
+	if closeErr != nil {
+		return nil, fmt.Errorf("close unified trace %s: %w", path, closeErr)
+	}
+	return tl, nil
 }
 
 func runLoopback(gpu *GPUContext, elems int, preferredDevice string) error {
@@ -98,14 +153,27 @@ func runLoopback(gpu *GPUContext, elems int, preferredDevice string) error {
 	fmt.Printf("zero_copy_va: rank0_send=%#x (MTLBuffer.Contents == mmap base, page-aligned)\n", send0.Addr())
 
 	// 2. Dispatch Metal compute kernels to populate both ranks' tensors in place.
+	var fillSpan *unifiedtrace.SignpostSpan
+	if gpu.Recorder != nil {
+		fillSpan = gpu.Recorder.BeginSignpost("gpu.fill", map[string]any{"elems": elems})
+	}
 	fillStart := time.Now()
 	if err := gpu.FillTensor(send0, 0); err != nil {
+		if fillSpan != nil {
+			fillSpan.End()
+		}
 		return err
 	}
 	if err := gpu.FillTensor(send1, 1); err != nil {
+		if fillSpan != nil {
+			fillSpan.End()
+		}
 		return err
 	}
 	fillDur := time.Since(fillStart)
+	if fillSpan != nil {
+		fillSpan.End()
+	}
 
 	sum0, err := VerifyTensor(send0.Float32s(), func(i int) float32 { return ExpectedRankValue(0, i) })
 	if err != nil {
@@ -138,19 +206,39 @@ func runLoopback(gpu *GPUContext, elems int, preferredDevice string) error {
 
 	// 4. Execute the 2-rank exchange over local TCP loopback (honest single-host fallback)
 	// directly reading/writing the page-aligned MTLBuffer slabs, then reduce on GPU.
+	var exchangeSpan *unifiedtrace.SignpostSpan
+	if gpu.Recorder != nil {
+		exchangeSpan = gpu.Recorder.BeginSignpost("loopback.exchange", map[string]any{"bytes": len(send0.PayloadBytes())})
+	}
 	exchangeDur, err := LoopbackTCPExchange(send0, recv0, send1, recv1)
+	if exchangeSpan != nil {
+		exchangeSpan.End()
+	}
 	if err != nil {
 		return fmt.Errorf("loopback exchange: %w", err)
 	}
 
+	var reduceSpan *unifiedtrace.SignpostSpan
+	if gpu.Recorder != nil {
+		reduceSpan = gpu.Recorder.BeginSignpost("gpu.reduce_add", map[string]any{"elems": elems})
+	}
 	reduceStart := time.Now()
 	if err := gpu.ReduceAdd(send0, recv0); err != nil {
+		if reduceSpan != nil {
+			reduceSpan.End()
+		}
 		return err
 	}
 	if err := gpu.ReduceAdd(send1, recv1); err != nil {
+		if reduceSpan != nil {
+			reduceSpan.End()
+		}
 		return err
 	}
 	reduceDur := time.Since(reduceStart)
+	if reduceSpan != nil {
+		reduceSpan.End()
+	}
 
 	wantFn := func(i int) float32 { return ExpectedRankValue(0, i) + ExpectedRankValue(1, i) }
 	gotSum0, err := VerifyTensor(send0.Float32s(), wantFn)

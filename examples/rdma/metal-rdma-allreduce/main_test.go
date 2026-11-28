@@ -4,12 +4,15 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"math"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/tmc/apple/rdma"
 	xrdma "github.com/tmc/apple/x/rdma"
+	"github.com/tmc/apple/x/unifiedtrace"
 )
 
 func TestMetalZeroCopyBufferRoundtrip(t *testing.T) {
@@ -227,4 +230,51 @@ func TestTwoNodeHandshakeAndRTRAttr(t *testing.T) {
 	if mask != xrdma.RTRAttrMask {
 		t.Fatalf("mask=%#x, want %#x", mask, xrdma.RTRAttrMask)
 	}
+}
+
+func TestUnifiedTraceOutput(t *testing.T) {
+	gpu, err := NewGPUContext()
+	if err != nil {
+		t.Fatalf("NewGPUContext: %v", err)
+	}
+	rec, err := unifiedtrace.NewRecorder(gpu.Device, nil)
+	if err != nil {
+		t.Fatalf("NewRecorder: %v", err)
+	}
+	if err := rec.Start(); err != nil {
+		t.Fatalf("Recorder.Start: %v", err)
+	}
+	gpu.Recorder = rec
+
+	if err := runLoopback(gpu, 16384, ""); err != nil {
+		_, _ = rec.Stop()
+		t.Fatalf("runLoopback: %v", err)
+	}
+
+	tracePath := filepath.Join(t.TempDir(), "trace.json")
+	tl, err := writeUnifiedTrace(rec, tracePath)
+	if err != nil {
+		t.Fatalf("writeUnifiedTrace: %v", err)
+	}
+	sum := tl.Summarize()
+	if sum.GPUEventCount < 4 {
+		t.Fatalf("GPUEventCount = %d, want >= 4", sum.GPUEventCount)
+	}
+	if sum.SignpostCount < 3 {
+		t.Fatalf("SignpostCount = %d, want >= 3", sum.SignpostCount)
+	}
+
+	raw, err := os.ReadFile(tracePath)
+	if err != nil {
+		t.Fatalf("ReadFile(%s): %v", tracePath, err)
+	}
+	var ct unifiedtrace.ChromeTrace
+	if err := json.Unmarshal(raw, &ct); err != nil {
+		t.Fatalf("Unmarshal ChromeTrace: %v", err)
+	}
+	if len(ct.TraceEvents) == 0 {
+		t.Fatal("ChromeTrace has no traceEvents")
+	}
+	t.Logf("unified trace verified: path=%s events=%d gpu=%d signposts=%d stw=%d",
+		tracePath, len(ct.TraceEvents), sum.GPUEventCount, sum.SignpostCount, sum.STWCount)
 }

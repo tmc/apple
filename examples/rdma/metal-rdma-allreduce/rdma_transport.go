@@ -16,6 +16,7 @@ import (
 
 	"github.com/tmc/apple/rdma"
 	xrdma "github.com/tmc/apple/x/rdma"
+	"github.com/tmc/apple/x/unifiedtrace"
 )
 
 const (
@@ -343,6 +344,7 @@ type TwoNodeConfig struct {
 	FrameSize int
 	AllowRTR  bool
 	Timeout   time.Duration
+	Recorder  *unifiedtrace.Recorder
 }
 
 // TwoNodeResult captures metrics from a two-node Metal-RDMA allreduce run.
@@ -457,17 +459,30 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 	defer func() { _, _ = rdma.IbvDestroyCq(cq) }()
 
 	// Register the exact MTLBuffer backing slabs as RDMA MRs (zero copy).
+	var mrSpan *unifiedtrace.SignpostSpan
+	if cfg.Recorder != nil {
+		mrSpan = cfg.Recorder.BeginSignpost("rdma.mr_register", map[string]any{"bytes": sendSlab.AlignedBytes()})
+	}
 	sendMR, err := rdma.IbvRegMr(pd, sendSlab.Addr(), uintptr(sendSlab.AlignedBytes()), rdma.IBV_ACCESS_LOCAL_WRITE)
 	if err != nil {
+		if mrSpan != nil {
+			mrSpan.End()
+		}
 		return nil, fmt.Errorf("ibv_reg_mr(send MetalSlab): %w", err)
 	}
 	defer func() { _, _ = rdma.IbvDeregMr(sendMR) }()
 
 	recvMR, err := rdma.IbvRegMr(pd, recvSlab.Addr(), uintptr(recvSlab.AlignedBytes()), rdma.IBV_ACCESS_LOCAL_WRITE)
 	if err != nil {
+		if mrSpan != nil {
+			mrSpan.End()
+		}
 		return nil, fmt.Errorf("ibv_reg_mr(recv MetalSlab): %w", err)
 	}
 	defer func() { _, _ = rdma.IbvDeregMr(recvMR) }()
+	if mrSpan != nil {
+		mrSpan.End()
+	}
 
 	qpInit := rdma.IbvQPInitAttr{
 		SendCQ: cq,
@@ -592,6 +607,14 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 	var badRecv *rdma.IbvRecvWR
 	var wcs [8]rdma.IbvWC
 
+	var exchangeSpan *unifiedtrace.SignpostSpan
+	if cfg.Recorder != nil {
+		exchangeSpan = cfg.Recorder.BeginSignpost("rdma.exchange", map[string]any{
+			"payload_bytes": payloadLen,
+			"frame_size":    frameSize,
+			"rank":          rank,
+		})
+	}
 	exchangeStart := time.Now()
 	var wrSeq uint64 = 1
 	for off := 0; off < payloadLen; off += frameSize {
@@ -610,11 +633,17 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 		recvWR = rdma.IbvRecvWR{WRID: recvID, SGList: &recvSGE, NumSGE: 1}
 		badRecv = nil
 		if rc := poster.PostRecv(&recvWR, &badRecv); rc != 0 {
+			if exchangeSpan != nil {
+				exchangeSpan.End()
+			}
 			return nil, fmt.Errorf("ibv_post_recv(off=%d): rc=%d", off, rc)
 		}
 
 		// Sync with peer so its recv WR is posted before UC send fires.
 		if err := oobBarrier(conn); err != nil {
+			if exchangeSpan != nil {
+				exchangeSpan.End()
+			}
 			return nil, fmt.Errorf("OOB chunk barrier at off=%d: %w", off, err)
 		}
 
@@ -632,23 +661,42 @@ func RunTwoNodeRDMAAllReduce(ctx context.Context, gpu *GPUContext, cfg TwoNodeCo
 		}
 		badSend = nil
 		if rc := poster.PostSend(&sendWR, &badSend); rc != 0 {
+			if exchangeSpan != nil {
+				exchangeSpan.End()
+			}
 			return nil, fmt.Errorf("ibv_post_send(off=%d): rc=%d", off, rc)
 		}
 
 		if err := pollSendRecvPair(ctx, poller, wcs[:], sendID, recvID, chunk); err != nil {
+			if exchangeSpan != nil {
+				exchangeSpan.End()
+			}
 			return nil, fmt.Errorf("poll CQ at off=%d: %w", off, err)
 		}
 	}
 	exchangeDur := time.Since(exchangeStart)
+	if exchangeSpan != nil {
+		exchangeSpan.End()
+	}
 	runtime.KeepAlive(sendSlab)
 	runtime.KeepAlive(recvSlab)
 
 	// 7. Reduce in-place on GPU: sendSlab[i] += recvSlab[i].
+	var reduceSpan *unifiedtrace.SignpostSpan
+	if cfg.Recorder != nil {
+		reduceSpan = cfg.Recorder.BeginSignpost("gpu.reduce_add", map[string]any{"elems": cfg.Elems})
+	}
 	reduceStart := time.Now()
 	if err := gpu.ReduceAdd(sendSlab, recvSlab); err != nil {
+		if reduceSpan != nil {
+			reduceSpan.End()
+		}
 		return nil, fmt.Errorf("GPU reduce_add: %w", err)
 	}
 	reduceDur := time.Since(reduceStart)
+	if reduceSpan != nil {
+		reduceSpan.End()
+	}
 
 	// 8. Verify numerical correctness of the 2-rank sum.
 	sum, err := VerifyTensor(sendSlab.Float32s(), func(i int) float32 {
