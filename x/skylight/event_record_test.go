@@ -1,3 +1,5 @@
+//go:build darwin
+
 package skylight_test
 
 import (
@@ -38,7 +40,7 @@ func TestEventRecordFromCGEvent(t *testing.T) {
 			if ev == 0 {
 				t.Skip("could not create CGEvent (no window server session?)")
 			}
-			defer corefoundation.CFRelease(corefoundation.CFTypeRef(ev))
+			defer corefoundation.CFRelease(cfRefTest(uintptr(ev)))
 
 			rec, err := skylight.EventRecordFromCGEvent(ev)
 			if err != nil {
@@ -84,7 +86,7 @@ func TestEventRecordTailBytes(t *testing.T) {
 	if ev == 0 {
 		t.Skip("could not create CGEvent")
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(ev))
+	defer corefoundation.CFRelease(cfRefTest(uintptr(ev)))
 
 	rec, err := skylight.EventRecordFromCGEvent(ev)
 	if err != nil {

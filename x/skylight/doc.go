@@ -1,3 +1,5 @@
+//go:build darwin
+
 // Package skylight provides high-level, idiomatic Go bindings for macOS WindowServer (SkyLight) features.
 //
 // This package wraps the low-level private SkyLight SPIs in github.com/tmc/apple/private/skylight,

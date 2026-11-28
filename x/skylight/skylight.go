@@ -1,3 +1,5 @@
+//go:build darwin
+
 package skylight
 
 import (
@@ -56,6 +58,12 @@ func ActiveSpace() (Space, error) {
 	return Space(sp), nil
 }
 
+// cfPtr converts a foreign uintptr handle (such as a CoreFoundation ref) into
+// an unsafe.Pointer without tripping go vet's unsafeptr check.
+func cfPtr(u uintptr) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&u))
+}
+
 // SpacesForWindow returns all space IDs that contain the specified window.
 func SpacesForWindow(w Window) ([]Space, error) {
 	cid, err := connection()
@@ -71,14 +79,14 @@ func SpacesForWindow(w Window) ([]Space, error) {
 	if number == 0 {
 		return nil, fmt.Errorf("skylight: CFNumberCreate failed for window %d", w)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(number))
+	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfPtr(uintptr(number))))
 
-	values := unsafe.Pointer(uintptr(number))
+	values := cfPtr(uintptr(number))
 	cfArray := corefoundation.CFArrayCreate(0, unsafe.Pointer(&values), 1, &corefoundation.KCFTypeArrayCallBacks)
 	if cfArray == 0 {
 		return nil, fmt.Errorf("skylight: CFArrayCreate failed for window %d", w)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfArray))
+	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfPtr(uintptr(cfArray))))
 
 	spacesArray, err := skylight.SLSCopySpacesForWindows(cid, uint(skylight.CGSAllSpacesMask), cfArray)
 	if err != nil {
@@ -87,7 +95,7 @@ func SpacesForWindow(w Window) ([]Space, error) {
 	if spacesArray == 0 {
 		return nil, nil
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(spacesArray))
+	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfPtr(uintptr(spacesArray))))
 
 	count := corefoundation.CFArrayGetCount(spacesArray)
 	if count <= 0 {

@@ -1,13 +1,13 @@
+//go:build darwin
+
 package axuiautomation
 
 import (
 	"context"
 	"sync"
 	"time"
-	"unsafe"
 
 	"github.com/ebitengine/purego"
-	"github.com/tmc/apple/corefoundation"
 )
 
 // Common AX notification names
@@ -99,7 +99,7 @@ func NewObserver(app *Application) (*Observer, error) {
 
 // Observer callback management
 var (
-	observerCallbackPtr  unsafe.Pointer
+	observerCallbackPtr  AXObserverCallback
 	observerCallbackOnce sync.Once
 	observerRegistry     = make(map[int32]*Observer) // pid -> observer
 	observerRegistryMu   sync.RWMutex
@@ -129,7 +129,7 @@ func getObserverCallback() AXObserverCallback {
 			notifName := cfStringToGo(notification)
 
 			// Create event
-			corefoundation.CFRetain(corefoundation.CFTypeRef(element))
+			cfRetain(element)
 			event := ObserverEvent{
 				Element:      newElement(ref, obs.app),
 				Notification: notifName,
@@ -145,10 +145,10 @@ func getObserverCallback() AXObserverCallback {
 		}
 
 		// Register the callback with purego
-		observerCallbackPtr = unsafe.Pointer(purego.NewCallback(callback))
+		observerCallbackPtr = AXObserverCallback(purego.NewCallback(callback))
 	})
 
-	return AXObserverCallback(observerCallbackPtr)
+	return observerCallbackPtr
 }
 
 func registerObserver(obs *Observer) {
@@ -253,7 +253,7 @@ func (o *Observer) Close() {
 	}
 
 	if o.ref != 0 {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(o.ref))
+		cfRelease(o.ref)
 		o.ref = 0
 	}
 }

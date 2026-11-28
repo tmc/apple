@@ -1,3 +1,5 @@
+//go:build darwin
+
 package skylight_test
 
 import (

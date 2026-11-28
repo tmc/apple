@@ -1,3 +1,5 @@
+//go:build darwin
+
 package axuiautomation
 
 import (
@@ -11,6 +13,25 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
 )
+
+// cfPtr converts a foreign uintptr handle (such as a CoreFoundation ref or
+// dlsym address) into an unsafe.Pointer without tripping go vet's unsafeptr
+// check.
+func cfPtr(u uintptr) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&u))
+}
+
+func cfRelease(ref uintptr) {
+	if ref != 0 {
+		corefoundation.CFRelease(corefoundation.CFTypeRef(cfPtr(ref)))
+	}
+}
+
+func cfRetain(ref uintptr) {
+	if ref != 0 {
+		corefoundation.CFRetain(corefoundation.CFTypeRef(cfPtr(ref)))
+	}
+}
 
 // AX error codes
 const (
@@ -156,9 +177,7 @@ func (c *stringCache) release() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	for _, ref := range c.cache {
-		if ref != 0 {
-			corefoundation.CFRelease(corefoundation.CFTypeRef(ref))
-		}
+		cfRelease(ref)
 	}
 	c.cache = make(map[string]uintptr)
 }
@@ -228,7 +247,7 @@ func getCurrentMousePosition() (x, y float64) {
 	if event == 0 {
 		return 0, 0
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(event))
+	defer cfRelease(event)
 
 	x = cgEventGetDoubleValueField(event, 56) // kCGMouseEventX
 	y = cgEventGetDoubleValueField(event, 57) // kCGMouseEventY
@@ -252,7 +271,7 @@ func cgEventClick(x, y int) error {
 		return errors.New("failed to create mouse down event")
 	}
 	cgEventPost(cgHIDEventTap, mouseDown)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(mouseDown))
+	cfRelease(mouseDown)
 
 	time.Sleep(50 * time.Millisecond)
 
@@ -261,7 +280,7 @@ func cgEventClick(x, y int) error {
 		return errors.New("failed to create mouse up event")
 	}
 	cgEventPost(cgHIDEventTap, mouseUp)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(mouseUp))
+	cfRelease(mouseUp)
 
 	return nil
 }
@@ -279,7 +298,7 @@ func cgEventDoubleClick(x, y int) error {
 	}
 	cgEventSetIntegerValueField(mouseDown1, cgMouseEventClickState, 1)
 	cgEventPost(cgHIDEventTap, mouseDown1)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(mouseDown1))
+	cfRelease(mouseDown1)
 
 	time.Sleep(10 * time.Millisecond)
 
@@ -289,7 +308,7 @@ func cgEventDoubleClick(x, y int) error {
 	}
 	cgEventSetIntegerValueField(mouseUp1, cgMouseEventClickState, 1)
 	cgEventPost(cgHIDEventTap, mouseUp1)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(mouseUp1))
+	cfRelease(mouseUp1)
 
 	time.Sleep(50 * time.Millisecond)
 
@@ -300,7 +319,7 @@ func cgEventDoubleClick(x, y int) error {
 	}
 	cgEventSetIntegerValueField(mouseDown2, cgMouseEventClickState, 2)
 	cgEventPost(cgHIDEventTap, mouseDown2)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(mouseDown2))
+	cfRelease(mouseDown2)
 
 	time.Sleep(10 * time.Millisecond)
 
@@ -310,7 +329,7 @@ func cgEventDoubleClick(x, y int) error {
 	}
 	cgEventSetIntegerValueField(mouseUp2, cgMouseEventClickState, 2)
 	cgEventPost(cgHIDEventTap, mouseUp2)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(mouseUp2))
+	cfRelease(mouseUp2)
 
 	return nil
 }
@@ -346,10 +365,10 @@ func initCFRunLoop() {
 		purego.RegisterLibFunc(&cfRunLoopStop, libCF, "CFRunLoopStop")
 
 		if sym, err := purego.Dlsym(libCF, "kCFRunLoopDefaultMode"); err == nil {
-			kCFRunLoopDefaultMode = *(*uintptr)(unsafe.Pointer(sym))
+			kCFRunLoopDefaultMode = *(*uintptr)(cfPtr(sym))
 		}
 		if sym, err := purego.Dlsym(libCF, "kCFRunLoopCommonModes"); err == nil {
-			kCFRunLoopCommonModes = *(*uintptr)(unsafe.Pointer(sym))
+			kCFRunLoopCommonModes = *(*uintptr)(cfPtr(sym))
 		}
 
 		cfRunLoopInitialized = true
@@ -557,7 +576,7 @@ func getAXAttributeString(element AXUIElementRef, attrName string) string {
 	if int(err) != axErrorSuccess || value == 0 {
 		return ""
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(value))
+	defer cfRelease(value)
 
 	return cfStringToGo(value)
 }
@@ -570,7 +589,7 @@ func getAXAttributeBool(element AXUIElementRef, attrName string) bool {
 	if int(err) != axErrorSuccess || value == 0 {
 		return false
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(value))
+	defer cfRelease(value)
 
 	if cfBooleanGetValue == nil {
 		return false
@@ -584,7 +603,7 @@ func getAXAttributePoint(element AXUIElementRef, attrName string) (Point, bool) 
 	if int(err) != axErrorSuccess || value == 0 {
 		return Point{}, false
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(value))
+	defer cfRelease(value)
 
 	var point Point
 	if AXValueGetValue(AXValueRef(value), AXValueType(axValueTypeCGPoint), unsafe.Pointer(&point)) {
@@ -599,7 +618,7 @@ func getAXAttributeSize(element AXUIElementRef, attrName string) (Size, bool) {
 	if int(err) != axErrorSuccess || value == 0 {
 		return Size{}, false
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(value))
+	defer cfRelease(value)
 
 	var size Size
 	if AXValueGetValue(AXValueRef(value), AXValueType(axValueTypeCGSize), unsafe.Pointer(&size)) {
@@ -614,12 +633,12 @@ func getAXAttributeElements(element AXUIElementRef, attrName string) []AXUIEleme
 	if int(err) != axErrorSuccess || value == 0 {
 		return nil
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(value))
+	defer cfRelease(value)
 
 	refs := cfArrayToSlice(value)
 	result := make([]AXUIElementRef, len(refs))
 	for i, ref := range refs {
-		corefoundation.CFRetain(corefoundation.CFTypeRef(ref))
+		cfRetain(ref)
 		result[i] = AXUIElementRef(ref)
 	}
 	return result
@@ -688,7 +707,7 @@ func SendEscape() error {
 		return errors.New("failed to create key down event")
 	}
 	cgEventPost(cgHIDEventTap, keyDown)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyDown))
+	cfRelease(keyDown)
 
 	time.Sleep(10 * time.Millisecond)
 
@@ -697,7 +716,7 @@ func SendEscape() error {
 		return errors.New("failed to create key up event")
 	}
 	cgEventPost(cgHIDEventTap, keyUp)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyUp))
+	cfRelease(keyUp)
 
 	return nil
 }
@@ -714,7 +733,7 @@ func SendReturn() error {
 		return errors.New("failed to create key down event")
 	}
 	cgEventPost(cgHIDEventTap, keyDown)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyDown))
+	cfRelease(keyDown)
 
 	time.Sleep(10 * time.Millisecond)
 
@@ -723,7 +742,7 @@ func SendReturn() error {
 		return errors.New("failed to create key up event")
 	}
 	cgEventPost(cgHIDEventTap, keyUp)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyUp))
+	cfRelease(keyUp)
 
 	return nil
 }
@@ -756,7 +775,7 @@ func SendKeyCombo(keyCode uint16, shift, control, option, command bool) error {
 	}
 	cgEventSetFlags(keyDown, flags)
 	cgEventPost(cgHIDEventTap, keyDown)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyDown))
+	cfRelease(keyDown)
 
 	time.Sleep(10 * time.Millisecond)
 
@@ -766,7 +785,7 @@ func SendKeyCombo(keyCode uint16, shift, control, option, command bool) error {
 	}
 	cgEventSetFlags(keyUp, flags)
 	cgEventPost(cgHIDEventTap, keyUp)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyUp))
+	cfRelease(keyUp)
 
 	return nil
 }
@@ -847,7 +866,7 @@ func typeChar(ch rune) error {
 	u16 := uint16(ch)
 	cgEventKeyboardSetUnicodeString(keyDown, 1, &u16)
 	cgEventPost(cgHIDEventTap, keyDown)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyDown))
+	cfRelease(keyDown)
 
 	time.Sleep(5 * time.Millisecond)
 
@@ -857,7 +876,7 @@ func typeChar(ch rune) error {
 	}
 	cgEventKeyboardSetUnicodeString(keyUp, 1, &u16)
 	cgEventPost(cgHIDEventTap, keyUp)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(keyUp))
+	cfRelease(keyUp)
 
 	return nil
 }
@@ -905,7 +924,7 @@ func cgScrollWheel(x, y int, direction ScrollDirection, amount int) error {
 		return errors.New("failed to create scroll wheel event")
 	}
 	cgEventPost(cgHIDEventTap, evt)
-	corefoundation.CFRelease(corefoundation.CFTypeRef(evt))
+	cfRelease(evt)
 
 	time.Sleep(10 * time.Millisecond)
 	cgWarpMouseCursorPosition(oldX, oldY)

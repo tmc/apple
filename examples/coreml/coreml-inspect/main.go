@@ -1,11 +1,13 @@
-// Command predict loads a CoreML model and prints its description as JSON.
+//go:build darwin
+
+// Command coreml-inspect loads a CoreML model and prints its description as JSON.
 //
 // It accepts both compiled (.mlmodelc) and uncompiled (.mlmodel, .mlpackage) model files.
 // Uncompiled models are compiled on the fly before loading.
 //
 // Usage:
 //
-//	predict <path-to-model>
+//	coreml-inspect <path-to-model>
 package main
 
 import (
@@ -51,11 +53,11 @@ type modelInfo struct {
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintf(os.Stderr, "usage: predict <model-path>\n")
+		fmt.Fprintf(os.Stderr, "usage: coreml-inspect <model-path>\n")
 		os.Exit(1)
 	}
 	if err := run(os.Args[1]); err != nil {
-		fmt.Fprintf(os.Stderr, "predict: %v\n", err)
+		fmt.Fprintf(os.Stderr, "coreml-inspect: %v\n", err)
 		os.Exit(1)
 	}
 }
