@@ -1,14 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# == 0 ]]; then
-	set -- "${SWIFTGEN:-}" "${SWIFTGEN_DOC_CACHE:-}"
+selected=
+if [[ ${1:-} == --framework && $# -ge 2 ]]; then
+	selected=$2
+	shift 2
 fi
-if [[ $# != 2 || ! -x "$1" || ! -d "$2" ]]; then
-	echo "usage: $0 /path/to/pinned/swiftgen /path/to/docc-cache" >&2
+case $# in
+0) set -- "${SWIFTGEN:-swiftgen}" "${SWIFTGEN_DOC_CACHE:-$HOME/.appledocs/cache/developer.apple.com/tutorials/data/documentation}" ;;
+1) set -- "$1" "${SWIFTGEN_DOC_CACHE:-$HOME/.appledocs/cache/developer.apple.com/tutorials/data/documentation}" ;;
+2) ;;
+*) echo "usage: $0 [--framework SwiftModule] [swiftgen [docc-cache]]" >&2; exit 2 ;;
+esac
+if ! command_path=$(command -v -- "$1") || [[ ! -x "$command_path" || ! -d "$2" ]]; then
+	echo "expected an executable swiftgen ($1) and a DocC cache directory ($2)" >&2
 	exit 2
 fi
-swiftgen=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+swiftgen=$(cd "$(dirname "$command_path")" && pwd)/$(basename "$command_path")
 doc_cache=$(cd "$2" && pwd)
 root=$(cd "$(dirname "$0")/../.." && pwd)
 gate="$root/internal/swiftgate"
@@ -30,9 +38,14 @@ cleanup() {
 trap cleanup EXIT
 cd "$scratch"
 
+packages=()
 generate() {
 	local framework=$1 pkg=$2 floor=$3
 	shift 3
+	if [[ -n $selected && $selected != "$framework" ]]; then
+		return
+	fi
+	packages+=("$pkg")
 	local census_modules=("$framework")
 	if [[ $framework == Foundation ]]; then
 		census_modules+=(Observation)
@@ -81,11 +94,36 @@ generate Observation observation 14.0 -protocol Swift.Encoder -protocol Swift.De
 generate Metal metal 14.0 -external-types "$root/internal/gen/metal-external-types.json"
 generate Network network 14.0
 
-jq -s '{version: 1, packages: .}' "$scratch/"*.pin.json >"$scratch/baseline.json"
+if ((${#packages[@]} == 0)); then
+	echo "unknown Swift framework: $selected" >&2
+	exit 2
+fi
+jq -s '{version: 1, packages: sort_by(.directory)}' "$scratch/"*.pin.json >"$scratch/baseline.json"
 
-for pkg in foundation cryptokit foundationmodels observation metal network; do
+# Run the static gates against staged bindings before replacing checked-in files.
+stage_gate="$scratch/output/internal/swiftgate"
+mkdir -p "$stage_gate"
+cp "$gate/"*_test.go "$stage_gate/"
+cp "$scratch/baseline.json" "$stage_gate/"
+{
+	printf 'module swiftgate-check\n\n'
+	awk '$1 == "go" { print }' "$root/go.mod"
+} >"$scratch/output/go.mod"
+(cd "$stage_gate" && GOWORK=off go test -count=1)
+
+if [[ -n $selected ]]; then
+	jq --slurpfile staged "$scratch/baseline.json" '
+		($staged[0].packages | map(.directory)) as $updated
+		| .packages |= (map(select(.directory as $dir | $updated | index($dir) | not))
+			+ $staged[0].packages | sort_by(.directory))
+	' "$gate/baseline.json" >"$scratch/install-baseline.json"
+else
+	cp "$scratch/baseline.json" "$scratch/install-baseline.json"
+fi
+
+for pkg in "${packages[@]}"; do
 	mkdir -p "$root/$pkg"
 	find "$root/$pkg" -maxdepth 1 \( -name '*.gen.go' -o -name 'swiftgen.manifest.gen.json' \) -delete
 	cp "$scratch/output/$pkg/"* "$root/$pkg/"
 done
-cp "$scratch/baseline.json" "$gate/"
+cp "$scratch/install-baseline.json" "$gate/baseline.json"
