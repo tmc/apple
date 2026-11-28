@@ -203,10 +203,10 @@ func NewNWConnectionWithInternalConnection(connection objectivec.IObject) NWConn
 }
 
 func (n NWConnection) Cancel() {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("cancel"))
 }
 func (n NWConnection) CancelCurrentEndpoint() {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("cancelCurrentEndpoint"))
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("cancelCurrentEndpoint"))
 }
 func (n NWConnection) CopyCurrentPath() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("copyCurrentPath"))
@@ -217,14 +217,14 @@ func (n NWConnection) CopyError() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (n NWConnection) ForceCancel() {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("forceCancel"))
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("forceCancel"))
 }
 func (n NWConnection) GetConnectedSocket() int32 {
 	rv := objc.SendIfResponds[int32](n.ID, objc.Sel("getConnectedSocket"))
 	return rv
 }
 func (n NWConnection) Start() {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("start"))
 }
 func (n NWConnection) InitWithConnectedSocket(socket int32) NWConnection {
 	rv := objc.SendIfResponds[NWConnection](n.ID, objc.Sel("initWithConnectedSocket:"), socket)

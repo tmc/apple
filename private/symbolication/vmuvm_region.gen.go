@@ -250,7 +250,7 @@ func NewVMUVMRegionWithVMRegionDataEncodedVersionSimpleSerializerError(data *VMU
 }
 
 func (v VMUVMRegion) AddInfoFromRegion(region objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addInfoFromRegion:"), region)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addInfoFromRegion:"), region)
 }
 func (v VMUVMRegion) Address() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("address"))
@@ -273,19 +273,19 @@ func (v VMUVMRegion) DirtyLength() uint64 {
 	return rv
 }
 func (v VMUVMRegion) FixNonEmptyMallocRegionType() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fixNonEmptyMallocRegionType"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("fixNonEmptyMallocRegionType"))
 }
 func (v VMUVMRegion) GetVMRegionAttributeStatusData(data *VMUVMRegionAttributeStatusData) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getVMRegionAttributeStatusData:"), unsafe.Pointer(data))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("getVMRegionAttributeStatusData:"), unsafe.Pointer(data))
 }
 func (v VMUVMRegion) GetVMRegionDataWithSimpleSerializer(data *VMUVMRegionData, serializer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getVMRegionData:withSimpleSerializer:"), unsafe.Pointer(data), serializer)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("getVMRegionData:withSimpleSerializer:"), unsafe.Pointer(data), serializer)
 }
 func (v VMUVMRegion) GetVMRegionDataExtra(extra *VMUVMRegionDataExtra) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getVMRegionDataExtra:"), unsafe.Pointer(extra))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("getVMRegionDataExtra:"), unsafe.Pointer(extra))
 }
 func (v VMUVMRegion) GetVMRegionExclaveFlagsData(data *VMUVMRegionExclaveFlagsData) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getVMRegionExclaveFlagsData:"), unsafe.Pointer(data))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("getVMRegionExclaveFlagsData:"), unsafe.Pointer(data))
 }
 func (v VMUVMRegion) HasSameInfoAsRegion(region objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("hasSameInfoAsRegion:"), region)
@@ -408,16 +408,16 @@ func (v VMUVMRegion) Range() VMURange {
 	return VMURange(rv)
 }
 func (v VMUVMRegion) SetAsMallocRegion() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setAsMallocRegion"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAsMallocRegion"))
 }
 func (v VMUVMRegion) SetVMRegionAttributeStatusData(data *VMUVMRegionAttributeStatusData) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVMRegionAttributeStatusData:"), unsafe.Pointer(data))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setVMRegionAttributeStatusData:"), unsafe.Pointer(data))
 }
 func (v VMUVMRegion) SetVMRegionDataExtra(extra *VMUVMRegionDataExtra) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVMRegionDataExtra:"), unsafe.Pointer(extra))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setVMRegionDataExtra:"), unsafe.Pointer(extra))
 }
 func (v VMUVMRegion) SetVMRegionExclaveFlagsData(data *VMUVMRegionExclaveFlagsData) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVMRegionExclaveFlagsData:"), unsafe.Pointer(data))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setVMRegionExclaveFlagsData:"), unsafe.Pointer(data))
 }
 func (v VMUVMRegion) SplitOutRangeFromRegionIndexRegionsNewZoneNameReason(range_ VMURange, index uint64, regions objectivec.IObject, name objectivec.IObject, reason objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("splitOutRange:fromRegionIndex:regions:newZoneName:reason:"), range_, index, regions, name, reason)

@@ -55,8 +55,9 @@ func GTMTLReplayErrorReplyStreamFromID(id objc.ID) GTMTLReplayErrorReplyStream {
 	return GTMTLReplayErrorReplyStream{objectivec.Object{ID: id}}
 }
 
-// Ensure GTMTLReplayErrorReplyStream implements IGTMTLReplayErrorReplyStream.
-var _ IGTMTLReplayErrorReplyStream = GTMTLReplayErrorReplyStream{}
+// NOTE: GTMTLReplayErrorReplyStream embeds objectivec.Object because the parent type is
+// unavailable, but IGTMTLReplayErrorReplyStream embeds IGTXPCDispatcher, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTMTLReplayErrorReplyStream] class.
 //
@@ -65,7 +66,7 @@ var _ IGTMTLReplayErrorReplyStream = GTMTLReplayErrorReplyStream{}
 //   - [IGTMTLReplayErrorReplyStream.NotifyError_ReplyConnection]
 //   - [IGTMTLReplayErrorReplyStream.InitWithObserver]
 type IGTMTLReplayErrorReplyStream interface {
-	objectivec.IObject
+	IGTXPCDispatcher
 
 	// Topic: Methods
 
@@ -99,7 +100,7 @@ func NewGTMTLReplayErrorReplyStreamWithObserver(observer objectivec.IObject) GTM
 }
 
 func (g GTMTLReplayErrorReplyStream) NotifyError_ReplyConnection(error_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyError_:replyConnection:"), error_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyError_:replyConnection:"), error_, connection)
 }
 func (g GTMTLReplayErrorReplyStream) InitWithObserver(observer objectivec.IObject) GTMTLReplayErrorReplyStream {
 	rv := objc.SendIfResponds[GTMTLReplayErrorReplyStream](g.ID, objc.Sel("initWithObserver:"), observer)

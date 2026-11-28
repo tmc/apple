@@ -392,7 +392,7 @@ func (a CAAnimation) RepeatDuration() corefoundation.CFTimeInterval {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAAction/run(forKey:object:arguments:)
 func (a CAAnimation) RunActionForKeyObjectArguments(event string, anObject objectivec.IObject, dict foundation.INSDictionary) {
-	objc.Send[objc.ID](a.ID, objc.Sel("runActionForKey:object:arguments:"), objc.String(event), anObject, dict)
+	objc.Send[struct{}](a.ID, objc.Sel("runActionForKey:object:arguments:"), objc.String(event), anObject, dict)
 }
 
 // Specifies how time is mapped to receiver’s time space from the parent
@@ -412,12 +412,12 @@ func (a CAAnimation) TimeOffset() corefoundation.CFTimeInterval {
 	return corefoundation.CFTimeInterval(rv)
 }
 func (a CAAnimation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Sets the value of the property identified by the given key. [Full Topic]
 func (a CAAnimation) SetValueForKey(value objectivec.IObject, key string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](a.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
 }
 
 // Returns the value of the property identified by the given key. [Full Topic]

@@ -145,31 +145,31 @@ func (a AVMusicTrack) CreateEventIterator() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (a AVMusicTrack) DoAddAUPresetEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddAUPresetEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddAUPresetEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddExtendedNoteOnEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddExtendedNoteOnEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddExtendedNoteOnEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddExtendedTempoEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddExtendedTempoEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddExtendedTempoEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddMIDIChannelEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddMIDIChannelEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddMIDIChannelEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddMIDIMetaEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddMIDIMetaEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddMIDIMetaEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddMIDINoteEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddMIDINoteEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddMIDINoteEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddMIDISysexEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddMIDISysexEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddMIDISysexEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddParameterEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddParameterEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddParameterEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) DoAddUserEventAtBeat(event objectivec.IObject, beat float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("doAddUserEvent:atBeat:"), event, beat)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("doAddUserEvent:atBeat:"), event, beat)
 }
 func (a AVMusicTrack) Index() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("index"))

@@ -175,11 +175,11 @@ type ICKOperation interface {
 	IsLongLived() bool
 	SetLongLived(value bool)
 	// The timeout interval when waiting for additional data.
-	TimeoutIntervalForRequest() foundation.NSTimeInterval
-	SetTimeoutIntervalForRequest(value foundation.NSTimeInterval)
+	TimeoutIntervalForRequest() foundation.TimeInterval
+	SetTimeoutIntervalForRequest(value foundation.TimeInterval)
 	// The maximum amount of time that a resource request can use.
-	TimeoutIntervalForResource() foundation.NSTimeInterval
-	SetTimeoutIntervalForResource(value foundation.NSTimeInterval)
+	TimeoutIntervalForResource() foundation.TimeInterval
+	SetTimeoutIntervalForResource(value foundation.TimeInterval)
 }
 
 // Init initializes the instance.
@@ -296,21 +296,21 @@ func (c CKOperation) SetLongLived(value bool) {
 // The timeout interval when waiting for additional data.
 //
 // See: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforrequest
-func (c CKOperation) TimeoutIntervalForRequest() foundation.NSTimeInterval {
+func (c CKOperation) TimeoutIntervalForRequest() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeoutIntervalForRequest"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (c CKOperation) SetTimeoutIntervalForRequest(value foundation.NSTimeInterval) {
+func (c CKOperation) SetTimeoutIntervalForRequest(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimeoutIntervalForRequest:"), value)
 }
 
 // The maximum amount of time that a resource request can use.
 //
 // See: https://developer.apple.com/documentation/cloudkit/ckoperation/timeoutintervalforresource
-func (c CKOperation) TimeoutIntervalForResource() foundation.NSTimeInterval {
+func (c CKOperation) TimeoutIntervalForResource() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeoutIntervalForResource"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (c CKOperation) SetTimeoutIntervalForResource(value foundation.NSTimeInterval) {
+func (c CKOperation) SetTimeoutIntervalForResource(value foundation.TimeInterval) {
 	objc.Send[struct{}](c.ID, objc.Sel("setTimeoutIntervalForResource:"), value)
 }

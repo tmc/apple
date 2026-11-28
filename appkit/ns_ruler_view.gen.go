@@ -417,7 +417,7 @@ func (r NSRulerView) InitWithScrollViewOrientation(scrollView INSScrollView, ori
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/addMarker(_:)
 func (r NSRulerView) AddMarker(marker INSRulerMarker) {
-	objc.Send[objc.ID](r.ID, objc.Sel("addMarker:"), marker)
+	objc.Send[struct{}](r.ID, objc.Sel("addMarker:"), marker)
 }
 
 // Removes `aMarker` from the receiver, without consulting the client view for
@@ -425,7 +425,7 @@ func (r NSRulerView) AddMarker(marker INSRulerMarker) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/removeMarker(_:)
 func (r NSRulerView) RemoveMarker(marker INSRulerMarker) {
-	objc.Send[objc.ID](r.ID, objc.Sel("removeMarker:"), marker)
+	objc.Send[struct{}](r.ID, objc.Sel("removeMarker:"), marker)
 }
 
 // Tracks the mouse to add `aMarker` based on the initial mouse-down or
@@ -474,7 +474,7 @@ func (r NSRulerView) TrackMarkerWithMouseEvent(marker INSRulerMarker, event INSE
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/moveRulerline(fromLocation:toLocation:)
 func (r NSRulerView) MoveRulerlineFromLocationToLocation(oldLocation float64, newLocation float64) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveRulerlineFromLocation:toLocation:"), oldLocation, newLocation)
+	objc.Send[struct{}](r.ID, objc.Sel("moveRulerlineFromLocation:toLocation:"), oldLocation, newLocation)
 }
 
 // Draws the receiver’s hash marks and labels in `aRect`, which is expressed
@@ -491,7 +491,7 @@ func (r NSRulerView) MoveRulerlineFromLocationToLocation(oldLocation float64, ne
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/drawHashMarksAndLabels(in:)
 func (r NSRulerView) DrawHashMarksAndLabelsInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](r.ID, objc.Sel("drawHashMarksAndLabelsInRect:"), rect)
+	objc.Send[struct{}](r.ID, objc.Sel("drawHashMarksAndLabelsInRect:"), rect)
 }
 
 // Draws the receiver’s markers in `aRect`, which is expressed in the
@@ -505,7 +505,7 @@ func (r NSRulerView) DrawHashMarksAndLabelsInRect(rect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/drawMarkers(in:)
 func (r NSRulerView) DrawMarkersInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](r.ID, objc.Sel("drawMarkersInRect:"), rect)
+	objc.Send[struct{}](r.ID, objc.Sel("drawMarkersInRect:"), rect)
 }
 
 // Forces recalculation of the hash mark spacing for the next time the
@@ -518,7 +518,7 @@ func (r NSRulerView) DrawMarkersInRect(rect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerView/invalidateHashMarks()
 func (r NSRulerView) InvalidateHashMarks() {
-	objc.Send[objc.ID](r.ID, objc.Sel("invalidateHashMarks"))
+	objc.Send[struct{}](r.ID, objc.Sel("invalidateHashMarks"))
 }
 
 // Registers a new unit of measurement with the NSRulerView class, making it
@@ -545,7 +545,7 @@ func (r NSRulerView) InvalidateHashMarks() {
 //
 // [Setting Up a Ruler View]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Rulers/Tasks/SettingUpRulerView.html#//apple_ref/doc/uid/20000874
 func (_NSRulerViewClass NSRulerViewClass) RegisterUnitWithNameAbbreviationUnitToPointsConversionFactorStepUpCycleStepDownCycle(unitName NSRulerViewUnitName, abbreviation string, conversionFactor float64, stepUpCycle []foundation.NSNumber, stepDownCycle []foundation.NSNumber) {
-	objc.Send[objc.ID](objc.ID(_NSRulerViewClass.class), objc.Sel("registerUnitWithName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:"), objc.String(string(unitName)), objc.String(abbreviation), conversionFactor, objectivec.IObjectSliceToNSArray(stepUpCycle), objectivec.IObjectSliceToNSArray(stepDownCycle))
+	objc.Send[struct{}](objc.ID(_NSRulerViewClass.class), objc.Sel("registerUnitWithName:abbreviation:unitToPointsConversionFactor:stepUpCycle:stepDownCycle:"), objc.String(string(unitName)), objc.String(abbreviation), conversionFactor, objectivec.IObjectSliceToNSArray(stepUpCycle), objectivec.IObjectSliceToNSArray(stepDownCycle))
 }
 
 // The measurement units used by the ruler to `unitName`.

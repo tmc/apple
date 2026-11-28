@@ -225,7 +225,7 @@ func (u URLResponse) InitWithURLMIMETypeExpectedContentLengthTextEncodingName(UR
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u URLResponse) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

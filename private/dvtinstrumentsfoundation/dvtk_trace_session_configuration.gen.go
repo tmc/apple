@@ -124,7 +124,7 @@ func NewDVTKTraceSessionConfigurationWithCoder(coder objectivec.IObject) DVTKTra
 }
 
 func (d DVTKTraceSessionConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DVTKTraceSessionConfiguration) InitWithCoder(coder foundation.INSCoder) DVTKTraceSessionConfiguration {
 	rv := objc.SendIfResponds[DVTKTraceSessionConfiguration](d.ID, objc.Sel("initWithCoder:"), coder)

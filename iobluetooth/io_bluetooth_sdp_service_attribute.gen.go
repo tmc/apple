@@ -268,7 +268,7 @@ func (b IOBluetoothSDPServiceAttribute) GetIDDataElement() IIOBluetoothSDPDataEl
 	return IOBluetoothSDPDataElementFromID(rv)
 }
 func (b IOBluetoothSDPServiceAttribute) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a new service attribute with the given ID and data element.

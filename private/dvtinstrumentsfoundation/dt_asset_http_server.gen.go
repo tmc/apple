@@ -126,7 +126,7 @@ func NewDTAssetHTTPServer() DTAssetHTTPServer {
 }
 
 func (d DTAssetHTTPServer) SocketDidAcceptNewSocket(socket objectivec.IObject, socket2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("socket:didAcceptNewSocket:"), socket, socket2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("socket:didAcceptNewSocket:"), socket, socket2)
 }
 func (d DTAssetHTTPServer) StartListeningWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -142,7 +142,7 @@ func (d DTAssetHTTPServer) StartListeningWithError() (bool, error) {
 
 }
 func (d DTAssetHTTPServer) StopListening() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopListening"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopListening"))
 }
 
 func (d DTAssetHTTPServer) AllowedResources() foundation.INSSet {

@@ -289,63 +289,63 @@ func (t TTSSpeechAction) CanDetectLanguageFromContent() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_detectLanguageFromContent"))
 }
 func (t TTSSpeechAction) PreprocessAction() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("preprocessAction"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("preprocessAction"))
 }
 
 var _ttsspeechaction_setaudiobuffercallback_p0_key byte
 
 func (t TTSSpeechAction) SetAudioBufferCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setAudioBufferCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioBufferCallback:"), _block0)
 }
 
 var _ttsspeechaction_setcompletioncallback_p0_key byte
 
 func (t TTSSpeechAction) SetCompletionCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setCompletionCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setCompletionCallback:"), _block0)
 }
 
 var _ttsspeechaction_setmarkercallback_p0_key byte
 
 func (t TTSSpeechAction) SetMarkerCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setMarkerCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setMarkerCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonmarkercallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnMarkerCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setOnMarkerCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnMarkerCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonpausecallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnPauseCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setOnPauseCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnPauseCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonresumecallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnResumeCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setOnResumeCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnResumeCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonspeechstartcallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnSpeechStartCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setOnSpeechStartCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnSpeechStartCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonwillspeakrangecallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnWillSpeakRangeCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setOnWillSpeakRangeCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnWillSpeakRangeCallback:"), _block0)
 }
 
 func (_TTSSpeechActionClass TTSSpeechActionClass) ActionWithAttributedStringShouldQueue(string_ objectivec.IObject, queue bool) objectivec.IObject {
@@ -361,7 +361,7 @@ func (_TTSSpeechActionClass TTSSpeechActionClass) ActionWithStringShouldQueue(st
 	return objectivec.Object{ID: rv}
 }
 func (_TTSSpeechActionClass TTSSpeechActionClass) Test_setUseMaxSpeechRate(rate bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSpeechActionClass.class), objc.Sel("test_setUseMaxSpeechRate:"), rate)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSpeechActionClass.class), objc.Sel("test_setUseMaxSpeechRate:"), rate)
 }
 
 func (t TTSSpeechAction) AttributedString() foundation.NSAttributedString {

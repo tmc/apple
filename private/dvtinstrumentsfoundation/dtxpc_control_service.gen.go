@@ -105,14 +105,14 @@ func NewDTXPCControlServiceWithChannel(channel objectivec.IObject) DTXPCControlS
 }
 
 func (d DTXPCControlService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTXPCControlService) ObserveServicesWithIdentifierRequestingProcessEnvironmentArgumentsOptions(identifier objectivec.IObject, process int32, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("observeServicesWithIdentifier:requestingProcess:environment:arguments:options:"), identifier, process, environment, arguments, options)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("observeServicesWithIdentifier:requestingProcess:environment:arguments:options:"), identifier, process, environment, arguments, options)
 }
 func (d DTXPCControlService) RequestDebugLaunchOfDaemonWithSpecifierProgramPathEnvironmentArgumentsOptions(specifier objectivec.IObject, path objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestDebugLaunchOfDaemonWithSpecifier:programPath:environment:arguments:options:"), specifier, path, environment, arguments, options)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("requestDebugLaunchOfDaemonWithSpecifier:programPath:environment:arguments:options:"), specifier, path, environment, arguments, options)
 }
 func (d DTXPCControlService) StopObservationsForIdentifierRequestingProcess(identifier objectivec.IObject, process int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopObservationsForIdentifier:requestingProcess:"), identifier, process)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopObservationsForIdentifier:requestingProcess:"), identifier, process)
 }

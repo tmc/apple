@@ -313,7 +313,7 @@ func NewImageViewWithImage(image INSImage) NSImageView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/addSymbolEffect:
 func (i NSImageView) AddSymbolEffect(symbolEffect symbols.NSSymbolEffect) {
-	objc.Send[objc.ID](i.ID, objc.Sel("addSymbolEffect:"), symbolEffect)
+	objc.Send[struct{}](i.ID, objc.Sel("addSymbolEffect:"), symbolEffect)
 }
 
 // Adds a symbol effect to the image view with the specified options and
@@ -325,7 +325,7 @@ func (i NSImageView) AddSymbolEffect(symbolEffect symbols.NSSymbolEffect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/addSymbolEffect:options:
 func (i NSImageView) AddSymbolEffectOptions(symbolEffect symbols.NSSymbolEffect, options symbols.NSSymbolEffectOptions) {
-	objc.Send[objc.ID](i.ID, objc.Sel("addSymbolEffect:options:"), symbolEffect, options)
+	objc.Send[struct{}](i.ID, objc.Sel("addSymbolEffect:options:"), symbolEffect, options)
 }
 
 // Adds a symbol effect to the image view with the specified options and
@@ -340,14 +340,14 @@ func (i NSImageView) AddSymbolEffectOptions(symbolEffect symbols.NSSymbolEffect,
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/addSymbolEffect:options:animated:
 func (i NSImageView) AddSymbolEffectOptionsAnimated(symbolEffect symbols.NSSymbolEffect, options symbols.NSSymbolEffectOptions, animated bool) {
-	objc.Send[objc.ID](i.ID, objc.Sel("addSymbolEffect:options:animated:"), symbolEffect, options, animated)
+	objc.Send[struct{}](i.ID, objc.Sel("addSymbolEffect:options:animated:"), symbolEffect, options, animated)
 }
 
 // Removes all symbol effects from the image view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/removeAllSymbolEffects
 func (i NSImageView) RemoveAllSymbolEffects() {
-	objc.Send[objc.ID](i.ID, objc.Sel("removeAllSymbolEffects"))
+	objc.Send[struct{}](i.ID, objc.Sel("removeAllSymbolEffects"))
 }
 
 // Removes all symbol effects from the image view, using the specified
@@ -357,7 +357,7 @@ func (i NSImageView) RemoveAllSymbolEffects() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/removeAllSymbolEffectsWithOptions:
 func (i NSImageView) RemoveAllSymbolEffectsWithOptions(options symbols.NSSymbolEffectOptions) {
-	objc.Send[objc.ID](i.ID, objc.Sel("removeAllSymbolEffectsWithOptions:"), options)
+	objc.Send[struct{}](i.ID, objc.Sel("removeAllSymbolEffectsWithOptions:"), options)
 }
 
 // Removes all symbol effects from the image view, using the specified options
@@ -370,7 +370,7 @@ func (i NSImageView) RemoveAllSymbolEffectsWithOptions(options symbols.NSSymbolE
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/removeAllSymbolEffectsWithOptions:animated:
 func (i NSImageView) RemoveAllSymbolEffectsWithOptionsAnimated(options symbols.NSSymbolEffectOptions, animated bool) {
-	objc.Send[objc.ID](i.ID, objc.Sel("removeAllSymbolEffectsWithOptions:animated:"), options, animated)
+	objc.Send[struct{}](i.ID, objc.Sel("removeAllSymbolEffectsWithOptions:animated:"), options, animated)
 }
 
 // Removes the symbol effect that matches the specified effect type.
@@ -379,7 +379,7 @@ func (i NSImageView) RemoveAllSymbolEffectsWithOptionsAnimated(options symbols.N
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/removeSymbolEffectOfType:
 func (i NSImageView) RemoveSymbolEffectOfType(symbolEffect symbols.NSSymbolEffect) {
-	objc.Send[objc.ID](i.ID, objc.Sel("removeSymbolEffectOfType:"), symbolEffect)
+	objc.Send[struct{}](i.ID, objc.Sel("removeSymbolEffectOfType:"), symbolEffect)
 }
 
 // Removes the symbol effect that matches the specified effect type, using the
@@ -391,7 +391,7 @@ func (i NSImageView) RemoveSymbolEffectOfType(symbolEffect symbols.NSSymbolEffec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/removeSymbolEffectOfType:options:
 func (i NSImageView) RemoveSymbolEffectOfTypeOptions(symbolEffect symbols.NSSymbolEffect, options symbols.NSSymbolEffectOptions) {
-	objc.Send[objc.ID](i.ID, objc.Sel("removeSymbolEffectOfType:options:"), symbolEffect, options)
+	objc.Send[struct{}](i.ID, objc.Sel("removeSymbolEffectOfType:options:"), symbolEffect, options)
 }
 
 // Removes the symbol effect that matches the specified effect type, using the
@@ -406,7 +406,7 @@ func (i NSImageView) RemoveSymbolEffectOfTypeOptions(symbolEffect symbols.NSSymb
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/removeSymbolEffectOfType:options:animated:
 func (i NSImageView) RemoveSymbolEffectOfTypeOptionsAnimated(symbolEffect symbols.NSSymbolEffect, options symbols.NSSymbolEffectOptions, animated bool) {
-	objc.Send[objc.ID](i.ID, objc.Sel("removeSymbolEffectOfType:options:animated:"), symbolEffect, options, animated)
+	objc.Send[struct{}](i.ID, objc.Sel("removeSymbolEffectOfType:options:animated:"), symbolEffect, options, animated)
 }
 
 // Sets a symbol image using the specified content-transition effect.
@@ -417,7 +417,7 @@ func (i NSImageView) RemoveSymbolEffectOfTypeOptionsAnimated(symbolEffect symbol
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/setSymbolImage:withContentTransition:
 func (i NSImageView) SetSymbolImageWithContentTransition(symbolImage INSImage, transition symbols.NSSymbolContentTransition) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setSymbolImage:withContentTransition:"), symbolImage, transition)
+	objc.Send[struct{}](i.ID, objc.Sel("setSymbolImage:withContentTransition:"), symbolImage, transition)
 }
 
 // Sets a symbol image using the specified content-transition effect and
@@ -431,7 +431,7 @@ func (i NSImageView) SetSymbolImageWithContentTransition(symbolImage INSImage, t
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageView/setSymbolImage:withContentTransition:options:
 func (i NSImageView) SetSymbolImageWithContentTransitionOptions(symbolImage INSImage, transition symbols.NSSymbolContentTransition, options symbols.NSSymbolEffectOptions) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setSymbolImage:withContentTransition:options:"), symbolImage, transition, options)
+	objc.Send[struct{}](i.ID, objc.Sel("setSymbolImage:withContentTransition:options:"), symbolImage, transition, options)
 }
 
 // Implemented to override the default action of enabling or disabling a

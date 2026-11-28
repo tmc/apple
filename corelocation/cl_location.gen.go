@@ -645,7 +645,7 @@ func (l CLLocation) InitWithCoder(coder foundation.INSCoder) CLLocation {
 	return rv
 }
 func (l CLLocation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The geographical coordinate information.

@@ -224,7 +224,7 @@ func NewSignpostCAInstrumentationProcessor() SignpostCAInstrumentationProcessor 
 }
 
 func (s SignpostCAInstrumentationProcessor) _cleanupStateWithSeed(seed uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_cleanupStateWithSeed:"), seed)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_cleanupStateWithSeed:"), seed)
 }
 
 // CleanupStateWithSeed is an exported wrapper for the private method _cleanupStateWithSeed.
@@ -242,7 +242,7 @@ func (s SignpostCAInstrumentationProcessor) CanCleanupStateWithSeed() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_cleanupStateWithSeed:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleClientDrawableInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleClientDrawableInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleClientDrawableInterval:"), interval)
 }
 
 // HandleClientDrawableInterval is an exported wrapper for the private method _handleClientDrawableInterval.
@@ -260,7 +260,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleClientDrawableInterval() bo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleClientDrawableInterval:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleCommitInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleCommitInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleCommitInterval:"), interval)
 }
 
 // HandleCommitInterval is an exported wrapper for the private method _handleCommitInterval.
@@ -278,7 +278,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleCommitInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleCommitInterval:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleContextInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleContextInfo:"), info)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleContextInfo:"), info)
 }
 
 // HandleContextInfo is an exported wrapper for the private method _handleContextInfo.
@@ -296,7 +296,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleContextInfo() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleContextInfo:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleFrameLatencyInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLatencyInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleFrameLatencyInterval:"), interval)
 }
 
 // HandleFrameLatencyInterval is an exported wrapper for the private method _handleFrameLatencyInterval.
@@ -314,7 +314,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleFrameLatencyInterval() bool
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLatencyInterval:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleFrameLifetimeBeginIsLong(begin objectivec.IObject, long bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:"), begin, long)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:"), begin, long)
 }
 
 // HandleFrameLifetimeBeginIsLong is an exported wrapper for the private method _handleFrameLifetimeBeginIsLong.
@@ -332,7 +332,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleFrameLifetimeBeginIsLong() 
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetimeBegin:isLong:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleFrameLifetimeInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLifetimeInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleFrameLifetimeInterval:"), interval)
 }
 
 // HandleFrameLifetimeInterval is an exported wrapper for the private method _handleFrameLifetimeInterval.
@@ -350,7 +350,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleFrameLifetimeInterval() boo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetimeInterval:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleImageQueueSampleEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleImageQueueSampleEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleImageQueueSampleEvent:"), event)
 }
 
 // HandleImageQueueSampleEvent is an exported wrapper for the private method _handleImageQueueSampleEvent.
@@ -368,7 +368,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleImageQueueSampleEvent() boo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleImageQueueSampleEvent:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleRenderInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleRenderInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleRenderInterval:"), interval)
 }
 
 // HandleRenderInterval is an exported wrapper for the private method _handleRenderInterval.
@@ -386,7 +386,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleRenderInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleRenderInterval:"))
 }
 func (s SignpostCAInstrumentationProcessor) _handleUpdateSequenceInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleUpdateSequenceInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleUpdateSequenceInterval:"), interval)
 }
 
 // HandleUpdateSequenceInterval is an exported wrapper for the private method _handleUpdateSequenceInterval.
@@ -404,7 +404,7 @@ func (s SignpostCAInstrumentationProcessor) CanHandleUpdateSequenceInterval() bo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleUpdateSequenceInterval:"))
 }
 func (s SignpostCAInstrumentationProcessor) _removeOrphansFromQueuePreceedingMCTTimebaseRatio(queue objectivec.IObject, mct uint64, ratio float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"), queue, mct, ratio)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_removeOrphansFromQueue:preceedingMCT:timebaseRatio:"), queue, mct, ratio)
 }
 
 // RemoveOrphansFromQueuePreceedingMCTTimebaseRatio is an exported wrapper for the private method _removeOrphansFromQueuePreceedingMCTTimebaseRatio.
@@ -476,7 +476,7 @@ func (s SignpostCAInstrumentationProcessor) CanUpdatesMatchingFrameLifetime() bo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updatesMatchingFrameLifetime:"))
 }
 func (s SignpostCAInstrumentationProcessor) HandleDeviceReboot() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleDeviceReboot"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleDeviceReboot"))
 }
 func (s SignpostCAInstrumentationProcessor) HandleSignpostEvent(event objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("handleSignpostEvent:"), event)
@@ -487,7 +487,7 @@ func (s SignpostCAInstrumentationProcessor) HandleSignpostInterval(interval obje
 	return rv
 }
 func (s SignpostCAInstrumentationProcessor) HandleSignpostIntervalBegin(begin objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostIntervalBegin:"), begin)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleSignpostIntervalBegin:"), begin)
 }
 func (s SignpostCAInstrumentationProcessor) NewConfiguredExtractor() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("newConfiguredExtractor"))
@@ -498,77 +498,77 @@ var _signpostcainstrumentationprocessor_setclientdrawableintervalblock_p0_key by
 
 func (s SignpostCAInstrumentationProcessor) SetClientDrawableIntervalBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setClientDrawableIntervalBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientDrawableIntervalBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setcommitintervalblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetCommitIntervalBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setCommitIntervalBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCommitIntervalBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setcontextinfoblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetContextInfoBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setContextInfoBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContextInfoBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setframelatencyblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetFrameLatencyBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFrameLatencyBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLatencyBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setframelifetimeblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetFrameLifetimeBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFrameLifetimeBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetimeBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setgpublock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetGpuBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setGpuBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGpuBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_sethidlatencyblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetHidLatencyBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setHidLatencyBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHidLatencyBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setimagequeuesampleeventblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetImageQueueSampleEventBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setImageQueueSampleEventBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setImageQueueSampleEventBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setrenderblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetRenderBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setRenderBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRenderBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_settransactionlifetimeblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetTransactionLifetimeBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setTransactionLifetimeBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTransactionLifetimeBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setupdateintervalblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetUpdateIntervalBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setUpdateIntervalBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUpdateIntervalBlock:"), _block0)
 }
 
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) _hitchesSubsystemCategoryArrayForPlatform(platform uint64) objectivec.IObject {
@@ -590,16 +590,16 @@ func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcesso
 	return objc.RespondsToSelector(objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("_hitchesSubsystemCategoryArrayForPlatform:"))
 }
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) AddNeededMetalSCToAllowlist(allowlist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededMetalSCToAllowlist:"), allowlist)
+	objc.SendIfResponds[struct{}](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededMetalSCToAllowlist:"), allowlist)
 }
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) AddNeededSCToAllowlist(allowlist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededSCToAllowlist:"), allowlist)
+	objc.SendIfResponds[struct{}](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededSCToAllowlist:"), allowlist)
 }
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) AddNeededSCToAllowlistPlatform(allowlist objectivec.IObject, platform uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededSCToAllowlist:platform:"), allowlist, platform)
+	objc.SendIfResponds[struct{}](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededSCToAllowlist:platform:"), allowlist, platform)
 }
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) AddNeededSCToWhitelist(whitelist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededSCToWhitelist:"), whitelist)
+	objc.SendIfResponds[struct{}](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("addNeededSCToWhitelist:"), whitelist)
 }
 func (_SignpostCAInstrumentationProcessorClass SignpostCAInstrumentationProcessorClass) FilterPassesRequiredSCForCAInstrumentation(cAInstrumentation objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_SignpostCAInstrumentationProcessorClass.class), objc.Sel("filterPassesRequiredSCForCAInstrumentation:"), cAInstrumentation)

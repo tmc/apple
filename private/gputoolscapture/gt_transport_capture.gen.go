@@ -3,6 +3,7 @@
 package gputoolscapture
 
 import (
+	"context"
 	"errors"
 	"sync"
 	"unsafe"
@@ -161,11 +162,11 @@ type IGTTransportCapture interface {
 	SetPrioritizeOutgoingMessages(value bool)
 	RelayMessageError(message objectivec.IObject) (bool, error)
 	SendError(send objectivec.IObject) (bool, error)
-	SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
+	SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
 	SendInReplyToError(send objectivec.IObject, to objectivec.IObject) (bool, error)
-	SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
+	SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
 	SendNewMessageError(message int32) (bool, error)
-	SendNewMessageErrorReplyQueueTimeoutHandler(message int32, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
+	SendNewMessageErrorReplyQueueTimeoutHandler(message int32, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool
 	SetTargetQueue(queue objectivec.IObject)
 	Synchronous() bool
 	SetSynchronous(value bool)
@@ -210,7 +211,7 @@ func (g GTTransportCapture) CanActivateSource() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_activateSource:"))
 }
 func (g GTTransportCapture) _cancelSource(source objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cancelSource:"), source)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cancelSource:"), source)
 }
 
 // CancelSource is an exported wrapper for the private method _cancelSource.
@@ -228,7 +229,7 @@ func (g GTTransportCapture) CanCancelSource() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_cancelSource:"))
 }
 func (g GTTransportCapture) _dispatchMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dispatchMessage:"), message)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dispatchMessage:"), message)
 }
 
 // DispatchMessage is an exported wrapper for the private method _dispatchMessage.
@@ -246,7 +247,7 @@ func (g GTTransportCapture) CanDispatchMessage() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dispatchMessage:"))
 }
 func (g GTTransportCapture) _handleReplyTimeoutCount(timeout uint32, count uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_handleReplyTimeout:count:"), timeout, count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_handleReplyTimeout:count:"), timeout, count)
 }
 
 // HandleReplyTimeoutCount is an exported wrapper for the private method _handleReplyTimeoutCount.
@@ -264,7 +265,7 @@ func (g GTTransportCapture) CanHandleReplyTimeoutCount() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_handleReplyTimeout:count:"))
 }
 func (g GTTransportCapture) _invalidate() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_invalidate"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_invalidate"))
 }
 func (g GTTransportCapture) _nextMessageSerial() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("_nextMessageSerial"))
@@ -312,7 +313,7 @@ func (g GTTransportCapture) CanPackMessageError() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_packMessage:error:"))
 }
 func (g GTTransportCapture) _scheduleInvalidation(invalidation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_scheduleInvalidation:"), invalidation)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_scheduleInvalidation:"), invalidation)
 }
 
 // ScheduleInvalidation is an exported wrapper for the private method _scheduleInvalidation.
@@ -358,10 +359,10 @@ func (g GTTransportCapture) Connect() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTTransportCapture) DrainQueue() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drainQueue"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("drainQueue"))
 }
 func (g GTTransportCapture) Invalidate() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("invalidate"))
 }
 func (g GTTransportCapture) NewSourceWithQueue(queue objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("newSourceWithQueue:"), queue)
@@ -393,7 +394,7 @@ func (g GTTransportCapture) SendError(send objectivec.IObject) (bool, error) {
 	return rv, nil
 
 }
-func (g GTTransportCapture) SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
+func (g GTTransportCapture) SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
 	_block4, _ := NewVoidBlock(handler)
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:error:replyQueue:timeout:handler:"), send, error_, queue, timeout, _block4)
 	return rv
@@ -411,7 +412,7 @@ func (g GTTransportCapture) SendInReplyToError(send objectivec.IObject, to objec
 	return rv, nil
 
 }
-func (g GTTransportCapture) SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
+func (g GTTransportCapture) SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
 	_block5, _ := NewVoidBlock(handler)
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:inReplyTo:error:replyQueue:timeout:handler:"), send, to, error_, queue, timeout, _block5)
 	return rv
@@ -429,13 +430,13 @@ func (g GTTransportCapture) SendNewMessageError(message int32) (bool, error) {
 	return rv, nil
 
 }
-func (g GTTransportCapture) SendNewMessageErrorReplyQueueTimeoutHandler(message int32, error_ []objectivec.IObject, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
+func (g GTTransportCapture) SendNewMessageErrorReplyQueueTimeoutHandler(message int32, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
 	_block4, _ := NewVoidBlock(handler)
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("sendNewMessage:error:replyQueue:timeout:handler:"), message, error_, queue, timeout, _block4)
 	return rv
 }
 func (g GTTransportCapture) SetTargetQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTargetQueue:"), queue)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTargetQueue:"), queue)
 }
 
 func (g GTTransportCapture) Connected() bool {
@@ -481,4 +482,49 @@ func (g GTTransportCapture) SetSynchronous(value bool) {
 func (g GTTransportCapture) Url() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("url"))
 	return foundation.NSURLFromID(objc.ID(rv))
+}
+
+// SendErrorReplyQueueTimeoutHandlerSync is a synchronous wrapper around [GTTransportCapture.SendErrorReplyQueueTimeoutHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTTransportCapture) SendErrorReplyQueueTimeoutHandlerSync(ctx context.Context, send objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64) error {
+	done := make(chan struct{}, 1)
+	g.SendErrorReplyQueueTimeoutHandler(send, error_, queue, timeout, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SendInReplyToErrorReplyQueueTimeoutHandlerSync is a synchronous wrapper around [GTTransportCapture.SendInReplyToErrorReplyQueueTimeoutHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTTransportCapture) SendInReplyToErrorReplyQueueTimeoutHandlerSync(ctx context.Context, send objectivec.IObject, to objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64) error {
+	done := make(chan struct{}, 1)
+	g.SendInReplyToErrorReplyQueueTimeoutHandler(send, to, error_, queue, timeout, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// SendNewMessageErrorReplyQueueTimeoutHandlerSync is a synchronous wrapper around [GTTransportCapture.SendNewMessageErrorReplyQueueTimeoutHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTTransportCapture) SendNewMessageErrorReplyQueueTimeoutHandlerSync(ctx context.Context, message int32, error_ *objc.ID, queue objectivec.IObject, timeout uint64) error {
+	done := make(chan struct{}, 1)
+	g.SendNewMessageErrorReplyQueueTimeoutHandler(message, error_, queue, timeout, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

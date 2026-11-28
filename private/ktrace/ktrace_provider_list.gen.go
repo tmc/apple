@@ -132,23 +132,23 @@ func NewKtraceProviderListWithMachine(machine *KtraceMachine) KtraceProviderList
 }
 
 func (k KtraceProviderList) ConfigurePostprocessingWithSession(session unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("configurePostprocessingWithSession:"), session)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("configurePostprocessingWithSession:"), session)
 }
 func (k KtraceProviderList) ConfigureWithSession(session unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("configureWithSession:"), session)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("configureWithSession:"), session)
 }
 func (k KtraceProviderList) ContainsWithName(name objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](k.ID, objc.Sel("containsWithName:"), name)
 	return rv
 }
 func (k KtraceProviderList) DidEndTracingWithFile(file unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("didEndTracingWithFile:"), file)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("didEndTracingWithFile:"), file)
 }
 func (k KtraceProviderList) DidStartTracingWithFile(file unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("didStartTracingWithFile:"), file)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("didStartTracingWithFile:"), file)
 }
 func (k KtraceProviderList) PostprocessingCompleteWithFile(file unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("postprocessingCompleteWithFile:"), file)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("postprocessingCompleteWithFile:"), file)
 }
 func (k KtraceProviderList) ShouldStartTracingWithConfigurationError(configuration *KtraceConfig) (bool, error) {
 	var errorPtr objc.ID
@@ -177,13 +177,13 @@ func (k KtraceProviderList) ShouldTargetWithProcessError(process *KtraceTargetPr
 
 }
 func (k KtraceProviderList) WillEndTracingWithFile(file unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("willEndTracingWithFile:"), file)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("willEndTracingWithFile:"), file)
 }
 func (k KtraceProviderList) WillFinishWithCatalogFile(catalog unsafe.Pointer, file unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("willFinishWithCatalog:file:"), catalog, file)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("willFinishWithCatalog:file:"), catalog, file)
 }
 func (k KtraceProviderList) WillStartTracingWithFile(file unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("willStartTracingWithFile:"), file)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("willStartTracingWithFile:"), file)
 }
 func (k KtraceProviderList) InitWithMachine(machine *KtraceMachine) KtraceProviderList {
 	rv := objc.SendIfResponds[KtraceProviderList](k.ID, objc.Sel("initWithMachine:"), unsafe.Pointer(machine))

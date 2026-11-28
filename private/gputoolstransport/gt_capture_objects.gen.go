@@ -124,7 +124,7 @@ func NewGTCaptureObjectsWithCoder(coder objectivec.IObject) GTCaptureObjects {
 }
 
 func (g GTCaptureObjects) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureObjects) InitWithCoder(coder foundation.INSCoder) GTCaptureObjects {
 	rv := objc.SendIfResponds[GTCaptureObjects](g.ID, objc.Sel("initWithCoder:"), coder)

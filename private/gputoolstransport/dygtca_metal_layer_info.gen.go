@@ -137,7 +137,7 @@ func NewDYGTCAMetalLayerInfoWithCoder(coder objectivec.IObject) DYGTCAMetalLayer
 }
 
 func (d DYGTCAMetalLayerInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGTCAMetalLayerInfo) InitWithCoder(coder foundation.INSCoder) DYGTCAMetalLayerInfo {
 	rv := objc.SendIfResponds[DYGTCAMetalLayerInfo](d.ID, objc.Sel("initWithCoder:"), coder)

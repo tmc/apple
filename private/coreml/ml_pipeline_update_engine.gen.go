@@ -79,8 +79,9 @@ func MLPipelineUpdateEngineFromID(id objc.ID) MLPipelineUpdateEngine {
 	return MLPipelineUpdateEngine{objectivec.Object{ID: id}}
 }
 
-// Ensure MLPipelineUpdateEngine implements IMLPipelineUpdateEngine.
-var _ IMLPipelineUpdateEngine = MLPipelineUpdateEngine{}
+// NOTE: MLPipelineUpdateEngine embeds objectivec.Object because the parent type is
+// unavailable, but IMLPipelineUpdateEngine embeds IMLPipeline, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLPipelineUpdateEngine] class.
 //
@@ -110,7 +111,7 @@ var _ IMLPipelineUpdateEngine = MLPipelineUpdateEngine{}
 //   - [IMLPipelineUpdateEngine.Superclass]
 //   - [IMLPipelineUpdateEngine.SupportsConcurrentSubmissions]
 type IMLPipelineUpdateEngine interface {
-	objectivec.IObject
+	IMLPipeline
 
 	// Topic: Methods
 

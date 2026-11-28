@@ -183,8 +183,8 @@ type INSDatePickerCell interface {
 	DateValue() foundation.NSDate
 	SetDateValue(value foundation.NSDate)
 	// The time interval that represents the date range.
-	TimeInterval() foundation.NSTimeInterval
-	SetTimeInterval(value foundation.NSTimeInterval)
+	TimeInterval() foundation.TimeInterval
+	SetTimeInterval(value foundation.TimeInterval)
 	// The calendar used by the date picker.
 	Calendar() foundation.NSCalendar
 	SetCalendar(value foundation.NSCalendar)
@@ -412,11 +412,11 @@ func (d NSDatePickerCell) SetDateValue(value foundation.NSDate) {
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/timeInterval
 //
 // [NSRangeDateMode]: https://developer.apple.com/documentation/AppKit/NSRangeDateMode
-func (d NSDatePickerCell) TimeInterval() foundation.NSTimeInterval {
+func (d NSDatePickerCell) TimeInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("timeInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (d NSDatePickerCell) SetTimeInterval(value foundation.NSTimeInterval) {
+func (d NSDatePickerCell) SetTimeInterval(value foundation.TimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setTimeInterval:"), value)
 }
 

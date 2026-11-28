@@ -125,11 +125,11 @@ func NewGTCaptureRequestBatchWithRequestID(id uint64) GTCaptureRequestBatch {
 }
 
 func (g GTCaptureRequestBatch) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureRequestBatch) SetCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 func (g GTCaptureRequestBatch) InitWithCoder(coder foundation.INSCoder) GTCaptureRequestBatch {
 	rv := objc.SendIfResponds[GTCaptureRequestBatch](g.ID, objc.Sel("initWithCoder:"), coder)

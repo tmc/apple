@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -259,7 +260,7 @@ func (s SSCAMetalLayerStats) CanAccumulateNewAggregationsSkippedFrameStatsAggreg
 	return objc.RespondsToSelector(s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"))
 }
 func (s SSCAMetalLayerStats) _dropOverallIntervals() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dropOverallIntervals"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_dropOverallIntervals"))
 }
 
 // DropOverallIntervals is an exported wrapper for the private method _dropOverallIntervals.
@@ -295,7 +296,7 @@ func (s SSCAMetalLayerStats) CanInitEmpty() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initEmpty:"))
 }
 func (s SSCAMetalLayerStats) _updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:"), aggregation, aggregation2, aggregation3, aggregation4)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:"), aggregation, aggregation2, aggregation3, aggregation4)
 }
 
 // UpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation is an exported wrapper for the private method _updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation.
@@ -377,8 +378,8 @@ func (s SSCAMetalLayerStats) InitWithInFlightStats(stats objectivec.IObject) SSC
 	return rv
 }
 
-func (_SSCAMetalLayerStatsClass SSCAMetalLayerStatsClass) TotalStatsFromStatsArrayErrorOut(array objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerStatsClass.class), objc.Sel("totalStatsFromStatsArray:errorOut:"), array, objectivec.IObjectSliceToNSArray(out))
+func (_SSCAMetalLayerStatsClass SSCAMetalLayerStatsClass) TotalStatsFromStatsArrayErrorOut(array objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerStatsClass.class), objc.Sel("totalStatsFromStatsArray:errorOut:"), array, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 

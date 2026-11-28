@@ -28,7 +28,7 @@ import (
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/cancelVideoZoomRamp()
 func (c AVCaptureDevice) CancelVideoZoomRamp() {
-	objc.Send[objc.ID](c.ID, objc.Sel("cancelVideoZoomRamp"))
+	objc.Send[struct{}](c.ID, objc.Sel("cancelVideoZoomRamp"))
 }
 
 // Converts device-specific white balance RGB gain values to
@@ -146,7 +146,7 @@ func (c AVCaptureDevice) DeviceWhiteBalanceGainsForTemperatureAndTintValues(temp
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/ramp(toVideoZoomFactor:withRate:)
 func (c AVCaptureDevice) RampToVideoZoomFactorWithRate(factor float64, rate float32) {
-	objc.Send[objc.ID](c.ID, objc.Sel("rampToVideoZoomFactor:withRate:"), factor, rate)
+	objc.Send[struct{}](c.ID, objc.Sel("rampToVideoZoomFactor:withRate:"), factor, rate)
 }
 
 // Converts device-specific white balance RGB gain values to

@@ -5352,7 +5352,7 @@ func (g MPSGraph) DropoutTensorRateName(tensor IMPSGraphTensor, rate float64, na
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraph/encode(to:feeds:targetOperations:resultsDictionary:executionDescriptor:)
 func (g MPSGraph) EncodeToCommandBufferFeedsTargetOperationsResultsDictionaryExecutionDescriptor(commandBuffer *metalperformanceshaders.MPSCommandBuffer, feeds MPSGraphTensorDataDictionary, targetOperations []MPSGraphOperation, resultsDictionary MPSGraphTensorDataDictionary, executionDescriptor IMPSGraphExecutionDescriptor) {
-	objc.Send[objc.ID](g.ID, objc.Sel("encodeToCommandBuffer:feeds:targetOperations:resultsDictionary:executionDescriptor:"), commandBuffer.ID, feeds, objectivec.IObjectSliceToNSArray(targetOperations), resultsDictionary, executionDescriptor)
+	objc.Send[struct{}](g.ID, objc.Sel("encodeToCommandBuffer:feeds:targetOperations:resultsDictionary:executionDescriptor:"), commandBuffer.ID, feeds, objectivec.IObjectSliceToNSArray(targetOperations), resultsDictionary, executionDescriptor)
 }
 
 // Encodes the graph for the given feeds to returns the target tensor values,
@@ -9381,7 +9381,7 @@ func (g MPSGraph) RunWithFeedsTargetTensorsTargetOperations(feeds MPSGraphTensor
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraph/run(with:feeds:targetOperations:resultsDictionary:)
 func (g MPSGraph) RunWithMTLCommandQueueFeedsTargetOperationsResultsDictionary(commandQueue metal.MTLCommandQueue, feeds MPSGraphTensorDataDictionary, targetOperations []MPSGraphOperation, resultsDictionary MPSGraphTensorDataDictionary) {
-	objc.Send[objc.ID](g.ID, objc.Sel("runWithMTLCommandQueue:feeds:targetOperations:resultsDictionary:"), commandQueue, feeds, objectivec.IObjectSliceToNSArray(targetOperations), resultsDictionary)
+	objc.Send[struct{}](g.ID, objc.Sel("runWithMTLCommandQueue:feeds:targetOperations:resultsDictionary:"), commandQueue, feeds, objectivec.IObjectSliceToNSArray(targetOperations), resultsDictionary)
 }
 
 // Runs the graph for the given feeds and returns the target tensor values,
@@ -9458,7 +9458,7 @@ func (g MPSGraph) RunAsyncWithFeedsTargetTensorsTargetOperationsExecutionDescrip
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraph/runAsync(with:feeds:targetOperations:resultsDictionary:executionDescriptor:)
 func (g MPSGraph) RunAsyncWithMTLCommandQueueFeedsTargetOperationsResultsDictionaryExecutionDescriptor(commandQueue metal.MTLCommandQueue, feeds MPSGraphTensorDataDictionary, targetOperations []MPSGraphOperation, resultsDictionary MPSGraphTensorDataDictionary, executionDescriptor IMPSGraphExecutionDescriptor) {
-	objc.Send[objc.ID](g.ID, objc.Sel("runAsyncWithMTLCommandQueue:feeds:targetOperations:resultsDictionary:executionDescriptor:"), commandQueue, feeds, objectivec.IObjectSliceToNSArray(targetOperations), resultsDictionary, executionDescriptor)
+	objc.Send[struct{}](g.ID, objc.Sel("runAsyncWithMTLCommandQueue:feeds:targetOperations:resultsDictionary:executionDescriptor:"), commandQueue, feeds, objectivec.IObjectSliceToNSArray(targetOperations), resultsDictionary, executionDescriptor)
 }
 
 // Runs the graph for the given feeds and returns the target tensor values,

@@ -103,7 +103,7 @@ func NewRemoteBundleLoaderWithTask(task uint32) RemoteBundleLoader {
 }
 
 func (r RemoteBundleLoader) _lookupFunctionAddresses(addresses CSTypeRef) {
-	objc.SendIfResponds[objc.ID](r.ID, objc.Sel("_lookupFunctionAddresses:"), addresses)
+	objc.SendIfResponds[struct{}](r.ID, objc.Sel("_lookupFunctionAddresses:"), addresses)
 }
 
 // LookupFunctionAddresses is an exported wrapper for the private method _lookupFunctionAddresses.
@@ -122,7 +122,7 @@ func (r RemoteBundleLoader) CanLookupFunctionAddresses() bool {
 }
 func (r RemoteBundleLoader) ScheduleLibraryLoadCallingArgumentsCallback(load objectivec.IObject, calling objectivec.IObject, arguments objectivec.IObject, callback VoidHandler) {
 	_block3, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](r.ID, objc.Sel("scheduleLibraryLoad:calling:arguments:callback:"), load, calling, arguments, _block3)
+	objc.SendIfResponds[struct{}](r.ID, objc.Sel("scheduleLibraryLoad:calling:arguments:callback:"), load, calling, arguments, _block3)
 }
 func (r RemoteBundleLoader) InitWithTask(task uint32) RemoteBundleLoader {
 	rv := objc.SendIfResponds[RemoteBundleLoader](r.ID, objc.Sel("initWithTask:"), task)

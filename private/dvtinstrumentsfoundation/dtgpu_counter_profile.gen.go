@@ -165,7 +165,7 @@ func NewDTGPUCounterProfileWithProfileDevice(profile uint64, device objectivec.I
 }
 
 func (d DTGPUCounterProfile) AddCounter(counter objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addCounter:"), counter)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addCounter:"), counter)
 }
 func (d DTGPUCounterProfile) CounterProfileForHost() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counterProfileForHost"))
@@ -181,11 +181,11 @@ func (d DTGPUCounterProfile) RingBufferCounts() objectivec.IObject {
 }
 func (d DTGPUCounterProfile) SampleAPS(aps VoidHandler) {
 	_block0, _ := NewVoidBlock(aps)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleAPS:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleAPS:"), _block0)
 }
 func (d DTGPUCounterProfile) SampleCountersCallback(counters uint64, callback VoidHandler) {
 	_block1, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleCounters:callback:"), counters, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleCounters:callback:"), counters, _block1)
 }
 func (d DTGPUCounterProfile) SampleSizes() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleSizes"))
@@ -196,7 +196,7 @@ func (d DTGPUCounterProfile) StartVendorFeatures(start uint64, features objectiv
 	return rv
 }
 func (d DTGPUCounterProfile) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTGPUCounterProfile) InitWithProfileDevice(profile uint64, device objectivec.IObject) DTGPUCounterProfile {
 	rv := objc.SendIfResponds[DTGPUCounterProfile](d.ID, objc.Sel("initWithProfile:device:"), profile, device)

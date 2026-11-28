@@ -83,7 +83,7 @@ func (_PPSEntryKeyClass PPSEntryKeyClass) PPSEnabled(pSEnabled objectivec.IObjec
 	return rv
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) AddAuxiliaryTypeWithEntryKey(type_ objectivec.IObject, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("addAuxiliaryType:withEntryKey:"), type_, key)
+	objc.SendIfResponds[struct{}](objc.ID(_PPSEntryKeyClass.class), objc.Sel("addAuxiliaryType:withEntryKey:"), type_, key)
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) AllAppIdentiferKeysForEntryKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("allAppIdentiferKeysForEntryKey:"), key)
@@ -186,10 +186,10 @@ func (_PPSEntryKeyClass PPSEntryKeyClass) MetricsForEntryKey(key objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) ResetMetricsForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("resetMetricsForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](objc.ID(_PPSEntryKeyClass.class), objc.Sel("resetMetricsForEntryKey:"), key)
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) SetupEntryKeyForMetric(metric objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PPSEntryKeyClass.class), objc.Sel("setupEntryKeyForMetric:"), metric)
+	objc.SendIfResponds[struct{}](objc.ID(_PPSEntryKeyClass.class), objc.Sel("setupEntryKeyForMetric:"), metric)
 }
 func (_PPSEntryKeyClass PPSEntryKeyClass) StorageForEntryKey(key objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](objc.ID(_PPSEntryKeyClass.class), objc.Sel("storageForEntryKey:"), key)

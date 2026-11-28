@@ -130,7 +130,7 @@ func (i NSInflectionRule) InitWithCoder(coder INSCoder) NSInflectionRule {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (i NSInflectionRule) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a Boolean value that indicates whether the rule can inflect a given

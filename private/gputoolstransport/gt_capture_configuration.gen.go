@@ -136,7 +136,7 @@ func NewGTCaptureConfigurationWithCoder(coder objectivec.IObject) GTCaptureConfi
 }
 
 func (g GTCaptureConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureConfiguration) InitWithCoder(coder foundation.INSCoder) GTCaptureConfiguration {
 	rv := objc.SendIfResponds[GTCaptureConfiguration](g.ID, objc.Sel("initWithCoder:"), coder)

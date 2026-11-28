@@ -115,7 +115,7 @@ func NewDvtVMUDepthGraphWithGraph(graph objectivec.IObject) DvtVMUDepthGraph {
 }
 
 func (d DvtVMUDepthGraph) _buildDepthMap() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_buildDepthMap"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_buildDepthMap"))
 }
 
 // BuildDepthMap is an exported wrapper for the private method _buildDepthMap.
@@ -133,7 +133,7 @@ func (d DvtVMUDepthGraph) CanBuildDepthMap() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_buildDepthMap"))
 }
 func (d DvtVMUDepthGraph) _buildNextDepthIntoDepth(depth objectivec.IObject, into objectivec.IObject, depth2 uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_buildNextDepth:into:depth:"), depth, into, depth2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_buildNextDepth:into:depth:"), depth, into, depth2)
 }
 
 // BuildNextDepthIntoDepth is an exported wrapper for the private method _buildNextDepthIntoDepth.
@@ -151,7 +151,7 @@ func (d DvtVMUDepthGraph) CanBuildNextDepthIntoDepth() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_buildNextDepth:into:depth:"))
 }
 func (d DvtVMUDepthGraph) _processNodesWithDepth(nodes unsafe.Pointer, depth uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_processNodes:withDepth:"), nodes, depth)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_processNodes:withDepth:"), nodes, depth)
 }
 
 // ProcessNodesWithDepth is an exported wrapper for the private method _processNodesWithDepth.

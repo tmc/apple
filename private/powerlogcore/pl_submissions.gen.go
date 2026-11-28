@@ -320,17 +320,17 @@ func NewPLSubmissions() PLSubmissions {
 }
 
 func (p PLSubmissions) AttemptToUnregisterUploadSchedulingActivity() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("attemptToUnregisterUploadSchedulingActivity"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("attemptToUnregisterUploadSchedulingActivity"))
 }
 func (p PLSubmissions) CheckTaskingCompletionStatus() int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("checkTaskingCompletionStatus"))
 	return rv
 }
 func (p PLSubmissions) CleanupTemporarySubmissionFilesForTag(tag objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanupTemporarySubmissionFilesForTag:"), tag)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cleanupTemporarySubmissionFilesForTag:"), tag)
 }
 func (p PLSubmissions) ClearTaskingDRConfig() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("clearTaskingDRConfig"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("clearTaskingDRConfig"))
 }
 func (p PLSubmissions) ConfigFromMonitor(monitor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("configFromMonitor:"), monitor)
@@ -341,35 +341,35 @@ func (p PLSubmissions) CreateWatchdogForSubmissionActivity(activity objectivec.I
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissions) DeferXPCActivity(xPCActivity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deferXPCActivity:"), xPCActivity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deferXPCActivity:"), xPCActivity)
 }
 func (p PLSubmissions) DisableHangtracer() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("disableHangtracer"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("disableHangtracer"))
 }
 func (p PLSubmissions) EmitBlobDetectedEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitBlobDetectedEvent:"), event)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitBlobDetectedEvent:"), event)
 }
 func (p PLSubmissions) EmitBlobVerifiedEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitBlobVerifiedEvent:"), event)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitBlobVerifiedEvent:"), event)
 }
 func (p PLSubmissions) EmitCollisionEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitCollisionEvent:"), event)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitCollisionEvent:"), event)
 }
 func (p PLSubmissions) EnableHangtracer() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enableHangtracer"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enableHangtracer"))
 }
 func (p PLSubmissions) EnqueueFileForUpload(upload objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enqueueFileForUpload:"), upload)
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissions) EnqueueSubmissionRecord(record objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enqueueSubmissionRecord:"), record)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enqueueSubmissionRecord:"), record)
 }
 func (p PLSubmissions) FileCleanupWithRecord(record objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fileCleanupWithRecord:"), record)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("fileCleanupWithRecord:"), record)
 }
 func (p PLSubmissions) FinishXPCActivity(xPCActivity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("finishXPCActivity:"), xPCActivity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("finishXPCActivity:"), xPCActivity)
 }
 func (p PLSubmissions) FullModeSubmissionBehavior() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("fullModeSubmissionBehavior"))
@@ -380,10 +380,10 @@ func (p PLSubmissions) GenerateMSSSubmissionWithPayload(payload objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissions) GenerateOTASubmissionAndSendTaskingEndSubmission(submission bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("generateOTASubmissionAndSendTaskingEndSubmission:"), submission)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("generateOTASubmissionAndSendTaskingEndSubmission:"), submission)
 }
 func (p PLSubmissions) GeneratePLLSubmissionWithPayload(payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("generatePLLSubmissionWithPayload:"), payload)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("generatePLLSubmissionWithPayload:"), payload)
 }
 func (p PLSubmissions) GetCurrentDRConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getCurrentDRConfig"))
@@ -394,75 +394,75 @@ func (p PLSubmissions) GetLastBatteryTimestampSystem() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissions) HandleDRConfigUpdateError(update objectivec.IObject, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleDRConfigUpdate:error:"), update, error_)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleDRConfigUpdate:error:"), update, error_)
 }
 func (p PLSubmissions) HandleXPCActivityCallback(callback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleXPCActivityCallback:"), callback)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleXPCActivityCallback:"), callback)
 }
 func (p PLSubmissions) InternalSubmissionBehavior() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("internalSubmissionBehavior"))
 	return rv
 }
 func (p PLSubmissions) LogOTAStatus(oTAStatus objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logOTAStatus:"), oTAStatus)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logOTAStatus:"), oTAStatus)
 }
 func (p PLSubmissions) LogSubmissionStateToAnalytics(analytics objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logSubmissionStateToAnalytics:"), analytics)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logSubmissionStateToAnalytics:"), analytics)
 }
 func (p PLSubmissions) LogTaskingStatusWithAction(status int32, action int32) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logTaskingStatus:withAction:"), status, action)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logTaskingStatus:withAction:"), status, action)
 }
 func (p PLSubmissions) LogTaskingStatusWithActionWithTables(status int32, action int32, tables objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logTaskingStatus:withAction:withTables:"), status, action, tables)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logTaskingStatus:withAction:withTables:"), status, action, tables)
 }
 func (p PLSubmissions) LogTaskingTablesTurnedOn(on objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logTaskingTablesTurnedOn:"), on)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logTaskingTablesTurnedOn:"), on)
 }
 func (p PLSubmissions) PerformSubmission(submission objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("performSubmission:"), submission)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("performSubmission:"), submission)
 }
 func (p PLSubmissions) PersistSubmissionInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("persistSubmissionInfo:"), info)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("persistSubmissionInfo:"), info)
 }
 func (p PLSubmissions) PrepareAndEnqueueSubmissionFilesWithConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("prepareAndEnqueueSubmissionFilesWithConfig:"), config)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("prepareAndEnqueueSubmissionFilesWithConfig:"), config)
 }
 func (p PLSubmissions) RegisterUploadSchedulingActivity() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerUploadSchedulingActivity"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerUploadSchedulingActivity"))
 }
 func (p PLSubmissions) RejectTaskingDRConfig() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("rejectTaskingDRConfig"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("rejectTaskingDRConfig"))
 }
 func (p PLSubmissions) RemoveFileAtPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeFileAtPath:"), path)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeFileAtPath:"), path)
 }
 func (p PLSubmissions) RemoveFileAtURL(url foundation.NSURL) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeFileAtURL:"), url)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeFileAtURL:"), url)
 }
 func (p PLSubmissions) SendSubmissionIssueSignature(signature objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("sendSubmissionIssueSignature:"), signature)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("sendSubmissionIssueSignature:"), signature)
 }
 func (p PLSubmissions) SetupDRTasking() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupDRTasking"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupDRTasking"))
 }
 func (p PLSubmissions) StopDRTasking() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopDRTasking"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopDRTasking"))
 }
 func (p PLSubmissions) StopWatchdogForSubmissionActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopWatchdogForSubmissionActivity:"), activity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopWatchdogForSubmissionActivity:"), activity)
 }
 func (p PLSubmissions) SubmitReasonForToday() int16 {
 	rv := objc.SendIfResponds[int16](p.ID, objc.Sel("submitReasonForToday"))
 	return rv
 }
 func (p PLSubmissions) SubmitRecordWithActivity(record objectivec.IObject, activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitRecord:withActivity:"), record, activity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("submitRecord:withActivity:"), record, activity)
 }
 func (p PLSubmissions) SubmitRecordToDiagnosticPipelineWithConfig(pipeline objectivec.IObject, config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitRecordToDiagnosticPipeline:withConfig:"), pipeline, config)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("submitRecordToDiagnosticPipeline:withConfig:"), pipeline, config)
 }
 func (p PLSubmissions) SubmitWithTaskingConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitWithTaskingConfig:"), config)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("submitWithTaskingConfig:"), config)
 }
 func (p PLSubmissions) TaskingBlobDRExists() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("taskingBlobDRExists"))
@@ -477,13 +477,13 @@ func (p PLSubmissions) TaskingBlobLegacyExists() bool {
 	return rv
 }
 func (p PLSubmissions) TaskingCleanup() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingCleanup"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("taskingCleanup"))
 }
 func (p PLSubmissions) TaskingModeSafeguard() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingModeSafeguard"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("taskingModeSafeguard"))
 }
 func (p PLSubmissions) TaskingModeSetup() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingModeSetup"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("taskingModeSetup"))
 }
 func (p PLSubmissions) TaskingTypeSpecified() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("taskingTypeSpecified"))
@@ -494,7 +494,7 @@ func (p PLSubmissions) WorkQueue() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissions) InitSubmissionQueue() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initSubmissionQueue"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initSubmissionQueue"))
 }
 
 func (_PLSubmissionsClass PLSubmissionsClass) SharedInstance() PLSubmissions {

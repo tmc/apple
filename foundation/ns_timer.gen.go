@@ -502,7 +502,7 @@ func (t_ Timer) InitWithFireDateIntervalTargetSelectorUserInfoRepeats(date INSDa
 //
 // See: https://developer.apple.com/documentation/Foundation/Timer/fire()
 func (t Timer) Fire() {
-	objc.Send[objc.ID](t.ID, objc.Sel("fire"))
+	objc.Send[struct{}](t.ID, objc.Sel("fire"))
 }
 
 // Stops the timer from ever firing again and requests its removal from its
@@ -526,7 +526,7 @@ func (t Timer) Fire() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Timer/invalidate()
 func (t Timer) Invalidate() {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](t.ID, objc.Sel("invalidate"))
 }
 
 // Creates a timer and schedules it on the current run loop in the default

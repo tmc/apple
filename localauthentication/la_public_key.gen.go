@@ -181,7 +181,7 @@ func (p LAPublicKey) CanVerifyUsingSecKeyAlgorithm(algorithm corefoundation.CFSt
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPublicKey/encrypt(_:algorithm:completion:)
 func (p LAPublicKey) EncryptDataSecKeyAlgorithmCompletion(data foundation.NSData, algorithm corefoundation.CFStringRef, handler DataErrorHandler) {
 	_block2, _ := NewDataErrorBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("encryptData:secKeyAlgorithm:completion:"), data, algorithm, _block2)
+	objc.Send[struct{}](p.ID, objc.Sel("encryptData:secKeyAlgorithm:completion:"), data, algorithm, _block2)
 }
 
 // Exports the data that represents a public key.
@@ -196,7 +196,7 @@ func (p LAPublicKey) EncryptDataSecKeyAlgorithmCompletion(data foundation.NSData
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPublicKey/exportBytes(completion:)
 func (p LAPublicKey) ExportBytesWithCompletion(handler DataErrorHandler) {
 	_block0, _ := NewDataErrorBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("exportBytesWithCompletion:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("exportBytesWithCompletion:"), _block0)
 }
 
 // Verifies a digital signature for the data you supply.
@@ -217,7 +217,7 @@ func (p LAPublicKey) ExportBytesWithCompletion(handler DataErrorHandler) {
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPublicKey/verify(_:signature:algorithm:completion:)
 func (p LAPublicKey) VerifyDataSignatureSecKeyAlgorithmCompletion(signedData foundation.NSData, signature foundation.NSData, algorithm corefoundation.CFStringRef, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("verifyData:signature:secKeyAlgorithm:completion:"), signedData, signature, algorithm, _block3)
+	objc.Send[struct{}](p.ID, objc.Sel("verifyData:signature:secKeyAlgorithm:completion:"), signedData, signature, algorithm, _block3)
 }
 
 // EncryptDataSecKeyAlgorithmCompletionSync is a synchronous wrapper around [LAPublicKey.EncryptDataSecKeyAlgorithmCompletion].

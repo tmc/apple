@@ -193,7 +193,7 @@ func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
 // See: https://developer.apple.com/documentation/Foundation/NSUserAutomatorTask/execute(withInput:completionHandler:)
 func (u NSUserAutomatorTask) ExecuteWithInputCompletionHandler(input NSSecureCoding, handler ObjectErrorHandler) {
 	_block1, _ := NewObjectErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithInput:completionHandler:"), input, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithInput:completionHandler:"), input, _block1)
 }
 
 // The variables required by the Automator workflow.

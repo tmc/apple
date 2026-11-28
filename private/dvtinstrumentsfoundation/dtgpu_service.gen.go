@@ -207,7 +207,7 @@ func NewDTGPUServiceWithChannel(channel objectivec.IObject) DTGPUService {
 }
 
 func (d DTGPUService) _addGPU(gpu objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_addGPU:"), gpu)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_addGPU:"), gpu)
 }
 
 // AddGPU is an exported wrapper for the private method _addGPU.
@@ -225,7 +225,7 @@ func (d DTGPUService) CanAddGPU() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_addGPU:"))
 }
 func (d DTGPUService) _configureDataSourcesAndSendMessageCounterProfileIntervalWindowLimit(message objectivec.IObject, profile uint32, interval uint64, limit uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_configureDataSourcesAndSendMessage:counterProfile:interval:windowLimit:"), message, profile, interval, limit)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_configureDataSourcesAndSendMessage:counterProfile:interval:windowLimit:"), message, profile, interval, limit)
 }
 
 // ConfigureDataSourcesAndSendMessageCounterProfileIntervalWindowLimit is an exported wrapper for the private method _configureDataSourcesAndSendMessageCounterProfileIntervalWindowLimit.
@@ -243,7 +243,7 @@ func (d DTGPUService) CanConfigureDataSourcesAndSendMessageCounterProfileInterva
 	return objc.RespondsToSelector(d.ID, objc.Sel("_configureDataSourcesAndSendMessage:counterProfile:interval:windowLimit:"))
 }
 func (d DTGPUService) _constructMessagePayloadSampleCountLengthDataSourceSampleTypeRingBufferIndexSourceIndex(payload *uint64, count uint64, length uint64, source objectivec.IObject, type_ uint64, index uint32, index2 uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_constructMessagePayload:sampleCount:length:dataSource:sampleType:ringBufferIndex:sourceIndex:"), payload, count, length, source, type_, index, index2)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_constructMessagePayload:sampleCount:length:dataSource:sampleType:ringBufferIndex:sourceIndex:"), unsafe.Pointer(payload), count, length, source, type_, index, index2)
 	return objectivec.Object{ID: rv}
 }
 
@@ -279,7 +279,7 @@ func (d DTGPUService) CanFindDataSourcesForTargetProcess() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_findDataSourcesForTargetProcess:"))
 }
 func (d DTGPUService) _removeGPU(gpu uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_removeGPU:"), gpu)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_removeGPU:"), gpu)
 }
 
 // RemoveGPU is an exported wrapper for the private method _removeGPU.
@@ -297,7 +297,7 @@ func (d DTGPUService) CanRemoveGPU() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_removeGPU:"))
 }
 func (d DTGPUService) _resetAllDataSources() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_resetAllDataSources"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_resetAllDataSources"))
 }
 
 // ResetAllDataSources is an exported wrapper for the private method _resetAllDataSources.
@@ -315,7 +315,7 @@ func (d DTGPUService) CanResetAllDataSources() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_resetAllDataSources"))
 }
 func (d DTGPUService) _sendError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_sendError:"), error_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_sendError:"), error_)
 }
 
 // SendError is an exported wrapper for the private method _sendError.
@@ -333,7 +333,7 @@ func (d DTGPUService) CanSendError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_sendError:"))
 }
 func (d DTGPUService) _sendErrorMessageCode(message objectivec.IObject, code uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_sendErrorMessage:code:"), message, code)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_sendErrorMessage:code:"), message, code)
 }
 
 // SendErrorMessageCode is an exported wrapper for the private method _sendErrorMessageCode.
@@ -351,7 +351,7 @@ func (d DTGPUService) CanSendErrorMessageCode() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_sendErrorMessage:code:"))
 }
 func (d DTGPUService) _sendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_sendMessage:"), message)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_sendMessage:"), message)
 }
 
 // SendMessage is an exported wrapper for the private method _sendMessage.
@@ -369,7 +369,7 @@ func (d DTGPUService) CanSendMessage() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_sendMessage:"))
 }
 func (d DTGPUService) _setupDataSources() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setupDataSources"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setupDataSources"))
 }
 
 // SetupDataSources is an exported wrapper for the private method _setupDataSources.
@@ -387,7 +387,7 @@ func (d DTGPUService) CanSetupDataSources() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_setupDataSources"))
 }
 func (d DTGPUService) _startHeartbeatTimer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_startHeartbeatTimer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_startHeartbeatTimer"))
 }
 
 // StartHeartbeatTimer is an exported wrapper for the private method _startHeartbeatTimer.
@@ -405,7 +405,7 @@ func (d DTGPUService) CanStartHeartbeatTimer() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_startHeartbeatTimer"))
 }
 func (d DTGPUService) _stopHeartbeatTimer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_stopHeartbeatTimer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_stopHeartbeatTimer"))
 }
 
 // StopHeartbeatTimer is an exported wrapper for the private method _stopHeartbeatTimer.
@@ -423,7 +423,7 @@ func (d DTGPUService) CanStopHeartbeatTimer() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_stopHeartbeatTimer"))
 }
 func (d DTGPUService) _waitForProcessMetalDeviceCounterProfileIntervalWindowLimit(device int32, profile uint32, interval uint64, limit uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_waitForProcessMetalDevice:counterProfile:interval:windowLimit:"), device, profile, interval, limit)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_waitForProcessMetalDevice:counterProfile:interval:windowLimit:"), device, profile, interval, limit)
 }
 
 // WaitForProcessMetalDeviceCounterProfileIntervalWindowLimit is an exported wrapper for the private method _waitForProcessMetalDeviceCounterProfileIntervalWindowLimit.
@@ -441,10 +441,10 @@ func (d DTGPUService) CanWaitForProcessMetalDeviceCounterProfileIntervalWindowLi
 	return objc.RespondsToSelector(d.ID, objc.Sel("_waitForProcessMetalDevice:counterProfile:interval:windowLimit:"))
 }
 func (d DTGPUService) ConfigureAPS(aps objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("configureAPS:"), aps)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("configureAPS:"), aps)
 }
 func (d DTGPUService) ConfigureCountersCounterProfileIntervalWindowLimitTracingPID(counters uint64, profile uint32, interval uint64, limit uint64, pid int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("configureCounters:counterProfile:interval:windowLimit:tracingPID:"), counters, profile, interval, limit, pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("configureCounters:counterProfile:interval:windowLimit:tracingPID:"), counters, profile, interval, limit, pid)
 }
 func (d DTGPUService) CurrentConsistentGPUPerformanceState() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("currentConsistentGPUPerformanceState"))
@@ -463,36 +463,36 @@ func (d DTGPUService) EnableConsistentGPUPerformanceStateAcceleratorID(state uin
 	return rv
 }
 func (d DTGPUService) EnableMultiSourceCounters() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableMultiSourceCounters"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableMultiSourceCounters"))
 }
 func (d DTGPUService) EnableShaderProfiler() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableShaderProfiler"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableShaderProfiler"))
 }
 func (d DTGPUService) FlushRemainingData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("flushRemainingData"))
 	return objectivec.Object{ID: rv}
 }
 func (d DTGPUService) HandleExternalGPUEventsForDeviceNotification(device objectivec.IObject, notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("handleExternalGPUEventsForDevice:notification:"), device, notification)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleExternalGPUEventsForDevice:notification:"), device, notification)
 }
 func (d DTGPUService) ImportAPSData(aPSData objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("importAPSData:"), aPSData)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("importAPSData:"), aPSData)
 }
 func (d DTGPUService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTGPUService) ReadyToSendDataSampleCountLengthDataSourceSampleTypeRingBufferIndexSourceIndex(data *uint64, count uint64, length uint64, source objectivec.IObject, type_ uint64, index uint32, index2 uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readyToSendData:sampleCount:length:dataSource:sampleType:ringBufferIndex:sourceIndex:"), data, count, length, source, type_, index, index2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readyToSendData:sampleCount:length:dataSource:sampleType:ringBufferIndex:sourceIndex:"), unsafe.Pointer(data), count, length, source, type_, index, index2)
 }
 func (d DTGPUService) RequestDeviceGPUInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestDeviceGPUInfo"))
 	return objectivec.Object{ID: rv}
 }
 func (d DTGPUService) SetAPSCounterConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setAPSCounterConfig:"), config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAPSCounterConfig:"), config)
 }
 func (d DTGPUService) StartCollectingCounters() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startCollectingCounters"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startCollectingCounters"))
 }
 func (d DTGPUService) StopCollectingCounters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopCollectingCounters"))
@@ -504,7 +504,7 @@ func (d DTGPUService) InitWithChannel(channel objectivec.IObject) DTGPUService {
 }
 
 func (_DTGPUServiceClass DTGPUServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTGPUServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTGPUServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 func (_DTGPUServiceClass DTGPUServiceClass) ServiceName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTGPUServiceClass.class), objc.Sel("serviceName"))

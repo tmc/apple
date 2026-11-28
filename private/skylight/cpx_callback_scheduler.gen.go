@@ -125,19 +125,19 @@ func NewCPXCallbackSchedulerWithSession(session *CGXSession) CPXCallbackSchedule
 }
 
 func (c CPXCallbackScheduler) DescheduleForceLogoutCallback() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("descheduleForceLogoutCallback"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("descheduleForceLogoutCallback"))
 }
 func (c CPXCallbackScheduler) DescheduleKillProcessCallback() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("descheduleKillProcessCallback"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("descheduleKillProcessCallback"))
 }
 func (c CPXCallbackScheduler) ScheduleFixBadForegroundCallbackForProcess(process *CPSProcessRec) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("scheduleFixBadForegroundCallbackForProcess:"), unsafe.Pointer(process))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("scheduleFixBadForegroundCallbackForProcess:"), unsafe.Pointer(process))
 }
 func (c CPXCallbackScheduler) ScheduleForceLogoutCallbackForTime(time float64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("scheduleForceLogoutCallbackForTime:"), time)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("scheduleForceLogoutCallbackForTime:"), time)
 }
 func (c CPXCallbackScheduler) ScheduleKillProcessCallbackForTime(time float64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("scheduleKillProcessCallbackForTime:"), time)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("scheduleKillProcessCallbackForTime:"), time)
 }
 func (c CPXCallbackScheduler) InitWithSession(session *CGXSession) CPXCallbackScheduler {
 	rv := objc.SendIfResponds[CPXCallbackScheduler](c.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))

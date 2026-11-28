@@ -110,16 +110,16 @@ func NewDvtVMUAnalyticsEvent() DvtVMUAnalyticsEvent {
 }
 
 func (d DvtVMUAnalyticsEvent) AddEnabledOptionValue(option objectivec.IObject, value objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addEnabledOption:value:"), option, value)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addEnabledOption:value:"), option, value)
 }
 func (d DvtVMUAnalyticsEvent) PopulateInfoFromGraph(graph objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("populateInfoFromGraph:"), graph)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("populateInfoFromGraph:"), graph)
 }
 func (d DvtVMUAnalyticsEvent) PopulateInfoFromTask(task objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("populateInfoFromTask:"), task)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("populateInfoFromTask:"), task)
 }
 func (d DvtVMUAnalyticsEvent) Send() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("send"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("send"))
 }
 
 func (d DvtVMUAnalyticsEvent) ExitStatus() int32 {

@@ -211,7 +211,7 @@ func NewGTAGX2ShaderProfilerResultWithCoder(coder objectivec.IObject) GTAGX2Shad
 }
 
 func (g GTAGX2ShaderProfilerResult) _cacheObjects() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cacheObjects"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cacheObjects"))
 }
 
 // CacheObjects is an exported wrapper for the private method _cacheObjects.
@@ -229,7 +229,7 @@ func (g GTAGX2ShaderProfilerResult) CanCacheObjects() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_cacheObjects"))
 }
 func (g GTAGX2ShaderProfilerResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTAGX2ShaderProfilerResult) EncoderForFunctionIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoderForFunctionIndex:"), index)

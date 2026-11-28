@@ -421,7 +421,7 @@ func (_NSRunningApplicationClass NSRunningApplicationClass) RunningApplicationsW
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRunningApplication/terminateAutomaticallyTerminableApplications()
 func (_NSRunningApplicationClass NSRunningApplicationClass) TerminateAutomaticallyTerminableApplications() {
-	objc.Send[objc.ID](objc.ID(_NSRunningApplicationClass.class), objc.Sel("terminateAutomaticallyTerminableApplications"))
+	objc.Send[struct{}](objc.ID(_NSRunningApplicationClass.class), objc.Sel("terminateAutomaticallyTerminableApplications"))
 }
 
 // Indicates whether the application is currently frontmost.

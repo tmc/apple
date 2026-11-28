@@ -323,7 +323,7 @@ func (u URLCache) CachedResponseForRequest(request INSURLRequest) INSCachedURLRe
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/storeCachedResponse(_:for:)-7p7bl
 func (u URLCache) StoreCachedResponseForRequest(cachedResponse INSCachedURLResponse, request INSURLRequest) {
-	objc.Send[objc.ID](u.ID, objc.Sel("storeCachedResponse:forRequest:"), cachedResponse, request)
+	objc.Send[struct{}](u.ID, objc.Sel("storeCachedResponse:forRequest:"), cachedResponse, request)
 }
 
 // Gets the cached URL response for a data task, passing it to the provided
@@ -337,7 +337,7 @@ func (u URLCache) StoreCachedResponseForRequest(cachedResponse INSCachedURLRespo
 // See: https://developer.apple.com/documentation/Foundation/URLCache/getCachedResponse(for:completionHandler:)
 func (u URLCache) GetCachedResponseForDataTaskCompletionHandler(dataTask INSURLSessionDataTask, completionHandler CachedURLResponseHandler) {
 	_block1, _ := NewCachedURLResponseBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getCachedResponseForDataTask:completionHandler:"), dataTask, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("getCachedResponseForDataTask:completionHandler:"), dataTask, _block1)
 }
 
 // Stores a cached URL response for a specified data task.
@@ -348,7 +348,7 @@ func (u URLCache) GetCachedResponseForDataTaskCompletionHandler(dataTask INSURLS
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/storeCachedResponse(_:for:)-8uq91
 func (u URLCache) StoreCachedResponseForDataTask(cachedResponse INSCachedURLResponse, dataTask INSURLSessionDataTask) {
-	objc.Send[objc.ID](u.ID, objc.Sel("storeCachedResponse:forDataTask:"), cachedResponse, dataTask)
+	objc.Send[struct{}](u.ID, objc.Sel("storeCachedResponse:forDataTask:"), cachedResponse, dataTask)
 }
 
 // Removes the cached URL response for a specified URL request.
@@ -363,7 +363,7 @@ func (u URLCache) StoreCachedResponseForDataTask(cachedResponse INSCachedURLResp
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/removeCachedResponse(for:)-1dh89
 func (u URLCache) RemoveCachedResponseForRequest(request INSURLRequest) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCachedResponseForRequest:"), request)
+	objc.Send[struct{}](u.ID, objc.Sel("removeCachedResponseForRequest:"), request)
 }
 
 // Removes the cached URL response for a specified data task.
@@ -374,7 +374,7 @@ func (u URLCache) RemoveCachedResponseForRequest(request INSURLRequest) {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/removeCachedResponse(for:)-1zwp6
 func (u URLCache) RemoveCachedResponseForDataTask(dataTask INSURLSessionDataTask) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCachedResponseForDataTask:"), dataTask)
+	objc.Send[struct{}](u.ID, objc.Sel("removeCachedResponseForDataTask:"), dataTask)
 }
 
 // Clears the given cache of any cached responses since the provided date.
@@ -384,14 +384,14 @@ func (u URLCache) RemoveCachedResponseForDataTask(dataTask INSURLSessionDataTask
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/removeCachedResponses(since:)
 func (u URLCache) RemoveCachedResponsesSinceDate(date INSDate) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCachedResponsesSinceDate:"), date)
+	objc.Send[struct{}](u.ID, objc.Sel("removeCachedResponsesSinceDate:"), date)
 }
 
 // Clears the receiver’s cache, removing all stored cached URL responses.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCache/removeAllCachedResponses()
 func (u URLCache) RemoveAllCachedResponses() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllCachedResponses"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllCachedResponses"))
 }
 
 // Creates a URL cache object with the specified memory and disk capacities,

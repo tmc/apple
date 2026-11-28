@@ -204,7 +204,7 @@ func NewUNNotificationAttachmentWithIdentifierURLOptionsError(identifier string,
 }
 
 func (u UNNotificationAttachment) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The unique identifier for the attachment.

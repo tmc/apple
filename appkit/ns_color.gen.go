@@ -1350,7 +1350,7 @@ func (c NSColor) ShadowWithLevel(val float64) INSColor {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/write(to:)
 func (c NSColor) WriteToPasteboard(pasteBoard INSPasteboard) {
-	objc.Send[objc.ID](c.ID, objc.Sel("writeToPasteboard:"), pasteBoard)
+	objc.Send[struct{}](c.ID, objc.Sel("writeToPasteboard:"), pasteBoard)
 }
 
 // Returns the color object’s CMYK and opacity values.
@@ -1375,7 +1375,7 @@ func (c NSColor) WriteToPasteboard(pasteBoard INSPasteboard) {
 //
 // [deviceCMYK]: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/deviceCMYK
 func (c NSColor) GetCyanMagentaYellowBlackAlpha(cyan *float64, magenta *float64, yellow *float64, black *float64, alpha *float64) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getCyan:magenta:yellow:black:alpha:"), cyan, magenta, yellow, black, alpha)
+	objc.Send[struct{}](c.ID, objc.Sel("getCyan:magenta:yellow:black:alpha:"), cyan, magenta, yellow, black, alpha)
 }
 
 // Returns the color object’s HSB component and opacity values in the
@@ -1401,7 +1401,7 @@ func (c NSColor) GetCyanMagentaYellowBlackAlpha(cyan *float64, magenta *float64,
 // [calibratedRGB]: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/calibratedRGB
 // [deviceRGB]: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/deviceRGB
 func (c NSColor) GetHueSaturationBrightnessAlpha(hue *float64, saturation *float64, brightness *float64, alpha *float64) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getHue:saturation:brightness:alpha:"), hue, saturation, brightness, alpha)
+	objc.Send[struct{}](c.ID, objc.Sel("getHue:saturation:brightness:alpha:"), hue, saturation, brightness, alpha)
 }
 
 // Returns the color object’s RGB component and opacity values in the
@@ -1427,7 +1427,7 @@ func (c NSColor) GetHueSaturationBrightnessAlpha(hue *float64, saturation *float
 // [calibratedRGB]: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/calibratedRGB
 // [deviceRGB]: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/deviceRGB
 func (c NSColor) GetRedGreenBlueAlpha(red *float64, green *float64, blue *float64, alpha *float64) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getRed:green:blue:alpha:"), red, green, blue, alpha)
+	objc.Send[struct{}](c.ID, objc.Sel("getRed:green:blue:alpha:"), red, green, blue, alpha)
 }
 
 // Returns the grayscale and alpha values of the color.
@@ -1451,7 +1451,7 @@ func (c NSColor) GetRedGreenBlueAlpha(red *float64, green *float64, blue *float6
 // [calibratedWhite]: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/calibratedWhite
 // [deviceWhite]: https://developer.apple.com/documentation/AppKit/NSColorSpaceName/deviceWhite
 func (c NSColor) GetWhiteAlpha(white *float64, alpha *float64) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getWhite:alpha:"), white, alpha)
+	objc.Send[struct{}](c.ID, objc.Sel("getWhite:alpha:"), white, alpha)
 }
 
 // Returns the components of the color as an array.
@@ -1468,7 +1468,7 @@ func (c NSColor) GetWhiteAlpha(white *float64, alpha *float64) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/getComponents(_:)
 func (c NSColor) GetComponents(components *float64) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getComponents:"), components)
+	objc.Send[struct{}](c.ID, objc.Sel("getComponents:"), components)
 }
 
 // Returns a version of the color object that is compatible with the specified
@@ -1522,7 +1522,7 @@ func (c NSColor) ColorByApplyingContentHeadroom(contentHeadroom float64) INSColo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/drawSwatch(in:)
 func (c NSColor) DrawSwatchInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](c.ID, objc.Sel("drawSwatchInRect:"), rect)
+	objc.Send[struct{}](c.ID, objc.Sel("drawSwatchInRect:"), rect)
 }
 
 // Sets the color of subsequent drawing to the color that the color object
@@ -1534,7 +1534,7 @@ func (c NSColor) DrawSwatchInRect(rect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/set()
 func (c NSColor) Set() {
-	objc.Send[objc.ID](c.ID, objc.Sel("set"))
+	objc.Send[struct{}](c.ID, objc.Sel("set"))
 }
 
 // Sets the fill color of subsequent drawing to the color object’s color.
@@ -1545,7 +1545,7 @@ func (c NSColor) Set() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/setFill()
 func (c NSColor) SetFill() {
-	objc.Send[objc.ID](c.ID, objc.Sel("setFill"))
+	objc.Send[struct{}](c.ID, objc.Sel("setFill"))
 }
 
 // Sets the stroke color of subsequent drawing to the color object’s color.
@@ -1556,7 +1556,7 @@ func (c NSColor) SetFill() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColor/setStroke()
 func (c NSColor) SetStroke() {
-	objc.Send[objc.ID](c.ID, objc.Sel("setStroke"))
+	objc.Send[struct{}](c.ID, objc.Sel("setStroke"))
 }
 
 // Returns a localized description of the color for use in accessibility
@@ -1664,7 +1664,7 @@ func (c NSColor) WritingOptionsForTypePasteboard(type_ NSPasteboardType, pastebo
 	return NSPasteboardWritingOptions(rv)
 }
 func (c NSColor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a dynamic catalog color with a provider that’s used to resolve

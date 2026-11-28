@@ -167,7 +167,7 @@ func NewFileProviderService() NSFileProviderService {
 // See: https://developer.apple.com/documentation/Foundation/NSFileProviderService/getFileProviderConnection(completionHandler:)
 func (f NSFileProviderService) GetFileProviderConnectionWithCompletionHandler(completionHandler XPCConnectionErrorHandler) {
 	_block0, _ := NewXPCConnectionErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("getFileProviderConnectionWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("getFileProviderConnectionWithCompletionHandler:"), _block0)
 }
 
 // The File Provider service’s name.

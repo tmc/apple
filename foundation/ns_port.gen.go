@@ -233,7 +233,7 @@ func NewPortWithCoder(coder INSCoder) Port {
 //
 // [didBecomeInvalidNotification]: https://developer.apple.com/documentation/Foundation/Port/didBecomeInvalidNotification
 func (p Port) Invalidate() {
-	objc.Send[objc.ID](p.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](p.ID, objc.Sel("invalidate"))
 }
 
 // Sets the receiver’s delegate to a given object.
@@ -242,7 +242,7 @@ func (p Port) Invalidate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Port/setDelegate(_:)
 func (p Port) SetDelegate(anObject NSPortDelegate) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setDelegate:"), anObject)
+	objc.Send[struct{}](p.ID, objc.Sel("setDelegate:"), anObject)
 }
 
 // Returns the receiver’s delegate.
@@ -320,7 +320,7 @@ func (p Port) SendBeforeDateMsgidComponentsFromReserved(limitDate INSDate, msgID
 //
 // See: https://developer.apple.com/documentation/Foundation/Port/remove(from:forMode:)
 func (p Port) RemoveFromRunLoopForMode(runLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeFromRunLoop:forMode:"), runLoop, objc.String(string(mode)))
+	objc.Send[struct{}](p.ID, objc.Sel("removeFromRunLoop:forMode:"), runLoop, objc.String(string(mode)))
 }
 
 // This method should be implemented by a subclass to set up monitoring of a
@@ -336,7 +336,7 @@ func (p Port) RemoveFromRunLoopForMode(runLoop INSRunLoop, mode NSRunLoopMode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/Port/schedule(in:forMode:)
 func (p Port) ScheduleInRunLoopForMode(runLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](p.ID, objc.Sel("scheduleInRunLoop:forMode:"), runLoop, objc.String(string(mode)))
+	objc.Send[struct{}](p.ID, objc.Sel("scheduleInRunLoop:forMode:"), runLoop, objc.String(string(mode)))
 }
 
 // Encodes the receiver using a given archiver.
@@ -345,7 +345,7 @@ func (p Port) ScheduleInRunLoopForMode(runLoop INSRunLoop, mode NSRunLoopMode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (p Port) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

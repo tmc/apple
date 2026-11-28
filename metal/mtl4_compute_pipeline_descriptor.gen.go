@@ -159,7 +159,7 @@ func NewMTL4ComputePipelineDescriptor() MTL4ComputePipelineDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4ComputePipelineDescriptor/reset()
 func (m MTL4ComputePipelineDescriptor) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // A descriptor representing the compute pipeline’s function.

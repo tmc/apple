@@ -169,7 +169,7 @@ func (n NWEndpoint) DescriptionWithIndentShowFullContent(indent int32, content b
 	return objectivec.Object{ID: rv}
 }
 func (n NWEndpoint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (n NWEndpoint) EncodedData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("encodedData"))

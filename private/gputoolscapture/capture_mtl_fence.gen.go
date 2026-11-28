@@ -141,7 +141,7 @@ func (c CaptureMTLFence) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFence) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLFence) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFence {
 	rv := objc.SendIfResponds[CaptureMTLFence](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

@@ -229,7 +229,7 @@ func NewAppProxyProvider() NEAppProxyProvider {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a NEAppProxyProvider) StartProxyWithOptionsCompletionHandler(options foundation.INSDictionary, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("startProxyWithOptions:completionHandler:"), options, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("startProxyWithOptions:completionHandler:"), options, _block1)
 }
 
 // Stop the network proxy.
@@ -251,7 +251,7 @@ func (a NEAppProxyProvider) StartProxyWithOptionsCompletionHandler(options found
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyProvider/stopProxy(with:completionHandler:)
 func (a NEAppProxyProvider) StopProxyWithReasonCompletionHandler(reason NEProviderStopReason, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("stopProxyWithReason:completionHandler:"), reason, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("stopProxyWithReason:completionHandler:"), reason, _block1)
 }
 
 // Stop the network proxy from the App Proxy Provider.
@@ -269,7 +269,7 @@ func (a NEAppProxyProvider) StopProxyWithReasonCompletionHandler(reason NEProvid
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a NEAppProxyProvider) CancelProxyWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](a.ID, objc.Sel("cancelProxyWithError:"), error_)
+	objc.Send[struct{}](a.ID, objc.Sel("cancelProxyWithError:"), error_)
 }
 
 // Handle a new flow of network data.

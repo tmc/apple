@@ -165,7 +165,7 @@ func NewDTProcessorTraceTapConfigWithPlist(plist objectivec.IObject) DTProcessor
 
 func (d DTProcessorTraceTapConfig) SetTapHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTapHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTapHandler:"), _block0)
 }
 
 func (d DTProcessorTraceTapConfig) CopyImagesMode() int64 {

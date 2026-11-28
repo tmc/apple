@@ -128,17 +128,17 @@ func NewPLNSNotificationOperatorComposition() PLNSNotificationOperatorCompositio
 }
 
 func (p PLNSNotificationOperatorComposition) ListenForNotifications(notifications bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("listenForNotifications:"), notifications)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("listenForNotifications:"), notifications)
 }
 func (p PLNSNotificationOperatorComposition) Notification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notification:"), notification)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("notification:"), notification)
 }
 
 var _plnsnotificationoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLNSNotificationOperatorComposition) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationWithBlock(operator objectivec.IObject, notification objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
 	_block2, _ := NewVoidBlock(block)

@@ -134,7 +134,7 @@ func (c AVCompositionTrackFormatDescriptionReplacement) InitWithCoder(coder foun
 	return rv
 }
 func (c AVCompositionTrackFormatDescriptionReplacement) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The format description to replace.

@@ -267,14 +267,14 @@ func NewMutableParagraphStyleWithCoder(coder foundation.INSCoder) NSMutableParag
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMutableParagraphStyle/setParagraphStyle(_:)
 func (m NSMutableParagraphStyle) SetParagraphStyle(obj INSParagraphStyle) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setParagraphStyle:"), obj)
+	objc.Send[struct{}](m.ID, objc.Sel("setParagraphStyle:"), obj)
 }
 
 // Adds the specified tab stop to the paragraph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMutableParagraphStyle/addTabStop(_:)
 func (m NSMutableParagraphStyle) AddTabStop(anObject INSTextTab) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addTabStop:"), anObject)
+	objc.Send[struct{}](m.ID, objc.Sel("addTabStop:"), anObject)
 }
 
 // Removes the first text tab with a location and type equal to the specified
@@ -282,7 +282,7 @@ func (m NSMutableParagraphStyle) AddTabStop(anObject INSTextTab) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMutableParagraphStyle/removeTabStop(_:)
 func (m NSMutableParagraphStyle) RemoveTabStop(anObject INSTextTab) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTabStop:"), anObject)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTabStop:"), anObject)
 }
 
 // SetAlignment sets the alignment property. The superclass provides its getter.

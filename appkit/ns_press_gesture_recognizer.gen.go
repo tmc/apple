@@ -112,8 +112,8 @@ type INSPressGestureRecognizer interface {
 	ButtonMask() uint
 	SetButtonMask(value uint)
 	// The minimum time (in seconds) that the user must hold the mouse button in the view for a valid gesture.
-	MinimumPressDuration() foundation.NSTimeInterval
-	SetMinimumPressDuration(value foundation.NSTimeInterval)
+	MinimumPressDuration() foundation.TimeInterval
+	SetMinimumPressDuration(value foundation.TimeInterval)
 	// The number of necessary touches on a Touch Bar for the gesture recognizer to match.
 	NumberOfTouchesRequired() int
 	SetNumberOfTouchesRequired(value int)
@@ -249,11 +249,11 @@ func (p NSPressGestureRecognizer) SetButtonMask(value uint) {
 // interval.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPressGestureRecognizer/minimumPressDuration
-func (p NSPressGestureRecognizer) MinimumPressDuration() foundation.NSTimeInterval {
+func (p NSPressGestureRecognizer) MinimumPressDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("minimumPressDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p NSPressGestureRecognizer) SetMinimumPressDuration(value foundation.NSTimeInterval) {
+func (p NSPressGestureRecognizer) SetMinimumPressDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setMinimumPressDuration:"), value)
 }
 

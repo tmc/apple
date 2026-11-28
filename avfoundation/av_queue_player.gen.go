@@ -250,7 +250,7 @@ func (q AVQueuePlayer) Items() []AVPlayerItem {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuePlayer/advanceToNextItem()
 func (q AVQueuePlayer) AdvanceToNextItem() {
-	objc.Send[objc.ID](q.ID, objc.Sel("advanceToNextItem"))
+	objc.Send[struct{}](q.ID, objc.Sel("advanceToNextItem"))
 }
 
 // Returns a Boolean value that indicates whether you can insert a player item
@@ -285,7 +285,7 @@ func (q AVQueuePlayer) CanInsertItemAfterItem(item IAVPlayerItem, afterItem IAVP
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuePlayer/insert(_:after:)
 func (q AVQueuePlayer) InsertItemAfterItem(item IAVPlayerItem, afterItem IAVPlayerItem) {
-	objc.Send[objc.ID](q.ID, objc.Sel("insertItem:afterItem:"), item, afterItem)
+	objc.Send[struct{}](q.ID, objc.Sel("insertItem:afterItem:"), item, afterItem)
 }
 
 // Removes a given player item from the queue.
@@ -299,7 +299,7 @@ func (q AVQueuePlayer) InsertItemAfterItem(item IAVPlayerItem, afterItem IAVPlay
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuePlayer/remove(_:)
 func (q AVQueuePlayer) RemoveItem(item IAVPlayerItem) {
-	objc.Send[objc.ID](q.ID, objc.Sel("removeItem:"), item)
+	objc.Send[struct{}](q.ID, objc.Sel("removeItem:"), item)
 }
 
 // Removes all player items from the queue.
@@ -311,7 +311,7 @@ func (q AVQueuePlayer) RemoveItem(item IAVPlayerItem) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuePlayer/removeAllItems()
 func (q AVQueuePlayer) RemoveAllItems() {
-	objc.Send[objc.ID](q.ID, objc.Sel("removeAllItems"))
+	objc.Send[struct{}](q.ID, objc.Sel("removeAllItems"))
 }
 
 // Returns an object that plays a queue of items.

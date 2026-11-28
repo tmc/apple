@@ -161,7 +161,7 @@ func NewSignpostCAProcessStallAggregation() SignpostCAProcessStallAggregation {
 }
 
 func (s SignpostCAProcessStallAggregation) _addDurationOfType(duration uint64, type_ byte) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addDuration:ofType:"), duration, type_)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_addDuration:ofType:"), duration, type_)
 }
 
 // AddDurationOfType is an exported wrapper for the private method _addDurationOfType.
@@ -179,7 +179,7 @@ func (s SignpostCAProcessStallAggregation) CanAddDurationOfType() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_addDuration:ofType:"))
 }
 func (s SignpostCAProcessStallAggregation) _addOtherProcessStallAggregation(aggregation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addOtherProcessStallAggregation:"), aggregation)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_addOtherProcessStallAggregation:"), aggregation)
 }
 
 // AddOtherProcessStallAggregation is an exported wrapper for the private method _addOtherProcessStallAggregation.
@@ -234,7 +234,7 @@ func (s SignpostCAProcessStallAggregation) CanInitWithProcessExecutablePathPid()
 }
 func (s SignpostCAProcessStallAggregation) _iterateTypeStatsWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_iterateTypeStatsWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_iterateTypeStatsWithBlock:"), _block0)
 }
 
 // IterateTypeStatsWithBlock is an exported wrapper for the private method _iterateTypeStatsWithBlock.

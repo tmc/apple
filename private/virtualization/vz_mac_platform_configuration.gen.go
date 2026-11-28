@@ -159,7 +159,7 @@ func NewVZMacPlatformConfiguration() VZMacPlatformConfiguration {
 }
 
 func (v VZMacPlatformConfiguration) _setFairPlayEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFairPlayEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFairPlayEnabled:"), enabled)
 }
 
 // SetFairPlayEnabled is an exported wrapper for the private method _setFairPlayEnabled.
@@ -177,7 +177,7 @@ func (v VZMacPlatformConfiguration) CanSetFairPlayEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFairPlayEnabled:"))
 }
 func (v VZMacPlatformConfiguration) _setFakeEncryptionEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFakeEncryptionEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFakeEncryptionEnabled:"), enabled)
 }
 
 // SetFakeEncryptionEnabled is an exported wrapper for the private method _setFakeEncryptionEnabled.
@@ -195,7 +195,7 @@ func (v VZMacPlatformConfiguration) CanSetFakeEncryptionEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFakeEncryptionEnabled:"))
 }
 func (v VZMacPlatformConfiguration) _setGuestEncryptionWrappingKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setGuestEncryptionWrappingKey:"), key)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestEncryptionWrappingKey:"), key)
 }
 
 // SetGuestEncryptionWrappingKey is an exported wrapper for the private method _setGuestEncryptionWrappingKey.
@@ -213,7 +213,7 @@ func (v VZMacPlatformConfiguration) CanSetGuestEncryptionWrappingKey() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setGuestEncryptionWrappingKey:"))
 }
 func (v VZMacPlatformConfiguration) _setHostAttributeShareOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setHostAttributeShareOptions:"), options)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setHostAttributeShareOptions:"), options)
 }
 
 // SetHostAttributeShareOptions is an exported wrapper for the private method _setHostAttributeShareOptions.
@@ -231,7 +231,7 @@ func (v VZMacPlatformConfiguration) CanSetHostAttributeShareOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setHostAttributeShareOptions:"))
 }
 func (v VZMacPlatformConfiguration) _setProductionModeEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setProductionModeEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setProductionModeEnabled:"), enabled)
 }
 
 // SetProductionModeEnabled is an exported wrapper for the private method _setProductionModeEnabled.
@@ -249,7 +249,7 @@ func (v VZMacPlatformConfiguration) CanSetProductionModeEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setProductionModeEnabled:"))
 }
 func (v VZMacPlatformConfiguration) _setRemoteServiceDiscoveryConfiguration(configuration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:"), configuration)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:"), configuration)
 }
 
 // SetRemoteServiceDiscoveryConfiguration is an exported wrapper for the private method _setRemoteServiceDiscoveryConfiguration.
@@ -267,7 +267,7 @@ func (v VZMacPlatformConfiguration) CanSetRemoteServiceDiscoveryConfiguration() 
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setRemoteServiceDiscoveryConfiguration:"))
 }
 func (v VZMacPlatformConfiguration) _setSIODescramblerEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSIODescramblerEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSIODescramblerEnabled:"), enabled)
 }
 
 // SetSIODescramblerEnabled is an exported wrapper for the private method _setSIODescramblerEnabled.
@@ -285,7 +285,7 @@ func (v VZMacPlatformConfiguration) CanSetSIODescramblerEnabled() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSIODescramblerEnabled:"))
 }
 func (v VZMacPlatformConfiguration) _setStrongIdentityEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setStrongIdentityEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStrongIdentityEnabled:"), enabled)
 }
 
 // SetStrongIdentityEnabled is an exported wrapper for the private method _setStrongIdentityEnabled.

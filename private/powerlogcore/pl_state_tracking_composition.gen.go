@@ -191,28 +191,28 @@ func (p PLStateTrackingComposition) GetSystemStateChangeTime() objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 func (p PLStateTrackingComposition) HandleStateChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleStateChange:"), change)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleStateChange:"), change)
 }
 func (p PLStateTrackingComposition) InitializeState() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeState"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initializeState"))
 }
 func (p PLStateTrackingComposition) RegisterForListeners() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForListeners"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForListeners"))
 }
 func (p PLStateTrackingComposition) RegisterForStatesWithOperatorWithBlock(states uint64, operator objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForStates:withOperator:withBlock:"), states, operator, _block2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForStates:withOperator:withBlock:"), states, operator, _block2)
 }
 func (p PLStateTrackingComposition) StateChanged(changed uint64) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("stateChanged:"), changed)
 	return rv
 }
 func (p PLStateTrackingComposition) TriggerBlocks() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("triggerBlocks"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("triggerBlocks"))
 }
 
 func (_PLStateTrackingCompositionClass PLStateTrackingCompositionClass) RegisterState(state objc.Class) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLStateTrackingCompositionClass.class), objc.Sel("registerState:"), state)
+	objc.SendIfResponds[struct{}](objc.ID(_PLStateTrackingCompositionClass.class), objc.Sel("registerState:"), state)
 }
 func (_PLStateTrackingCompositionClass PLStateTrackingCompositionClass) SharedInstance() PLStateTrackingComposition {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLStateTrackingCompositionClass.class), objc.Sel("sharedInstance"))

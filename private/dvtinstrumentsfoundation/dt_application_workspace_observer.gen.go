@@ -121,7 +121,7 @@ func NewDTApplicationWorkspaceObserver() DTApplicationWorkspaceObserver {
 }
 
 func (d DTApplicationWorkspaceObserver) _notifyWithApplicationProxyAddition(proxy objectivec.IObject, addition bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_notifyWithApplicationProxy:addition:"), proxy, addition)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_notifyWithApplicationProxy:addition:"), proxy, addition)
 }
 
 // NotifyWithApplicationProxyAddition is an exported wrapper for the private method _notifyWithApplicationProxyAddition.
@@ -139,7 +139,7 @@ func (d DTApplicationWorkspaceObserver) CanNotifyWithApplicationProxyAddition() 
 	return objc.RespondsToSelector(d.ID, objc.Sel("_notifyWithApplicationProxy:addition:"))
 }
 func (d DTApplicationWorkspaceObserver) _notifyWithDictionaryRepresentationAddition(representation objectivec.IObject, addition bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_notifyWithDictionaryRepresentation:addition:"), representation, addition)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_notifyWithDictionaryRepresentation:addition:"), representation, addition)
 }
 
 // NotifyWithDictionaryRepresentationAddition is an exported wrapper for the private method _notifyWithDictionaryRepresentationAddition.
@@ -157,7 +157,7 @@ func (d DTApplicationWorkspaceObserver) CanNotifyWithDictionaryRepresentationAdd
 	return objc.RespondsToSelector(d.ID, objc.Sel("_notifyWithDictionaryRepresentation:addition:"))
 }
 func (d DTApplicationWorkspaceObserver) _unregisterNotificationTokenInternal(internal objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_unregisterNotificationTokenInternal:"), internal)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_unregisterNotificationTokenInternal:"), internal)
 }
 
 // UnregisterNotificationTokenInternal is an exported wrapper for the private method _unregisterNotificationTokenInternal.
@@ -175,17 +175,17 @@ func (d DTApplicationWorkspaceObserver) CanUnregisterNotificationTokenInternal()
 	return objc.RespondsToSelector(d.ID, objc.Sel("_unregisterNotificationTokenInternal:"))
 }
 func (d DTApplicationWorkspaceObserver) ApplicationsDidInstall(install objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("applicationsDidInstall:"), install)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("applicationsDidInstall:"), install)
 }
 func (d DTApplicationWorkspaceObserver) ApplicationsDidUninstall(uninstall objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("applicationsDidUninstall:"), uninstall)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("applicationsDidUninstall:"), uninstall)
 }
 func (d DTApplicationWorkspaceObserver) RegisterNotificationTokenObserverQuery(token objectivec.IObject, observer objectivec.IObject, query objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("registerNotificationToken:observer:query:"), token, observer, query)
 	return objectivec.Object{ID: rv}
 }
 func (d DTApplicationWorkspaceObserver) UnregisterNotificationTokenObserver(token objectivec.IObject, observer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unregisterNotificationToken:observer:"), token, observer)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unregisterNotificationToken:observer:"), token, observer)
 }
 
 func (_DTApplicationWorkspaceObserverClass DTApplicationWorkspaceObserverClass) SharedInstance() DTApplicationWorkspaceObserver {

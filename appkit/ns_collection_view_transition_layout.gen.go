@@ -239,7 +239,7 @@ func (c NSCollectionViewTransitionLayout) InitWithCurrentLayoutNextLayout(curren
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewTransitionLayout/updateValue(_:forAnimatedKey:)
 func (c NSCollectionViewTransitionLayout) UpdateValueForAnimatedKey(value float64, key NSCollectionViewTransitionLayoutAnimatedKey) {
-	objc.Send[objc.ID](c.ID, objc.Sel("updateValue:forAnimatedKey:"), value, objc.String(string(key)))
+	objc.Send[struct{}](c.ID, objc.Sel("updateValue:forAnimatedKey:"), value, objc.String(string(key)))
 }
 
 // Returns the most recently set value for the specified key.

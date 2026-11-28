@@ -284,7 +284,7 @@ func NewContextualEmbeddingWithScript(script NLScript) NLContextualEmbedding {
 // [Calling Objective-C APIs Asynchronously]: https://developer.apple.com/documentation/Swift/calling-objective-c-apis-asynchronously
 func (c NLContextualEmbedding) RequestEmbeddingAssetsWithCompletionHandler(completionHandler NLContextualEmbeddingAssetsResultErrorHandler) {
 	_block0, _ := NewNLContextualEmbeddingAssetsResultErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("requestEmbeddingAssetsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("requestEmbeddingAssetsWithCompletionHandler:"), _block0)
 }
 
 // Loads the embedding model.
@@ -320,7 +320,7 @@ func (c NLContextualEmbedding) LoadWithError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLContextualEmbedding/unload()
 func (c NLContextualEmbedding) Unload() {
-	objc.Send[objc.ID](c.ID, objc.Sel("unload"))
+	objc.Send[struct{}](c.ID, objc.Sel("unload"))
 }
 
 // Applies an embedding to a string and obtains the resulting embedding

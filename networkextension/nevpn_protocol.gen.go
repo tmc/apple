@@ -239,7 +239,7 @@ func NewVPNProtocol() NEVPNProtocol {
 }
 
 func (v NEVPNProtocol) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The address of the VPN server.

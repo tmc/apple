@@ -1064,7 +1064,7 @@ func (d NSDictionary) ObjectEnumerator() INSEnumerator {
 func (d NSDictionary) EnumerateKeysAndObjectsUsingBlock(block IObjectIObjectBoolHandler) {
 	_block0, _cleanup0 := NewIObjectIObjectBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](d.ID, objc.Sel("enumerateKeysAndObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("enumerateKeysAndObjectsUsingBlock:"), _block0)
 }
 
 // Applies a given block object to the entries of the dictionary, with options
@@ -1082,7 +1082,7 @@ func (d NSDictionary) EnumerateKeysAndObjectsUsingBlock(block IObjectIObjectBool
 func (d NSDictionary) EnumerateKeysAndObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectIObjectBoolHandler) {
 	_block1, _cleanup1 := NewIObjectIObjectBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](d.ID, objc.Sel("enumerateKeysAndObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("enumerateKeysAndObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Returns an array of the dictionary’s keys, in the order they would be in
@@ -1603,7 +1603,7 @@ func (d NSDictionary) CountByEnumeratingWithStateObjectsCount(state NSFastEnumer
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDictionary) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated dictionary with entries constructed from the

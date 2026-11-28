@@ -490,7 +490,7 @@ func (c CWInterface) ScanForNetworksWithSSIDError(ssid foundation.NSData) (found
 //
 // See: https://developer.apple.com/documentation/CoreWLAN/CWInterface/disassociate()
 func (c CWInterface) Disassociate() {
-	objc.Send[objc.ID](c.ID, objc.Sel("disassociate"))
+	objc.Send[struct{}](c.ID, objc.Sel("disassociate"))
 }
 
 // Commit a configuration for the given WLAN interface.

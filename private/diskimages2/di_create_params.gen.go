@@ -224,7 +224,7 @@ func (d DICreateParams) CreateDiskImageParamsWithError() (bool, error) {
 
 }
 func (d DICreateParams) CreateDiskImageParamsXPC() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createDiskImageParamsXPC"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("createDiskImageParamsXPC"))
 }
 func (d DICreateParams) CreateEncryptionWithXPCHandlerError(xPCHandler objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID

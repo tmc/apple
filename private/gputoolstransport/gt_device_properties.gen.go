@@ -232,7 +232,7 @@ func NewGTDevicePropertiesWithXPCObject(xPCObject objectivec.IObject) GTDevicePr
 }
 
 func (g GTDeviceProperties) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTDeviceProperties) InitForEmbeddedSystem() GTDeviceProperties {
 	rv := objc.SendIfResponds[GTDeviceProperties](g.ID, objc.Sel("initForEmbeddedSystem"))

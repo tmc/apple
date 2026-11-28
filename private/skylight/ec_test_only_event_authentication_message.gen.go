@@ -154,7 +154,7 @@ func NewECTestOnlyEventAuthenticationMessageWithValidity(validity bool) ECTestOn
 }
 
 func (e ECTestOnlyEventAuthenticationMessage) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (e ECTestOnlyEventAuthenticationMessage) MatchesEvent(event coregraphics.CGEvent) bool {
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("matchesEvent:"), event)
@@ -162,7 +162,7 @@ func (e ECTestOnlyEventAuthenticationMessage) MatchesEvent(event coregraphics.CG
 }
 func (e ECTestOnlyEventAuthenticationMessage) ValidateWithOptionsAndResultBlock(options objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](e.ID, objc.Sel("validateWithOptions:andResultBlock:"), options, _block1)
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("validateWithOptions:andResultBlock:"), options, _block1)
 }
 func (e ECTestOnlyEventAuthenticationMessage) InitWithCoder(coder foundation.INSCoder) ECTestOnlyEventAuthenticationMessage {
 	rv := objc.SendIfResponds[ECTestOnlyEventAuthenticationMessage](e.ID, objc.Sel("initWithCoder:"), coder)

@@ -214,7 +214,7 @@ func NewHTTPCookieStorage() HTTPCookieStorage {
 //
 // See: https://developer.apple.com/documentation/Foundation/HTTPCookieStorage/removeCookies(since:)
 func (h HTTPCookieStorage) RemoveCookiesSinceDate(date INSDate) {
-	objc.Send[objc.ID](h.ID, objc.Sel("removeCookiesSinceDate:"), date)
+	objc.Send[struct{}](h.ID, objc.Sel("removeCookiesSinceDate:"), date)
 }
 
 // Deletes the specified cookie from the cookie storage.
@@ -223,7 +223,7 @@ func (h HTTPCookieStorage) RemoveCookiesSinceDate(date INSDate) {
 //
 // See: https://developer.apple.com/documentation/Foundation/HTTPCookieStorage/deleteCookie(_:)
 func (h HTTPCookieStorage) DeleteCookie(cookie INSHTTPCookie) {
-	objc.Send[objc.ID](h.ID, objc.Sel("deleteCookie:"), cookie)
+	objc.Send[struct{}](h.ID, objc.Sel("deleteCookie:"), cookie)
 }
 
 // Stores a specified cookie in the cookie storage if the cookie accept policy
@@ -242,7 +242,7 @@ func (h HTTPCookieStorage) DeleteCookie(cookie INSHTTPCookie) {
 //
 // See: https://developer.apple.com/documentation/Foundation/HTTPCookieStorage/setCookie(_:)
 func (h HTTPCookieStorage) SetCookie(cookie INSHTTPCookie) {
-	objc.Send[objc.ID](h.ID, objc.Sel("setCookie:"), cookie)
+	objc.Send[struct{}](h.ID, objc.Sel("setCookie:"), cookie)
 }
 
 // Adds an array of cookies to the cookie storage if the storage’s cookie
@@ -273,7 +273,7 @@ func (h HTTPCookieStorage) SetCookie(cookie INSHTTPCookie) {
 //
 // See: https://developer.apple.com/documentation/Foundation/HTTPCookieStorage/setCookies(_:for:mainDocumentURL:)
 func (h HTTPCookieStorage) SetCookiesForURLMainDocumentURL(cookies []NSHTTPCookie, URL INSURL, mainDocumentURL INSURL) {
-	objc.Send[objc.ID](h.ID, objc.Sel("setCookies:forURL:mainDocumentURL:"), objectivec.IObjectSliceToNSArray(cookies), URL, mainDocumentURL)
+	objc.Send[struct{}](h.ID, objc.Sel("setCookies:forURL:mainDocumentURL:"), objectivec.IObjectSliceToNSArray(cookies), URL, mainDocumentURL)
 }
 
 // Stores an array of cookies in the cookie storage, on behalf of the provided
@@ -287,7 +287,7 @@ func (h HTTPCookieStorage) SetCookiesForURLMainDocumentURL(cookies []NSHTTPCooki
 //
 // See: https://developer.apple.com/documentation/Foundation/HTTPCookieStorage/storeCookies(_:for:)
 func (h HTTPCookieStorage) StoreCookiesForTask(cookies []NSHTTPCookie, task INSURLSessionTask) {
-	objc.Send[objc.ID](h.ID, objc.Sel("storeCookies:forTask:"), objectivec.IObjectSliceToNSArray(cookies), task)
+	objc.Send[struct{}](h.ID, objc.Sel("storeCookies:forTask:"), objectivec.IObjectSliceToNSArray(cookies), task)
 }
 
 // Fetches cookies relevant to the specified task and passes them to the
@@ -301,7 +301,7 @@ func (h HTTPCookieStorage) StoreCookiesForTask(cookies []NSHTTPCookie, task INSU
 // See: https://developer.apple.com/documentation/Foundation/HTTPCookieStorage/getCookiesFor(_:completionHandler:)
 func (h HTTPCookieStorage) GetCookiesForTaskCompletionHandler(task INSURLSessionTask, completionHandler NSHTTPCookieArrayHandler) {
 	_block1, _ := NewNSHTTPCookieArrayBlock(completionHandler)
-	objc.Send[objc.ID](h.ID, objc.Sel("getCookiesForTask:completionHandler:"), task, _block1)
+	objc.Send[struct{}](h.ID, objc.Sel("getCookiesForTask:completionHandler:"), task, _block1)
 }
 
 // Returns all the cookie storage’s cookies that are sent to a specified

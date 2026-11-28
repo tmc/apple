@@ -138,5 +138,5 @@ func (t MTLTileRenderPipelineColorAttachmentDescriptorArray) ObjectAtIndexedSubs
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTileRenderPipelineColorAttachmentDescriptorArray/setObject:atIndexedSubscript:
 func (t MTLTileRenderPipelineColorAttachmentDescriptorArray) SetObjectAtIndexedSubscript(attachment IMTLTileRenderPipelineColorAttachmentDescriptor, attachmentIndex uint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
+	objc.Send[struct{}](t.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
 }

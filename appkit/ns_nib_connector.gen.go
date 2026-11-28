@@ -139,15 +139,15 @@ func NewNibConnector() NSNibConnector {
 
 // See: https://developer.apple.com/documentation/AppKit/NSNibConnector/establishConnection
 func (n NSNibConnector) EstablishConnection() {
-	objc.Send[objc.ID](n.ID, objc.Sel("establishConnection"))
+	objc.Send[struct{}](n.ID, objc.Sel("establishConnection"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSNibConnector/replaceObject:withObject:
 func (n NSNibConnector) ReplaceObjectWithObject(oldObject objectivec.IObject, newObject objectivec.IObject) {
-	objc.Send[objc.ID](n.ID, objc.Sel("replaceObject:withObject:"), oldObject, newObject)
+	objc.Send[struct{}](n.ID, objc.Sel("replaceObject:withObject:"), oldObject, newObject)
 }
 func (n NSNibConnector) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSNibConnector/destination

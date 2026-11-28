@@ -157,11 +157,11 @@ func NewCaptureMTLDrawableWithBaseObjectCaptureContext(object objectivec.IObject
 
 func (c CaptureMTLDrawable) AddPresentScheduledHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addPresentScheduledHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addPresentScheduledHandler:"), _block0)
 }
 func (c CaptureMTLDrawable) AddPresentedHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addPresentedHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addPresentedHandler:"), _block0)
 }
 func (c CaptureMTLDrawable) DeviceRef() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("deviceRef"))
@@ -172,20 +172,20 @@ func (c CaptureMTLDrawable) Layer() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDrawable) Present() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("present"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("present"))
 }
 func (c CaptureMTLDrawable) PresentAfterMinimumDuration(duration float64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("presentAfterMinimumDuration:"), duration)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("presentAfterMinimumDuration:"), duration)
 }
 func (c CaptureMTLDrawable) PresentAtTime(time float64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("presentAtTime:"), time)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("presentAtTime:"), time)
 }
 func (c CaptureMTLDrawable) Texture() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("texture"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDrawable) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLDrawable) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLDrawable {
 	rv := objc.SendIfResponds[CaptureMTLDrawable](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

@@ -75,7 +75,7 @@ type ICPXKeyEventSequenceTracker interface {
 	// Topic: Methods
 
 	Count() uint64
-	DestinationForEventExtras(event *SLSEventRecord, extras []objectivec.IObject) objectivec.IObject
+	DestinationForEventExtras(event *SLSEventRecord, extras *objc.ID) objectivec.IObject
 	NoteKeyEventProcessedDestination(processed *SLSEventRecord, destination objectivec.IObject) bool
 	InitWithProvider(provider objectivec.IObject) CPXKeyEventSequenceTracker
 }
@@ -109,8 +109,8 @@ func (c CPXKeyEventSequenceTracker) Count() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("count"))
 	return rv
 }
-func (c CPXKeyEventSequenceTracker) DestinationForEventExtras(event *SLSEventRecord, extras []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("destinationForEvent:extras:"), unsafe.Pointer(event), objectivec.IObjectSliceToNSArray(extras))
+func (c CPXKeyEventSequenceTracker) DestinationForEventExtras(event *SLSEventRecord, extras *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("destinationForEvent:extras:"), unsafe.Pointer(event), unsafe.Pointer(extras))
 	return objectivec.Object{ID: rv}
 }
 func (c CPXKeyEventSequenceTracker) NoteKeyEventProcessedDestination(processed *SLSEventRecord, destination objectivec.IObject) bool {

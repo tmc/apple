@@ -125,7 +125,7 @@ func NewCPXKeyboardEventProcessorWithSessionSpecialKeyEventProcessor(session *CG
 }
 
 func (c CPXKeyboardEventProcessor) ClearEventState() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clearEventState"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clearEventState"))
 }
 func (c CPXKeyboardEventProcessor) ProcessEventContextDispatcher(event *SLSEventRecord, context *CPXEventProcessorContext, dispatcher objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](c.ID, objc.Sel("processEvent:context:dispatcher:"), unsafe.Pointer(event), unsafe.Pointer(context), dispatcher)

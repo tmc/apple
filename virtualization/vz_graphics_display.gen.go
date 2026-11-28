@@ -158,7 +158,7 @@ func NewGraphicsDisplay() VZGraphicsDisplay {
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZGraphicsDisplay/addObserver(_:)
 func (g VZGraphicsDisplay) AddObserver(observer VZGraphicsDisplayObserver) {
-	objc.Send[objc.ID](g.ID, objc.Sel("addObserver:"), observer)
+	objc.Send[struct{}](g.ID, objc.Sel("addObserver:"), observer)
 }
 
 // Removes a display configuration change observer.
@@ -168,7 +168,7 @@ func (g VZGraphicsDisplay) AddObserver(observer VZGraphicsDisplayObserver) {
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZGraphicsDisplay/removeObserver(_:)
 func (g VZGraphicsDisplay) RemoveObserver(observer VZGraphicsDisplayObserver) {
-	objc.Send[objc.ID](g.ID, objc.Sel("removeObserver:"), observer)
+	objc.Send[struct{}](g.ID, objc.Sel("removeObserver:"), observer)
 }
 
 // Resize this display with the new dimensions you provide.

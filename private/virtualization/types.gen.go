@@ -329,10 +329,6 @@ type Mutex struct {
 	_unfair_lock OSUnfairLockS
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // Nat
 type Nat struct {
 	Field1 bool

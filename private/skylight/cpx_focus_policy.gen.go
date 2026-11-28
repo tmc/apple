@@ -107,10 +107,10 @@ func NewCPXFocusPolicy() CPXFocusPolicy {
 }
 
 func (c CPXFocusPolicy) BringNextApplicationToFrontInternal(internal *CPSProcessRec) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("bringNextApplicationToFrontInternal:"), unsafe.Pointer(internal))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("bringNextApplicationToFrontInternal:"), unsafe.Pointer(internal))
 }
 func (c CPXFocusPolicy) BringNextProcessToFront(front *CPSProcessRec) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("bringNextProcessToFront:"), unsafe.Pointer(front))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("bringNextProcessToFront:"), unsafe.Pointer(front))
 }
 
 func (c CPXFocusPolicy) DebugDescription() string {

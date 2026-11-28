@@ -133,14 +133,14 @@ func NewCaptureMTLLogStateWithBaseObjectCaptureContext(object objectivec.IObject
 
 func (c CaptureMTLLogState) AddLogHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addLogHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addLogHandler:"), _block0)
 }
 func (c CaptureMTLLogState) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLLogState) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLLogState) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLLogState {
 	rv := objc.SendIfResponds[CaptureMTLLogState](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

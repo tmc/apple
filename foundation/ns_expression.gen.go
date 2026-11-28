@@ -783,7 +783,7 @@ func (e NSExpression) ExpressionValueWithObjectContext(object objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/Foundation/NSExpression/allowEvaluation()
 func (e NSExpression) AllowEvaluation() {
-	objc.Send[objc.ID](e.ID, objc.Sel("allowEvaluation"))
+	objc.Send[struct{}](e.ID, objc.Sel("allowEvaluation"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -792,7 +792,7 @@ func (e NSExpression) AllowEvaluation() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSExpression) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates an expression that represents the object you’re evaluating.

@@ -721,7 +721,7 @@ func (n SKNode) CalculateAccumulatedFrame() corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/setScale(_:)
 func (n SKNode) SetScale(scale float64) {
-	objc.Send[objc.ID](n.ID, objc.Sel("setScale:"), scale)
+	objc.Send[struct{}](n.ID, objc.Sel("setScale:"), scale)
 }
 
 // Adds a node to the end of the receiver’s list of child nodes.
@@ -730,7 +730,7 @@ func (n SKNode) SetScale(scale float64) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/addChild(_:)
 func (n SKNode) AddChild(node ISKNode) {
-	objc.Send[objc.ID](n.ID, objc.Sel("addChild:"), node)
+	objc.Send[struct{}](n.ID, objc.Sel("addChild:"), node)
 }
 
 // Inserts a node into a specific position in the receiver’s list of child
@@ -742,7 +742,7 @@ func (n SKNode) AddChild(node ISKNode) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/insertChild(_:at:)
 func (n SKNode) InsertChildAtIndex(node ISKNode, index int) {
-	objc.Send[objc.ID](n.ID, objc.Sel("insertChild:atIndex:"), node, index)
+	objc.Send[struct{}](n.ID, objc.Sel("insertChild:atIndex:"), node, index)
 }
 
 // Compares the parameter node to the receiving node.
@@ -770,21 +770,21 @@ func (n SKNode) IsEqualToNode(node ISKNode) bool {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/move(toParent:)
 func (n SKNode) MoveToParent(parent ISKNode) {
-	objc.Send[objc.ID](n.ID, objc.Sel("moveToParent:"), parent)
+	objc.Send[struct{}](n.ID, objc.Sel("moveToParent:"), parent)
 }
 
 // Removes the receiving node from its parent.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/removeFromParent()
 func (n SKNode) RemoveFromParent() {
-	objc.Send[objc.ID](n.ID, objc.Sel("removeFromParent"))
+	objc.Send[struct{}](n.ID, objc.Sel("removeFromParent"))
 }
 
 // Removes all of the node’s children.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/removeAllChildren()
 func (n SKNode) RemoveAllChildren() {
-	objc.Send[objc.ID](n.ID, objc.Sel("removeAllChildren"))
+	objc.Send[struct{}](n.ID, objc.Sel("removeAllChildren"))
 }
 
 // Removes a list of children from the receiving node.
@@ -793,7 +793,7 @@ func (n SKNode) RemoveAllChildren() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/removeChildren(in:)
 func (n SKNode) RemoveChildrenInArray(nodes []SKNode) {
-	objc.Send[objc.ID](n.ID, objc.Sel("removeChildrenInArray:"), objectivec.IObjectSliceToNSArray(nodes))
+	objc.Send[struct{}](n.ID, objc.Sel("removeChildrenInArray:"), objectivec.IObjectSliceToNSArray(nodes))
 }
 
 // Returns a Boolean value that indicates whether the node is a descendant of
@@ -873,7 +873,7 @@ func (n SKNode) ChildNodeWithName(name string) ISKNode {
 // [ObjCBool]: https://developer.apple.com/documentation/ObjectiveC/ObjCBool
 func (n SKNode) EnumerateChildNodesWithNameUsingBlock(name string, block SKNodeBoolHandler) {
 	_block1, _ := NewSKNodeBoolBlock(block)
-	objc.Send[objc.ID](n.ID, objc.Sel("enumerateChildNodesWithName:usingBlock:"), objc.String(name), _block1)
+	objc.Send[struct{}](n.ID, objc.Sel("enumerateChildNodesWithName:usingBlock:"), objc.String(name), _block1)
 }
 
 // Returns an array of nodes that match the name parameter.
@@ -905,7 +905,7 @@ func (n SKNode) ObjectForKeyedSubscript(name string) []SKNode {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/run(_:)
 func (n SKNode) RunAction(action ISKAction) {
-	objc.Send[objc.ID](n.ID, objc.Sel("runAction:"), action)
+	objc.Send[struct{}](n.ID, objc.Sel("runAction:"), action)
 }
 
 // Adds an action to the list of actions executed by the node and schedules
@@ -920,7 +920,7 @@ func (n SKNode) RunAction(action ISKAction) {
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/run(_:completion:)
 func (n SKNode) RunActionCompletion(action ISKAction, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](n.ID, objc.Sel("runAction:completion:"), action, _block1)
+	objc.Send[struct{}](n.ID, objc.Sel("runAction:completion:"), action, _block1)
 }
 
 // Adds an identifiable action to the list of actions executed by the node.
@@ -937,7 +937,7 @@ func (n SKNode) RunActionCompletion(action ISKAction, block VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/run(_:withKey:)
 func (n SKNode) RunActionWithKey(action ISKAction, key string) {
-	objc.Send[objc.ID](n.ID, objc.Sel("runAction:withKey:"), action, objc.String(key))
+	objc.Send[struct{}](n.ID, objc.Sel("runAction:withKey:"), action, objc.String(key))
 }
 
 // Returns an action associated with a specific key.
@@ -979,7 +979,7 @@ func (n SKNode) HasActions() bool {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/removeAllActions()
 func (n SKNode) RemoveAllActions() {
-	objc.Send[objc.ID](n.ID, objc.Sel("removeAllActions"))
+	objc.Send[struct{}](n.ID, objc.Sel("removeAllActions"))
 }
 
 // Removes an action associated with a specific key.
@@ -992,7 +992,7 @@ func (n SKNode) RemoveAllActions() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/removeAction(forKey:)
 func (n SKNode) RemoveActionForKey(key string) {
-	objc.Send[objc.ID](n.ID, objc.Sel("removeActionForKey:"), objc.String(key))
+	objc.Send[struct{}](n.ID, objc.Sel("removeActionForKey:"), objc.String(key))
 }
 
 // Returns a Boolean value that indicates whether this node intersects the
@@ -1129,7 +1129,7 @@ func (n SKNode) AccessibilityHitTest(point corefoundation.CGPoint) objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 func (n SKNode) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Converts each node into an obstacle by transforming its bounds into the

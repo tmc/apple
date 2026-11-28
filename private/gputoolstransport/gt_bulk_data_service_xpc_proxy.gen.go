@@ -137,7 +137,7 @@ func NewGTBulkDataServiceXPCProxyWithConnectionRemoteProperties(connection objec
 
 func (g GTBulkDataServiceXPCProxy) DownloadDataCompletionHandler(data uint64, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadData:completionHandler:"), data, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadData:completionHandler:"), data, _block1)
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataError(data uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -151,11 +151,11 @@ func (g GTBulkDataServiceXPCProxy) DownloadDataError(data uint64) (objectivec.IO
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptionsChunkHandler(data uint64, options objectivec.IObject, handler VoidHandler) {
 	_block2, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadData:usingTransferOptions:chunkHandler:"), data, options, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadData:usingTransferOptions:chunkHandler:"), data, options, _block2)
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptionsCompletionHandler(data uint64, options objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadData:usingTransferOptions:completionHandler:"), data, options, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadData:usingTransferOptions:completionHandler:"), data, options, _block2)
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptionsError(data uint64, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -196,7 +196,7 @@ func (g GTBulkDataServiceXPCProxy) UploadChunkForHandleIsFinalChunkError(chunk o
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataCompletionHandler(data objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("uploadData:completionHandler:"), data, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("uploadData:completionHandler:"), data, _block1)
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataError(data objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
@@ -210,7 +210,7 @@ func (g GTBulkDataServiceXPCProxy) UploadDataError(data objectivec.IObject) (uin
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataUsingTransferOptionsCompletionHandler(data objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("uploadData:usingTransferOptions:completionHandler:"), data, options, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("uploadData:usingTransferOptions:completionHandler:"), data, options, _block2)
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataUsingTransferOptionsError(data objectivec.IObject, options objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID

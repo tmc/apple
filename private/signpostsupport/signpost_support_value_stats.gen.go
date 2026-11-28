@@ -202,7 +202,7 @@ func (s SignpostSupportValueStats) CanPercentile() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_percentile:"))
 }
 func (s SignpostSupportValueStats) _sortValuesIfNeeded() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_sortValuesIfNeeded"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_sortValuesIfNeeded"))
 }
 
 // SortValuesIfNeeded is an exported wrapper for the private method _sortValuesIfNeeded.
@@ -220,13 +220,13 @@ func (s SignpostSupportValueStats) CanSortValuesIfNeeded() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_sortValuesIfNeeded"))
 }
 func (s SignpostSupportValueStats) AddValue(value float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValue:"), value)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addValue:"), value)
 }
 func (s SignpostSupportValueStats) AddValues(values objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValues:"), values)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addValues:"), values)
 }
 func (s SignpostSupportValueStats) AddValuesCount(values []float64, count uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addValues:count:"), objc.CArray(values), count)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addValues:count:"), objc.CArray(values), count)
 }
 func (s SignpostSupportValueStats) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))

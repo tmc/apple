@@ -290,7 +290,7 @@ func (i CIImageAccumulator) InitWithExtentFormatColorSpace(extent corefoundation
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIImageAccumulator/setImage(_:)
 func (i CIImageAccumulator) SetImage(image ICIImage) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setImage:"), image)
+	objc.Send[struct{}](i.ID, objc.Sel("setImage:"), image)
 }
 
 // Updates an image accumulator with a subregion of an image object.
@@ -312,7 +312,7 @@ func (i CIImageAccumulator) SetImage(image ICIImage) {
 //
 // [Core Image Programming Guide]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/CoreImaging/ci_intro/ci_intro.html#//apple_ref/doc/uid/TP30001185
 func (i CIImageAccumulator) SetImageDirtyRect(image ICIImage, dirtyRect corefoundation.CGRect) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setImage:dirtyRect:"), image, dirtyRect)
+	objc.Send[struct{}](i.ID, objc.Sel("setImage:dirtyRect:"), image, dirtyRect)
 }
 
 // Returns the current contents of the image accumulator.
@@ -333,7 +333,7 @@ func (i CIImageAccumulator) Image() ICIImage {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIImageAccumulator/clear()
 func (i CIImageAccumulator) Clear() {
-	objc.Send[objc.ID](i.ID, objc.Sel("clear"))
+	objc.Send[struct{}](i.ID, objc.Sel("clear"))
 }
 
 // Creates an image accumulator with the specified extent and pixel format.

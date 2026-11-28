@@ -431,7 +431,7 @@ func NewConstantStringWithContentsOfFileEncodingError(path string, enc NSStringE
 func NewNSConstantStringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSConstantString{}, NSErrorFrom(errorPtr)
@@ -501,7 +501,7 @@ func NewConstantStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEnc
 func NewNSConstantStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSConstantString, error) {
 	var errorPtr objc.ID
 	instance := getNSConstantStringClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSConstantString{}, NSErrorFrom(errorPtr)

@@ -204,16 +204,16 @@ func (g GTMioNonOverlappingCounters) GpuCommandCounterForNameDataMaster(name obj
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioNonOverlappingCounters) StatsForDrawCounterAtDataIndexMinValueMaxValueTotalMedian(index uint64, value []float64, value2 []float64, total []float64, median []float64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("statsForDrawCounterAtDataIndex:minValue:maxValue:total:median:"), index, value, value2, total, median)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("statsForDrawCounterAtDataIndex:minValue:maxValue:total:median:"), index, value, value2, total, median)
 }
 func (g GTMioNonOverlappingCounters) StatsForEncoderCounterAtDataIndexMinValueMaxValueTotalMedian(index uint64, value []float64, value2 []float64, total []float64, median []float64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("statsForEncoderCounterAtDataIndex:minValue:maxValue:total:median:"), index, value, value2, total, median)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("statsForEncoderCounterAtDataIndex:minValue:maxValue:total:median:"), index, value, value2, total, median)
 }
 func (g GTMioNonOverlappingCounters) UpdatePerDrawCounters() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updatePerDrawCounters"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updatePerDrawCounters"))
 }
 func (g GTMioNonOverlappingCounters) InitBatchIDCountersDrawFunctionIndexes(iDCounters unsafe.Pointer, indexes unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initBatchIDCounters:drawFunctionIndexes:"), iDCounters, indexes)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("initBatchIDCounters:drawFunctionIndexes:"), iDCounters, indexes)
 }
 func (g GTMioNonOverlappingCounters) InitWithNonOverlappingCountersScopeScopeIndexDatabase(counters unsafe.Pointer, scope uint16, index uint32, database objectivec.IObject) GTMioNonOverlappingCounters {
 	rv := objc.SendIfResponds[GTMioNonOverlappingCounters](g.ID, objc.Sel("initWithNonOverlappingCounters:scope:scopeIndex:database:"), counters, scope, index, database)

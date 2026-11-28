@@ -118,7 +118,7 @@ func NewGTRasterMapLayerWithCoder(coder objectivec.IObject) GTRasterMapLayer {
 }
 
 func (g GTRasterMapLayer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTRasterMapLayer) InitWithCoder(coder foundation.INSCoder) GTRasterMapLayer {
 	rv := objc.SendIfResponds[GTRasterMapLayer](g.ID, objc.Sel("initWithCoder:"), coder)

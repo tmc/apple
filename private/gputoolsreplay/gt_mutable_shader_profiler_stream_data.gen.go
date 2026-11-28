@@ -170,7 +170,7 @@ func NewGTMutableShaderProfilerStreamDataWithPreSiBundle(bundle objectivec.IObje
 }
 
 func (g GTMutableShaderProfilerStreamData) _commonInit() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_commonInit"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_commonInit"))
 }
 
 // CommonInit is an exported wrapper for the private method _commonInit.
@@ -222,26 +222,26 @@ func (g GTMutableShaderProfilerStreamData) AddBatchIdFilteredCounterData(data ob
 	return rv
 }
 func (g GTMutableShaderProfilerStreamData) AddCommandBuffersCount(buffers unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addCommandBuffers:count:"), objc.CArray(buffers), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addCommandBuffers:count:"), objc.CArray(buffers), count)
 }
 func (g GTMutableShaderProfilerStreamData) AddEncodersCount(encoders unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addEncoders:count:"), objc.CArray(encoders), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addEncoders:count:"), objc.CArray(encoders), count)
 }
 func (g GTMutableShaderProfilerStreamData) AddGPUCommandsCount(gPUCommands unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGPUCommands:count:"), objc.CArray(gPUCommands), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addGPUCommands:count:"), objc.CArray(gPUCommands), count)
 }
 func (g GTMutableShaderProfilerStreamData) AddGPUTimelineData(data objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("addGPUTimelineData:"), data)
 	return rv
 }
 func (g GTMutableShaderProfilerStreamData) AddPipelinePerformanceStatisticsData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addPipelinePerformanceStatisticsData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addPipelinePerformanceStatisticsData:"), data)
 }
 func (g GTMutableShaderProfilerStreamData) AddPipelineStatesCount(states unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addPipelineStates:count:"), objc.CArray(states), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addPipelineStates:count:"), objc.CArray(states), count)
 }
 func (g GTMutableShaderProfilerStreamData) AddShaderFunctionInfoCount(info unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addShaderFunctionInfo:count:"), objc.CArray(info), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addShaderFunctionInfo:count:"), objc.CArray(info), count)
 }
 func (g GTMutableShaderProfilerStreamData) AddShaderProfilerData(data objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("addShaderProfilerData:"), data)
@@ -252,20 +252,20 @@ func (g GTMutableShaderProfilerStreamData) AddString(string_ objectivec.IObject)
 	return rv
 }
 func (g GTMutableShaderProfilerStreamData) RemoveAPSCounterData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAPSCounterData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeAPSCounterData"))
 }
 func (g GTMutableShaderProfilerStreamData) RemoveAPSData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAPSData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeAPSData"))
 }
 func (g GTMutableShaderProfilerStreamData) RemoveAPSTimelineData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAPSTimelineData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeAPSTimelineData"))
 }
 func (g GTMutableShaderProfilerStreamData) SetBatchIdFilterableCounters(counters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBatchIdFilterableCounters:"), counters)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBatchIdFilterableCounters:"), counters)
 }
 func (g GTMutableShaderProfilerStreamData) SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDataSourceHasUnusedResources:captureRange:"), resources, range_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDataSourceHasUnusedResources:captureRange:"), resources, range_)
 }
 func (g GTMutableShaderProfilerStreamData) SetNumBlitCalls(calls uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setNumBlitCalls:"), calls)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNumBlitCalls:"), calls)
 }

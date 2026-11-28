@@ -196,7 +196,7 @@ func NewShadowWithCoder(coder foundation.INSCoder) NSShadow {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSShadow/set()
 func (s NSShadow) Set() {
-	objc.Send[objc.ID](s.ID, objc.Sel("set"))
+	objc.Send[struct{}](s.ID, objc.Sel("set"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSShadow/init(coder:)
@@ -205,7 +205,7 @@ func (s NSShadow) InitWithCoder(coder foundation.INSCoder) NSShadow {
 	return rv
 }
 func (s NSShadow) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The shadow’s relative position, which you specify with horizontal and

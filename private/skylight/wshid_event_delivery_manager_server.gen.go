@@ -123,10 +123,10 @@ func (w WSHIDEventDeliveryManagerServer) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (w WSHIDEventDeliveryManagerServer) Activate() {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("activate"))
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("activate"))
 }
 func (w WSHIDEventDeliveryManagerServer) AppendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("appendDescriptionToStream:"), stream)
 }
 func (w WSHIDEventDeliveryManagerServer) DeliveryManagerForAuditToken(token objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](w.ID, objc.Sel("deliveryManagerForAuditToken:"), token)

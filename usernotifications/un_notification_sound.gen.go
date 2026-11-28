@@ -178,7 +178,7 @@ func (u UNNotificationSound) InitWithCoder(coder foundation.INSCoder) UNNotifica
 	return rv
 }
 func (u UNNotificationSound) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a sound object that plays the default critical alert sound at the

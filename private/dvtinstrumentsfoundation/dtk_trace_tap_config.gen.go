@@ -164,15 +164,15 @@ func (d DTKTraceTapConfig) AddTriggerConfig(config objectivec.IObject) int32 {
 }
 func (d DTKTraceTapConfig) EnumerateTriggerConfigs(configs VoidHandler) {
 	_block0, _ := NewVoidBlock(configs)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateTriggerConfigs:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateTriggerConfigs:"), _block0)
 }
 func (d DTKTraceTapConfig) SetSessionHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSessionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSessionHandler:"), _block0)
 }
 func (d DTKTraceTapConfig) SetStackshotHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setStackshotHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStackshotHandler:"), _block0)
 }
 func (d DTKTraceTapConfig) TriggerConfigCount() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("triggerConfigCount"))

@@ -305,17 +305,17 @@ func (c NSCursor) InitWithCoder(coder foundation.INSCoder) NSCursor {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCursor/push()
 func (c NSCursor) Push() {
-	objc.Send[objc.ID](c.ID, objc.Sel("push"))
+	objc.Send[struct{}](c.ID, objc.Sel("push"))
 }
 
 // Makes the receiver the current cursor.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCursor/set()
 func (c NSCursor) Set() {
-	objc.Send[objc.ID](c.ID, objc.Sel("set"))
+	objc.Send[struct{}](c.ID, objc.Sel("set"))
 }
 func (c NSCursor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Makes the current cursor invisible.
@@ -333,7 +333,7 @@ func (c NSCursor) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCursor/hide()
 func (_NSCursorClass NSCursorClass) Hide() {
-	objc.Send[objc.ID](objc.ID(_NSCursorClass.class), objc.Sel("hide"))
+	objc.Send[struct{}](objc.ID(_NSCursorClass.class), objc.Sel("hide"))
 }
 
 // Negates an earlier call to [NSCursorClass.Hide] by showing the current
@@ -346,7 +346,7 @@ func (_NSCursorClass NSCursorClass) Hide() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCursor/unhide()
 func (_NSCursorClass NSCursorClass) Unhide() {
-	objc.Send[objc.ID](objc.ID(_NSCursorClass.class), objc.Sel("unhide"))
+	objc.Send[struct{}](objc.ID(_NSCursorClass.class), objc.Sel("unhide"))
 }
 
 // Sets whether the cursor is hidden until the mouse moves.
@@ -363,7 +363,7 @@ func (_NSCursorClass NSCursorClass) Unhide() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCursor/setHiddenUntilMouseMoves(_:)
 func (_NSCursorClass NSCursorClass) SetHiddenUntilMouseMoves(flag bool) {
-	objc.Send[objc.ID](objc.ID(_NSCursorClass.class), objc.Sel("setHiddenUntilMouseMoves:"), flag)
+	objc.Send[struct{}](objc.ID(_NSCursorClass.class), objc.Sel("setHiddenUntilMouseMoves:"), flag)
 }
 
 // Pops the current cursor off the top of the stack.
@@ -375,7 +375,7 @@ func (_NSCursorClass NSCursorClass) SetHiddenUntilMouseMoves(flag bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCursor/pop()-swift.type.method
 func (_NSCursorClass NSCursorClass) Pop() {
-	objc.Send[objc.ID](objc.ID(_NSCursorClass.class), objc.Sel("pop"))
+	objc.Send[struct{}](objc.ID(_NSCursorClass.class), objc.Sel("pop"))
 }
 
 // Returns the cursor for resizing a column (vertical divider) in the

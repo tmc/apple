@@ -188,26 +188,26 @@ func NewCaptureMTLParallelRenderCommandEncoderWithBaseObjectCaptureCommandBuffer
 }
 
 func (c CaptureMTLParallelRenderCommandEncoder) BarrierAfterQueueStagesBeforeStages(stages uint64, stages2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTLParallelRenderCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) InsertSplit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertSplit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertSplit"))
 }
 func (c CaptureMTLParallelRenderCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLParallelRenderCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLParallelRenderCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) RenderCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("renderCommandEncoder"))
@@ -222,28 +222,28 @@ func (c CaptureMTLParallelRenderCommandEncoder) SeparateCommits() bool {
 	return rv
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SetColorStoreActionAtIndex(action uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setColorStoreAction:atIndex:"), action, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setColorStoreAction:atIndex:"), action, index)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SetColorStoreActionOptionsAtIndex(options uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setColorStoreActionOptions:atIndex:"), options, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setColorStoreActionOptions:atIndex:"), options, index)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SetDepthStoreAction(action uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthStoreAction:"), action)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthStoreAction:"), action)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SetDepthStoreActionOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthStoreActionOptions:"), options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthStoreActionOptions:"), options)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SetSeparateCommits(commits bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSeparateCommits:"), commits)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSeparateCommits:"), commits)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SetStencilStoreAction(action uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setStencilStoreAction:"), action)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setStencilStoreAction:"), action)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SetStencilStoreActionOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setStencilStoreActionOptions:"), options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setStencilStoreActionOptions:"), options)
 }
 func (c CaptureMTLParallelRenderCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLParallelRenderCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLParallelRenderCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTLParallelRenderCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

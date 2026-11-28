@@ -118,7 +118,7 @@ func (g GTReplayRequestToken) Cancel() bool {
 	return rv
 }
 func (g GTReplayRequestToken) Completed() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("completed"))
 }
 func (g GTReplayRequestToken) Pause() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("pause"))
@@ -129,7 +129,7 @@ func (g GTReplayRequestToken) Resume() bool {
 	return rv
 }
 func (g GTReplayRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTReplayRequestToken) InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTReplayRequestToken {
 	rv := objc.SendIfResponds[GTReplayRequestToken](g.ID, objc.Sel("initWithService:andTokenId:"), service, id)

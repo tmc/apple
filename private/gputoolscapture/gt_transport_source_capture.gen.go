@@ -135,7 +135,7 @@ func NewGTTransportSourceCapture() GTTransportSourceCapture {
 }
 
 func (g GTTransportSourceCapture) _callCancellationHandler() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_callCancellationHandler"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_callCancellationHandler"))
 }
 
 // CallCancellationHandler is an exported wrapper for the private method _callCancellationHandler.
@@ -153,7 +153,7 @@ func (g GTTransportSourceCapture) CanCallCancellationHandler() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_callCancellationHandler"))
 }
 func (g GTTransportSourceCapture) _callRegistrationHandler() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_callRegistrationHandler"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_callRegistrationHandler"))
 }
 
 // CallRegistrationHandler is an exported wrapper for the private method _callRegistrationHandler.
@@ -171,10 +171,10 @@ func (g GTTransportSourceCapture) CanCallRegistrationHandler() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_callRegistrationHandler"))
 }
 func (g GTTransportSourceCapture) _cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cancel"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cancel"))
 }
 func (g GTTransportSourceCapture) _dispatch(_dispatch objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dispatch:"), _dispatch)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dispatch:"), _dispatch)
 }
 
 // Dispatch is an exported wrapper for the private method _dispatch.
@@ -210,7 +210,7 @@ func (g GTTransportSourceCapture) CanInitWithQueueTransport() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_initWithQueue:transport:"))
 }
 func (g GTTransportSourceCapture) _register() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_register"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_register"))
 }
 
 // Register is an exported wrapper for the private method _register.
@@ -228,32 +228,32 @@ func (g GTTransportSourceCapture) CanRegister() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_register"))
 }
 func (g GTTransportSourceCapture) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cancel"))
 }
 func (g GTTransportSourceCapture) CancellationHandler() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancellationHandler"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cancellationHandler"))
 }
 func (g GTTransportSourceCapture) Cancelled() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("cancelled"))
 	return rv
 }
 func (g GTTransportSourceCapture) Resume() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resume"))
 }
 func (g GTTransportSourceCapture) SetCancellationHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCancellationHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCancellationHandler:"), _block0)
 }
 func (g GTTransportSourceCapture) SetMessageHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMessageHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMessageHandler:"), _block0)
 }
 func (g GTTransportSourceCapture) SetRegistrationHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRegistrationHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRegistrationHandler:"), _block0)
 }
 func (g GTTransportSourceCapture) Suspend() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("suspend"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("suspend"))
 }
 
 // SetCancellationHandlerSync is a synchronous wrapper around [GTTransportSourceCapture.SetCancellationHandler].

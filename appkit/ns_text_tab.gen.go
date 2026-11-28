@@ -295,7 +295,7 @@ func (t NSTextTab) InitWithCoder(coder foundation.INSCoder) NSTextTab {
 	return rv
 }
 func (t NSTextTab) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the column terminators for the specified locale.

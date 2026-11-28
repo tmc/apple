@@ -307,7 +307,7 @@ func (p PTTraceConfig) CanGetRemoteObjectProxy() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_getRemoteObjectProxy"))
 }
 func (p PTTraceConfig) _initConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_initConnection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_initConnection"))
 }
 
 // InitConnection is an exported wrapper for the private method _initConnection.
@@ -325,7 +325,7 @@ func (p PTTraceConfig) CanInitConnection() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_initConnection"))
 }
 func (p PTTraceConfig) _invalidateSession() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_invalidateSession"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_invalidateSession"))
 }
 
 // InvalidateSession is an exported wrapper for the private method _invalidateSession.
@@ -343,7 +343,7 @@ func (p PTTraceConfig) CanInvalidateSession() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_invalidateSession"))
 }
 func (p PTTraceConfig) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (p PTTraceConfig) StoreConfig() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("storeConfig"))
@@ -421,13 +421,13 @@ func (_PTTraceConfigClass PTTraceConfigClass) ResetConfig() bool {
 	return rv
 }
 func (_PTTraceConfigClass PTTraceConfigClass) SetControlCenterModuleAvailable(available bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("setControlCenterModuleAvailable:"), available)
+	objc.SendIfResponds[struct{}](objc.ID(_PTTraceConfigClass.class), objc.Sel("setControlCenterModuleAvailable:"), available)
 }
 func (_PTTraceConfigClass PTTraceConfigClass) SetUserSelectedTracePlanName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("setUserSelectedTracePlanName:"), name)
+	objc.SendIfResponds[struct{}](objc.ID(_PTTraceConfigClass.class), objc.Sel("setUserSelectedTracePlanName:"), name)
 }
 func (_PTTraceConfigClass PTTraceConfigClass) SetUserSpecifiedCustomTracePlanArguments(arguments objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PTTraceConfigClass.class), objc.Sel("setUserSpecifiedCustomTracePlanArguments:"), arguments)
+	objc.SendIfResponds[struct{}](objc.ID(_PTTraceConfigClass.class), objc.Sel("setUserSpecifiedCustomTracePlanArguments:"), arguments)
 }
 func (_PTTraceConfigClass PTTraceConfigClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PTTraceConfigClass.class), objc.Sel("supportsSecureCoding"))

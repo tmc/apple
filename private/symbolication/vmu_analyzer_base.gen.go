@@ -119,7 +119,7 @@ func (v VMUAnalyzerBase) AnalysisSummaryWithError() (objectivec.IObject, error) 
 }
 func (v VMUAnalyzerBase) FullAnalysisWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fullAnalysisWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("fullAnalysisWithBlock:"), _block0)
 }
 func (v VMUAnalyzerBase) InitWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) VMUAnalyzerBase {
 	rv := objc.SendIfResponds[VMUAnalyzerBase](v.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)

@@ -191,7 +191,7 @@ func NewMatrixBatchNormalizationGradientWithDevice(device metal.MTLDevice) MPSMa
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalizationGradient/encode(to:gradientMatrix:inputMatrix:mean:varianceVector:gammaVector:betaVector:resultGradientForDataMatrix:resultGradientForGammaVector:resultGradientForBetaVector:)
 func (m MPSMatrixBatchNormalizationGradient) EncodeToCommandBufferGradientMatrixInputMatrixMeanVectorVarianceVectorGammaVectorBetaVectorResultGradientForDataMatrixResultGradientForGammaVectorResultGradientForBetaVector(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, inputMatrix IMPSMatrix, meanVector IMPSVector, varianceVector IMPSVector, gammaVector IMPSVector, betaVector IMPSVector, resultGradientForDataMatrix IMPSMatrix, resultGradientForGammaVector IMPSVector, resultGradientForBetaVector IMPSVector) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:gradientMatrix:inputMatrix:meanVector:varianceVector:gammaVector:betaVector:resultGradientForDataMatrix:resultGradientForGammaVector:resultGradientForBetaVector:"), commandBuffer, gradientMatrix, inputMatrix, meanVector, varianceVector, gammaVector, betaVector, resultGradientForDataMatrix, resultGradientForGammaVector, resultGradientForBetaVector)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:gradientMatrix:inputMatrix:meanVector:varianceVector:gammaVector:betaVector:resultGradientForDataMatrix:resultGradientForGammaVector:resultGradientForBetaVector:"), commandBuffer, gradientMatrix, inputMatrix, meanVector, varianceVector, gammaVector, betaVector, resultGradientForDataMatrix, resultGradientForGammaVector, resultGradientForBetaVector)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalizationGradient/neuronParameterA()
@@ -220,7 +220,7 @@ func (m MPSMatrixBatchNormalizationGradient) NeuronType() MPSCNNNeuronType {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalizationGradient/setNeuronType(_:parameterA:parameterB:parameterC:)
 func (m MPSMatrixBatchNormalizationGradient) SetNeuronTypeParameterAParameterBParameterC(neuronType MPSCNNNeuronType, parameterA float32, parameterB float32, parameterC float32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalizationGradient/epsilon

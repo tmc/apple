@@ -203,7 +203,7 @@ func NewCaptureMTL4CommandQueueWithBaseObjectCaptureDevice(object objectivec.IOb
 }
 
 func (c CaptureMTL4CommandQueue) _addRequestsToDownloadQueueForCommandBuffersCountAtIndex(buffers []objectivec.IObject, count uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_addRequestsToDownloadQueueForCommandBuffers:count:atIndex:"), objc.CArray(buffers), count, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_addRequestsToDownloadQueueForCommandBuffers:count:atIndex:"), objc.CArray(buffers), count, index)
 }
 
 // AddRequestsToDownloadQueueForCommandBuffersCountAtIndex is an exported wrapper for the private method _addRequestsToDownloadQueueForCommandBuffersCountAtIndex.
@@ -221,7 +221,7 @@ func (c CaptureMTL4CommandQueue) CanAddRequestsToDownloadQueueForCommandBuffersC
 	return objc.RespondsToSelector(c.ID, objc.Sel("_addRequestsToDownloadQueueForCommandBuffers:count:atIndex:"))
 }
 func (c CaptureMTL4CommandQueue) _addScheduledTriggerCountAtIndex(trigger []objectivec.IObject, count uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_addScheduledTrigger:count:atIndex:"), objc.CArray(trigger), count, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_addScheduledTrigger:count:atIndex:"), objc.CArray(trigger), count, index)
 }
 
 // AddScheduledTriggerCountAtIndex is an exported wrapper for the private method _addScheduledTriggerCountAtIndex.
@@ -239,7 +239,7 @@ func (c CaptureMTL4CommandQueue) CanAddScheduledTriggerCountAtIndex() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_addScheduledTrigger:count:atIndex:"))
 }
 func (c CaptureMTL4CommandQueue) _commitCommandBuffersCountAtIndex(buffers []objectivec.IObject, count uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_commitCommandBuffers:count:atIndex:"), objc.CArray(buffers), count, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_commitCommandBuffers:count:atIndex:"), objc.CArray(buffers), count, index)
 }
 
 // CommitCommandBuffersCountAtIndex is an exported wrapper for the private method _commitCommandBuffersCountAtIndex.
@@ -257,7 +257,7 @@ func (c CaptureMTL4CommandQueue) CanCommitCommandBuffersCountAtIndex() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_commitCommandBuffers:count:atIndex:"))
 }
 func (c CaptureMTL4CommandQueue) _encodeDownloadPoint(point *AprArrayHeader) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_encodeDownloadPoint:"), unsafe.Pointer(point))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_encodeDownloadPoint:"), unsafe.Pointer(point))
 }
 
 // EncodeDownloadPoint is an exported wrapper for the private method _encodeDownloadPoint.
@@ -275,7 +275,7 @@ func (c CaptureMTL4CommandQueue) CanEncodeDownloadPoint() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_encodeDownloadPoint:"))
 }
 func (c CaptureMTL4CommandQueue) _postCommitCount(commit []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_postCommit:count:"), objc.CArray(commit), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_postCommit:count:"), objc.CArray(commit), count)
 }
 
 // PostCommitCount is an exported wrapper for the private method _postCommitCount.
@@ -293,7 +293,7 @@ func (c CaptureMTL4CommandQueue) CanPostCommitCount() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_postCommit:count:"))
 }
 func (c CaptureMTL4CommandQueue) _signalCompletionHandlersCount(handlers []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_signalCompletionHandlers:count:"), objc.CArray(handlers), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_signalCompletionHandlers:count:"), objc.CArray(handlers), count)
 }
 
 // SignalCompletionHandlersCount is an exported wrapper for the private method _signalCompletionHandlersCount.
@@ -311,7 +311,7 @@ func (c CaptureMTL4CommandQueue) CanSignalCompletionHandlersCount() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_signalCompletionHandlers:count:"))
 }
 func (c CaptureMTL4CommandQueue) _triggerCommitCountAtIndex(commit []objectivec.IObject, count uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_triggerCommit:count:atIndex:"), objc.CArray(commit), count, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_triggerCommit:count:atIndex:"), objc.CArray(commit), count, index)
 }
 
 // TriggerCommitCountAtIndex is an exported wrapper for the private method _triggerCommitCountAtIndex.
@@ -329,22 +329,22 @@ func (c CaptureMTL4CommandQueue) CanTriggerCommitCountAtIndex() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_triggerCommit:count:atIndex:"))
 }
 func (c CaptureMTL4CommandQueue) AddResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addResidencySet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResidencySet:"), set)
 }
 func (c CaptureMTL4CommandQueue) AddResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResidencySets:count:"), objc.CArray(sets), count)
 }
 func (c CaptureMTL4CommandQueue) CommitCount(commit []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commit:count:"), objc.CArray(commit), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commit:count:"), objc.CArray(commit), count)
 }
 func (c CaptureMTL4CommandQueue) CommitCountOptions(commit []objectivec.IObject, count uint64, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commit:count:options:"), objc.CArray(commit), count, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commit:count:options:"), objc.CArray(commit), count, options)
 }
 func (c CaptureMTL4CommandQueue) CopyBufferMappingsFromBufferToBufferOperationsCount(buffer objectivec.IObject, buffer2 objectivec.IObject, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyBufferMappingsFromBuffer:toBuffer:operations:count:"), buffer, buffer2, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyBufferMappingsFromBuffer:toBuffer:operations:count:"), buffer, buffer2, objc.CArray(operations), count)
 }
 func (c CaptureMTL4CommandQueue) CopyTextureMappingsFromTextureToTextureOperationsCount(texture objectivec.IObject, texture2 objectivec.IObject, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyTextureMappingsFromTexture:toTexture:operations:count:"), texture, texture2, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyTextureMappingsFromTexture:toTexture:operations:count:"), texture, texture2, objc.CArray(operations), count)
 }
 func (c CaptureMTL4CommandQueue) LastCommittedCommandBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("lastCommittedCommandBuffer"))
@@ -359,31 +359,31 @@ func (c CaptureMTL4CommandQueue) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4CommandQueue) RemoveResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeResidencySet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResidencySet:"), set)
 }
 func (c CaptureMTL4CommandQueue) RemoveResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResidencySets:count:"), objc.CArray(sets), count)
 }
 func (c CaptureMTL4CommandQueue) SignalDrawable(drawable objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("signalDrawable:"), drawable)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("signalDrawable:"), drawable)
 }
 func (c CaptureMTL4CommandQueue) SignalEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("signalEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("signalEvent:value:"), event, value)
 }
 func (c CaptureMTL4CommandQueue) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4CommandQueue) UpdateBufferMappingsHeapOperationsCount(mappings objectivec.IObject, heap objectivec.IObject, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateBufferMappings:heap:operations:count:"), mappings, heap, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateBufferMappings:heap:operations:count:"), mappings, heap, objc.CArray(operations), count)
 }
 func (c CaptureMTL4CommandQueue) UpdateTextureMappingsHeapOperationsCount(mappings objectivec.IObject, heap objectivec.IObject, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateTextureMappings:heap:operations:count:"), mappings, heap, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateTextureMappings:heap:operations:count:"), mappings, heap, objc.CArray(operations), count)
 }
 func (c CaptureMTL4CommandQueue) WaitForDrawable(drawable objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForDrawable:"), drawable)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForDrawable:"), drawable)
 }
 func (c CaptureMTL4CommandQueue) WaitForEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForEvent:value:"), event, value)
 }
 func (c CaptureMTL4CommandQueue) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4CommandQueue {
 	rv := objc.SendIfResponds[CaptureMTL4CommandQueue](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

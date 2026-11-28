@@ -204,7 +204,7 @@ type IDvtVMUCallTreeNode interface {
 	NumBytes() uint64
 	NumChildren() uint32
 	Parent() objectivec.IObject
-	ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix(symbol []objectivec.IObject, library []objectivec.IObject, address *uint64, offset *uint64, address2 *uint64, suffix []objectivec.IObject)
+	ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix(symbol *objc.ID, library *objc.ID, address *uint64, offset *uint64, address2 *uint64, suffix *objc.ID)
 	PrintCallTree()
 	PrintCallTreeToFile(file *SFILE)
 	PrintCallTreeToFileCumulativeOutputOptions(file *SFILE, output objectivec.IObject, options uint64)
@@ -250,7 +250,7 @@ func NewDvtVMUCallTreeNodeWithNameAddressCountNumBytes(name objectivec.IObject, 
 }
 
 func (d DvtVMUCallTreeNode) _printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions(file *SFILE, output objectivec.IObject, string_ objectivec.IObject, count uint32, functions objectivec.IObject, options uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_printCallTreeToFile:cumulativeOutput:indentString:branchPointCount:topFunctions:options:"), unsafe.Pointer(file), output, string_, count, functions, options)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_printCallTreeToFile:cumulativeOutput:indentString:branchPointCount:topFunctions:options:"), unsafe.Pointer(file), output, string_, count, functions, options)
 }
 
 // PrintCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions is an exported wrapper for the private method _printCallTreeToFileCumulativeOutputIndentStringBranchPointCountTopFunctionsOptions.
@@ -268,7 +268,7 @@ func (d DvtVMUCallTreeNode) CanPrintCallTreeToFileCumulativeOutputIndentStringBr
 	return objc.RespondsToSelector(d.ID, objc.Sel("_printCallTreeToFile:cumulativeOutput:indentString:branchPointCount:topFunctions:options:"))
 }
 func (d DvtVMUCallTreeNode) AddChild(child objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addChild:"), child)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addChild:"), child)
 }
 func (d DvtVMUCallTreeNode) Address() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("address"))
@@ -323,7 +323,7 @@ func (d DvtVMUCallTreeNode) Count() uint32 {
 	return rv
 }
 func (d DvtVMUCallTreeNode) CountFunctionOccurrencesInTree(tree objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("countFunctionOccurrencesInTree:"), tree)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("countFunctionOccurrencesInTree:"), tree)
 }
 func (d DvtVMUCallTreeNode) FilterOutSymbols(symbols objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("filterOutSymbols:"), symbols)
@@ -350,7 +350,7 @@ func (d DvtVMUCallTreeNode) FullOutputWithThresholdShowPseudoNodes(threshold uin
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUCallTreeNode) GetBrowserName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getBrowserName:"), name)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("getBrowserName:"), name)
 }
 func (d DvtVMUCallTreeNode) InvertedNode() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("invertedNode"))
@@ -392,17 +392,17 @@ func (d DvtVMUCallTreeNode) Parent() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parent"))
 	return objectivec.Object{ID: rv}
 }
-func (d DvtVMUCallTreeNode) ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix(symbol []objectivec.IObject, library []objectivec.IObject, address *uint64, offset *uint64, address2 *uint64, suffix []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parseNameIntoSymbol:library:loadAddress:offset:address:suffix:"), objectivec.IObjectSliceToNSArray(symbol), objectivec.IObjectSliceToNSArray(library), address, offset, address2, objectivec.IObjectSliceToNSArray(suffix))
+func (d DvtVMUCallTreeNode) ParseNameIntoSymbolLibraryLoadAddressOffsetAddressSuffix(symbol *objc.ID, library *objc.ID, address *uint64, offset *uint64, address2 *uint64, suffix *objc.ID) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("parseNameIntoSymbol:library:loadAddress:offset:address:suffix:"), unsafe.Pointer(symbol), unsafe.Pointer(library), unsafe.Pointer(address), unsafe.Pointer(offset), unsafe.Pointer(address2), unsafe.Pointer(suffix))
 }
 func (d DvtVMUCallTreeNode) PrintCallTree() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printCallTree"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printCallTree"))
 }
 func (d DvtVMUCallTreeNode) PrintCallTreeToFile(file *SFILE) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printCallTreeToFile:"), unsafe.Pointer(file))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printCallTreeToFile:"), unsafe.Pointer(file))
 }
 func (d DvtVMUCallTreeNode) PrintCallTreeToFileCumulativeOutputOptions(file *SFILE, output objectivec.IObject, options uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printCallTreeToFile:cumulativeOutput:options:"), unsafe.Pointer(file), output, options)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printCallTreeToFile:cumulativeOutput:options:"), unsafe.Pointer(file), output, options)
 }
 func (d DvtVMUCallTreeNode) PruneCount(count uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pruneCount:"), count)
@@ -421,7 +421,7 @@ func (d DvtVMUCallTreeNode) PseudoNodeTopOfStackChild() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUCallTreeNode) SetChildren(children objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setChildren:"), children)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setChildren:"), children)
 }
 func (d DvtVMUCallTreeNode) SortedChildren() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sortedChildren"))

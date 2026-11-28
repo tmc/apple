@@ -346,7 +346,7 @@ func (k SKKeyframeSequence) InitWithCoder(aDecoder foundation.INSCoder) SKKeyfra
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/addKeyframeValue(_:time:)
 func (k SKKeyframeSequence) AddKeyframeValueTime(value objectivec.IObject, time float64) {
-	objc.Send[objc.ID](k.ID, objc.Sel("addKeyframeValue:time:"), value, time)
+	objc.Send[struct{}](k.ID, objc.Sel("addKeyframeValue:time:"), value, time)
 }
 
 // Removes a keyframe from the sequence.
@@ -355,14 +355,14 @@ func (k SKKeyframeSequence) AddKeyframeValueTime(value objectivec.IObject, time 
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/removeKeyframe(at:)
 func (k SKKeyframeSequence) RemoveKeyframeAtIndex(index uint) {
-	objc.Send[objc.ID](k.ID, objc.Sel("removeKeyframeAtIndex:"), index)
+	objc.Send[struct{}](k.ID, objc.Sel("removeKeyframeAtIndex:"), index)
 }
 
 // Removes the last value in the sequence.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/removeLastKeyframe()
 func (k SKKeyframeSequence) RemoveLastKeyframe() {
-	objc.Send[objc.ID](k.ID, objc.Sel("removeLastKeyframe"))
+	objc.Send[struct{}](k.ID, objc.Sel("removeLastKeyframe"))
 }
 
 // Changes the time for a specific keyframe.
@@ -373,7 +373,7 @@ func (k SKKeyframeSequence) RemoveLastKeyframe() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/setKeyframeTime(_:for:)
 func (k SKKeyframeSequence) SetKeyframeTimeForIndex(time float64, index uint) {
-	objc.Send[objc.ID](k.ID, objc.Sel("setKeyframeTime:forIndex:"), time, index)
+	objc.Send[struct{}](k.ID, objc.Sel("setKeyframeTime:forIndex:"), time, index)
 }
 
 // Changes the value for a specific keyframe.
@@ -384,7 +384,7 @@ func (k SKKeyframeSequence) SetKeyframeTimeForIndex(time float64, index uint) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/setKeyframeValue(_:for:)
 func (k SKKeyframeSequence) SetKeyframeValueForIndex(value objectivec.IObject, index uint) {
-	objc.Send[objc.ID](k.ID, objc.Sel("setKeyframeValue:forIndex:"), value, index)
+	objc.Send[struct{}](k.ID, objc.Sel("setKeyframeValue:forIndex:"), value, index)
 }
 
 // Replaces a keyframe in the sequence with a new keyframe.
@@ -397,7 +397,7 @@ func (k SKKeyframeSequence) SetKeyframeValueForIndex(value objectivec.IObject, i
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKKeyframeSequence/setKeyframeValue(_:time:for:)
 func (k SKKeyframeSequence) SetKeyframeValueTimeForIndex(value objectivec.IObject, time float64, index uint) {
-	objc.Send[objc.ID](k.ID, objc.Sel("setKeyframeValue:time:forIndex:"), value, time, index)
+	objc.Send[struct{}](k.ID, objc.Sel("setKeyframeValue:time:forIndex:"), value, time, index)
 }
 
 // Calculates the sample at a particular time.
@@ -458,7 +458,7 @@ func (k SKKeyframeSequence) GetKeyframeValueForIndex(index uint) objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (k SKKeyframeSequence) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](k.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](k.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The mode used to determine how values for times between the keyframes are

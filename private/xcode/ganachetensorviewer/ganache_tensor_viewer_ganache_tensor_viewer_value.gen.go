@@ -98,7 +98,7 @@ func (g GanacheTensorViewerGanacheTensorViewerValue) Autorelease() GanacheTensor
 
 func (g GanacheTensorViewerGanacheTensorViewerValue) AsyncValueWithCompletion(completion VoidHandler) {
 	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("asyncValueWithCompletion:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("asyncValueWithCompletion:"), _block0)
 }
 
 func (g GanacheTensorViewerGanacheTensorViewerValue) Imaginary() foundation.NSNumber {

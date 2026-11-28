@@ -298,8 +298,8 @@ type INSDocumentController interface {
 	// Topic: Autosaving
 
 	// The time interval (in seconds) for periodic autosaving.
-	AutosavingDelay() foundation.NSTimeInterval
-	SetAutosavingDelay(value foundation.NSTimeInterval)
+	AutosavingDelay() foundation.TimeInterval
+	SetAutosavingDelay(value foundation.TimeInterval)
 
 	// Topic: Closing Documents
 
@@ -567,7 +567,7 @@ func (d NSDocumentController) DuplicateDocumentWithContentsOfURLCopyingDisplayNa
 // [removeFilePresenter(_:)]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/removeFilePresenter(_:)
 func (d NSDocumentController) OpenDocumentWithContentsOfURLDisplayCompletionHandler(url foundation.NSURL, displayDocument bool, completionHandler DocumentBoolErrorHandler) {
 	_block2, _ := NewDocumentBoolErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("openDocumentWithContentsOfURL:display:completionHandler:"), url, displayDocument, _block2)
+	objc.Send[struct{}](d.ID, objc.Sel("openDocumentWithContentsOfURL:display:completionHandler:"), url, displayDocument, _block2)
 }
 
 // Creates a new untitled document, presents its user interface if
@@ -761,7 +761,7 @@ func (d NSDocumentController) MakeUntitledDocumentOfTypeError(typeName string) (
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/reopenDocument(for:withContentsOf:display:completionHandler:)
 func (d NSDocumentController) ReopenDocumentForURLWithContentsOfURLDisplayCompletionHandler(urlOrNil foundation.NSURL, contentsURL foundation.NSURL, displayDocument bool, completionHandler DocumentBoolErrorHandler) {
 	_block3, _ := NewDocumentBoolErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("reopenDocumentForURL:withContentsOfURL:display:completionHandler:"), urlOrNil, contentsURL, displayDocument, _block3)
+	objc.Send[struct{}](d.ID, objc.Sel("reopenDocumentForURL:withContentsOfURL:display:completionHandler:"), urlOrNil, contentsURL, displayDocument, _block3)
 }
 
 // Adds the given document to the list of open documents.
@@ -776,7 +776,7 @@ func (d NSDocumentController) ReopenDocumentForURLWithContentsOfURLDisplayComple
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/addDocument(_:)
 func (d NSDocumentController) AddDocument(document INSDocument) {
-	objc.Send[objc.ID](d.ID, objc.Sel("addDocument:"), document)
+	objc.Send[struct{}](d.ID, objc.Sel("addDocument:"), document)
 }
 
 // Returns the document object whose window controller owns a specified
@@ -808,7 +808,7 @@ func (d NSDocumentController) DocumentForWindow(window INSWindow) INSDocument {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/removeDocument(_:)
 func (d NSDocumentController) RemoveDocument(document INSDocument) {
-	objc.Send[objc.ID](d.ID, objc.Sel("removeDocument:"), document)
+	objc.Send[struct{}](d.ID, objc.Sel("removeDocument:"), document)
 }
 
 // Returns the [NSDocument] subclass associated with a given document type.
@@ -910,7 +910,7 @@ func (d NSDocumentController) TypeForContentsOfURLError(url foundation.NSURL) (s
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/closeAllDocuments(withDelegate:didCloseAllSelector:contextInfo:)
 func (d NSDocumentController) CloseAllDocumentsWithDelegateDidCloseAllSelectorContextInfo(delegate objectivec.IObject, didCloseAllSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("closeAllDocumentsWithDelegate:didCloseAllSelector:contextInfo:"), delegate, didCloseAllSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("closeAllDocumentsWithDelegate:didCloseAllSelector:contextInfo:"), delegate, didCloseAllSelector, contextInfo)
 }
 
 // Displays an alert asking if the user wants to review unsaved documents,
@@ -941,7 +941,7 @@ func (d NSDocumentController) CloseAllDocumentsWithDelegateDidCloseAllSelectorCo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/reviewUnsavedDocuments(withAlertTitle:cancellable:delegate:didReviewAllSelector:contextInfo:)
 func (d NSDocumentController) ReviewUnsavedDocumentsWithAlertTitleCancellableDelegateDidReviewAllSelectorContextInfo(title string, cancellable bool, delegate objectivec.IObject, didReviewAllSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("reviewUnsavedDocumentsWithAlertTitle:cancellable:delegate:didReviewAllSelector:contextInfo:"), objc.String(title), cancellable, delegate, didReviewAllSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("reviewUnsavedDocumentsWithAlertTitle:cancellable:delegate:didReviewAllSelector:contextInfo:"), objc.String(title), cancellable, delegate, didReviewAllSelector, contextInfo)
 }
 
 // An action method called by the New menu command, this method creates a new
@@ -955,7 +955,7 @@ func (d NSDocumentController) ReviewUnsavedDocumentsWithAlertTitleCancellableDel
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/newDocument(_:)
 func (d NSDocumentController) NewDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("newDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("newDocument:"), sender)
 }
 
 // An action method called by the Open menu command, it runs the modal Open
@@ -971,7 +971,7 @@ func (d NSDocumentController) NewDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/openDocument(_:)
 func (d NSDocumentController) OpenDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("openDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("openDocument:"), sender)
 }
 
 // As the action method called by the Save All command, saves all open
@@ -979,7 +979,7 @@ func (d NSDocumentController) OpenDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/saveAllDocuments(_:)
 func (d NSDocumentController) SaveAllDocuments(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("saveAllDocuments:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("saveAllDocuments:"), sender)
 }
 
 // Presents an Open dialog and delivers the results to a completion handler as
@@ -1031,7 +1031,7 @@ func (d NSDocumentController) SaveAllDocuments(sender objectivec.IObject) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/beginOpenPanel(completionHandler:)
 func (d NSDocumentController) BeginOpenPanelWithCompletionHandler(completionHandler NSURLArrayHandler) {
 	_block0, _ := NewNSURLArrayBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("beginOpenPanelWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("beginOpenPanelWithCompletionHandler:"), _block0)
 }
 
 // Presents a nonmodal Open dialog that displays files you can open from a
@@ -1067,7 +1067,7 @@ func (d NSDocumentController) BeginOpenPanelWithCompletionHandler(completionHand
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/beginOpenPanel(_:forTypes:completionHandler:)
 func (d NSDocumentController) BeginOpenPanelForTypesCompletionHandler(openPanel INSOpenPanel, inTypes []string, completionHandler IntHandler) {
 	_block2, _ := NewIntBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("beginOpenPanel:forTypes:completionHandler:"), openPanel, inTypes, _block2)
+	objc.Send[struct{}](d.ID, objc.Sel("beginOpenPanel:forTypes:completionHandler:"), openPanel, inTypes, _block2)
 }
 
 // Presents a modal Open dialog and limits selection to specific file types.
@@ -1121,7 +1121,7 @@ func (d NSDocumentController) URLsFromRunningOpenPanel() []foundation.NSURL {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/clearRecentDocuments(_:)
 func (d NSDocumentController) ClearRecentDocuments(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("clearRecentDocuments:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("clearRecentDocuments:"), sender)
 }
 
 // Adds or replaces an Open Recent menu item corresponding to the data located
@@ -1141,7 +1141,7 @@ func (d NSDocumentController) ClearRecentDocuments(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/noteNewRecentDocumentURL(_:)
 func (d NSDocumentController) NoteNewRecentDocumentURL(url foundation.NSURL) {
-	objc.Send[objc.ID](d.ID, objc.Sel("noteNewRecentDocumentURL:"), url)
+	objc.Send[struct{}](d.ID, objc.Sel("noteNewRecentDocumentURL:"), url)
 }
 
 // Adds or replaces an Open Recent menu item corresponding to the document.
@@ -1157,7 +1157,7 @@ func (d NSDocumentController) NoteNewRecentDocumentURL(url foundation.NSURL) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/noteNewRecentDocument(_:)
 func (d NSDocumentController) NoteNewRecentDocument(document INSDocument) {
-	objc.Send[objc.ID](d.ID, objc.Sel("noteNewRecentDocument:"), document)
+	objc.Send[struct{}](d.ID, objc.Sel("noteNewRecentDocument:"), document)
 }
 
 // Returns a Boolean value that indicates whether a given user interface item
@@ -1266,7 +1266,7 @@ func (d NSDocumentController) PresentError(error_ foundation.NSError) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/presentError(_:modalFor:delegate:didPresent:contextInfo:)
 func (d NSDocumentController) PresentErrorModalForWindowDelegateDidPresentSelectorContextInfo(error_ foundation.NSError, window INSWindow, delegate objectivec.IObject, didPresentSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentError:modalForWindow:delegate:didPresentSelector:contextInfo:"), error_, window, delegate, didPresentSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("presentError:modalForWindow:delegate:didPresentSelector:contextInfo:"), error_, window, delegate, didPresentSelector, contextInfo)
 }
 
 // Indicates an error condition and provides the opportunity to return the
@@ -1322,7 +1322,7 @@ func (d NSDocumentController) ValidateMenuItem(menuItem INSMenuItem) bool {
 	return rv
 }
 func (d NSDocumentController) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Asks the class to provide a new window for the specified identifier.
@@ -1368,7 +1368,7 @@ func (d NSDocumentController) EncodeWithCoder(coder foundation.INSCoder) {
 // See: https://developer.apple.com/documentation/AppKit/NSWindowRestoration/restoreWindow(withIdentifier:state:completionHandler:)
 func (_NSDocumentControllerClass NSDocumentControllerClass) RestoreWindowWithIdentifierStateCompletionHandler(identifier NSUserInterfaceItemIdentifier, state foundation.INSCoder, completionHandler WindowErrorHandler) {
 	_block2, _ := NewWindowErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSDocumentControllerClass.class), objc.Sel("restoreWindowWithIdentifier:state:completionHandler:"), identifier, state, _block2)
+	objc.Send[struct{}](objc.ID(_NSDocumentControllerClass.class), objc.Sel("restoreWindowWithIdentifier:state:completionHandler:"), identifier, state, _block2)
 }
 
 // The document objects managed by the receiver.
@@ -1462,11 +1462,11 @@ func (d NSDocumentController) DefaultType() string {
 // message. The default value is `0`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/autosavingDelay
-func (d NSDocumentController) AutosavingDelay() foundation.NSTimeInterval {
+func (d NSDocumentController) AutosavingDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](d.ID, objc.Sel("autosavingDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (d NSDocumentController) SetAutosavingDelay(value foundation.NSTimeInterval) {
+func (d NSDocumentController) SetAutosavingDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](d.ID, objc.Sel("setAutosavingDelay:"), value)
 }
 

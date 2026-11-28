@@ -115,13 +115,13 @@ func (d DTTapMemoHandler) HandleMemo(memo objectivec.IObject) objectivec.IObject
 	return objectivec.Object{ID: rv}
 }
 func (d DTTapMemoHandler) ProcessPendingMemos() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processPendingMemos"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("processPendingMemos"))
 }
 func (d DTTapMemoHandler) Resume() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resume"))
 }
 func (d DTTapMemoHandler) Suspend() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("suspend"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("suspend"))
 }
 func (d DTTapMemoHandler) InitWithConfigDelegate(config objectivec.IObject, delegate objectivec.IObject) DTTapMemoHandler {
 	rv := objc.SendIfResponds[DTTapMemoHandler](d.ID, objc.Sel("initWithConfig:delegate:"), config, delegate)

@@ -211,7 +211,7 @@ func (u UNNotificationSettings) InitWithCoder(coder foundation.INSCoder) UNNotif
 	return rv
 }
 func (u UNNotificationSettings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The app’s ability to schedule and receive local and remote notifications.

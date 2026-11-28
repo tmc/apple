@@ -107,7 +107,7 @@ func NewDTKPTriggerPMIWithCounterAllocatorProviderRecountConfiguration(provider 
 }
 
 func (d DTKPTriggerPMI) _recordConfigWordsIntoBuffer(buffer *uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("_recordConfigWordsIntoBuffer:"), buffer)
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("_recordConfigWordsIntoBuffer:"), unsafe.Pointer(buffer))
 	return rv
 }
 

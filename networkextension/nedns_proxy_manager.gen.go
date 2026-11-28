@@ -196,7 +196,7 @@ func NewDNSProxyManager() NEDNSProxyManager {
 // [Configuration Profile Reference]: https://developer.apple.com/library/archive/featuredarticles/iPhoneConfigurationProfileRef/Introduction/Introduction.html#//apple_ref/doc/uid/TP40010206
 func (d NEDNSProxyManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Saves the DNS proxy configuration in the caller’s DNS proxy preferences.
@@ -225,7 +225,7 @@ func (d NEDNSProxyManager) LoadFromPreferencesWithCompletionHandler(completionHa
 // [NEDNSProxyManagerError]: https://developer.apple.com/documentation/NetworkExtension/NEDNSProxyManagerError
 func (d NEDNSProxyManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Removes the DNS proxy configuration from the caller’s DNS proxy
@@ -263,7 +263,7 @@ func (d NEDNSProxyManager) SaveToPreferencesWithCompletionHandler(completionHand
 // [NEDNSProxyManagerError]: https://developer.apple.com/documentation/NetworkExtension/NEDNSProxyManagerError
 func (d NEDNSProxyManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Returns a singleton DNS proxy manager instance.

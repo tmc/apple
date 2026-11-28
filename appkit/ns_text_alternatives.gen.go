@@ -226,7 +226,7 @@ func (t NSTextAlternatives) InitWithPrimaryStringAlternativeStrings(primaryStrin
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAlternatives/noteSelectedAlternativeString(_:)
 func (t NSTextAlternatives) NoteSelectedAlternativeString(alternativeString string) {
-	objc.Send[objc.ID](t.ID, objc.Sel("noteSelectedAlternativeString:"), objc.String(alternativeString))
+	objc.Send[struct{}](t.ID, objc.Sel("noteSelectedAlternativeString:"), objc.String(alternativeString))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextAlternatives/init(coder:)
@@ -235,7 +235,7 @@ func (t NSTextAlternatives) InitWithCoder(coder foundation.INSCoder) NSTextAlter
 	return rv
 }
 func (t NSTextAlternatives) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The text that was initially chosen as the input string.

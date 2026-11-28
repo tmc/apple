@@ -249,10 +249,6 @@ type ModuleOp struct {
 type ModuleResourcesLoader struct {
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // NamedAttribute
 type NamedAttribute struct {
 }

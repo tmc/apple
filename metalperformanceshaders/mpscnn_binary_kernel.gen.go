@@ -246,10 +246,10 @@ type IMPSCNNBinaryKernel interface {
 	AppendBatchBarrier() bool
 	BatchEncodingStorageSizeForPrimaryImageSecondaryImageSourceStatesDestinationImage(primaryImage MPSImageBatch, secondaryImage MPSImageBatch, sourceStates []foundation.NSArray, destinationImage MPSImageBatch) uint
 	DestinationImageDescriptorForSourceImagesSourceStates(sourceImages []MPSImage, sourceStates []MPSState) IMPSImageDescriptor
-	EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState *MPSState, isTemporary bool) IMPSImage
+	EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState *objc.ID, isTemporary bool) IMPSImage
 	EncodeBatchToCommandBufferPrimaryImagesSecondaryImages(commandBuffer metal.MTLCommandBuffer, primaryImage MPSImageBatch, secondaryImage MPSImageBatch) MPSImageBatch
 	EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationImages(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, destinationImages MPSImageBatch)
-	EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, outState MPSStateBatch, isTemporary bool) MPSImageBatch
+	EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, outState *objc.ID, isTemporary bool) MPSImageBatch
 	EncodingStorageSizeForPrimaryImageSecondaryImageSourceStatesDestinationImage(primaryImage IMPSImage, secondaryImage IMPSImage, sourceStates []MPSState, destinationImage IMPSImage) uint
 	IsResultStateReusedAcrossBatch() bool
 	ResultStateForPrimaryImageSecondaryImageSourceStatesDestinationImage(primaryImage IMPSImage, secondaryImage IMPSImage, sourceStates []MPSState, destinationImage IMPSImage) IMPSState
@@ -334,7 +334,7 @@ func (c MPSCNNBinaryKernel) EncodeToCommandBufferPrimaryImageSecondaryImage(comm
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/encode(commandBuffer:primaryImage:secondaryImage:destinationImage:)
 func (c MPSCNNBinaryKernel) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationImage(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, destinationImage IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationImage:"), commandBuffer, primaryImage, secondaryImage, destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationImage:"), commandBuffer, primaryImage, secondaryImage, destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/appendBatchBarrier()
@@ -356,7 +356,7 @@ func (c MPSCNNBinaryKernel) DestinationImageDescriptorForSourceImagesSourceState
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/encode(commandBuffer:primaryImage:secondaryImage:destinationState:destinationStateIsTemporary:)
-func (c MPSCNNBinaryKernel) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState *MPSState, isTemporary bool) IMPSImage {
+func (c MPSCNNBinaryKernel) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, outState *objc.ID, isTemporary bool) IMPSImage {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationState:destinationStateIsTemporary:"), commandBuffer, primaryImage, secondaryImage, unsafe.Pointer(outState), isTemporary)
 	return MPSImageFromID(rv)
 }
@@ -369,12 +369,12 @@ func (c MPSCNNBinaryKernel) EncodeBatchToCommandBufferPrimaryImagesSecondaryImag
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/encodeBatch(commandBuffer:primaryImages:secondaryImages:destinationImages:)
 func (c MPSCNNBinaryKernel) EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationImages(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, destinationImages MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:primaryImages:secondaryImages:destinationImages:"), commandBuffer, primaryImages, secondaryImages, destinationImages)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:primaryImages:secondaryImages:destinationImages:"), commandBuffer, primaryImages, secondaryImages, destinationImages)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBinaryKernel/encodeBatch(commandBuffer:primaryImages:secondaryImages:destinationStates:destinationStateIsTemporary:)
-func (c MPSCNNBinaryKernel) EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, outState MPSStateBatch, isTemporary bool) MPSImageBatch {
-	rv := objc.Send[MPSImageBatch](c.ID, objc.Sel("encodeBatchToCommandBuffer:primaryImages:secondaryImages:destinationStates:destinationStateIsTemporary:"), commandBuffer, primaryImages, secondaryImages, outState, isTemporary)
+func (c MPSCNNBinaryKernel) EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, outState *objc.ID, isTemporary bool) MPSImageBatch {
+	rv := objc.Send[MPSImageBatch](c.ID, objc.Sel("encodeBatchToCommandBuffer:primaryImages:secondaryImages:destinationStates:destinationStateIsTemporary:"), commandBuffer, primaryImages, secondaryImages, unsafe.Pointer(outState), isTemporary)
 	return MPSImageBatch(rv)
 }
 

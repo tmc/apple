@@ -200,7 +200,7 @@ func NewProxySettings() NEProxySettings {
 }
 
 func (p NEProxySettings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean indicating if proxy auto-configuration is enabled.

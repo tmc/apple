@@ -230,7 +230,7 @@ func (c CKRecordID) InitWithRecordName(recordName string) CKRecordID {
 	return rv
 }
 func (c CKRecordID) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (c CKRecordID) InitWithRecordNameZoneID(recordName string, zoneID ICKRecordZoneID) CKRecordID {
 	rv := objc.Send[CKRecordID](c.ID, objc.Sel("initWithRecordName:zoneID:"), objc.String(recordName), zoneID)

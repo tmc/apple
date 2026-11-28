@@ -294,7 +294,7 @@ func (u UNNotificationCategory) InitWithCoder(coder foundation.INSCoder) UNNotif
 	return rv
 }
 func (u UNNotificationCategory) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The unique string assigned to the category.

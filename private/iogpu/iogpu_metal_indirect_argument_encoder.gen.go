@@ -113,24 +113,24 @@ type IIOGPUMetalIndirectArgumentEncoder interface {
 	ConstantDataAtIndex(index uint64) unsafe.Pointer
 	EncodedLength() uint64
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetFunctionTableAtIndex(table objectivec.IObject, index uint64)
-	SetFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange)
 	SetIndirectArgumentBufferOffset(buffer objectivec.IObject, offset uint64)
 	SetIndirectCommandBufferAtIndex(buffer objectivec.IObject, index uint64)
-	SetIndirectCommandBuffersWithRange(buffers []objectivec.IObject, range_ foundation.NSRange)
+	SetIndirectCommandBuffersWithRange(buffers *objc.ID, range_ foundation.NSRange)
 	SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 	SetIntersectionFunctionTableAtIndex(table objectivec.IObject, index uint64)
-	SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
-	SetIntersectionFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
+	SetIntersectionFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange)
 	SetSamplerStateAtIndex(state objectivec.IObject, index uint64)
-	SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 	SetTextureAtIndex(texture objectivec.IObject, index uint64)
-	SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange)
+	SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 	SetVisibleFunctionTableAtIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
-	SetVisibleFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange)
 }
 
 // Init initializes the instance.
@@ -157,61 +157,61 @@ func (i IOGPUMetalIndirectArgumentEncoder) ConstantDataAtIndex(index uint64) uns
 	return rv
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetFunctionTableAtIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunctionTable:atIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunctionTable:atIndex:"), table, index)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunctionTables:withRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunctionTables:withRange:"), unsafe.Pointer(tables), range_)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetIndirectArgumentBufferOffset(buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIndirectArgumentBuffer:offset:"), buffer, offset)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIndirectArgumentBuffer:offset:"), buffer, offset)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetIndirectCommandBufferAtIndex(buffer objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIndirectCommandBuffer:atIndex:"), buffer, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIndirectCommandBuffer:atIndex:"), buffer, index)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetIndirectCommandBuffersWithRange(buffers []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIndirectCommandBuffers:withRange:"), objectivec.IObjectSliceToNSArray(buffers), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetIndirectCommandBuffersWithRange(buffers *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIndirectCommandBuffers:withRange:"), unsafe.Pointer(buffers), range_)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetIntersectionFunctionTableAtIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIntersectionFunctionTable:atIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIntersectionFunctionTable:atIndex:"), table, index)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetIntersectionFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIntersectionFunctionTables:withRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetIntersectionFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIntersectionFunctionTables:withRange:"), unsafe.Pointer(tables), range_)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetSamplerStateAtIndex(state objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setSamplerStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetTextureAtIndex(texture objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setTexture:atIndex:"), texture, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setTexture:atIndex:"), texture, index)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setTextures:withRange:"), objectivec.IObjectSliceToNSArray(textures), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setTextures:withRange:"), unsafe.Pointer(textures), range_)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
 func (i IOGPUMetalIndirectArgumentEncoder) SetVisibleFunctionTableAtIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTable:atIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTable:atIndex:"), table, index)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
-func (i IOGPUMetalIndirectArgumentEncoder) SetVisibleFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTables:withRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalIndirectArgumentEncoder) SetVisibleFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTables:withRange:"), unsafe.Pointer(tables), range_)
 }
 
 func (i IOGPUMetalIndirectArgumentEncoder) EncodedLength() uint64 {

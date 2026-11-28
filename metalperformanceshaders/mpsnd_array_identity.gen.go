@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -168,7 +169,7 @@ func NewNDArrayIdentityWithDeviceSourceCount(device metal.MTLDevice, count uint)
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayIdentity/reshape(with:commandBuffer:sourceArray:dimensionCount:dimensionSizes:destinationArray:)
 func (n MPSNDArrayIdentity) ReshapeWithCommandEncoderCommandBufferSourceArrayDimensionCountDimensionSizesDestinationArray(encoder metal.MTLComputeCommandEncoder, cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, numberOfDimensions uint, dimensionSizes *uint, destinationArray IMPSNDArray) IMPSNDArray {
-	rv := objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithCommandEncoder:commandBuffer:sourceArray:dimensionCount:dimensionSizes:destinationArray:"), encoder, cmdBuf, sourceArray, numberOfDimensions, dimensionSizes, destinationArray)
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithCommandEncoder:commandBuffer:sourceArray:dimensionCount:dimensionSizes:destinationArray:"), encoder, cmdBuf, sourceArray, numberOfDimensions, unsafe.Pointer(dimensionSizes), destinationArray)
 	return MPSNDArrayFromID(rv)
 }
 
@@ -180,7 +181,7 @@ func (n MPSNDArrayIdentity) ReshapeWithCommandEncoderCommandBufferSourceArraySha
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayIdentity/reshape(with:sourceArray:dimensionCount:dimensionSizes:destinationArray:)
 func (n MPSNDArrayIdentity) ReshapeWithCommandBufferSourceArrayDimensionCountDimensionSizesDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, numberOfDimensions uint, dimensionSizes *uint, destinationArray IMPSNDArray) IMPSNDArray {
-	rv := objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithCommandBuffer:sourceArray:dimensionCount:dimensionSizes:destinationArray:"), cmdBuf, sourceArray, numberOfDimensions, dimensionSizes, destinationArray)
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithCommandBuffer:sourceArray:dimensionCount:dimensionSizes:destinationArray:"), cmdBuf, sourceArray, numberOfDimensions, unsafe.Pointer(dimensionSizes), destinationArray)
 	return MPSNDArrayFromID(rv)
 }
 

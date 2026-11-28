@@ -124,7 +124,7 @@ func NewTKSmartCardSlotManager() TKSmartCardSlotManager {
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKSmartCardSlotManager/getSlot(withName:reply:)
 func (t TKSmartCardSlotManager) GetSlotWithNameReply(name string, reply TKSmartCardSlotHandler) {
 	_block1, _ := NewTKSmartCardSlotBlock(reply)
-	objc.Send[objc.ID](t.ID, objc.Sel("getSlotWithName:reply:"), objc.String(name), _block1)
+	objc.Send[struct{}](t.ID, objc.Sel("getSlotWithName:reply:"), objc.String(name), _block1)
 }
 
 // Returns the Smart Card slot with a given name.

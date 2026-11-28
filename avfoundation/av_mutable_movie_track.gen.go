@@ -432,7 +432,7 @@ func (m AVMutableMovieTrack) InsertTimeRangeOfTrackAtTimeCopySampleDataError(tim
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/insertEmptyTimeRange(_:)
 func (m AVMutableMovieTrack) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
 }
 
 // Removes the specified time range from a track.
@@ -441,7 +441,7 @@ func (m AVMutableMovieTrack) InsertEmptyTimeRange(timeRange coremedia.CMTimeRang
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/removeTimeRange(_:)
 func (m AVMutableMovieTrack) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
 }
 
 // Changes the duration of a time range in a track.
@@ -452,7 +452,7 @@ func (m AVMutableMovieTrack) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/scaleTimeRange(_:toDuration:)
 func (m AVMutableMovieTrack) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
-	objc.Send[objc.ID](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
 }
 
 // Inserts a reference to a media time range into a track.
@@ -507,7 +507,7 @@ func (m AVMutableMovieTrack) InsertMediaTimeRangeIntoTimeRange(mediaTimeRange co
 //
 // [CMFormatDescription]: https://developer.apple.com/documentation/CoreMedia/CMFormatDescription
 func (m AVMutableMovieTrack) ReplaceFormatDescriptionWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef, newFormatDescription coremedia.CMFormatDescriptionRef) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceFormatDescription:withFormatDescription:"), formatDescription, newFormatDescription)
+	objc.Send[struct{}](m.ID, objc.Sel("replaceFormatDescription:withFormatDescription:"), formatDescription, newFormatDescription)
 }
 
 // Returns a Boolean value that indicates whether the track references media
@@ -612,7 +612,7 @@ func (m AVMutableMovieTrack) AssociatedTracksOfType(trackAssociationType AVTrack
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/addTrackAssociation(to:type:)
 func (m AVMutableMovieTrack) AddTrackAssociationToTrackType(movieTrack IAVMovieTrack, trackAssociationType AVTrackAssociationType) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addTrackAssociationToTrack:type:"), movieTrack, objc.String(string(trackAssociationType)))
+	objc.Send[struct{}](m.ID, objc.Sel("addTrackAssociationToTrack:type:"), movieTrack, objc.String(string(trackAssociationType)))
 }
 
 // Removes a specific type of track association between two tracks.
@@ -624,7 +624,7 @@ func (m AVMutableMovieTrack) AddTrackAssociationToTrackType(movieTrack IAVMovieT
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/removeTrackAssociation(to:type:)
 func (m AVMutableMovieTrack) RemoveTrackAssociationToTrackType(movieTrack IAVMovieTrack, trackAssociationType AVTrackAssociationType) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTrackAssociationToTrack:type:"), movieTrack, objc.String(string(trackAssociationType)))
+	objc.Send[struct{}](m.ID, objc.Sel("removeTrackAssociationToTrack:type:"), movieTrack, objc.String(string(trackAssociationType)))
 }
 
 // The boundary for media chunk alignment for file types that support media

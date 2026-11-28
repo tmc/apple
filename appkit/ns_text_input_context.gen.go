@@ -250,7 +250,7 @@ func (t NSTextInputContext) InitWithClient(client NSTextInputClient) NSTextInput
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/activate()
 func (t NSTextInputContext) Activate() {
-	objc.Send[objc.ID](t.ID, objc.Sel("activate"))
+	objc.Send[struct{}](t.ID, objc.Sel("activate"))
 }
 
 // Deactivates the receiver.
@@ -262,7 +262,7 @@ func (t NSTextInputContext) Activate() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/deactivate()
 func (t NSTextInputContext) Deactivate() {
-	objc.Send[objc.ID](t.ID, objc.Sel("deactivate"))
+	objc.Send[struct{}](t.ID, objc.Sel("deactivate"))
 }
 
 // Tells the Cocoa text input system to handle mouse or key events.
@@ -288,7 +288,7 @@ func (t NSTextInputContext) HandleEvent(event INSEvent) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/discardMarkedText()
 func (t NSTextInputContext) DiscardMarkedText() {
-	objc.Send[objc.ID](t.ID, objc.Sel("discardMarkedText"))
+	objc.Send[struct{}](t.ID, objc.Sel("discardMarkedText"))
 }
 
 // Notifies the Cocoa text input system that the position information
@@ -296,27 +296,27 @@ func (t NSTextInputContext) DiscardMarkedText() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/invalidateCharacterCoordinates()
 func (t NSTextInputContext) InvalidateCharacterCoordinates() {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidateCharacterCoordinates"))
+	objc.Send[struct{}](t.ID, objc.Sel("invalidateCharacterCoordinates"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/textInputClientDidEndScrollingOrZooming()
 func (t NSTextInputContext) TextInputClientDidEndScrollingOrZooming() {
-	objc.Send[objc.ID](t.ID, objc.Sel("textInputClientDidEndScrollingOrZooming"))
+	objc.Send[struct{}](t.ID, objc.Sel("textInputClientDidEndScrollingOrZooming"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/textInputClientWillStartScrollingOrZooming()
 func (t NSTextInputContext) TextInputClientWillStartScrollingOrZooming() {
-	objc.Send[objc.ID](t.ID, objc.Sel("textInputClientWillStartScrollingOrZooming"))
+	objc.Send[struct{}](t.ID, objc.Sel("textInputClientWillStartScrollingOrZooming"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/textInputClientDidScroll()
 func (t NSTextInputContext) TextInputClientDidScroll() {
-	objc.Send[objc.ID](t.ID, objc.Sel("textInputClientDidScroll"))
+	objc.Send[struct{}](t.ID, objc.Sel("textInputClientDidScroll"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputContext/textInputClientDidUpdateSelection()
 func (t NSTextInputContext) TextInputClientDidUpdateSelection() {
-	objc.Send[objc.ID](t.ID, objc.Sel("textInputClientDidUpdateSelection"))
+	objc.Send[struct{}](t.ID, objc.Sel("textInputClientDidUpdateSelection"))
 }
 
 // Returns the display name for the given text input source identifier.

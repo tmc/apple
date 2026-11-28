@@ -4,7 +4,6 @@ package spritekit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/glkit"
@@ -217,8 +216,8 @@ type ISKUniform interface {
 	FloatVector3Value() glkit.GLKVector3
 	SetFloatVector3Value(value glkit.GLKVector3)
 	// The receiver’s value as a vector of four floating-point values.
-	FloatVector4Value() unsafe.Pointer
-	SetFloatVector4Value(value unsafe.Pointer)
+	FloatVector4Value() glkit.GLKVector4
+	SetFloatVector4Value(value glkit.GLKVector4)
 	// The receiver’s value as a `2 x 2` matrix of floating-point values.
 	FloatMatrix2Value() glkit.GLKMatrix2
 	SetFloatMatrix2Value(value glkit.GLKMatrix2)
@@ -226,8 +225,8 @@ type ISKUniform interface {
 	FloatMatrix3Value() glkit.GLKMatrix3
 	SetFloatMatrix3Value(value glkit.GLKMatrix3)
 	// The receiver’s value as a `4 x 4` matrix of floating-point values.
-	FloatMatrix4Value() unsafe.Pointer
-	SetFloatMatrix4Value(value unsafe.Pointer)
+	FloatMatrix4Value() glkit.GLKMatrix4
+	SetFloatMatrix4Value(value glkit.GLKMatrix4)
 	// The receiver’s value as a SpriteKit texture.
 	TextureValue() ISKTexture
 	SetTextureValue(value ISKTexture)
@@ -417,7 +416,7 @@ func NewUniformWithNameFloatMatrix3(name string, value glkit.GLKMatrix3) SKUnifo
 // See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:float:)-60zbm
 //
 // [SKUniformType.floatMatrix4]: https://developer.apple.com/documentation/SpriteKit/SKUniformType/floatMatrix4
-func NewSKUniformWithNameFloatMatrix4(name string, value unsafe.Pointer) SKUniform {
+func NewSKUniformWithNameFloatMatrix4(name string, value glkit.GLKMatrix4) SKUniform {
 	instance := getSKUniformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:floatMatrix4:"), objc.String(name), value)
 	return SKUniformFromID(rv)
@@ -426,7 +425,7 @@ func NewSKUniformWithNameFloatMatrix4(name string, value unsafe.Pointer) SKUnifo
 // Deprecated: Use [NewSKUniformWithNameFloatMatrix4] instead.
 //
 //go:fix inline
-func NewUniformWithNameFloatMatrix4(name string, value unsafe.Pointer) SKUniform {
+func NewUniformWithNameFloatMatrix4(name string, value glkit.GLKMatrix4) SKUniform {
 	return NewSKUniformWithNameFloatMatrix4(name, value)
 }
 
@@ -504,7 +503,7 @@ func NewUniformWithNameFloatVector3(name string, value glkit.GLKVector3) SKUnifo
 // See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:float:)-9g7j7
 //
 // [SKUniformType.floatVector4]: https://developer.apple.com/documentation/SpriteKit/SKUniformType/floatVector4
-func NewSKUniformWithNameFloatVector4(name string, value unsafe.Pointer) SKUniform {
+func NewSKUniformWithNameFloatVector4(name string, value glkit.GLKVector4) SKUniform {
 	instance := getSKUniformClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:floatVector4:"), objc.String(name), value)
 	return SKUniformFromID(rv)
@@ -513,7 +512,7 @@ func NewSKUniformWithNameFloatVector4(name string, value unsafe.Pointer) SKUnifo
 // Deprecated: Use [NewSKUniformWithNameFloatVector4] instead.
 //
 //go:fix inline
-func NewUniformWithNameFloatVector4(name string, value unsafe.Pointer) SKUniform {
+func NewUniformWithNameFloatVector4(name string, value glkit.GLKVector4) SKUniform {
 	return NewSKUniformWithNameFloatVector4(name, value)
 }
 
@@ -725,7 +724,7 @@ func (u SKUniform) InitWithNameVectorFloat4(name string, value [4]float32) SKUni
 	return rv
 }
 func (u SKUniform) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The uniform’s name.
@@ -795,11 +794,11 @@ func (u SKUniform) SetFloatVector3Value(value glkit.GLKVector3) {
 // The receiver’s value as a vector of four floating-point values.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKUniform/floatVector4Value
-func (u SKUniform) FloatVector4Value() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("floatVector4Value"))
-	return rv
+func (u SKUniform) FloatVector4Value() glkit.GLKVector4 {
+	rv := objc.Send[glkit.GLKVector4](u.ID, objc.Sel("floatVector4Value"))
+	return glkit.GLKVector4(rv)
 }
-func (u SKUniform) SetFloatVector4Value(value unsafe.Pointer) {
+func (u SKUniform) SetFloatVector4Value(value glkit.GLKVector4) {
 	objc.Send[struct{}](u.ID, objc.Sel("setFloatVector4Value:"), value)
 }
 
@@ -828,11 +827,11 @@ func (u SKUniform) SetFloatMatrix3Value(value glkit.GLKMatrix3) {
 // The receiver’s value as a `4 x 4` matrix of floating-point values.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKUniform/floatMatrix4Value
-func (u SKUniform) FloatMatrix4Value() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("floatMatrix4Value"))
-	return rv
+func (u SKUniform) FloatMatrix4Value() glkit.GLKMatrix4 {
+	rv := objc.Send[glkit.GLKMatrix4](u.ID, objc.Sel("floatMatrix4Value"))
+	return glkit.GLKMatrix4(rv)
 }
-func (u SKUniform) SetFloatMatrix4Value(value unsafe.Pointer) {
+func (u SKUniform) SetFloatMatrix4Value(value glkit.GLKMatrix4) {
 	objc.Send[struct{}](u.ID, objc.Sel("setFloatMatrix4Value:"), value)
 }
 

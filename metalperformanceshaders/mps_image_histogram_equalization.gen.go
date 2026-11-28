@@ -265,7 +265,7 @@ func (i MPSImageHistogramEqualization) InitWithDeviceHistogramInfo(device metal.
 // [setBuffer(_:offset:index:)]: https://developer.apple.com/documentation/Metal/MTLComputeCommandEncoder/setBuffer(_:offset:index:)
 // [copy(with:)]: https://developer.apple.com/documentation/Foundation/NSCopying/copy(with:)
 func (i MPSImageHistogramEqualization) EncodeTransformToCommandBufferSourceTextureHistogramHistogramOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, histogram metal.MTLBuffer, histogramOffset uint) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeTransformToCommandBuffer:sourceTexture:histogram:histogramOffset:"), commandBuffer, source, histogram, histogramOffset)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeTransformToCommandBuffer:sourceTexture:histogram:histogramOffset:"), commandBuffer, source, histogram, histogramOffset)
 }
 
 // A structure describing the histogram content.

@@ -103,5 +103,5 @@ func NewSymbolEffect() NSSymbolEffect {
 }
 
 func (s NSSymbolEffect) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }

@@ -103,7 +103,7 @@ func NewCPXEventDeferringManagerWithDeliveryManagerProcessManagerConnectionManag
 }
 
 func (c CPXEventDeferringManager) UpdatePolicyReason(policy objectivec.IObject, reason objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updatePolicy:reason:"), policy, reason)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updatePolicy:reason:"), policy, reason)
 }
 func (c CPXEventDeferringManager) InitWithDeliveryManagerProcessManagerConnectionManager(manager objectivec.IObject, manager2 objectivec.IObject, manager3 objectivec.IObject) CPXEventDeferringManager {
 	rv := objc.SendIfResponds[CPXEventDeferringManager](c.ID, objc.Sel("initWithDeliveryManager:processManager:connectionManager:"), manager, manager2, manager3)

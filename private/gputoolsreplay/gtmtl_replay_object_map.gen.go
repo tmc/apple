@@ -1084,16 +1084,16 @@ func (g GTMTLReplayObjectMap) AccelerationStructurePassDescriptorMap() objective
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) AddGlobalResidencySetToMTL4Queue(mTL4Queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGlobalResidencySetToMTL4Queue:"), mTL4Queue)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addGlobalResidencySetToMTL4Queue:"), mTL4Queue)
 }
 func (g GTMTLReplayObjectMap) AddGlobalResidencySetToQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addGlobalResidencySetToQueue:"), queue)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addGlobalResidencySetToQueue:"), queue)
 }
 func (g GTMTLReplayObjectMap) AddToGlobalResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addToGlobalResidencySet:"), set)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addToGlobalResidencySet:"), set)
 }
 func (g GTMTLReplayObjectMap) AddUnusedResourceKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addUnusedResourceKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addUnusedResourceKey:"), key)
 }
 func (g GTMTLReplayObjectMap) AllocationForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("allocationForKey:"), key)
@@ -1128,7 +1128,7 @@ func (g GTMTLReplayObjectMap) BufferForKey(key uint64) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) CleanUpResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cleanUpResidencySet:"), set)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cleanUpResidencySet:"), set)
 }
 func (g GTMTLReplayObjectMap) CommandBufferForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBufferForKey:"), key)
@@ -1139,11 +1139,11 @@ func (g GTMTLReplayObjectMap) CommandQueueForKey(key uint64) objectivec.IObject 
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) CommitCommandBuffers(buffers *GTMTLReplayController) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commitCommandBuffers:"), unsafe.Pointer(buffers))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("commitCommandBuffers:"), unsafe.Pointer(buffers))
 }
 func (g GTMTLReplayObjectMap) CommitCommandBuffersMtl4CompletionHandler(buffers *GTMTLReplayController, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commitCommandBuffers:mtl4CompletionHandler:"), buffers, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("commitCommandBuffers:mtl4CompletionHandler:"), buffers, _block1)
 }
 func (g GTMTLReplayObjectMap) ComputeCommandEncoderForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("computeCommandEncoderForKey:"), key)
@@ -1394,242 +1394,242 @@ func (g GTMTLReplayObjectMap) PipelineLibraryForKey(key uint64) objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) PresentDrawableWithKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("presentDrawableWithKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("presentDrawableWithKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RasterizationRateMapForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("rasterizationRateMapForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) RemoveAccelerationStructureCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAccelerationStructureCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeAccelerationStructureCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveAccelerationStructureForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAccelerationStructureForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeAccelerationStructureForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveAliasableResourceForKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAliasableResourceForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeAliasableResourceForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveArgumentEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeArgumentEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeArgumentEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveBinaryArchiveForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBinaryArchiveForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeBinaryArchiveForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveBinaryLibraryForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBinaryLibraryForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeBinaryLibraryForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveBlitCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBlitCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeBlitCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveBufferForHeapKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBufferForHeapKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeBufferForHeapKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveCommandBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeCommandBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeCommandBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveCommandQueueForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeCommandQueueForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeCommandQueueForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveComputeCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeComputeCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeComputeCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveComputePipelineStateForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeComputePipelineStateForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeComputePipelineStateForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveCounterSampleBuffer(buffer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeCounterSampleBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeCounterSampleBuffer:"), buffer)
 }
 func (g GTMTLReplayObjectMap) RemoveCounterSampleBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeCounterSampleBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeCounterSampleBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveDeadlineProfileForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeDeadlineProfileForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeDeadlineProfileForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveDepthStencilStateForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeDepthStencilStateForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeDepthStencilStateForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveDeviceForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeDeviceForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeDeviceForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveDynamicLibraryForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeDynamicLibraryForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeDynamicLibraryForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveEventForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeEventForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeEventForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveFenceForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeFenceForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeFenceForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveFrameInterpolatorForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeFrameInterpolatorForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeFrameInterpolatorForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveFunctionForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeFunctionForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeFunctionForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveFunctionHandleForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeFunctionHandleForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeFunctionHandleForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveFunctionPointerHandleForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeFunctionPointerHandleForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeFunctionPointerHandleForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveFunctionPrivateArgumentForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeFunctionPrivateArgumentForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeFunctionPrivateArgumentForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveHeapForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeHeapForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeHeapForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIOCommandBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIOCommandBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIOCommandBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIOCommandQueueForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIOCommandQueueForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIOCommandQueueForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIOScratchBufferAllocatorForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIOScratchBufferAllocatorForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIOScratchBufferAllocatorForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIOScratchBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIOScratchBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIOScratchBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIndirectCommandBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIndirectCommandBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIndirectCommandBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIndirectComputeCommandForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIndirectComputeCommandForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIndirectComputeCommandForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIndirectRenderCommandForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIndirectRenderCommandForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIndirectRenderCommandForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveIntersectionFunctionTableForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeIntersectionFunctionTableForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeIntersectionFunctionTableForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveLateEvalEventForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeLateEvalEventForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeLateEvalEventForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveLibraryForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeLibraryForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeLibraryForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveLogStateForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeLogStateForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeLogStateForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMPSExternalPluginBaseForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMPSExternalPluginBaseForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMPSExternalPluginBaseForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4ArgumentTableForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4ArgumentTableForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4ArgumentTableForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4BinaryFunction(function uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4BinaryFunction:"), function)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4BinaryFunction:"), function)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4CommandAllocatorForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4CommandAllocatorForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4CommandAllocatorForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4CommandBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4CommandBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4CommandBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4CommandQueueForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4CommandQueueForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4CommandQueueForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4CompilerForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4CompilerForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4CompilerForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4ComputeCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4ComputeCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4ComputeCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4FXFrameInterpolatorForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4FXFrameInterpolatorForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4FXFrameInterpolatorForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4FXSpatialScalerForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4FXSpatialScalerForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4FXSpatialScalerForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4FXTemporalDenoisedScalerForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4FXTemporalDenoisedScalerForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4FXTemporalDenoisedScalerForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4FXTemporalScalerForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4FXTemporalScalerForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4FXTemporalScalerForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4MachineLearningCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4MachineLearningCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4MachineLearningCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4MachineLearningPipelineStateForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4MachineLearningPipelineStateForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4MachineLearningPipelineStateForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4OpenCommandBufferForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4OpenCommandBufferForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4OpenCommandBufferForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMTL4RenderCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMTL4RenderCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMTL4RenderCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveMotionEstimationPipelineForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeMotionEstimationPipelineForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeMotionEstimationPipelineForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveObjectPayloadBindingForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeObjectPayloadBindingForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeObjectPayloadBindingForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveParallelRenderCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeParallelRenderCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeParallelRenderCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemovePipelineLibraryForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removePipelineLibraryForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removePipelineLibraryForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveRasterizationRateMapForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeRasterizationRateMapForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeRasterizationRateMapForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveRenderCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeRenderCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeRenderCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveRenderPipelineStateForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeRenderPipelineStateForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeRenderPipelineStateForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveResidencySetForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeResidencySetForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeResidencySetForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveResourceGroupForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeResourceGroupForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeResourceGroupForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveResourceGroupSPIForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeResourceGroupSPIForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeResourceGroupSPIForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveResourceStateCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeResourceStateCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeResourceStateCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveResourcesForKeys(keys objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeResourcesForKeys:"), keys)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeResourcesForKeys:"), keys)
 }
 func (g GTMTLReplayObjectMap) RemoveSamplerStateForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeSamplerStateForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeSamplerStateForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveSharedEventForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeSharedEventForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeSharedEventForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveSpatialScalerForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeSpatialScalerForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeSpatialScalerForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveTemporalDenoisedScalerForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeTemporalDenoisedScalerForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeTemporalDenoisedScalerForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveTemporalScalerForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeTemporalScalerForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeTemporalScalerForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveTensorForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeTensorForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeTensorForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveTextureForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeTextureForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeTextureForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveTextureViewPoolForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeTextureViewPoolForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeTextureViewPoolForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveVideoCommandEncoderForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeVideoCommandEncoderForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeVideoCommandEncoderForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveVisibleFunctionHandleForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeVisibleFunctionHandleForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeVisibleFunctionHandleForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RemoveVisibleFunctionTableForKey(key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeVisibleFunctionTableForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeVisibleFunctionTableForKey:"), key)
 }
 func (g GTMTLReplayObjectMap) RenderCommandEncoderForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("renderCommandEncoderForKey:"), key)
@@ -1688,241 +1688,241 @@ func (g GTMTLReplayObjectMap) SamplerStateForKey(key uint64) objectivec.IObject 
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) SetAccelerationStructureForKey(structure objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setAccelerationStructure:forKey:"), structure, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAccelerationStructure:forKey:"), structure, key)
 }
 func (g GTMTLReplayObjectMap) SetAccelerationStructureCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setAccelerationStructureCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAccelerationStructureCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetArgumentEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setArgumentEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setArgumentEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetBlitCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBlitCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBlitCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetBufferForHeapKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBuffer:forHeapKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBuffer:forHeapKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetCommandBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCommandBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCommandBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetCommandQueueForKey(queue objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCommandQueue:forKey:"), queue, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCommandQueue:forKey:"), queue, key)
 }
 func (g GTMTLReplayObjectMap) SetComputeCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setComputeCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setComputeCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetComputePipelineStateForKey(state objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setComputePipelineState:forKey:"), state, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setComputePipelineState:forKey:"), state, key)
 }
 func (g GTMTLReplayObjectMap) SetContentRectWindowRectProperties(rect corefoundation.CGRect, rect2 corefoundation.CGRect, properties objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setContentRect:windowRect:properties:"), rect, rect2, properties)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setContentRect:windowRect:properties:"), rect, rect2, properties)
 }
 func (g GTMTLReplayObjectMap) SetCounterSampleBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCounterSampleBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCounterSampleBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetDeadlineProfileForKey(profile objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDeadlineProfile:forKey:"), profile, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDeadlineProfile:forKey:"), profile, key)
 }
 func (g GTMTLReplayObjectMap) SetDebugCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDebugCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDebugCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetDepthStencilStateForKey(state objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDepthStencilState:forKey:"), state, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthStencilState:forKey:"), state, key)
 }
 func (g GTMTLReplayObjectMap) SetDeviceForKey(device objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDevice:forKey:"), device, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDevice:forKey:"), device, key)
 }
 func (g GTMTLReplayObjectMap) SetDrawableForKey(drawable objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDrawable:forKey:"), drawable, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDrawable:forKey:"), drawable, key)
 }
 func (g GTMTLReplayObjectMap) SetDynamicLibraryForKey(library objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDynamicLibrary:forKey:"), library, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDynamicLibrary:forKey:"), library, key)
 }
 func (g GTMTLReplayObjectMap) SetDynamicLibraryForPath(library objectivec.IObject, path string) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDynamicLibrary:forPath:"), library, unsafe.Pointer(unsafe.StringData(path+"\x00")))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDynamicLibrary:forPath:"), library, unsafe.Pointer(unsafe.StringData(path+"\x00")))
 }
 func (g GTMTLReplayObjectMap) SetEventForKey(event objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setEvent:forKey:"), event, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEvent:forKey:"), event, key)
 }
 func (g GTMTLReplayObjectMap) SetFenceForKey(fence objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setFence:forKey:"), fence, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFence:forKey:"), fence, key)
 }
 func (g GTMTLReplayObjectMap) SetFrameInterpolatorForKey(interpolator objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setFrameInterpolator:forKey:"), interpolator, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFrameInterpolator:forKey:"), interpolator, key)
 }
 func (g GTMTLReplayObjectMap) SetFunctionForKey(function objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setFunction:forKey:"), function, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFunction:forKey:"), function, key)
 }
 func (g GTMTLReplayObjectMap) SetFunctionHandleForKey(handle objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setFunctionHandle:forKey:"), handle, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFunctionHandle:forKey:"), handle, key)
 }
 func (g GTMTLReplayObjectMap) SetFunctionPointerHandleForKey(handle objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setFunctionPointerHandle:forKey:"), handle, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFunctionPointerHandle:forKey:"), handle, key)
 }
 func (g GTMTLReplayObjectMap) SetFunctionPrivateArgumentForKey(argument objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setFunctionPrivateArgument:forKey:"), argument, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setFunctionPrivateArgument:forKey:"), argument, key)
 }
 func (g GTMTLReplayObjectMap) SetHeapForKey(heap objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setHeap:forKey:"), heap, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHeap:forKey:"), heap, key)
 }
 func (g GTMTLReplayObjectMap) SetIOCommandBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIOCommandBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIOCommandBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetIOCommandQueueForKey(queue objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIOCommandQueue:forKey:"), queue, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIOCommandQueue:forKey:"), queue, key)
 }
 func (g GTMTLReplayObjectMap) SetIOScratchBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIOScratchBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIOScratchBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetIOScratchBufferAllocatorForKey(allocator objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIOScratchBufferAllocator:forKey:"), allocator, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIOScratchBufferAllocator:forKey:"), allocator, key)
 }
 func (g GTMTLReplayObjectMap) SetIndirectCommandBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIndirectCommandBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIndirectCommandBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetIndirectComputeCommandForKey(command objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIndirectComputeCommand:forKey:"), command, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIndirectComputeCommand:forKey:"), command, key)
 }
 func (g GTMTLReplayObjectMap) SetIndirectRenderCommandForKey(command objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIndirectRenderCommand:forKey:"), command, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIndirectRenderCommand:forKey:"), command, key)
 }
 func (g GTMTLReplayObjectMap) SetInterfaceOrientation(orientation int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setInterfaceOrientation:"), orientation)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInterfaceOrientation:"), orientation)
 }
 func (g GTMTLReplayObjectMap) SetIntersectionFunctionTableForKey(table objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setIntersectionFunctionTable:forKey:"), table, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setIntersectionFunctionTable:forKey:"), table, key)
 }
 func (g GTMTLReplayObjectMap) SetLateEvalEventForKey(event objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLateEvalEvent:forKey:"), event, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLateEvalEvent:forKey:"), event, key)
 }
 func (g GTMTLReplayObjectMap) SetLayerForKey(layer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLayer:forKey:"), layer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLayer:forKey:"), layer, key)
 }
 func (g GTMTLReplayObjectMap) SetLibraryForKey(library objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLibrary:forKey:"), library, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLibrary:forKey:"), library, key)
 }
 func (g GTMTLReplayObjectMap) SetLogStateForKey(state objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLogState:forKey:"), state, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLogState:forKey:"), state, key)
 }
 func (g GTMTLReplayObjectMap) SetMPSExternalPluginBaseForKey(base objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMPSExternalPluginBase:forKey:"), base, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMPSExternalPluginBase:forKey:"), base, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4ArchiveForKey(mTL4Archive objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4Archive:forKey:"), mTL4Archive, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4Archive:forKey:"), mTL4Archive, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4ArgumentTableForKey(table objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4ArgumentTable:forKey:"), table, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4ArgumentTable:forKey:"), table, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4BinaryFunctionForKey(function objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4BinaryFunction:forKey:"), function, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4BinaryFunction:forKey:"), function, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4CommandAllocatorForKey(allocator objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4CommandAllocator:forKey:"), allocator, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4CommandAllocator:forKey:"), allocator, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4CommandBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4CommandBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4CommandBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4CommandQueueForKey(queue objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4CommandQueue:forKey:"), queue, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4CommandQueue:forKey:"), queue, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4CompilerForKey(mTL4Compiler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4Compiler:forKey:"), mTL4Compiler, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4Compiler:forKey:"), mTL4Compiler, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4ComputeCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4ComputeCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4ComputeCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4FXFrameInterpolatorForKey(interpolator objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4FXFrameInterpolator:forKey:"), interpolator, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4FXFrameInterpolator:forKey:"), interpolator, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4FXSpatialScalerForKey(scaler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4FXSpatialScaler:forKey:"), scaler, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4FXSpatialScaler:forKey:"), scaler, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4FXTemporalDenoisedScalerForKey(scaler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4FXTemporalDenoisedScaler:forKey:"), scaler, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4FXTemporalDenoisedScaler:forKey:"), scaler, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4FXTemporalScalerForKey(scaler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4FXTemporalScaler:forKey:"), scaler, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4FXTemporalScaler:forKey:"), scaler, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4MachineLearningCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4MachineLearningCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4MachineLearningCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4MachineLearningPipelineStateForKey(state objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4MachineLearningPipelineState:forKey:"), state, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4MachineLearningPipelineState:forKey:"), state, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4OpenCommandBufferForKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4OpenCommandBuffer:forKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4OpenCommandBuffer:forKey:"), buffer, key)
 }
 func (g GTMTLReplayObjectMap) SetMTL4RenderCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMTL4RenderCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMTL4RenderCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetMotionEstimationPipelineForKey(pipeline objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMotionEstimationPipeline:forKey:"), pipeline, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMotionEstimationPipeline:forKey:"), pipeline, key)
 }
 func (g GTMTLReplayObjectMap) SetObjectPayloadBindingForKey(binding objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setObjectPayloadBinding:forKey:"), binding, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObjectPayloadBinding:forKey:"), binding, key)
 }
 func (g GTMTLReplayObjectMap) SetParallelRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setParallelRenderCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setParallelRenderCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetPipelineLibrarySPIForKey(spi objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setPipelineLibrarySPI:forKey:"), spi, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPipelineLibrarySPI:forKey:"), spi, key)
 }
 func (g GTMTLReplayObjectMap) SetRasterizationRateMapForKey(map_ objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRasterizationRateMap:forKey:"), map_, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRasterizationRateMap:forKey:"), map_, key)
 }
 func (g GTMTLReplayObjectMap) SetRenderCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRenderCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRenderCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetRenderPipelineStateForKey(state objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRenderPipelineState:forKey:"), state, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRenderPipelineState:forKey:"), state, key)
 }
 func (g GTMTLReplayObjectMap) SetResidencySetForKey(set objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setResidencySet:forKey:"), set, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResidencySet:forKey:"), set, key)
 }
 func (g GTMTLReplayObjectMap) SetResourceGroupSPIForKey(spi objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setResourceGroupSPI:forKey:"), spi, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResourceGroupSPI:forKey:"), spi, key)
 }
 func (g GTMTLReplayObjectMap) SetResourceStateCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setResourceStateCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResourceStateCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetSamplerStateForKey(state objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setSamplerState:forKey:"), state, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSamplerState:forKey:"), state, key)
 }
 func (g GTMTLReplayObjectMap) SetSharedEventForKey(event objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setSharedEvent:forKey:"), event, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSharedEvent:forKey:"), event, key)
 }
 func (g GTMTLReplayObjectMap) SetSharedEventHandleForKey(handle objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setSharedEventHandle:forKey:"), handle, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSharedEventHandle:forKey:"), handle, key)
 }
 func (g GTMTLReplayObjectMap) SetSpatialScalerForKey(scaler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setSpatialScaler:forKey:"), scaler, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSpatialScaler:forKey:"), scaler, key)
 }
 func (g GTMTLReplayObjectMap) SetTemporalDenoisedScalerForKey(scaler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTemporalDenoisedScaler:forKey:"), scaler, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTemporalDenoisedScaler:forKey:"), scaler, key)
 }
 func (g GTMTLReplayObjectMap) SetTemporalScalerForKey(scaler objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTemporalScaler:forKey:"), scaler, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTemporalScaler:forKey:"), scaler, key)
 }
 func (g GTMTLReplayObjectMap) SetTensorForKey(tensor objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTensor:forKey:"), tensor, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTensor:forKey:"), tensor, key)
 }
 func (g GTMTLReplayObjectMap) SetTextureForKey(texture objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTexture:forKey:"), texture, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTexture:forKey:"), texture, key)
 }
 func (g GTMTLReplayObjectMap) SetTextureViewPoolForKey(pool objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTextureViewPool:forKey:"), pool, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTextureViewPool:forKey:"), pool, key)
 }
 func (g GTMTLReplayObjectMap) SetTextureViewPoolEntryForKey(entry objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTextureViewPoolEntry:forKey:"), entry, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTextureViewPoolEntry:forKey:"), entry, key)
 }
 func (g GTMTLReplayObjectMap) SetVideoCommandEncoderForKey(encoder objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setVideoCommandEncoder:forKey:"), encoder, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVideoCommandEncoder:forKey:"), encoder, key)
 }
 func (g GTMTLReplayObjectMap) SetVisibleFunctionTableForKey(table objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setVisibleFunctionTable:forKey:"), table, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVisibleFunctionTable:forKey:"), table, key)
 }
 func (g GTMTLReplayObjectMap) SharedEventForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sharedEventForKey:"), key)

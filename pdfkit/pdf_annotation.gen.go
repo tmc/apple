@@ -728,7 +728,7 @@ func (p PDFAnnotation) InitWithBoundsForTypeWithProperties(bounds corefoundation
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/draw(with:in:)
 func (p PDFAnnotation) DrawWithBoxInContext(box PDFDisplayBox, context coregraphics.CGContextRef) {
-	objc.Send[objc.ID](p.ID, objc.Sel("drawWithBox:inContext:"), box, context)
+	objc.Send[struct{}](p.ID, objc.Sel("drawWithBox:inContext:"), box, context)
 }
 
 // Returns a deep copy of the key-value pairs of properties for the specified
@@ -814,7 +814,7 @@ func (p PDFAnnotation) SetRectForAnnotationKey(value corefoundation.CGRect, key 
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/removeValue(forAnnotationKey:)
 func (p PDFAnnotation) RemoveValueForAnnotationKey(key PDFAnnotationKey) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeValueForAnnotationKey:"), key)
+	objc.Send[struct{}](p.ID, objc.Sel("removeValueForAnnotationKey:"), key)
 }
 
 // Adds a bezier path to the ink annotation.
@@ -823,7 +823,7 @@ func (p PDFAnnotation) RemoveValueForAnnotationKey(key PDFAnnotationKey) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/add(_:)
 func (p PDFAnnotation) AddBezierPath(path appkit.NSBezierPath) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addBezierPath:"), path)
+	objc.Send[struct{}](p.ID, objc.Sel("addBezierPath:"), path)
 }
 
 // Removes a bezier path from an ink annotation.
@@ -832,7 +832,7 @@ func (p PDFAnnotation) AddBezierPath(path appkit.NSBezierPath) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/remove(_:)
 func (p PDFAnnotation) RemoveBezierPath(path appkit.NSBezierPath) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeBezierPath:"), path)
+	objc.Send[struct{}](p.ID, objc.Sel("removeBezierPath:"), path)
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFAnnotation/init(coder:)
@@ -841,7 +841,7 @@ func (p PDFAnnotation) InitWithCoder(coder foundation.INSCoder) PDFAnnotation {
 	return rv
 }
 func (p PDFAnnotation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a line style that corresponds to the specified name.

@@ -166,7 +166,7 @@ func NewGTAGX2ShaderProfilerEncoderWithCoder(coder objectivec.IObject) GTAGX2Sha
 }
 
 func (g GTAGX2ShaderProfilerEncoder) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTAGX2ShaderProfilerEncoder) InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderProfilerEncoder {
 	rv := objc.SendIfResponds[GTAGX2ShaderProfilerEncoder](g.ID, objc.Sel("initWithCoder:"), coder)

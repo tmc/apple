@@ -141,7 +141,7 @@ var _plkqueue_setkqueueblock_p0_key byte
 
 func (p PLKQueue) SetKQueueBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setKQueueBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKQueueBlock:"), _block0)
 }
 func (p PLKQueue) InitWithPathWithDispatchQueueWithBlock(path objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLKQueue {
 	_block2, _ := NewVoidBlock(block)

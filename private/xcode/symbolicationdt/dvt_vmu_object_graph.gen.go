@@ -259,7 +259,7 @@ func (d DvtVMUObjectGraph) CanCompareWithGraphAndMarkOnMatch() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_compareWithGraph:andMarkOnMatch:"))
 }
 func (d DvtVMUObjectGraph) _modifyDerivativeGraphCount(count int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_modifyDerivativeGraphCount:"), count)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_modifyDerivativeGraphCount:"), count)
 }
 
 // ModifyDerivativeGraphCount is an exported wrapper for the private method _modifyDerivativeGraphCount.
@@ -277,7 +277,7 @@ func (d DvtVMUObjectGraph) CanModifyDerivativeGraphCount() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_modifyDerivativeGraphCount:"))
 }
 func (d DvtVMUObjectGraph) _refineTypesWithOverlay(overlay objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_refineTypesWithOverlay:"), overlay)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_refineTypesWithOverlay:"), overlay)
 }
 
 // RefineTypesWithOverlay is an exported wrapper for the private method _refineTypesWithOverlay.
@@ -341,7 +341,7 @@ func (d DvtVMUObjectGraph) HasClassInfosDerivedFromStackBacktraces() bool {
 	return rv
 }
 func (d DvtVMUObjectGraph) InternalizeNodes() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("internalizeNodes"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("internalizeNodes"))
 }
 func (d DvtVMUObjectGraph) IsGroupNode(node uint32) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isGroupNode:"), node)
@@ -364,11 +364,11 @@ func (d DvtVMUObjectGraph) ScanTypeOfReferenceWithName(name uint32) uint32 {
 	return rv
 }
 func (d DvtVMUObjectGraph) SetClassInfoIndexForNode(index uint32, node uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setClassInfoIndex:forNode:"), index, node)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setClassInfoIndex:forNode:"), index, node)
 }
 func (d DvtVMUObjectGraph) StronglyConnectedComponentSearchWithRecorder(search uint32, recorder VoidHandler) {
 	_block1, _ := NewVoidBlock(recorder)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stronglyConnectedComponentSearch:withRecorder:"), search, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stronglyConnectedComponentSearch:withRecorder:"), search, _block1)
 }
 func (d DvtVMUObjectGraph) SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("subgraphWithShortestPathsFromNode:toNodes:"), node, nodes)

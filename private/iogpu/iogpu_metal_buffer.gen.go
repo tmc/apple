@@ -259,14 +259,14 @@ func NewIOGPUMetalBufferWithResource(resource objectivec.IObject) IOGPUMetalBuff
 }
 
 func (i IOGPUMetalBuffer) AddDebugMarkerRange(marker objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addDebugMarker:range:"), marker, range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addDebugMarker:range:"), marker, range_)
 }
 func (i IOGPUMetalBuffer) DetachBacking() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("detachBacking"))
 	return rv
 }
 func (i IOGPUMetalBuffer) DidModifyRange(range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("didModifyRange:"), range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("didModifyRange:"), range_)
 }
 func (i IOGPUMetalBuffer) FormattedDescription(description uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("formattedDescription:"), description)
@@ -281,7 +281,7 @@ func (i IOGPUMetalBuffer) NewRemoteBufferViewForDevice(device objectivec.IObject
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalBuffer) RemoveAllDebugMarkers() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeAllDebugMarkers"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeAllDebugMarkers"))
 }
 
 var _iogpumetalbuffer_replacebackingwithbytesnocopy_length_deallocator_p2_key byte

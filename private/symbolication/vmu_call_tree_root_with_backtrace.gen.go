@@ -94,16 +94,16 @@ func NewVMUCallTreeRootWithBacktrace() VMUCallTreeRootWithBacktrace {
 	return rv
 }
 
-func NewVMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) VMUCallTreeRootWithBacktrace {
+func NewVMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) VMUCallTreeRootWithBacktrace {
 	instance := getVMUCallTreeRootWithBacktraceClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2))
 	return VMUCallTreeRootWithBacktraceFromID(rv)
 }
 
-func NewVMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (VMUCallTreeRootWithBacktrace, error) {
+func NewVMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) (VMUCallTreeRootWithBacktrace, error) {
 	var errorPtr objc.ID
 	instance := getVMUCallTreeRootWithBacktraceClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUCallTreeRootWithBacktrace{}, foundation.NSErrorFrom(errorPtr)

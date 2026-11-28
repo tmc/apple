@@ -127,11 +127,11 @@ type ITKSmartCardUserInteraction interface {
 	// Topic: Configuring Timeout
 
 	// The timeout, in seconds, for initial interaction. If set to `0`, the reader-defined default timeout is used. `0` by default.
-	InitialTimeout() foundation.NSTimeInterval
-	SetInitialTimeout(value foundation.NSTimeInterval)
+	InitialTimeout() foundation.TimeInterval
+	SetInitialTimeout(value foundation.TimeInterval)
 	// The timeout, in seconds, after the first key stroke. If set to `0`, the reader-defined default timeout is used. `0` by default.
-	InteractionTimeout() foundation.NSTimeInterval
-	SetInteractionTimeout(value foundation.NSTimeInterval)
+	InteractionTimeout() foundation.TimeInterval
+	SetInteractionTimeout(value foundation.TimeInterval)
 
 	// Topic: Starting and Stopping
 
@@ -174,7 +174,7 @@ func NewTKSmartCardUserInteraction() TKSmartCardUserInteraction {
 // [TKErrorDomain]: https://developer.apple.com/documentation/CryptoTokenKit/TKErrorDomain
 func (t TKSmartCardUserInteraction) RunWithReply(reply BoolErrorHandler) {
 	_block0, _ := NewBoolErrorBlock(reply)
-	objc.Send[objc.ID](t.ID, objc.Sel("runWithReply:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("runWithReply:"), _block0)
 }
 
 // Attempts to cancel an interaction started by calling
@@ -207,11 +207,11 @@ func (t TKSmartCardUserInteraction) SetDelegate(value TKSmartCardUserInteraction
 // reader-defined default timeout is used. `0` by default.
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKSmartCardUserInteraction/initialTimeout
-func (t TKSmartCardUserInteraction) InitialTimeout() foundation.NSTimeInterval {
+func (t TKSmartCardUserInteraction) InitialTimeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("initialTimeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (t TKSmartCardUserInteraction) SetInitialTimeout(value foundation.NSTimeInterval) {
+func (t TKSmartCardUserInteraction) SetInitialTimeout(value foundation.TimeInterval) {
 	objc.Send[struct{}](t.ID, objc.Sel("setInitialTimeout:"), value)
 }
 
@@ -219,11 +219,11 @@ func (t TKSmartCardUserInteraction) SetInitialTimeout(value foundation.NSTimeInt
 // reader-defined default timeout is used. `0` by default.
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKSmartCardUserInteraction/interactionTimeout
-func (t TKSmartCardUserInteraction) InteractionTimeout() foundation.NSTimeInterval {
+func (t TKSmartCardUserInteraction) InteractionTimeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("interactionTimeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (t TKSmartCardUserInteraction) SetInteractionTimeout(value foundation.NSTimeInterval) {
+func (t TKSmartCardUserInteraction) SetInteractionTimeout(value foundation.TimeInterval) {
 	objc.Send[struct{}](t.ID, objc.Sel("setInteractionTimeout:"), value)
 }
 

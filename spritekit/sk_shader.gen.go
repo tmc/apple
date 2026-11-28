@@ -313,7 +313,7 @@ func (s SKShader) InitWithSource(source string) SKShader {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShader/addUniform(_:)
 func (s SKShader) AddUniform(uniform ISKUniform) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addUniform:"), uniform)
+	objc.Send[struct{}](s.ID, objc.Sel("addUniform:"), uniform)
 }
 
 // Removes a uniform from the shader.
@@ -326,7 +326,7 @@ func (s SKShader) AddUniform(uniform ISKUniform) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShader/removeUniformNamed(_:)
 func (s SKShader) RemoveUniformNamed(name string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeUniformNamed:"), objc.String(name))
+	objc.Send[struct{}](s.ID, objc.Sel("removeUniformNamed:"), objc.String(name))
 }
 
 // Returns the uniform object corresponding to a particular uniform variable.
@@ -344,7 +344,7 @@ func (s SKShader) UniformNamed(name string) ISKUniform {
 	return SKUniformFromID(rv)
 }
 func (s SKShader) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The list of uniforms associated with the shader.

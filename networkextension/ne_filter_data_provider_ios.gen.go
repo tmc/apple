@@ -48,5 +48,5 @@ func (f NEFilterDataProvider) HandleRemediationForFlow(flow INEFilterFlow) unsaf
 // [NEFilterControlVerdict]: https://developer.apple.com/documentation/NetworkExtension/NEFilterControlVerdict
 // [updateRules()]: https://developer.apple.com/documentation/NetworkExtension/NEFilterControlVerdict/updateRules()
 func (f NEFilterDataProvider) HandleRulesChanged() {
-	objc.Send[objc.ID](f.ID, objc.Sel("handleRulesChanged"))
+	objc.Send[struct{}](f.ID, objc.Sel("handleRulesChanged"))
 }

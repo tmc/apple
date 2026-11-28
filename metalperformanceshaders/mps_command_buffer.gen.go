@@ -178,12 +178,12 @@ func (c MPSCommandBuffer) InitWithCommandBuffer(commandBuffer metal.MTLCommandBu
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/commitAndContinue()
 func (c MPSCommandBuffer) CommitAndContinue() {
-	objc.Send[objc.ID](c.ID, objc.Sel("commitAndContinue"))
+	objc.Send[struct{}](c.ID, objc.Sel("commitAndContinue"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/prefetchHeap(forWorkloadSize:)
 func (c MPSCommandBuffer) PrefetchHeapForWorkloadSize(size uintptr) {
-	objc.Send[objc.ID](c.ID, objc.Sel("prefetchHeapForWorkloadSize:"), size)
+	objc.Send[struct{}](c.ID, objc.Sel("prefetchHeapForWorkloadSize:"), size)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCommandBuffer/commandBufferWithCommandBuffer:

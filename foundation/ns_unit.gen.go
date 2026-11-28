@@ -194,7 +194,7 @@ func (u Unit) InitWithSymbol(symbol string) Unit {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u Unit) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

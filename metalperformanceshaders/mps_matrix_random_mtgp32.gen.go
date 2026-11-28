@@ -200,5 +200,5 @@ func (m MPSMatrixRandomMTGP32) InitWithDeviceDestinationDataTypeSeedDistribution
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandomMTGP32/synchronizeState(on:)
 func (m MPSMatrixRandomMTGP32) SynchronizeStateOnCommandBuffer(commandBuffer metal.MTLCommandBuffer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("synchronizeStateOnCommandBuffer:"), commandBuffer)
+	objc.Send[struct{}](m.ID, objc.Sel("synchronizeStateOnCommandBuffer:"), commandBuffer)
 }

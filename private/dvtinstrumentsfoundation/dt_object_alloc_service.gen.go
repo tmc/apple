@@ -129,17 +129,17 @@ func (d DTObjectAllocService) AttachToPidEventsMask(pid objectivec.IObject, mask
 	return objectivec.Object{ID: rv}
 }
 func (d DTObjectAllocService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTObjectAllocService) PreparedEnvironmentForLaunchEventsMask(launch objectivec.IObject, mask objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("preparedEnvironmentForLaunch:eventsMask:"), launch, mask)
 	return objectivec.Object{ID: rv}
 }
 func (d DTObjectAllocService) StartCollectionWithPid(pid int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startCollectionWithPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startCollectionWithPid:"), pid)
 }
 func (d DTObjectAllocService) StopCollection() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopCollection"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopCollection"))
 }
 func (d DTObjectAllocService) InitWithChannel(channel objectivec.IObject) DTObjectAllocService {
 	rv := objc.SendIfResponds[DTObjectAllocService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -147,7 +147,7 @@ func (d DTObjectAllocService) InitWithChannel(channel objectivec.IObject) DTObje
 }
 
 func (_DTObjectAllocServiceClass DTObjectAllocServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTObjectAllocServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTObjectAllocServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTObjectAllocService) DebugDescription() string {

@@ -116,24 +116,24 @@ func NewIOGPUMetalDebugCommandEncoderWithCommandBuffer(buffer objectivec.IObject
 }
 
 func (i IOGPUMetalDebugCommandEncoder) AddAPIResource(aPIResource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addAPIResource:"), aPIResource)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addAPIResource:"), aPIResource)
 }
 func (i IOGPUMetalDebugCommandEncoder) AddDebugResourceListInfoFlag(info *IOGPUResourceInfo, flag uint32) uint32 {
 	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("addDebugResourceListInfo:flag:"), unsafe.Pointer(info), flag)
 	return rv
 }
 func (i IOGPUMetalDebugCommandEncoder) DebugBytesLengthOutput_type(bytes string, length uint64, output_type uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("debugBytes:length:output_type:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")), length, output_type)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("debugBytes:length:output_type:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")), length, output_type)
 }
 func (i IOGPUMetalDebugCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("endEncoding"))
 }
 func (i IOGPUMetalDebugCommandEncoder) ReserveKernelCommandBufferSpace(space uint64) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("reserveKernelCommandBufferSpace:"), space)
 	return rv
 }
 func (i IOGPUMetalDebugCommandEncoder) RestartDebugPass() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("restartDebugPass"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("restartDebugPass"))
 }
 func (i IOGPUMetalDebugCommandEncoder) InitWithCommandBuffer(buffer objectivec.IObject) IOGPUMetalDebugCommandEncoder {
 	rv := objc.SendIfResponds[IOGPUMetalDebugCommandEncoder](i.ID, objc.Sel("initWithCommandBuffer:"), buffer)

@@ -143,8 +143,8 @@ type IDTKPTrigger interface {
 	RequestsPMCSampling() bool
 	Samplers() uint32
 	SetSamplers(value uint32)
-	Start(start []objectivec.IObject) int32
-	Stop(stop []objectivec.IObject) int32
+	Start(start *objc.ID) int32
+	Stop(stop *objc.ID) int32
 	TargetPid() int32
 	SetTargetPid(value int32)
 	TriggerID() uint32
@@ -197,7 +197,7 @@ func (d DTKPTrigger) CanActionAlloc() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_actionAlloc"))
 }
 func (d DTKPTrigger) _actionDealloc(dealloc uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_actionDealloc:"), dealloc)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_actionDealloc:"), dealloc)
 }
 
 // ActionDealloc is an exported wrapper for the private method _actionDealloc.
@@ -260,12 +260,12 @@ func (d DTKPTrigger) AddPMCEventNamedError(named objectivec.IObject) (int32, err
 	return rv, nil
 
 }
-func (d DTKPTrigger) Start(start []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("start:"), objectivec.IObjectSliceToNSArray(start))
+func (d DTKPTrigger) Start(start *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("start:"), unsafe.Pointer(start))
 	return rv
 }
-func (d DTKPTrigger) Stop(stop []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("stop:"), objectivec.IObjectSliceToNSArray(stop))
+func (d DTKPTrigger) Stop(stop *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("stop:"), unsafe.Pointer(stop))
 	return rv
 }
 func (d DTKPTrigger) InitWithCounterAllocatorProviderRecountConfiguration(provider objectivec.IObject, configuration objectivec.IObject) DTKPTrigger {
@@ -273,8 +273,8 @@ func (d DTKPTrigger) InitWithCounterAllocatorProviderRecountConfiguration(provid
 	return rv
 }
 
-func (_DTKPTriggerClass DTKPTriggerClass) ReinitializeKperf(kperf []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](objc.ID(_DTKPTriggerClass.class), objc.Sel("reinitializeKperf:"), objectivec.IObjectSliceToNSArray(kperf))
+func (_DTKPTriggerClass DTKPTriggerClass) ReinitializeKperf(kperf *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](objc.ID(_DTKPTriggerClass.class), objc.Sel("reinitializeKperf:"), unsafe.Pointer(kperf))
 	return rv
 }
 

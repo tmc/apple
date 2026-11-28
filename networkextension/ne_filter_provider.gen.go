@@ -197,7 +197,7 @@ func NewFilterProvider() NEFilterProvider {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterProvider/startFilter(completionHandler:)
 func (f NEFilterProvider) StartFilterWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("startFilterWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("startFilterWithCompletionHandler:"), _block0)
 }
 
 // Stop the filter.
@@ -216,7 +216,7 @@ func (f NEFilterProvider) StartFilterWithCompletionHandler(completionHandler Err
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterProvider/stopFilter(with:completionHandler:)
 func (f NEFilterProvider) StopFilterWithReasonCompletionHandler(reason NEProviderStopReason, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("stopFilterWithReason:completionHandler:"), reason, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("stopFilterWithReason:completionHandler:"), reason, _block1)
 }
 
 // Receives a report from the framework.
@@ -231,7 +231,7 @@ func (f NEFilterProvider) StopFilterWithReasonCompletionHandler(reason NEProvide
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterProvider/handle(_:)
 func (f NEFilterProvider) HandleReport(report INEFilterReport) {
-	objc.Send[objc.ID](f.ID, objc.Sel("handleReport:"), report)
+	objc.Send[struct{}](f.ID, objc.Sel("handleReport:"), report)
 }
 
 // An [NEFilterProviderConfiguration] object containing the current filter

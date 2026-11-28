@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -132,7 +133,7 @@ type IMPSNNForwardLoss interface {
 	// Topic: Instance Methods
 
 	EncodeBatchToCommandBufferSourceImagesLabelsWeightsDestinationStatesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, labels MPSImageBatch, weights MPSImageBatch, destinationStates MPSStateBatch, destinationImages MPSImageBatch)
-	EncodeBatchToCommandBufferSourceImagesLabelsWeightsDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, labels MPSImageBatch, weights MPSImageBatch, outStates MPSStateBatch, isTemporary bool) MPSImageBatch
+	EncodeBatchToCommandBufferSourceImagesLabelsWeightsDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, labels MPSImageBatch, weights MPSImageBatch, outStates *objc.ID, isTemporary bool) MPSImageBatch
 }
 
 // Init initializes the instance.
@@ -225,12 +226,12 @@ func (f MPSNNForwardLoss) InitWithDeviceLossDescriptor(device metal.MTLDevice, l
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLoss/encodeBatch(commandBuffer:sourceImages:labels:weights:destinationStates:destinationImages:)
 func (f MPSNNForwardLoss) EncodeBatchToCommandBufferSourceImagesLabelsWeightsDestinationStatesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, labels MPSImageBatch, weights MPSImageBatch, destinationStates MPSStateBatch, destinationImages MPSImageBatch) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:labels:weights:destinationStates:destinationImages:"), commandBuffer, sourceImages, labels, weights, destinationStates, destinationImages)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:labels:weights:destinationStates:destinationImages:"), commandBuffer, sourceImages, labels, weights, destinationStates, destinationImages)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNForwardLoss/encodeBatch(commandBuffer:sourceImages:labels:weights:outStates:isTemporary:)
-func (f MPSNNForwardLoss) EncodeBatchToCommandBufferSourceImagesLabelsWeightsDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, labels MPSImageBatch, weights MPSImageBatch, outStates MPSStateBatch, isTemporary bool) MPSImageBatch {
-	rv := objc.Send[MPSImageBatch](f.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:labels:weights:destinationStates:destinationStateIsTemporary:"), commandBuffer, sourceImages, labels, weights, outStates, isTemporary)
+func (f MPSNNForwardLoss) EncodeBatchToCommandBufferSourceImagesLabelsWeightsDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, labels MPSImageBatch, weights MPSImageBatch, outStates *objc.ID, isTemporary bool) MPSImageBatch {
+	rv := objc.Send[MPSImageBatch](f.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:labels:weights:destinationStates:destinationStateIsTemporary:"), commandBuffer, sourceImages, labels, weights, unsafe.Pointer(outStates), isTemporary)
 	return MPSImageBatch(rv)
 }
 

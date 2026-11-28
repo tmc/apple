@@ -119,21 +119,21 @@ func NewLocationUpdater() CLLocationUpdater {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationUpdater/invalidate
 func (l CLLocationUpdater) Invalidate() {
-	objc.Send[objc.ID](l.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](l.ID, objc.Sel("invalidate"))
 }
 
 // Pauses the updater.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationUpdater/pause
 func (l CLLocationUpdater) Pause() {
-	objc.Send[objc.ID](l.ID, objc.Sel("pause"))
+	objc.Send[struct{}](l.ID, objc.Sel("pause"))
 }
 
 // Resumes the updater.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationUpdater/resume
 func (l CLLocationUpdater) Resume() {
-	objc.Send[objc.ID](l.ID, objc.Sel("resume"))
+	objc.Send[struct{}](l.ID, objc.Sel("resume"))
 }
 
 // Creates a location updater with the configuration and queue that you

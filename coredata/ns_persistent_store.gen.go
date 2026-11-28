@@ -348,7 +348,7 @@ func (p NSPersistentStore) LoadMetadata() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStore/didAdd(to:)
 func (p NSPersistentStore) DidAddToPersistentStoreCoordinator(coordinator INSPersistentStoreCoordinator) {
-	objc.Send[objc.ID](p.ID, objc.Sel("didAddToPersistentStoreCoordinator:"), coordinator)
+	objc.Send[struct{}](p.ID, objc.Sel("didAddToPersistentStoreCoordinator:"), coordinator)
 }
 
 // Invoked before the persistent store is removed from the persistent store
@@ -364,7 +364,7 @@ func (p NSPersistentStore) DidAddToPersistentStoreCoordinator(coordinator INSPer
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStore/willRemove(from:)
 func (p NSPersistentStore) WillRemoveFromPersistentStoreCoordinator(coordinator INSPersistentStoreCoordinator) {
-	objc.Send[objc.ID](p.ID, objc.Sel("willRemoveFromPersistentStoreCoordinator:"), coordinator)
+	objc.Send[struct{}](p.ID, objc.Sel("willRemoveFromPersistentStoreCoordinator:"), coordinator)
 }
 
 // Returns the metadata from the persistent store at the given URL.

@@ -231,7 +231,7 @@ func (t NSTextAttachmentViewProvider) InitWithTextAttachmentParentViewTextLayout
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachmentViewProvider/loadView()
 func (t NSTextAttachmentViewProvider) LoadView() {
-	objc.Send[objc.ID](t.ID, objc.Sel("loadView"))
+	objc.Send[struct{}](t.ID, objc.Sel("loadView"))
 }
 
 // Returns the layout bounds for an attachment at a specific text location

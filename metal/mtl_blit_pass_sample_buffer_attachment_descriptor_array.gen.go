@@ -147,5 +147,5 @@ func (b MTLBlitPassSampleBufferAttachmentDescriptorArray) ObjectAtIndexedSubscri
 //
 // See: https://developer.apple.com/documentation/Metal/MTLBlitPassSampleBufferAttachmentDescriptorArray/setObject:atIndexedSubscript:
 func (b MTLBlitPassSampleBufferAttachmentDescriptorArray) SetObjectAtIndexedSubscript(attachment IMTLBlitPassSampleBufferAttachmentDescriptor, attachmentIndex uint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
+	objc.Send[struct{}](b.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
 }

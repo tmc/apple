@@ -277,7 +277,7 @@ func (t NSTextContentManager) InitWithCoder(coder foundation.INSCoder) NSTextCon
 func (t NSTextContentManager) PerformEditingTransactionUsingBlock(transaction VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(transaction)
 	defer _cleanup0()
-	objc.Send[objc.ID](t.ID, objc.Sel("performEditingTransactionUsingBlock:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("performEditingTransactionUsingBlock:"), _block0)
 }
 
 // Records information about an edit action to the transaction.
@@ -292,7 +292,7 @@ func (t NSTextContentManager) PerformEditingTransactionUsingBlock(transaction Vo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentManager/recordEditAction(in:newTextRange:)
 func (t NSTextContentManager) RecordEditActionInRangeNewTextRange(originalTextRange INSTextRange, newTextRange INSTextRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("recordEditActionInRange:newTextRange:"), originalTextRange, newTextRange)
+	objc.Send[struct{}](t.ID, objc.Sel("recordEditActionInRange:newTextRange:"), originalTextRange, newTextRange)
 }
 
 // Adds the layout manager you provide to the list of layout managers.
@@ -301,7 +301,7 @@ func (t NSTextContentManager) RecordEditActionInRangeNewTextRange(originalTextRa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentManager/addTextLayoutManager(_:)
 func (t NSTextContentManager) AddTextLayoutManager(textLayoutManager INSTextLayoutManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("addTextLayoutManager:"), textLayoutManager)
+	objc.Send[struct{}](t.ID, objc.Sel("addTextLayoutManager:"), textLayoutManager)
 }
 
 // Removes the layout manager you specifiy from the list of layout managers.
@@ -310,7 +310,7 @@ func (t NSTextContentManager) AddTextLayoutManager(textLayoutManager INSTextLayo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentManager/removeTextLayoutManager(_:)
 func (t NSTextContentManager) RemoveTextLayoutManager(textLayoutManager INSTextLayoutManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeTextLayoutManager:"), textLayoutManager)
+	objc.Send[struct{}](t.ID, objc.Sel("removeTextLayoutManager:"), textLayoutManager)
 }
 
 // Synchronizes changes to all nonprimary text layout managers.
@@ -327,7 +327,7 @@ func (t NSTextContentManager) RemoveTextLayoutManager(textLayoutManager INSTextL
 // See: https://developer.apple.com/documentation/AppKit/NSTextContentManager/synchronizeTextLayoutManagers(_:)
 func (t NSTextContentManager) SynchronizeTextLayoutManagers(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("synchronizeTextLayoutManagers:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("synchronizeTextLayoutManagers:"), _block0)
 }
 
 // Returns an array of text elements that intersect with the range you
@@ -475,7 +475,7 @@ func (t NSTextContentManager) OffsetFromLocationToLocation(from NSTextLocation, 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextElementProvider/replaceContents(in:with:)
 func (t NSTextContentManager) ReplaceContentsInRangeWithTextElements(range_ INSTextRange, textElements []NSTextElement) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceContentsInRange:withTextElements:"), range_, objectivec.IObjectSliceToNSArray(textElements))
+	objc.Send[struct{}](t.ID, objc.Sel("replaceContentsInRange:withTextElements:"), range_, objectivec.IObjectSliceToNSArray(textElements))
 }
 
 // Synchronizes changes to the backing store.
@@ -493,10 +493,10 @@ func (t NSTextContentManager) ReplaceContentsInRangeWithTextElements(range_ INST
 // See: https://developer.apple.com/documentation/AppKit/NSTextElementProvider/synchronizeToBackingStore(_:)
 func (t NSTextContentManager) SynchronizeToBackingStore(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("synchronizeToBackingStore:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("synchronizeToBackingStore:"), _block0)
 }
 func (t NSTextContentManager) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Determines whether to automatically synchronize with the backing store when

@@ -154,7 +154,7 @@ func NewVZIOUSBHostPassthroughDeviceWithConfigurationError(configuration objecti
 }
 
 func (v VZIOUSBHostPassthroughDevice) _processIOUSBHostDeviceMessageMessageArgumentVirtualMachine(message uint32, argument unsafe.Pointer, machine objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_processIOUSBHostDeviceMessage:messageArgument:virtualMachine:"), message, argument, machine)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_processIOUSBHostDeviceMessage:messageArgument:virtualMachine:"), message, argument, machine)
 }
 
 // ProcessIOUSBHostDeviceMessageMessageArgumentVirtualMachine is an exported wrapper for the private method _processIOUSBHostDeviceMessageMessageArgumentVirtualMachine.
@@ -172,7 +172,7 @@ func (v VZIOUSBHostPassthroughDevice) CanProcessIOUSBHostDeviceMessageMessageArg
 	return objc.RespondsToSelector(v.ID, objc.Sel("_processIOUSBHostDeviceMessage:messageArgument:virtualMachine:"))
 }
 func (v VZIOUSBHostPassthroughDevice) _releaseDevice() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_releaseDevice"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_releaseDevice"))
 }
 
 // ReleaseDevice is an exported wrapper for the private method _releaseDevice.

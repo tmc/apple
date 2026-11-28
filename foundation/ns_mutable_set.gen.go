@@ -448,7 +448,7 @@ func (m NSMutableSet) InitWithCapacity(numItems uint) NSMutableSet {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/add(_:)
 func (m NSMutableSet) AddObject(object objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("addObject:"), object)
 }
 
 // Evaluates a given predicate against the set’s content and removes from
@@ -462,7 +462,7 @@ func (m NSMutableSet) AddObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/filter(using:)
 func (m NSMutableSet) FilterUsingPredicate(predicate INSPredicate) {
-	objc.Send[objc.ID](m.ID, objc.Sel("filterUsingPredicate:"), predicate)
+	objc.Send[struct{}](m.ID, objc.Sel("filterUsingPredicate:"), predicate)
 }
 
 // Removes a given object from the set.
@@ -471,14 +471,14 @@ func (m NSMutableSet) FilterUsingPredicate(predicate INSPredicate) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/remove(_:)
 func (m NSMutableSet) RemoveObject(object objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObject:"), object)
 }
 
 // Empties the set of all of its members.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/removeAllObjects()
 func (m NSMutableSet) RemoveAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllObjects"))
 }
 
 // Adds to the set each object contained in a given array that is not already
@@ -488,7 +488,7 @@ func (m NSMutableSet) RemoveAllObjects() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/addObjects(from:)
 func (m NSMutableSet) AddObjectsFromArray(array []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(array))
+	objc.Send[struct{}](m.ID, objc.Sel("addObjectsFromArray:"), objectivec.IObjectSliceToNSArray(array))
 }
 
 // Adds each object in another given set to the receiving set, if not present.
@@ -497,7 +497,7 @@ func (m NSMutableSet) AddObjectsFromArray(array []objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/union(_:)
 func (m NSMutableSet) UnionSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("unionSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("unionSet:"), otherSet)
 }
 
 // Removes each object in another given set from the receiving set, if
@@ -507,7 +507,7 @@ func (m NSMutableSet) UnionSet(otherSet INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/minus(_:)
 func (m NSMutableSet) MinusSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("minusSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("minusSet:"), otherSet)
 }
 
 // Removes from the receiving set each object that isn’t a member of another
@@ -517,7 +517,7 @@ func (m NSMutableSet) MinusSet(otherSet INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/intersect(_:)
 func (m NSMutableSet) IntersectSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("intersectSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("intersectSet:"), otherSet)
 }
 
 // Empties the receiving set, then adds each object contained in another given
@@ -527,7 +527,7 @@ func (m NSMutableSet) IntersectSet(otherSet INSSet) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableSet/setSet(_:)
 func (m NSMutableSet) SetSet(otherSet INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setSet:"), otherSet)
+	objc.Send[struct{}](m.ID, objc.Sel("setSet:"), otherSet)
 }
 
 // Creates and returns a mutable set with a given initial capacity.

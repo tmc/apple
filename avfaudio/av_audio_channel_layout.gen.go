@@ -260,7 +260,7 @@ func (a AVAudioChannelLayout) InitWithCoder(coder foundation.INSCoder) AVAudioCh
 	return rv
 }
 func (a AVAudioChannelLayout) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates an audio channel layout object from an existing one.

@@ -187,7 +187,7 @@ func NewAVProVideoStorageChecked() (AVProVideoStorage, error) {
 // See: https://developer.apple.com/documentation/AVFoundation/AVProVideoStorage/replenishCapacity(completionHandler:)
 func (p AVProVideoStorage) ReplenishCapacityWithCompletionHandler(completionHandler IntErrorHandler) {
 	_block0, _ := NewIntErrorBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("replenishCapacityWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("replenishCapacityWithCompletionHandler:"), _block0)
 }
 
 // ReplenishCapacityWithCompletionHandlerChecked calls ReplenishCapacityWithCompletionHandler if the receiver responds to replenishCapacityWithCompletionHandler:.
@@ -210,7 +210,7 @@ func (p AVProVideoStorage) ReplenishCapacityWithCompletionHandlerChecked(complet
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVProVideoStorage/openSettings()
 func (p AVProVideoStorage) OpenSettings() {
-	objc.Send[objc.ID](p.ID, objc.Sel("openSettings"))
+	objc.Send[struct{}](p.ID, objc.Sel("openSettings"))
 }
 
 // OpenSettingsChecked calls OpenSettings if the receiver responds to openSettings.

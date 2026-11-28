@@ -140,17 +140,17 @@ func NewCaptureMTLTextureLayoutWithBaseObjectCaptureContext(object objectivec.IO
 }
 
 func (c CaptureMTLTextureLayout) FinalizeTextureMemory(memory unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("finalizeTextureMemory:"), memory)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("finalizeTextureMemory:"), memory)
 }
 func (c CaptureMTLTextureLayout) InitializeTextureMemory(memory unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("initializeTextureMemory:"), memory)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("initializeTextureMemory:"), memory)
 }
 func (c CaptureMTLTextureLayout) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLTextureLayout) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLTextureLayout) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLTextureLayout {
 	rv := objc.SendIfResponds[CaptureMTLTextureLayout](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

@@ -193,14 +193,14 @@ func (a AVAsynchronousVideoCompositionRequest) SourceTimedMetadataByTrackID(trac
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousVideoCompositionRequest/finish(with:)
 func (a AVAsynchronousVideoCompositionRequest) FinishWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](a.ID, objc.Sel("finishWithError:"), error_)
+	objc.Send[struct{}](a.ID, objc.Sel("finishWithError:"), error_)
 }
 
 // Cancels the request to compose a video frame.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousVideoCompositionRequest/finishCancelledRequest()
 func (a AVAsynchronousVideoCompositionRequest) FinishCancelledRequest() {
-	objc.Send[objc.ID](a.ID, objc.Sel("finishCancelledRequest"))
+	objc.Send[struct{}](a.ID, objc.Sel("finishCancelledRequest"))
 }
 
 // Associates the pixel buffer with the specified spatial configuration.
@@ -221,7 +221,7 @@ func (a AVAsynchronousVideoCompositionRequest) FinishCancelledRequest() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousVideoCompositionRequest/attachSpatialVideoConfiguration:toPixelBuffer:
 func (a AVAsynchronousVideoCompositionRequest) AttachSpatialVideoConfigurationToPixelBuffer(spatialVideoConfiguration IAVSpatialVideoConfiguration, pixelBuffer corevideo.CVImageBufferRef) {
-	objc.Send[objc.ID](a.ID, objc.Sel("attachSpatialVideoConfiguration:toPixelBuffer:"), spatialVideoConfiguration, pixelBuffer)
+	objc.Send[struct{}](a.ID, objc.Sel("attachSpatialVideoConfiguration:toPixelBuffer:"), spatialVideoConfiguration, pixelBuffer)
 }
 
 // The method that the custom compositor calls when composition succeeds.
@@ -237,7 +237,7 @@ func (a AVAsynchronousVideoCompositionRequest) AttachSpatialVideoConfigurationTo
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousVideoCompositionRequest/finishWithComposedTaggedBufferGroup:
 func (a AVAsynchronousVideoCompositionRequest) FinishWithComposedTaggedBufferGroup(taggedBufferGroup coremedia.CMTaggedBufferGroupRef) {
-	objc.Send[objc.ID](a.ID, objc.Sel("finishWithComposedTaggedBufferGroup:"), taggedBufferGroup)
+	objc.Send[struct{}](a.ID, objc.Sel("finishWithComposedTaggedBufferGroup:"), taggedBufferGroup)
 }
 
 // Returns the source CMTaggedBufferGroupRef for the given track ID.

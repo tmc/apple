@@ -108,7 +108,7 @@ func NewPPSSignpostController() PPSSignpostController {
 }
 
 func (p PPSSignpostController) _clearState() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_clearState"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_clearState"))
 }
 
 // ClearState is an exported wrapper for the private method _clearState.
@@ -203,10 +203,10 @@ func (_PPSSignpostControllerClass PPSSignpostControllerClass) CanWorkQueue() boo
 	return objc.RespondsToSelector(objc.ID(_PPSSignpostControllerClass.class), objc.Sel("_workQueue"))
 }
 func (_PPSSignpostControllerClass PPSSignpostControllerClass) RegisterDataCollectionActivity() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PPSSignpostControllerClass.class), objc.Sel("registerDataCollectionActivity"))
+	objc.SendIfResponds[struct{}](objc.ID(_PPSSignpostControllerClass.class), objc.Sel("registerDataCollectionActivity"))
 }
 func (_PPSSignpostControllerClass PPSSignpostControllerClass) UnregisterDataCollectionActivity() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PPSSignpostControllerClass.class), objc.Sel("unregisterDataCollectionActivity"))
+	objc.SendIfResponds[struct{}](objc.ID(_PPSSignpostControllerClass.class), objc.Sel("unregisterDataCollectionActivity"))
 }
 
 func (p PPSSignpostController) Connection() IPPSSignpostServiceConnection {

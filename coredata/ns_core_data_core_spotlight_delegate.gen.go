@@ -307,7 +307,7 @@ func (c NSCoreDataCoreSpotlightDelegate) AttributeSetForObject(object INSManaged
 // See: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/deleteSpotlightIndex(completionHandler:)
 func (c NSCoreDataCoreSpotlightDelegate) DeleteSpotlightIndexWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteSpotlightIndexWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteSpotlightIndexWithCompletionHandler:"), _block0)
 }
 
 // Starts the indexing of the store’s entities.
@@ -325,7 +325,7 @@ func (c NSCoreDataCoreSpotlightDelegate) DeleteSpotlightIndexWithCompletionHandl
 // [NSStoreUUIDKey]: https://developer.apple.com/documentation/CoreData/NSStoreUUIDKey
 // [indexDidUpdateNotification]: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/indexDidUpdateNotification
 func (c NSCoreDataCoreSpotlightDelegate) StartSpotlightIndexing() {
-	objc.Send[objc.ID](c.ID, objc.Sel("startSpotlightIndexing"))
+	objc.Send[struct{}](c.ID, objc.Sel("startSpotlightIndexing"))
 }
 
 // Stops the indexing of the store’s entities.
@@ -337,7 +337,7 @@ func (c NSCoreDataCoreSpotlightDelegate) StartSpotlightIndexing() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/stopSpotlightIndexing()
 func (c NSCoreDataCoreSpotlightDelegate) StopSpotlightIndexing() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopSpotlightIndexing"))
+	objc.Send[struct{}](c.ID, objc.Sel("stopSpotlightIndexing"))
 }
 
 // Reindexes all searchable items and clears any local state.
@@ -356,7 +356,7 @@ func (c NSCoreDataCoreSpotlightDelegate) StopSpotlightIndexing() {
 // [searchableIndex(_:reindexAllSearchableItemsWithAcknowledgementHandler:)]: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexAllSearchableItemsWithAcknowledgementHandler:)
 func (c NSCoreDataCoreSpotlightDelegate) SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(searchableIndex *corespotlight.CSSearchableIndex, acknowledgementHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(acknowledgementHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableIndex:reindexAllSearchableItemsWithAcknowledgementHandler:"), searchableIndex, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexAllSearchableItemsWithAcknowledgementHandler:"), searchableIndex, _block1)
 }
 
 // Reindexes the searchable items for the specified identifiers.
@@ -375,7 +375,7 @@ func (c NSCoreDataCoreSpotlightDelegate) SearchableIndexReindexAllSearchableItem
 // See: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/searchableIndex(_:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:)
 func (c NSCoreDataCoreSpotlightDelegate) SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(searchableIndex *corespotlight.CSSearchableIndex, identifiers []string, acknowledgementHandler VoidHandler) {
 	_block2, _ := NewVoidBlock(acknowledgementHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"), searchableIndex, identifiers, _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"), searchableIndex, identifiers, _block2)
 }
 
 // A Boolean value that indicates whether Core Data is currently updating the

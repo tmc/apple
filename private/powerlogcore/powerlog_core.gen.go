@@ -127,19 +127,19 @@ func NewPowerlogCore() PowerlogCore {
 }
 
 func (p PowerlogCore) DidRecieveMemoryPressureWarning() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didRecieveMemoryPressureWarning"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("didRecieveMemoryPressureWarning"))
 }
 func (p PowerlogCore) SetupForPreUnlockTelemetry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupForPreUnlockTelemetry"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupForPreUnlockTelemetry"))
 }
 func (p PowerlogCore) StartCore() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startCore"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startCore"))
 }
 func (p PowerlogCore) StartCoreForTest() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startCoreForTest"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startCoreForTest"))
 }
 func (p PowerlogCore) StopCore() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopCore"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopCore"))
 }
 
 func (_PowerlogCoreClass PowerlogCoreClass) AllowRun() bool {
@@ -147,14 +147,14 @@ func (_PowerlogCoreClass PowerlogCoreClass) AllowRun() bool {
 	return rv
 }
 func (_PowerlogCoreClass PowerlogCoreClass) DeprecateOldFullMode() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PowerlogCoreClass.class), objc.Sel("deprecateOldFullMode"))
+	objc.SendIfResponds[struct{}](objc.ID(_PowerlogCoreClass.class), objc.Sel("deprecateOldFullMode"))
 }
 func (_PowerlogCoreClass PowerlogCoreClass) IsDebugEnabled() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PowerlogCoreClass.class), objc.Sel("isDebugEnabled"))
 	return rv
 }
 func (_PowerlogCoreClass PowerlogCoreClass) SetupCore() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PowerlogCoreClass.class), objc.Sel("setupCore"))
+	objc.SendIfResponds[struct{}](objc.ID(_PowerlogCoreClass.class), objc.Sel("setupCore"))
 }
 func (_PowerlogCoreClass PowerlogCoreClass) SharedCore() PowerlogCore {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PowerlogCoreClass.class), objc.Sel("sharedCore"))

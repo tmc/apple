@@ -4,7 +4,6 @@ package avfaudio
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -54,7 +53,6 @@ func (ac AVVCRecordDeviceInfoClass) Alloc() AVVCRecordDeviceInfo {
 //   - [AVVCRecordDeviceInfo.RemoteDeviceUID]
 //   - [AVVCRecordDeviceInfo.RemoteDeviceUIDString]
 //   - [AVVCRecordDeviceInfo.RemoteProductIdentifier]
-//   - [AVVCRecordDeviceInfo.InitWithRecordingEngine]
 type AVVCRecordDeviceInfo struct {
 	objectivec.Object
 }
@@ -79,7 +77,6 @@ var _ IAVVCRecordDeviceInfo = AVVCRecordDeviceInfo{}
 //   - [IAVVCRecordDeviceInfo.RemoteDeviceUID]
 //   - [IAVVCRecordDeviceInfo.RemoteDeviceUIDString]
 //   - [IAVVCRecordDeviceInfo.RemoteProductIdentifier]
-//   - [IAVVCRecordDeviceInfo.InitWithRecordingEngine]
 type IAVVCRecordDeviceInfo interface {
 	objectivec.IObject
 
@@ -93,7 +90,6 @@ type IAVVCRecordDeviceInfo interface {
 	RemoteDeviceUID() foundation.NSUUID
 	RemoteDeviceUIDString() string
 	RemoteProductIdentifier() string
-	InitWithRecordingEngine(engine unsafe.Pointer) AVVCRecordDeviceInfo
 }
 
 // Init initializes the instance.
@@ -112,17 +108,6 @@ func (a AVVCRecordDeviceInfo) Autorelease() AVVCRecordDeviceInfo {
 func NewAVVCRecordDeviceInfo() AVVCRecordDeviceInfo {
 	class := getAVVCRecordDeviceInfoClass()
 	rv := objc.SendIfResponds[AVVCRecordDeviceInfo](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func NewAVVCRecordDeviceInfoWithRecordingEngine(engine unsafe.Pointer) AVVCRecordDeviceInfo {
-	instance := getAVVCRecordDeviceInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRecordingEngine:"), engine)
-	return AVVCRecordDeviceInfoFromID(rv)
-}
-
-func (a AVVCRecordDeviceInfo) InitWithRecordingEngine(engine unsafe.Pointer) AVVCRecordDeviceInfo {
-	rv := objc.SendIfResponds[AVVCRecordDeviceInfo](a.ID, objc.Sel("initWithRecordingEngine:"), engine)
 	return rv
 }
 

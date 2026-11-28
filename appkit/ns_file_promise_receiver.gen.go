@@ -174,7 +174,7 @@ func NewFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objecti
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseReceiver/receivePromisedFiles(atDestination:options:operationQueue:reader:)
 func (f NSFilePromiseReceiver) ReceivePromisedFilesAtDestinationOptionsOperationQueueReader(destinationDir foundation.NSURL, options foundation.INSDictionary, operationQueue foundation.NSOperationQueue, reader URLErrorHandler) {
 	_block3, _ := NewURLErrorBlock(reader)
-	objc.Send[objc.ID](f.ID, objc.Sel("receivePromisedFilesAtDestination:options:operationQueue:reader:"), destinationDir, options, operationQueue, _block3)
+	objc.Send[struct{}](f.ID, objc.Sel("receivePromisedFilesAtDestination:options:operationQueue:reader:"), destinationDir, options, operationQueue, _block3)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseReceiver/init(pasteboardPropertyList:ofType:)

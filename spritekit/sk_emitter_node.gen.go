@@ -714,7 +714,7 @@ func NewEmitterNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/advanceSimulationTime(_:)
 func (e SKEmitterNode) AdvanceSimulationTime(sec foundation.NSTimeInterval) {
-	objc.Send[objc.ID](e.ID, objc.Sel("advanceSimulationTime:"), sec)
+	objc.Send[struct{}](e.ID, objc.Sel("advanceSimulationTime:"), sec)
 }
 
 // Removes all existing particles and restarts the simulation.
@@ -725,7 +725,7 @@ func (e SKEmitterNode) AdvanceSimulationTime(sec foundation.NSTimeInterval) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/resetSimulation()
 func (e SKEmitterNode) ResetSimulation() {
-	objc.Send[objc.ID](e.ID, objc.Sel("resetSimulation"))
+	objc.Send[struct{}](e.ID, objc.Sel("resetSimulation"))
 }
 
 // Sets an attribute value for an attached shader.
@@ -737,7 +737,7 @@ func (e SKEmitterNode) ResetSimulation() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKEmitterNode/setValue(_:forAttribute:)
 func (e SKEmitterNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[objc.ID](e.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
+	objc.Send[struct{}](e.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
 }
 
 // Gets the value of a shader attribute.

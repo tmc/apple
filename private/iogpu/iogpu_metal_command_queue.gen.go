@@ -173,16 +173,16 @@ func (i IOGPUMetalCommandQueue) CanSetGPUPriorityBackgroundPriority() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_setGPUPriority:backgroundPriority:"))
 }
 func (i IOGPUMetalCommandQueue) _submitCommandBuffersCount(buffers []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_submitCommandBuffers:count:"), objc.CArray(buffers), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_submitCommandBuffers:count:"), objc.CArray(buffers), count)
 }
 func (i IOGPUMetalCommandQueue) AddInternalResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addInternalResidencySet:"), set)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addInternalResidencySet:"), set)
 }
 func (i IOGPUMetalCommandQueue) AddInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addInternalResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addInternalResidencySets:count:"), objc.CArray(sets), count)
 }
 func (i IOGPUMetalCommandQueue) DispatchAvailableCompletionNotifications() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("dispatchAvailableCompletionNotifications"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("dispatchAvailableCompletionNotifications"))
 }
 func (i IOGPUMetalCommandQueue) GetBackgroundGPUPriority() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("getBackgroundGPUPriority"))
@@ -193,10 +193,10 @@ func (i IOGPUMetalCommandQueue) GetGPUPriority() uint64 {
 	return rv
 }
 func (i IOGPUMetalCommandQueue) RemoveInternalResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeInternalResidencySet:"), set)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeInternalResidencySet:"), set)
 }
 func (i IOGPUMetalCommandQueue) RemoveInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeInternalResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeInternalResidencySets:count:"), objc.CArray(sets), count)
 }
 func (i IOGPUMetalCommandQueue) SetBackgroundGPUPriority(gPUPriority uint64) bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("setBackgroundGPUPriority:"), gPUPriority)
@@ -207,7 +207,7 @@ func (i IOGPUMetalCommandQueue) SetBackgroundGPUPriorityOffset(gPUPriority uint6
 	return rv
 }
 func (i IOGPUMetalCommandQueue) SetCompletionQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setCompletionQueue:"), queue)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setCompletionQueue:"), queue)
 }
 func (i IOGPUMetalCommandQueue) SetGPUPriority(gPUPriority uint64) bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("setGPUPriority:"), gPUPriority)
@@ -218,7 +218,7 @@ func (i IOGPUMetalCommandQueue) SetGPUPriorityOffset(gPUPriority uint64, offset 
 	return rv
 }
 func (i IOGPUMetalCommandQueue) SubmitCommandBuffersCount(buffers []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("submitCommandBuffers:count:"), objc.CArray(buffers), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("submitCommandBuffers:count:"), objc.CArray(buffers), count)
 }
 func (i IOGPUMetalCommandQueue) SupportsBackgroundAppRole() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("supportsBackgroundAppRole"))

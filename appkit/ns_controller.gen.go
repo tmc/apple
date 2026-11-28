@@ -157,7 +157,7 @@ func NewControllerWithCoder(coder foundation.INSCoder) NSController {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSController/objectDidBeginEditing(_:)
 func (c NSController) ObjectDidBeginEditing(editor NSEditor) {
-	objc.Send[objc.ID](c.ID, objc.Sel("objectDidBeginEditing:"), editor)
+	objc.Send[struct{}](c.ID, objc.Sel("objectDidBeginEditing:"), editor)
 }
 
 // Invoked to inform the receiver that `editor` has committed or discarded its
@@ -165,7 +165,7 @@ func (c NSController) ObjectDidBeginEditing(editor NSEditor) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSController/objectDidEndEditing(_:)
 func (c NSController) ObjectDidEndEditing(editor NSEditor) {
-	objc.Send[objc.ID](c.ID, objc.Sel("objectDidEndEditing:"), editor)
+	objc.Send[struct{}](c.ID, objc.Sel("objectDidEndEditing:"), editor)
 }
 
 // Attempts to commit any pending edits.
@@ -233,7 +233,7 @@ func (c NSController) CommitEditing() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSController/commitEditing(withDelegate:didCommit:contextInfo:)
 func (c NSController) CommitEditingWithDelegateDidCommitSelectorContextInfo(delegate objectivec.IObject, didCommitSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](c.ID, objc.Sel("commitEditingWithDelegate:didCommitSelector:contextInfo:"), delegate, didCommitSelector, contextInfo)
+	objc.Send[struct{}](c.ID, objc.Sel("commitEditingWithDelegate:didCommitSelector:contextInfo:"), delegate, didCommitSelector, contextInfo)
 }
 
 // Discards any pending changes by registered editors.
@@ -246,7 +246,7 @@ func (c NSController) CommitEditingWithDelegateDidCommitSelectorContextInfo(dele
 //
 // [discardEditing]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/discardEditing
 func (c NSController) DiscardEditing() {
-	objc.Send[objc.ID](c.ID, objc.Sel("discardEditing"))
+	objc.Send[struct{}](c.ID, objc.Sel("discardEditing"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSController/init(coder:)
@@ -270,7 +270,7 @@ func (c NSController) CommitEditingAndReturnError() (bool, error) {
 
 }
 func (c NSController) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value indicating if any editors are registered with the

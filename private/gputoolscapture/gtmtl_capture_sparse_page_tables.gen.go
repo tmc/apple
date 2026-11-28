@@ -118,7 +118,7 @@ func NewGTMTLCaptureSparsePageTablesWithDevice(device objectivec.IObject) GTMTLC
 }
 
 func (g GTMTLCaptureSparsePageTables) CopyTextureMappingsSourceDestinationOperationsCount(mappings objectivec.IObject, source uint64, destination uint64, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copyTextureMappings:source:destination:operations:count:"), mappings, source, destination, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("copyTextureMappings:source:destination:operations:count:"), mappings, source, destination, objc.CArray(operations), count)
 }
 func (g GTMTLCaptureSparsePageTables) DumpTextureMappingsWithCallbackTextureUserdata(callback VoidHandler, texture uint64, userdata unsafe.Pointer) bool {
 	_block0, _ := NewVoidBlock(callback)
@@ -130,16 +130,16 @@ func (g GTMTLCaptureSparsePageTables) Heaps() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLCaptureSparsePageTables) Purge() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("purge"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("purge"))
 }
 func (g GTMTLCaptureSparsePageTables) RegisterTextureDescriptor(texture uint64, descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerTexture:descriptor:"), texture, descriptor)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("registerTexture:descriptor:"), texture, descriptor)
 }
 func (g GTMTLCaptureSparsePageTables) UnregisterTexture(texture uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("unregisterTexture:"), texture)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("unregisterTexture:"), texture)
 }
 func (g GTMTLCaptureSparsePageTables) UpdateTextureMappingsTextureHeapOperationsCount(mappings objectivec.IObject, texture uint64, heap uint64, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateTextureMappings:texture:heap:operations:count:"), mappings, texture, heap, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateTextureMappings:texture:heap:operations:count:"), mappings, texture, heap, objc.CArray(operations), count)
 }
 func (g GTMTLCaptureSparsePageTables) InitWithDevice(device objectivec.IObject) GTMTLCaptureSparsePageTables {
 	rv := objc.SendIfResponds[GTMTLCaptureSparsePageTables](g.ID, objc.Sel("initWithDevice:"), device)

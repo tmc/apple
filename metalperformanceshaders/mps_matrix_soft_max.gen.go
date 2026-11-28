@@ -170,7 +170,7 @@ func NewMatrixSoftMaxWithDevice(device metal.MTLDevice) MPSMatrixSoftMax {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/encode(commandBuffer:inputMatrix:resultMatrix:)
 func (m MPSMatrixSoftMax) EncodeToCommandBufferInputMatrixResultMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, resultMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:resultMatrix:"), commandBuffer, inputMatrix, resultMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:resultMatrix:"), commandBuffer, inputMatrix, resultMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMax/sourceColumns

@@ -522,7 +522,7 @@ func (e CAEmitterCell) TimeOffset() corefoundation.CFTimeInterval {
 	return corefoundation.CFTimeInterval(rv)
 }
 func (e CAEmitterCell) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the default value of the property with the specified key.

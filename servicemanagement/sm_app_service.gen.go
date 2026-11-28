@@ -238,7 +238,7 @@ func (a SMAppService) UnregisterAndReturnError() (bool, error) {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a SMAppService) UnregisterWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](a.ID, objc.Sel("unregisterWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("unregisterWithCompletionHandler:"), _block0)
 }
 
 // Initializes an app service object with a launch agent with the property
@@ -301,7 +301,7 @@ func (_SMAppServiceClass SMAppServiceClass) LoginItemServiceWithIdentifier(ident
 //
 // See: https://developer.apple.com/documentation/ServiceManagement/SMAppService/openSystemSettingsLoginItems()
 func (_SMAppServiceClass SMAppServiceClass) OpenSystemSettingsLoginItems() {
-	objc.Send[objc.ID](objc.ID(_SMAppServiceClass.class), objc.Sel("openSystemSettingsLoginItems"))
+	objc.Send[struct{}](objc.ID(_SMAppServiceClass.class), objc.Sel("openSystemSettingsLoginItems"))
 }
 
 // Check the authorization status of an earlier OS version login item.

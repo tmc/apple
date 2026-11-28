@@ -206,7 +206,7 @@ func NewScannerDevice() ICScannerDevice {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerDevice/requestSelect(_:)
 func (s ICScannerDevice) RequestSelectFunctionalUnit(type_ ICScannerFunctionalUnitType) {
-	objc.Send[objc.ID](s.ID, objc.Sel("requestSelectFunctionalUnit:"), type_)
+	objc.Send[struct{}](s.ID, objc.Sel("requestSelectFunctionalUnit:"), type_)
 }
 
 // Opens a session on the protected device with the authorized username and
@@ -228,7 +228,7 @@ func (s ICScannerDevice) RequestSelectFunctionalUnit(type_ ICScannerFunctionalUn
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerDevice/requestOpenSession(withCredentials:password:)
 func (s ICScannerDevice) RequestOpenSessionWithCredentialsPassword(username string, password string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("requestOpenSessionWithCredentials:password:"), objc.String(username), objc.String(password))
+	objc.Send[struct{}](s.ID, objc.Sel("requestOpenSessionWithCredentials:password:"), objc.String(username), objc.String(password))
 }
 
 // Starts an overview scan on the selected functional unit.
@@ -240,7 +240,7 @@ func (s ICScannerDevice) RequestOpenSessionWithCredentialsPassword(username stri
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerDevice/requestOverviewScan()
 func (s ICScannerDevice) RequestOverviewScan() {
-	objc.Send[objc.ID](s.ID, objc.Sel("requestOverviewScan"))
+	objc.Send[struct{}](s.ID, objc.Sel("requestOverviewScan"))
 }
 
 // Starts a scan on the selected functional unit.
@@ -252,7 +252,7 @@ func (s ICScannerDevice) RequestOverviewScan() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerDevice/requestScan()
 func (s ICScannerDevice) RequestScan() {
-	objc.Send[objc.ID](s.ID, objc.Sel("requestScan"))
+	objc.Send[struct{}](s.ID, objc.Sel("requestScan"))
 }
 
 // Cancels the current scan.
@@ -264,7 +264,7 @@ func (s ICScannerDevice) RequestScan() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICScannerDevice/cancelScan()
 func (s ICScannerDevice) CancelScan() {
-	objc.Send[objc.ID](s.ID, objc.Sel("cancelScan"))
+	objc.Send[struct{}](s.ID, objc.Sel("cancelScan"))
 }
 
 // An array of functional unit types available on this scanner.

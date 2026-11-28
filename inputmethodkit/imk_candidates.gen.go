@@ -365,7 +365,7 @@ func (i IMKCandidates) InitWithServerPanelType(server IIMKServer, panelType IMKC
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/setSelectionKeys(_:)
 func (i IMKCandidates) SetSelectionKeys(keyCodes foundation.INSArray) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setSelectionKeys:"), keyCodes)
+	objc.Send[struct{}](i.ID, objc.Sel("setSelectionKeys:"), keyCodes)
 }
 
 // Returns an array of [NSNumber] objects where each [NSNumber] object
@@ -393,7 +393,7 @@ func (i IMKCandidates) SelectionKeys() foundation.INSArray {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/setSelectionKeysKeylayout(_:)
 func (i IMKCandidates) SetSelectionKeysKeylayout(layout uintptr) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setSelectionKeysKeylayout:"), layout)
+	objc.Send[struct{}](i.ID, objc.Sel("setSelectionKeysKeylayout:"), layout)
 }
 
 // Returns the key layout that maps virtual key codes to selection keys.
@@ -423,14 +423,14 @@ func (i IMKCandidates) SelectionKeysKeylayout() uintptr {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/show(_:)
 func (i IMKCandidates) Show(locationHint IMKCandidatesLocationHint) {
-	objc.Send[objc.ID](i.ID, objc.Sel("show:"), locationHint)
+	objc.Send[struct{}](i.ID, objc.Sel("show:"), locationHint)
 }
 
 // Hides a candidates window, if it is visible.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/hide()
 func (i IMKCandidates) Hide() {
-	objc.Send[objc.ID](i.ID, objc.Sel("hide"))
+	objc.Send[struct{}](i.ID, objc.Sel("hide"))
 }
 
 // Returns whether or not the candidates window is visible.
@@ -465,7 +465,7 @@ func (i IMKCandidates) IsVisible() bool {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/setDismissesAutomatically(_:)
 func (i IMKCandidates) SetDismissesAutomatically(flag bool) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setDismissesAutomatically:"), flag)
+	objc.Send[struct{}](i.ID, objc.Sel("setDismissesAutomatically:"), flag)
 }
 
 // Returns the state of the flag that determines whether the candidates window
@@ -493,7 +493,7 @@ func (i IMKCandidates) DismissesAutomatically() bool {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/update()
 func (i IMKCandidates) UpdateCandidates() {
-	objc.Send[objc.ID](i.ID, objc.Sel("updateCandidates"))
+	objc.Send[struct{}](i.ID, objc.Sel("updateCandidates"))
 }
 
 // Returns the style of the candidates window.
@@ -516,7 +516,7 @@ func (i IMKCandidates) PanelType() IMKCandidatePanelType {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/setPanelType(_:)
 func (i IMKCandidates) SetPanelType(panelType IMKCandidatePanelType) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setPanelType:"), panelType)
+	objc.Send[struct{}](i.ID, objc.Sel("setPanelType:"), panelType)
 }
 
 // Sets the style attributes for the candidates window.
@@ -528,7 +528,7 @@ func (i IMKCandidates) SetPanelType(panelType IMKCandidatePanelType) {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/setAttributes(_:)
 func (i IMKCandidates) SetAttributes(attributes foundation.INSDictionary) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setAttributes:"), attributes)
+	objc.Send[struct{}](i.ID, objc.Sel("setAttributes:"), attributes)
 }
 
 // Returns a dictionary of the style attributes used for the candidates
@@ -558,7 +558,7 @@ func (i IMKCandidates) Attributes() foundation.INSDictionary {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/showAnnotation(_:)
 func (i IMKCandidates) ShowAnnotation(annotationString foundation.NSAttributedString) {
-	objc.Send[objc.ID](i.ID, objc.Sel("showAnnotation:"), annotationString)
+	objc.Send[struct{}](i.ID, objc.Sel("showAnnotation:"), annotationString)
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/init(server:panelType:styleType:)
@@ -569,7 +569,7 @@ func (i IMKCandidates) InitWithServerPanelTypeStyleType(server IIMKServer, panel
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/attachChild(_:toCandidate:type:)
 func (i IMKCandidates) AttachChildToCandidateType(child IIMKCandidates, candidateIdentifier int, theType IMKStyleType) {
-	objc.Send[objc.ID](i.ID, objc.Sel("attachChild:toCandidate:type:"), child, candidateIdentifier, theType)
+	objc.Send[struct{}](i.ID, objc.Sel("attachChild:toCandidate:type:"), child, candidateIdentifier, theType)
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/candidateFrame()
@@ -592,17 +592,17 @@ func (i IMKCandidates) CandidateStringIdentifier(candidateString objectivec.IObj
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/clearSelection()
 func (i IMKCandidates) ClearSelection() {
-	objc.Send[objc.ID](i.ID, objc.Sel("clearSelection"))
+	objc.Send[struct{}](i.ID, objc.Sel("clearSelection"))
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/detachChild(_:)
 func (i IMKCandidates) DetachChild(candidateIdentifier int) {
-	objc.Send[objc.ID](i.ID, objc.Sel("detachChild:"), candidateIdentifier)
+	objc.Send[struct{}](i.ID, objc.Sel("detachChild:"), candidateIdentifier)
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/hideChild()
 func (i IMKCandidates) HideChild() {
-	objc.Send[objc.ID](i.ID, objc.Sel("hideChild"))
+	objc.Send[struct{}](i.ID, objc.Sel("hideChild"))
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/lineNumberForCandidate(withIdentifier:)
@@ -613,7 +613,7 @@ func (i IMKCandidates) LineNumberForCandidateWithIdentifier(candidateIdentifier 
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/selectCandidate(_:)
 func (i IMKCandidates) SelectCandidate(candidateIdentifier int) {
-	objc.Send[objc.ID](i.ID, objc.Sel("selectCandidate:"), candidateIdentifier)
+	objc.Send[struct{}](i.ID, objc.Sel("selectCandidate:"), candidateIdentifier)
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/selectCandidate(withIdentifier:)
@@ -636,25 +636,25 @@ func (i IMKCandidates) SelectedCandidateString() foundation.NSAttributedString {
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/setCandidateData(_:)
 func (i IMKCandidates) SetCandidateData(candidatesArray foundation.INSArray) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setCandidateData:"), candidatesArray)
+	objc.Send[struct{}](i.ID, objc.Sel("setCandidateData:"), candidatesArray)
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/setCandidateFrameTopLeft(_:)
 func (i IMKCandidates) SetCandidateFrameTopLeft(point corefoundation.CGPoint) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setCandidateFrameTopLeft:"), point)
+	objc.Send[struct{}](i.ID, objc.Sel("setCandidateFrameTopLeft:"), point)
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/show()
 func (i IMKCandidates) ShowCandidates() {
-	objc.Send[objc.ID](i.ID, objc.Sel("showCandidates"))
+	objc.Send[struct{}](i.ID, objc.Sel("showCandidates"))
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/showChild()
 func (i IMKCandidates) ShowChild() {
-	objc.Send[objc.ID](i.ID, objc.Sel("showChild"))
+	objc.Send[struct{}](i.ID, objc.Sel("showChild"))
 }
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKCandidates/showSublist(_:subListDelegate:)
 func (i IMKCandidates) ShowSublistSubListDelegate(candidates foundation.INSArray, delegate objectivec.IObject) {
-	objc.Send[objc.ID](i.ID, objc.Sel("showSublist:subListDelegate:"), candidates, delegate)
+	objc.Send[struct{}](i.ID, objc.Sel("showSublist:subListDelegate:"), candidates, delegate)
 }

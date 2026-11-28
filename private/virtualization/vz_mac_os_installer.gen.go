@@ -90,7 +90,7 @@ func NewVZMacOSInstaller() VZMacOSInstaller {
 }
 
 func (v VZMacOSInstaller) _disableMobileDeviceUpdate() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_disableMobileDeviceUpdate"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_disableMobileDeviceUpdate"))
 }
 
 // DisableMobileDeviceUpdate is an exported wrapper for the private method _disableMobileDeviceUpdate.

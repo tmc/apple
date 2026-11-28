@@ -156,7 +156,7 @@ func (f NEFilterPacketProvider) DelayCurrentPacket(context INEFilterPacketContex
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterPacketProvider/allow(_:)
 func (f NEFilterPacketProvider) AllowPacket(packet INEPacket) {
-	objc.Send[objc.ID](f.ID, objc.Sel("allowPacket:"), packet)
+	objc.Send[struct{}](f.ID, objc.Sel("allowPacket:"), packet)
 }
 
 // A Swift closure or an ObjectiveC block that handles each packet received by

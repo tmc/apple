@@ -200,7 +200,7 @@ func NewFilterProviderConfiguration() NEFilterProviderConfiguration {
 }
 
 func (f NEFilterProviderConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates that the system applies the filter to flows

@@ -153,7 +153,7 @@ func NewTTSAXResourceManager() TTSAXResourceManager {
 
 func (t TTSAXResourceManager) _performBlockOnObservers(observers VoidHandler) {
 	_block0, _ := NewVoidBlock(observers)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_performBlockOnObservers:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_performBlockOnObservers:"), _block0)
 }
 
 // PerformBlockOnObservers is an exported wrapper for the private method _performBlockOnObservers.
@@ -207,7 +207,7 @@ func (t TTSAXResourceManager) CanResourcesWithTypeSubTypeLanguageCode() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_resourcesWithType:subType:languageCode:"))
 }
 func (t TTSAXResourceManager) AddObserver(observer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("addObserver:"), observer)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("addObserver:"), observer)
 }
 func (t TTSAXResourceManager) AllLanguagesForVoices(voices bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("allLanguagesForVoices:"), voices)
@@ -218,20 +218,20 @@ func (t TTSAXResourceManager) AllVoices(voices bool) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (t TTSAXResourceManager) DeleteResourceWithVoiceId(id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("deleteResourceWithVoiceId:"), id)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("deleteResourceWithVoiceId:"), id)
 }
 func (t TTSAXResourceManager) DownloadResourceWithVoiceId(id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("downloadResourceWithVoiceId:"), id)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("downloadResourceWithVoiceId:"), id)
 }
 func (t TTSAXResourceManager) DownloadResourceWithVoiceIdUserInitiated(id objectivec.IObject, initiated bool) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("downloadResourceWithVoiceId:userInitiated:"), id, initiated)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("downloadResourceWithVoiceId:userInitiated:"), id, initiated)
 }
 func (t TTSAXResourceManager) LanguageCodeForResourceNameWithType(name objectivec.IObject, type_ uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("languageCodeForResourceName:withType:"), name, type_)
 	return objectivec.Object{ID: rv}
 }
 func (t TTSAXResourceManager) RemoveObserver(observer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("removeObserver:"), observer)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("removeObserver:"), observer)
 }
 func (t TTSAXResourceManager) ResourceWithVoiceId(id objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("resourceWithVoiceId:"), id)
@@ -250,7 +250,7 @@ func (t TTSAXResourceManager) SpeechVoiceWithVoiceId(id objectivec.IObject) obje
 	return objectivec.Object{ID: rv}
 }
 func (t TTSAXResourceManager) StopDownloadResourceWithVoiceId(id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stopDownloadResourceWithVoiceId:"), id)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stopDownloadResourceWithVoiceId:"), id)
 }
 func (t TTSAXResourceManager) SuperCompactVoiceIdForCompactVoiceId(id objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("superCompactVoiceIdForCompactVoiceId:"), id)

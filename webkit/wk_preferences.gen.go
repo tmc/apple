@@ -253,7 +253,7 @@ func (p WKPreferences) InitWithCoder(coder foundation.INSCoder) WKPreferences {
 	return rv
 }
 func (p WKPreferences) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The minimum font size, in points.

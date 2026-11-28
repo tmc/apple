@@ -131,7 +131,7 @@ func NewGTMioCounterDataPerDMWithContainerIndexDataMasterScopeScopeIndex(contain
 }
 
 func (g GTMioCounterDataPerDM) _cacheValues() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cacheValues"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cacheValues"))
 }
 
 // CacheValues is an exported wrapper for the private method _cacheValues.

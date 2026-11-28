@@ -350,7 +350,7 @@ func (r SKRegion) ContainsPoint(point corefoundation.CGPoint) bool {
 	return rv
 }
 func (r SKRegion) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a region that defines a region that includes all points.

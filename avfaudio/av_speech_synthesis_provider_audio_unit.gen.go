@@ -180,14 +180,14 @@ func NewSpeechSynthesisProviderAudioUnit() AVSpeechSynthesisProviderAudioUnit {
 // [AUInternalRenderBlock]: https://developer.apple.com/documentation/AudioToolbox/AUInternalRenderBlock
 // [offlineUnitRenderAction_Complete]: https://developer.apple.com/documentation/AudioToolbox/AudioUnitRenderActionFlags/offlineUnitRenderAction_Complete
 func (s AVSpeechSynthesisProviderAudioUnit) SynthesizeSpeechRequest(speechRequest IAVSpeechSynthesisProviderRequest) {
-	objc.Send[objc.ID](s.ID, objc.Sel("synthesizeSpeechRequest:"), speechRequest)
+	objc.Send[struct{}](s.ID, objc.Sel("synthesizeSpeechRequest:"), speechRequest)
 }
 
 // Informs the audio unit to discard the speech request.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisProviderAudioUnit/cancelSpeechRequest()
 func (s AVSpeechSynthesisProviderAudioUnit) CancelSpeechRequest() {
-	objc.Send[objc.ID](s.ID, objc.Sel("cancelSpeechRequest"))
+	objc.Send[struct{}](s.ID, objc.Sel("cancelSpeechRequest"))
 }
 
 // A block that subclasses use to send marker information to the host.

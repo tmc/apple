@@ -117,7 +117,7 @@ func NewFilterVerdict() NEFilterVerdict {
 }
 
 func (f NEFilterVerdict) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether to send a report to the control

@@ -385,7 +385,7 @@ func (p AVPlayerLooper) InitWithPlayerTemplateItemTimeRange(player IAVQueuePlaye
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLooper/disableLooping()
 func (p AVPlayerLooper) DisableLooping() {
-	objc.Send[objc.ID](p.ID, objc.Sel("disableLooping"))
+	objc.Send[struct{}](p.ID, objc.Sel("disableLooping"))
 }
 
 // Returns player looper that continuously plays the specified time range of a

@@ -135,7 +135,7 @@ func NewNWBrowseDescriptorWithEncodedData(data objectivec.IObject) NWBrowseDescr
 
 func (n NWBrowseDescriptor) BrowseWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("browseWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("browseWithCompletionHandler:"), _block0)
 }
 func (n NWBrowseDescriptor) CreateProtocolBufferObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("createProtocolBufferObject"))

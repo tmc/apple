@@ -205,39 +205,39 @@ func NewVMUMutableClassInfoWithSerializerClassMapVersionError(serializer objecti
 func (v VMUMutableClassInfo) AddComplexActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
 	_block0, _ := NewVoidBlock(action)
 	_block1, _ := NewVoidBlock(evaluator)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addComplexAction:withEvaluator:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addComplexAction:withEvaluator:"), _block0, _block1)
 }
 func (v VMUMutableClassInfo) AddFields(fields objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addFields:"), fields)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addFields:"), fields)
 }
 func (v VMUMutableClassInfo) AddVariantForFieldWithEvaluator(variant objectivec.IObject, field objectivec.IObject, evaluator VoidHandler) {
 	_block2, _ := NewVoidBlock(evaluator)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addVariant:forField:withEvaluator:"), variant, field, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addVariant:forField:withEvaluator:"), variant, field, _block2)
 }
 func (v VMUMutableClassInfo) AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively objectivec.IObject, field objectivec.IObject, offset uint32, evaluator VoidHandler) {
 	_block3, _ := NewVoidBlock(evaluator)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addVariantRecursively:forField:atOffset:withEvaluator:"), recursively, field, offset, _block3)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addVariantRecursively:forField:atOffset:withEvaluator:"), recursively, field, offset, _block3)
 }
 func (v VMUMutableClassInfo) MutateTypeFieldsRecursivelyWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:"), _block0)
 }
 func (v VMUMutableClassInfo) MutateTypeFieldsWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mutateTypeFieldsWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mutateTypeFieldsWithBlock:"), _block0)
 }
 func (v VMUMutableClassInfo) ReplaceFieldWithFields(field objectivec.IObject, fields objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("replaceField:withFields:"), field, fields)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("replaceField:withFields:"), field, fields)
 }
 func (v VMUMutableClassInfo) ReplaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("replaceFieldRecursively:atOffset:withField:"), recursively, offset, field)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("replaceFieldRecursively:atOffset:withField:"), recursively, offset, field)
 }
 func (v VMUMutableClassInfo) SetFields(fields objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setFields:"), fields)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFields:"), fields)
 }
 func (v VMUMutableClassInfo) SetVariantScanTypeWithEvaluator(type_ uint32, evaluator VoidHandler) {
 	_block1, _ := NewVoidBlock(evaluator)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVariantScanType:withEvaluator:"), type_, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setVariantScanType:withEvaluator:"), type_, _block1)
 }
 
 // SetBinaryPath sets the binaryPath property. The superclass provides its getter.

@@ -170,7 +170,7 @@ func NewMTL4RenderPipelineColorAttachmentDescriptor() MTL4RenderPipelineColorAtt
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4RenderPipelineColorAttachmentDescriptor/reset()
 func (m MTL4RenderPipelineColorAttachmentDescriptor) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // Configures the alpha blending operation.

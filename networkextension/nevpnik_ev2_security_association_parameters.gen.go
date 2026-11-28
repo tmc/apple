@@ -140,7 +140,7 @@ func NewVPNIKEv2SecurityAssociationParameters() NEVPNIKEv2SecurityAssociationPar
 }
 
 func (v NEVPNIKEv2SecurityAssociationParameters) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The algorithm used by the Security Association to encrypt and decrypt data.

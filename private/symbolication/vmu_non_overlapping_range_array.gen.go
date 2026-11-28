@@ -117,7 +117,7 @@ func NewVMUNonOverlappingRangeArrayWithRangesCount(ranges []VMURange, count uint
 }
 
 func (v VMUNonOverlappingRangeArray) _mergeAllBitsOfRangeExcludingRangesMergeRanges(range_ VMURange, ranges objectivec.IObject, ranges2 bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_mergeAllBitsOfRange:excludingRanges:mergeRanges:"), range_, ranges, ranges2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_mergeAllBitsOfRange:excludingRanges:mergeRanges:"), range_, ranges, ranges2)
 }
 
 // MergeAllBitsOfRangeExcludingRangesMergeRanges is an exported wrapper for the private method _mergeAllBitsOfRangeExcludingRangesMergeRanges.
@@ -135,22 +135,22 @@ func (v VMUNonOverlappingRangeArray) CanMergeAllBitsOfRangeExcludingRangesMergeR
 	return objc.RespondsToSelector(v.ID, objc.Sel("_mergeAllBitsOfRange:excludingRanges:mergeRanges:"))
 }
 func (v VMUNonOverlappingRangeArray) AddOrExtendRange(range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addOrExtendRange:"), range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addOrExtendRange:"), range_)
 }
 func (v VMUNonOverlappingRangeArray) MergeRange(range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mergeRange:"), range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mergeRange:"), range_)
 }
 func (v VMUNonOverlappingRangeArray) MergeRangeExcludingRanges(range_ VMURange, ranges objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mergeRange:excludingRanges:"), range_, ranges)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mergeRange:excludingRanges:"), range_, ranges)
 }
 func (v VMUNonOverlappingRangeArray) MergeRanges(ranges objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mergeRanges:"), ranges)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mergeRanges:"), ranges)
 }
 func (v VMUNonOverlappingRangeArray) MergeRangesExcludingRanges(ranges objectivec.IObject, ranges2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mergeRanges:excludingRanges:"), ranges, ranges2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mergeRanges:excludingRanges:"), ranges, ranges2)
 }
 func (v VMUNonOverlappingRangeArray) SortAndMergeRanges() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sortAndMergeRanges"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sortAndMergeRanges"))
 }
 func (v VMUNonOverlappingRangeArray) SubtractMergeRanges(subtract objectivec.IObject, ranges bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("subtract:mergeRanges:"), subtract, ranges)

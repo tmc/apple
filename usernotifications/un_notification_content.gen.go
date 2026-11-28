@@ -282,7 +282,7 @@ func (u UNNotificationContent) InitWithCoder(coder foundation.INSCoder) UNNotifi
 	return rv
 }
 func (u UNNotificationContent) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The localized text that provides the notification’s primary description.

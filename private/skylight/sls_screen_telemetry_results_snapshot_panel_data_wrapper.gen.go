@@ -50,7 +50,6 @@ func (sc SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass) Alloc() SLSScre
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgR]
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.RawData]
 //   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.TotalPixelCount]
-//   - [SLSScreenTelemetryResultsSnapshotPanelDataWrapper.InitWithObject]
 type SLSScreenTelemetryResultsSnapshotPanelDataWrapper struct {
 	objectivec.Object
 }
@@ -72,7 +71,6 @@ var _ ISLSScreenTelemetryResultsSnapshotPanelDataWrapper = SLSScreenTelemetryRes
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.AvgR]
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.RawData]
 //   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.TotalPixelCount]
-//   - [ISLSScreenTelemetryResultsSnapshotPanelDataWrapper.InitWithObject]
 type ISLSScreenTelemetryResultsSnapshotPanelDataWrapper interface {
 	objectivec.IObject
 
@@ -83,7 +81,6 @@ type ISLSScreenTelemetryResultsSnapshotPanelDataWrapper interface {
 	AvgR() float32
 	RawData() unsafe.Pointer
 	TotalPixelCount() float32
-	InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotPanelDataWrapper
 }
 
 // Init initializes the instance.
@@ -105,12 +102,6 @@ func NewSLSScreenTelemetryResultsSnapshotPanelDataWrapper() SLSScreenTelemetryRe
 	return rv
 }
 
-func NewSLSScreenTelemetryResultsSnapshotPanelDataWrapperWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotPanelDataWrapper {
-	instance := getSLSScreenTelemetryResultsSnapshotPanelDataWrapperClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
-	return SLSScreenTelemetryResultsSnapshotPanelDataWrapperFromID(rv)
-}
-
 func (s SLSScreenTelemetryResultsSnapshotPanelDataWrapper) AvgB() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("avgB"))
 	return rv
@@ -130,13 +121,4 @@ func (s SLSScreenTelemetryResultsSnapshotPanelDataWrapper) RawData() unsafe.Poin
 func (s SLSScreenTelemetryResultsSnapshotPanelDataWrapper) TotalPixelCount() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("totalPixelCount"))
 	return rv
-}
-func (s SLSScreenTelemetryResultsSnapshotPanelDataWrapper) InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotPanelDataWrapper {
-	rv := objc.SendIfResponds[SLSScreenTelemetryResultsSnapshotPanelDataWrapper](s.ID, objc.Sel("initWithObject:"), object)
-	return rv
-}
-
-func (_SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass) WrapperWithObject(object unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotPanelDataWrapperClass.class), objc.Sel("wrapperWithObject:"), object)
-	return objectivec.Object{ID: rv}
 }

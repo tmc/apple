@@ -121,19 +121,19 @@ func NewCaptureMPSExternalCNNConvolutionWithBaseObjectCaptureDevice(object objec
 }
 
 func (c CaptureMPSExternalCNNConvolution) ExportWeightsAndBiasesWithCommandBufferEncoderWeightsBiasesPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, weights objectivec.IObject, biases objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("exportWeightsAndBiasesWithCommandBuffer:encoder:weights:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, biases, buffer2, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("exportWeightsAndBiasesWithCommandBuffer:encoder:weights:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, biases, buffer2, offset)
 }
 func (c CaptureMPSExternalCNNConvolution) ExportWeightsAndBiasesWithCommandBufferEncoderWeightsWeightsDataTypeBiasesPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, weights objectivec.IObject, type_ uint32, biases objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("exportWeightsAndBiasesWithCommandBuffer:encoder:weights:weightsDataType:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, type_, biases, buffer2, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("exportWeightsAndBiasesWithCommandBuffer:encoder:weights:weightsDataType:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, type_, biases, buffer2, offset)
 }
 func (c CaptureMPSExternalCNNConvolution) ReloadWeightsAndBiases(biases *MPSPluginCNNConvolutionData) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiases:"), unsafe.Pointer(biases))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reloadWeightsAndBiases:"), unsafe.Pointer(biases))
 }
 func (c CaptureMPSExternalCNNConvolution) ReloadWeightsAndBiasesWithCommandBufferEncoderWeightsBiasesPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, weights objectivec.IObject, biases objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:encoder:weights:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, biases, buffer2, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:encoder:weights:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, biases, buffer2, offset)
 }
 func (c CaptureMPSExternalCNNConvolution) ReloadWeightsAndBiasesWithCommandBufferEncoderWeightsWeightsDataTypeBiasesPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, weights objectivec.IObject, type_ uint32, biases objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:encoder:weights:weightsDataType:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, type_, biases, buffer2, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:encoder:weights:weightsDataType:biases:predicationBuffer:predicationOffset:"), buffer, encoder, weights, type_, biases, buffer2, offset)
 }
 
 func (c CaptureMPSExternalCNNConvolution) OutputFeatureChannels() uint64 {

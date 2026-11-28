@@ -246,27 +246,27 @@ func (o MPSNNOptimizerRMSProp) InitWithDeviceLearningRate(device metal.MTLDevice
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/encode(commandBuffer:batchNormalizationGradientState:batchNormalizationSourceState:inputSumOfSquaresVectors:resultState:)
 func (o MPSNNOptimizerRMSProp) EncodeToCommandBufferBatchNormalizationGradientStateBatchNormalizationSourceStateInputSumOfSquaresVectorsResultState(commandBuffer metal.MTLCommandBuffer, batchNormalizationGradientState IMPSCNNBatchNormalizationState, batchNormalizationSourceState IMPSCNNBatchNormalizationState, inputSumOfSquaresVectors []MPSVector, resultState IMPSCNNNormalizationGammaAndBetaState) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationGradientState:batchNormalizationSourceState:inputSumOfSquaresVectors:resultState:"), commandBuffer, batchNormalizationGradientState, batchNormalizationSourceState, objectivec.IObjectSliceToNSArray(inputSumOfSquaresVectors), resultState)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationGradientState:batchNormalizationSourceState:inputSumOfSquaresVectors:resultState:"), commandBuffer, batchNormalizationGradientState, batchNormalizationSourceState, objectivec.IObjectSliceToNSArray(inputSumOfSquaresVectors), resultState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/encode(commandBuffer:batchNormalizationState:inputSumOfSquaresVectors:resultState:)
 func (o MPSNNOptimizerRMSProp) EncodeToCommandBufferBatchNormalizationStateInputSumOfSquaresVectorsResultState(commandBuffer metal.MTLCommandBuffer, batchNormalizationState IMPSCNNBatchNormalizationState, inputSumOfSquaresVectors []MPSVector, resultState IMPSCNNNormalizationGammaAndBetaState) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationState:inputSumOfSquaresVectors:resultState:"), commandBuffer, batchNormalizationState, objectivec.IObjectSliceToNSArray(inputSumOfSquaresVectors), resultState)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationState:inputSumOfSquaresVectors:resultState:"), commandBuffer, batchNormalizationState, objectivec.IObjectSliceToNSArray(inputSumOfSquaresVectors), resultState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/encode(commandBuffer:convolutionGradientState:convolutionSourceState:inputSumOfSquaresVectors:resultState:)
 func (o MPSNNOptimizerRMSProp) EncodeToCommandBufferConvolutionGradientStateConvolutionSourceStateInputSumOfSquaresVectorsResultState(commandBuffer metal.MTLCommandBuffer, convolutionGradientState IMPSCNNConvolutionGradientState, convolutionSourceState IMPSCNNConvolutionWeightsAndBiasesState, inputSumOfSquaresVectors []MPSVector, resultState IMPSCNNConvolutionWeightsAndBiasesState) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:convolutionGradientState:convolutionSourceState:inputSumOfSquaresVectors:resultState:"), commandBuffer, convolutionGradientState, convolutionSourceState, objectivec.IObjectSliceToNSArray(inputSumOfSquaresVectors), resultState)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:convolutionGradientState:convolutionSourceState:inputSumOfSquaresVectors:resultState:"), commandBuffer, convolutionGradientState, convolutionSourceState, objectivec.IObjectSliceToNSArray(inputSumOfSquaresVectors), resultState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/encode(commandBuffer:inputGradientMatrix:inputValuesMatrix:inputSumOfSquaresMatrix:resultValuesMatrix:)
 func (o MPSNNOptimizerRMSProp) EncodeToCommandBufferInputGradientMatrixInputValuesMatrixInputSumOfSquaresMatrixResultValuesMatrix(commandBuffer metal.MTLCommandBuffer, inputGradientMatrix IMPSMatrix, inputValuesMatrix IMPSMatrix, inputSumOfSquaresMatrix IMPSMatrix, resultValuesMatrix IMPSMatrix) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientMatrix:inputValuesMatrix:inputSumOfSquaresMatrix:resultValuesMatrix:"), commandBuffer, inputGradientMatrix, inputValuesMatrix, inputSumOfSquaresMatrix, resultValuesMatrix)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientMatrix:inputValuesMatrix:inputSumOfSquaresMatrix:resultValuesMatrix:"), commandBuffer, inputGradientMatrix, inputValuesMatrix, inputSumOfSquaresMatrix, resultValuesMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/encode(commandBuffer:inputGradientVector:inputValuesVector:inputSumOfSquaresVector:resultValuesVector:)
 func (o MPSNNOptimizerRMSProp) EncodeToCommandBufferInputGradientVectorInputValuesVectorInputSumOfSquaresVectorResultValuesVector(commandBuffer metal.MTLCommandBuffer, inputGradientVector IMPSVector, inputValuesVector IMPSVector, inputSumOfSquaresVector IMPSVector, resultValuesVector IMPSVector) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientVector:inputValuesVector:inputSumOfSquaresVector:resultValuesVector:"), commandBuffer, inputGradientVector, inputValuesVector, inputSumOfSquaresVector, resultValuesVector)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientVector:inputValuesVector:inputSumOfSquaresVector:resultValuesVector:"), commandBuffer, inputGradientVector, inputValuesVector, inputSumOfSquaresVector, resultValuesVector)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerRMSProp/decay

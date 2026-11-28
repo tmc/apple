@@ -189,7 +189,7 @@ func NewSLSEventAuthenticationMessageWithMessageInitData(data *MessageInitData) 
 }
 
 func (s SLSEventAuthenticationMessage) AddToSigningContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addToSigningContext:"), context)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addToSigningContext:"), context)
 }
 func (s SLSEventAuthenticationMessage) CopySignedByKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("copySignedByKey:"), key)
@@ -206,7 +206,7 @@ func (s SLSEventAuthenticationMessage) CopyWithZoneSignature(zone NSZoneRef, sig
 	return objectivec.Object{ID: rv}
 }
 func (s SLSEventAuthenticationMessage) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s SLSEventAuthenticationMessage) HasSuperclassEquivalentUnsignedData(data objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hasSuperclassEquivalentUnsignedData:"), data)
@@ -222,7 +222,7 @@ func (s SLSEventAuthenticationMessage) MatchesMessageData(data objectivec.IObjec
 }
 func (s SLSEventAuthenticationMessage) ValidateWithOptionsAndResultBlock(options objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("validateWithOptions:andResultBlock:"), options, _block1)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("validateWithOptions:andResultBlock:"), options, _block1)
 }
 func (s SLSEventAuthenticationMessage) InitWithBasisSignature(basis objectivec.IObject, signature objectivec.IObject) SLSEventAuthenticationMessage {
 	rv := objc.SendIfResponds[SLSEventAuthenticationMessage](s.ID, objc.Sel("initWithBasis:signature:"), basis, signature)

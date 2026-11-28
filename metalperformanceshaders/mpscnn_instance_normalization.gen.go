@@ -202,12 +202,12 @@ func (c MPSCNNInstanceNormalization) InitWithDeviceDataSource(device metal.MTLDe
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/reloadGammaAndBeta(with:gammaAndBetaState:)
 func (c MPSCNNInstanceNormalization) ReloadGammaAndBetaWithCommandBufferGammaAndBetaState(commandBuffer metal.MTLCommandBuffer, gammaAndBetaState IMPSCNNNormalizationGammaAndBetaState) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadGammaAndBetaWithCommandBuffer:gammaAndBetaState:"), commandBuffer, gammaAndBetaState)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadGammaAndBetaWithCommandBuffer:gammaAndBetaState:"), commandBuffer, gammaAndBetaState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/reloadGammaAndBetaFromDataSource()
 func (c MPSCNNInstanceNormalization) ReloadGammaAndBetaFromDataSource() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadGammaAndBetaFromDataSource"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadGammaAndBetaFromDataSource"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNInstanceNormalization/dataSource

@@ -131,7 +131,7 @@ type IVMUDominatorGraph interface {
 	CopyDict() objectivec.IObject
 	Dominator(dominator uint32) uint32
 	Dominators() unsafe.Pointer
-	SetDominators(value unsafe.Pointer)
+	SetDominators(value *uint32)
 	Dominators_data() foundation.NSData
 	SetDominators_data(value foundation.NSData)
 	EnumerateDirectDomineesForNodeNameWithBlock(name uint32, block VoidHandler)
@@ -140,14 +140,14 @@ type IVMUDominatorGraph interface {
 	Export(export objectivec.IObject) objectivec.IObject
 	FastDFSGraph(dfs VoidHandler, graph objectivec.IObject) objectivec.IObject
 	FirstDominates() unsafe.Pointer
-	SetFirstDominates(value unsafe.Pointer)
+	SetFirstDominates(value *uint32)
 	FirstDominates_data() foundation.NSData
 	SetFirstDominates_data(value foundation.NSData)
 	HasAnyDirectDomineesForNodeName(name uint32) bool
 	IterDirectDomineesForNodeName(name uint32) objectivec.IObject
 	IterDominatorRoots() objectivec.IObject
 	NextDominates() unsafe.Pointer
-	SetNextDominates(value unsafe.Pointer)
+	SetNextDominates(value *uint32)
 	NextDominates_data() foundation.NSData
 	SetNextDominates_data(value foundation.NSData)
 	NodeNamespaceSize() uint32
@@ -195,7 +195,7 @@ func NewVMUDominatorGraphWithGraphDebugTimer(graph objectivec.IObject, timer obj
 }
 
 func (v VMUDominatorGraph) _computeDominatorsRootsReversePostOrderDebugTimer(dominators objectivec.IObject, roots unsafe.Pointer, order *uint32, timer objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_computeDominators:roots:reversePostOrder:debugTimer:"), dominators, roots, order, timer)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_computeDominators:roots:reversePostOrder:debugTimer:"), dominators, roots, unsafe.Pointer(order), timer)
 	return objectivec.Object{ID: rv}
 }
 
@@ -213,7 +213,7 @@ func (v VMUDominatorGraph) CanComputeDominatorsRootsReversePostOrderDebugTimer()
 	return objc.RespondsToSelector(v.ID, objc.Sel("_computeDominators:roots:reversePostOrder:debugTimer:"))
 }
 func (v VMUDominatorGraph) _computeDominees(dominees objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_computeDominees:"), dominees)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_computeDominees:"), dominees)
 }
 
 // ComputeDominees is an exported wrapper for the private method _computeDominees.
@@ -240,15 +240,15 @@ func (v VMUDominatorGraph) Dominator(dominator uint32) uint32 {
 }
 func (v VMUDominatorGraph) EnumerateDirectDomineesForNodeNameWithBlock(name uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDirectDomineesForNodeName:withBlock:"), name, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDirectDomineesForNodeName:withBlock:"), name, _block1)
 }
 func (v VMUDominatorGraph) EnumerateDominatorRootsWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDominatorRootsWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDominatorRootsWithBlock:"), _block0)
 }
 func (v VMUDominatorGraph) EnumerateDomineesForNodeNameWithBlock(name uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDomineesForNodeName:withBlock:"), name, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDomineesForNodeName:withBlock:"), name, _block1)
 }
 func (v VMUDominatorGraph) Export(export objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("export:"), export)
@@ -301,7 +301,7 @@ func (v VMUDominatorGraph) Dominators() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("dominators"))
 	return rv
 }
-func (v VMUDominatorGraph) SetDominators(value unsafe.Pointer) {
+func (v VMUDominatorGraph) SetDominators(value *uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDominators:"), value)
 }
 func (v VMUDominatorGraph) Dominators_data() foundation.NSData {
@@ -315,7 +315,7 @@ func (v VMUDominatorGraph) FirstDominates() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("firstDominates"))
 	return rv
 }
-func (v VMUDominatorGraph) SetFirstDominates(value unsafe.Pointer) {
+func (v VMUDominatorGraph) SetFirstDominates(value *uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFirstDominates:"), value)
 }
 func (v VMUDominatorGraph) FirstDominates_data() foundation.NSData {
@@ -329,7 +329,7 @@ func (v VMUDominatorGraph) NextDominates() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("nextDominates"))
 	return rv
 }
-func (v VMUDominatorGraph) SetNextDominates(value unsafe.Pointer) {
+func (v VMUDominatorGraph) SetNextDominates(value *uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setNextDominates:"), value)
 }
 func (v VMUDominatorGraph) NextDominates_data() foundation.NSData {

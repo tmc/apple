@@ -378,7 +378,7 @@ func (t NSTableColumn) InitWithIdentifier(identifier NSUserInterfaceItemIdentifi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableColumn/sizeToFit()
 func (t NSTableColumn) SizeToFit() {
-	objc.Send[objc.ID](t.ID, objc.Sel("sizeToFit"))
+	objc.Send[struct{}](t.ID, objc.Sel("sizeToFit"))
 }
 
 // Returns the cell object used to display values in the specified row of the
@@ -421,7 +421,7 @@ func (t NSTableColumn) InitWithCoder(coder foundation.INSCoder) NSTableColumn {
 	return rv
 }
 func (t NSTableColumn) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The table view that contains the table column.

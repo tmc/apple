@@ -435,7 +435,7 @@ func (_NSLayoutConstraintClass NSLayoutConstraintClass) ConstraintsWithVisualFor
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/activate(_:)
 func (_NSLayoutConstraintClass NSLayoutConstraintClass) ActivateConstraints(constraints []NSLayoutConstraint) {
-	objc.Send[objc.ID](objc.ID(_NSLayoutConstraintClass.class), objc.Sel("activateConstraints:"), objectivec.IObjectSliceToNSArray(constraints))
+	objc.Send[struct{}](objc.ID(_NSLayoutConstraintClass.class), objc.Sel("activateConstraints:"), objectivec.IObjectSliceToNSArray(constraints))
 }
 
 // Deactivates each constraint in the specified array.
@@ -452,7 +452,7 @@ func (_NSLayoutConstraintClass NSLayoutConstraintClass) ActivateConstraints(cons
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/deactivate(_:)
 func (_NSLayoutConstraintClass NSLayoutConstraintClass) DeactivateConstraints(constraints []NSLayoutConstraint) {
-	objc.Send[objc.ID](objc.ID(_NSLayoutConstraintClass.class), objc.Sel("deactivateConstraints:"), objectivec.IObjectSliceToNSArray(constraints))
+	objc.Send[struct{}](objc.ID(_NSLayoutConstraintClass.class), objc.Sel("deactivateConstraints:"), objectivec.IObjectSliceToNSArray(constraints))
 }
 
 // Returns the default animation that should be performed for the specified

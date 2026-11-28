@@ -165,12 +165,12 @@ type INSWritingToolsCoordinatorContext interface {
 	// The portion of your view’s text to evaluate.
 	AttributedString() foundation.NSAttributedString
 	// The unique identifier of the context object.
-	Range() foundation.NSRange
+	Range() foundation.Range
 
 	// Topic: Getting the assessed text range
 
 	// The actual range of text that Writing Tools might change, which can be different than the range of text you supplied.
-	ResolvedRange() foundation.NSRange
+	ResolvedRange() foundation.Range
 
 	// Topic: Identifying the context object
 
@@ -307,9 +307,9 @@ func (w NSWritingToolsCoordinatorContext) AttributedString() foundation.NSAttrib
 // within your app.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Context/range
-func (w NSWritingToolsCoordinatorContext) Range() foundation.NSRange {
+func (w NSWritingToolsCoordinatorContext) Range() foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("range"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The actual range of text that Writing Tools might change, which can be
@@ -334,9 +334,9 @@ func (w NSWritingToolsCoordinatorContext) Range() foundation.NSRange {
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/Context/resolvedRange
 //
 // [NSNotFound]: https://developer.apple.com/documentation/Foundation/NSNotFound-4qp9h
-func (w NSWritingToolsCoordinatorContext) ResolvedRange() foundation.NSRange {
+func (w NSWritingToolsCoordinatorContext) ResolvedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](w.ID, objc.Sel("resolvedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The unique identifier of the context object.

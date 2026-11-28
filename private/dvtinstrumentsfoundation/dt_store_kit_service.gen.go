@@ -141,7 +141,7 @@ type IDTStoreKitService interface {
 	_handleUpdateTransactionMessageForBundleIDError(message objectivec.IObject, id objectivec.IObject) (bool, error)
 	_processMessageError(message objectivec.IObject) (bool, error)
 	_sendGenericSuccessResponseForMessage(message objectivec.IObject)
-	_synchronousRemoteObjectProxy(proxy []objectivec.IObject) objectivec.IObject
+	_synchronousRemoteObjectProxy(proxy *objc.ID) objectivec.IObject
 	MessageReceived(received objectivec.IObject)
 	ReceiveEventOfTypeEventDataIdentifier(type_ int64, data objectivec.IObject, identifier objectivec.IObject)
 	TransactionDeletedForBundleID(deleted uint64, id objectivec.IObject)
@@ -197,7 +197,7 @@ func (d DTStoreKitService) CanDescriptionForServiceCommand() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_descriptionForServiceCommand:"))
 }
 func (d DTStoreKitService) _disconnectServiceConnection() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_disconnectServiceConnection"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_disconnectServiceConnection"))
 }
 
 // DisconnectServiceConnection is an exported wrapper for the private method _disconnectServiceConnection.
@@ -593,7 +593,7 @@ func (d DTStoreKitService) CanProcessMessageError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_processMessage:error:"))
 }
 func (d DTStoreKitService) _sendGenericSuccessResponseForMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_sendGenericSuccessResponseForMessage:"), message)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_sendGenericSuccessResponseForMessage:"), message)
 }
 
 // SendGenericSuccessResponseForMessage is an exported wrapper for the private method _sendGenericSuccessResponseForMessage.
@@ -610,13 +610,13 @@ func (d DTStoreKitService) SendGenericSuccessResponseForMessage(message objectiv
 func (d DTStoreKitService) CanSendGenericSuccessResponseForMessage() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_sendGenericSuccessResponseForMessage:"))
 }
-func (d DTStoreKitService) _synchronousRemoteObjectProxy(proxy []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_synchronousRemoteObjectProxy:"), objectivec.IObjectSliceToNSArray(proxy))
+func (d DTStoreKitService) _synchronousRemoteObjectProxy(proxy *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_synchronousRemoteObjectProxy:"), unsafe.Pointer(proxy))
 	return objectivec.Object{ID: rv}
 }
 
 // SynchronousRemoteObjectProxy is an exported wrapper for the private method _synchronousRemoteObjectProxy.
-func (d DTStoreKitService) SynchronousRemoteObjectProxy(proxy []objectivec.IObject) (objectivec.IObject, error) {
+func (d DTStoreKitService) SynchronousRemoteObjectProxy(proxy *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_synchronousRemoteObjectProxy:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_synchronousRemoteObjectProxy:"}
 		return nil, err
@@ -629,16 +629,16 @@ func (d DTStoreKitService) CanSynchronousRemoteObjectProxy() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_synchronousRemoteObjectProxy:"))
 }
 func (d DTStoreKitService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTStoreKitService) ReceiveEventOfTypeEventDataIdentifier(type_ int64, data objectivec.IObject, identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("receiveEventOfType:eventData:identifier:"), type_, data, identifier)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("receiveEventOfType:eventData:identifier:"), type_, data, identifier)
 }
 func (d DTStoreKitService) TransactionDeletedForBundleID(deleted uint64, id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("transactionDeleted:forBundleID:"), deleted, id)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("transactionDeleted:forBundleID:"), deleted, id)
 }
 func (d DTStoreKitService) TransactionUpdatedForBundleID(updated objectivec.IObject, id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("transactionUpdated:forBundleID:"), updated, id)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("transactionUpdated:forBundleID:"), updated, id)
 }
 func (d DTStoreKitService) InitWithChannel(channel objectivec.IObject) DTStoreKitService {
 	rv := objc.SendIfResponds[DTStoreKitService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -683,7 +683,7 @@ func (_DTStoreKitServiceClass DTStoreKitServiceClass) CanDataUsingCompatibilityT
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) _sendMessageOnConnectionCompletion(message objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("_sendMessage:onConnection:completion:"), message, connection, _block2)
+	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("_sendMessage:onConnection:completion:"), message, connection, _block2)
 }
 
 // SendMessageOnConnectionCompletion is an exported wrapper for the private method _sendMessageOnConnectionCompletion.
@@ -701,19 +701,19 @@ func (_DTStoreKitServiceClass DTStoreKitServiceClass) CanSendMessageOnConnection
 	return objc.RespondsToSelector(objc.ID(_DTStoreKitServiceClass.class), objc.Sel("_sendMessage:onConnection:completion:"))
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) RemoveConfigurationDataForBundleIDConnectionCompletion(id objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("removeConfigurationDataForBundleID:connection:completion:"), id, connection, _block2)
+	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("removeConfigurationDataForBundleID:connection:completion:"), id, connection, _block2)
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) SyncConfigurationAssetDataFileNameForBundleIDConnectionCompletion(data objectivec.IObject, name objectivec.IObject, id objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
 	_block4, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("syncConfigurationAssetData:fileName:forBundleID:connection:completion:"), data, name, id, connection, _block4)
+	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("syncConfigurationAssetData:fileName:forBundleID:connection:completion:"), data, name, id, connection, _block4)
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) SyncConfigurationDataForBundleIDConnectionCompletion(data objectivec.IObject, id objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
 	_block3, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("syncConfigurationData:forBundleID:connection:completion:"), data, id, connection, _block3)
+	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("syncConfigurationData:forBundleID:connection:completion:"), data, id, connection, _block3)
 }
 
 func (d DTStoreKitService) DebugDescription() string {

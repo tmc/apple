@@ -145,5 +145,5 @@ func (c MTLComputePassSampleBufferAttachmentDescriptorArray) ObjectAtIndexedSubs
 //
 // See: https://developer.apple.com/documentation/Metal/MTLComputePassSampleBufferAttachmentDescriptorArray/setObject:atIndexedSubscript:
 func (c MTLComputePassSampleBufferAttachmentDescriptorArray) SetObjectAtIndexedSubscript(attachment IMTLComputePassSampleBufferAttachmentDescriptor, attachmentIndex uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
+	objc.Send[struct{}](c.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
 }

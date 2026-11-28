@@ -1497,7 +1497,7 @@ func (i NSImage) ImageWithSymbolConfiguration(configuration INSImageSymbolConfig
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/addRepresentation(_:)
 func (i NSImage) AddRepresentation(imageRep INSImageRep) {
-	objc.Send[objc.ID](i.ID, objc.Sel("addRepresentation:"), imageRep)
+	objc.Send[struct{}](i.ID, objc.Sel("addRepresentation:"), imageRep)
 }
 
 // Adds an array of image representation objects to the image.
@@ -1517,7 +1517,7 @@ func (i NSImage) AddRepresentation(imageRep INSImageRep) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/addRepresentations(_:)
 func (i NSImage) AddRepresentations(imageReps []NSImageRep) {
-	objc.Send[objc.ID](i.ID, objc.Sel("addRepresentations:"), objectivec.IObjectSliceToNSArray(imageReps))
+	objc.Send[struct{}](i.ID, objc.Sel("addRepresentations:"), objectivec.IObjectSliceToNSArray(imageReps))
 }
 
 // Removes and releases the specified image representation.
@@ -1526,7 +1526,7 @@ func (i NSImage) AddRepresentations(imageReps []NSImageRep) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/removeRepresentation(_:)
 func (i NSImage) RemoveRepresentation(imageRep INSImageRep) {
-	objc.Send[objc.ID](i.ID, objc.Sel("removeRepresentation:"), imageRep)
+	objc.Send[struct{}](i.ID, objc.Sel("removeRepresentation:"), imageRep)
 }
 
 // Returns the best representation of the image for the specified rectangle
@@ -1566,7 +1566,7 @@ func (i NSImage) BestRepresentationForRectContextHints(rect corefoundation.CGRec
 //
 // [NSCompositeSourceOver]: https://developer.apple.com/documentation/AppKit/NSCompositeSourceOver
 func (i NSImage) DrawInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](i.ID, objc.Sel("drawInRect:"), rect)
+	objc.Send[struct{}](i.ID, objc.Sel("drawInRect:"), rect)
 }
 
 // Draws all or part of the image at the specified point in the current
@@ -1604,7 +1604,7 @@ func (i NSImage) DrawInRect(rect corefoundation.CGRect) {
 // [compositeToPoint:fromRect:operation:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:
 // [compositeToPoint:fromRect:operation:fraction:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:fraction:
 func (i NSImage) DrawAtPointFromRectOperationFraction(point corefoundation.CGPoint, fromRect corefoundation.CGRect, op NSCompositingOperation, delta float64) {
-	objc.Send[objc.ID](i.ID, objc.Sel("drawAtPoint:fromRect:operation:fraction:"), point, fromRect, op, delta)
+	objc.Send[struct{}](i.ID, objc.Sel("drawAtPoint:fromRect:operation:fraction:"), point, fromRect, op, delta)
 }
 
 // Draws all or part of the image in the specified rectangle in the current
@@ -1643,7 +1643,7 @@ func (i NSImage) DrawAtPointFromRectOperationFraction(point corefoundation.CGPoi
 // [compositeToPoint:fromRect:operation:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:
 // [compositeToPoint:fromRect:operation:fraction:]: https://developer.apple.com/documentation/AppKit/NSImage/compositeToPoint:fromRect:operation:fraction:
 func (i NSImage) DrawInRectFromRectOperationFraction(rect corefoundation.CGRect, fromRect corefoundation.CGRect, op NSCompositingOperation, delta float64) {
-	objc.Send[objc.ID](i.ID, objc.Sel("drawInRect:fromRect:operation:fraction:"), rect, fromRect, op, delta)
+	objc.Send[struct{}](i.ID, objc.Sel("drawInRect:fromRect:operation:fraction:"), rect, fromRect, op, delta)
 }
 
 // Draws all or part of the image in the specified rectangle respecting the
@@ -1681,7 +1681,7 @@ func (i NSImage) DrawInRectFromRectOperationFraction(rect corefoundation.CGRect,
 //
 // [NSCompositingOperation]: https://developer.apple.com/documentation/AppKit/NSCompositingOperation
 func (i NSImage) DrawInRectFromRectOperationFractionRespectFlippedHints(dstSpacePortionRect corefoundation.CGRect, srcSpacePortionRect corefoundation.CGRect, op NSCompositingOperation, requestedAlpha float64, respectContextIsFlipped bool, hints foundation.INSDictionary) {
-	objc.Send[objc.ID](i.ID, objc.Sel("drawInRect:fromRect:operation:fraction:respectFlipped:hints:"), dstSpacePortionRect, srcSpacePortionRect, op, requestedAlpha, respectContextIsFlipped, hints)
+	objc.Send[struct{}](i.ID, objc.Sel("drawInRect:fromRect:operation:fraction:respectFlipped:hints:"), dstSpacePortionRect, srcSpacePortionRect, op, requestedAlpha, respectContextIsFlipped, hints)
 }
 
 // Draws the image using the specified image representation object.
@@ -1738,7 +1738,7 @@ func (i NSImage) DrawRepresentationInRect(imageRep INSImageRep, rect corefoundat
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImage/recache()
 func (i NSImage) Recache() {
-	objc.Send[objc.ID](i.ID, objc.Sel("recache"))
+	objc.Send[struct{}](i.ID, objc.Sel("recache"))
 }
 
 // Returns a data object that contains TIFF data with the specified
@@ -2030,7 +2030,7 @@ func (i NSImage) WritingOptionsForTypePasteboard(type_ NSPasteboardType, pastebo
 	return NSPasteboardWritingOptions(rv)
 }
 func (i NSImage) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns an image object whose contents are drawn using the

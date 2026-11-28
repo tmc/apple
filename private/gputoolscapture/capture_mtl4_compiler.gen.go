@@ -198,7 +198,7 @@ func NewCaptureMTL4CompilerWithBaseObjectCaptureDeviceDescriptor(object objectiv
 }
 
 func (c CaptureMTL4Compiler) Cancel() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("cancel"))
 }
 func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor objectivec.IObject, options objectivec.IObject, handler ErrorHandler) objectivec.IObject {
 	_block2, _ := NewErrorBlock(handler)
@@ -340,7 +340,7 @@ func (c CaptureMTL4Compiler) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4Compiler) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4Compiler) InitWithBaseObjectCaptureDeviceDescriptor(object objectivec.IObject, device objectivec.IObject, descriptor objectivec.IObject) CaptureMTL4Compiler {
 	rv := objc.SendIfResponds[CaptureMTL4Compiler](c.ID, objc.Sel("initWithBaseObject:captureDevice:descriptor:"), object, device, descriptor)

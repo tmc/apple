@@ -202,17 +202,17 @@ func NewDTActivityTraceTapLocalShuttle() DTActivityTraceTapLocalShuttle {
 }
 
 func (d DTActivityTraceTapLocalShuttle) AddPidToExecEntriesFromMapping(mapping objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addPidToExecEntriesFromMapping:"), mapping)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addPidToExecEntriesFromMapping:"), mapping)
 }
 func (d DTActivityTraceTapLocalShuttle) ExecuteStopOnItinerary(itinerary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("executeStopOnItinerary:"), itinerary)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("executeStopOnItinerary:"), itinerary)
 }
 
 var _dtactivitytracetaplocalshuttle_setprocessdetectioncallback_p0_key byte
 
 func (d DTActivityTraceTapLocalShuttle) SetProcessDetectionCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setProcessDetectionCallback:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProcessDetectionCallback:"), _block0)
 }
 
 func (d DTActivityTraceTapLocalShuttle) Configuration() IDTOSLogLoaderConfiguration {

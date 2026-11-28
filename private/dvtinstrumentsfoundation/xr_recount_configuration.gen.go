@@ -127,7 +127,7 @@ func NewXRRecountConfigurationWithCoder(coder objectivec.IObject) XRRecountConfi
 }
 
 func (x XRRecountConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (x XRRecountConfiguration) InitFromAttribute(attribute objectivec.IObject) XRRecountConfiguration {
 	rv := objc.SendIfResponds[XRRecountConfiguration](x.ID, objc.Sel("initFromAttribute:"), attribute)

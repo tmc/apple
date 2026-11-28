@@ -214,7 +214,7 @@ func NewUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 // See: https://developer.apple.com/documentation/Foundation/NSUserUnixTask/execute(withArguments:completionHandler:)
 func (u NSUserUnixTask) ExecuteWithArgumentsCompletionHandler(arguments []string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithArguments:completionHandler:"), arguments, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithArguments:completionHandler:"), arguments, _block1)
 }
 
 // The standard error stream.

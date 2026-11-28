@@ -205,5 +205,5 @@ func (m MPSMatrixSolveCholesky) InitWithDeviceUpperOrderNumberOfRightHandSides(d
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveCholesky/encode(commandBuffer:sourceMatrix:rightHandSideMatrix:solutionMatrix:)
 func (m MPSMatrixSolveCholesky) EncodeToCommandBufferSourceMatrixRightHandSideMatrixSolutionMatrix(commandBuffer metal.MTLCommandBuffer, sourceMatrix IMPSMatrix, rightHandSideMatrix IMPSMatrix, solutionMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:rightHandSideMatrix:solutionMatrix:"), commandBuffer, sourceMatrix, rightHandSideMatrix, solutionMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:rightHandSideMatrix:solutionMatrix:"), commandBuffer, sourceMatrix, rightHandSideMatrix, solutionMatrix)
 }

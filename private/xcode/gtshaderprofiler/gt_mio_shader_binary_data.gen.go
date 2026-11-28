@@ -313,11 +313,11 @@ func (g GTMioShaderBinaryData) CachedISAFileURL() foundation.NSURL {
 	return foundation.NSURLFromID(rv)
 }
 func (g GTMioShaderBinaryData) CostForBinaryRangeScopeScopeIdentifierCostNumInstructions(range_ uint32, scope uint16, identifier uint64, cost *GTMioCostInfo, instructions *uint32) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForBinaryRange:scope:scopeIdentifier:cost:numInstructions:"), range_, scope, identifier, unsafe.Pointer(cost), instructions)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForBinaryRange:scope:scopeIdentifier:cost:numInstructions:"), range_, scope, identifier, unsafe.Pointer(cost), unsafe.Pointer(instructions))
 	return rv
 }
 func (g GTMioShaderBinaryData) CostForLineFullPathIndexScopeScopeIdentifierCostNumInstructions(line uint32, index uint32, scope uint16, identifier uint64, cost *GTMioCostInfo, instructions *uint32) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForLine:fullPathIndex:scope:scopeIdentifier:cost:numInstructions:"), line, index, scope, identifier, unsafe.Pointer(cost), instructions)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForLine:fullPathIndex:scope:scopeIdentifier:cost:numInstructions:"), line, index, scope, identifier, unsafe.Pointer(cost), unsafe.Pointer(instructions))
 	return rv
 }
 func (g GTMioShaderBinaryData) CostForScopeScopeIdentifierCost(scope uint16, identifier uint64, cost *GTMioCostInfo) bool {
@@ -346,43 +346,43 @@ func (g GTMioShaderBinaryData) DebugStringForStringIndex(index uint32) objective
 }
 func (g GTMioShaderBinaryData) EnumerateBinaryRangesForFileLineEnumerator(file uint32, line uint32, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBinaryRangesForFile:line:enumerator:"), file, line, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForFile:line:enumerator:"), file, line, _block2)
 }
 func (g GTMioShaderBinaryData) EnumerateDrawsWithProgramTypeEnumerator(type_ uint16, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateDrawsWithProgramType:enumerator:"), type_, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsWithProgramType:enumerator:"), type_, _block1)
 }
 func (g GTMioShaderBinaryData) EnumerateEncoderCosts(costs VoidHandler) {
 	_block0, _ := NewVoidBlock(costs)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateEncoderCosts:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateEncoderCosts:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumerateEntryPoints(points VoidHandler) {
 	_block0, _ := NewVoidBlock(points)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateEntryPoints:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateEntryPoints:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumerateInstructionsForBinaryRangeEnumerator(range_ uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateInstructionsForBinaryRange:enumerator:"), range_, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForBinaryRange:enumerator:"), range_, _block1)
 }
 func (g GTMioShaderBinaryData) EnumerateLinesForFileEnumerator(file uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateLinesForFile:enumerator:"), file, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateLinesForFile:enumerator:"), file, _block1)
 }
 func (g GTMioShaderBinaryData) EnumeratePerDrawCosts(costs VoidHandler) {
 	_block0, _ := NewVoidBlock(costs)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumeratePerDrawCosts:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePerDrawCosts:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumeratePipelineStateCosts(costs VoidHandler) {
 	_block0, _ := NewVoidBlock(costs)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumeratePipelineStateCosts:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePipelineStateCosts:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumeratePipelineStatesWithProgramTypeEnumerator(type_ uint16, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumeratePipelineStatesWithProgramType:enumerator:"), type_, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePipelineStatesWithProgramType:enumerator:"), type_, _block1)
 }
 func (g GTMioShaderBinaryData) EnumerateTraces(traces VoidHandler) {
 	_block0, _ := NewVoidBlock(traces)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateTraces:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateTraces:"), _block0)
 }
 func (g GTMioShaderBinaryData) FullPathIndexForFilePath(path objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("fullPathIndexForFilePath:"), path)
@@ -433,7 +433,7 @@ func (g GTMioShaderBinaryData) TotalCostForScopeScopeIdentifierDataMaster(scope 
 	return rv
 }
 func (g GTMioShaderBinaryData) TracesForProgramTypeCount(type_ uint16, count *uint64) *GTMioBinaryTrace {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("tracesForProgramType:count:"), type_, count)
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("tracesForProgramType:count:"), type_, unsafe.Pointer(count))
 	return (*GTMioBinaryTrace)(rv)
 }
 func (g GTMioShaderBinaryData) UsedInDataMaster(master uint16) bool {

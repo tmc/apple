@@ -112,7 +112,7 @@ func NewGTBulkDataUploadDescriptorWithCoder(coder objectivec.IObject) GTBulkData
 }
 
 func (g GTBulkDataUploadDescriptor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTBulkDataUploadDescriptor) InitWithCoder(coder foundation.INSCoder) GTBulkDataUploadDescriptor {
 	rv := objc.SendIfResponds[GTBulkDataUploadDescriptor](g.ID, objc.Sel("initWithCoder:"), coder)

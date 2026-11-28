@@ -124,16 +124,16 @@ func NewSLScreenTelemetryConnection() SLScreenTelemetryConnection {
 }
 
 func (s SLScreenTelemetryConnection) Close() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("close"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("close"))
 }
 func (s SLScreenTelemetryConnection) ClosedWithError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("closedWithError:"), error_)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("closedWithError:"), error_)
 }
 func (s SLScreenTelemetryConnection) ConnectUsingXPCConnectionAndConfigMessage(xPCConnection objectivec.IObject, message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("connectUsingXPCConnection:andConfigMessage:"), xPCConnection, message)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("connectUsingXPCConnection:andConfigMessage:"), xPCConnection, message)
 }
 func (s SLScreenTelemetryConnection) HandleMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleMessage:"), message)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleMessage:"), message)
 }
 func (s SLScreenTelemetryConnection) InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock(width uint32, height uint32, rows uint32, columns uint32, interval float64, queue objectivec.IObject, block VoidHandler) SLScreenTelemetryConnection {
 	_block6, _ := NewVoidBlock(block)

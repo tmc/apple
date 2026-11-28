@@ -102,7 +102,7 @@ func NewVZUSBOpticalDriveDeviceConfigurationWithAttachment(attachment objectivec
 
 func (v VZUSBOpticalDriveDeviceConfiguration) _getStorageDeviceWithQueueSessionCompletionHandler(queue dispatch.Queue, session *DispatchGroupSession, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_getStorageDeviceWithQueue:session:completionHandler:"), uintptr(queue.Handle()), session, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_getStorageDeviceWithQueue:session:completionHandler:"), uintptr(queue.Handle()), session, _block2)
 }
 
 // GetStorageDeviceWithQueueSessionCompletionHandler is an exported wrapper for the private method _getStorageDeviceWithQueueSessionCompletionHandler.

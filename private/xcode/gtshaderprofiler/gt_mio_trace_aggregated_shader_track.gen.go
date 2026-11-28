@@ -105,10 +105,10 @@ func NewGTMioTraceAggregatedShaderTrackWithIdScopeScopeIdentifierLevelLevelIdent
 }
 
 func (g GTMioTraceAggregatedShaderTrack) PostProcess() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("postProcess"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("postProcess"))
 }
 func (g GTMioTraceAggregatedShaderTrack) Take(take *GTMioBinaryTrace) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("take:"), unsafe.Pointer(take))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("take:"), unsafe.Pointer(take))
 }
 
 func (g GTMioTraceAggregatedShaderTrack) TraceCount() uint64 {

@@ -4,6 +4,7 @@ package dvtinstrumentsfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -134,26 +135,26 @@ func (d DtGCDAsyncSocketPreBuffer) AvailableSpace() uint64 {
 	return rv
 }
 func (d DtGCDAsyncSocketPreBuffer) DidRead(read uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("didRead:"), read)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("didRead:"), read)
 }
 func (d DtGCDAsyncSocketPreBuffer) DidWrite(write uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("didWrite:"), write)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("didWrite:"), write)
 }
 func (d DtGCDAsyncSocketPreBuffer) EnsureCapacityForWrite(write uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ensureCapacityForWrite:"), write)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("ensureCapacityForWrite:"), write)
 }
 func (d DtGCDAsyncSocketPreBuffer) GetReadBufferAvailableBytes(buffer *int8, bytes *uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getReadBuffer:availableBytes:"), buffer, bytes)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("getReadBuffer:availableBytes:"), buffer, unsafe.Pointer(bytes))
 }
 func (d DtGCDAsyncSocketPreBuffer) GetWriteBufferAvailableSpace(buffer *int8, space *uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getWriteBuffer:availableSpace:"), buffer, space)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("getWriteBuffer:availableSpace:"), buffer, unsafe.Pointer(space))
 }
 func (d DtGCDAsyncSocketPreBuffer) ReadBuffer() string {
 	rv := objc.SendIfResponds[*byte](d.ID, objc.Sel("readBuffer"))
 	return objc.GoString(rv)
 }
 func (d DtGCDAsyncSocketPreBuffer) Reset() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("reset"))
 }
 func (d DtGCDAsyncSocketPreBuffer) WriteBuffer() string {
 	rv := objc.SendIfResponds[*byte](d.ID, objc.Sel("writeBuffer"))

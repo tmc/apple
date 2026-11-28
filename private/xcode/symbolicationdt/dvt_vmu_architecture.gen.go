@@ -144,7 +144,7 @@ func (d DvtVMUArchitecture) CpuType() int32 {
 	return rv
 }
 func (d DvtVMUArchitecture) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMUArchitecture) Is32Bit() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("is32Bit"))

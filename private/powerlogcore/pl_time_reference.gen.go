@@ -171,20 +171,20 @@ func (p PLTimeReference) GetHourBucketOffset() float64 {
 	return rv
 }
 func (p PLTimeReference) InitializeOffsetWithEntries(entries objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeOffsetWithEntries:"), entries)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initializeOffsetWithEntries:"), entries)
 }
 func (p PLTimeReference) RegisterForDayChangedNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForDayChangedNotification"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForDayChangedNotification"))
 }
 func (p PLTimeReference) RegisterForTimeZoneChangedNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeZoneChangedNotification"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForTimeZoneChangedNotification"))
 }
 func (p PLTimeReference) RemoveTimeOffsetFromReferenceTime(time objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeTimeOffsetFromReferenceTime:"), time)
 	return objectivec.Object{ID: rv}
 }
 func (p PLTimeReference) WriteOffsetToDefaults() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeOffsetToDefaults"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeOffsetToDefaults"))
 }
 func (p PLTimeReference) InitWithTimeManagerEntryDefinitionKeyTimeReferenceType(manager objectivec.IObject, key objectivec.IObject, type_ int64) PLTimeReference {
 	rv := objc.SendIfResponds[PLTimeReference](p.ID, objc.Sel("initWithTimeManager:entryDefinitionKey:timeReferenceType:"), manager, key, type_)

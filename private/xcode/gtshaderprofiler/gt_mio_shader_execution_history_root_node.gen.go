@@ -176,7 +176,7 @@ func NewGTMioShaderExecutionHistoryRootNodeWithTypeParent(type_ uint32, parent o
 }
 
 func (g GTMioShaderExecutionHistoryRootNode) _pushNewFunction(function objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_pushNewFunction:"), function)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_pushNewFunction:"), function)
 }
 
 // PushNewFunction is an exported wrapper for the private method _pushNewFunction.
@@ -202,21 +202,21 @@ func (g GTMioShaderExecutionHistoryRootNode) CacheObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioShaderExecutionHistoryRootNode) CliqueExecutionHistoryBeginUsc(begin *GTMioUSCCliqueMetadata, usc objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cliqueExecutionHistoryBegin:usc:"), unsafe.Pointer(begin), usc)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cliqueExecutionHistoryBegin:usc:"), unsafe.Pointer(begin), usc)
 }
 func (g GTMioShaderExecutionHistoryRootNode) CliqueExecutionHistoryEndUsc(end *GTMioUSCCliqueMetadata, usc objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cliqueExecutionHistoryEnd:usc:"), unsafe.Pointer(end), usc)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cliqueExecutionHistoryEnd:usc:"), unsafe.Pointer(end), usc)
 }
 func (g GTMioShaderExecutionHistoryRootNode) CliqueExecutionHistoryStyle() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("cliqueExecutionHistoryStyle"))
 	return rv
 }
 func (g GTMioShaderExecutionHistoryRootNode) DumpTree(tree objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dumpTree:"), tree)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dumpTree:"), tree)
 }
 func (g GTMioShaderExecutionHistoryRootNode) EnumerateFunctionCallSites(sites VoidHandler) {
 	_block0, _ := NewVoidBlock(sites)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateFunctionCallSites:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateFunctionCallSites:"), _block0)
 }
 func (g GTMioShaderExecutionHistoryRootNode) FunctionCallSitesForIdentifier(identifier uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionCallSitesForIdentifier:"), identifier)
@@ -227,35 +227,35 @@ func (g GTMioShaderExecutionHistoryRootNode) HandleCachedObject(object objective
 	return rv
 }
 func (g GTMioShaderExecutionHistoryRootNode) LoopBackInstructionEndLoopCountCurrentLoopCountBinary(back uint32, end uint32, count uint32, count2 uint32, binary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("loopBack:instructionEnd:loopCount:currentLoopCount:binary:"), back, end, count, count2, binary)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("loopBack:instructionEnd:loopCount:currentLoopCount:binary:"), back, end, count, count2, binary)
 }
 func (g GTMioShaderExecutionHistoryRootNode) NumHitsForInstructionBinaryIndex(instruction uint32, index uint32) uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("numHitsForInstruction:binaryIndex:"), instruction, index)
 	return rv
 }
 func (g GTMioShaderExecutionHistoryRootNode) PopFunctionBinaryRangeBinary(function *GTMioShaderBinaryDebugLocation, range_ *GTMioShaderBinaryDebugBinaryRange, binary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("popFunction:binaryRange:binary:"), unsafe.Pointer(function), unsafe.Pointer(range_), binary)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("popFunction:binaryRange:binary:"), unsafe.Pointer(function), unsafe.Pointer(range_), binary)
 }
 func (g GTMioShaderExecutionHistoryRootNode) PopLoopInstructionEndLoopCountBinary(loop uint32, end uint32, count uint32, binary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("popLoop:instructionEnd:loopCount:binary:"), loop, end, count, binary)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("popLoop:instructionEnd:loopCount:binary:"), loop, end, count, binary)
 }
 func (g GTMioShaderExecutionHistoryRootNode) PopStack() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("popStack"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("popStack"))
 }
 func (g GTMioShaderExecutionHistoryRootNode) ProcessInstructionBinaryRangeBinaryNumHits(instruction uint32, range_ *GTMioShaderBinaryDebugBinaryRange, binary objectivec.IObject, hits uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processInstruction:binaryRange:binary:numHits:"), instruction, unsafe.Pointer(range_), binary, hits)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processInstruction:binaryRange:binary:numHits:"), instruction, unsafe.Pointer(range_), binary, hits)
 }
 func (g GTMioShaderExecutionHistoryRootNode) PushFunctionBinaryRangeIndexInlinedBinaryCallerLocationCallerBinaryRangeIndexCallerBinary(function *GTMioShaderBinaryDebugLocation, index uint32, inlined bool, binary objectivec.IObject, location *GTMioShaderBinaryDebugLocation, index2 uint32, binary2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pushFunction:binaryRangeIndex:inlined:binary:callerLocation:callerBinaryRangeIndex:callerBinary:"), unsafe.Pointer(function), index, inlined, binary, unsafe.Pointer(location), index2, binary2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("pushFunction:binaryRangeIndex:inlined:binary:callerLocation:callerBinaryRangeIndex:callerBinary:"), unsafe.Pointer(function), index, inlined, binary, unsafe.Pointer(location), index2, binary2)
 }
 func (g GTMioShaderExecutionHistoryRootNode) PushLoopInstructionEndLoopCountBinary(loop uint32, end uint32, count uint32, binary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pushLoop:instructionEnd:loopCount:binary:"), loop, end, count, binary)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("pushLoop:instructionEnd:loopCount:binary:"), loop, end, count, binary)
 }
 func (g GTMioShaderExecutionHistoryRootNode) PushStack(stack objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pushStack:"), stack)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("pushStack:"), stack)
 }
 func (g GTMioShaderExecutionHistoryRootNode) TimestampNextInstructionCount(timestamp uint64, next uint64, count uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timestamp:next:instructionCount:"), timestamp, next, count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("timestamp:next:instructionCount:"), timestamp, next, count)
 }
 func (g GTMioShaderExecutionHistoryRootNode) InitWithStyleOptionsDelegate(style uint32, options uint32, delegate objectivec.IObject) GTMioShaderExecutionHistoryRootNode {
 	rv := objc.SendIfResponds[GTMioShaderExecutionHistoryRootNode](g.ID, objc.Sel("initWithStyle:options:delegate:"), style, options, delegate)

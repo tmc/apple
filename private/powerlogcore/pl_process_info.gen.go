@@ -153,7 +153,7 @@ func (p PLProcessInfo) IsEqualToProcessInfo(info objectivec.IObject) bool {
 	return rv
 }
 func (p PLProcessInfo) PopulateCPUTime() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("populateCPUTime"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("populateCPUTime"))
 }
 func (p PLProcessInfo) InitWithNameAndID(name objectivec.IObject, id int32) PLProcessInfo {
 	rv := objc.SendIfResponds[PLProcessInfo](p.ID, objc.Sel("initWithName:andID:"), name, id)

@@ -317,7 +317,7 @@ func (u NSUserInterfaceCompressionOptions) OptionsByRemovingOptions(options INSU
 	return NSUserInterfaceCompressionOptionsFromID(rv)
 }
 func (u NSUserInterfaceCompressionOptions) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that denotes whether the option is empty.

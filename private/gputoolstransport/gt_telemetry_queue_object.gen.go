@@ -118,7 +118,7 @@ func NewGTTelemetryQueueObjectWithCoder(coder objectivec.IObject) GTTelemetryQue
 }
 
 func (g GTTelemetryQueueObject) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTTelemetryQueueObject) InitWithCoder(coder foundation.INSCoder) GTTelemetryQueueObject {
 	rv := objc.SendIfResponds[GTTelemetryQueueObject](g.ID, objc.Sel("initWithCoder:"), coder)

@@ -233,7 +233,7 @@ func (i NSIncrementalStoreNode) InitWithObjectIDWithValuesVersion(objectID INSMa
 //
 // See: https://developer.apple.com/documentation/CoreData/NSIncrementalStoreNode/update(withValues:version:)
 func (i NSIncrementalStoreNode) UpdateWithValuesVersion(values foundation.INSDictionary, version uint64) {
-	objc.Send[objc.ID](i.ID, objc.Sel("updateWithValues:version:"), values, version)
+	objc.Send[struct{}](i.ID, objc.Sel("updateWithValues:version:"), values, version)
 }
 
 // Returns the value for the given property.

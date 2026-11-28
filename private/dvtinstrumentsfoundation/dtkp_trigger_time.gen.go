@@ -4,6 +4,7 @@ package dvtinstrumentsfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -138,7 +139,7 @@ func (d DTKPTriggerTime) CanConfigureTimerActionIDPeriodUserData() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_configureTimer:actionID:period:userData:"))
 }
 func (d DTKPTriggerTime) _recordConfigWordsIntoBuffer(buffer *uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("_recordConfigWordsIntoBuffer:"), buffer)
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("_recordConfigWordsIntoBuffer:"), unsafe.Pointer(buffer))
 	return rv
 }
 
@@ -174,7 +175,7 @@ func (d DTKPTriggerTime) CanTimerIDAlloc() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_timerIDAlloc"))
 }
 func (d DTKPTriggerTime) _timerIDDdealloc(iDDdealloc uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_timerIDDdealloc:"), iDDdealloc)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_timerIDDdealloc:"), iDDdealloc)
 }
 
 // TimerIDDdealloc is an exported wrapper for the private method _timerIDDdealloc.

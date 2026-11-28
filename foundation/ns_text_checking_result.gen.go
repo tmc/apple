@@ -361,7 +361,7 @@ func (t NSTextCheckingResult) RangeWithName(name string) NSRange {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (t NSTextCheckingResult) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/init(coder:)

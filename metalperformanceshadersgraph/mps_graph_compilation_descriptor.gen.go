@@ -167,7 +167,7 @@ func NewGraphCompilationDescriptor() MPSGraphCompilationDescriptor {
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphCompilationDescriptor/disableTypeInference()
 func (g MPSGraphCompilationDescriptor) DisableTypeInference() {
-	objc.Send[objc.ID](g.ID, objc.Sel("disableTypeInference"))
+	objc.Send[struct{}](g.ID, objc.Sel("disableTypeInference"))
 }
 
 // The dictionary used during runtime to lookup the [MPSGraphExecutable] which

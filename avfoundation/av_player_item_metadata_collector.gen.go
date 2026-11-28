@@ -257,7 +257,7 @@ func (p AVPlayerItemMetadataCollector) InitWithIdentifiersClassifyingLabels(iden
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemMetadataCollector/setDelegate(_:queue:)
 func (p AVPlayerItemMetadataCollector) SetDelegateQueue(delegate AVPlayerItemMetadataCollectorPushDelegate, delegateQueue dispatch.Queue) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
+	objc.Send[struct{}](p.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
 }
 
 // Accesses the metadata collector’s delegate object.

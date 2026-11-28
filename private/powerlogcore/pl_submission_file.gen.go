@@ -163,7 +163,7 @@ func NewPLSubmissionFileWithConfig(config objectivec.IObject) PLSubmissionFile {
 }
 
 func (p PLSubmissionFile) CleanupTmpDirectory() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanupTmpDirectory"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cleanupTmpDirectory"))
 }
 func (p PLSubmissionFile) CreateTagFileWithPath(path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("createTagFileWithPath:"), path)
@@ -174,10 +174,10 @@ func (p PLSubmissionFile) CreateTagFileWithPathWithInfo(path objectivec.IObject,
 	return rv
 }
 func (p PLSubmissionFile) DecorateFile() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("decorateFile"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("decorateFile"))
 }
 func (p PLSubmissionFile) DecorateFileAtPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("decorateFileAtPath:"), path)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("decorateFileAtPath:"), path)
 }
 func (p PLSubmissionFile) FileExtension() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fileExtension"))
@@ -192,23 +192,23 @@ func (p PLSubmissionFile) FileType() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionFile) LogSubmissionResultToCAWithErrorTypeWithFileTypeWithOverrideKeys(type_ int32, type_2 objectivec.IObject, keys objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logSubmissionResultToCAWithErrorType:withFileType:withOverrideKeys:"), type_, type_2, keys)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logSubmissionResultToCAWithErrorType:withFileType:withOverrideKeys:"), type_, type_2, keys)
 }
 func (p PLSubmissionFile) SetFileNameWithSubmissionTypeWithID(type_ objectivec.IObject, id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setFileNameWithSubmissionType:withID:"), type_, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFileNameWithSubmissionType:withID:"), type_, id)
 }
 func (p PLSubmissionFile) Submit() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submit"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("submit"))
 }
 func (p PLSubmissionFile) SubmitLogToDAWithBugType(type_ objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("submitLogToDAWithBugType:"), type_)
 	return rv
 }
 func (p PLSubmissionFile) SubmitLogToiCloudWithWithCompress(cloud objectivec.IObject, compress bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitLogToiCloud:WithCompress:"), cloud, compress)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("submitLogToiCloud:WithCompress:"), cloud, compress)
 }
 func (p PLSubmissionFile) SubmitLogToiCloudWithCompressWithCompress(compress bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitLogToiCloudWithCompress:"), compress)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("submitLogToiCloudWithCompress:"), compress)
 }
 func (p PLSubmissionFile) InitWithConfig(config objectivec.IObject) PLSubmissionFile {
 	rv := objc.SendIfResponds[PLSubmissionFile](p.ID, objc.Sel("initWithConfig:"), config)

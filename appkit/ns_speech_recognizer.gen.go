@@ -204,14 +204,14 @@ func NewSpeechRecognizer() NSSpeechRecognizer {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpeechRecognizer/startListening()
 func (s NSSpeechRecognizer) StartListening() {
-	objc.Send[objc.ID](s.ID, objc.Sel("startListening"))
+	objc.Send[struct{}](s.ID, objc.Sel("startListening"))
 }
 
 // Tells the speech recognition engine to suspend listening for commands.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpeechRecognizer/stopListening()
 func (s NSSpeechRecognizer) StopListening() {
-	objc.Send[objc.ID](s.ID, objc.Sel("stopListening"))
+	objc.Send[struct{}](s.ID, objc.Sel("stopListening"))
 }
 
 // The delegate for the speech recognizer object.

@@ -89,17 +89,17 @@ func (c C6C2F55459FAFDAA8325GanacheTableHeaderElement) Autorelease() C6C2F55459F
 }
 
 func (c C6C2F55459FAFDAA8325GanacheTableHeaderElement) HandleColumnFilterWithNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("handleColumnFilterWithNotification:"), notification)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("handleColumnFilterWithNotification:"), notification)
 }
 func (c C6C2F55459FAFDAA8325GanacheTableHeaderElement) HandleColumnHideOthersWithMenuItem(item objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("handleColumnHideOthersWithMenuItem:"), item)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("handleColumnHideOthersWithMenuItem:"), item)
 }
 func (c C6C2F55459FAFDAA8325GanacheTableHeaderElement) HandleColumnPinnedWithMenuItem(item objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("handleColumnPinnedWithMenuItem:"), item)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("handleColumnPinnedWithMenuItem:"), item)
 }
 func (c C6C2F55459FAFDAA8325GanacheTableHeaderElement) HandleColumnResetWithMenuItem(item objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("handleColumnResetWithMenuItem:"), item)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("handleColumnResetWithMenuItem:"), item)
 }
 func (c C6C2F55459FAFDAA8325GanacheTableHeaderElement) HandleColumnVisibleWithMenuItem(item objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("handleColumnVisibleWithMenuItem:"), item)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("handleColumnVisibleWithMenuItem:"), item)
 }

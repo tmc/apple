@@ -179,70 +179,70 @@ func NewMTLDeserializerComputeDecoderWithDeserializerCommandBuffer(deserializer 
 }
 
 func (m MTLDeserializerComputeDecoder) DecodeBarrierResourcesWithIterator(resources unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeBarrierResources:withIterator:"), resources, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeBarrierResources:withIterator:"), resources, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeBarrierScopeWithIterator(scope unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeBarrierScope:withIterator:"), scope, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeBarrierScope:withIterator:"), scope, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeDispatchThreadgroupsWithIterator(threadgroups unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeDispatchThreadgroups:withIterator:"), threadgroups, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeDispatchThreadgroups:withIterator:"), threadgroups, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeDispatchThreadgroupsIndirectWithIterator(indirect unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeDispatchThreadgroupsIndirect:withIterator:"), indirect, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeDispatchThreadgroupsIndirect:withIterator:"), indirect, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeDispatchThreadsWithIterator(threads unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeDispatchThreads:withIterator:"), threads, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeDispatchThreads:withIterator:"), threads, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetBufferOffsetWithIterator(offset unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetBufferOffset:withIterator:"), offset, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetBufferOffset:withIterator:"), offset, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetBuffersWithIterator(buffers unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetBuffers:withIterator:"), buffers, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetBuffers:withIterator:"), buffers, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetPipelineStateWithIterator(state unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetPipelineState:withIterator:"), state, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetPipelineState:withIterator:"), state, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetSamplersWithIterator(samplers unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetSamplers:withIterator:"), samplers, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetSamplers:withIterator:"), samplers, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetSamplersLODClampWithIterator(lODClamp unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetSamplersLODClamp:withIterator:"), lODClamp, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetSamplersLODClamp:withIterator:"), lODClamp, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetStageInRegionWithIterator(region unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetStageInRegion:withIterator:"), region, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetStageInRegion:withIterator:"), region, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetStageInRegionIndirectWithIterator(indirect unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetStageInRegionIndirect:withIterator:"), indirect, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetStageInRegionIndirect:withIterator:"), indirect, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetTexturesWithIterator(textures unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetTextures:withIterator:"), textures, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetTextures:withIterator:"), textures, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeSetThreadgroupMemoryLengthWithIterator(length unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSetThreadgroupMemoryLength:withIterator:"), length, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSetThreadgroupMemoryLength:withIterator:"), length, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeUpdateFenceWithIterator(fence unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeUpdateFence:withIterator:"), fence, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeUpdateFence:withIterator:"), fence, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeUseHeapsWithIterator(heaps unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeUseHeaps:withIterator:"), heaps, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeUseHeaps:withIterator:"), heaps, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeUseResourcesWithIterator(resources unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeUseResources:withIterator:"), resources, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeUseResources:withIterator:"), resources, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeWaitForFenceWithIterator(fence unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWaitForFence:withIterator:"), fence, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeWaitForFence:withIterator:"), fence, iterator)
 }
 func (m MTLDeserializerComputeDecoder) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
 }
 func (m MTLDeserializerComputeDecoder) Fault() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fault"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fault"))
 }
 func (m MTLDeserializerComputeDecoder) ReadCommandWithIteratorExpectedSizeInto(command unsafe.Pointer, iterator objectivec.IObject, size uint64, into unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readCommand:withIterator:expectedSize:into:"), command, iterator, size, into)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("readCommand:withIterator:expectedSize:into:"), command, iterator, size, into)
 }
 func (m MTLDeserializerComputeDecoder) ReadVariableCommandWithIteratorMaxExpectedSizeInto(command unsafe.Pointer, iterator objectivec.IObject, size uint64, into unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readVariableCommand:withIterator:maxExpectedSize:into:"), command, iterator, size, into)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("readVariableCommand:withIterator:maxExpectedSize:into:"), command, iterator, size, into)
 }
 func (m MTLDeserializerComputeDecoder) InitWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerComputeDecoder {
 	rv := objc.SendIfResponds[MTLDeserializerComputeDecoder](m.ID, objc.Sel("initWithDeserializer:commandBuffer:"), deserializer, buffer)

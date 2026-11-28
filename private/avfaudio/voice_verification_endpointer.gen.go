@@ -151,7 +151,7 @@ func (v VoiceVerificationEndpointer) GetStatus(status *audiotoolbox.AudioQueueBu
 	return rv
 }
 func (v VoiceVerificationEndpointer) Reset() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("reset"))
 }
 
 func (v VoiceVerificationEndpointer) DebugDescription() string {

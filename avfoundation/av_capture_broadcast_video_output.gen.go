@@ -186,7 +186,7 @@ func NewAVCaptureBroadcastVideoOutputChecked() (AVCaptureBroadcastVideoOutput, e
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureBroadcastVideoOutput/setDelegate(_:queue:)
 func (c AVCaptureBroadcastVideoOutput) SetDelegateQueue(delegate AVCaptureBroadcastVideoOutputDelegate, delegateCallbackQueue dispatch.Queue) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateCallbackQueue.Handle()))
+	objc.Send[struct{}](c.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateCallbackQueue.Handle()))
 }
 
 // SetDelegateQueueChecked calls SetDelegateQueue if the receiver responds to setDelegate:queue:.
@@ -218,7 +218,7 @@ func (c AVCaptureBroadcastVideoOutput) SetDelegateQueueChecked(delegate AVCaptur
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureBroadcastVideoOutput/resetFrameBuffer()
 func (c AVCaptureBroadcastVideoOutput) ResetFrameBuffer() {
-	objc.Send[objc.ID](c.ID, objc.Sel("resetFrameBuffer"))
+	objc.Send[struct{}](c.ID, objc.Sel("resetFrameBuffer"))
 }
 
 // ResetFrameBufferChecked calls ResetFrameBuffer if the receiver responds to resetFrameBuffer.

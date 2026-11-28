@@ -179,7 +179,7 @@ func (f NEFilterSettings) InitWithRulesDefaultAction(rules []NEFilterRule, defau
 	return rv
 }
 func (f NEFilterSettings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // An ordered list of rules that define the filter’s operation.

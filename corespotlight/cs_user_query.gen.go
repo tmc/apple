@@ -296,7 +296,7 @@ func (c CSUserQuery) InitWithUserQueryStringUserQueryContext(userQueryString str
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSUserQuery/prepare()
 func (_CSUserQueryClass CSUserQueryClass) Prepare() {
-	objc.Send[objc.ID](objc.ID(_CSUserQueryClass.class), objc.Sel("prepare"))
+	objc.Send[struct{}](objc.ID(_CSUserQueryClass.class), objc.Sel("prepare"))
 }
 
 // Performs one-time tasks that prepare Spotlight to search for content in one
@@ -318,7 +318,7 @@ func (_CSUserQueryClass CSUserQueryClass) Prepare() {
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSUserQuery/prepareProtectionClasses(_:)
 func (_CSUserQueryClass CSUserQueryClass) PrepareProtectionClasses(protectionClasses []string) {
-	objc.Send[objc.ID](objc.ID(_CSUserQueryClass.class), objc.Sel("prepareProtectionClasses:"), objectivec.StringSliceToNSArray(protectionClasses))
+	objc.Send[struct{}](objc.ID(_CSUserQueryClass.class), objc.Sel("prepareProtectionClasses:"), objectivec.StringSliceToNSArray(protectionClasses))
 }
 
 // The matching results and suggestions for the current query string.

@@ -104,7 +104,7 @@ func (a AVAudioUnitComponent) GetTypeName(name uint32) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (a AVAudioUnitComponent) LocaleChanged() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("localeChanged"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("localeChanged"))
 }
 func (a AVAudioUnitComponent) ValidateWithResultsInCompletionHandler(results objectivec.IObject, handler ErrorHandler) bool {
 	_block1, _ := NewErrorBlock(handler)

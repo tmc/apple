@@ -250,7 +250,7 @@ func (p NSPanGestureRecognizer) TranslationInView(view INSView) corefoundation.C
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPanGestureRecognizer/setTranslation(_:in:)
 func (p NSPanGestureRecognizer) SetTranslationInView(translation corefoundation.CGPoint, view INSView) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setTranslation:inView:"), translation, view)
+	objc.Send[struct{}](p.ID, objc.Sel("setTranslation:inView:"), translation, view)
 }
 
 // The velocity of the pan, measured in points per second.

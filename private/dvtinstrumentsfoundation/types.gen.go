@@ -4,6 +4,7 @@ package dvtinstrumentsfoundation
 
 import (
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/kernel"
 )
 
 // C struct types
@@ -79,10 +80,6 @@ type DTXSharedMemory struct {
 	Field17 uint32
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // OutputTape
 type OutputTape struct {
 	Start *uint16
@@ -131,14 +128,6 @@ type In6Addr struct {
 
 // In6_addr is a type alias for In6Addr for use in objc.Send[T] calls.
 type In6_addr = In6Addr
-
-// InAddr
-type InAddr struct {
-	Field1 uint32
-}
-
-// In_addr is a type alias for InAddr for use in objc.Send[T] calls.
-type In_addr = InAddr
 
 // KpepConfig
 type KpepConfig struct {
@@ -244,7 +233,7 @@ type SockaddrIn struct {
 	Field1 uint8
 	Field2 uint8
 	Field3 uint16
-	Field4 InAddr
+	Field4 kernel.In_addr
 	Field5 [8]int8
 }
 

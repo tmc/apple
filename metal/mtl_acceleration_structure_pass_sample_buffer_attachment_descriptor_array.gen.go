@@ -110,5 +110,5 @@ func (a MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray) Objec
 
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray/setObject:atIndexedSubscript:
 func (a MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray) SetObjectAtIndexedSubscript(attachment IMTLAccelerationStructurePassSampleBufferAttachmentDescriptor, attachmentIndex uint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
+	objc.Send[struct{}](a.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
 }

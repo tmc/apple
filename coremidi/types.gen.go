@@ -100,20 +100,33 @@ type MIDIControlTransform struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreMIDI/MIDIDriverInterface
 type MIDIDriverInterface struct {
-	_reserved      unsafe.Pointer
-	QueryInterface func(unsafe.Pointer, corefoundation.CFUUIDBytes, unsafe.Pointer) int32
-	AddRef         func(unsafe.Pointer) uint32
-	Release        func(unsafe.Pointer) uint32
-	FindDevices    func(uintptr, uint32) int32                                  // Finds the available devices.
-	Start          func(uintptr, uint32) int32                                  // Starts MIDI I/O.
-	Stop           func(uintptr) int32                                          // Stops MIDI I/O.
-	Configure      func(uintptr, uint32) int32                                  // The system doesn’t currently use this method.
-	Send           func(uintptr, uintptr, unsafe.Pointer, unsafe.Pointer) int32 // Sends a MIDI packet list to the specified destination endpoints.
-	EnableSource   func(uintptr, uint32, uint8) int32                           // Tells the driver whether input from a particular source has listeners.
-	Flush          func(uintptr, uint32, unsafe.Pointer, unsafe.Pointer) int32  // Unschedules all pending output to the specified destination.
-	Monitor        func(uintptr, uint32, uintptr) int32                         // Enables monitoring of MIDI packet lists by the specified driver.
-	SendPackets    func(uintptr, uintptr, unsafe.Pointer, unsafe.Pointer) int32 // Sends a MIDI event list to the specified destination endpoints.
-	MonitorEvents  func(uintptr, uint32, uintptr) int32                         // Enables monitoring of MIDI event lists by the specified driver.
+	_reserved unsafe.Pointer
+	// C: int (*)(void *, CFUUIDBytes, void **)
+	QueryInterface uintptr
+	// C: unsigned int (*)(void *)
+	AddRef uintptr
+	// C: unsigned int (*)(void *)
+	Release uintptr
+	// C: int (*)(struct MIDIDriverInterface **, unsigned int)
+	FindDevices uintptr // Finds the available devices.
+	// C: int (*)(struct MIDIDriverInterface **, unsigned int)
+	Start uintptr // Starts MIDI I/O.
+	// C: int (*)(struct MIDIDriverInterface **)
+	Stop uintptr // Stops MIDI I/O.
+	// C: int (*)(struct MIDIDriverInterface **, unsigned int)
+	Configure uintptr // The system doesn’t currently use this method.
+	// C: int (*)(struct MIDIDriverInterface **, const struct MIDIPacketList *, void *, void *)
+	Send uintptr // Sends a MIDI packet list to the specified destination endpoints.
+	// C: int (*)(struct MIDIDriverInterface **, unsigned int, unsigned char)
+	EnableSource uintptr // Tells the driver whether input from a particular source has listeners.
+	// C: int (*)(struct MIDIDriverInterface **, unsigned int, void *, void *)
+	Flush uintptr // Unschedules all pending output to the specified destination.
+	// C: int (*)(struct MIDIDriverInterface **, unsigned int, const struct MIDIPacketList *)
+	Monitor uintptr // Enables monitoring of MIDI packet lists by the specified driver.
+	// C: int (*)(struct MIDIDriverInterface **, const struct MIDIEventList *, void *, void *)
+	SendPackets uintptr // Sends a MIDI event list to the specified destination endpoints.
+	// C: int (*)(struct MIDIDriverInterface **, unsigned int, const struct MIDIEventList *)
+	MonitorEvents uintptr // Enables monitoring of MIDI event lists by the specified driver.
 
 }
 
@@ -322,13 +335,14 @@ type MIDIPacketList struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreMIDI/MIDISysexSendRequest
 type MIDISysexSendRequest struct {
-	Destination      MIDIEndpointRef    // The endpoint to send the event to.
-	Data             *uint8             // The request’s data.
-	BytesToSend      uint32             // The number of bytes to send.
-	Complete         bool               // A Boolean value that indicates whether the transmission is complete.
-	Reserved         [3]uint8           // A field that’s reserved for future use.
-	CompletionProc   MIDICompletionProc // A function that the system calls after it sends all bytes for the request, or after the client marks the request as complete.
-	CompletionRefCon unsafe.Pointer     // Data to pass to the completion function.
+	Destination MIDIEndpointRef // The endpoint to send the event to.
+	Data        *uint8          // The request’s data.
+	BytesToSend uint32          // The number of bytes to send.
+	Complete    bool            // A Boolean value that indicates whether the transmission is complete.
+	Reserved    [3]uint8        // A field that’s reserved for future use.
+	// C: MIDICompletionProc (void (*)(struct MIDISysexSendRequest *))
+	CompletionProc   uintptr        // A function that the system calls after it sends all bytes for the request, or after the client marks the request as complete.
+	CompletionRefCon unsafe.Pointer // Data to pass to the completion function.
 
 }
 
@@ -337,12 +351,13 @@ type MIDISysexSendRequest struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreMIDI/MIDISysexSendRequestUMP
 type MIDISysexSendRequestUMP struct {
-	Destination      MIDIEndpointRef       // The endpoint to send the event to.
-	Words            *uint32               // A pointer to the event to send, which the system advances as it sends the data.
-	WordsToSend      uint32                // A counter of the number of words to send.
-	Complete         bool                  // A Boolean value that indicates whether the transmission is complete.
-	CompletionProc   MIDICompletionProcUMP // A function that the system calls after it sends all data for the request, or after the client marks the request as complete.
-	CompletionRefCon unsafe.Pointer        // Data to pass to the completion function.
+	Destination MIDIEndpointRef // The endpoint to send the event to.
+	Words       *uint32         // A pointer to the event to send, which the system advances as it sends the data.
+	WordsToSend uint32          // A counter of the number of words to send.
+	Complete    bool            // A Boolean value that indicates whether the transmission is complete.
+	// C: MIDICompletionProcUMP (void (*)(struct MIDISysexSendRequestUMP *))
+	CompletionProc   uintptr        // A function that the system calls after it sends all data for the request, or after the client marks the request as complete.
+	CompletionRefCon unsafe.Pointer // Data to pass to the completion function.
 
 }
 

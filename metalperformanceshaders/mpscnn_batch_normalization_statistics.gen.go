@@ -149,5 +149,5 @@ func NewCNNBatchNormalizationStatisticsWithDevice(device metal.MTLDevice) MPSCNN
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationStatistics/encodeBatch(to:sourceImages:batchNormalizationState:)
 func (c MPSCNNBatchNormalizationStatistics) EncodeBatchToCommandBufferSourceImagesBatchNormalizationState(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, batchNormalizationState IMPSCNNBatchNormalizationState) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:batchNormalizationState:"), commandBuffer, sourceImages, batchNormalizationState)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:batchNormalizationState:"), commandBuffer, sourceImages, batchNormalizationState)
 }

@@ -150,7 +150,7 @@ type ISLSXPCService interface {
 	SetConnected(value bool)
 	Connection() objectivec.Object
 	SetConnection(value objectivec.Object)
-	CreateCancellableMachRecvSourceWithQueueErrorCancelAction(queue objectivec.IObject, error_ []objectivec.IObject, action VoidHandler) objectivec.IObject
+	CreateCancellableMachRecvSourceWithQueueErrorCancelAction(queue objectivec.IObject, error_ *objc.ID, action VoidHandler) objectivec.IObject
 	CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler(queue objectivec.IObject, handler VoidHandler, handler2 VoidHandler)
 	CreateXPCDictionary(xPCDictionary uint64) objectivec.IObject
 	Enabled() bool
@@ -206,7 +206,7 @@ func (s SLSXPCService) CfStringToCStringPtr(ptr objectivec.IObject) string {
 	rv := objc.SendIfResponds[*byte](s.ID, objc.Sel("cfStringToCStringPtr:"), ptr)
 	return objc.GoString(rv)
 }
-func (s SLSXPCService) CreateCancellableMachRecvSourceWithQueueErrorCancelAction(queue objectivec.IObject, error_ []objectivec.IObject, action VoidHandler) objectivec.IObject {
+func (s SLSXPCService) CreateCancellableMachRecvSourceWithQueueErrorCancelAction(queue objectivec.IObject, error_ *objc.ID, action VoidHandler) objectivec.IObject {
 	_block2, _ := NewVoidBlock(action)
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createCancellableMachRecvSourceWithQueue:error:cancelAction:"), queue, error_, _block2)
 	return objectivec.Object{ID: rv}
@@ -214,7 +214,7 @@ func (s SLSXPCService) CreateCancellableMachRecvSourceWithQueueErrorCancelAction
 func (s SLSXPCService) CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler(queue objectivec.IObject, handler VoidHandler, handler2 VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
 	_block2, _ := NewVoidBlock(handler2)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createNoSenderRecvPairWithQueue:errorHandler:eventHandler:"), queue, _block1, _block2)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("createNoSenderRecvPairWithQueue:errorHandler:eventHandler:"), queue, _block1, _block2)
 }
 func (s SLSXPCService) CreateXPCDictionary(xPCDictionary uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createXPCDictionary:"), xPCDictionary)
@@ -225,7 +225,7 @@ func (s SLSXPCService) GetConnectionQueue() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SLSXPCService) HandleXPCEvent(xPCEvent objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleXPCEvent:"), xPCEvent)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleXPCEvent:"), xPCEvent)
 }
 func (s SLSXPCService) MakeNSErrorForCGError(cGError int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("makeNSErrorForCGError:"), cGError)
@@ -252,7 +252,7 @@ func (s SLSXPCService) ReinitConnection() bool {
 	return rv
 }
 func (s SLSXPCService) SendNSError(nSError objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sendNSError:"), nSError)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("sendNSError:"), nSError)
 }
 func (s SLSXPCService) SendXPCConnectionClosed() int32 {
 	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("sendXPCConnectionClosed"))
@@ -271,28 +271,28 @@ var _slsxpcservice_setclienterrorblock_p0_key byte
 
 func (s SLSXPCService) SetClientErrorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setClientErrorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientErrorBlock:"), _block0)
 }
 
 var _slsxpcservice_setclientnotificationblock_p0_key byte
 
 func (s SLSXPCService) SetClientNotificationBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setClientNotificationBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientNotificationBlock:"), _block0)
 }
 
 var _slsxpcservice_seterrorblock_p0_key byte
 
 func (s SLSXPCService) SetErrorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setErrorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setErrorBlock:"), _block0)
 }
 
 var _slsxpcservice_setnotificationblock_p0_key byte
 
 func (s SLSXPCService) SetNotificationBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setNotificationBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNotificationBlock:"), _block0)
 }
 func (s SLSXPCService) InitConnectionWithNameNotificationQueueWithAutoreconnectErrorHandlerNotificationBlock(name objectivec.IObject, queue objectivec.IObject, autoreconnect bool, handler VoidHandler, block VoidHandler) SLSXPCService {
 	_block3, _ := NewVoidBlock(handler)
@@ -303,7 +303,7 @@ func (s SLSXPCService) InitConnectionWithNameNotificationQueueWithAutoreconnectE
 func (s SLSXPCService) InitWithConnectionErrorHandlerNotificationBlock(connection objectivec.IObject, handler VoidHandler, block VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithConnection:errorHandler:notificationBlock:"), connection, _block1, _block2)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("initWithConnection:errorHandler:notificationBlock:"), connection, _block1, _block2)
 }
 
 func (s SLSXPCService) Autoreconnect() bool {
@@ -363,6 +363,21 @@ func (s SLSXPCService) SetSetTarget(value bool) {
 func (s SLSXPCService) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
+}
+
+// CreateCancellableMachRecvSourceWithQueueErrorCancelActionSync is a synchronous wrapper around [SLSXPCService.CreateCancellableMachRecvSourceWithQueueErrorCancelAction].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSXPCService) CreateCancellableMachRecvSourceWithQueueErrorCancelActionSync(ctx context.Context, queue objectivec.IObject, error_ *objc.ID) error {
+	done := make(chan struct{}, 1)
+	s.CreateCancellableMachRecvSourceWithQueueErrorCancelAction(queue, error_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
 
 // CreateNoSenderRecvPairWithQueueErrorHandlerEventHandlerSync is a synchronous wrapper around [SLSXPCService.CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler].

@@ -190,7 +190,7 @@ func NewGCControllerTouchpad() GCControllerTouchpad {
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerTouchpad/setValueForXAxis(_:yAxis:touchDown:buttonValue:)
 func (g GCControllerTouchpad) SetValueForXAxisYAxisTouchDownButtonValue(xAxis float32, yAxis float32, touchDown bool, buttonValue float32) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setValueForXAxis:yAxis:touchDown:buttonValue:"), xAxis, yAxis, touchDown, buttonValue)
+	objc.Send[struct{}](g.ID, objc.Sel("setValueForXAxis:yAxis:touchDown:buttonValue:"), xAxis, yAxis, touchDown, buttonValue)
 }
 
 // The element that represents the state of the user’s touch on the surface

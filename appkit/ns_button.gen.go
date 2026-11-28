@@ -567,7 +567,7 @@ func NewButtonWithTitleTargetAction(title string, target objectivec.IObject, act
 //
 // [NSButton.ButtonType]: https://developer.apple.com/documentation/AppKit/NSButton/ButtonType
 func (b NSButton) SetButtonType(type_ NSButtonType) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setButtonType:"), type_)
+	objc.Send[struct{}](b.ID, objc.Sel("setButtonType:"), type_)
 }
 
 // Returns by reference the delay and interval periods for a continuous
@@ -585,7 +585,7 @@ func (b NSButton) SetButtonType(type_ NSButtonType) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/getPeriodicDelay(_:interval:)
 func (b NSButton) GetPeriodicDelayInterval(delay *float32, interval *float32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("getPeriodicDelay:interval:"), delay, interval)
+	objc.Send[struct{}](b.ID, objc.Sel("getPeriodicDelay:interval:"), delay, interval)
 }
 
 // Sets the message delay and interval periods for a continuous button.
@@ -607,7 +607,7 @@ func (b NSButton) GetPeriodicDelayInterval(delay *float32, interval *float32) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/setPeriodicDelay(_:interval:)
 func (b NSButton) SetPeriodicDelayInterval(delay float32, interval float32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setPeriodicDelay:interval:"), delay, interval)
+	objc.Send[struct{}](b.ID, objc.Sel("setPeriodicDelay:interval:"), delay, interval)
 }
 
 // Sets the priority compression options for this button.
@@ -616,7 +616,7 @@ func (b NSButton) SetPeriodicDelayInterval(delay float32, interval float32) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/compress(withPrioritizedCompressionOptions:)
 func (b NSButton) CompressWithPrioritizedCompressionOptions(prioritizedOptions []NSUserInterfaceCompressionOptions) {
-	objc.Send[objc.ID](b.ID, objc.Sel("compressWithPrioritizedCompressionOptions:"), objectivec.IObjectSliceToNSArray(prioritizedOptions))
+	objc.Send[struct{}](b.ID, objc.Sel("compressWithPrioritizedCompressionOptions:"), objectivec.IObjectSliceToNSArray(prioritizedOptions))
 }
 
 // Returns the minimum size of the button by using the compression options.
@@ -643,7 +643,7 @@ func (b NSButton) MinimumSizeWithPrioritizedCompressionOptions(prioritizedOption
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/setNextState()
 func (b NSButton) SetNextState() {
-	objc.Send[objc.ID](b.ID, objc.Sel("setNextState"))
+	objc.Send[struct{}](b.ID, objc.Sel("setNextState"))
 }
 
 // Highlights (or unhighlights) the button.
@@ -658,7 +658,7 @@ func (b NSButton) SetNextState() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButton/highlight(_:)
 func (b NSButton) Highlight(flag bool) {
-	objc.Send[objc.ID](b.ID, objc.Sel("highlight:"), flag)
+	objc.Send[struct{}](b.ID, objc.Sel("highlight:"), flag)
 }
 
 // Returns a Boolean value that indicates whether the sender should be

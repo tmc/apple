@@ -68,7 +68,7 @@ type IWSSLSToHIDEventTranslator interface {
 
 	// Topic: Methods
 
-	HidEventForSLSEventOutSenderDescriptor(sLSEvent *SLSEventRecord, descriptor []objectivec.IObject) uintptr
+	HidEventForSLSEventOutSenderDescriptor(sLSEvent *SLSEventRecord, descriptor *objc.ID) uintptr
 }
 
 // Init initializes the instance.
@@ -90,7 +90,7 @@ func NewWSSLSToHIDEventTranslator() WSSLSToHIDEventTranslator {
 	return rv
 }
 
-func (w WSSLSToHIDEventTranslator) HidEventForSLSEventOutSenderDescriptor(sLSEvent *SLSEventRecord, descriptor []objectivec.IObject) uintptr {
-	rv := objc.SendIfResponds[uintptr](w.ID, objc.Sel("hidEventForSLSEvent:outSenderDescriptor:"), unsafe.Pointer(sLSEvent), objectivec.IObjectSliceToNSArray(descriptor))
+func (w WSSLSToHIDEventTranslator) HidEventForSLSEventOutSenderDescriptor(sLSEvent *SLSEventRecord, descriptor *objc.ID) uintptr {
+	rv := objc.SendIfResponds[uintptr](w.ID, objc.Sel("hidEventForSLSEvent:outSenderDescriptor:"), unsafe.Pointer(sLSEvent), unsafe.Pointer(descriptor))
 	return rv
 }

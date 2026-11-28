@@ -127,7 +127,7 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _mTLCopyAllDevices func() []unsafe.Pointer
+var _mTLCopyAllDevices func() objc.ID
 var _mTLCopyAllDevicesErr error
 
 // TryMTLCopyAllDevices is like [MTLCopyAllDevices] but returns an error
@@ -136,10 +136,15 @@ func TryMTLCopyAllDevices() ([]MTLDeviceObject, error) {
 	if _mTLCopyAllDevices == nil {
 		return nil, symbolCallError("MTLCopyAllDevices", "10.11", _mTLCopyAllDevicesErr)
 	}
-	ptrs := _mTLCopyAllDevices()
-	result := make([]MTLDeviceObject, len(ptrs))
-	for i, p := range ptrs {
-		result[i] = MTLDeviceObjectFromID(objc.IDFrom(p))
+	arrID := _mTLCopyAllDevices()
+	if arrID == 0 {
+		return nil, nil
+	}
+	count := objc.Send[uint](arrID, objc.Sel("count"))
+	result := make([]MTLDeviceObject, count)
+	for i := uint(0); i < count; i++ {
+		elemID := objc.Send[objc.ID](arrID, objc.Sel("objectAtIndex:"), i)
+		result[i] = MTLDeviceObjectFromID(elemID)
 	}
 	return result, nil
 }
@@ -158,7 +163,7 @@ func MTLCopyAllDevices() []MTLDeviceObject {
 	return result
 }
 
-var _mTLCopyAllDevicesWithObserver func(observer objectivec.Object, handler unsafe.Pointer) []unsafe.Pointer
+var _mTLCopyAllDevicesWithObserver func(observer objectivec.Object, handler unsafe.Pointer) objc.ID
 var _mTLCopyAllDevicesWithObserverErr error
 
 // TryMTLCopyAllDevicesWithObserver is like [MTLCopyAllDevicesWithObserver] but returns an error
@@ -172,10 +177,15 @@ func TryMTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDev
 	})
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
-	ptrs := _mTLCopyAllDevicesWithObserver(observer, _block0)
-	result := make([]MTLDeviceObject, len(ptrs))
-	for i, p := range ptrs {
-		result[i] = MTLDeviceObjectFromID(objc.IDFrom(p))
+	arrID := _mTLCopyAllDevicesWithObserver(observer, _block0)
+	if arrID == 0 {
+		return nil, nil
+	}
+	count := objc.Send[uint](arrID, objc.Sel("count"))
+	result := make([]MTLDeviceObject, count)
+	for i := uint(0); i < count; i++ {
+		elemID := objc.Send[objc.ID](arrID, objc.Sel("objectAtIndex:"), i)
+		result[i] = MTLDeviceObjectFromID(elemID)
 	}
 	return result, nil
 }

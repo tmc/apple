@@ -286,7 +286,7 @@ func NewCBPeripheral() CBPeripheral {
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/discoverServices(_:)
 func (c CBPeripheral) DiscoverServices(serviceUUIDs []CBUUID) {
-	objc.Send[objc.ID](c.ID, objc.Sel("discoverServices:"), objectivec.IObjectSliceToNSArray(serviceUUIDs))
+	objc.Send[struct{}](c.ID, objc.Sel("discoverServices:"), objectivec.IObjectSliceToNSArray(serviceUUIDs))
 }
 
 // Discovers the specified included services of a previously-discovered
@@ -314,7 +314,7 @@ func (c CBPeripheral) DiscoverServices(serviceUUIDs []CBUUID) {
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/discoverIncludedServices(_:for:)
 func (c CBPeripheral) DiscoverIncludedServicesForService(includedServiceUUIDs []CBUUID, service ICBService) {
-	objc.Send[objc.ID](c.ID, objc.Sel("discoverIncludedServices:forService:"), objectivec.IObjectSliceToNSArray(includedServiceUUIDs), service)
+	objc.Send[struct{}](c.ID, objc.Sel("discoverIncludedServices:forService:"), objectivec.IObjectSliceToNSArray(includedServiceUUIDs), service)
 }
 
 // Discovers the specified characteristics of a service.
@@ -341,7 +341,7 @@ func (c CBPeripheral) DiscoverIncludedServicesForService(includedServiceUUIDs []
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/discoverCharacteristics(_:for:)
 func (c CBPeripheral) DiscoverCharacteristicsForService(characteristicUUIDs []CBUUID, service ICBService) {
-	objc.Send[objc.ID](c.ID, objc.Sel("discoverCharacteristics:forService:"), objectivec.IObjectSliceToNSArray(characteristicUUIDs), service)
+	objc.Send[struct{}](c.ID, objc.Sel("discoverCharacteristics:forService:"), objectivec.IObjectSliceToNSArray(characteristicUUIDs), service)
 }
 
 // Discovers the descriptors of a characteristic.
@@ -359,7 +359,7 @@ func (c CBPeripheral) DiscoverCharacteristicsForService(characteristicUUIDs []CB
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/discoverDescriptors(for:)
 func (c CBPeripheral) DiscoverDescriptorsForCharacteristic(characteristic ICBCharacteristic) {
-	objc.Send[objc.ID](c.ID, objc.Sel("discoverDescriptorsForCharacteristic:"), characteristic)
+	objc.Send[struct{}](c.ID, objc.Sel("discoverDescriptorsForCharacteristic:"), characteristic)
 }
 
 // Retrieves the value of a specified characteristic.
@@ -382,7 +382,7 @@ func (c CBPeripheral) DiscoverDescriptorsForCharacteristic(characteristic ICBCha
 //
 // [CBCharacteristicProperties]: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristicProperties
 func (c CBPeripheral) ReadValueForCharacteristic(characteristic ICBCharacteristic) {
-	objc.Send[objc.ID](c.ID, objc.Sel("readValueForCharacteristic:"), characteristic)
+	objc.Send[struct{}](c.ID, objc.Sel("readValueForCharacteristic:"), characteristic)
 }
 
 // Retrieves the value of a specified characteristic descriptor.
@@ -399,7 +399,7 @@ func (c CBPeripheral) ReadValueForCharacteristic(characteristic ICBCharacteristi
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/readValue(for:)-91hhp
 func (c CBPeripheral) ReadValueForDescriptor(descriptor ICBDescriptor) {
-	objc.Send[objc.ID](c.ID, objc.Sel("readValueForDescriptor:"), descriptor)
+	objc.Send[struct{}](c.ID, objc.Sel("readValueForDescriptor:"), descriptor)
 }
 
 // Writes the value of a characteristic.
@@ -441,7 +441,7 @@ func (c CBPeripheral) ReadValueForDescriptor(descriptor ICBDescriptor) {
 // [CBCharacteristicWriteType.withResponse]: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristicWriteType/withResponse
 // [CBCharacteristicWriteType.withoutResponse]: https://developer.apple.com/documentation/CoreBluetooth/CBCharacteristicWriteType/withoutResponse
 func (c CBPeripheral) WriteValueForCharacteristicType(data foundation.NSData, characteristic ICBCharacteristic, type_ CBCharacteristicWriteType) {
-	objc.Send[objc.ID](c.ID, objc.Sel("writeValue:forCharacteristic:type:"), data, characteristic, type_)
+	objc.Send[struct{}](c.ID, objc.Sel("writeValue:forCharacteristic:type:"), data, characteristic, type_)
 }
 
 // Writes the value of a characteristic descriptor.
@@ -471,7 +471,7 @@ func (c CBPeripheral) WriteValueForCharacteristicType(data foundation.NSData, ch
 //
 // [CBUUIDClientCharacteristicConfigurationString]: https://developer.apple.com/documentation/CoreBluetooth/CBUUIDClientCharacteristicConfigurationString
 func (c CBPeripheral) WriteValueForDescriptor(data foundation.NSData, descriptor ICBDescriptor) {
-	objc.Send[objc.ID](c.ID, objc.Sel("writeValue:forDescriptor:"), data, descriptor)
+	objc.Send[struct{}](c.ID, objc.Sel("writeValue:forDescriptor:"), data, descriptor)
 }
 
 // The maximum amount of data, in bytes, you can send to a characteristic in a
@@ -514,7 +514,7 @@ func (c CBPeripheral) MaximumWriteValueLengthForType(type_ CBCharacteristicWrite
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/setNotifyValue(_:for:)
 func (c CBPeripheral) SetNotifyValueForCharacteristic(enabled bool, characteristic ICBCharacteristic) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setNotifyValue:forCharacteristic:"), enabled, characteristic)
+	objc.Send[struct{}](c.ID, objc.Sel("setNotifyValue:forCharacteristic:"), enabled, characteristic)
 }
 
 // Retrieves the current RSSI value for the peripheral while connected to the
@@ -536,7 +536,7 @@ func (c CBPeripheral) SetNotifyValueForCharacteristic(enabled bool, characterist
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/readRSSI()
 func (c CBPeripheral) ReadRSSI() {
-	objc.Send[objc.ID](c.ID, objc.Sel("readRSSI"))
+	objc.Send[struct{}](c.ID, objc.Sel("readRSSI"))
 }
 
 // Attempts to open an L2CAP channel to the peripheral using the supplied
@@ -546,7 +546,7 @@ func (c CBPeripheral) ReadRSSI() {
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/openL2CAPChannel(_:)
 func (c CBPeripheral) OpenL2CAPChannel(PSM CBL2CAPPSM) {
-	objc.Send[objc.ID](c.ID, objc.Sel("openL2CAPChannel:"), PSM)
+	objc.Send[struct{}](c.ID, objc.Sel("openL2CAPChannel:"), PSM)
 }
 
 // The name of the peripheral.

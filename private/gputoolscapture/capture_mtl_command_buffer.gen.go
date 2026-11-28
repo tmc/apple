@@ -430,7 +430,7 @@ func NewCaptureMTLCommandBufferWithBaseObjectCaptureCommandQueueFuncRef(object o
 
 func (c CaptureMTLCommandBuffer) __waitUntilCompletedAsync(async VoidHandler) {
 	_block0, _ := NewVoidBlock(async)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("__waitUntilCompletedAsync:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("__waitUntilCompletedAsync:"), _block0)
 }
 
 // WaitUntilCompletedAsync is an exported wrapper for the private method __waitUntilCompletedAsync.
@@ -449,7 +449,7 @@ func (c CaptureMTLCommandBuffer) CanWaitUntilCompletedAsync() bool {
 }
 func (c CaptureMTLCommandBuffer) __waitUntilScheduledAsync(async VoidHandler) {
 	_block0, _ := NewVoidBlock(async)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("__waitUntilScheduledAsync:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("__waitUntilScheduledAsync:"), _block0)
 }
 
 // WaitUntilScheduledAsync is an exported wrapper for the private method __waitUntilScheduledAsync.
@@ -467,7 +467,7 @@ func (c CaptureMTLCommandBuffer) CanWaitUntilScheduledAsync() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("__waitUntilScheduledAsync:"))
 }
 func (c CaptureMTLCommandBuffer) _encodeDownloadPoint() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_encodeDownloadPoint"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_encodeDownloadPoint"))
 }
 
 // EncodeDownloadPoint is an exported wrapper for the private method _encodeDownloadPoint.
@@ -485,7 +485,7 @@ func (c CaptureMTLCommandBuffer) CanEncodeDownloadPoint() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_encodeDownloadPoint"))
 }
 func (c CaptureMTLCommandBuffer) _preCommitWithIndex(index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_preCommitWithIndex:"), index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_preCommitWithIndex:"), index)
 }
 
 // PreCommitWithIndex is an exported wrapper for the private method _preCommitWithIndex.
@@ -516,20 +516,20 @@ func (c CaptureMTLCommandBuffer) AccelerationStructureCommandEncoderWithDescript
 }
 func (c CaptureMTLCommandBuffer) AddCompletedHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addCompletedHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addCompletedHandler:"), _block0)
 }
 func (c CaptureMTLCommandBuffer) AddPurgedHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addPurgedHeap:"), heap)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addPurgedHeap:"), heap)
 }
 func (c CaptureMTLCommandBuffer) AddPurgedResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addPurgedResource:"), resource)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addPurgedResource:"), resource)
 }
 func (c CaptureMTLCommandBuffer) AddRequestsToDownloadQueueWithIndex(queue objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addRequestsToDownloadQueue:withIndex:"), queue, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addRequestsToDownloadQueue:withIndex:"), queue, index)
 }
 func (c CaptureMTLCommandBuffer) AddScheduledHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addScheduledHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addScheduledHandler:"), _block0)
 }
 func (c CaptureMTLCommandBuffer) BlitCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("blitCommandEncoder"))
@@ -540,10 +540,10 @@ func (c CaptureMTLCommandBuffer) BlitCommandEncoderWithDescriptor(descriptor obj
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) Commit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commit"))
 }
 func (c CaptureMTLCommandBuffer) CommitAndHold() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commitAndHold"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commitAndHold"))
 }
 func (c CaptureMTLCommandBuffer) CommitAndWaitUntilSubmitted() bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("commitAndWaitUntilSubmitted"))
@@ -554,7 +554,7 @@ func (c CaptureMTLCommandBuffer) CommitAndWaitUntilSubmittedWithDeadline(deadlin
 	return rv
 }
 func (c CaptureMTLCommandBuffer) CommitWithDeadline(deadline uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commitWithDeadline:"), deadline)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commitWithDeadline:"), deadline)
 }
 func (c CaptureMTLCommandBuffer) ComputeCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("computeCommandEncoder"))
@@ -573,10 +573,10 @@ func (c CaptureMTLCommandBuffer) ComputeCommandEncoderWithDispatchTypeSubstreamC
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) ConfigWithCommandBufferDescriptor(descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("configWithCommandBufferDescriptor:"), descriptor)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("configWithCommandBufferDescriptor:"), descriptor)
 }
 func (c CaptureMTLCommandBuffer) DebugBufferContentsWithLength(length *uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("debugBufferContentsWithLength:"), length)
+	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("debugBufferContentsWithLength:"), unsafe.Pointer(length))
 	return rv
 }
 func (c CaptureMTLCommandBuffer) DebugCommandEncoder() objectivec.IObject {
@@ -584,46 +584,46 @@ func (c CaptureMTLCommandBuffer) DebugCommandEncoder() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) DoCorruptCBSPI(cbspi int32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("doCorruptCBSPI:"), cbspi)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("doCorruptCBSPI:"), cbspi)
 }
 func (c CaptureMTLCommandBuffer) DropResourceGroupsCount(groups []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dropResourceGroups:count:"), objc.CArray(groups), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dropResourceGroups:count:"), objc.CArray(groups), count)
 }
 func (c CaptureMTLCommandBuffer) EncodeCacheHintFinalizeResourceGroupsCount(finalize uint64, groups []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeCacheHintFinalize:resourceGroups:count:"), finalize, objc.CArray(groups), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeCacheHintFinalize:resourceGroups:count:"), finalize, objc.CArray(groups), count)
 }
 func (c CaptureMTLCommandBuffer) EncodeCacheHintTagResourceGroupsCount(tag uint64, groups []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeCacheHintTag:resourceGroups:count:"), tag, objc.CArray(groups), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeCacheHintTag:resourceGroups:count:"), tag, objc.CArray(groups), count)
 }
 func (c CaptureMTLCommandBuffer) EncodeConditionalAbortEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeConditionalAbortEvent:"), event)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeConditionalAbortEvent:"), event)
 }
 func (c CaptureMTLCommandBuffer) EncodeDashboardFinalizeForResourceGroupDashboardValueForIndex(group objectivec.IObject, dashboard uint64, value uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeDashboardFinalizeForResourceGroup:dashboard:value:forIndex:"), group, dashboard, value, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeDashboardFinalizeForResourceGroup:dashboard:value:forIndex:"), group, dashboard, value, index)
 }
 func (c CaptureMTLCommandBuffer) EncodeDashboardFinalizeForResourceGroupDashboardValuesIndicesCount(group objectivec.IObject, dashboard uint64, values *uint64, indices []uint64, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeDashboardFinalizeForResourceGroup:dashboard:values:indices:count:"), group, dashboard, objc.CArray(values), objc.CArray(indices), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeDashboardFinalizeForResourceGroup:dashboard:values:indices:count:"), group, dashboard, objc.CArray(values), objc.CArray(indices), count)
 }
 func (c CaptureMTLCommandBuffer) EncodeDashboardTagForResourceGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeDashboardTagForResourceGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeDashboardTagForResourceGroup:"), group)
 }
 func (c CaptureMTLCommandBuffer) EncodeSignalEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
 }
 func (c CaptureMTLCommandBuffer) EncodeSignalEventValueAgentMask(event objectivec.IObject, value uint64, mask uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeSignalEvent:value:agentMask:"), event, value, mask)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeSignalEvent:value:agentMask:"), event, value, mask)
 }
 func (c CaptureMTLCommandBuffer) EncodeSignalEventScheduledValue(scheduled objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeSignalEventScheduled:value:"), scheduled, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeSignalEventScheduled:value:"), scheduled, value)
 }
 func (c CaptureMTLCommandBuffer) EncodeWaitForEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
 }
 func (c CaptureMTLCommandBuffer) EncodeWaitForEventValueTimeout(event objectivec.IObject, value uint64, timeout uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeWaitForEvent:value:timeout:"), event, value, timeout)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeWaitForEvent:value:timeout:"), event, value, timeout)
 }
 func (c CaptureMTLCommandBuffer) Enqueue() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enqueue"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enqueue"))
 }
 func (c CaptureMTLCommandBuffer) IsEnqueued() bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("isEnqueued"))
@@ -638,26 +638,26 @@ func (c CaptureMTLCommandBuffer) ParallelRenderCommandEncoderWithDescriptor(desc
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLCommandBuffer) PresentDrawable(drawable objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("presentDrawable:"), drawable)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("presentDrawable:"), drawable)
 }
 func (c CaptureMTLCommandBuffer) PresentDrawableAfterMinimumDuration(drawable objectivec.IObject, duration float64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("presentDrawable:afterMinimumDuration:"), drawable, duration)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("presentDrawable:afterMinimumDuration:"), drawable, duration)
 }
 func (c CaptureMTLCommandBuffer) PresentDrawableAtTime(drawable objectivec.IObject, time float64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("presentDrawable:atTime:"), drawable, time)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("presentDrawable:atTime:"), drawable, time)
 }
 func (c CaptureMTLCommandBuffer) PresentDrawableOptions(drawable objectivec.IObject, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("presentDrawable:options:"), drawable, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("presentDrawable:options:"), drawable, options)
 }
 func (c CaptureMTLCommandBuffer) ProtectionOptions() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("protectionOptions"))
 	return rv
 }
 func (c CaptureMTLCommandBuffer) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLCommandBuffer) RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("renderCommandEncoderWithDescriptor:"), descriptor)
@@ -688,35 +688,35 @@ func (c CaptureMTLCommandBuffer) SampledRenderCommandEncoderWithDescriptorProgra
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) SetResourceGroupsCount(groups []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setResourceGroups:count:"), objc.CArray(groups), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setResourceGroups:count:"), objc.CArray(groups), count)
 }
 func (c CaptureMTLCommandBuffer) SetResponsibleTaskIDsCount(iDs []uint32, count uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setResponsibleTaskIDs:count:"), objc.CArray(iDs), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setResponsibleTaskIDs:count:"), objc.CArray(iDs), count)
 }
 func (c CaptureMTLCommandBuffer) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLCommandBuffer) TrackPresent(present objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("trackPresent:"), present)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("trackPresent:"), present)
 }
 func (c CaptureMTLCommandBuffer) UnionRetainSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("unionRetainSet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("unionRetainSet:"), set)
 }
 func (c CaptureMTLCommandBuffer) UseResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResidencySet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResidencySet:"), set)
 }
 func (c CaptureMTLCommandBuffer) UseResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResidencySets:count:"), objc.CArray(sets), count)
 }
 func (c CaptureMTLCommandBuffer) VideoCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("videoCommandEncoder"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilCompleted"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilCompleted"))
 }
 func (c CaptureMTLCommandBuffer) WaitUntilScheduled() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilScheduled"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilScheduled"))
 }
 func (c CaptureMTLCommandBuffer) InitWithBaseObjectCaptureCommandQueueFuncRef(object objectivec.IObject, queue objectivec.IObject, ref GTTraceFuncRef) CaptureMTLCommandBuffer {
 	rv := objc.SendIfResponds[CaptureMTLCommandBuffer](c.ID, objc.Sel("initWithBaseObject:captureCommandQueue:funcRef:"), object, queue, ref)

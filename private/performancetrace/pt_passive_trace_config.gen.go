@@ -4,6 +4,7 @@ package performancetrace
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -143,28 +144,28 @@ type IPTPassiveTraceConfig interface {
 
 	ApplySetting(setting uint64) objectivec.IObject
 	CancelCurrentSettingWithoutCollecting() objectivec.IObject
-	CollectLookbackIntervalWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject
-	CollectThenClearCurrentSettingWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject
-	CollectWithStartDateEndDateTraceNamePrefixTriggerUserNotificationErrorOut(date objectivec.IObject, date2 objectivec.IObject, prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject
+	CollectLookbackIntervalWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out *objc.ID) objectivec.IObject
+	CollectThenClearCurrentSettingWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out *objc.ID) objectivec.IObject
+	CollectWithStartDateEndDateTraceNamePrefixTriggerUserNotificationErrorOut(date objectivec.IObject, date2 objectivec.IObject, prefix objectivec.IObject, notification bool, out *objc.ID) objectivec.IObject
 	ConnectionInvalidated() bool
-	FetchCollectAppInFocus(focus []objectivec.IObject) objectivec.IObject
-	FetchCollectLoggingAppLaunch(launch []objectivec.IObject) objectivec.IObject
-	FetchCollectLoggingHangs(hangs []objectivec.IObject) objectivec.IObject
-	FetchCollectLoggingMetalFramePacing(pacing []objectivec.IObject) objectivec.IObject
-	FetchCollectLoggingPerfPowerMetrics(metrics []objectivec.IObject) objectivec.IObject
-	FetchCollectLoggingScrolling(scrolling []objectivec.IObject) objectivec.IObject
-	FetchCollectLoggingUserInteraction(interaction []objectivec.IObject) objectivec.IObject
-	FetchCollectLookbackInterval(interval []objectivec.IObject) objectivec.IObject
-	FetchCollectMSS(mss []objectivec.IObject) objectivec.IObject
-	FetchCurrentSetting(setting []objectivec.IObject) objectivec.IObject
-	FetchMSSPMICycleInterval(interval []objectivec.IObject) objectivec.IObject
-	FetchMetalPerDrawableSignpostsEnabled(enabled []objectivec.IObject) objectivec.IObject
-	FetchPerfPowerMetricMonitorEnabled(enabled []objectivec.IObject) objectivec.IObject
-	FetchPerfPowerMetricMonitoredProcesses(processes []objectivec.IObject) objectivec.IObject
-	FetchRecordingStartDate(date []objectivec.IObject) objectivec.IObject
-	InstrumentationConfigLocked(locked []objectivec.IObject) objectivec.IObject
-	PingServiceErrorOut(service objectivec.IObject, out []objectivec.IObject) objectivec.IObject
-	ResetPassiveCollectionSettings(settings []objectivec.IObject) bool
+	FetchCollectAppInFocus(focus *objc.ID) objectivec.IObject
+	FetchCollectLoggingAppLaunch(launch *objc.ID) objectivec.IObject
+	FetchCollectLoggingHangs(hangs *objc.ID) objectivec.IObject
+	FetchCollectLoggingMetalFramePacing(pacing *objc.ID) objectivec.IObject
+	FetchCollectLoggingPerfPowerMetrics(metrics *objc.ID) objectivec.IObject
+	FetchCollectLoggingScrolling(scrolling *objc.ID) objectivec.IObject
+	FetchCollectLoggingUserInteraction(interaction *objc.ID) objectivec.IObject
+	FetchCollectLookbackInterval(interval *objc.ID) objectivec.IObject
+	FetchCollectMSS(mss *objc.ID) objectivec.IObject
+	FetchCurrentSetting(setting *objc.ID) objectivec.IObject
+	FetchMSSPMICycleInterval(interval *objc.ID) objectivec.IObject
+	FetchMetalPerDrawableSignpostsEnabled(enabled *objc.ID) objectivec.IObject
+	FetchPerfPowerMetricMonitorEnabled(enabled *objc.ID) objectivec.IObject
+	FetchPerfPowerMetricMonitoredProcesses(processes *objc.ID) objectivec.IObject
+	FetchRecordingStartDate(date *objc.ID) objectivec.IObject
+	InstrumentationConfigLocked(locked *objc.ID) objectivec.IObject
+	PingServiceErrorOut(service objectivec.IObject, out *objc.ID) objectivec.IObject
+	ResetPassiveCollectionSettings(settings *objc.ID) bool
 	UpdateCollectAppInFocus(focus objectivec.IObject) objectivec.IObject
 	UpdateCollectLoggingAppLaunch(launch objectivec.IObject) objectivec.IObject
 	UpdateCollectLoggingHangs(hangs objectivec.IObject) objectivec.IObject
@@ -208,88 +209,88 @@ func (p PTPassiveTraceConfig) CancelCurrentSettingWithoutCollecting() objectivec
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cancelCurrentSettingWithoutCollecting"))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) CollectLookbackIntervalWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("collectLookbackIntervalWithTraceNamePrefix:triggerUserNotification:errorOut:"), prefix, notification, objectivec.IObjectSliceToNSArray(out))
+func (p PTPassiveTraceConfig) CollectLookbackIntervalWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("collectLookbackIntervalWithTraceNamePrefix:triggerUserNotification:errorOut:"), prefix, notification, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) CollectThenClearCurrentSettingWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("collectThenClearCurrentSettingWithTraceNamePrefix:triggerUserNotification:errorOut:"), prefix, notification, objectivec.IObjectSliceToNSArray(out))
+func (p PTPassiveTraceConfig) CollectThenClearCurrentSettingWithTraceNamePrefixTriggerUserNotificationErrorOut(prefix objectivec.IObject, notification bool, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("collectThenClearCurrentSettingWithTraceNamePrefix:triggerUserNotification:errorOut:"), prefix, notification, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) CollectWithStartDateEndDateTraceNamePrefixTriggerUserNotificationErrorOut(date objectivec.IObject, date2 objectivec.IObject, prefix objectivec.IObject, notification bool, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("collectWithStartDate:endDate:traceNamePrefix:triggerUserNotification:errorOut:"), date, date2, prefix, notification, objectivec.IObjectSliceToNSArray(out))
+func (p PTPassiveTraceConfig) CollectWithStartDateEndDateTraceNamePrefixTriggerUserNotificationErrorOut(date objectivec.IObject, date2 objectivec.IObject, prefix objectivec.IObject, notification bool, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("collectWithStartDate:endDate:traceNamePrefix:triggerUserNotification:errorOut:"), date, date2, prefix, notification, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectAppInFocus(focus []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectAppInFocus:"), objectivec.IObjectSliceToNSArray(focus))
+func (p PTPassiveTraceConfig) FetchCollectAppInFocus(focus *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectAppInFocus:"), unsafe.Pointer(focus))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectLoggingAppLaunch(launch []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingAppLaunch:"), objectivec.IObjectSliceToNSArray(launch))
+func (p PTPassiveTraceConfig) FetchCollectLoggingAppLaunch(launch *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingAppLaunch:"), unsafe.Pointer(launch))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectLoggingHangs(hangs []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingHangs:"), objectivec.IObjectSliceToNSArray(hangs))
+func (p PTPassiveTraceConfig) FetchCollectLoggingHangs(hangs *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingHangs:"), unsafe.Pointer(hangs))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectLoggingMetalFramePacing(pacing []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingMetalFramePacing:"), objectivec.IObjectSliceToNSArray(pacing))
+func (p PTPassiveTraceConfig) FetchCollectLoggingMetalFramePacing(pacing *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingMetalFramePacing:"), unsafe.Pointer(pacing))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectLoggingPerfPowerMetrics(metrics []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingPerfPowerMetrics:"), objectivec.IObjectSliceToNSArray(metrics))
+func (p PTPassiveTraceConfig) FetchCollectLoggingPerfPowerMetrics(metrics *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingPerfPowerMetrics:"), unsafe.Pointer(metrics))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectLoggingScrolling(scrolling []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingScrolling:"), objectivec.IObjectSliceToNSArray(scrolling))
+func (p PTPassiveTraceConfig) FetchCollectLoggingScrolling(scrolling *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingScrolling:"), unsafe.Pointer(scrolling))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectLoggingUserInteraction(interaction []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingUserInteraction:"), objectivec.IObjectSliceToNSArray(interaction))
+func (p PTPassiveTraceConfig) FetchCollectLoggingUserInteraction(interaction *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLoggingUserInteraction:"), unsafe.Pointer(interaction))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectLookbackInterval(interval []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLookbackInterval:"), objectivec.IObjectSliceToNSArray(interval))
+func (p PTPassiveTraceConfig) FetchCollectLookbackInterval(interval *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectLookbackInterval:"), unsafe.Pointer(interval))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCollectMSS(mss []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectMSS:"), objectivec.IObjectSliceToNSArray(mss))
+func (p PTPassiveTraceConfig) FetchCollectMSS(mss *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectMSS:"), unsafe.Pointer(mss))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchCurrentSetting(setting []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCurrentSetting:"), objectivec.IObjectSliceToNSArray(setting))
+func (p PTPassiveTraceConfig) FetchCurrentSetting(setting *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCurrentSetting:"), unsafe.Pointer(setting))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchMSSPMICycleInterval(interval []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchMSSPMICycleInterval:"), objectivec.IObjectSliceToNSArray(interval))
+func (p PTPassiveTraceConfig) FetchMSSPMICycleInterval(interval *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchMSSPMICycleInterval:"), unsafe.Pointer(interval))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchMetalPerDrawableSignpostsEnabled(enabled []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchMetalPerDrawableSignpostsEnabled:"), objectivec.IObjectSliceToNSArray(enabled))
+func (p PTPassiveTraceConfig) FetchMetalPerDrawableSignpostsEnabled(enabled *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchMetalPerDrawableSignpostsEnabled:"), unsafe.Pointer(enabled))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchPerfPowerMetricMonitorEnabled(enabled []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchPerfPowerMetricMonitorEnabled:"), objectivec.IObjectSliceToNSArray(enabled))
+func (p PTPassiveTraceConfig) FetchPerfPowerMetricMonitorEnabled(enabled *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchPerfPowerMetricMonitorEnabled:"), unsafe.Pointer(enabled))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchPerfPowerMetricMonitoredProcesses(processes []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchPerfPowerMetricMonitoredProcesses:"), objectivec.IObjectSliceToNSArray(processes))
+func (p PTPassiveTraceConfig) FetchPerfPowerMetricMonitoredProcesses(processes *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchPerfPowerMetricMonitoredProcesses:"), unsafe.Pointer(processes))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) FetchRecordingStartDate(date []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchRecordingStartDate:"), objectivec.IObjectSliceToNSArray(date))
+func (p PTPassiveTraceConfig) FetchRecordingStartDate(date *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchRecordingStartDate:"), unsafe.Pointer(date))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) InstrumentationConfigLocked(locked []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("instrumentationConfigLocked:"), objectivec.IObjectSliceToNSArray(locked))
+func (p PTPassiveTraceConfig) InstrumentationConfigLocked(locked *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("instrumentationConfigLocked:"), unsafe.Pointer(locked))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) PingServiceErrorOut(service objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("pingService:errorOut:"), service, objectivec.IObjectSliceToNSArray(out))
+func (p PTPassiveTraceConfig) PingServiceErrorOut(service objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("pingService:errorOut:"), service, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
-func (p PTPassiveTraceConfig) ResetPassiveCollectionSettings(settings []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("resetPassiveCollectionSettings:"), objectivec.IObjectSliceToNSArray(settings))
+func (p PTPassiveTraceConfig) ResetPassiveCollectionSettings(settings *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("resetPassiveCollectionSettings:"), unsafe.Pointer(settings))
 	return rv
 }
 func (p PTPassiveTraceConfig) UpdateCollectAppInFocus(focus objectivec.IObject) objectivec.IObject {
@@ -349,8 +350,8 @@ func (p PTPassiveTraceConfig) UpdateRecordingStartDate(date objectivec.IObject) 
 	return objectivec.Object{ID: rv}
 }
 
-func (_PTPassiveTraceConfigClass PTPassiveTraceConfigClass) SharedConfig(config []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTPassiveTraceConfigClass.class), objc.Sel("sharedConfig:"), objectivec.IObjectSliceToNSArray(config))
+func (_PTPassiveTraceConfigClass PTPassiveTraceConfigClass) SharedConfig(config *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTPassiveTraceConfigClass.class), objc.Sel("sharedConfig:"), unsafe.Pointer(config))
 	return objectivec.Object{ID: rv}
 }
 func (_PTPassiveTraceConfigClass PTPassiveTraceConfigClass) SmallMSSPMIInterval() uint64 {

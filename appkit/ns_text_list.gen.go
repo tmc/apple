@@ -356,7 +356,7 @@ func (t NSTextList) MarkerForItemNumber(itemNumber int) string {
 	return foundation.NSStringFromID(rv).String()
 }
 func (t NSTextList) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the marker format string used by the receiver.

@@ -1652,7 +1652,7 @@ func (c CSSearchableItemAttributeSet) InitWithCoder(coder foundation.INSCoder) C
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (c CSSearchableItemAttributeSet) SetValueForCustomKey(value foundation.NSSecureCoding, key ICSCustomAttributeKey) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setValue:forCustomKey:"), value, key)
+	objc.Send[struct{}](c.ID, objc.Sel("setValue:forCustomKey:"), value, key)
 }
 
 // Returns the value associated with the specified custom attribute key.
@@ -1671,10 +1671,10 @@ func (c CSSearchableItemAttributeSet) ValueForCustomKey(key ICSCustomAttributeKe
 
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableItemAttributeSet/move(from:)
 func (c CSSearchableItemAttributeSet) MoveFrom(sourceAttributeSet ICSSearchableItemAttributeSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("moveFrom:"), sourceAttributeSet)
+	objc.Send[struct{}](c.ID, objc.Sel("moveFrom:"), sourceAttributeSet)
 }
 func (c CSSearchableItemAttributeSet) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether the mail or messages content

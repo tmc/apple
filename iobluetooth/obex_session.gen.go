@@ -239,7 +239,7 @@ func NewOBEXSession() OBEXSession {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSession/clientHandleIncomingData(_:)
 func (o OBEXSession) ClientHandleIncomingData(event *OBEXTransportEvent) {
-	objc.Send[objc.ID](o.ID, objc.Sel("clientHandleIncomingData:"), unsafe.Pointer(event))
+	objc.Send[struct{}](o.ID, objc.Sel("clientHandleIncomingData:"), unsafe.Pointer(event))
 }
 
 // You must override this - it will be called when the transport connection
@@ -844,7 +844,7 @@ func (o OBEXSession) SendDataToTransportDataLength(inDataToSend unsafe.Pointer, 
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSession/serverHandleIncomingData(_:)
 func (o OBEXSession) ServerHandleIncomingData(event *OBEXTransportEvent) {
-	objc.Send[objc.ID](o.ID, objc.Sel("serverHandleIncomingData:"), unsafe.Pointer(event))
+	objc.Send[struct{}](o.ID, objc.Sel("serverHandleIncomingData:"), unsafe.Pointer(event))
 }
 
 // Sets the C-API callback used when the session recieves data.
@@ -862,7 +862,7 @@ func (o OBEXSession) ServerHandleIncomingData(event *OBEXTransportEvent) {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSession/setEventCallback(_:)
 func (o OBEXSession) SetEventCallback(inEventCallback OBEXSessionEventCallback) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setEventCallback:"), inEventCallback)
+	objc.Send[struct{}](o.ID, objc.Sel("setEventCallback:"), inEventCallback)
 }
 
 // Sets the C-API callback refCon used when the session recieves data.
@@ -878,7 +878,7 @@ func (o OBEXSession) SetEventCallback(inEventCallback OBEXSessionEventCallback) 
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSession/setEventRefCon(_:)
 func (o OBEXSession) SetEventRefCon(inRefCon unsafe.Pointer) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setEventRefCon:"), inRefCon)
+	objc.Send[struct{}](o.ID, objc.Sel("setEventRefCon:"), inRefCon)
 }
 
 // Allow you to set a selector to be called when events occur on the OBEX
@@ -897,5 +897,5 @@ func (o OBEXSession) SetEventRefCon(inRefCon unsafe.Pointer) {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/OBEXSession/setEventSelector(_:target:refCon:)
 func (o OBEXSession) SetEventSelectorTargetRefCon(inEventSelector objc.SEL, inEventSelectorTarget objectivec.IObject, inUserRefCon uintptr) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setEventSelector:target:refCon:"), inEventSelector, inEventSelectorTarget, inUserRefCon)
+	objc.Send[struct{}](o.ID, objc.Sel("setEventSelector:target:refCon:"), inEventSelector, inEventSelectorTarget, inUserRefCon)
 }

@@ -331,7 +331,7 @@ func NewTableRowViewWithFrame(frameRect corefoundation.CGRect) NSTableRowView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableRowView/drawBackground(in:)
 func (t NSTableRowView) DrawBackgroundInRect(dirtyRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawBackgroundInRect:"), dirtyRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawBackgroundInRect:"), dirtyRect)
 }
 
 // Draws the row’s dragging destination feedback when the entire row is a
@@ -350,7 +350,7 @@ func (t NSTableRowView) DrawBackgroundInRect(dirtyRect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableRowView/drawDraggingDestinationFeedback(in:)
 func (t NSTableRowView) DrawDraggingDestinationFeedbackInRect(dirtyRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawDraggingDestinationFeedbackInRect:"), dirtyRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawDraggingDestinationFeedbackInRect:"), dirtyRect)
 }
 
 // Draws the selected row.
@@ -369,7 +369,7 @@ func (t NSTableRowView) DrawDraggingDestinationFeedbackInRect(dirtyRect corefoun
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableRowView/drawSelection(in:)
 func (t NSTableRowView) DrawSelectionInRect(dirtyRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawSelectionInRect:"), dirtyRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawSelectionInRect:"), dirtyRect)
 }
 
 // Draws the horizontal separator between table rows.
@@ -386,7 +386,7 @@ func (t NSTableRowView) DrawSelectionInRect(dirtyRect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableRowView/drawSeparator(in:)
 func (t NSTableRowView) DrawSeparatorInRect(dirtyRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawSeparatorInRect:"), dirtyRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawSeparatorInRect:"), dirtyRect)
 }
 
 // Provides access to the given view at a particular column.

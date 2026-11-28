@@ -429,7 +429,7 @@ func NewPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/mouseEntered(with:frame:in:)
 func (p NSPathCell) MouseEnteredWithFrameInView(event INSEvent, frame corefoundation.CGRect, view INSView) {
-	objc.Send[objc.ID](p.ID, objc.Sel("mouseEntered:withFrame:inView:"), event, frame, view)
+	objc.Send[struct{}](p.ID, objc.Sel("mouseEntered:withFrame:inView:"), event, frame, view)
 }
 
 // Hides the cell component over which the mouse is hovering.
@@ -442,7 +442,7 @@ func (p NSPathCell) MouseEnteredWithFrameInView(event INSEvent, frame corefounda
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPathCell/mouseExited(with:frame:in:)
 func (p NSPathCell) MouseExitedWithFrameInView(event INSEvent, frame corefoundation.CGRect, view INSView) {
-	objc.Send[objc.ID](p.ID, objc.Sel("mouseExited:withFrame:inView:"), event, frame, view)
+	objc.Send[struct{}](p.ID, objc.Sel("mouseExited:withFrame:inView:"), event, frame, view)
 }
 
 // Returns the current rectangle being displayed for a given path component
@@ -497,7 +497,7 @@ func (p NSPathCell) PathComponentCellAtPointWithFrameInView(point corefoundation
 //
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 func (p NSPathCell) PanelDidChangeToDirectoryURL(sender objectivec.IObject, url foundation.NSURL) {
-	objc.Send[objc.ID](p.ID, objc.Sel("panel:didChangeToDirectoryURL:"), sender, url)
+	objc.Send[struct{}](p.ID, objc.Sel("panel:didChangeToDirectoryURL:"), sender, url)
 }
 
 // [NSSavePanel]: Optional — Sent when the user changes the current type.
@@ -505,7 +505,7 @@ func (p NSPathCell) PanelDidChangeToDirectoryURL(sender objectivec.IObject, url 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOpenSavePanelDelegate/panel(_:didSelect:)
 func (p NSPathCell) PanelDidSelectType(sender objectivec.IObject, type_ uniformtypeidentifiers.UTType) {
-	objc.Send[objc.ID](p.ID, objc.Sel("panel:didSelectType:"), sender, type_)
+	objc.Send[struct{}](p.ID, objc.Sel("panel:didSelectType:"), sender, type_)
 }
 
 // [NSSavePanel]: Optional — Sent when the content type popup is displayed
@@ -526,7 +526,7 @@ func (p NSPathCell) PanelDisplayNameForType(sender objectivec.IObject, type_ uni
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOpenSavePanelDelegate/panelSelectionDidChange(_:)
 func (p NSPathCell) PanelSelectionDidChange(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("panelSelectionDidChange:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("panelSelectionDidChange:"), sender)
 }
 
 // Asks the delegate whether the specified URL should be enabled in the Open
@@ -629,7 +629,7 @@ func (p NSPathCell) PanelValidateURLError(sender objectivec.IObject, url foundat
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOpenSavePanelDelegate/panel(_:willExpand:)
 func (p NSPathCell) PanelWillExpand(sender objectivec.IObject, expanding bool) {
-	objc.Send[objc.ID](p.ID, objc.Sel("panel:willExpand:"), sender, expanding)
+	objc.Send[struct{}](p.ID, objc.Sel("panel:willExpand:"), sender, expanding)
 }
 
 // Implemented to override the default action of enabling or disabling a

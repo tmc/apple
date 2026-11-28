@@ -120,10 +120,10 @@ func (w WSHIDEventDeliveryObserverServer) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (w WSHIDEventDeliveryObserverServer) Activate() {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("activate"))
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("activate"))
 }
 func (w WSHIDEventDeliveryObserverServer) AppendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("appendDescriptionToStream:"), stream)
 }
 func (w WSHIDEventDeliveryObserverServer) DeliveryObserverServiceForAuditToken(token objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](w.ID, objc.Sel("deliveryObserverServiceForAuditToken:"), token)

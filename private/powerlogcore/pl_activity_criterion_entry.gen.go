@@ -116,14 +116,14 @@ func NewPLActivityCriterionEntry() PLActivityCriterionEntry {
 }
 
 func (p PLActivityCriterionEntry) ScheduleEntryListener() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleEntryListener"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("scheduleEntryListener"))
 }
 
 var _plactivitycriterionentry_setcriterionblock_p0_key byte
 
 func (p PLActivityCriterionEntry) SetCriterionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setCriterionBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setCriterionBlock:"), _block0)
 }
 func (p PLActivityCriterionEntry) InitWithEntryKeyWithCriterionBlock(key objectivec.IObject, block VoidHandler) PLActivityCriterionEntry {
 	_block1, _ := NewVoidBlock(block)

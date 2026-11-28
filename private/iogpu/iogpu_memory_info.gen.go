@@ -122,7 +122,7 @@ func (i IOGPUMemoryInfo) AddDataSource(source VoidHandler) unsafe.Pointer {
 	return unsafe.Pointer(rv)
 }
 func (i IOGPUMemoryInfo) AddResourceToList(list objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addResourceToList:"), list)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addResourceToList:"), list)
 }
 func (i IOGPUMemoryInfo) AnnotationList() corefoundation.CFArrayRef {
 	rv := objc.SendIfResponds[corefoundation.CFArrayRef](i.ID, objc.Sel("annotationList"))
@@ -133,19 +133,19 @@ func (i IOGPUMemoryInfo) GetAnnotationListAndEmitResourceInfo() corefoundation.C
 	return corefoundation.CFArrayRef(rv)
 }
 func (i IOGPUMemoryInfo) Lock() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("lock"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("lock"))
 }
 func (i IOGPUMemoryInfo) RemoveDataSource(source unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeDataSource:"), source)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeDataSource:"), source)
 }
 func (i IOGPUMemoryInfo) RemoveResourceFromList(list objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeResourceFromList:"), list)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeResourceFromList:"), list)
 }
 func (i IOGPUMemoryInfo) Shutdown() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("shutdown"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("shutdown"))
 }
 func (i IOGPUMemoryInfo) Unlock() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("unlock"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("unlock"))
 }
 
 // AddDataSourceSync is a synchronous wrapper around [IOGPUMemoryInfo.AddDataSource].

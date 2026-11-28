@@ -292,7 +292,7 @@ func (m MTKMesh) InitWithMeshDeviceError(mesh objectivec.IObject, device metal.M
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 // [MDLMesh]: https://developer.apple.com/documentation/ModelIO/MDLMesh
-func (_MTKMeshClass MTKMeshClass) NewMeshesFromAssetDeviceSourceMeshesError(asset *uintptr, device metal.MTLDevice, sourceMeshes *foundation.NSArray) ([]MTKMesh, error) {
+func (_MTKMeshClass MTKMeshClass) NewMeshesFromAssetDeviceSourceMeshesError(asset *uintptr, device metal.MTLDevice, sourceMeshes *objc.ID) ([]MTKMesh, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](objc.ID(_MTKMeshClass.class), objc.Sel("newMeshesFromAsset:device:sourceMeshes:error:"), asset, device, unsafe.Pointer(sourceMeshes), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {

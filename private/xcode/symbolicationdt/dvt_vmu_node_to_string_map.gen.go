@@ -149,17 +149,17 @@ func (d DvtVMUNodeToStringMap) Count() uint32 {
 	return rv
 }
 func (d DvtVMUNodeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMUNodeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
 	_block0, _ := NewVoidBlock(strings)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
 }
 func (d DvtVMUNodeToStringMap) ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resymbolicateObjectDescriptionStringsWithGraph:"), graph)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resymbolicateObjectDescriptionStringsWithGraph:"), graph)
 }
 func (d DvtVMUNodeToStringMap) SetStringForNode(string_ objectivec.IObject, node uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setString:forNode:"), string_, node)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setString:forNode:"), string_, node)
 }
 func (d DvtVMUNodeToStringMap) StringForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stringForNode:"), node)

@@ -132,7 +132,7 @@ func NewGTMioHeatmapHistogramWithHeatmapNumBuckets(heatmap objectivec.IObject, b
 }
 
 func (g GTMioHeatmapHistogram) _generate() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_generate"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_generate"))
 }
 
 // Generate is an exported wrapper for the private method _generate.

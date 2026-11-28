@@ -31,7 +31,6 @@ import (
 
 	"github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/foundation"
 )
 
 func main() {
@@ -75,8 +74,7 @@ func main() {
 			*status = avfaudio.AVAudioConverterInputStatus_HaveData
 			return in.AVAudioBuffer
 		}
-		var nsErr foundation.NSError
-		conv.ConvertToBufferErrorWithInputFromBlock(out, nsErr, inputBlock)
+		conv.ConvertToBufferErrorWithInputFromBlock(out, nil, inputBlock)
 
 		nFrames := int(out.FrameLength())
 		if nFrames == 0 {

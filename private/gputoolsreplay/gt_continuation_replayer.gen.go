@@ -99,7 +99,7 @@ func NewGTContinuationReplayer() GTContinuationReplayer {
 }
 
 func (g GTContinuationReplayer) Dispatch() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatch"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatch"))
 }
 func (g GTContinuationReplayer) InitWithQueueBlock(queue objectivec.IObject, block VoidHandler) GTContinuationReplayer {
 	_block1, _ := NewVoidBlock(block)

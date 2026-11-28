@@ -148,7 +148,7 @@ func (c CaptureMTLCounterSampleBuffer) ResolveCounterRange(range_ foundation.NSR
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCounterSampleBuffer) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLCounterSampleBuffer) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLCounterSampleBuffer {
 	rv := objc.SendIfResponds[CaptureMTLCounterSampleBuffer](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

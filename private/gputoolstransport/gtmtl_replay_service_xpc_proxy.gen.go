@@ -170,10 +170,10 @@ func (g GTMTLReplayServiceXPCProxy) Decode(decode objectivec.IObject) objectivec
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayServiceXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTMTLReplayServiceXPCProxy) Display(display objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("display:"), display)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("display:"), display)
 }
 func (g GTMTLReplayServiceXPCProxy) Fetch(fetch objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fetch:"), fetch)
@@ -229,7 +229,7 @@ func (g GTMTLReplayServiceXPCProxy) Shaderdebug(shaderdebug objectivec.IObject) 
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayServiceXPCProxy) TerminateProcess() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("terminateProcess"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("terminateProcess"))
 }
 func (g GTMTLReplayServiceXPCProxy) Update(update objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:"), update)

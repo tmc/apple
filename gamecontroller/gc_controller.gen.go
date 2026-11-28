@@ -365,7 +365,7 @@ func (_GCControllerClass GCControllerClass) Controllers() []GCController {
 // [GCControllerDidConnect]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/GCControllerDidConnect
 func (_GCControllerClass GCControllerClass) StartWirelessControllerDiscoveryWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_GCControllerClass.class), objc.Sel("startWirelessControllerDiscoveryWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_GCControllerClass.class), objc.Sel("startWirelessControllerDiscoveryWithCompletionHandler:"), _block0)
 }
 
 // Stops searching for nearby wireless controllers.
@@ -380,7 +380,7 @@ func (_GCControllerClass GCControllerClass) StartWirelessControllerDiscoveryWith
 //
 // See: https://developer.apple.com/documentation/GameController/GCController/stopWirelessControllerDiscovery()
 func (_GCControllerClass GCControllerClass) StopWirelessControllerDiscovery() {
-	objc.Send[objc.ID](objc.ID(_GCControllerClass.class), objc.Sel("stopWirelessControllerDiscovery"))
+	objc.Send[struct{}](objc.ID(_GCControllerClass.class), objc.Sel("stopWirelessControllerDiscovery"))
 }
 
 // Returns a Boolean value that indicates whether the framework supports the

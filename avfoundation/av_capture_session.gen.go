@@ -380,7 +380,7 @@ func NewCaptureSession() AVCaptureSession {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/beginConfiguration()
 func (c AVCaptureSession) BeginConfiguration() {
-	objc.Send[objc.ID](c.ID, objc.Sel("beginConfiguration"))
+	objc.Send[struct{}](c.ID, objc.Sel("beginConfiguration"))
 }
 
 // Commits one or more changes to a running capture session’s configuration
@@ -388,7 +388,7 @@ func (c AVCaptureSession) BeginConfiguration() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/commitConfiguration()
 func (c AVCaptureSession) CommitConfiguration() {
-	objc.Send[objc.ID](c.ID, objc.Sel("commitConfiguration"))
+	objc.Send[struct{}](c.ID, objc.Sel("commitConfiguration"))
 }
 
 // Determines whether you can configure a capture session with the specified
@@ -446,7 +446,7 @@ func (c AVCaptureSession) CanAddInput(input IAVCaptureInput) bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/addInput(_:)
 func (c AVCaptureSession) AddInput(input IAVCaptureInput) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addInput:"), input)
+	objc.Send[struct{}](c.ID, objc.Sel("addInput:"), input)
 }
 
 // Removes an input from the session.
@@ -459,7 +459,7 @@ func (c AVCaptureSession) AddInput(input IAVCaptureInput) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/removeInput(_:)
 func (c AVCaptureSession) RemoveInput(input IAVCaptureInput) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeInput:"), input)
+	objc.Send[struct{}](c.ID, objc.Sel("removeInput:"), input)
 }
 
 // Determines whether you can add an output to a session.
@@ -510,7 +510,7 @@ func (c AVCaptureSession) CanAddOutput(output IAVCaptureOutput) bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/addOutput(_:)
 func (c AVCaptureSession) AddOutput(output IAVCaptureOutput) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addOutput:"), output)
+	objc.Send[struct{}](c.ID, objc.Sel("addOutput:"), output)
 }
 
 // Removes an output from a capture session.
@@ -523,7 +523,7 @@ func (c AVCaptureSession) AddOutput(output IAVCaptureOutput) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/removeOutput(_:)
 func (c AVCaptureSession) RemoveOutput(output IAVCaptureOutput) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeOutput:"), output)
+	objc.Send[struct{}](c.ID, objc.Sel("removeOutput:"), output)
 }
 
 // Adds a connection to the capture session.
@@ -542,7 +542,7 @@ func (c AVCaptureSession) RemoveOutput(output IAVCaptureOutput) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/addConnection(_:)
 func (c AVCaptureSession) AddConnection(connection IAVCaptureConnection) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addConnection:"), connection)
+	objc.Send[struct{}](c.ID, objc.Sel("addConnection:"), connection)
 }
 
 // Determines whether a you can add a connection to a capture session.
@@ -573,7 +573,7 @@ func (c AVCaptureSession) CanAddConnection(connection IAVCaptureConnection) bool
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/addInputWithNoConnections(_:)
 func (c AVCaptureSession) AddInputWithNoConnections(input IAVCaptureInput) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addInputWithNoConnections:"), input)
+	objc.Send[struct{}](c.ID, objc.Sel("addInputWithNoConnections:"), input)
 }
 
 // Adds a capture output to the session without forming any connections.
@@ -590,7 +590,7 @@ func (c AVCaptureSession) AddInputWithNoConnections(input IAVCaptureInput) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/addOutputWithNoConnections(_:)
 func (c AVCaptureSession) AddOutputWithNoConnections(output IAVCaptureOutput) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addOutputWithNoConnections:"), output)
+	objc.Send[struct{}](c.ID, objc.Sel("addOutputWithNoConnections:"), output)
 }
 
 // Removes a capture connection from the session.
@@ -603,7 +603,7 @@ func (c AVCaptureSession) AddOutputWithNoConnections(output IAVCaptureOutput) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/removeConnection(_:)
 func (c AVCaptureSession) RemoveConnection(connection IAVCaptureConnection) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeConnection:"), connection)
+	objc.Send[struct{}](c.ID, objc.Sel("removeConnection:"), connection)
 }
 
 // Tells the session to run deferred start when appropriate.
@@ -629,7 +629,7 @@ func (c AVCaptureSession) RemoveConnection(connection IAVCaptureConnection) {
 //
 // [CAMetalLayer]: https://developer.apple.com/documentation/QuartzCore/CAMetalLayer
 func (c AVCaptureSession) RunDeferredStartWhenNeeded() {
-	objc.Send[objc.ID](c.ID, objc.Sel("runDeferredStartWhenNeeded"))
+	objc.Send[struct{}](c.ID, objc.Sel("runDeferredStartWhenNeeded"))
 }
 
 // Sets a delegate object for the session to call when performing deferred
@@ -681,7 +681,7 @@ func (c AVCaptureSession) RunDeferredStartWhenNeeded() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/setDeferredStartDelegate(_:deferredStartDelegateCallbackQueue:)
 func (c AVCaptureSession) SetDeferredStartDelegateDeferredStartDelegateCallbackQueue(deferredStartDelegate AVCaptureSessionDeferredStartDelegate, deferredStartDelegateCallbackQueue dispatch.Queue) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setDeferredStartDelegate:deferredStartDelegateCallbackQueue:"), deferredStartDelegate, uintptr(deferredStartDelegateCallbackQueue.Handle()))
+	objc.Send[struct{}](c.ID, objc.Sel("setDeferredStartDelegate:deferredStartDelegateCallbackQueue:"), deferredStartDelegate, uintptr(deferredStartDelegateCallbackQueue.Handle()))
 }
 
 // Returns a Boolean value that indicates whether a capture session add the
@@ -721,7 +721,7 @@ func (c AVCaptureSession) CanAddControl(control IAVCaptureControl) bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/addControl(_:)
 func (c AVCaptureSession) AddControl(control IAVCaptureControl) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addControl:"), control)
+	objc.Send[struct{}](c.ID, objc.Sel("addControl:"), control)
 }
 
 // Removes a control from a capture session.
@@ -734,7 +734,7 @@ func (c AVCaptureSession) AddControl(control IAVCaptureControl) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/removeControl(_:)
 func (c AVCaptureSession) RemoveControl(control IAVCaptureControl) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeControl:"), control)
+	objc.Send[struct{}](c.ID, objc.Sel("removeControl:"), control)
 }
 
 // Sets a delegate object for the system to call when it activates and
@@ -759,7 +759,7 @@ func (c AVCaptureSession) RemoveControl(control IAVCaptureControl) {
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 func (c AVCaptureSession) SetControlsDelegateQueue(controlsDelegate AVCaptureSessionControlsDelegate, controlsDelegateCallbackQueue dispatch.Queue) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setControlsDelegate:queue:"), controlsDelegate, uintptr(controlsDelegateCallbackQueue.Handle()))
+	objc.Send[struct{}](c.ID, objc.Sel("setControlsDelegate:queue:"), controlsDelegate, uintptr(controlsDelegateCallbackQueue.Handle()))
 }
 
 // Starts the flow of data through the capture pipeline.
@@ -775,7 +775,7 @@ func (c AVCaptureSession) SetControlsDelegateQueue(controlsDelegate AVCaptureSes
 //
 // [runtimeErrorNotification]: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/runtimeErrorNotification
 func (c AVCaptureSession) StartRunning() {
-	objc.Send[objc.ID](c.ID, objc.Sel("startRunning"))
+	objc.Send[struct{}](c.ID, objc.Sel("startRunning"))
 }
 
 // Stops the flow of data through the capture pipeline.
@@ -788,7 +788,7 @@ func (c AVCaptureSession) StartRunning() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/stopRunning()
 func (c AVCaptureSession) StopRunning() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopRunning"))
+	objc.Send[struct{}](c.ID, objc.Sel("stopRunning"))
 }
 
 // A preset value that indicates the quality level or bit rate of the output.

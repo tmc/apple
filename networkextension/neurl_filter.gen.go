@@ -126,7 +126,7 @@ func NewURLFilter() NEURLFilter {
 // [NEURLFilter.Verdict]: https://developer.apple.com/documentation/NetworkExtension/NEURLFilter/Verdict
 func (_NEURLFilterClass NEURLFilterClass) VerdictForURLCompletionHandler(url foundation.NSURL, completionHandler NEURLFilterVerdictHandler) {
 	_block1, _ := NewNEURLFilterVerdictBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NEURLFilterClass.class), objc.Sel("verdictForURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](objc.ID(_NEURLFilterClass.class), objc.Sel("verdictForURL:completionHandler:"), url, _block1)
 }
 
 // VerdictForURL is a synchronous wrapper around [NEURLFilter.VerdictForURLCompletionHandler].

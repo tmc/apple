@@ -114,7 +114,7 @@ func NewSLDataTimelineSessionSnapshotEntryWithXPCObject(xPCObject objectivec.IOb
 
 func (s SLDataTimelineSessionSnapshotEntry) ProcessesApplyBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processesApplyBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("processesApplyBlock:"), _block0)
 }
 
 func (s SLDataTimelineSessionSnapshotEntry) ForegroundAppPID() int32 {

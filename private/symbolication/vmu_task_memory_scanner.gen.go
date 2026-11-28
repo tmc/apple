@@ -337,7 +337,7 @@ type IVMUTaskMemoryScanner interface {
 	_addThreadNodesFromTask()
 	_buildRegionFirstBlockIndexOnPageArrays()
 	_cachedVariantForGenericInfoVariantKey(info objectivec.IObject, key uint64) objectivec.IObject
-	_callRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ []objectivec.IObject, block VoidHandler) bool
+	_callRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ *objc.ID, block VoidHandler) bool
 	_destroyLinearClassInfos()
 	_findMarkedAbandonedBlocks()
 	_findSwiftClassesInExclaveCore()
@@ -525,7 +525,7 @@ func NewVMUTaskMemoryScannerWithVMUTaskOptions(vMUTask objectivec.IObject, optio
 }
 
 func (v VMUTaskMemoryScanner) _addSpecialNodesFromTask() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_addSpecialNodesFromTask"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_addSpecialNodesFromTask"))
 }
 
 // AddSpecialNodesFromTask is an exported wrapper for the private method _addSpecialNodesFromTask.
@@ -543,7 +543,7 @@ func (v VMUTaskMemoryScanner) CanAddSpecialNodesFromTask() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_addSpecialNodesFromTask"))
 }
 func (v VMUTaskMemoryScanner) _addThreadNodesFromTask() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_addThreadNodesFromTask"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_addThreadNodesFromTask"))
 }
 
 // AddThreadNodesFromTask is an exported wrapper for the private method _addThreadNodesFromTask.
@@ -561,7 +561,7 @@ func (v VMUTaskMemoryScanner) CanAddThreadNodesFromTask() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_addThreadNodesFromTask"))
 }
 func (v VMUTaskMemoryScanner) _buildRegionFirstBlockIndexOnPageArrays() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_buildRegionFirstBlockIndexOnPageArrays"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_buildRegionFirstBlockIndexOnPageArrays"))
 }
 
 // BuildRegionFirstBlockIndexOnPageArrays is an exported wrapper for the private method _buildRegionFirstBlockIndexOnPageArrays.
@@ -596,14 +596,14 @@ func (v VMUTaskMemoryScanner) CachedVariantForGenericInfoVariantKey(info objecti
 func (v VMUTaskMemoryScanner) CanCachedVariantForGenericInfoVariantKey() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_cachedVariantForGenericInfo:variantKey:"))
 }
-func (v VMUTaskMemoryScanner) _callRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ []objectivec.IObject, block VoidHandler) bool {
+func (v VMUTaskMemoryScanner) _callRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ *objc.ID, block VoidHandler) bool {
 	_block2, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_callRemoteMallocEnumerators:error:block:"), enumerators, error_, _block2)
 	return rv
 }
 
 // CallRemoteMallocEnumeratorsErrorBlock is an exported wrapper for the private method _callRemoteMallocEnumeratorsErrorBlock.
-func (v VMUTaskMemoryScanner) CallRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ []objectivec.IObject, block VoidHandler) (bool, error) {
+func (v VMUTaskMemoryScanner) CallRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ *objc.ID, block VoidHandler) (bool, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_callRemoteMallocEnumerators:error:block:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_callRemoteMallocEnumerators:error:block:"}
 		return false, err
@@ -616,7 +616,7 @@ func (v VMUTaskMemoryScanner) CanCallRemoteMallocEnumeratorsErrorBlock() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_callRemoteMallocEnumerators:error:block:"))
 }
 func (v VMUTaskMemoryScanner) _destroyLinearClassInfos() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_destroyLinearClassInfos"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_destroyLinearClassInfos"))
 }
 
 // DestroyLinearClassInfos is an exported wrapper for the private method _destroyLinearClassInfos.
@@ -634,7 +634,7 @@ func (v VMUTaskMemoryScanner) CanDestroyLinearClassInfos() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_destroyLinearClassInfos"))
 }
 func (v VMUTaskMemoryScanner) _findMarkedAbandonedBlocks() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_findMarkedAbandonedBlocks"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_findMarkedAbandonedBlocks"))
 }
 
 // FindMarkedAbandonedBlocks is an exported wrapper for the private method _findMarkedAbandonedBlocks.
@@ -652,7 +652,7 @@ func (v VMUTaskMemoryScanner) CanFindMarkedAbandonedBlocks() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_findMarkedAbandonedBlocks"))
 }
 func (v VMUTaskMemoryScanner) _findSwiftClassesInExclaveCore() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_findSwiftClassesInExclaveCore"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_findSwiftClassesInExclaveCore"))
 }
 
 // FindSwiftClassesInExclaveCore is an exported wrapper for the private method _findSwiftClassesInExclaveCore.
@@ -670,7 +670,7 @@ func (v VMUTaskMemoryScanner) CanFindSwiftClassesInExclaveCore() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_findSwiftClassesInExclaveCore"))
 }
 func (v VMUTaskMemoryScanner) _identifyAllocations() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyAllocations"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyAllocations"))
 }
 
 // IdentifyAllocations is an exported wrapper for the private method _identifyAllocations.
@@ -688,7 +688,7 @@ func (v VMUTaskMemoryScanner) CanIdentifyAllocations() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyAllocations"))
 }
 func (v VMUTaskMemoryScanner) _identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable"))
 }
 
 // IdentifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable is an exported wrapper for the private method _identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable.
@@ -706,7 +706,7 @@ func (v VMUTaskMemoryScanner) CanIdentifyAttributeGraphAllocationsIfPreciseIdent
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable"))
 }
 func (v VMUTaskMemoryScanner) _identifyNonObjectsPointedToByTypedIvars() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyNonObjectsPointedToByTypedIvars"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyNonObjectsPointedToByTypedIvars"))
 }
 
 // IdentifyNonObjectsPointedToByTypedIvars is an exported wrapper for the private method _identifyNonObjectsPointedToByTypedIvars.
@@ -724,7 +724,7 @@ func (v VMUTaskMemoryScanner) CanIdentifyNonObjectsPointedToByTypedIvars() bool 
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyNonObjectsPointedToByTypedIvars"))
 }
 func (v VMUTaskMemoryScanner) _identifyNonObjectsPointingToSwiftMetadata() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyNonObjectsPointingToSwiftMetadata"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyNonObjectsPointingToSwiftMetadata"))
 }
 
 // IdentifyNonObjectsPointingToSwiftMetadata is an exported wrapper for the private method _identifyNonObjectsPointingToSwiftMetadata.
@@ -742,7 +742,7 @@ func (v VMUTaskMemoryScanner) CanIdentifyNonObjectsPointingToSwiftMetadata() boo
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyNonObjectsPointingToSwiftMetadata"))
 }
 func (v VMUTaskMemoryScanner) _identifyNonObjectsUsingStackBacktrace() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyNonObjectsUsingStackBacktrace"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyNonObjectsUsingStackBacktrace"))
 }
 
 // IdentifyNonObjectsUsingStackBacktrace is an exported wrapper for the private method _identifyNonObjectsUsingStackBacktrace.
@@ -760,7 +760,7 @@ func (v VMUTaskMemoryScanner) CanIdentifyNonObjectsUsingStackBacktrace() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyNonObjectsUsingStackBacktrace"))
 }
 func (v VMUTaskMemoryScanner) _identifyObjCClassStructureBlocks() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyObjCClassStructureBlocks"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyObjCClassStructureBlocks"))
 }
 
 // IdentifyObjCClassStructureBlocks is an exported wrapper for the private method _identifyObjCClassStructureBlocks.
@@ -778,7 +778,7 @@ func (v VMUTaskMemoryScanner) CanIdentifyObjCClassStructureBlocks() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyObjCClassStructureBlocks"))
 }
 func (v VMUTaskMemoryScanner) _identifyObjectsUsingIsaPointers() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyObjectsUsingIsaPointers"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyObjectsUsingIsaPointers"))
 }
 
 // IdentifyObjectsUsingIsaPointers is an exported wrapper for the private method _identifyObjectsUsingIsaPointers.
@@ -796,7 +796,7 @@ func (v VMUTaskMemoryScanner) CanIdentifyObjectsUsingIsaPointers() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyObjectsUsingIsaPointers"))
 }
 func (v VMUTaskMemoryScanner) _identifySwiftAsyncTaskSlabs() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifySwiftAsyncTaskSlabs"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifySwiftAsyncTaskSlabs"))
 }
 
 // IdentifySwiftAsyncTaskSlabs is an exported wrapper for the private method _identifySwiftAsyncTaskSlabs.
@@ -814,7 +814,7 @@ func (v VMUTaskMemoryScanner) CanIdentifySwiftAsyncTaskSlabs() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifySwiftAsyncTaskSlabs"))
 }
 func (v VMUTaskMemoryScanner) _identifySwiftTypeNameCache() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifySwiftTypeNameCache"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifySwiftTypeNameCache"))
 }
 
 // IdentifySwiftTypeNameCache is an exported wrapper for the private method _identifySwiftTypeNameCache.
@@ -832,7 +832,7 @@ func (v VMUTaskMemoryScanner) CanIdentifySwiftTypeNameCache() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_identifySwiftTypeNameCache"))
 }
 func (v VMUTaskMemoryScanner) _identifyXPCDictionaryStorageReferencedByBlock(block *VMUBlockNode) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyXPCDictionaryStorageReferencedByBlock:"), unsafe.Pointer(block))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyXPCDictionaryStorageReferencedByBlock:"), unsafe.Pointer(block))
 }
 
 // IdentifyXPCDictionaryStorageReferencedByBlock is an exported wrapper for the private method _identifyXPCDictionaryStorageReferencedByBlock.
@@ -872,7 +872,7 @@ func (v VMUTaskMemoryScanner) _initWithTaskOptions(task uint32, options uint64) 
 	return objectivec.Object{ID: rv}
 }
 func (v VMUTaskMemoryScanner) _initializeRegionMallocBlockCounts() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_initializeRegionMallocBlockCounts"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_initializeRegionMallocBlockCounts"))
 }
 
 // InitializeRegionMallocBlockCounts is an exported wrapper for the private method _initializeRegionMallocBlockCounts.
@@ -980,7 +980,7 @@ func (v VMUTaskMemoryScanner) CanRecursivelyIdentifySwiftAsyncTaskSlabsContainer
 	return objc.RespondsToSelector(v.ID, objc.Sel("_recursivelyIdentifySwiftAsyncTaskSlabs:containerRange:remoteBlock:mappedBlock:asyncTaskSlabMetadataIsa:nestingLevel:"))
 }
 func (v VMUTaskMemoryScanner) _registerVariantForGenericInfoVariantKey(variant objectivec.IObject, info objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_registerVariant:forGenericInfo:variantKey:"), variant, info, key)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_registerVariant:forGenericInfo:variantKey:"), variant, info, key)
 }
 
 // RegisterVariantForGenericInfoVariantKey is an exported wrapper for the private method _registerVariantForGenericInfoVariantKey.
@@ -1017,7 +1017,7 @@ func (v VMUTaskMemoryScanner) CanRemoveFalsePositiveLeakedVMregionsFromNodesNode
 	return objc.RespondsToSelector(v.ID, objc.Sel("_removeFalsePositiveLeakedVMregionsFromNodes:nodeCount:recorder:"))
 }
 func (v VMUTaskMemoryScanner) _shortenScannableRangeOfMappedFile(file uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_shortenScannableRangeOfMappedFile:"), file)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_shortenScannableRangeOfMappedFile:"), file)
 }
 
 // ShortenScannableRangeOfMappedFile is an exported wrapper for the private method _shortenScannableRangeOfMappedFile.
@@ -1035,7 +1035,7 @@ func (v VMUTaskMemoryScanner) CanShortenScannableRangeOfMappedFile() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_shortenScannableRangeOfMappedFile:"))
 }
 func (v VMUTaskMemoryScanner) _sortAndClassifyBlocks() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_sortAndClassifyBlocks"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_sortAndClassifyBlocks"))
 }
 
 // SortAndClassifyBlocks is an exported wrapper for the private method _sortAndClassifyBlocks.
@@ -1053,7 +1053,7 @@ func (v VMUTaskMemoryScanner) CanSortAndClassifyBlocks() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_sortAndClassifyBlocks"))
 }
 func (v VMUTaskMemoryScanner) _sortBlocks() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_sortBlocks"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_sortBlocks"))
 }
 
 // SortBlocks is an exported wrapper for the private method _sortBlocks.
@@ -1107,7 +1107,7 @@ func (v VMUTaskMemoryScanner) CanUntypedMallocBlockNodeReferencedFromAddress() b
 	return objc.RespondsToSelector(v.ID, objc.Sel("_untypedMallocBlockNodeReferencedFromAddress:"))
 }
 func (v VMUTaskMemoryScanner) _updateLinearClassInfos() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_updateLinearClassInfos"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_updateLinearClassInfos"))
 }
 
 // UpdateLinearClassInfos is an exported wrapper for the private method _updateLinearClassInfos.
@@ -1126,7 +1126,7 @@ func (v VMUTaskMemoryScanner) CanUpdateLinearClassInfos() bool {
 }
 func (v VMUTaskMemoryScanner) _withOrderedNodeMapper(mapper VoidHandler) {
 	_block0, _ := NewVoidBlock(mapper)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_withOrderedNodeMapper:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_withOrderedNodeMapper:"), _block0)
 }
 
 // WithOrderedNodeMapper is an exported wrapper for the private method _withOrderedNodeMapper.
@@ -1145,7 +1145,7 @@ func (v VMUTaskMemoryScanner) CanWithOrderedNodeMapper() bool {
 }
 func (v VMUTaskMemoryScanner) _withReaderBlockForHeapEnumeration(enumeration VoidHandler) {
 	_block0, _ := NewVoidBlock(enumeration)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_withReaderBlockForHeapEnumeration:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_withReaderBlockForHeapEnumeration:"), _block0)
 }
 
 // WithReaderBlockForHeapEnumeration is an exported wrapper for the private method _withReaderBlockForHeapEnumeration.
@@ -1176,10 +1176,10 @@ func (v VMUTaskMemoryScanner) AddAllNodesFromTaskWithError() (bool, error) {
 
 }
 func (v VMUTaskMemoryScanner) AddMallocNodes(nodes objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addMallocNodes:"), nodes)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addMallocNodes:"), nodes)
 }
 func (v VMUTaskMemoryScanner) AddMallocNodesFromTask() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addMallocNodesFromTask"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addMallocNodesFromTask"))
 }
 func (v VMUTaskMemoryScanner) AddMallocNodesFromTaskWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -1195,7 +1195,7 @@ func (v VMUTaskMemoryScanner) AddMallocNodesFromTaskWithError() (bool, error) {
 
 }
 func (v VMUTaskMemoryScanner) AddRootNodesFromTask() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addRootNodesFromTask"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addRootNodesFromTask"))
 }
 func (v VMUTaskMemoryScanner) AddRootNodesFromTaskWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -1215,21 +1215,21 @@ func (v VMUTaskMemoryScanner) AddressIsInDataSegment(segment uint64) bool {
 	return rv
 }
 func (v VMUTaskMemoryScanner) ApplyTypeOverlayToMutableInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("applyTypeOverlayToMutableInfo:"), info)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("applyTypeOverlayToMutableInfo:"), info)
 }
 func (v VMUTaskMemoryScanner) ClassInfoForObjectAtAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("classInfoForObjectAtAddress:"), address)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUTaskMemoryScanner) ClearCrashReporterInfoForMappedFileRegion() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("clearCrashReporterInfoForMappedFileRegion"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("clearCrashReporterInfoForMappedFileRegion"))
 }
 func (v VMUTaskMemoryScanner) CopyUserMarked() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("copyUserMarked"))
 	return rv
 }
 func (v VMUTaskMemoryScanner) DetachFromTask() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("detachFromTask"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("detachFromTask"))
 }
 func (v VMUTaskMemoryScanner) DoesTargetProcessHaveObjCPatches() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("doesTargetProcessHaveObjCPatches"))
@@ -1277,14 +1277,14 @@ func (v VMUTaskMemoryScanner) LedgerValueForKeyKeyExists(key objectivec.IObject,
 	return rv
 }
 func (v VMUTaskMemoryScanner) MapDyldSharedCacheFromTargetWithRegions(regions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mapDyldSharedCacheFromTargetWithRegions:"), regions)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mapDyldSharedCacheFromTargetWithRegions:"), regions)
 }
 func (v VMUTaskMemoryScanner) NodeForAddress(address uint64) uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("nodeForAddress:"), address)
 	return rv
 }
 func (v VMUTaskMemoryScanner) PrintRuntimeMetadataInfo() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printRuntimeMetadataInfo"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("printRuntimeMetadataInfo"))
 }
 func (v VMUTaskMemoryScanner) ProcessSnapshotGraph() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("processSnapshotGraph"))
@@ -1295,29 +1295,29 @@ func (v VMUTaskMemoryScanner) ProcessSnapshotGraphWithOptions(options uint64) ob
 	return objectivec.Object{ID: rv}
 }
 func (v VMUTaskMemoryScanner) RefineTypesWithOverlay(overlay objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("refineTypesWithOverlay:"), overlay)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("refineTypesWithOverlay:"), overlay)
 }
 func (v VMUTaskMemoryScanner) ScanNodesWithReferenceRecorder(recorder VoidHandler) {
 	_block0, _ := NewVoidBlock(recorder)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("scanNodesWithReferenceRecorder:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("scanNodesWithReferenceRecorder:"), _block0)
 }
 func (v VMUTaskMemoryScanner) SetClassStructureFieldScanValueAtSourceAddressToCorrectedAddress(address unsafe.Pointer, address2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setClassStructureFieldScanValueAtSourceAddress:toCorrectedAddress:"), address, address2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setClassStructureFieldScanValueAtSourceAddress:toCorrectedAddress:"), address, address2)
 }
 func (v VMUTaskMemoryScanner) SetNodeScanningLogger(logger VoidHandler) {
 	_block0, _ := NewVoidBlock(logger)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setNodeScanningLogger:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setNodeScanningLogger:"), _block0)
 }
 func (v VMUTaskMemoryScanner) SetReferenceScanningLogger(logger VoidHandler) {
 	_block0, _ := NewVoidBlock(logger)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setReferenceScanningLogger:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setReferenceScanningLogger:"), _block0)
 }
 func (v VMUTaskMemoryScanner) ShortLabelForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("shortLabelForNode:"), node)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUTaskMemoryScanner) UnmapAllRegions() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("unmapAllRegions"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("unmapAllRegions"))
 }
 func (v VMUTaskMemoryScanner) ValidateAddressRangeForSwiftRemoteMirrorAllowUnusedSplitLibs(mirror VMURange, libs bool) *VMURegionNode {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("validateAddressRangeForSwiftRemoteMirror:allowUnusedSplitLibs:"), mirror, libs)
@@ -1333,7 +1333,7 @@ func (v VMUTaskMemoryScanner) VmuVMRegionForNode(node uint32) objectivec.IObject
 }
 func (v VMUTaskMemoryScanner) WithContentForNodeBlock(node uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("withContentForNode:block:"), node, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("withContentForNode:block:"), node, _block1)
 }
 func (v VMUTaskMemoryScanner) ZoneNameForIndex(index uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("zoneNameForIndex:"), index)
@@ -1564,6 +1564,21 @@ func (v VMUTaskMemoryScanner) VmuTask() IVMUTask {
 func (v VMUTaskMemoryScanner) ZoneCount() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("zoneCount"))
 	return rv
+}
+
+// _callRemoteMallocEnumeratorsErrorBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner._callRemoteMallocEnumeratorsErrorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (v VMUTaskMemoryScanner) _callRemoteMallocEnumeratorsErrorBlockSync(ctx context.Context, enumerators uint32, error_ *objc.ID) error {
+	done := make(chan struct{}, 1)
+	v._callRemoteMallocEnumeratorsErrorBlock(enumerators, error_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
 
 // _removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorderSync is a synchronous wrapper around [VMUTaskMemoryScanner._removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorder].

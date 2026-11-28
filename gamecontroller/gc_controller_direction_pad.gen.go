@@ -178,7 +178,7 @@ func NewGCControllerDirectionPad() GCControllerDirectionPad {
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerDirectionPad/setValueForXAxis(_:yAxis:)
 func (g GCControllerDirectionPad) SetValueForXAxisYAxis(xAxis float32, yAxis float32) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setValueForXAxis:yAxis:"), xAxis, yAxis)
+	objc.Send[struct{}](g.ID, objc.Sel("setValueForXAxis:yAxis:"), xAxis, yAxis)
 }
 
 // The x-axis element of the directional pad.

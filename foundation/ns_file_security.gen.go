@@ -140,7 +140,7 @@ func (f NSFileSecurity) InitWithCoder(coder INSCoder) NSFileSecurity {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (f NSFileSecurity) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Protocol methods for NSCopying

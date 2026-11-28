@@ -252,7 +252,7 @@ func (c MPSCNNYOLOLoss) EncodeToCommandBufferSourceImageLabels(commandBuffer met
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/encode(commandBuffer:sourceImage:labels:destinationImage:)
 func (c MPSCNNYOLOLoss) EncodeToCommandBufferSourceImageLabelsDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, labels IMPSCNNLossLabels, destinationImage IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:labels:destinationImage:"), commandBuffer, sourceImage, labels, destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:labels:destinationImage:"), commandBuffer, sourceImage, labels, destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/encode(commandBuffer:sourceImages:labels:)
@@ -263,7 +263,7 @@ func (c MPSCNNYOLOLoss) EncodeBatchToCommandBufferSourceImagesLabels(commandBuff
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/encode(commandBuffer:sourceImages:labels:destinationImages:)
 func (c MPSCNNYOLOLoss) EncodeBatchToCommandBufferSourceImagesLabelsDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImage MPSImageBatch, labels MPSCNNLossLabelsBatch, destinationImage MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:labels:destinationImages:"), commandBuffer, sourceImage, labels, destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:labels:destinationImages:"), commandBuffer, sourceImage, labels, destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNYOLOLoss/anchorBoxes

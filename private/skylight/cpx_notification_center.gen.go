@@ -103,10 +103,10 @@ func NewCPXNotificationCenterWithSession(session *CGXSession) CPXNotificationCen
 }
 
 func (c CPXNotificationCenter) NotifyLaunchServicesOfLastestEventTypeFlags(type_ uint32, flags uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("notifyLaunchServicesOfLastestEventType:flags:"), type_, flags)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("notifyLaunchServicesOfLastestEventType:flags:"), type_, flags)
 }
 func (c CPXNotificationCenter) PostLocalNotificationDataLength(notification uint32, data unsafe.Pointer, length uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("postLocalNotification:data:length:"), notification, data, length)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("postLocalNotification:data:length:"), notification, data, length)
 }
 func (c CPXNotificationCenter) InitWithSession(session *CGXSession) CPXNotificationCenter {
 	rv := objc.SendIfResponds[CPXNotificationCenter](c.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))

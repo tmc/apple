@@ -428,7 +428,7 @@ func (x XMLDTD) InitWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (X
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDTD/addChild(_:)
 func (x XMLDTD) AddChild(child INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("addChild:"), child)
+	objc.Send[struct{}](x.ID, objc.Sel("addChild:"), child)
 }
 
 // Inserts a child node in the receiver’s list of children at a specific
@@ -442,7 +442,7 @@ func (x XMLDTD) AddChild(child INSXMLNode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDTD/insertChild(_:at:)
 func (x XMLDTD) InsertChildAtIndex(child INSXMLNode, index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("insertChild:atIndex:"), child, index)
+	objc.Send[struct{}](x.ID, objc.Sel("insertChild:atIndex:"), child, index)
 }
 
 // Inserts an array of child nodes at a specified location in the receiver’s
@@ -456,7 +456,7 @@ func (x XMLDTD) InsertChildAtIndex(child INSXMLNode, index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDTD/insertChildren(_:at:)
 func (x XMLDTD) InsertChildrenAtIndex(children []NSXMLNode, index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("insertChildren:atIndex:"), objectivec.IObjectSliceToNSArray(children), index)
+	objc.Send[struct{}](x.ID, objc.Sel("insertChildren:atIndex:"), objectivec.IObjectSliceToNSArray(children), index)
 }
 
 // Removes the child node at a particular location in the receiver’s list of
@@ -471,7 +471,7 @@ func (x XMLDTD) InsertChildrenAtIndex(children []NSXMLNode, index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDTD/removeChild(at:)
 func (x XMLDTD) RemoveChildAtIndex(index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("removeChildAtIndex:"), index)
+	objc.Send[struct{}](x.ID, objc.Sel("removeChildAtIndex:"), index)
 }
 
 // Replaces a child at a particular index with another child.
@@ -487,7 +487,7 @@ func (x XMLDTD) RemoveChildAtIndex(index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDTD/replaceChild(at:with:)
 func (x XMLDTD) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
+	objc.Send[struct{}](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
 }
 
 // Removes all existing children of the receiver and replaces them with an
@@ -502,7 +502,7 @@ func (x XMLDTD) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDTD/setChildren(_:)
 func (x XMLDTD) SetChildren(children []NSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
+	objc.Send[struct{}](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
 }
 
 // Returns the DTD node representing an element declaration for a specified

@@ -107,7 +107,7 @@ func NewGTMioShaderExecutionHistoryDefaultDelegate() GTMioShaderExecutionHistory
 }
 
 func (g GTMioShaderExecutionHistoryDefaultDelegate) ExecutionHistoryProcessCliqueTotal(clique *GTMioUSCCliqueMetadata, total uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryProcessClique:total:"), unsafe.Pointer(clique), total)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryProcessClique:total:"), unsafe.Pointer(clique), total)
 }
 func (g GTMioShaderExecutionHistoryDefaultDelegate) UniqueIdentifierForFileDebugFunctionNameLineColumn(file objectivec.IObject, name objectivec.IObject, line uint32, column uint32) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("uniqueIdentifierForFile:debugFunctionName:line:column:"), file, name, line, column)

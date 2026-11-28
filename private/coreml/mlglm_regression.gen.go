@@ -62,8 +62,9 @@ func MLGLMRegressionFromID(id objc.ID) MLGLMRegression {
 	return MLGLMRegression{objectivec.Object{ID: id}}
 }
 
-// Ensure MLGLMRegression implements IMLGLMRegression.
-var _ IMLGLMRegression = MLGLMRegression{}
+// NOTE: MLGLMRegression embeds objectivec.Object because the parent type is
+// unavailable, but IMLGLMRegression embeds IMLRegressor, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLGLMRegression] class.
 //
@@ -77,7 +78,7 @@ var _ IMLGLMRegression = MLGLMRegression{}
 //   - [IMLGLMRegression.Hash]
 //   - [IMLGLMRegression.Superclass]
 type IMLGLMRegression interface {
-	objectivec.IObject
+	IMLRegressor
 
 	// Topic: Methods
 

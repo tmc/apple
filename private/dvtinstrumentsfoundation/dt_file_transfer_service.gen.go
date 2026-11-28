@@ -260,7 +260,7 @@ func (d DTFileTransferService) InitWithChannel(channel objectivec.IObject) DTFil
 }
 
 func (_DTFileTransferServiceClass DTFileTransferServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTFileTransferServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTFileTransferServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTFileTransferService) DebugDescription() string {

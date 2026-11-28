@@ -144,10 +144,10 @@ func NewAVSpeechUtterance() AVSpeechUtterance {
 }
 
 func (a AVSpeechUtterance) AudioBufferCallback() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("audioBufferCallback"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("audioBufferCallback"))
 }
 func (a AVSpeechUtterance) MarkerCallback() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("markerCallback"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("markerCallback"))
 }
 func (a AVSpeechUtterance) PrefersAssistiveTechnologyExceptions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("prefersAssistiveTechnologyExceptions"))
@@ -162,26 +162,26 @@ var _avspeechutterance_setaudiobuffercallback_p0_key byte
 
 func (a AVSpeechUtterance) SetAudioBufferCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAudioBufferCallback:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAudioBufferCallback:"), _block0)
 }
 
 var _avspeechutterance_setmarkercallback_p0_key byte
 
 func (a AVSpeechUtterance) SetMarkerCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setMarkerCallback:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMarkerCallback:"), _block0)
 }
 func (a AVSpeechUtterance) SetPrefersAssistiveTechnologyExceptions(exceptions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPrefersAssistiveTechnologyExceptions:"), exceptions)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPrefersAssistiveTechnologyExceptions:"), exceptions)
 }
 func (a AVSpeechUtterance) SetProcessEmoticons(emoticons bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setProcessEmoticons:"), emoticons)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setProcessEmoticons:"), emoticons)
 }
 func (a AVSpeechUtterance) SetSsmlRepresentation(representation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSsmlRepresentation:"), representation)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSsmlRepresentation:"), representation)
 }
 func (a AVSpeechUtterance) SetVoiceSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setVoiceSelection:"), selection)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoiceSelection:"), selection)
 }
 func (a AVSpeechUtterance) SsmlRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("ssmlRepresentation"))
@@ -197,7 +197,7 @@ func (_AVSpeechUtteranceClass AVSpeechUtteranceClass) SupportsSecureCoding() boo
 	return rv
 }
 func (_AVSpeechUtteranceClass AVSpeechUtteranceClass) TransformUtteranceBasedOnSSMLIfDetected(detected objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechUtteranceClass.class), objc.Sel("transformUtteranceBasedOnSSMLIfDetected:"), detected)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechUtteranceClass.class), objc.Sel("transformUtteranceBasedOnSSMLIfDetected:"), detected)
 }
 
 func (a AVSpeechUtterance) Action() texttospeech.TTSSpeechAction {

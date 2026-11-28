@@ -189,7 +189,7 @@ func (v CAValueFunction) InitWithCoder(coder foundation.INSCoder) CAValueFunctio
 	return rv
 }
 func (v CAValueFunction) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the name of the value function.

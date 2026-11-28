@@ -207,12 +207,12 @@ func (c MPSCNNConvolutionTransposeGradient) InitWithDeviceWeights(device metal.M
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/reloadWeightsAndBiases(with:state:)
 func (c MPSCNNConvolutionTransposeGradient) ReloadWeightsAndBiasesWithCommandBufferState(commandBuffer metal.MTLCommandBuffer, state IMPSCNNConvolutionWeightsAndBiasesState) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:state:"), commandBuffer, state)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:state:"), commandBuffer, state)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/reloadWeightsAndBiasesFromDataSource()
 func (c MPSCNNConvolutionTransposeGradient) ReloadWeightsAndBiasesFromDataSource() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesFromDataSource"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesFromDataSource"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTransposeGradient/dataSource

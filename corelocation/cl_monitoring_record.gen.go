@@ -124,7 +124,7 @@ func NewMonitoringRecord() CLMonitoringRecord {
 }
 
 func (m CLMonitoringRecord) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The condition that the framework is monitoring events for.

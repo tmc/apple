@@ -575,7 +575,7 @@ func (d DvtVMUObjectIdentifier) CanClassInfoWithPthreadType() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_classInfoWithPthreadType:"))
 }
 func (d DvtVMUObjectIdentifier) _faultClassOfType(class uint64, type_ uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_faultClass:ofType:"), class, type_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_faultClass:ofType:"), class, type_)
 }
 
 // FaultClassOfType is an exported wrapper for the private method _faultClassOfType.
@@ -593,7 +593,7 @@ func (d DvtVMUObjectIdentifier) CanFaultClassOfType() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_faultClass:ofType:"))
 }
 func (d DvtVMUObjectIdentifier) _findObjCAndSwiftClassesFromClassRecursionDepth(class uint64, depth uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_findObjCAndSwiftClassesFromClass:recursionDepth:"), class, depth)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_findObjCAndSwiftClassesFromClass:recursionDepth:"), class, depth)
 }
 
 // FindObjCAndSwiftClassesFromClassRecursionDepth is an exported wrapper for the private method _findObjCAndSwiftClassesFromClassRecursionDepth.
@@ -611,7 +611,7 @@ func (d DvtVMUObjectIdentifier) CanFindObjCAndSwiftClassesFromClassRecursionDept
 	return objc.RespondsToSelector(d.ID, objc.Sel("_findObjCAndSwiftClassesFromClass:recursionDepth:"))
 }
 func (d DvtVMUObjectIdentifier) _findOffsetsInOSXPCConnectionLength(oSXPCConnection unsafe.Pointer, length uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_findOffsetsInOSXPCConnection:length:"), oSXPCConnection, length)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_findOffsetsInOSXPCConnection:length:"), oSXPCConnection, length)
 }
 
 // FindOffsetsInOSXPCConnectionLength is an exported wrapper for the private method _findOffsetsInOSXPCConnectionLength.
@@ -629,7 +629,7 @@ func (d DvtVMUObjectIdentifier) CanFindOffsetsInOSXPCConnectionLength() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_findOffsetsInOSXPCConnection:length:"))
 }
 func (d DvtVMUObjectIdentifier) _generateClassInfosForObjCClassStructurePointerTypes() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_generateClassInfosForObjCClassStructurePointerTypes"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_generateClassInfosForObjCClassStructurePointerTypes"))
 }
 
 // GenerateClassInfosForObjCClassStructurePointerTypes is an exported wrapper for the private method _generateClassInfosForObjCClassStructurePointerTypes.
@@ -701,7 +701,7 @@ func (d DvtVMUObjectIdentifier) CanIsaPointerRefersToVTableRemoteAddressSymbolSy
 	return objc.RespondsToSelector(d.ID, objc.Sel("_isaPointerRefersToVTable:remoteAddress:symbol:symbolNameOut:"))
 }
 func (d DvtVMUObjectIdentifier) _loadSwiftAsyncTaskAndSlabRecognitionInfo() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_loadSwiftAsyncTaskAndSlabRecognitionInfo"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_loadSwiftAsyncTaskAndSlabRecognitionInfo"))
 }
 
 // LoadSwiftAsyncTaskAndSlabRecognitionInfo is an exported wrapper for the private method _loadSwiftAsyncTaskAndSlabRecognitionInfo.
@@ -719,7 +719,7 @@ func (d DvtVMUObjectIdentifier) CanLoadSwiftAsyncTaskAndSlabRecognitionInfo() bo
 	return objc.RespondsToSelector(d.ID, objc.Sel("_loadSwiftAsyncTaskAndSlabRecognitionInfo"))
 }
 func (d DvtVMUObjectIdentifier) _populateSwiftABIVariables() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_populateSwiftABIVariables"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_populateSwiftABIVariables"))
 }
 
 // PopulateSwiftABIVariables is an exported wrapper for the private method _populateSwiftABIVariables.
@@ -803,7 +803,7 @@ func (d DvtVMUObjectIdentifier) AddressOfSymbolInLibrary(symbol string, library 
 	return rv
 }
 func (d DvtVMUObjectIdentifier) BuildIsaToObjectLabelHandlerMap() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildIsaToObjectLabelHandlerMap"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("buildIsaToObjectLabelHandlerMap"))
 }
 func (d DvtVMUObjectIdentifier) ClassInfoForCFTypeInstanceLengthRemoteAddress(instance unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoForCFTypeInstance:length:remoteAddress:"), instance, length, address)
@@ -838,7 +838,7 @@ func (d DvtVMUObjectIdentifier) ClassInfoWithNonobjectTypeBinaryPath(type_ objec
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUObjectIdentifier) ClassInfoWithNonobjectTypeBinaryPathReturnedClassInfoIndex(type_ objectivec.IObject, path objectivec.IObject, index *uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoWithNonobjectType:binaryPath:returnedClassInfoIndex:"), type_, path, index)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("classInfoWithNonobjectType:binaryPath:returnedClassInfoIndex:"), type_, path, unsafe.Pointer(index))
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUObjectIdentifier) ClassNameForTaggedPointer(pointer unsafe.Pointer) objectivec.IObject {
@@ -854,33 +854,33 @@ func (d DvtVMUObjectIdentifier) CreateAutoreleasePoolPageLayout() *VMUAutoreleas
 	return (*VMUAutoreleasePoolPageLayout)(rv)
 }
 func (d DvtVMUObjectIdentifier) Destroy_libSwiftRemoteMirror() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("destroy_libSwiftRemoteMirror"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("destroy_libSwiftRemoteMirror"))
 }
 func (d DvtVMUObjectIdentifier) EnumerateAllClassInfosWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateAllClassInfosWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateAllClassInfosWithBlock:"), _block0)
 }
 func (d DvtVMUObjectIdentifier) EnumerateRealizedClassInfosWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateRealizedClassInfosWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateRealizedClassInfosWithBlock:"), _block0)
 }
 func (d DvtVMUObjectIdentifier) FindCFTypes() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("findCFTypes"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("findCFTypes"))
 }
 func (d DvtVMUObjectIdentifier) FindCFTypes_version1() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("findCFTypes_version1"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("findCFTypes_version1"))
 }
 func (d DvtVMUObjectIdentifier) FindCFTypes_version2() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("findCFTypes_version2"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("findCFTypes_version2"))
 }
 func (d DvtVMUObjectIdentifier) FindFutureClasses() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("findFutureClasses"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("findFutureClasses"))
 }
 func (d DvtVMUObjectIdentifier) FindObjCAndSwiftClasses() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("findObjCAndSwiftClasses"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("findObjCAndSwiftClasses"))
 }
 func (d DvtVMUObjectIdentifier) FlushRemoteMirrorMemoryCache() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("flushRemoteMirrorMemoryCache"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("flushRemoteMirrorMemoryCache"))
 }
 func (d DvtVMUObjectIdentifier) FormattedDateLabel(label objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("formattedDateLabel:"), label)
@@ -1112,7 +1112,7 @@ func (d DvtVMUObjectIdentifier) LabelFor__NSMallocBlock__LengthRemoteAddress(blo
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUObjectIdentifier) LoadSwiftReflectionLibraries() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("loadSwiftReflectionLibraries"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("loadSwiftReflectionLibraries"))
 }
 func (d DvtVMUObjectIdentifier) NoLabelForOSXPCObjectLengthRemoteAddress(oSXPCObject unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("noLabelForOSXPCObject:length:remoteAddress:"), oSXPCObject, length, address)
@@ -1123,7 +1123,7 @@ func (d DvtVMUObjectIdentifier) OsMajorMinorVersionString() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUObjectIdentifier) SetupIsaTranslator() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupIsaTranslator"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setupIsaTranslator"))
 }
 func (d DvtVMUObjectIdentifier) SymbolForAddress(address uint64) CSTypeRef {
 	rv := objc.SendIfResponds[CSTypeRef](d.ID, objc.Sel("symbolForAddress:"), address)

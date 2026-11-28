@@ -9,7 +9,6 @@ import (
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [ETDataPoint] class.
@@ -79,10 +78,10 @@ type IETDataPoint interface {
 	// Topic: Methods
 
 	BufferWithKey(key objectivec.IObject) unsafe.Pointer
-	ImageWithKey(key objectivec.IObject) appleneuralengine.VImageBuffer
+	ImageWithKey(key objectivec.IObject) VImageBuffer
 	IterateBuffersByKey(key VoidHandler)
 	SetDataSizeForKeyFreeWhenDone(data *float32, size uint64, key objectivec.IObject, done bool)
-	SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject)
+	SetImageForKey(image VImageBuffer, key objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -108,9 +107,9 @@ func (e ETDataPoint) BufferWithKey(key objectivec.IObject) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("bufferWithKey:"), key)
 	return rv
 }
-func (e ETDataPoint) ImageWithKey(key objectivec.IObject) appleneuralengine.VImageBuffer {
-	rv := objc.SendIfResponds[appleneuralengine.VImageBuffer](e.ID, objc.Sel("imageWithKey:"), key)
-	return appleneuralengine.VImageBuffer(rv)
+func (e ETDataPoint) ImageWithKey(key objectivec.IObject) VImageBuffer {
+	rv := objc.SendIfResponds[VImageBuffer](e.ID, objc.Sel("imageWithKey:"), key)
+	return VImageBuffer(rv)
 }
 func (e ETDataPoint) IterateBuffersByKey(key VoidHandler) {
 	_block0, _ := NewVoidBlock(key)
@@ -119,7 +118,7 @@ func (e ETDataPoint) IterateBuffersByKey(key VoidHandler) {
 func (e ETDataPoint) SetDataSizeForKeyFreeWhenDone(data *float32, size uint64, key objectivec.IObject, done bool) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setData:size:forKey:freeWhenDone:"), data, size, key, done)
 }
-func (e ETDataPoint) SetImageForKey(image appleneuralengine.VImageBuffer, key objectivec.IObject) {
+func (e ETDataPoint) SetImageForKey(image VImageBuffer, key objectivec.IObject) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setImage:forKey:"), image, key)
 }
 

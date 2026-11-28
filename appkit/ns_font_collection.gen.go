@@ -302,7 +302,7 @@ func (f NSFontCollection) InitWithCoder(coder foundation.INSCoder) NSFontCollect
 	return rv
 }
 func (f NSFontCollection) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Renames the font collection with the specified name and visibility to the

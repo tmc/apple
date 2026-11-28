@@ -4,6 +4,7 @@ package dvtinstrumentsfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -106,7 +107,7 @@ func NewDTCADebugServiceWithChannel(channel objectivec.IObject) DTCADebugService
 }
 
 func (d DTCADebugService) _switchNamedToDebugOption(named objectivec.IObject, option *uint32) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_switchNamed:toDebugOption:"), named, option)
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_switchNamed:toDebugOption:"), named, unsafe.Pointer(option))
 	return rv
 }
 
@@ -124,7 +125,7 @@ func (d DTCADebugService) CanSwitchNamedToDebugOption() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_switchNamed:toDebugOption:"))
 }
 func (d DTCADebugService) CleanupSwitches() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("cleanupSwitches"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("cleanupSwitches"))
 }
 
 func (d DTCADebugService) EnabledSwitches() foundation.INSDictionary {

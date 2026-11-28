@@ -83,8 +83,8 @@ func (_XPCModelRunnerConnectionMonitorClass XPCModelRunnerConnectionMonitorClass
 	return rv
 }
 func (_XPCModelRunnerConnectionMonitorClass XPCModelRunnerConnectionMonitorClass) DisableMonitoring() {
-	objc.SendIfResponds[objc.ID](objc.ID(_XPCModelRunnerConnectionMonitorClass.class), objc.Sel("disableMonitoring"))
+	objc.SendIfResponds[struct{}](objc.ID(_XPCModelRunnerConnectionMonitorClass.class), objc.Sel("disableMonitoring"))
 }
 func (_XPCModelRunnerConnectionMonitorClass XPCModelRunnerConnectionMonitorClass) EnableMonitoring() {
-	objc.SendIfResponds[objc.ID](objc.ID(_XPCModelRunnerConnectionMonitorClass.class), objc.Sel("enableMonitoring"))
+	objc.SendIfResponds[struct{}](objc.ID(_XPCModelRunnerConnectionMonitorClass.class), objc.Sel("enableMonitoring"))
 }

@@ -7,8 +7,6 @@
 package diskimages2
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objectivec"
 )
@@ -29,15 +27,6 @@ func NewDiskImageParamsASIF_XPCWithBackendXPC(xpc objectivec.IObject) DiskImageP
 //go:fix inline
 func NewDiskImageParamsASIF_XPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsASIFXPC {
 	return NewDiskImageParamsASIFXPCWithBackendXPCBlockSize(xpc, size)
-}
-
-// NewDiskImageParamsASIF_XPCWithBackendXPCHeader is the pre-v0.6.20 name of NewDiskImageParamsASIFXPCWithBackendXPCHeader.
-//
-// Deprecated: use NewDiskImageParamsASIFXPCWithBackendXPCHeader.
-//
-//go:fix inline
-func NewDiskImageParamsASIF_XPCWithBackendXPCHeader(xpc objectivec.IObject, header unsafe.Pointer) DiskImageParamsASIFXPC {
-	return NewDiskImageParamsASIFXPCWithBackendXPCHeader(xpc, header)
 }
 
 // NewDiskImageParamsASIF_XPCWithCoder is the pre-v0.6.20 name of NewDiskImageParamsASIFXPCWithCoder.
@@ -209,15 +198,6 @@ func NewDiskImageParamsUDIF_XPCWithBackendXPC(xpc objectivec.IObject) DiskImageP
 //go:fix inline
 func NewDiskImageParamsUDIF_XPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsUDIFXPC {
 	return NewDiskImageParamsUDIFXPCWithBackendXPCBlockSize(xpc, size)
-}
-
-// NewDiskImageParamsUDIF_XPCWithBackendXPCHeader is the pre-v0.6.20 name of NewDiskImageParamsUDIFXPCWithBackendXPCHeader.
-//
-// Deprecated: use NewDiskImageParamsUDIFXPCWithBackendXPCHeader.
-//
-//go:fix inline
-func NewDiskImageParamsUDIF_XPCWithBackendXPCHeader(xpc objectivec.IObject, header unsafe.Pointer) DiskImageParamsUDIFXPC {
-	return NewDiskImageParamsUDIFXPCWithBackendXPCHeader(xpc, header)
 }
 
 // NewDiskImageParamsUDIF_XPCWithCoder is the pre-v0.6.20 name of NewDiskImageParamsUDIFXPCWithCoder.

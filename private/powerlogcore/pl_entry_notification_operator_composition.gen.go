@@ -123,7 +123,7 @@ func NewPLEntryNotificationOperatorComposition() PLEntryNotificationOperatorComp
 }
 
 func (p PLEntryNotificationOperatorComposition) RequestEntry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("requestEntry"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("requestEntry"))
 }
 func (p PLEntryNotificationOperatorComposition) InitNotificationTimerWithWorkQueueWithBlock(queue objectivec.IObject, block VoidHandler) PLEntryNotificationOperatorComposition {
 	_block1, _ := NewVoidBlock(block)

@@ -239,14 +239,14 @@ func (a SNAudioFileAnalyzer) AddRequestWithObserverError(request SNRequest, obse
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioFileAnalyzer/remove(_:)
 func (a SNAudioFileAnalyzer) RemoveRequest(request SNRequest) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeRequest:"), request)
+	objc.Send[struct{}](a.ID, objc.Sel("removeRequest:"), request)
 }
 
 // Removes all the sound analysis requests from the audio file analyzer.
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioFileAnalyzer/removeAllRequests()
 func (a SNAudioFileAnalyzer) RemoveAllRequests() {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeAllRequests"))
+	objc.Send[struct{}](a.ID, objc.Sel("removeAllRequests"))
 }
 
 // Analyzes the audio file synchronously.
@@ -260,7 +260,7 @@ func (a SNAudioFileAnalyzer) RemoveAllRequests() {
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioFileAnalyzer/analyze()
 func (a SNAudioFileAnalyzer) Analyze() {
-	objc.Send[objc.ID](a.ID, objc.Sel("analyze"))
+	objc.Send[struct{}](a.ID, objc.Sel("analyze"))
 }
 
 // Analyzes the audio file asynchronously.
@@ -281,7 +281,7 @@ func (a SNAudioFileAnalyzer) Analyze() {
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioFileAnalyzer/analyze(completionHandler:)
 func (a SNAudioFileAnalyzer) AnalyzeWithCompletionHandler(completionHandler BoolHandler) {
 	_block0, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("analyzeWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("analyzeWithCompletionHandler:"), _block0)
 }
 
 // Cancels all the asynchronous sound analysis requests the analyzer is
@@ -295,7 +295,7 @@ func (a SNAudioFileAnalyzer) AnalyzeWithCompletionHandler(completionHandler Bool
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioFileAnalyzer/cancelAnalysis()
 func (a SNAudioFileAnalyzer) CancelAnalysis() {
-	objc.Send[objc.ID](a.ID, objc.Sel("cancelAnalysis"))
+	objc.Send[struct{}](a.ID, objc.Sel("cancelAnalysis"))
 }
 
 // AnalyzeSync is a synchronous wrapper around [SNAudioFileAnalyzer.AnalyzeWithCompletionHandler].

@@ -146,7 +146,7 @@ func NewVirtioSocketConnection() VZVirtioSocketConnection {
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioSocketConnection/close()
 func (v VZVirtioSocketConnection) Close() {
-	objc.Send[objc.ID](v.ID, objc.Sel("close"))
+	objc.Send[struct{}](v.ID, objc.Sel("close"))
 }
 
 // The port number of the system that opened the connection.

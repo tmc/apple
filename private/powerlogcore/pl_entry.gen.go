@@ -313,7 +313,7 @@ func NewPLEntryWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.I
 }
 
 func (p PLEntry) CheckOverridesEntryDateWithNowDate(date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("checkOverridesEntryDateWithNowDate:"), date)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("checkOverridesEntryDateWithNowDate:"), date)
 }
 func (p PLEntry) Compare(compare objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("compare:"), compare)
@@ -360,7 +360,7 @@ func (p PLEntry) KeyValuePathForKey(key objectivec.IObject) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLEntry) LoadDynamicKeys() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("loadDynamicKeys"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("loadDynamicKeys"))
 }
 func (p PLEntry) ObjectForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("objectForKey:"), key)
@@ -371,7 +371,7 @@ func (p PLEntry) ObjectForKeyedSubscript(subscript objectivec.IObject) objective
 	return objectivec.Object{ID: rv}
 }
 func (p PLEntry) RemoveObjectForKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeObjectForKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeObjectForKey:"), key)
 }
 func (p PLEntry) Serialized() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("serialized"))
@@ -382,22 +382,22 @@ func (p PLEntry) SerializedForJSON() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLEntry) SetDynamicObjectsFromRawData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setDynamicObjectsFromRawData:"), data)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setDynamicObjectsFromRawData:"), data)
 }
 func (p PLEntry) SetObjectForKey(object objectivec.IObject, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setObject:forKey:"), object, key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setObject:forKey:"), object, key)
 }
 func (p PLEntry) SetObjectForKeyedSubscript(object objectivec.IObject, subscript objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setObject:forKeyedSubscript:"), object, subscript)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setObject:forKeyedSubscript:"), object, subscript)
 }
 func (p PLEntry) SetObjectsFromData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setObjectsFromData:"), data)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setObjectsFromData:"), data)
 }
 func (p PLEntry) SetObjectsFromRawData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setObjectsFromRawData:"), data)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setObjectsFromRawData:"), data)
 }
 func (p PLEntry) SetObjectsUsingMetricsFromData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setObjectsUsingMetricsFromData:"), data)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setObjectsUsingMetricsFromData:"), data)
 }
 func (p PLEntry) StaticArraySizeForKey(key objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("staticArraySizeForKey:"), key)
@@ -453,7 +453,7 @@ func (_PLEntryClass PLEntryClass) EntryWithEntryKeyWithRawData(key objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 func (_PLEntryClass PLEntryClass) RegisterEntry(entry objc.Class) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLEntryClass.class), objc.Sel("registerEntry:"), entry)
+	objc.SendIfResponds[struct{}](objc.ID(_PLEntryClass.class), objc.Sel("registerEntry:"), entry)
 }
 func (_PLEntryClass PLEntryClass) SummarizeAggregateEntries(entries objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEntryClass.class), objc.Sel("summarizeAggregateEntries:"), entries)

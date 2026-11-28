@@ -117,10 +117,10 @@ func (a AVMIDIChannelEvent) Data2() byte {
 	return rv
 }
 func (a AVMIDIChannelEvent) SetData1(data1 byte) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setData1:"), data1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setData1:"), data1)
 }
 func (a AVMIDIChannelEvent) SetData2(data2 byte) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setData2:"), data2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setData2:"), data2)
 }
 func (a AVMIDIChannelEvent) InitWithChannelStatusData1Data2(channel byte, status byte, data1 byte, data2 byte) AVMIDIChannelEvent {
 	rv := objc.SendIfResponds[AVMIDIChannelEvent](a.ID, objc.Sel("initWithChannel:status:data1:data2:"), channel, status, data1, data2)

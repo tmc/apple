@@ -145,7 +145,7 @@ func NewGTCaptureArchiveHeapRestoreTextureSliceOverrideWithFilenameFileSizeWidth
 }
 
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverride) InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveHeapRestoreTextureSliceOverride {
 	rv := objc.SendIfResponds[GTCaptureArchiveHeapRestoreTextureSliceOverride](g.ID, objc.Sel("initWithCoder:"), coder)

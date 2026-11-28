@@ -381,16 +381,16 @@ func (d DYShaderProfilerResult) BinaryInfoForKey(key objectivec.IObject) objecti
 	return objectivec.Object{ID: rv}
 }
 func (d DYShaderProfilerResult) BuildDrawCallIndexMap() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildDrawCallIndexMap"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("buildDrawCallIndexMap"))
 }
 func (d DYShaderProfilerResult) CalculateEncoderProgramInfo() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateEncoderProgramInfo"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("calculateEncoderProgramInfo"))
 }
 func (d DYShaderProfilerResult) CalculateRealDrawCallTimeInfo() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateRealDrawCallTimeInfo"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("calculateRealDrawCallTimeInfo"))
 }
 func (d DYShaderProfilerResult) CalculateRealTimeInfoWithGPUTime(gPUTime float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateRealTimeInfoWithGPUTime:"), gPUTime)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("calculateRealTimeInfoWithGPUTime:"), gPUTime)
 }
 func (d DYShaderProfilerResult) ComputeKernelBinaryForDrawCall(call objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("computeKernelBinaryForDrawCall:"), call)
@@ -405,7 +405,7 @@ func (d DYShaderProfilerResult) DrawCallInfoWithFunctionIndexSubCommandIndex(ind
 	return objectivec.Object{ID: rv}
 }
 func (d DYShaderProfilerResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderProfilerResult) EncoderTimeWithFunctionIndex(index uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encoderTimeWithFunctionIndex:"), index)

@@ -287,7 +287,7 @@ func (p AUParameterNode) TokenByAddingParameterAutomationObserver(observer Int64
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameterNode/removeParameterObserver(_:)
 func (p AUParameterNode) RemoveParameterObserver(token AUParameterObserverToken) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeParameterObserver:"), token)
+	objc.Send[struct{}](p.ID, objc.Sel("removeParameterObserver:"), token)
 }
 
 // A non-localized, permanent name for the parameter node.

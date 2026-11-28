@@ -145,38 +145,38 @@ func NewDTTapServiceWithChannel(channel objectivec.IObject) DTTapService {
 }
 
 func (d DTTapService) FetchDataNow() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fetchDataNow"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fetchDataNow"))
 }
 func (d DTTapService) HandleBulkData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("handleBulkData:"), data)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleBulkData:"), data)
 }
 func (d DTTapService) HandleBulkDataSizeDestructor(data unsafe.Pointer, size uint64, destructor VoidHandler) {
 	_block2, _ := NewVoidBlock(destructor)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("handleBulkData:size:destructor:"), data, size, _block2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleBulkData:size:destructor:"), data, size, _block2)
 }
 func (d DTTapService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTTapService) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTTapService) SendFrameMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendFrameMessage:"), message)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendFrameMessage:"), message)
 }
 func (d DTTapService) SendHeartbeatTime(time uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendHeartbeatTime:"), time)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendHeartbeatTime:"), time)
 }
 func (d DTTapService) SetConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setConfig:"), config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setConfig:"), config)
 }
 func (d DTTapService) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTTapService) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTTapService) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 func (d DTTapService) InitWithChannel(channel objectivec.IObject) DTTapService {
 	rv := objc.SendIfResponds[DTTapService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -184,7 +184,7 @@ func (d DTTapService) InitWithChannel(channel objectivec.IObject) DTTapService {
 }
 
 func (_DTTapServiceClass DTTapServiceClass) RegisterCapabilitiesForDelegateClassForConnection(capabilities objectivec.IObject, class objc.Class, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTTapServiceClass.class), objc.Sel("registerCapabilities:forDelegateClass:forConnection:"), capabilities, class, connection)
+	objc.SendIfResponds[struct{}](objc.ID(_DTTapServiceClass.class), objc.Sel("registerCapabilities:forDelegateClass:forConnection:"), capabilities, class, connection)
 }
 
 func (d DTTapService) DebugDescription() string {

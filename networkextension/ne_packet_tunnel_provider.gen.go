@@ -237,7 +237,7 @@ func NewPacketTunnelProvider() NEPacketTunnelProvider {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (p NEPacketTunnelProvider) StartTunnelWithOptionsCompletionHandler(options foundation.INSDictionary, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("startTunnelWithOptions:completionHandler:"), options, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("startTunnelWithOptions:completionHandler:"), options, _block1)
 }
 
 // Stop the network tunnel.
@@ -259,7 +259,7 @@ func (p NEPacketTunnelProvider) StartTunnelWithOptionsCompletionHandler(options 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelProvider/stopTunnel(with:completionHandler:)
 func (p NEPacketTunnelProvider) StopTunnelWithReasonCompletionHandler(reason NEProviderStopReason, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("stopTunnelWithReason:completionHandler:"), reason, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("stopTunnelWithReason:completionHandler:"), reason, _block1)
 }
 
 // Stop the network tunnel from the Packet Tunnel Provider.
@@ -278,7 +278,7 @@ func (p NEPacketTunnelProvider) StopTunnelWithReasonCompletionHandler(reason NEP
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (p NEPacketTunnelProvider) CancelTunnelWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancelTunnelWithError:"), error_)
+	objc.Send[struct{}](p.ID, objc.Sel("cancelTunnelWithError:"), error_)
 }
 
 // A [NEPacketTunnelFlow] object which is used to receive IP packets routed to

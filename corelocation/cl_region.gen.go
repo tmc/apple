@@ -223,7 +223,7 @@ func (r CLRegion) InitWithCoder(coder foundation.INSCoder) CLRegion {
 	return rv
 }
 func (r CLRegion) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The identifier for the region object.

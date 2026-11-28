@@ -112,7 +112,7 @@ func NewDTKPKDebugCodeWithNameWithValueName(value uint32, name objectivec.IObjec
 }
 
 func (d DTKPKDebugCodeWithName) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DTKPKDebugCodeWithName) InitWithCoder(coder foundation.INSCoder) DTKPKDebugCodeWithName {
 	rv := objc.SendIfResponds[DTKPKDebugCodeWithName](d.ID, objc.Sel("initWithCoder:"), coder)

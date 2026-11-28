@@ -378,7 +378,7 @@ func (p NSPersistentStoreCoordinator) AddPersistentStoreWithTypeConfigurationURL
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/addPersistentStore(with:completionHandler:)
 func (p NSPersistentStoreCoordinator) AddPersistentStoreWithDescriptionCompletionHandler(storeDescription INSPersistentStoreDescription, block PersistentStoreDescriptionErrorHandler) {
 	_block1, _ := NewPersistentStoreDescriptionErrorBlock(block)
-	objc.Send[objc.ID](p.ID, objc.Sel("addPersistentStoreWithDescription:completionHandler:"), storeDescription, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("addPersistentStoreWithDescription:completionHandler:"), storeDescription, _block1)
 }
 
 // Removes the specified persistent store from the coordinator.
@@ -587,7 +587,7 @@ func (p NSPersistentStoreCoordinator) MetadataForPersistentStore(store INSPersis
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/setMetadata(_:for:)
 func (p NSPersistentStoreCoordinator) SetMetadataForPersistentStore(metadata foundation.INSDictionary, store INSPersistentStore) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setMetadata:forPersistentStore:"), metadata, store)
+	objc.Send[struct{}](p.ID, objc.Sel("setMetadata:forPersistentStore:"), metadata, store)
 }
 
 // Executes a single pending task of a deferred lightweight migration.
@@ -635,7 +635,7 @@ func (p NSPersistentStoreCoordinator) FinishDeferredLightweightMigration() (bool
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/perform(_:)-7jqb
 func (p NSPersistentStoreCoordinator) PerformBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](p.ID, objc.Sel("performBlock:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("performBlock:"), _block0)
 }
 
 // Executes the provided closure on the coordinator’s queue and waits for it
@@ -647,7 +647,7 @@ func (p NSPersistentStoreCoordinator) PerformBlock(block VoidHandler) {
 func (p NSPersistentStoreCoordinator) PerformBlockAndWait(block VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](p.ID, objc.Sel("performBlockAndWait:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("performBlockAndWait:"), _block0)
 }
 
 // Executes the specified request on each of the coordinator’s persistent
@@ -735,7 +735,7 @@ func (p NSPersistentStoreCoordinator) ManagedObjectIDForURIRepresentation(url fo
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/registerStoreClass(_:forStoreType:)
 func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) RegisterStoreClassForStoreType(storeClass objc.Class, storeType string) {
-	objc.Send[objc.ID](objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("registerStoreClass:forStoreType:"), storeClass, objc.String(storeType))
+	objc.Send[struct{}](objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("registerStoreClass:forStoreType:"), storeClass, objc.String(storeType))
 }
 
 // Updates the metadata of a specific type of persistent store at the provided

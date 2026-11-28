@@ -143,10 +143,10 @@ func NewGTMioShaderProfilerPipelineStateWithInfoTraceData(info unsafe.Pointer, d
 }
 
 func (g GTMioShaderProfilerPipelineState) AddBinaryKeyForType(key objectivec.IObject, type_ uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
 }
 func (g GTMioShaderProfilerPipelineState) AddFunctionForType(function objectivec.IObject, type_ uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addFunction:forType:"), function, type_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addFunction:forType:"), function, type_)
 }
 func (g GTMioShaderProfilerPipelineState) InitWithInfoTraceData(info unsafe.Pointer, data objectivec.IObject) GTMioShaderProfilerPipelineState {
 	rv := objc.SendIfResponds[GTMioShaderProfilerPipelineState](g.ID, objc.Sel("initWithInfo:traceData:"), info, data)

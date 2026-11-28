@@ -185,62 +185,62 @@ func NewCaptureMTL4MachineLearningCommandEncoderWithBaseObjectCaptureCommandBuff
 }
 
 func (c CaptureMTL4MachineLearningCommandEncoder) BarrierAfterEncoderStagesBeforeEncoderStagesVisibilityOptions(stages uint64, stages2 uint64, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterEncoderStages:beforeEncoderStages:visibilityOptions:"), stages, stages2, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterEncoderStages:beforeEncoderStages:visibilityOptions:"), stages, stages2, options)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) BarrierAfterQueueStagesBeforeStagesVisibilityOptions(stages uint64, stages2 uint64, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:visibilityOptions:"), stages, stages2, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:visibilityOptions:"), stages, stages2, options)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) BarrierAfterStagesBeforeQueueStagesVisibilityOptions(stages uint64, stages2 uint64, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterStages:beforeQueueStages:visibilityOptions:"), stages, stages2, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterStages:beforeQueueStages:visibilityOptions:"), stages, stages2, options)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) CommandBatchIdOffset() uint32 {
 	rv := objc.SendIfResponds[uint32](c.ID, objc.Sel("commandBatchIdOffset"))
 	return rv
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) CommandBatchIdRangeMinMax(min *uint32, max *uint32) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("commandBatchIdRangeMin:max:"), min, max)
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("commandBatchIdRangeMin:max:"), unsafe.Pointer(min), unsafe.Pointer(max))
 	return rv
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) DispatchNetworkWithIntermediatesHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dispatchNetworkWithIntermediatesHeap:"), heap)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dispatchNetworkWithIntermediatesHeap:"), heap)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) EndEncodingAndRetrieveProgramAddressTable() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncodingAndRetrieveProgramAddressTable"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) FilterCounterRangeWithFirstBatchLastBatchFilterIndex(batch uint32, batch2 uint32, index uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("filterCounterRangeWithFirstBatch:lastBatch:filterIndex:"), batch, batch2, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("filterCounterRangeWithFirstBatch:lastBatch:filterIndex:"), batch, batch2, index)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) SetArgumentTable(table objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setArgumentTable:"), table)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setArgumentTable:"), table)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) SetPipelineState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setPipelineState:"), state)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setPipelineState:"), state)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) UpdateFenceAfterEncoderStages(fence objectivec.IObject, stages uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateFence:afterEncoderStages:"), fence, stages)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateFence:afterEncoderStages:"), fence, stages)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) WaitForFenceBeforeEncoderStages(fence objectivec.IObject, stages uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForFence:beforeEncoderStages:"), fence, stages)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForFence:beforeEncoderStages:"), fence, stages)
 }
 func (c CaptureMTL4MachineLearningCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTL4MachineLearningCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTL4MachineLearningCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

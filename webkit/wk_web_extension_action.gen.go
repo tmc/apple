@@ -194,7 +194,7 @@ func NewWebExtensionAction() WKWebExtensionAction {
 // [NSPopover]: https://developer.apple.com/documentation/AppKit/NSPopover
 // [UIViewController]: https://developer.apple.com/documentation/UIKit/UIViewController
 func (w WKWebExtensionAction) ClosePopup() {
-	objc.Send[objc.ID](w.ID, objc.Sel("closePopup"))
+	objc.Send[struct{}](w.ID, objc.Sel("closePopup"))
 }
 
 // Returns the action icon for the specified size.

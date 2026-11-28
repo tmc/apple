@@ -234,7 +234,7 @@ func (t TTSRulesetRunner) CanProcessTemplateReplacementTextForTextReplacementCSt
 	return objc.RespondsToSelector(t.ID, objc.Sel("_processTemplateReplacementTextForText:replacement:cString:"))
 }
 func (t TTSRulesetRunner) _recomputeRuleOrdering() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_recomputeRuleOrdering"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_recomputeRuleOrdering"))
 }
 
 // RecomputeRuleOrdering is an exported wrapper for the private method _recomputeRuleOrdering.
@@ -252,32 +252,32 @@ func (t TTSRulesetRunner) CanRecomputeRuleOrdering() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_recomputeRuleOrdering"))
 }
 func (t TTSRulesetRunner) CancelProcessing() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("cancelProcessing"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("cancelProcessing"))
 }
 func (t TTSRulesetRunner) LoadRuleSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("loadRuleSet:"), set)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("loadRuleSet:"), set)
 }
 func (t TTSRulesetRunner) ProcessText(text objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("processText:"), text)
 	return objectivec.Object{ID: rv}
 }
 func (t TTSRulesetRunner) Reset() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("reset"))
 }
 func (t TTSRulesetRunner) SetMatchLogger(logger VoidHandler) {
 	_block0, _ := NewVoidBlock(logger)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setMatchLogger:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setMatchLogger:"), _block0)
 }
 func (t TTSRulesetRunner) SetPostRuleWriter(writer VoidHandler) {
 	_block0, _ := NewVoidBlock(writer)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setPostRuleWriter:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setPostRuleWriter:"), _block0)
 }
 func (t TTSRulesetRunner) SetPreRuleWriter(writer VoidHandler) {
 	_block0, _ := NewVoidBlock(writer)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setPreRuleWriter:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setPreRuleWriter:"), _block0)
 }
 func (t TTSRulesetRunner) UnloadRuleset(ruleset objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("unloadRuleset:"), ruleset)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("unloadRuleset:"), ruleset)
 }
 
 func (t TTSRulesetRunner) Executing() bool {

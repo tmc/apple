@@ -199,7 +199,7 @@ func NewGTMioShaderProfilerResultWithTraceData(data objectivec.IObject) GTMioSha
 }
 
 func (g GTMioShaderProfilerResult) _cacheObjects() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cacheObjects"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cacheObjects"))
 }
 
 // CacheObjects is an exported wrapper for the private method _cacheObjects.
@@ -217,7 +217,7 @@ func (g GTMioShaderProfilerResult) CanCacheObjects() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_cacheObjects"))
 }
 func (g GTMioShaderProfilerResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTMioShaderProfilerResult) EncoderForFunctionIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encoderForFunctionIndex:"), index)
@@ -232,7 +232,7 @@ func (g GTMioShaderProfilerResult) GpuName(name bool) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioShaderProfilerResult) LoadFromTraceData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("loadFromTraceData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("loadFromTraceData:"), data)
 }
 func (g GTMioShaderProfilerResult) McaBinaryForBinaryKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mcaBinaryForBinaryKey:"), key)

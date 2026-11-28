@@ -113,7 +113,7 @@ func (s SLSSynchronousBridgedWindowManagementOperation) _init() objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (s SLSSynchronousBridgedWindowManagementOperation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s SLSSynchronousBridgedWindowManagementOperation) InvokeFallback() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invokeFallback"))

@@ -103,7 +103,7 @@ func NewVZUSBController() VZUSBController {
 }
 
 func (v VZUSBController) _capturePassthroughDevicesWithCompletionHandler(handler unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_capturePassthroughDevicesWithCompletionHandler:"), handler)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_capturePassthroughDevicesWithCompletionHandler:"), handler)
 }
 
 // CapturePassthroughDevicesWithCompletionHandler is an exported wrapper for the private method _capturePassthroughDevicesWithCompletionHandler.
@@ -139,7 +139,7 @@ func (v VZUSBController) CanInitWithVirtualMachineUsbControllerIndexUsbDevices()
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithVirtualMachine:usbControllerIndex:usbDevices:"))
 }
 func (v VZUSBController) _releasePassthroughDevices() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_releasePassthroughDevices"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_releasePassthroughDevices"))
 }
 
 // ReleasePassthroughDevices is an exported wrapper for the private method _releasePassthroughDevices.

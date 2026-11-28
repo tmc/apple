@@ -336,7 +336,7 @@ func NewBoxWithFrame(frameRect corefoundation.CGRect) NSBox {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBox/setFrameFromContentFrame(_:)
 func (b NSBox) SetFrameFromContentFrame(contentFrame corefoundation.CGRect) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setFrameFromContentFrame:"), contentFrame)
+	objc.Send[struct{}](b.ID, objc.Sel("setFrameFromContentFrame:"), contentFrame)
 }
 
 // Resizes and moves the receiver’s content view so it just encloses its
@@ -360,7 +360,7 @@ func (b NSBox) SetFrameFromContentFrame(contentFrame corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBox/sizeToFit()
 func (b NSBox) SizeToFit() {
-	objc.Send[objc.ID](b.ID, objc.Sel("sizeToFit"))
+	objc.Send[struct{}](b.ID, objc.Sel("sizeToFit"))
 }
 
 // The rectangle in which the receiver’s border is drawn.

@@ -205,7 +205,7 @@ type ICSSearchableIndex interface {
 
 	// Topic: Getting the protection class
 
-	ProtectionClass() foundation.NSFileProtectionType
+	ProtectionClass() foundation.FileProtectionType
 }
 
 // Init initializes the instance.
@@ -351,7 +351,7 @@ func (c CSSearchableIndex) InitWithNameProtectionClass(name string, protectionCl
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/indexSearchableItems(_:completionHandler:)
 func (c CSSearchableIndex) IndexSearchableItemsCompletionHandler(items []CSSearchableItem, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("indexSearchableItems:completionHandler:"), items, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("indexSearchableItems:completionHandler:"), items, _block1)
 }
 
 // Deletes all searchable items from the index.
@@ -370,7 +370,7 @@ func (c CSSearchableIndex) IndexSearchableItemsCompletionHandler(items []CSSearc
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/deleteAllSearchableItems(completionHandler:)
 func (c CSSearchableIndex) DeleteAllSearchableItemsWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteAllSearchableItemsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteAllSearchableItemsWithCompletionHandler:"), _block0)
 }
 
 // Removes from the index all searchable items associated with the specified
@@ -398,7 +398,7 @@ func (c CSSearchableIndex) DeleteAllSearchableItemsWithCompletionHandler(complet
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/deleteSearchableItems(withDomainIdentifiers:completionHandler:)
 func (c CSSearchableIndex) DeleteSearchableItemsWithDomainIdentifiersCompletionHandler(domainIdentifiers []string, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteSearchableItemsWithDomainIdentifiers:completionHandler:"), domainIdentifiers, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteSearchableItemsWithDomainIdentifiers:completionHandler:"), domainIdentifiers, _block1)
 }
 
 // Removes from the index all items with the specified identifiers.
@@ -425,7 +425,7 @@ func (c CSSearchableIndex) DeleteSearchableItemsWithDomainIdentifiersCompletionH
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/deleteSearchableItems(withIdentifiers:completionHandler:)
 func (c CSSearchableIndex) DeleteSearchableItemsWithIdentifiersCompletionHandler(identifiers []string, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteSearchableItemsWithIdentifiers:completionHandler:"), identifiers, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteSearchableItemsWithIdentifiers:completionHandler:"), identifiers, _block1)
 }
 
 // Begins a batch of updates to an index.
@@ -440,7 +440,7 @@ func (c CSSearchableIndex) DeleteSearchableItemsWithIdentifiersCompletionHandler
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/beginBatch()
 func (c CSSearchableIndex) BeginIndexBatch() {
-	objc.Send[objc.ID](c.ID, objc.Sel("beginIndexBatch"))
+	objc.Send[struct{}](c.ID, objc.Sel("beginIndexBatch"))
 }
 
 // Ends a batch of index updates and stores the specified state information.
@@ -460,7 +460,7 @@ func (c CSSearchableIndex) BeginIndexBatch() {
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/endBatch(withClientState:completionHandler:)
 func (c CSSearchableIndex) EndIndexBatchWithClientStateCompletionHandler(clientState foundation.NSData, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("endIndexBatchWithClientState:completionHandler:"), clientState, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("endIndexBatchWithClientState:completionHandler:"), clientState, _block1)
 }
 
 // Ends a batch of index updates and stores the specified state information.
@@ -481,7 +481,7 @@ func (c CSSearchableIndex) EndIndexBatchWithClientStateCompletionHandler(clientS
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/endIndexBatch(expectedClientState:newClientState:completionHandler:)
 func (c CSSearchableIndex) EndIndexBatchWithExpectedClientStateNewClientStateCompletionHandler(expectedClientState foundation.NSData, newClientState foundation.NSData, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("endIndexBatchWithExpectedClientState:newClientState:completionHandler:"), expectedClientState, newClientState, _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("endIndexBatchWithExpectedClientState:newClientState:completionHandler:"), expectedClientState, newClientState, _block2)
 }
 
 // Fetches the app’s most recent client state information asynchronously.
@@ -500,7 +500,7 @@ func (c CSSearchableIndex) EndIndexBatchWithExpectedClientStateNewClientStateCom
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/fetchLastClientState(completionHandler:)
 func (c CSSearchableIndex) FetchLastClientStateWithCompletionHandler(completionHandler DataErrorHandler) {
 	_block0, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchLastClientStateWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchLastClientStateWithCompletionHandler:"), _block0)
 }
 
 // Fetches data from an external provider.
@@ -525,7 +525,7 @@ func (c CSSearchableIndex) FetchLastClientStateWithCompletionHandler(completionH
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/fetchData(forBundleIdentifier:itemIdentifier:contentType:completionHandler:)
 func (c CSSearchableIndex) FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler(bundleIdentifier string, itemIdentifier string, contentType uniformtypeidentifiers.UTType, completionHandler DataErrorHandler) {
 	_block3, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchDataForBundleIdentifier:itemIdentifier:contentType:completionHandler:"), objc.String(bundleIdentifier), objc.String(itemIdentifier), contentType, _block3)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchDataForBundleIdentifier:itemIdentifier:contentType:completionHandler:"), objc.String(bundleIdentifier), objc.String(itemIdentifier), contentType, _block3)
 }
 
 // Returns the default on-device index.
@@ -582,16 +582,16 @@ func (c CSSearchableIndex) SetIndexDelegate(value CSSearchableIndexDelegate) {
 }
 
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/protectionClass
-func (c CSSearchableIndex) ProtectionClass() foundation.NSFileProtectionType {
+func (c CSSearchableIndex) ProtectionClass() foundation.FileProtectionType {
 	rv := objc.Send[foundation.NSFileProtectionType](c.ID, objc.Sel("protectionClass"))
-	return foundation.NSFileProtectionType(rv)
+	return foundation.FileProtectionType(rv)
 }
 
 // ProtectionClassChecked calls ProtectionClass if the receiver responds to the getter selector.
 // It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (c CSSearchableIndex) ProtectionClassChecked() (foundation.NSFileProtectionType, error) {
+func (c CSSearchableIndex) ProtectionClassChecked() (foundation.FileProtectionType, error) {
 	if !objc.RespondsToSelector(c.ID, objc.Sel("protectionClass")) {
-		return *new(foundation.NSFileProtectionType), &objc.UnrecognizedSelectorError{Selector: "protectionClass"}
+		return *new(foundation.FileProtectionType), &objc.UnrecognizedSelectorError{Selector: "protectionClass"}
 	}
 	return c.ProtectionClass(), nil
 }

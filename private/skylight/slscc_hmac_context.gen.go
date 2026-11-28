@@ -100,13 +100,13 @@ func NewSLSCCHmacContext() SLSCCHmacContext {
 }
 
 func (s SLSCCHmacContext) UpdateSigningContextWithBytesLength(bytes []byte) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateSigningContextWithBytes:length:"), objc.BytesPointer(bytes), uint(len(bytes)))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("updateSigningContextWithBytes:length:"), objc.BytesPointer(bytes), uint(len(bytes)))
 }
 func (s SLSCCHmacContext) UpdateSigningContextWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateSigningContextWithData:"), data)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("updateSigningContextWithData:"), data)
 }
 func (s SLSCCHmacContext) UpdateSigningContextWithObject(object objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateSigningContextWithObject:"), object)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("updateSigningContextWithObject:"), object)
 }
 
 func (s SLSCCHmacContext) FinalizedData() foundation.NSData {

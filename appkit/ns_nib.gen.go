@@ -148,7 +148,7 @@ type INSNib interface {
 	// Topic: Instantiating a Nib
 
 	// Instantiates objects in the nib file with the specified owner.
-	InstantiateWithOwnerTopLevelObjects(owner objectivec.IObject, topLevelObjects *foundation.NSArray) bool
+	InstantiateWithOwnerTopLevelObjects(owner objectivec.IObject, topLevelObjects *objc.ID) bool
 
 	InitWithCoder(coder foundation.INSCoder) NSNib
 	EncodeWithCoder(coder foundation.INSCoder)
@@ -366,7 +366,7 @@ func (n NSNib) InitWithNibDataBundle(nibData foundation.NSData, bundle foundatio
 // ownership and prevent deallocation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSNib/instantiate(withOwner:topLevelObjects:)
-func (n NSNib) InstantiateWithOwnerTopLevelObjects(owner objectivec.IObject, topLevelObjects *foundation.NSArray) bool {
+func (n NSNib) InstantiateWithOwnerTopLevelObjects(owner objectivec.IObject, topLevelObjects *objc.ID) bool {
 	rv := objc.Send[bool](n.ID, objc.Sel("instantiateWithOwner:topLevelObjects:"), owner, unsafe.Pointer(topLevelObjects))
 	return rv
 }
@@ -377,5 +377,5 @@ func (n NSNib) InitWithCoder(coder foundation.INSCoder) NSNib {
 	return rv
 }
 func (n NSNib) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }

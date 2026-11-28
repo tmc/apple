@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -154,7 +155,7 @@ func NewNDArrayDescriptor() MPSNDArrayDescriptor {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/init(dataType:dimensionCount:dimensionSizes:)
 func NewMPSNDArrayDescriptorWithDataTypeDimensionCountDimensionSizes(dataType MPSDataType, numberOfDimensions uint, dimensionSizes *uint) MPSNDArrayDescriptor {
-	rv := objc.Send[objc.ID](objc.ID(getMPSNDArrayDescriptorClass().class), objc.Sel("descriptorWithDataType:dimensionCount:dimensionSizes:"), dataType, numberOfDimensions, dimensionSizes)
+	rv := objc.Send[objc.ID](objc.ID(getMPSNDArrayDescriptorClass().class), objc.Sel("descriptorWithDataType:dimensionCount:dimensionSizes:"), dataType, numberOfDimensions, unsafe.Pointer(dimensionSizes))
 	return MPSNDArrayDescriptorFromID(rv)
 }
 
@@ -200,22 +201,22 @@ func (n MPSNDArrayDescriptor) LengthOfDimension(dimensionIndex uint) uint {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/permute(withDimensionOrder:)
 func (n MPSNDArrayDescriptor) PermuteWithDimensionOrder(dimensionOrder *uint) {
-	objc.Send[objc.ID](n.ID, objc.Sel("permuteWithDimensionOrder:"), dimensionOrder)
+	objc.Send[struct{}](n.ID, objc.Sel("permuteWithDimensionOrder:"), unsafe.Pointer(dimensionOrder))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/reshape(withDimensionCount:dimensionSizes:)
 func (n MPSNDArrayDescriptor) ReshapeWithDimensionCountDimensionSizes(numberOfDimensions uint, dimensionSizes *uint) {
-	objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithDimensionCount:dimensionSizes:"), numberOfDimensions, dimensionSizes)
+	objc.Send[struct{}](n.ID, objc.Sel("reshapeWithDimensionCount:dimensionSizes:"), numberOfDimensions, unsafe.Pointer(dimensionSizes))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/reshape(withShape:)
 func (n MPSNDArrayDescriptor) ReshapeWithShape(shape []foundation.NSNumber) {
-	objc.Send[objc.ID](n.ID, objc.Sel("reshapeWithShape:"), objectivec.IObjectSliceToNSArray(shape))
+	objc.Send[struct{}](n.ID, objc.Sel("reshapeWithShape:"), objectivec.IObjectSliceToNSArray(shape))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/sliceDimension(_:withSubrange:)
 func (n MPSNDArrayDescriptor) SliceDimensionWithSubrange(dimensionIndex uint, subRange MPSDimensionSlice) {
-	objc.Send[objc.ID](n.ID, objc.Sel("sliceDimension:withSubrange:"), dimensionIndex, subRange)
+	objc.Send[struct{}](n.ID, objc.Sel("sliceDimension:withSubrange:"), dimensionIndex, subRange)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/sliceRange(forDimension:)
@@ -226,7 +227,7 @@ func (n MPSNDArrayDescriptor) SliceRangeForDimension(dimensionIndex uint) MPSDim
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/transposeDimension(_:withDimension:)
 func (n MPSNDArrayDescriptor) TransposeDimensionWithDimension(dimensionIndex uint, dimensionIndex2 uint) {
-	objc.Send[objc.ID](n.ID, objc.Sel("transposeDimension:withDimension:"), dimensionIndex, dimensionIndex2)
+	objc.Send[struct{}](n.ID, objc.Sel("transposeDimension:withDimension:"), dimensionIndex, dimensionIndex2)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayDescriptor/descriptorWithDataType:dimensionSizes:

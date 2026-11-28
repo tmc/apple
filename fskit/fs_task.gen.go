@@ -148,7 +148,7 @@ func NewTask() FSTask {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSTask/logMessage(_:)
 func (t FSTask) LogMessage(str string) {
-	objc.Send[objc.ID](t.ID, objc.Sel("logMessage:"), objc.String(str))
+	objc.Send[struct{}](t.ID, objc.Sel("logMessage:"), objc.String(str))
 }
 
 // Informs the client that the task completed.
@@ -158,7 +158,7 @@ func (t FSTask) LogMessage(str string) {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSTask/didComplete(error:)
 func (t FSTask) DidCompleteWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](t.ID, objc.Sel("didCompleteWithError:"), error_)
+	objc.Send[struct{}](t.ID, objc.Sel("didCompleteWithError:"), error_)
 }
 
 // A handler called by FSKit upon canceling the task.

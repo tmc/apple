@@ -165,14 +165,14 @@ func (c CaptureMTLSharedEvent) NewSharedEventHandle() objectivec.IObject {
 }
 func (c CaptureMTLSharedEvent) NotifyListenerAtValueBlock(listener objectivec.IObject, value uint64, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("notifyListener:atValue:block:"), listener, value, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("notifyListener:atValue:block:"), listener, value, _block2)
 }
 func (c CaptureMTLSharedEvent) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLSharedEvent) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLSharedEvent) WaitUntilSignaledValueTimeoutMS(value uint64, ms uint64) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("waitUntilSignaledValue:timeoutMS:"), value, ms)

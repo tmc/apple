@@ -123,7 +123,7 @@ func NewGTReplayProfileRequestWithCoder(coder objectivec.IObject) GTReplayProfil
 
 func (g GTReplayProfileRequest) SetStreamHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setStreamHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamHandler:"), _block0)
 }
 
 func (g GTReplayProfileRequest) Priority() uint32 {

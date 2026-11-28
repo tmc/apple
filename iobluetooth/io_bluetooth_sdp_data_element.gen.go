@@ -565,7 +565,7 @@ func (b IOBluetoothSDPDataElement) GetValue() objectivec.Object {
 	return objectivec.ObjectFromID(rv)
 }
 func (b IOBluetoothSDPDataElement) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a new IOBluetoothSDPDataElement with the given value.

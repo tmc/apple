@@ -121,7 +121,7 @@ func (s SLDataTimelineServerSnapshotEntry) CreateXPCObject() objectivec.IObject 
 }
 func (s SLDataTimelineServerSnapshotEntry) SessionsApplyBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sessionsApplyBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("sessionsApplyBlock:"), _block0)
 }
 func (s SLDataTimelineServerSnapshotEntry) InitWithXPCObject(xPCObject objectivec.IObject) SLDataTimelineServerSnapshotEntry {
 	rv := objc.SendIfResponds[SLDataTimelineServerSnapshotEntry](s.ID, objc.Sel("initWithXPCObject:"), xPCObject)

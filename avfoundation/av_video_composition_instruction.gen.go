@@ -150,7 +150,7 @@ func (v AVVideoCompositionInstruction) InitWithCoder(coder foundation.INSCoder) 
 	return rv
 }
 func (v AVVideoCompositionInstruction) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Pass-through initializer, for internal use in AVFoundation only

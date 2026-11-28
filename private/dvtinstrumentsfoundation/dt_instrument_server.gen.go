@@ -152,7 +152,7 @@ func (d DTInstrumentServer) CanBlessSimulatorHub() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_blessSimulatorHub:"))
 }
 func (d DTInstrumentServer) _notifyOfTFPCommunicationsPort(port uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_notifyOfTFPCommunicationsPort:"), port)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_notifyOfTFPCommunicationsPort:"), port)
 }
 
 // NotifyOfTFPCommunicationsPort is an exported wrapper for the private method _notifyOfTFPCommunicationsPort.
@@ -170,7 +170,7 @@ func (d DTInstrumentServer) CanNotifyOfTFPCommunicationsPort() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_notifyOfTFPCommunicationsPort:"))
 }
 func (d DTInstrumentServer) _promoteAuthorization(authorization objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_promoteAuthorization:"), authorization)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_promoteAuthorization:"), authorization)
 }
 
 // PromoteAuthorization is an exported wrapper for the private method _promoteAuthorization.
@@ -188,16 +188,16 @@ func (d DTInstrumentServer) CanPromoteAuthorization() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_promoteAuthorization:"))
 }
 func (d DTInstrumentServer) Cancel() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("cancel"))
 }
 func (d DTInstrumentServer) LoadServicesAtPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("loadServicesAtPath:"), path)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("loadServicesAtPath:"), path)
 }
 func (d DTInstrumentServer) Resume() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resume"))
 }
 func (d DTInstrumentServer) SetMaxConnectionEnqueue(enqueue uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setMaxConnectionEnqueue:"), enqueue)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMaxConnectionEnqueue:"), enqueue)
 }
 func (d DTInstrumentServer) InitWithTransport(transport objectivec.IObject) DTInstrumentServer {
 	rv := objc.SendIfResponds[DTInstrumentServer](d.ID, objc.Sel("initWithTransport:"), transport)
@@ -205,7 +205,7 @@ func (d DTInstrumentServer) InitWithTransport(transport objectivec.IObject) DTIn
 }
 
 func (_DTInstrumentServerClass DTInstrumentServerClass) _taskInvalidForPid(invalid uint32, pid int32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTInstrumentServerClass.class), objc.Sel("_taskInvalid:forPid:"), invalid, pid)
+	objc.SendIfResponds[struct{}](objc.ID(_DTInstrumentServerClass.class), objc.Sel("_taskInvalid:forPid:"), invalid, pid)
 }
 
 // TaskInvalidForPid is an exported wrapper for the private method _taskInvalidForPid.
@@ -223,7 +223,7 @@ func (_DTInstrumentServerClass DTInstrumentServerClass) CanTaskInvalidForPid() b
 	return objc.RespondsToSelector(objc.ID(_DTInstrumentServerClass.class), objc.Sel("_taskInvalid:forPid:"))
 }
 func (_DTInstrumentServerClass DTInstrumentServerClass) _tfpPortReceived(received uint32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTInstrumentServerClass.class), objc.Sel("_tfpPortReceived:"), received)
+	objc.SendIfResponds[struct{}](objc.ID(_DTInstrumentServerClass.class), objc.Sel("_tfpPortReceived:"), received)
 }
 
 // TfpPortReceived is an exported wrapper for the private method _tfpPortReceived.
@@ -241,7 +241,7 @@ func (_DTInstrumentServerClass DTInstrumentServerClass) CanTfpPortReceived() boo
 	return objc.RespondsToSelector(objc.ID(_DTInstrumentServerClass.class), objc.Sel("_tfpPortReceived:"))
 }
 func (_DTInstrumentServerClass DTInstrumentServerClass) TakeOwnershipOfSharedAuthorization(authorization AuthorizationOpaqueRefRef) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTInstrumentServerClass.class), objc.Sel("takeOwnershipOfSharedAuthorization:"), authorization)
+	objc.SendIfResponds[struct{}](objc.ID(_DTInstrumentServerClass.class), objc.Sel("takeOwnershipOfSharedAuthorization:"), authorization)
 }
 func (_DTInstrumentServerClass DTInstrumentServerClass) TaskForPid(pid int32) uint32 {
 	rv := objc.SendIfResponds[uint32](objc.ID(_DTInstrumentServerClass.class), objc.Sel("taskForPid:"), pid)

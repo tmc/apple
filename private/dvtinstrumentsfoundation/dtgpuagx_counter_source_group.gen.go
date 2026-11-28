@@ -120,18 +120,18 @@ func (d DTGPUAGXCounterSourceGroup) RequestVendorFeatures(request uint64, featur
 	return rv
 }
 func (d DTGPUAGXCounterSourceGroup) Resume() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resume"))
 }
 func (d DTGPUAGXCounterSourceGroup) SampleAPS(aps VoidHandler) {
 	_block0, _ := NewVoidBlock(aps)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleAPS:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleAPS:"), _block0)
 }
 func (d DTGPUAGXCounterSourceGroup) SampleCountersCallback(counters uint64, callback VoidHandler) {
 	_block1, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleCounters:callback:"), counters, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleCounters:callback:"), counters, _block1)
 }
 func (d DTGPUAGXCounterSourceGroup) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTGPUAGXCounterSourceGroup) InitWithSourceGroupSelectsApsSelectsProfile(group objectivec.IObject, selects objectivec.IObject, selects2 objectivec.IObject, profile uint64) DTGPUAGXCounterSourceGroup {
 	rv := objc.SendIfResponds[DTGPUAGXCounterSourceGroup](d.ID, objc.Sel("initWithSourceGroup:selects:apsSelects:profile:"), group, selects, selects2, profile)

@@ -96,5 +96,5 @@ func NewVZMouseWithTypeVirtualMachinePointingDeviceIndex(type_ int64, machine ob
 }
 
 func (v VZMouse) SendMouseEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMouseEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMouseEvents:"), events)
 }

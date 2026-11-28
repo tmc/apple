@@ -660,7 +660,7 @@ func (g NSGestureRecognizer) LocationInView(view INSView) corefoundation.CGPoint
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/reset()
 func (g NSGestureRecognizer) Reset() {
-	objc.Send[objc.ID](g.ID, objc.Sel("reset"))
+	objc.Send[struct{}](g.ID, objc.Sel("reset"))
 }
 
 // Informs the gesture recognizer that the user pressed the left mouse button.
@@ -680,7 +680,7 @@ func (g NSGestureRecognizer) Reset() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/mouseDown(with:)
 func (g NSGestureRecognizer) MouseDown(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("mouseDown:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("mouseDown:"), event)
 }
 
 // Informs the gesture recognizer that the user moved the mouse with the left
@@ -701,7 +701,7 @@ func (g NSGestureRecognizer) MouseDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/mouseDragged(with:)
 func (g NSGestureRecognizer) MouseDragged(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("mouseDragged:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("mouseDragged:"), event)
 }
 
 // Informs the gesture recognizer that the user released the left mouse
@@ -722,7 +722,7 @@ func (g NSGestureRecognizer) MouseDragged(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/mouseUp(with:)
 func (g NSGestureRecognizer) MouseUp(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("mouseUp:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("mouseUp:"), event)
 }
 
 // Informs the gesture recognizer that the user pressed a mouse button other
@@ -743,7 +743,7 @@ func (g NSGestureRecognizer) MouseUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/otherMouseDown(with:)
 func (g NSGestureRecognizer) OtherMouseDown(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("otherMouseDown:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("otherMouseDown:"), event)
 }
 
 // Informs the gesture recognizer that the user moved the mouse with a button
@@ -764,7 +764,7 @@ func (g NSGestureRecognizer) OtherMouseDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/otherMouseDragged(with:)
 func (g NSGestureRecognizer) OtherMouseDragged(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("otherMouseDragged:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("otherMouseDragged:"), event)
 }
 
 // Informs the gesture recognizer that the user released a mouse button other
@@ -785,7 +785,7 @@ func (g NSGestureRecognizer) OtherMouseDragged(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/otherMouseUp(with:)
 func (g NSGestureRecognizer) OtherMouseUp(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("otherMouseUp:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("otherMouseUp:"), event)
 }
 
 // Informs the gesture recognizer that the user pressed the right mouse
@@ -806,7 +806,7 @@ func (g NSGestureRecognizer) OtherMouseUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/rightMouseDown(with:)
 func (g NSGestureRecognizer) RightMouseDown(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("rightMouseDown:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("rightMouseDown:"), event)
 }
 
 // Informs the gesture recognizer that the user moved the mouse with the right
@@ -827,7 +827,7 @@ func (g NSGestureRecognizer) RightMouseDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/rightMouseDragged(with:)
 func (g NSGestureRecognizer) RightMouseDragged(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("rightMouseDragged:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("rightMouseDragged:"), event)
 }
 
 // Informs the gesture recognizer that the user released the right mouse
@@ -848,7 +848,7 @@ func (g NSGestureRecognizer) RightMouseDragged(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/rightMouseUp(with:)
 func (g NSGestureRecognizer) RightMouseUp(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("rightMouseUp:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("rightMouseUp:"), event)
 }
 
 // Informs the gesture recognizer that the user is performing a pinch gesture.
@@ -868,7 +868,7 @@ func (g NSGestureRecognizer) RightMouseUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/magnify(with:)
 func (g NSGestureRecognizer) MagnifyWithEvent(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("magnifyWithEvent:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("magnifyWithEvent:"), event)
 }
 
 // Informs the gesture recognizer that the user is performing a rotation
@@ -889,7 +889,7 @@ func (g NSGestureRecognizer) MagnifyWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/rotate(with:)
 func (g NSGestureRecognizer) RotateWithEvent(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("rotateWithEvent:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("rotateWithEvent:"), event)
 }
 
 // Overridden to indicate that the specified gesture recognizer can prevent
@@ -1007,7 +1007,7 @@ func (g NSGestureRecognizer) ShouldRequireFailureOfGestureRecognizer(otherGestur
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/keyDown(with:)
 func (g NSGestureRecognizer) KeyDown(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("keyDown:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("keyDown:"), event)
 }
 
 // Informs the gesture recognizer that the user released a key.
@@ -1027,7 +1027,7 @@ func (g NSGestureRecognizer) KeyDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/keyUp(with:)
 func (g NSGestureRecognizer) KeyUp(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("keyUp:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("keyUp:"), event)
 }
 
 // Informs the user that a tablet-point event occurred.
@@ -1048,7 +1048,7 @@ func (g NSGestureRecognizer) KeyUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/tabletPoint(with:)
 func (g NSGestureRecognizer) TabletPoint(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("tabletPoint:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("tabletPoint:"), event)
 }
 
 // Informs the current object that the user pressed or released a modifier key
@@ -1067,7 +1067,7 @@ func (g NSGestureRecognizer) TabletPoint(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/flagsChanged(with:)
 func (g NSGestureRecognizer) FlagsChanged(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("flagsChanged:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("flagsChanged:"), event)
 }
 
 // Informs the current object that a pressure change occurred on a system that
@@ -1090,7 +1090,7 @@ func (g NSGestureRecognizer) FlagsChanged(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/pressureChange(with:)
 func (g NSGestureRecognizer) PressureChangeWithEvent(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("pressureChangeWithEvent:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("pressureChangeWithEvent:"), event)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
@@ -1104,7 +1104,7 @@ func (g NSGestureRecognizer) InitWithCoder(coder foundation.INSCoder) NSGestureR
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/touchesBegan(with:)
 func (g NSGestureRecognizer) TouchesBeganWithEvent(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("touchesBeganWithEvent:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("touchesBeganWithEvent:"), event)
 }
 
 // Called when a system event, such as a low-memory warning, cancels an
@@ -1112,7 +1112,7 @@ func (g NSGestureRecognizer) TouchesBeganWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/touchesCancelled(with:)
 func (g NSGestureRecognizer) TouchesCancelledWithEvent(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("touchesCancelledWithEvent:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("touchesCancelledWithEvent:"), event)
 }
 
 // Called when one or more fingers are removed from contact with an
@@ -1120,7 +1120,7 @@ func (g NSGestureRecognizer) TouchesCancelledWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/touchesEnded(with:)
 func (g NSGestureRecognizer) TouchesEndedWithEvent(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("touchesEndedWithEvent:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("touchesEndedWithEvent:"), event)
 }
 
 // Called when one or more fingers, associated with an in-progress event, move
@@ -1128,15 +1128,15 @@ func (g NSGestureRecognizer) TouchesEndedWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/touchesMoved(with:)
 func (g NSGestureRecognizer) TouchesMovedWithEvent(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("touchesMovedWithEvent:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("touchesMovedWithEvent:"), event)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/mouseCancelled(with:)
 func (g NSGestureRecognizer) MouseCancelled(event INSEvent) {
-	objc.Send[objc.ID](g.ID, objc.Sel("mouseCancelled:"), event)
+	objc.Send[struct{}](g.ID, objc.Sel("mouseCancelled:"), event)
 }
 func (g NSGestureRecognizer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The action method to call when the gesture is recognized.

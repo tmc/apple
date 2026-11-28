@@ -14097,7 +14097,7 @@ type Rslvmulti_req struct {
 // [Full Topic]: https://developer.apple.com/documentation/kernel/rt_addrinfo
 type Rt_addrinfo struct {
 	Rti_addrs int32
-	Rti_info  *objc.ID
+	Rti_info  [8]unsafe.Pointer
 }
 
 // Rt_addrinfo_ext

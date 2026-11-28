@@ -96,11 +96,11 @@ func NewPPSStorage() PPSStorage {
 }
 
 func (p PPSStorage) SetupMetadataStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupMetadataStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupMetadataStorage"))
 }
 func (p PPSStorage) SetupStorageForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorageForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupStorageForEntryKey:"), key)
 }
 func (p PPSStorage) StartStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startStorage"))
 }

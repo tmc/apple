@@ -113,7 +113,7 @@ func NewVZMacOSVirtualMachineStartOptions() VZMacOSVirtualMachineStartOptions {
 }
 
 func (v VZMacOSVirtualMachineStartOptions) _setForceDFU(dfu bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setForceDFU:"), dfu)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setForceDFU:"), dfu)
 }
 
 // SetForceDFU is an exported wrapper for the private method _setForceDFU.
@@ -131,7 +131,7 @@ func (v VZMacOSVirtualMachineStartOptions) CanSetForceDFU() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setForceDFU:"))
 }
 func (v VZMacOSVirtualMachineStartOptions) _setStopInIBootStage1(stage1 bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setStopInIBootStage1:"), stage1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage1:"), stage1)
 }
 
 // SetStopInIBootStage1 is an exported wrapper for the private method _setStopInIBootStage1.
@@ -149,7 +149,7 @@ func (v VZMacOSVirtualMachineStartOptions) CanSetStopInIBootStage1() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setStopInIBootStage1:"))
 }
 func (v VZMacOSVirtualMachineStartOptions) _setStopInIBootStage2(stage2 bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setStopInIBootStage2:"), stage2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStopInIBootStage2:"), stage2)
 }
 
 // SetStopInIBootStage2 is an exported wrapper for the private method _setStopInIBootStage2.

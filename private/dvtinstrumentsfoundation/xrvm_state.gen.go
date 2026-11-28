@@ -154,7 +154,7 @@ func NewXRVMStateWithCoder(coder objectivec.IObject) XRVMState {
 }
 
 func (x XRVMState) _addRegionAnnotationNew(region objectivec.IObject, annotation objectivec.IObject, new_ bool) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_addRegion:annotation:new:"), region, annotation, new_)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_addRegion:annotation:new:"), region, annotation, new_)
 }
 
 // AddRegionAnnotationNew is an exported wrapper for the private method _addRegionAnnotationNew.
@@ -172,7 +172,7 @@ func (x XRVMState) CanAddRegionAnnotationNew() bool {
 	return objc.RespondsToSelector(x.ID, objc.Sel("_addRegion:annotation:new:"))
 }
 func (x XRVMState) _annotateRangeWithPathType(range_ CSRange, path objectivec.IObject, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_annotateRange:withPath:type:"), range_, path, type_)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_annotateRange:withPath:type:"), range_, path, type_)
 }
 
 // AnnotateRangeWithPathType is an exported wrapper for the private method _annotateRangeWithPathType.
@@ -208,7 +208,7 @@ func (x XRVMState) CanAnnotationForRegion() bool {
 	return objc.RespondsToSelector(x.ID, objc.Sel("_annotationForRegion:"))
 }
 func (x XRVMState) _recalculateSizes() {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_recalculateSizes"))
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_recalculateSizes"))
 }
 
 // RecalculateSizes is an exported wrapper for the private method _recalculateSizes.
@@ -234,10 +234,10 @@ func (x XRVMState) DirtySize() uint64 {
 	return rv
 }
 func (x XRVMState) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (x XRVMState) HydrateWithPreviousState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("hydrateWithPreviousState:"), state)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("hydrateWithPreviousState:"), state)
 }
 func (x XRVMState) MachAbsoluteTimestamp() uint64 {
 	rv := objc.SendIfResponds[uint64](x.ID, objc.Sel("machAbsoluteTimestamp"))
@@ -260,10 +260,10 @@ func (x XRVMState) ResidentSize() uint64 {
 	return rv
 }
 func (x XRVMState) SetPageSize(size uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("setPageSize:"), size)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setPageSize:"), size)
 }
 func (x XRVMState) SetSyntheticMachAbsoluteTimestamp(timestamp uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("setSyntheticMachAbsoluteTimestamp:"), timestamp)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setSyntheticMachAbsoluteTimestamp:"), timestamp)
 }
 func (x XRVMState) SummaryRegionsWithOptions(options int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("summaryRegionsWithOptions:"), options)

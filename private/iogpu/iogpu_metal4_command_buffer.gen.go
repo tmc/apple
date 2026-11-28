@@ -226,71 +226,71 @@ func (i IOGPUMetal4CommandBuffer) AkResourceList() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetal4CommandBuffer) AllocCommandBufferResourceAtIndex(index uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocCommandBufferResourceAtIndex:"), index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("allocCommandBufferResourceAtIndex:"), index)
 }
 func (i IOGPUMetal4CommandBuffer) AllocDebugBuffer() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocDebugBuffer"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("allocDebugBuffer"))
 }
 func (i IOGPUMetal4CommandBuffer) AllocateSidebandBuffer(buffer uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocateSidebandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("allocateSidebandBuffer:"), buffer)
 }
 func (i IOGPUMetal4CommandBuffer) BeginIOGPUCommandBufferWithAllocatorOptions(allocator objectivec.IObject, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("beginIOGPUCommandBufferWithAllocator:options:"), allocator, options)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("beginIOGPUCommandBufferWithAllocator:options:"), allocator, options)
 }
 func (i IOGPUMetal4CommandBuffer) BeginSegment(segment unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("beginSegment:"), segment)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("beginSegment:"), segment)
 }
 func (i IOGPUMetal4CommandBuffer) CommandBufferStorage() *IOGPUMetalCommandBufferStorage {
 	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("commandBufferStorage"))
 	return (*IOGPUMetalCommandBufferStorage)(rv)
 }
 func (i IOGPUMetal4CommandBuffer) CommitEncoder() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commitEncoder"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("commitEncoder"))
 }
 func (i IOGPUMetal4CommandBuffer) CopyBufferMappingsFromBufferToBufferOperationsCount(buffer objectivec.IObject, buffer2 objectivec.IObject, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyBufferMappingsFromBuffer:toBuffer:operations:count:"), buffer, buffer2, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("copyBufferMappingsFromBuffer:toBuffer:operations:count:"), buffer, buffer2, objc.CArray(operations), count)
 }
 func (i IOGPUMetal4CommandBuffer) EncodePostMappingWaitEventPostMappingValueTimeout(event objectivec.IObject, value uint64, timeout uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("encodePostMappingWaitEvent:postMappingValue:timeout:"), event, value, timeout)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("encodePostMappingWaitEvent:postMappingValue:timeout:"), event, value, timeout)
 }
 func (i IOGPUMetal4CommandBuffer) EncodeSignalEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
 }
 func (i IOGPUMetal4CommandBuffer) EncodeWaitForEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
 }
 func (i IOGPUMetal4CommandBuffer) EncodeWaitForEventValueTimeout(event objectivec.IObject, value uint64, timeout uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("encodeWaitForEvent:value:timeout:"), event, value, timeout)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("encodeWaitForEvent:value:timeout:"), event, value, timeout)
 }
 func (i IOGPUMetal4CommandBuffer) EndCurrentSegment() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("endCurrentSegment"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("endCurrentSegment"))
 }
 func (i IOGPUMetal4CommandBuffer) FillCommandBufferArgs(args *IOGPUCommandQueueCommandBufferArgs) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("fillCommandBufferArgs:"), unsafe.Pointer(args))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("fillCommandBufferArgs:"), unsafe.Pointer(args))
 }
 func (i IOGPUMetal4CommandBuffer) GetCurrentKernelCommandBufferPointerEnd(pointer unsafe.Pointer, end unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getCurrentKernelCommandBufferPointer:end:"), pointer, end)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getCurrentKernelCommandBufferPointer:end:"), pointer, end)
 }
 func (i IOGPUMetal4CommandBuffer) GetCurrentKernelCommandBufferStartCurrentEnd(start unsafe.Pointer, current unsafe.Pointer, end unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getCurrentKernelCommandBufferStart:current:end:"), start, current, end)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getCurrentKernelCommandBufferStart:current:end:"), start, current, end)
 }
 func (i IOGPUMetal4CommandBuffer) GetDebugBufferPointerStartEnd(start unsafe.Pointer, end unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getDebugBufferPointerStart:end:"), start, end)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getDebugBufferPointerStart:end:"), start, end)
 }
 func (i IOGPUMetal4CommandBuffer) GetSegmentListPointerStartCurrentEnd(start unsafe.Pointer, current unsafe.Pointer, end unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getSegmentListPointerStart:current:end:"), start, current, end)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getSegmentListPointerStart:current:end:"), start, current, end)
 }
 func (i IOGPUMetal4CommandBuffer) GrowDebugBuffer(buffer uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("growDebugBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("growDebugBuffer:"), buffer)
 }
 func (i IOGPUMetal4CommandBuffer) GrowKernelCommandBuffer(buffer uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("growKernelCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("growKernelCommandBuffer:"), buffer)
 }
 func (i IOGPUMetal4CommandBuffer) GrowSegmentList() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("growSegmentList"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("growSegmentList"))
 }
 func (i IOGPUMetal4CommandBuffer) GrowSidebandBuffer(buffer uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("growSidebandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("growSidebandBuffer:"), buffer)
 }
 func (i IOGPUMetal4CommandBuffer) IoGPUResourceList() *IOGPUResourceList {
 	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("ioGPUResourceList"))
@@ -301,25 +301,25 @@ func (i IOGPUMetal4CommandBuffer) ProtectionOptions() uint64 {
 	return rv
 }
 func (i IOGPUMetal4CommandBuffer) ResetCommandBuffer() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("resetCommandBuffer"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("resetCommandBuffer"))
 }
 func (i IOGPUMetal4CommandBuffer) SetCurrentKernelCommandBufferPointer(pointer unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setCurrentKernelCommandBufferPointer:"), pointer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setCurrentKernelCommandBufferPointer:"), pointer)
 }
 func (i IOGPUMetal4CommandBuffer) SetCurrentSegmentListPointer(pointer unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setCurrentSegmentListPointer:"), pointer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setCurrentSegmentListPointer:"), pointer)
 }
 func (i IOGPUMetal4CommandBuffer) SetProtectionOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setProtectionOptions:"), options)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setProtectionOptions:"), options)
 }
 func (i IOGPUMetal4CommandBuffer) UpdateBufferMappingsHeapOperationsCount(mappings objectivec.IObject, heap objectivec.IObject, operations unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateBufferMappings:heap:operations:count:"), mappings, heap, objc.CArray(operations), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("updateBufferMappings:heap:operations:count:"), mappings, heap, objc.CArray(operations), count)
 }
 func (i IOGPUMetal4CommandBuffer) UseInternalResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("useInternalResidencySet:"), set)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("useInternalResidencySet:"), set)
 }
 func (i IOGPUMetal4CommandBuffer) UseInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("useInternalResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("useInternalResidencySets:count:"), objc.CArray(sets), count)
 }
 func (i IOGPUMetal4CommandBuffer) InitWithDevice(device objectivec.IObject) IOGPUMetal4CommandBuffer {
 	rv := objc.SendIfResponds[IOGPUMetal4CommandBuffer](i.ID, objc.Sel("initWithDevice:"), device)

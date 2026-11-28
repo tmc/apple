@@ -98,5 +98,5 @@ func NewSymbolContentTransition() NSSymbolContentTransition {
 }
 
 func (s NSSymbolContentTransition) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }

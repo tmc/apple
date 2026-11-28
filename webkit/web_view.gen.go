@@ -870,7 +870,7 @@ func NewWebViewWithFrameFrameNameGroupName(frame corefoundation.CGRect, frameNam
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/stopLoading(_:)
 func (w WebView) StopLoading(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("stopLoading:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("stopLoading:"), sender)
 }
 
 // Sets the receiver’s current location by obtaining a URL string from the
@@ -886,7 +886,7 @@ func (w WebView) StopLoading(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/takeStringURLFrom(_:)
 func (w WebView) TakeStringURLFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("takeStringURLFrom:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("takeStringURLFrom:"), sender)
 }
 
 // An action method that reloads the current page.
@@ -895,7 +895,7 @@ func (w WebView) TakeStringURLFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/reload(_:)
 func (w WebView) Reload(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("reload:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("reload:"), sender)
 }
 
 // Action method that performs an end-to-end revalidation using
@@ -905,7 +905,7 @@ func (w WebView) Reload(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/reloadFromOrigin(_:)
 func (w WebView) ReloadFromOrigin(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("reloadFromOrigin:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("reloadFromOrigin:"), sender)
 }
 
 // An action method that loads the previous location in the back-forward list.
@@ -918,7 +918,7 @@ func (w WebView) ReloadFromOrigin(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/goBack(_:)
 func (w WebView) GoBack(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("goBack:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("goBack:"), sender)
 }
 
 // An action method that loads the next location in the back-forward list.
@@ -931,7 +931,7 @@ func (w WebView) GoBack(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/goForward(_:)
 func (w WebView) GoForward(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("goForward:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("goForward:"), sender)
 }
 
 // Action method that increases the text size by one unit.
@@ -940,7 +940,7 @@ func (w WebView) GoForward(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/makeTextLarger(_:)
 func (w WebView) MakeTextLarger(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("makeTextLarger:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("makeTextLarger:"), sender)
 }
 
 // Action method that reduces the text size by one unit.
@@ -949,7 +949,7 @@ func (w WebView) MakeTextLarger(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/makeTextSmaller(_:)
 func (w WebView) MakeTextSmaller(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("makeTextSmaller:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("makeTextSmaller:"), sender)
 }
 
 // Action method that copies the selected content to the general pasteboard.
@@ -965,7 +965,7 @@ func (w WebView) MakeTextSmaller(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/copy(_:)
 func (w WebView) Copy(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("copy:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("copy:"), sender)
 }
 
 // An action method that copies font information onto the font pasteboard.
@@ -980,7 +980,7 @@ func (w WebView) Copy(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/copyFont(_:)
 func (w WebView) CopyFont(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("copyFont:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("copyFont:"), sender)
 }
 
 // An action method that deletes selected content and puts it on the general
@@ -997,7 +997,7 @@ func (w WebView) CopyFont(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/cut(_:)
 func (w WebView) Cut(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("cut:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("cut:"), sender)
 }
 
 // An action method that deletes the selected content.
@@ -1010,7 +1010,7 @@ func (w WebView) Cut(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/delete(_:)
 func (w WebView) Delete(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("delete:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("delete:"), sender)
 }
 
 // An action method that pastes content from the pasteboard at the insertion
@@ -1020,7 +1020,7 @@ func (w WebView) Delete(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/paste(_:)
 func (w WebView) Paste(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("paste:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("paste:"), sender)
 }
 
 // An action method that pastes font information from the font pasteboard.
@@ -1035,7 +1035,7 @@ func (w WebView) Paste(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/pasteFont(_:)
 func (w WebView) PasteFont(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("pasteFont:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("pasteFont:"), sender)
 }
 
 // An action method that pastes pasteboard content as plain text.
@@ -1044,7 +1044,7 @@ func (w WebView) PasteFont(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/pasteAsPlainText(_:)
 func (w WebView) PasteAsPlainText(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("pasteAsPlainText:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("pasteAsPlainText:"), sender)
 }
 
 // An action method that pastes pasteboard content into the receiver as rich
@@ -1059,7 +1059,7 @@ func (w WebView) PasteAsPlainText(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/pasteAsRichText(_:)
 func (w WebView) PasteAsRichText(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("pasteAsRichText:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("pasteAsRichText:"), sender)
 }
 
 // An action method that applies center alignment to selected content or all
@@ -1069,7 +1069,7 @@ func (w WebView) PasteAsRichText(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/alignCenter(_:)
 func (w WebView) AlignCenter(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("alignCenter:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("alignCenter:"), sender)
 }
 
 // An action method that applies full justification to selected content or all
@@ -1087,7 +1087,7 @@ func (w WebView) AlignCenter(sender objectivec.IObject) {
 // [NSTextView]: https://developer.apple.com/documentation/AppKit/NSTextView
 // [alignJustified(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/alignJustified(_:)
 func (w WebView) AlignJustified(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("alignJustified:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("alignJustified:"), sender)
 }
 
 // An action method that applies left justification to selected content or all
@@ -1097,7 +1097,7 @@ func (w WebView) AlignJustified(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/alignLeft(_:)
 func (w WebView) AlignLeft(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("alignLeft:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("alignLeft:"), sender)
 }
 
 // An action method that applies right justification to selected content or
@@ -1107,7 +1107,7 @@ func (w WebView) AlignLeft(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/alignRight(_:)
 func (w WebView) AlignRight(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("alignRight:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("alignRight:"), sender)
 }
 
 // An action method that changes the font of the selection, or all content if
@@ -1121,7 +1121,7 @@ func (w WebView) AlignRight(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/changeFont(_:)
 func (w WebView) ChangeFont(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("changeFont:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("changeFont:"), sender)
 }
 
 // An action method that changes the attributes of the current selection.
@@ -1138,7 +1138,7 @@ func (w WebView) ChangeFont(sender objectivec.IObject) {
 // [NSTextView]: https://developer.apple.com/documentation/AppKit/NSTextView
 // [changeAttributes(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/changeAttributes(_:)
 func (w WebView) ChangeAttributes(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("changeAttributes:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("changeAttributes:"), sender)
 }
 
 // Sets the background color of the selected content.
@@ -1155,7 +1155,7 @@ func (w WebView) ChangeAttributes(sender objectivec.IObject) {
 // [NSTextView]: https://developer.apple.com/documentation/AppKit/NSTextView
 // [changeDocumentBackgroundColor(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/changeDocumentBackgroundColor(_:)
 func (w WebView) ChangeDocumentBackgroundColor(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("changeDocumentBackgroundColor:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("changeDocumentBackgroundColor:"), sender)
 }
 
 // Sets the color of the selected content.
@@ -1172,7 +1172,7 @@ func (w WebView) ChangeDocumentBackgroundColor(sender objectivec.IObject) {
 // [NSTextView]: https://developer.apple.com/documentation/AppKit/NSTextView
 // [changeColor(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/changeColor(_:)
 func (w WebView) ChangeColor(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("changeColor:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("changeColor:"), sender)
 }
 
 // An action method that searches for a misspelled word in the receiver.
@@ -1190,7 +1190,7 @@ func (w WebView) ChangeColor(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/checkSpelling(_:)
 func (w WebView) CheckSpelling(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("checkSpelling:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("checkSpelling:"), sender)
 }
 
 // An action method that shows a spelling correction panel.
@@ -1204,7 +1204,7 @@ func (w WebView) CheckSpelling(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/showGuessPanel(_:)
 func (w WebView) ShowGuessPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("showGuessPanel:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("showGuessPanel:"), sender)
 }
 
 // An action method that opens the Find menu and Find panel.
@@ -1221,7 +1221,7 @@ func (w WebView) ShowGuessPanel(sender objectivec.IObject) {
 // [NSTextView]: https://developer.apple.com/documentation/AppKit/NSTextView
 // [performFindPanelAction(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/performFindPanelAction(_:)
 func (w WebView) PerformFindPanelAction(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("performFindPanelAction:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("performFindPanelAction:"), sender)
 }
 
 // An action method that starts speaking the selected text or all text if
@@ -1240,7 +1240,7 @@ func (w WebView) PerformFindPanelAction(sender objectivec.IObject) {
 // [NSTextView]: https://developer.apple.com/documentation/AppKit/NSTextView
 // [startSpeaking(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/startSpeaking(_:)
 func (w WebView) StartSpeaking(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("startSpeaking:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("startSpeaking:"), sender)
 }
 
 // An action method that stops speaking that is in progress.
@@ -1258,7 +1258,7 @@ func (w WebView) StartSpeaking(sender objectivec.IObject) {
 // [NSTextView]: https://developer.apple.com/documentation/AppKit/NSTextView
 // [stopSpeaking(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/stopSpeaking(_:)
 func (w WebView) StopSpeaking(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("stopSpeaking:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("stopSpeaking:"), sender)
 }
 
 // Returns the editable DOM object located at a given point.
@@ -1291,7 +1291,7 @@ func (w WebView) EditableDOMRangeForPoint(point corefoundation.CGPoint) IDOMRang
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/replaceSelection(with:)-5px9m
 func (w WebView) ReplaceSelectionWithNode(node IDOMNode) {
-	objc.Send[objc.ID](w.ID, objc.Sel("replaceSelectionWithNode:"), node)
+	objc.Send[struct{}](w.ID, objc.Sel("replaceSelectionWithNode:"), node)
 }
 
 // Replaces the current selection with a string of text.
@@ -1307,7 +1307,7 @@ func (w WebView) ReplaceSelectionWithNode(node IDOMNode) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/replaceSelection(withText:)
 func (w WebView) ReplaceSelectionWithText(text string) {
-	objc.Send[objc.ID](w.ID, objc.Sel("replaceSelectionWithText:"), objc.String(text))
+	objc.Send[struct{}](w.ID, objc.Sel("replaceSelectionWithText:"), objc.String(text))
 }
 
 // Replaces the current selection with mixed text and markup.
@@ -1329,7 +1329,7 @@ func (w WebView) ReplaceSelectionWithText(text string) {
 //
 // [HTML Clipboard Format]: http://msdn.microsoft.com/en-us/library/aa767917.aspx
 func (w WebView) ReplaceSelectionWithMarkupString(markupString string) {
-	objc.Send[objc.ID](w.ID, objc.Sel("replaceSelectionWithMarkupString:"), objc.String(markupString))
+	objc.Send[struct{}](w.ID, objc.Sel("replaceSelectionWithMarkupString:"), objc.String(markupString))
 }
 
 // Replaces the current selection with an archive’s contents.
@@ -1346,7 +1346,7 @@ func (w WebView) ReplaceSelectionWithMarkupString(markupString string) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/replaceSelection(with:)-3vj8l
 func (w WebView) ReplaceSelectionWithArchive(archive IWebArchive) {
-	objc.Send[objc.ID](w.ID, objc.Sel("replaceSelectionWithArchive:"), archive)
+	objc.Send[struct{}](w.ID, objc.Sel("replaceSelectionWithArchive:"), archive)
 }
 
 // Deletes the receiver’s current selection unless it’s collapsed.
@@ -1359,7 +1359,7 @@ func (w WebView) ReplaceSelectionWithArchive(archive IWebArchive) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/deleteSelection()
 func (w WebView) DeleteSelection() {
-	objc.Send[objc.ID](w.ID, objc.Sel("deleteSelection"))
+	objc.Send[struct{}](w.ID, objc.Sel("deleteSelection"))
 }
 
 // Moves the insertion point to the beginning of the current sentence.
@@ -1368,7 +1368,7 @@ func (w WebView) DeleteSelection() {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/moveToBeginningOfSentence(_:)
 func (w WebView) MoveToBeginningOfSentence(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("moveToBeginningOfSentence:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("moveToBeginningOfSentence:"), sender)
 }
 
 // Moves the insertion point and extends the selection to the beginning of the
@@ -1378,7 +1378,7 @@ func (w WebView) MoveToBeginningOfSentence(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/moveToBeginningOfSentenceAndModifySelection(_:)
 func (w WebView) MoveToBeginningOfSentenceAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("moveToBeginningOfSentenceAndModifySelection:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("moveToBeginningOfSentenceAndModifySelection:"), sender)
 }
 
 // Moves the insertion point to the end of the current sentence.
@@ -1387,7 +1387,7 @@ func (w WebView) MoveToBeginningOfSentenceAndModifySelection(sender objectivec.I
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/moveToEndOfSentence(_:)
 func (w WebView) MoveToEndOfSentence(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("moveToEndOfSentence:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("moveToEndOfSentence:"), sender)
 }
 
 // Moves the insertion point and extends the selection to the end of the
@@ -1397,7 +1397,7 @@ func (w WebView) MoveToEndOfSentence(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/moveToEndOfSentenceAndModifySelection(_:)
 func (w WebView) MoveToEndOfSentenceAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("moveToEndOfSentenceAndModifySelection:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("moveToEndOfSentenceAndModifySelection:"), sender)
 }
 
 // Selects the entire sentence around the insertion point.
@@ -1406,7 +1406,7 @@ func (w WebView) MoveToEndOfSentenceAndModifySelection(sender objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/selectSentence(_:)
 func (w WebView) SelectSentence(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("selectSentence:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("selectSentence:"), sender)
 }
 
 // Toggles whether continuous spell checking is available.
@@ -1415,7 +1415,7 @@ func (w WebView) SelectSentence(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/toggleContinuousSpellChecking(_:)
 func (w WebView) ToggleContinuousSpellChecking(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("toggleContinuousSpellChecking:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("toggleContinuousSpellChecking:"), sender)
 }
 
 // Toggles whether spaces around selected words are inserted or deleted to
@@ -1425,7 +1425,7 @@ func (w WebView) ToggleContinuousSpellChecking(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/toggleSmartInsertDelete(_:)
 func (w WebView) ToggleSmartInsertDelete(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("toggleSmartInsertDelete:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("toggleSmartInsertDelete:"), sender)
 }
 
 // Resets the text size to a multiple of 1.
@@ -1434,7 +1434,7 @@ func (w WebView) ToggleSmartInsertDelete(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/makeTextStandardSize(_:)
 func (w WebView) MakeTextStandardSize(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("makeTextStandardSize:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("makeTextStandardSize:"), sender)
 }
 
 // Selects a range of nodes.
@@ -1448,7 +1448,7 @@ func (w WebView) MakeTextStandardSize(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/setSelectedDOMRange(_:affinity:)
 func (w WebView) SetSelectedDOMRangeAffinity(range_ IDOMRange, selectionAffinity appkit.NSSelectionAffinity) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setSelectedDOMRange:affinity:"), range_, selectionAffinity)
+	objc.Send[struct{}](w.ID, objc.Sel("setSelectedDOMRange:affinity:"), range_, selectionAffinity)
 }
 
 // Returns the computed style of an element and its pseudo element.
@@ -1503,12 +1503,12 @@ func (w WebView) StyleDeclarationWithText(text string) IDOMCSSStyleDeclaration {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/applyStyle(_:)
 func (w WebView) ApplyStyle(style IDOMCSSStyleDeclaration) {
-	objc.Send[objc.ID](w.ID, objc.Sel("applyStyle:"), style)
+	objc.Send[struct{}](w.ID, objc.Sel("applyStyle:"), style)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WebView-swift.class/overWrite(_:)
 func (w WebView) OverWrite(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("overWrite:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("overWrite:"), sender)
 }
 
 // A Boolean that indicates whether the web view should close when its window

@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -290,17 +291,17 @@ func (r MPSRNNMatrixInferenceLayer) InitWithDeviceRnnDescriptors(device metal.MT
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/encodeBidirectionalSequence(commandBuffer:sourceSequence:destinationForwardMatrices:destinationBackwardMatrices:)
 func (r MPSRNNMatrixInferenceLayer) EncodeBidirectionalSequenceToCommandBufferSourceSequenceDestinationForwardMatricesDestinationBackwardMatrices(commandBuffer metal.MTLCommandBuffer, sourceSequence []MPSMatrix, destinationForwardMatrices []MPSMatrix, destinationBackwardMatrices []MPSMatrix) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeBidirectionalSequenceToCommandBuffer:sourceSequence:destinationForwardMatrices:destinationBackwardMatrices:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceSequence), objectivec.IObjectSliceToNSArray(destinationForwardMatrices), objectivec.IObjectSliceToNSArray(destinationBackwardMatrices))
+	objc.Send[struct{}](r.ID, objc.Sel("encodeBidirectionalSequenceToCommandBuffer:sourceSequence:destinationForwardMatrices:destinationBackwardMatrices:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceSequence), objectivec.IObjectSliceToNSArray(destinationForwardMatrices), objectivec.IObjectSliceToNSArray(destinationBackwardMatrices))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/encodeSequence(commandBuffer:sourceMatrices:destinationMatrices:recurrentInputState:recurrentOutputStates:)
 func (r MPSRNNMatrixInferenceLayer) EncodeSequenceToCommandBufferSourceMatricesDestinationMatricesRecurrentInputStateRecurrentOutputStates(commandBuffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, destinationMatrices []MPSMatrix, recurrentInputState IMPSRNNRecurrentMatrixState, recurrentOutputStates foundation.INSArray) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceMatrices:destinationMatrices:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), objectivec.IObjectSliceToNSArray(destinationMatrices), recurrentInputState, recurrentOutputStates)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceMatrices:destinationMatrices:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), objectivec.IObjectSliceToNSArray(destinationMatrices), recurrentInputState, recurrentOutputStates)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/encodeSequence(commandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:recurrentInputState:recurrentOutputStates:)
 func (r MPSRNNMatrixInferenceLayer) EncodeSequenceToCommandBufferSourceMatricesSourceOffsetsDestinationMatricesDestinationOffsetsRecurrentInputStateRecurrentOutputStates(commandBuffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, sourceOffsets *uint, destinationMatrices []MPSMatrix, destinationOffsets *uint, recurrentInputState IMPSRNNRecurrentMatrixState, recurrentOutputStates foundation.INSArray) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), sourceOffsets, objectivec.IObjectSliceToNSArray(destinationMatrices), destinationOffsets, recurrentInputState, recurrentOutputStates)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), unsafe.Pointer(sourceOffsets), objectivec.IObjectSliceToNSArray(destinationMatrices), unsafe.Pointer(destinationOffsets), recurrentInputState, recurrentOutputStates)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixInferenceLayer/bidirectionalCombineMode

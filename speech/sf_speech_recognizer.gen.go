@@ -414,7 +414,7 @@ func (s SFSpeechRecognizer) RecognitionTaskWithRequestDelegate(request ISFSpeech
 // [SFSpeechRecognizerAuthorizationStatus.notDetermined]: https://developer.apple.com/documentation/Speech/SFSpeechRecognizerAuthorizationStatus/notDetermined
 func (_SFSpeechRecognizerClass SFSpeechRecognizerClass) RequestAuthorization(handler SFSpeechRecognizerAuthorizationStatusHandler) {
 	_block0, _ := NewSFSpeechRecognizerAuthorizationStatusBlock(handler)
-	objc.Send[objc.ID](objc.ID(_SFSpeechRecognizerClass.class), objc.Sel("requestAuthorization:"), _block0)
+	objc.Send[struct{}](objc.ID(_SFSpeechRecognizerClass.class), objc.Sel("requestAuthorization:"), _block0)
 }
 
 // Returns your app’s current authorization to perform speech recognition.

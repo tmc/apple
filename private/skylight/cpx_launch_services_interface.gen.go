@@ -54,6 +54,7 @@ func (cc CPXLaunchServicesInterfaceClass) Alloc() CPXLaunchServicesInterface {
 //   - [CPXLaunchServicesInterface.RemoveFromPermittedFrontASNList]
 //   - [CPXLaunchServicesInterface.RunningApplications]
 //   - [CPXLaunchServicesInterface.SessionID]
+//   - [CPXLaunchServicesInterface.SetFrontApplication]
 //   - [CPXLaunchServicesInterface.InitWithSessionID]
 type CPXLaunchServicesInterface struct {
 	objectivec.Object
@@ -80,6 +81,7 @@ var _ ICPXLaunchServicesInterface = CPXLaunchServicesInterface{}
 //   - [ICPXLaunchServicesInterface.RemoveFromPermittedFrontASNList]
 //   - [ICPXLaunchServicesInterface.RunningApplications]
 //   - [ICPXLaunchServicesInterface.SessionID]
+//   - [ICPXLaunchServicesInterface.SetFrontApplication]
 //   - [ICPXLaunchServicesInterface.InitWithSessionID]
 type ICPXLaunchServicesInterface interface {
 	objectivec.IObject
@@ -95,6 +97,7 @@ type ICPXLaunchServicesInterface interface {
 	RemoveFromPermittedFrontASNList(aSNList LSASNRef) int32
 	RunningApplications() foundation.INSArray
 	SessionID() int32
+	SetFrontApplication(application LSASNRef) int32
 	InitWithSessionID(id int32) CPXLaunchServicesInterface
 }
 
@@ -137,6 +140,10 @@ func (c CPXLaunchServicesInterface) ApplicationType(type_ LSASNRef) byte {
 }
 func (c CPXLaunchServicesInterface) RemoveFromPermittedFrontASNList(aSNList LSASNRef) int32 {
 	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("removeFromPermittedFrontASNList:"), aSNList)
+	return rv
+}
+func (c CPXLaunchServicesInterface) SetFrontApplication(application LSASNRef) int32 {
+	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("setFrontApplication:"), application)
 	return rv
 }
 func (c CPXLaunchServicesInterface) InitWithSessionID(id int32) CPXLaunchServicesInterface {

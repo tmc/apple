@@ -524,7 +524,7 @@ func (t NSTextAttachment) ViewProviderForParentViewLocationTextContainer(parentV
 	return NSTextAttachmentViewProviderFromID(rv)
 }
 func (t NSTextAttachment) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Registers a specific file type with the attachment view provider.
@@ -537,7 +537,7 @@ func (t NSTextAttachment) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // [String]: https://developer.apple.com/documentation/Swift/String
 func (_NSTextAttachmentClass NSTextAttachmentClass) RegisterTextAttachmentViewProviderClassForFileType(textAttachmentViewProviderClass objc.Class, fileType string) {
-	objc.Send[objc.ID](objc.ID(_NSTextAttachmentClass.class), objc.Sel("registerTextAttachmentViewProviderClass:forFileType:"), textAttachmentViewProviderClass, objc.String(fileType))
+	objc.Send[struct{}](objc.ID(_NSTextAttachmentClass.class), objc.Sel("registerTextAttachmentViewProviderClass:forFileType:"), textAttachmentViewProviderClass, objc.String(fileType))
 }
 
 // Returns the text attachment view provider class, if any, for the file type

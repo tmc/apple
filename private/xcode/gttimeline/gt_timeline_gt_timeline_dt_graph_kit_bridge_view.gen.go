@@ -278,64 +278,64 @@ func NewGTTimelineGTTimelineDTGraphKitBridgeViewWithFrame(frame corefoundation.C
 }
 
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) CollapseTrackOrSelectParent(parent objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("collapseTrackOrSelectParent:"), parent)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("collapseTrackOrSelectParent:"), parent)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) ExpandTrack(track objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("expandTrack:"), track)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("expandTrack:"), track)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) InvalidateMatchingSingleRunnerBeginTimeDurationAllowStale(runner objectivec.IObject, time uint64, duration uint64, stale bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("invalidateMatchingSingleRunner:beginTime:duration:allowStale:"), runner, time, duration, stale)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("invalidateMatchingSingleRunner:beginTime:duration:allowStale:"), runner, time, duration, stale)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) IsViewFirstResponder() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isViewFirstResponder"))
 	return rv
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) MakeViewFirstResponder() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("makeViewFirstResponder"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("makeViewFirstResponder"))
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) NanosecondOffsetLastVisibleNanosecondOffset(offset *uint64, offset2 *uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nanosecondOffset:lastVisibleNanosecondOffset:"), offset, offset2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("nanosecondOffset:lastVisibleNanosecondOffset:"), unsafe.Pointer(offset), unsafe.Pointer(offset2))
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) ReplaceTracks(tracks objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("replaceTracks:"), tracks)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("replaceTracks:"), tracks)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) RevealTrack(track objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("revealTrack:"), track)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("revealTrack:"), track)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) ScrollIntoViewWithBeginTimeDurationPreferredSidePaddingWantsAnimated(time uint64, duration uint64, padding int64, animated bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scrollIntoViewWithBeginTime:duration:preferredSidePadding:wantsAnimated:"), time, duration, padding, animated)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("scrollIntoViewWithBeginTime:duration:preferredSidePadding:wantsAnimated:"), time, duration, padding, animated)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SelectTrack(track objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("selectTrack:"), track)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("selectTrack:"), track)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SelectedTimeRangeWithBeginTimeDuration(time *uint64, duration *uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("selectedTimeRangeWithBeginTime:duration:"), time, duration)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("selectedTimeRangeWithBeginTime:duration:"), unsafe.Pointer(time), unsafe.Pointer(duration))
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SelectedTrack() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("selectedTrack"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SetCurrentInspectionTime(time uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCurrentInspectionTime:"), time)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCurrentInspectionTime:"), time)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SetMarkers(markers objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMarkers:"), markers)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMarkers:"), markers)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SetMinimap(minimap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMinimap:"), minimap)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMinimap:"), minimap)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SetRuler(ruler objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRuler:"), ruler)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRuler:"), ruler)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SetSelectedTimeRangeWithBeginTimeDuration(time uint64, duration uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setSelectedTimeRangeWithBeginTime:duration:"), time, duration)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSelectedTimeRangeWithBeginTime:duration:"), time, duration)
 }
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) SetVisibleTimeRangeWithBeginTimeDurationPreferredSidePaddingWantsAnimated(time uint64, duration uint64, padding int64, animated bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setVisibleTimeRangeWithBeginTime:duration:preferredSidePadding:wantsAnimated:"), time, duration, padding, animated)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setVisibleTimeRangeWithBeginTime:duration:preferredSidePadding:wantsAnimated:"), time, duration, padding, animated)
 }
 
 func (_GTTimelineGTTimelineDTGraphKitBridgeViewClass GTTimelineGTTimelineDTGraphKitBridgeViewClass) SynchronizeTimelineViews(views objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTTimelineGTTimelineDTGraphKitBridgeViewClass.class), objc.Sel("synchronizeTimelineViews:"), views)
+	objc.SendIfResponds[struct{}](objc.ID(_GTTimelineGTTimelineDTGraphKitBridgeViewClass.class), objc.Sel("synchronizeTimelineViews:"), views)
 }
 
 func (g GTTimelineGTTimelineDTGraphKitBridgeView) BackgroundColor() appkit.NSColor {

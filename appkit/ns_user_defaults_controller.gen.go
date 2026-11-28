@@ -234,7 +234,7 @@ func (u NSUserDefaultsController) InitWithDefaultsInitialValues(defaults foundat
 //
 // [discardEditing]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/discardEditing
 func (u NSUserDefaultsController) Revert(sender objectivec.IObject) {
-	objc.Send[objc.ID](u.ID, objc.Sel("revert:"), sender)
+	objc.Send[struct{}](u.ID, objc.Sel("revert:"), sender)
 }
 
 // Causes the receiver to discard all edits and replace the values of all the
@@ -250,7 +250,7 @@ func (u NSUserDefaultsController) Revert(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserDefaultsController/revertToInitialValues(_:)
 func (u NSUserDefaultsController) RevertToInitialValues(sender objectivec.IObject) {
-	objc.Send[objc.ID](u.ID, objc.Sel("revertToInitialValues:"), sender)
+	objc.Send[struct{}](u.ID, objc.Sel("revertToInitialValues:"), sender)
 }
 
 // Saves the values of the receiver’s user default properties.
@@ -262,7 +262,7 @@ func (u NSUserDefaultsController) RevertToInitialValues(sender objectivec.IObjec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSUserDefaultsController/save(_:)
 func (u NSUserDefaultsController) Save(sender objectivec.IObject) {
-	objc.Send[objc.ID](u.ID, objc.Sel("save:"), sender)
+	objc.Send[struct{}](u.ID, objc.Sel("save:"), sender)
 }
 
 // Returns the instance of NSUserDefaults in use by the receiver.

@@ -160,7 +160,7 @@ func (c CaptureMTLDepthStencilState) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDepthStencilState) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLDepthStencilState) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLDepthStencilState {
 	rv := objc.SendIfResponds[CaptureMTLDepthStencilState](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

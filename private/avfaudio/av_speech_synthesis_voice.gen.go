@@ -68,6 +68,7 @@ func (ac AVSpeechSynthesisVoiceClass) Alloc() AVSpeechSynthesisVoice {
 //   - [AVSpeechSynthesisVoice.SetCanBeDownloaded]
 //   - [AVSpeechSynthesisVoice.SetIsDefault]
 //   - [AVSpeechSynthesisVoice.SetIsInstalled]
+//   - [AVSpeechSynthesisVoice.SetNonLocalizedNameWithoutQuality]
 //   - [AVSpeechSynthesisVoice.SiriDisplayName]
 //   - [AVSpeechSynthesisVoice.SynthesisProviderVoice]
 //   - [AVSpeechSynthesisVoice.SetSynthesisProviderVoice]
@@ -120,6 +121,7 @@ var _ IAVSpeechSynthesisVoice = AVSpeechSynthesisVoice{}
 //   - [IAVSpeechSynthesisVoice.SetCanBeDownloaded]
 //   - [IAVSpeechSynthesisVoice.SetIsDefault]
 //   - [IAVSpeechSynthesisVoice.SetIsInstalled]
+//   - [IAVSpeechSynthesisVoice.SetNonLocalizedNameWithoutQuality]
 //   - [IAVSpeechSynthesisVoice.SiriDisplayName]
 //   - [IAVSpeechSynthesisVoice.SynthesisProviderVoice]
 //   - [IAVSpeechSynthesisVoice.SetSynthesisProviderVoice]
@@ -161,6 +163,7 @@ type IAVSpeechSynthesisVoice interface {
 	SetCanBeDownloaded(downloaded bool)
 	SetIsDefault(default_ bool)
 	SetIsInstalled(installed bool)
+	SetNonLocalizedNameWithoutQuality(quality objectivec.IObject)
 	SiriDisplayName() objectivec.IObject
 	SynthesisProviderVoice() IAVSpeechSynthesisProviderVoice
 	SetSynthesisProviderVoice(value IAVSpeechSynthesisProviderVoice)
@@ -227,19 +230,22 @@ func (a AVSpeechSynthesisVoice) IsSystemVoice() bool {
 	return rv
 }
 func (a AVSpeechSynthesisVoice) SetAssetSize(size int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAssetSize:"), size)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAssetSize:"), size)
 }
 func (a AVSpeechSynthesisVoice) SetBackupName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setBackupName:"), name)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setBackupName:"), name)
 }
 func (a AVSpeechSynthesisVoice) SetCanBeDownloaded(downloaded bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setCanBeDownloaded:"), downloaded)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setCanBeDownloaded:"), downloaded)
 }
 func (a AVSpeechSynthesisVoice) SetIsDefault(default_ bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setIsDefault:"), default_)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setIsDefault:"), default_)
 }
 func (a AVSpeechSynthesisVoice) SetIsInstalled(installed bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setIsInstalled:"), installed)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setIsInstalled:"), installed)
+}
+func (a AVSpeechSynthesisVoice) SetNonLocalizedNameWithoutQuality(quality objectivec.IObject) {
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setNonLocalizedNameWithoutQuality:"), quality)
 }
 func (a AVSpeechSynthesisVoice) SiriDisplayName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("siriDisplayName"))
@@ -306,7 +312,7 @@ func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) CanSpeechVoicesI
 }
 func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) _speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("_speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("_speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler:"), _block0)
 }
 
 // SpeechVoicesIncludingSiriAndSuperCompactWithCompletionHandler is an exported wrapper for the private method _speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler.
@@ -325,7 +331,7 @@ func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) CanSpeechVoicesI
 }
 func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) _speechVoicesIncludingSiriWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("_speechVoicesIncludingSiriWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("_speechVoicesIncludingSiriWithCompletionHandler:"), _block0)
 }
 
 // SpeechVoicesIncludingSiriWithCompletionHandler is an exported wrapper for the private method _speechVoicesIncludingSiriWithCompletionHandler.
@@ -366,18 +372,18 @@ func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) SpeechVoicesIncl
 }
 func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) SpeechVoicesIncludingSuperCompactWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("speechVoicesIncludingSuperCompactWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("speechVoicesIncludingSuperCompactWithCompletionHandler:"), _block0)
 }
 func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) SpeechVoicesWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("speechVoicesWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("speechVoicesWithCompletionHandler:"), _block0)
 }
 func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) Test_setInternalSpeechVoices(voices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("test_setInternalSpeechVoices:"), voices)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("test_setInternalSpeechVoices:"), voices)
 }
 func (_AVSpeechSynthesisVoiceClass AVSpeechSynthesisVoiceClass) Test_speechVoices() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechSynthesisVoiceClass.class), objc.Sel("test_speechVoices"))

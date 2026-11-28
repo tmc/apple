@@ -326,7 +326,7 @@ func NewPathControlWithFrame(frameRect corefoundation.CGRect) NSPathControl {
 //
 // [draggingSourceOperationMaskForLocal:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/draggingSourceOperationMaskForLocal:
 func (p NSPathControl) SetDraggingSourceOperationMaskForLocal(mask NSDragOperation, isLocal bool) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), mask, isLocal)
+	objc.Send[struct{}](p.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), mask, isLocal)
 }
 
 // The receiver’s path style.

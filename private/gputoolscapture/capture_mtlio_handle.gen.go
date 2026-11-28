@@ -144,7 +144,7 @@ func (c CaptureMTLIOHandle) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIOHandle) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIOHandle) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLIOHandle {
 	rv := objc.SendIfResponds[CaptureMTLIOHandle](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

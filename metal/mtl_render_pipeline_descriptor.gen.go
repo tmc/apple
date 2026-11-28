@@ -511,7 +511,7 @@ func NewRenderPipelineDescriptor() MTLRenderPipelineDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRenderPipelineDescriptor/reset()
 func (r MTLRenderPipelineDescriptor) Reset() {
-	objc.Send[objc.ID](r.ID, objc.Sel("reset"))
+	objc.Send[struct{}](r.ID, objc.Sel("reset"))
 }
 
 // A string that identifies the render pipeline descriptor.

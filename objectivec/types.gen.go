@@ -87,10 +87,13 @@ type NXHashTable struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/ObjectiveC/NXHashTablePrototype
 type NXHashTablePrototype struct {
-	Hash    func(unsafe.Pointer, unsafe.Pointer) uint
-	IsEqual func(unsafe.Pointer, unsafe.Pointer, unsafe.Pointer) int32
-	Free    func(unsafe.Pointer, unsafe.Pointer)
-	Style   int32
+	// C: unsigned long (*)(const void *, const void *)
+	Hash uintptr
+	// C: int (*)(const void *, const void *, const void *)
+	IsEqual uintptr
+	// C: void (*)(const void *, void *)
+	Free  uintptr
+	Style int32
 }
 
 // Objc_method_description - Defines an Objective-C method.

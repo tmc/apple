@@ -193,7 +193,7 @@ func (d DvtVMUClassPatternMatcher) CanRegexMatchesName() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_regex:matchesName:"))
 }
 func (d DvtVMUClassPatternMatcher) ResetCachedMatches() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resetCachedMatches"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resetCachedMatches"))
 }
 func (d DvtVMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (DvtVMUClassPatternMatcher, error) {
 	var errorPtr objc.ID

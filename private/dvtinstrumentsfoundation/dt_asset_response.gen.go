@@ -122,7 +122,7 @@ func NewDTAssetResponseWithIdentifierDataCompleted(identifier objectivec.IObject
 }
 
 func (d DTAssetResponse) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DTAssetResponse) InitWithCoder(coder foundation.INSCoder) DTAssetResponse {
 	rv := objc.SendIfResponds[DTAssetResponse](d.ID, objc.Sel("initWithCoder:"), coder)

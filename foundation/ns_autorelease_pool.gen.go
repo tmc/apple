@@ -208,7 +208,7 @@ func NewAutoreleasePool() NSAutoreleasePool {
 //
 // [release]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/release
 func (a NSAutoreleasePool) Drain() {
-	objc.Send[objc.ID](a.ID, objc.Sel("drain"))
+	objc.Send[struct{}](a.ID, objc.Sel("drain"))
 }
 
 // Adds a given object to the active autorelease pool in the current thread.
@@ -229,7 +229,7 @@ func (a NSAutoreleasePool) Drain() {
 // [autorelease]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/autorelease
 // [release]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/release
 func (_NSAutoreleasePoolClass NSAutoreleasePoolClass) AddObjectWithAnObject(anObject objectivec.IObject) {
-	objc.Send[objc.ID](objc.ID(_NSAutoreleasePoolClass.class), objc.Sel("addObject:"), anObject)
+	objc.Send[struct{}](objc.ID(_NSAutoreleasePoolClass.class), objc.Sel("addObject:"), anObject)
 }
 
 // Displays the state of the current thread’s autorelease pool stack to
@@ -239,5 +239,5 @@ func (_NSAutoreleasePoolClass NSAutoreleasePoolClass) AddObjectWithAnObject(anOb
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAutoreleasePool/showPools
 func (_NSAutoreleasePoolClass NSAutoreleasePoolClass) ShowPools() {
-	objc.Send[objc.ID](objc.ID(_NSAutoreleasePoolClass.class), objc.Sel("showPools"))
+	objc.Send[struct{}](objc.ID(_NSAutoreleasePoolClass.class), objc.Sel("showPools"))
 }

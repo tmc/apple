@@ -499,12 +499,12 @@ func (s NSSegmentedControl) LabelForSegment(segment int) string {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedControl) SetLabelForSegment(label string, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setLabel:forSegment:"), objc.String(label), segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setLabel:forSegment:"), objc.String(label), segment)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/setAlignment(_:forSegment:)
 func (s NSSegmentedControl) SetAlignmentForSegment(alignment NSTextAlignment, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setAlignment:forSegment:"), alignment, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setAlignment:forSegment:"), alignment, segment)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/alignment(forSegment:)
@@ -526,7 +526,7 @@ func (s NSSegmentedControl) AlignmentForSegment(segment int) NSTextAlignment {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedControl) SetImageForSegment(image INSImage, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setImage:forSegment:"), image, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setImage:forSegment:"), image, segment)
 }
 
 // Returns the image associated with the specified segment.
@@ -559,7 +559,7 @@ func (s NSSegmentedControl) ImageForSegment(segment int) INSImage {
 // [NSImageScaling]: https://developer.apple.com/documentation/AppKit/NSImageScaling
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedControl) SetImageScalingForSegment(scaling NSImageScaling, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setImageScaling:forSegment:"), scaling, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setImageScaling:forSegment:"), scaling, segment)
 }
 
 // Returns the scaling mode used to display the specified segment’s image.
@@ -600,7 +600,7 @@ func (s NSSegmentedControl) ImageScalingForSegment(segment int) NSImageScaling {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedControl) SetMenuForSegment(menu INSMenu, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setMenu:forSegment:"), menu, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setMenu:forSegment:"), menu, segment)
 }
 
 // Returns the menu for the specified segment.
@@ -622,7 +622,7 @@ func (s NSSegmentedControl) MenuForSegment(segment int) INSMenu {
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/setShowsMenuIndicator(_:forSegment:)
 func (s NSSegmentedControl) SetShowsMenuIndicatorForSegment(showsMenuIndicator bool, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setShowsMenuIndicator:forSegment:"), showsMenuIndicator, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setShowsMenuIndicator:forSegment:"), showsMenuIndicator, segment)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/showsMenuIndicator(forSegment:)
@@ -673,7 +673,7 @@ func (s NSSegmentedControl) SelectSegmentWithTag(tag int) bool {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedControl) SetSelectedForSegment(selected bool, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setSelected:forSegment:"), selected, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setSelected:forSegment:"), selected, segment)
 }
 
 // Returns a Boolean value indicating whether the specified segment is
@@ -706,7 +706,7 @@ func (s NSSegmentedControl) IsSelectedForSegment(segment int) bool {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedControl) SetWidthForSegment(width float64, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setWidth:forSegment:"), width, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setWidth:forSegment:"), width, segment)
 }
 
 // Returns the width of the specified segment.
@@ -729,7 +729,7 @@ func (s NSSegmentedControl) WidthForSegment(segment int) float64 {
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/compress(withPrioritizedCompressionOptions:)
 func (s NSSegmentedControl) CompressWithPrioritizedCompressionOptions(prioritizedOptions []NSUserInterfaceCompressionOptions) {
-	objc.Send[objc.ID](s.ID, objc.Sel("compressWithPrioritizedCompressionOptions:"), objectivec.IObjectSliceToNSArray(prioritizedOptions))
+	objc.Send[struct{}](s.ID, objc.Sel("compressWithPrioritizedCompressionOptions:"), objectivec.IObjectSliceToNSArray(prioritizedOptions))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/minimumSize(withPrioritizedCompressionOptions:)
@@ -749,7 +749,7 @@ func (s NSSegmentedControl) MinimumSizeWithPrioritizedCompressionOptions(priorit
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedControl) SetEnabledForSegment(enabled bool, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setEnabled:forSegment:"), enabled, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setEnabled:forSegment:"), enabled, segment)
 }
 
 // Returns a Boolean value indicating whether the specified segment is
@@ -778,12 +778,12 @@ func (s NSSegmentedControl) TagForSegment(segment int) int {
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/setTag(_:forSegment:)
 func (s NSSegmentedControl) SetTagForSegment(tag int, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setTag:forSegment:"), tag, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setTag:forSegment:"), tag, segment)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/setToolTip(_:forSegment:)
 func (s NSSegmentedControl) SetToolTipForSegment(toolTip string, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setToolTip:forSegment:"), objc.String(toolTip), segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setToolTip:forSegment:"), objc.String(toolTip), segment)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/toolTip(forSegment:)

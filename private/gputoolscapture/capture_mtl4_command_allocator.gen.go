@@ -148,10 +148,10 @@ func (c CaptureMTL4CommandAllocator) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4CommandAllocator) Reset() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reset"))
 }
 func (c CaptureMTL4CommandAllocator) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4CommandAllocator) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4CommandAllocator {
 	rv := objc.SendIfResponds[CaptureMTL4CommandAllocator](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

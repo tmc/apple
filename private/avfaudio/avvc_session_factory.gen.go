@@ -107,7 +107,7 @@ type IAVVCSessionFactory interface {
 	// Topic: Methods
 
 	_wqCreatePrimarySessionManagerIfNeededClientTypeError(needed objectivec.IObject, type_ int64) (objectivec.IObject, error)
-	_wqSessionAndManagerForContextClientTypeSessionManagerError(context objectivec.IObject, type_ int64, session []objectivec.IObject, manager []objectivec.IObject) error
+	_wqSessionAndManagerForContextClientTypeSessionManagerError(context objectivec.IObject, type_ int64, session *objc.ID, manager *objc.ID) error
 	AuxSessionManagers() objectivec.IObject
 	CleanupContext(context objectivec.IObject)
 	PrimarySessionManager() IAVVCSessionManager
@@ -170,9 +170,9 @@ func (a AVVCSessionFactory) WqCreatePrimarySessionManagerIfNeededClientTypeError
 func (a AVVCSessionFactory) CanWqCreatePrimarySessionManagerIfNeededClientTypeError() bool {
 	return objc.RespondsToSelector(a.ID, objc.Sel("_wqCreatePrimarySessionManagerIfNeeded:clientType:error:"))
 }
-func (a AVVCSessionFactory) _wqSessionAndManagerForContextClientTypeSessionManagerError(context objectivec.IObject, type_ int64, session []objectivec.IObject, manager []objectivec.IObject) error {
+func (a AVVCSessionFactory) _wqSessionAndManagerForContextClientTypeSessionManagerError(context objectivec.IObject, type_ int64, session *objc.ID, manager *objc.ID) error {
 	var errorPtr objc.ID
-	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_wqSessionAndManagerForContext:clientType:session:manager:error:"), context, type_, objectivec.IObjectSliceToNSArray(session), objectivec.IObjectSliceToNSArray(manager), unsafe.Pointer(&errorPtr))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_wqSessionAndManagerForContext:clientType:session:manager:error:"), context, type_, unsafe.Pointer(session), unsafe.Pointer(manager), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
@@ -182,7 +182,7 @@ func (a AVVCSessionFactory) _wqSessionAndManagerForContextClientTypeSessionManag
 }
 
 // WqSessionAndManagerForContextClientTypeSessionManagerError is an exported wrapper for the private method _wqSessionAndManagerForContextClientTypeSessionManagerError.
-func (a AVVCSessionFactory) WqSessionAndManagerForContextClientTypeSessionManagerError(context objectivec.IObject, type_ int64, session []objectivec.IObject, manager []objectivec.IObject) error {
+func (a AVVCSessionFactory) WqSessionAndManagerForContextClientTypeSessionManagerError(context objectivec.IObject, type_ int64, session *objc.ID, manager *objc.ID) error {
 	if !objc.RespondsToSelector(a.ID, objc.Sel("_wqSessionAndManagerForContext:clientType:session:manager:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_wqSessionAndManagerForContext:clientType:session:manager:error:"}
 		return err
@@ -199,14 +199,14 @@ func (a AVVCSessionFactory) AuxSessionManagers() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (a AVVCSessionFactory) CleanupContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("cleanupContext:"), context)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("cleanupContext:"), context)
 }
 func (a AVVCSessionFactory) ReleasePrimarySessionManager() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("releasePrimarySessionManager"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("releasePrimarySessionManager"))
 }
 func (a AVVCSessionFactory) SessionForContextClientTypeCompletion(context objectivec.IObject, type_ int64, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionForContext:clientType:completion:"), context, type_, _block2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("sessionForContext:clientType:completion:"), context, type_, _block2)
 }
 func (a AVVCSessionFactory) SessionForContextClientTypeError(context objectivec.IObject, type_ int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -220,7 +220,7 @@ func (a AVVCSessionFactory) SessionForContextClientTypeError(context objectivec.
 }
 func (a AVVCSessionFactory) SessionForContextCompletion(context objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionForContext:completion:"), context, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("sessionForContext:completion:"), context, _block1)
 }
 func (a AVVCSessionFactory) SessionForContextError(context objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -234,7 +234,7 @@ func (a AVVCSessionFactory) SessionForContextError(context objectivec.IObject) (
 }
 func (a AVVCSessionFactory) SessionManagerForContextClientTypeCompletion(context objectivec.IObject, type_ int64, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionManagerForContext:clientType:completion:"), context, type_, _block2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("sessionManagerForContext:clientType:completion:"), context, type_, _block2)
 }
 func (a AVVCSessionFactory) SessionManagerForContextClientTypeError(context objectivec.IObject, type_ int64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -251,14 +251,14 @@ var _avvcsessionfactory_setsessionwascreatedblock_p0_key byte
 
 func (a AVVCSessionFactory) SetSessionWasCreatedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSessionWasCreatedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSessionWasCreatedBlock:"), _block0)
 }
 
 var _avvcsessionfactory_setsessionwillbedestroyedblock_p0_key byte
 
 func (a AVVCSessionFactory) SetSessionWillBeDestroyedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSessionWillBeDestroyedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSessionWillBeDestroyedBlock:"), _block0)
 }
 
 func (_AVVCSessionFactoryClass AVVCSessionFactoryClass) SharedInstance() AVVCSessionFactory {

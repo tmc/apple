@@ -395,7 +395,7 @@ func (o NSObjectController) InitWithContent(content objectivec.IObject) NSObject
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/prepareContent()
 func (o NSObjectController) PrepareContent() {
-	objc.Send[objc.ID](o.ID, objc.Sel("prepareContent"))
+	objc.Send[struct{}](o.ID, objc.Sel("prepareContent"))
 }
 
 // Creates and returns a new object of the appropriate class.
@@ -446,7 +446,7 @@ func (o NSObjectController) NewObject() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/addObject(_:)
 func (o NSObjectController) AddObject(object objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("addObject:"), object)
+	objc.Send[struct{}](o.ID, objc.Sel("addObject:"), object)
 }
 
 // Removes a given object from the receiver’s content.
@@ -462,7 +462,7 @@ func (o NSObjectController) AddObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/removeObject(_:)
 func (o NSObjectController) RemoveObject(object objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("removeObject:"), object)
+	objc.Send[struct{}](o.ID, objc.Sel("removeObject:"), object)
 }
 
 // Creates a new object and sets it as the receiver’s content object.
@@ -485,7 +485,7 @@ func (o NSObjectController) RemoveObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/add(_:)
 func (o NSObjectController) Add(sender objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("add:"), sender)
+	objc.Send[struct{}](o.ID, objc.Sel("add:"), sender)
 }
 
 // Removes the receiver’s content object.
@@ -505,7 +505,7 @@ func (o NSObjectController) Add(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/remove(_:)
 func (o NSObjectController) Remove(sender objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("remove:"), sender)
+	objc.Send[struct{}](o.ID, objc.Sel("remove:"), sender)
 }
 
 // Causes the receiver to fetch the data objects specified by the entity name
@@ -521,7 +521,7 @@ func (o NSObjectController) Remove(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/fetch(_:)
 func (o NSObjectController) Fetch(sender objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("fetch:"), sender)
+	objc.Send[struct{}](o.ID, objc.Sel("fetch:"), sender)
 }
 
 // Returns the default fetch request used by the receiver.

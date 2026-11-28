@@ -120,22 +120,22 @@ func NewDTKPTriggerKDebugWithCounterAllocatorProviderRecountConfiguration(provid
 }
 
 func (d DTKPTriggerKDebug) AddCodeSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addCodeSet:"), set)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addCodeSet:"), set)
 }
 func (d DTKPTriggerKDebug) ClearCodeSet() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("clearCodeSet"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("clearCodeSet"))
 }
 func (d DTKPTriggerKDebug) EnableClass(class byte) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableClass:"), class)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableClass:"), class)
 }
 func (d DTKPTriggerKDebug) EnableClassSubclass(class byte, subclass byte) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableClass:subclass:"), class, subclass)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableClass:subclass:"), class, subclass)
 }
 func (d DTKPTriggerKDebug) EnableClassSubclassCode(class byte, subclass byte, code uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableClass:subclass:code:"), class, subclass, code)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableClass:subclass:code:"), class, subclass, code)
 }
 func (d DTKPTriggerKDebug) EnableDebugID(id uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableDebugID:"), id)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableDebugID:"), id)
 }
 
 func (d DTKPTriggerKDebug) CodeSet() IDTKPKDebugCodeSet {

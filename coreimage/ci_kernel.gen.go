@@ -372,7 +372,7 @@ func NewKernelWithString(string_ string) CIKernel {
 // [CGRectNull]: https://developer.apple.com/documentation/CoreGraphics/CGRectNull
 // [The Region of Interest]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/CoreImaging/ci_advanced_concepts/ci.advanced_concepts.html#//apple_ref/doc/uid/TP30001185-CH9-SW12
 func (k CIKernel) SetROISelector(method objc.SEL) {
-	objc.Send[objc.ID](k.ID, objc.Sel("setROISelector:"), method)
+	objc.Send[struct{}](k.ID, objc.Sel("setROISelector:"), method)
 }
 
 // Creates a new image using the kernel and specified arguments.

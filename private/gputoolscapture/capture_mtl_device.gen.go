@@ -1082,9 +1082,9 @@ type ICaptureMTLDevice interface {
 	NewCNNPoolingAverageWithKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(width uint64, height uint64, x uint64, y uint64) objectivec.IObject
 	NewCNNPoolingMaxWithKernelWidthKernelHeightStrideInPixelsXStrideInPixelsY(width uint64, height uint64, x uint64, y uint64) objectivec.IObject
 	NewCNNSoftMax() objectivec.IObject
-	NewCaptureDepthStencilStateAssociatedWithBaseDepthStencilState(state []objectivec.IObject, state2 objectivec.IObject) bool
-	NewCaptureFunctionAssociatedWithBaseFunctionCaptureLibrary(function []objectivec.IObject, function2 objectivec.IObject, library objectivec.IObject) bool
-	NewCaptureSamplerStateAssociatedWithBaseSamplerState(state []objectivec.IObject, state2 objectivec.IObject) bool
+	NewCaptureDepthStencilStateAssociatedWithBaseDepthStencilState(state *objc.ID, state2 objectivec.IObject) bool
+	NewCaptureFunctionAssociatedWithBaseFunctionCaptureLibrary(function *objc.ID, function2 objectivec.IObject, library objectivec.IObject) bool
+	NewCaptureSamplerStateAssociatedWithBaseSamplerState(state *objc.ID, state2 objectivec.IObject) bool
 	NewCommandAllocator() objectivec.IObject
 	NewCommandAllocatorWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 	NewCommandBuffer() objectivec.IObject
@@ -1095,11 +1095,11 @@ type ICaptureMTLDevice interface {
 	NewComputePipelineStateWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler)
 	NewComputePipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 	NewComputePipelineStateWithDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler)
-	NewComputePipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewComputePipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 	NewComputePipelineStateWithFunctionCompletionHandler(function objectivec.IObject, handler ErrorHandler)
 	NewComputePipelineStateWithFunctionError(function objectivec.IObject) (objectivec.IObject, error)
 	NewComputePipelineStateWithFunctionOptionsCompletionHandler(function objectivec.IObject, options uint64, handler ErrorHandler)
-	NewComputePipelineStateWithFunctionOptionsReflectionError(function objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewComputePipelineStateWithFunctionOptionsReflectionError(function objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 	NewComputePipelineStateWithImageFilterFunctionsSPIImageFilterFunctionInfoError(spi objectivec.IObject, info unsafe.Pointer) (objectivec.IObject, error)
 	NewCounterSampleBufferWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 	NewDagStringWithGraphs(graphs objectivec.IObject) objectivec.IObject
@@ -1115,7 +1115,7 @@ type ICaptureMTLDevice interface {
 	NewEvent() objectivec.IObject
 	NewEventWithOptions(options int64) objectivec.IObject
 	NewFence() objectivec.IObject
-	NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle []objectivec.IObject, handle2 objectivec.IObject, function objectivec.IObject) bool
+	NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle *objc.ID, handle2 objectivec.IObject, function objectivec.IObject) bool
 	NewFunctionWithGLCoreIRFunctionType(ir unsafe.Pointer, type_ uint64) objectivec.IObject
 	NewFunctionWithGLCoreIRInputsDescriptionFunctionType(ir unsafe.Pointer, description objectivec.IObject, type_ uint64) objectivec.IObject
 	NewFunctionWithGLESIRFunctionType(glesir unsafe.Pointer, type_ uint64) objectivec.IObject
@@ -1173,15 +1173,15 @@ type ICaptureMTLDevice interface {
 	NewRenderPipelineStateWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler)
 	NewRenderPipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 	NewRenderPipelineStateWithDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler)
-	NewRenderPipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewRenderPipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 	NewRenderPipelineStateWithMeshDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler)
 	NewRenderPipelineStateWithMeshDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 	NewRenderPipelineStateWithMeshDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler)
-	NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 	NewRenderPipelineStateWithTileDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler)
 	NewRenderPipelineStateWithTileDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 	NewRenderPipelineStateWithTileDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler)
-	NewRenderPipelineStateWithTileDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewRenderPipelineStateWithTileDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 	NewResidencySetWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 	NewResourceGroupFromResourcesCount(resources []objectivec.IObject, count uint64) objectivec.IObject
 	NewSamplerStateWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
@@ -1344,7 +1344,7 @@ func (c CaptureMTLDevice) CanDeviceWrapper() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_deviceWrapper"))
 }
 func (c CaptureMTLDevice) _initArgumentBufferPatchingTypes() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_initArgumentBufferPatchingTypes"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_initArgumentBufferPatchingTypes"))
 }
 
 // InitArgumentBufferPatchingTypes is an exported wrapper for the private method _initArgumentBufferPatchingTypes.
@@ -1362,7 +1362,7 @@ func (c CaptureMTLDevice) CanInitArgumentBufferPatchingTypes() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_initArgumentBufferPatchingTypes"))
 }
 func (c CaptureMTLDevice) _initDummyEncoder() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_initDummyEncoder"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_initDummyEncoder"))
 }
 
 // InitDummyEncoder is an exported wrapper for the private method _initDummyEncoder.
@@ -1398,7 +1398,7 @@ func (c CaptureMTLDevice) CanRegisterInterestNotification() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_registerInterestNotification"))
 }
 func (c CaptureMTLDevice) _removeRequested() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_removeRequested"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_removeRequested"))
 }
 
 // RemoveRequested is an exported wrapper for the private method _removeRequested.
@@ -1416,7 +1416,7 @@ func (c CaptureMTLDevice) CanRemoveRequested() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_removeRequested"))
 }
 func (c CaptureMTLDevice) _setDeviceWrapper(wrapper objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_setDeviceWrapper:"), wrapper)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_setDeviceWrapper:"), wrapper)
 }
 
 // SetDeviceWrapper is an exported wrapper for the private method _setDeviceWrapper.
@@ -1434,7 +1434,7 @@ func (c CaptureMTLDevice) CanSetDeviceWrapper() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_setDeviceWrapper:"))
 }
 func (c CaptureMTLDevice) _wasRemoved() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_wasRemoved"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_wasRemoved"))
 }
 
 // WasRemoved is an exported wrapper for the private method _wasRemoved.
@@ -1461,7 +1461,7 @@ func (c CaptureMTLDevice) CaptureRaytracingEnabled() bool {
 }
 func (c CaptureMTLDevice) CompileVisibleFunctionWithDescriptorCompletionHandler(function objectivec.IObject, descriptor objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("compileVisibleFunction:withDescriptor:completionHandler:"), function, descriptor, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("compileVisibleFunction:withDescriptor:completionHandler:"), function, descriptor, _block2)
 }
 func (c CaptureMTLDevice) CompileVisibleFunctionWithDescriptorDestinationBinaryArchiveError(function objectivec.IObject, descriptor objectivec.IObject, archive objectivec.IObject) error {
 	var errorPtr objc.ID
@@ -1484,31 +1484,31 @@ func (c CaptureMTLDevice) CompileVisibleFunctionWithDescriptorError(function obj
 
 }
 func (c CaptureMTLDevice) CompilerPropagatesThreadPriority(priority bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("compilerPropagatesThreadPriority:"), priority)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("compilerPropagatesThreadPriority:"), priority)
 }
 func (c CaptureMTLDevice) CopyIOSurfaceSharedTextureProperties(properties objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyIOSurfaceSharedTextureProperties:"), properties)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDevice) DeallocateResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deallocateResource:"), resource)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deallocateResource:"), resource)
 }
 func (c CaptureMTLDevice) DefaultCompilerProcessesCount() int32 {
 	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("defaultCompilerProcessesCount"))
 	return rv
 }
 func (c CaptureMTLDevice) DeserializeCompileTimeStatsAddToDictionary(stats objectivec.IObject, dictionary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializeCompileTimeStats:addToDictionary:"), stats, dictionary)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializeCompileTimeStats:addToDictionary:"), stats, dictionary)
 }
 func (c CaptureMTLDevice) DeserializeInstanceAccelerationStructureWithFromBytesPrimitiveAccelerationStructuresWithDescriptor(structure objectivec.IObject, bytes unsafe.Pointer, structures objectivec.IObject, descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:fromBytes:primitiveAccelerationStructures:withDescriptor:"), structure, bytes, structures, descriptor)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:fromBytes:primitiveAccelerationStructures:withDescriptor:"), structure, bytes, structures, descriptor)
 }
 func (c CaptureMTLDevice) DeserializeInstanceAccelerationStructureFromBytesPrimitiveAccelerationStructuresWithDescriptor(bytes unsafe.Pointer, structures objectivec.IObject, descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializeInstanceAccelerationStructureFromBytes:primitiveAccelerationStructures:withDescriptor:"), bytes, structures, descriptor)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDevice) DeserializePrimitiveAccelerationStructureWithFromBytesWithDescriptor(structure objectivec.IObject, bytes unsafe.Pointer, descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBytes:withDescriptor:"), structure, bytes, descriptor)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBytes:withDescriptor:"), structure, bytes, descriptor)
 }
 func (c CaptureMTLDevice) DeserializePrimitiveAccelerationStructureFromBytesWithDescriptor(bytes unsafe.Pointer, descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializePrimitiveAccelerationStructureFromBytes:withDescriptor:"), bytes, descriptor)
@@ -1583,7 +1583,7 @@ func (c CaptureMTLDevice) GetBVHBuilderLock() *OSUnfairLockS {
 	return (*OSUnfairLockS)(rv)
 }
 func (c CaptureMTLDevice) GetDefaultSamplePositionsCount(positions unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("getDefaultSamplePositions:count:"), objc.CArray(positions), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("getDefaultSamplePositions:count:"), objc.CArray(positions), count)
 }
 func (c CaptureMTLDevice) GetRawBVHBuilderPtr() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("getRawBVHBuilderPtr"))
@@ -1594,7 +1594,7 @@ func (c CaptureMTLDevice) GetShaderCacheKeys() unsafe.Pointer {
 	return rv
 }
 func (c CaptureMTLDevice) GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int32 {
-	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("getSurfaceMode:width:height:forId:"), mode, width, height, id)
+	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("getSurfaceMode:width:height:forId:"), unsafe.Pointer(mode), unsafe.Pointer(width), unsafe.Pointer(height), id)
 	return rv
 }
 func (c CaptureMTLDevice) IndirectArgumentBufferDecodingData() objectivec.IObject {
@@ -1602,7 +1602,7 @@ func (c CaptureMTLDevice) IndirectArgumentBufferDecodingData() objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDevice) InvalidateHarvester() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("invalidateHarvester"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("invalidateHarvester"))
 }
 func (c CaptureMTLDevice) IsVendorSliceCompatibleWithDeploymentTargetPlatformSdkVersionCompilerPluginVersion(target uint32, platform uint32, version uint32, version2 uint32) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("isVendorSliceCompatibleWithDeploymentTarget:platform:sdkVersion:compilerPluginVersion:"), target, platform, version, version2)
@@ -1669,7 +1669,7 @@ func (c CaptureMTLDevice) MinLinearTextureBaseAddressAlignmentForDescriptor(desc
 	return rv
 }
 func (c CaptureMTLDevice) MinLinearTexturePitchAlignmentForDescriptorMustMatchExactly(descriptor objectivec.IObject, exactly *uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("minLinearTexturePitchAlignmentForDescriptor:mustMatchExactly:"), descriptor, exactly)
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("minLinearTexturePitchAlignmentForDescriptor:mustMatchExactly:"), descriptor, unsafe.Pointer(exactly))
 	return rv
 }
 func (c CaptureMTLDevice) MinimumLinearTextureAlignmentForPixelFormat(format uint64) uint64 {
@@ -1844,16 +1844,16 @@ func (c CaptureMTLDevice) NewCNNSoftMax() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newCNNSoftMax"))
 	return objectivec.Object{ID: rv}
 }
-func (c CaptureMTLDevice) NewCaptureDepthStencilStateAssociatedWithBaseDepthStencilState(state []objectivec.IObject, state2 objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newCaptureDepthStencilState:associatedWithBaseDepthStencilState:"), objectivec.IObjectSliceToNSArray(state), state2)
+func (c CaptureMTLDevice) NewCaptureDepthStencilStateAssociatedWithBaseDepthStencilState(state *objc.ID, state2 objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newCaptureDepthStencilState:associatedWithBaseDepthStencilState:"), unsafe.Pointer(state), state2)
 	return rv
 }
-func (c CaptureMTLDevice) NewCaptureFunctionAssociatedWithBaseFunctionCaptureLibrary(function []objectivec.IObject, function2 objectivec.IObject, library objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newCaptureFunction:associatedWithBaseFunction:captureLibrary:"), objectivec.IObjectSliceToNSArray(function), function2, library)
+func (c CaptureMTLDevice) NewCaptureFunctionAssociatedWithBaseFunctionCaptureLibrary(function *objc.ID, function2 objectivec.IObject, library objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newCaptureFunction:associatedWithBaseFunction:captureLibrary:"), unsafe.Pointer(function), function2, library)
 	return rv
 }
-func (c CaptureMTLDevice) NewCaptureSamplerStateAssociatedWithBaseSamplerState(state []objectivec.IObject, state2 objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newCaptureSamplerState:associatedWithBaseSamplerState:"), objectivec.IObjectSliceToNSArray(state), state2)
+func (c CaptureMTLDevice) NewCaptureSamplerStateAssociatedWithBaseSamplerState(state *objc.ID, state2 objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newCaptureSamplerState:associatedWithBaseSamplerState:"), unsafe.Pointer(state), state2)
 	return rv
 }
 func (c CaptureMTLDevice) NewCommandAllocator() objectivec.IObject {
@@ -1898,7 +1898,7 @@ func (c CaptureMTLDevice) NewCompilerWithDescriptorError(descriptor objectivec.I
 }
 func (c CaptureMTLDevice) NewComputePipelineStateWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLDevice) NewComputePipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -1912,11 +1912,11 @@ func (c CaptureMTLDevice) NewComputePipelineStateWithDescriptorError(descriptor 
 }
 func (c CaptureMTLDevice) NewComputePipelineStateWithDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:options:completionHandler:"), descriptor, options, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
-func (c CaptureMTLDevice) NewComputePipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
+func (c CaptureMTLDevice) NewComputePipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:options:reflection:error:"), descriptor, options, objectivec.IObjectSliceToNSArray(reflection), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:options:reflection:error:"), descriptor, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -1926,7 +1926,7 @@ func (c CaptureMTLDevice) NewComputePipelineStateWithDescriptorOptionsReflection
 }
 func (c CaptureMTLDevice) NewComputePipelineStateWithFunctionCompletionHandler(function objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithFunction:completionHandler:"), function, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newComputePipelineStateWithFunction:completionHandler:"), function, _block1)
 }
 func (c CaptureMTLDevice) NewComputePipelineStateWithFunctionError(function objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -1940,11 +1940,11 @@ func (c CaptureMTLDevice) NewComputePipelineStateWithFunctionError(function obje
 }
 func (c CaptureMTLDevice) NewComputePipelineStateWithFunctionOptionsCompletionHandler(function objectivec.IObject, options uint64, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithFunction:options:completionHandler:"), function, options, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newComputePipelineStateWithFunction:options:completionHandler:"), function, options, _block2)
 }
-func (c CaptureMTLDevice) NewComputePipelineStateWithFunctionOptionsReflectionError(function objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
+func (c CaptureMTLDevice) NewComputePipelineStateWithFunctionOptionsReflectionError(function objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithFunction:options:reflection:error:"), function, options, objectivec.IObjectSliceToNSArray(reflection), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithFunction:options:reflection:error:"), function, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -2066,8 +2066,8 @@ func (c CaptureMTLDevice) NewFence() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFence"))
 	return objectivec.Object{ID: rv}
 }
-func (c CaptureMTLDevice) NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle []objectivec.IObject, handle2 objectivec.IObject, function objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newFunctionHandle:associatedWithBaseFunctionHandle:captureFunction:"), objectivec.IObjectSliceToNSArray(handle), handle2, function)
+func (c CaptureMTLDevice) NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle *objc.ID, handle2 objectivec.IObject, function objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newFunctionHandle:associatedWithBaseFunctionHandle:captureFunction:"), unsafe.Pointer(handle), handle2, function)
 	return rv
 }
 func (c CaptureMTLDevice) NewFunctionWithGLCoreIRFunctionType(ir unsafe.Pointer, type_ uint64) objectivec.IObject {
@@ -2230,7 +2230,7 @@ func (c CaptureMTLDevice) NewLibraryWithDataError(data objectivec.IObject) (obje
 }
 func (c CaptureMTLDevice) NewLibraryWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newLibraryWithDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newLibraryWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLDevice) NewLibraryWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -2284,7 +2284,7 @@ func (c CaptureMTLDevice) NewLibraryWithMPSGraphPackageURLNameError(url foundati
 }
 func (c CaptureMTLDevice) NewLibraryWithSourceOptionsCompletionHandler(source objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newLibraryWithSource:options:completionHandler:"), source, options, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newLibraryWithSource:options:completionHandler:"), source, options, _block2)
 }
 func (c CaptureMTLDevice) NewLibraryWithSourceOptionsError(source objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -2298,7 +2298,7 @@ func (c CaptureMTLDevice) NewLibraryWithSourceOptionsError(source objectivec.IOb
 }
 func (c CaptureMTLDevice) NewLibraryWithStitchedDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newLibraryWithStitchedDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newLibraryWithStitchedDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLDevice) NewLibraryWithStitchedDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -2404,11 +2404,11 @@ func (c CaptureMTLDevice) NewPipelineLibraryWithFilePathError(path objectivec.IO
 }
 func (c CaptureMTLDevice) NewPrecompiledComputePipelineStateWithDescriptorOptionsPipelineCacheCompletionHandler(descriptor objectivec.IObject, options uint64, cache objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newPrecompiledComputePipelineStateWithDescriptor:options:pipelineCache:completionHandler:"), descriptor, options, cache, _block3)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newPrecompiledComputePipelineStateWithDescriptor:options:pipelineCache:completionHandler:"), descriptor, options, cache, _block3)
 }
 func (c CaptureMTLDevice) NewPrecompiledRenderPipelineStateWithDescriptorOptionsPipelineCacheCompletionHandler(descriptor objectivec.IObject, options uint64, cache objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newPrecompiledRenderPipelineStateWithDescriptor:options:pipelineCache:completionHandler:"), descriptor, options, cache, _block3)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newPrecompiledRenderPipelineStateWithDescriptor:options:pipelineCache:completionHandler:"), descriptor, options, cache, _block3)
 }
 func (c CaptureMTLDevice) NewProfileWithExecutionSize(size uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newProfileWithExecutionSize:"), size)
@@ -2420,7 +2420,7 @@ func (c CaptureMTLDevice) NewRasterizationRateMapWithDescriptor(descriptor objec
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -2434,11 +2434,11 @@ func (c CaptureMTLDevice) NewRenderPipelineStateWithDescriptorError(descriptor o
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:options:completionHandler:"), descriptor, options, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
-func (c CaptureMTLDevice) NewRenderPipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
+func (c CaptureMTLDevice) NewRenderPipelineStateWithDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:options:reflection:error:"), descriptor, options, objectivec.IObjectSliceToNSArray(reflection), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:options:reflection:error:"), descriptor, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -2448,7 +2448,7 @@ func (c CaptureMTLDevice) NewRenderPipelineStateWithDescriptorOptionsReflectionE
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithMeshDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithMeshDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -2462,11 +2462,11 @@ func (c CaptureMTLDevice) NewRenderPipelineStateWithMeshDescriptorError(descript
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithMeshDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:completionHandler:"), descriptor, options, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
-func (c CaptureMTLDevice) NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
+func (c CaptureMTLDevice) NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:"), descriptor, options, objectivec.IObjectSliceToNSArray(reflection), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:"), descriptor, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -2476,7 +2476,7 @@ func (c CaptureMTLDevice) NewRenderPipelineStateWithMeshDescriptorOptionsReflect
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithTileDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithTileDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -2490,11 +2490,11 @@ func (c CaptureMTLDevice) NewRenderPipelineStateWithTileDescriptorError(descript
 }
 func (c CaptureMTLDevice) NewRenderPipelineStateWithTileDescriptorOptionsCompletionHandler(descriptor objectivec.IObject, options uint64, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:options:completionHandler:"), descriptor, options, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:options:completionHandler:"), descriptor, options, _block2)
 }
-func (c CaptureMTLDevice) NewRenderPipelineStateWithTileDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
+func (c CaptureMTLDevice) NewRenderPipelineStateWithTileDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:options:reflection:error:"), descriptor, options, objectivec.IObjectSliceToNSArray(reflection), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:options:reflection:error:"), descriptor, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -2621,7 +2621,7 @@ func (c CaptureMTLDevice) ProductName() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDevice) PurgeDeallocatedObjects() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("purgeDeallocatedObjects"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("purgeDeallocatedObjects"))
 }
 func (c CaptureMTLDevice) QueryTimestampFrequency() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("queryTimestampFrequency"))
@@ -2636,27 +2636,27 @@ func (c CaptureMTLDevice) ReserveGPUAddressRange(range_ foundation.NSRange) bool
 	return rv
 }
 func (c CaptureMTLDevice) ReserveResourceIndicesForResourceTypeIndicesIndexCount(type_ uint64, indices *uint64, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reserveResourceIndicesForResourceType:indices:indexCount:"), type_, indices, count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reserveResourceIndicesForResourceType:indices:indexCount:"), type_, unsafe.Pointer(indices), count)
 }
 func (c CaptureMTLDevice) ResourcePatchingTypeForResourceType(type_ uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("resourcePatchingTypeForResourceType:"), type_)
 	return rv
 }
 func (c CaptureMTLDevice) SampleTimestampsGpuTimestamp(timestamps *uint64, timestamp *uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampleTimestamps:gpuTimestamp:"), timestamps, timestamp)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("sampleTimestamps:gpuTimestamp:"), unsafe.Pointer(timestamps), unsafe.Pointer(timestamp))
 }
 func (c CaptureMTLDevice) SerializeTileRenderPipelineDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("serializeTileRenderPipelineDescriptor:"), descriptor)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDevice) SetIndirectArgumentBufferDecodingData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setIndirectArgumentBufferDecodingData:"), data)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setIndirectArgumentBufferDecodingData:"), data)
 }
 func (c CaptureMTLDevice) SetRawBVHBuilderPtr(ptr objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setRawBVHBuilderPtr:"), ptr)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setRawBVHBuilderPtr:"), ptr)
 }
 func (c CaptureMTLDevice) SetupMPSFunctionTable(table MPSFunctionTableRef) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setupMPSFunctionTable:"), table)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setupMPSFunctionTable:"), table)
 }
 func (c CaptureMTLDevice) SizeOfCounterHeapEntry(entry int64) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("sizeOfCounterHeapEntry:"), entry)
@@ -2667,10 +2667,10 @@ func (c CaptureMTLDevice) SparseTileSizeInBytesForSparsePageSize(size int64) uin
 	return rv
 }
 func (c CaptureMTLDevice) StartCollectingPipelineDescriptors() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCollectingPipelineDescriptors"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("startCollectingPipelineDescriptors"))
 }
 func (c CaptureMTLDevice) StartCollectingPipelineDescriptorsUsingPrefixForNames(names objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCollectingPipelineDescriptorsUsingPrefixForNames:"), names)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("startCollectingPipelineDescriptorsUsingPrefixForNames:"), names)
 }
 func (c CaptureMTLDevice) SupportsCounterSampling(sampling uint64) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("supportsCounterSampling:"), sampling)
@@ -2713,13 +2713,13 @@ func (c CaptureMTLDevice) ThreadsPerCompilerProcess() int32 {
 	return rv
 }
 func (c CaptureMTLDevice) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLDevice) UnloadShaderCaches() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("unloadShaderCaches"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("unloadShaderCaches"))
 }
 func (c CaptureMTLDevice) UnmapShaderSampleBuffer() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("unmapShaderSampleBuffer"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("unmapShaderSampleBuffer"))
 }
 func (c CaptureMTLDevice) ValidateDynamicLibraryStateError(library objectivec.IObject, state bool) (bool, error) {
 	var errorPtr objc.ID
@@ -2765,7 +2765,7 @@ func (c CaptureMTLDevice) VendorName() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDevice) WriteMeshShaderEmulatorDataStructureHeaderMeshShaderPSOScalingFactor(header unsafe.Pointer, pso objectivec.IObject, factor uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeMeshShaderEmulatorDataStructureHeader:meshShaderPSO:scalingFactor:"), header, pso, factor)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeMeshShaderEmulatorDataStructureHeader:meshShaderPSO:scalingFactor:"), header, pso, factor)
 }
 func (c CaptureMTLDevice) InitWithBaseObjectCaptureContext(object objectivec.IObject, context *GTTraceContext) CaptureMTLDevice {
 	rv := objc.SendIfResponds[CaptureMTLDevice](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, unsafe.Pointer(context))

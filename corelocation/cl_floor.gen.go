@@ -150,7 +150,7 @@ func (f CLFloor) InitWithCoder(coder foundation.INSCoder) CLFloor {
 	return rv
 }
 func (f CLFloor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The logical floor of the building.

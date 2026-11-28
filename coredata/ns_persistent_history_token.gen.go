@@ -107,5 +107,5 @@ func NewPersistentHistoryToken() NSPersistentHistoryToken {
 }
 
 func (p NSPersistentHistoryToken) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }

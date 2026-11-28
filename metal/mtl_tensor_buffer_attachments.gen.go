@@ -187,7 +187,7 @@ func (t MTLTensorBufferAttachments) OffsetForPlaneChecked(plane MTLTensorPlaneTy
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorBufferAttachments/reset()
 func (t MTLTensorBufferAttachments) Reset() {
-	objc.Send[objc.ID](t.ID, objc.Sel("reset"))
+	objc.Send[struct{}](t.ID, objc.Sel("reset"))
 }
 
 // ResetChecked calls Reset if the receiver responds to reset.
@@ -221,7 +221,7 @@ func (t MTLTensorBufferAttachments) ResetChecked() error {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorBufferAttachments/setBuffer(_:offset:for:)
 func (t MTLTensorBufferAttachments) SetBufferOffsetForPlane(buffer MTLBuffer, offset uint, plane MTLTensorPlaneType) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setBuffer:offset:forPlane:"), buffer, offset, plane)
+	objc.Send[struct{}](t.ID, objc.Sel("setBuffer:offset:forPlane:"), buffer, offset, plane)
 }
 
 // SetBufferOffsetForPlaneChecked calls SetBufferOffsetForPlane if the receiver responds to setBuffer:offset:forPlane:.

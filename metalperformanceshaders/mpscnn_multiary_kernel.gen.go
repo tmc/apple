@@ -199,10 +199,10 @@ type IMPSCNNMultiaryKernel interface {
 	EdgeModeAtIndex(index uint) MPSImageEdgeMode
 	EncodeToCommandBufferSourceImages(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage) IMPSImage
 	EncodeToCommandBufferSourceImagesDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, destinationImage IMPSImage)
-	EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState *MPSState, isTemporary bool) IMPSImage
+	EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState *objc.ID, isTemporary bool) IMPSImage
 	EncodeBatchToCommandBufferSourceImages(commandBuffer metal.MTLCommandBuffer, sourceImageBatches []foundation.NSArray) MPSImageBatch
 	EncodeBatchToCommandBufferSourceImagesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages []foundation.NSArray, destinationImages MPSImageBatch)
-	EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImageBatches []foundation.NSArray, outState MPSStateBatch, isTemporary bool) MPSImageBatch
+	EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImageBatches []foundation.NSArray, outState *objc.ID, isTemporary bool) MPSImageBatch
 	IsResultStateReusedAcrossBatch() bool
 	KernelHeightAtIndex(index uint) uint
 	KernelWidthAtIndex(index uint) uint
@@ -367,11 +367,11 @@ func (c MPSCNNMultiaryKernel) EncodeToCommandBufferSourceImages(commandBuffer me
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/encode(commandBuffer:sourceImages:destinationImage:)
 func (c MPSCNNMultiaryKernel) EncodeToCommandBufferSourceImagesDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, destinationImage IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImages:destinationImage:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:sourceImages:destinationImage:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/encode(commandBuffer:sourceImages:destinationState:destinationStateIsTemporary:)
-func (c MPSCNNMultiaryKernel) EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState *MPSState, isTemporary bool) IMPSImage {
+func (c MPSCNNMultiaryKernel) EncodeToCommandBufferSourceImagesDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, outState *objc.ID, isTemporary bool) IMPSImage {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImages:destinationState:destinationStateIsTemporary:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), unsafe.Pointer(outState), isTemporary)
 	return MPSImageFromID(rv)
 }
@@ -384,12 +384,12 @@ func (c MPSCNNMultiaryKernel) EncodeBatchToCommandBufferSourceImages(commandBuff
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/encodeBatch(commandBuffer:sourceImages:destinationImages:)
 func (c MPSCNNMultiaryKernel) EncodeBatchToCommandBufferSourceImagesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages []foundation.NSArray, destinationImages MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationImages:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), destinationImages)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationImages:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), destinationImages)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/encodeBatch(commandBuffer:sourceImages:destinationStates:destinationStateIsTemporary:)
-func (c MPSCNNMultiaryKernel) EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImageBatches []foundation.NSArray, outState MPSStateBatch, isTemporary bool) MPSImageBatch {
-	rv := objc.Send[MPSImageBatch](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationStates:destinationStateIsTemporary:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImageBatches), outState, isTemporary)
+func (c MPSCNNMultiaryKernel) EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImageBatches []foundation.NSArray, outState *objc.ID, isTemporary bool) MPSImageBatch {
+	rv := objc.Send[MPSImageBatch](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationStates:destinationStateIsTemporary:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImageBatches), unsafe.Pointer(outState), isTemporary)
 	return MPSImageBatch(rv)
 }
 
@@ -431,52 +431,52 @@ func (c MPSCNNMultiaryKernel) ResultStateBatchForSourceImagesSourceStatesDestina
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setDilationRateX(_:at:)
 func (c MPSCNNMultiaryKernel) SetDilationRateXAtIndex(dilationRate uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setDilationRateX:atIndex:"), dilationRate, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setDilationRateX:atIndex:"), dilationRate, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setDilationRateY(_:at:)
 func (c MPSCNNMultiaryKernel) SetDilationRateYAtIndex(dilationRate uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setDilationRateY:atIndex:"), dilationRate, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setDilationRateY:atIndex:"), dilationRate, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setEdgeMode(_:at:)
 func (c MPSCNNMultiaryKernel) SetEdgeModeAtIndex(edgeMode MPSImageEdgeMode, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setEdgeMode:atIndex:"), edgeMode, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setEdgeMode:atIndex:"), edgeMode, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setKernelHeight(_:at:)
 func (c MPSCNNMultiaryKernel) SetKernelHeightAtIndex(height uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setKernelHeight:atIndex:"), height, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setKernelHeight:atIndex:"), height, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setKernelWidth(_:at:)
 func (c MPSCNNMultiaryKernel) SetKernelWidthAtIndex(width uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setKernelWidth:atIndex:"), width, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setKernelWidth:atIndex:"), width, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setOffset(_:at:)
 func (c MPSCNNMultiaryKernel) SetOffsetAtIndex(offset MPSOffset, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setOffset:atIndex:"), offset, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setOffset:atIndex:"), offset, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setSourceFeatureChannelMaxCount(_:at:)
 func (c MPSCNNMultiaryKernel) SetSourceFeatureChannelMaxCountAtIndex(count uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setSourceFeatureChannelMaxCount:atIndex:"), count, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setSourceFeatureChannelMaxCount:atIndex:"), count, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setSourceFeatureChannelOffset(_:at:)
 func (c MPSCNNMultiaryKernel) SetSourceFeatureChannelOffsetAtIndex(offset uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setSourceFeatureChannelOffset:atIndex:"), offset, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setSourceFeatureChannelOffset:atIndex:"), offset, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setStrideInPixelsX(_:at:)
 func (c MPSCNNMultiaryKernel) SetStrideInPixelsXAtIndex(stride uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setStrideInPixelsX:atIndex:"), stride, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setStrideInPixelsX:atIndex:"), stride, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/setStrideInPixelsY(_:at:)
 func (c MPSCNNMultiaryKernel) SetStrideInPixelsYAtIndex(stride uint, index uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setStrideInPixelsY:atIndex:"), stride, index)
+	objc.Send[struct{}](c.ID, objc.Sel("setStrideInPixelsY:atIndex:"), stride, index)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNMultiaryKernel/sourceFeatureChannelMaxCount(at:)

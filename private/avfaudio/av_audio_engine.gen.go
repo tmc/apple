@@ -108,11 +108,11 @@ func NewAVAudioEngine() AVAudioEngine {
 
 func (a AVAudioEngine) ConnectMIDIToFormatBlock(midi objectivec.IObject, to objectivec.IObject, format objectivec.IObject, block VoidHandler) {
 	_block3, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("connectMIDI:to:format:block:"), midi, to, format, _block3)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("connectMIDI:to:format:block:"), midi, to, format, _block3)
 }
 func (a AVAudioEngine) ConnectMIDIToNodesFormatBlock(midi objectivec.IObject, nodes objectivec.IObject, format objectivec.IObject, block VoidHandler) {
 	_block3, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("connectMIDI:toNodes:format:block:"), midi, nodes, format, _block3)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("connectMIDI:toNodes:format:block:"), midi, nodes, format, _block3)
 }
 func (a AVAudioEngine) Implementation() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("implementation"))

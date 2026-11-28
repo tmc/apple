@@ -265,7 +265,7 @@ func NewCKNotificationInfo() CKNotificationInfo {
 }
 
 func (c CKNotificationInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of the action group that corresponds to this notification.

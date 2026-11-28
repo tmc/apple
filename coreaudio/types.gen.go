@@ -16,11 +16,13 @@ import (
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreAudio/AudioDriverPlugInHostInfo
 type AudioDriverPlugInHostInfo struct {
-	MDeviceID                  AudioDeviceID
-	MIOAudioDevice             uint32
-	MIOAudioEngine             uint32
-	MDevicePropertyChangedProc AudioDriverPlugInDevicePropertyChangedProc
-	MStreamPropertyChangedProc AudioDriverPlugInStreamPropertyChangedProc
+	MDeviceID      AudioDeviceID
+	MIOAudioDevice uint32
+	MIOAudioEngine uint32
+	// C: AudioDriverPlugInDevicePropertyChangedProc (int (*)(unsigned int, unsigned int, unsigned char, unsigned int))
+	MDevicePropertyChangedProc uintptr
+	// C: AudioDriverPlugInStreamPropertyChangedProc (int (*)(unsigned int, unsigned int, unsigned int, unsigned int))
+	MStreamPropertyChangedProc uintptr
 }
 
 // AudioHardwareIOProcStreamUsage - This structure describes which streams a given AudioDeviceIOProc will use. It is used in conjunction with kAudioDevicePropertyIOProcStreamUsage.
@@ -69,29 +71,51 @@ type AudioServerPlugInCustomPropertyInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreAudio/AudioServerPlugInDriverInterface
 type AudioServerPlugInDriverInterface struct {
-	_reserved                        unsafe.Pointer
-	QueryInterface                   func(unsafe.Pointer, corefoundation.CFUUIDBytes, unsafe.Pointer) int32
-	AddRef                           func(unsafe.Pointer) uint32
-	Release                          func(unsafe.Pointer) uint32
-	Initialize                       func(uintptr, uintptr) int32
-	CreateDevice                     func(uintptr, uintptr, uintptr, *uint32) int32
-	DestroyDevice                    func(uintptr, uint32) int32
-	AddDeviceClient                  func(uintptr, uint32, uintptr) int32
-	RemoveDeviceClient               func(uintptr, uint32, uintptr) int32
-	PerformDeviceConfigurationChange func(uintptr, uint32, uint64, unsafe.Pointer) int32
-	AbortDeviceConfigurationChange   func(uintptr, uint32, uint64, unsafe.Pointer) int32
-	HasProperty                      func(uintptr, uint32, int32, uintptr) uint8
-	IsPropertySettable               func(uintptr, uint32, int32, uintptr, *byte) int32
-	GetPropertyDataSize              func(uintptr, uint32, int32, uintptr, uint32, unsafe.Pointer, *uint32) int32
-	GetPropertyData                  func(uintptr, uint32, int32, uintptr, uint32, unsafe.Pointer, uint32, *uint32, unsafe.Pointer) int32
-	SetPropertyData                  func(uintptr, uint32, int32, uintptr, uint32, unsafe.Pointer, uint32, unsafe.Pointer) int32
-	StartIO                          func(uintptr, uint32, uint32) int32
-	StopIO                           func(uintptr, uint32, uint32) int32
-	GetZeroTimeStamp                 func(uintptr, uint32, uint32, []float64, *uint64, *uint64) int32
-	WillDoIOOperation                func(uintptr, uint32, uint32, uint32, *byte, *byte) int32
-	BeginIOOperation                 func(uintptr, uint32, uint32, uint32, uint32, uintptr) int32
-	DoIOOperation                    func(uintptr, uint32, uint32, uint32, uint32, uint32, uintptr, unsafe.Pointer, unsafe.Pointer) int32
-	EndIOOperation                   func(uintptr, uint32, uint32, uint32, uint32, uintptr) int32
+	_reserved unsafe.Pointer
+	// C: int (*)(void *, CFUUIDBytes, void **)
+	QueryInterface uintptr
+	// C: unsigned int (*)(void *)
+	AddRef uintptr
+	// C: unsigned int (*)(void *)
+	Release uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, const struct AudioServerPlugInHostInterface *)
+	Initialize uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, const struct __CFDictionary *, const struct AudioServerPlugInClientInfo *, unsigned int *)
+	CreateDevice uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int)
+	DestroyDevice uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, const struct AudioServerPlugInClientInfo *)
+	AddDeviceClient uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, const struct AudioServerPlugInClientInfo *)
+	RemoveDeviceClient uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned long long, void *)
+	PerformDeviceConfigurationChange uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned long long, void *)
+	AbortDeviceConfigurationChange uintptr
+	// C: unsigned char (*)(struct AudioServerPlugInDriverInterface **, unsigned int, int, const struct AudioObjectPropertyAddress *)
+	HasProperty uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, int, const struct AudioObjectPropertyAddress *, unsigned char *)
+	IsPropertySettable uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, int, const struct AudioObjectPropertyAddress *, unsigned int, const void *, unsigned int *)
+	GetPropertyDataSize uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, int, const struct AudioObjectPropertyAddress *, unsigned int, const void *, unsigned int, unsigned int *, void *)
+	GetPropertyData uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, int, const struct AudioObjectPropertyAddress *, unsigned int, const void *, unsigned int, const void *)
+	SetPropertyData uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned int)
+	StartIO uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned int)
+	StopIO uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned int, double *, unsigned long long *, unsigned long long *)
+	GetZeroTimeStamp uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned int, unsigned int, unsigned char *, unsigned char *)
+	WillDoIOOperation uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned int, unsigned int, unsigned int, const struct AudioServerPlugInIOCycleInfo *)
+	BeginIOOperation uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, const struct AudioServerPlugInIOCycleInfo *, void *, void *)
+	DoIOOperation uintptr
+	// C: int (*)(struct AudioServerPlugInDriverInterface **, unsigned int, unsigned int, unsigned int, unsigned int, const struct AudioServerPlugInIOCycleInfo *)
+	EndIOOperation uintptr
 }
 
 // AudioServerPlugInHostInterface
@@ -99,11 +123,16 @@ type AudioServerPlugInDriverInterface struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreAudio/AudioServerPlugInHostInterface
 type AudioServerPlugInHostInterface struct {
-	PropertiesChanged                func(uintptr, uint32, uint32, uintptr) int32
-	CopyFromStorage                  func(uintptr, uintptr, unsafe.Pointer) int32
-	WriteToStorage                   func(uintptr, uintptr, unsafe.Pointer) int32
-	DeleteFromStorage                func(uintptr, uintptr) int32
-	RequestDeviceConfigurationChange func(uintptr, uint32, uint64, unsafe.Pointer) int32
+	// C: int (*)(const struct AudioServerPlugInHostInterface *, unsigned int, unsigned int, const struct AudioObjectPropertyAddress *)
+	PropertiesChanged uintptr
+	// C: int (*)(const struct AudioServerPlugInHostInterface *, const struct __CFString *, const void **)
+	CopyFromStorage uintptr
+	// C: int (*)(const struct AudioServerPlugInHostInterface *, const struct __CFString *, const void *)
+	WriteToStorage uintptr
+	// C: int (*)(const struct AudioServerPlugInHostInterface *, const struct __CFString *)
+	DeleteFromStorage uintptr
+	// C: int (*)(const struct AudioServerPlugInHostInterface *, unsigned int, unsigned long long, void *)
+	RequestDeviceConfigurationChange uintptr
 }
 
 // AudioServerPlugInIOCycleInfo

@@ -95,7 +95,7 @@ func NewVZBridgedNetworkDeviceAttachment() VZBridgedNetworkDeviceAttachment {
 }
 
 func (v VZBridgedNetworkDeviceAttachment) _setMacNatEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setMacNatEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMacNatEnabled:"), enabled)
 }
 
 // SetMacNatEnabled is an exported wrapper for the private method _setMacNatEnabled.

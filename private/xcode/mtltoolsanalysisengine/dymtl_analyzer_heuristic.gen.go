@@ -113,7 +113,7 @@ func NewDYMTLAnalyzerHeuristic() DYMTLAnalyzerHeuristic {
 }
 
 func (d DYMTLAnalyzerHeuristic) _setGenerationEnvironmentForFinding(finding objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setGenerationEnvironmentForFinding:"), finding)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setGenerationEnvironmentForFinding:"), finding)
 }
 
 // SetGenerationEnvironmentForFinding is an exported wrapper for the private method _setGenerationEnvironmentForFinding.
@@ -131,13 +131,13 @@ func (d DYMTLAnalyzerHeuristic) CanSetGenerationEnvironmentForFinding() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_setGenerationEnvironmentForFinding:"))
 }
 func (d DYMTLAnalyzerHeuristic) AddFunctionIndexOfMipFilterChangeTextureID(change objectivec.IObject, id uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addFunctionIndexOfMipFilterChange:textureID:"), change, id)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addFunctionIndexOfMipFilterChange:textureID:"), change, id)
 }
 func (d DYMTLAnalyzerHeuristic) AddFunctionIndicesForTextureCreationAndMipLevelUpdateTextureID(update objectivec.IObject, id uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addFunctionIndicesForTextureCreationAndMipLevelUpdate:textureID:"), update, id)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addFunctionIndicesForTextureCreationAndMipLevelUpdate:textureID:"), update, id)
 }
 func (d DYMTLAnalyzerHeuristic) AppendObjectDescriptionObjectTypeObjectIDAndShortDesc(description objectivec.IObject, type_ int64, id uint64, desc bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("appendObjectDescription:objectType:objectID:andShortDesc:"), description, type_, id, desc)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("appendObjectDescription:objectType:objectID:andShortDesc:"), description, type_, id, desc)
 }
 func (d DYMTLAnalyzerHeuristic) Finding() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("finding"))
@@ -152,7 +152,7 @@ func (d DYMTLAnalyzerHeuristic) ObjectDescriptionObjectID(description int64, id 
 	return objectivec.Object{ID: rv}
 }
 func (d DYMTLAnalyzerHeuristic) ProcessFunctionStateMirrorRetCode(function *Function, code uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processFunction:stateMirrorRetCode:"), unsafe.Pointer(function), code)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("processFunction:stateMirrorRetCode:"), unsafe.Pointer(function), code)
 }
 
 func (_DYMTLAnalyzerHeuristicClass DYMTLAnalyzerHeuristicClass) SupportsAPI(api uint32) bool {

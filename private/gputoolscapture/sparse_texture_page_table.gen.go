@@ -142,10 +142,10 @@ func (s SparseTexturePageTable) ArraySizeWithUpdateOpsApiOpCount(ops unsafe.Poin
 	return rv
 }
 func (s SparseTexturePageTable) DecomposePageIndexOutRegionOutLevelOutSlice(index int32, region unsafe.Pointer, level *uint64, slice *uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("decomposePageIndex:outRegion:outLevel:outSlice:"), index, region, level, slice)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("decomposePageIndex:outRegion:outLevel:outSlice:"), index, region, unsafe.Pointer(level), unsafe.Pointer(slice))
 }
 func (s SparseTexturePageTable) DumpPageTableWithLabelWaitOnQueueTimeoutMS(label objectivec.IObject, queue objectivec.IObject, ms uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dumpPageTableWithLabel:waitOnQueue:timeoutMS:"), label, queue, ms)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("dumpPageTableWithLabel:waitOnQueue:timeoutMS:"), label, queue, ms)
 }
 func (s SparseTexturePageTable) FillArrayWithCopyOpsFromTextureApiOpCountGpuOps(ops unsafe.Pointer, texture objectivec.IObject, count uint64, ops2 *SparsePageTableCopyOpGPU) uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("fillArrayWithCopyOps:fromTexture:apiOpCount:gpuOps:"), ops, texture, count, unsafe.Pointer(ops2))

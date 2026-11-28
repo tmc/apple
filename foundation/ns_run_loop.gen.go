@@ -272,7 +272,7 @@ func (r RunLoop) GetCFRunLoop() corefoundation.CFRunLoopRef {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/add(_:forMode:)-392ag
 func (r RunLoop) AddTimerForMode(timer INSTimer, mode NSRunLoopMode) {
-	objc.Send[objc.ID](r.ID, objc.Sel("addTimer:forMode:"), timer, objc.String(string(mode)))
+	objc.Send[struct{}](r.ID, objc.Sel("addTimer:forMode:"), timer, objc.String(string(mode)))
 }
 
 // Adds a port as an input source to the specified mode of the run loop.
@@ -291,7 +291,7 @@ func (r RunLoop) AddTimerForMode(timer INSTimer, mode NSRunLoopMode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/add(_:forMode:)-6z982
 func (r RunLoop) AddPortForMode(aPort INSPort, mode NSRunLoopMode) {
-	objc.Send[objc.ID](r.ID, objc.Sel("addPort:forMode:"), aPort, objc.String(string(mode)))
+	objc.Send[struct{}](r.ID, objc.Sel("addPort:forMode:"), aPort, objc.String(string(mode)))
 }
 
 // Removes a port from the specified input mode of the run loop.
@@ -308,7 +308,7 @@ func (r RunLoop) AddPortForMode(aPort INSPort, mode NSRunLoopMode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/remove(_:forMode:)
 func (r RunLoop) RemovePortForMode(aPort INSPort, mode NSRunLoopMode) {
-	objc.Send[objc.ID](r.ID, objc.Sel("removePort:forMode:"), aPort, objc.String(string(mode)))
+	objc.Send[struct{}](r.ID, objc.Sel("removePort:forMode:"), aPort, objc.String(string(mode)))
 }
 
 // Puts the receiver into a permanent loop, during which time it processes
@@ -337,7 +337,7 @@ func (r RunLoop) RemovePortForMode(aPort INSPort, mode NSRunLoopMode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/run()
 func (r RunLoop) Run() {
-	objc.Send[objc.ID](r.ID, objc.Sel("run"))
+	objc.Send[struct{}](r.ID, objc.Sel("run"))
 }
 
 // Runs the loop once, blocking for input in the specified mode until a given
@@ -391,7 +391,7 @@ func (r RunLoop) RunModeBeforeDate(mode NSRunLoopMode, limitDate INSDate) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/run(until:)
 func (r RunLoop) RunUntilDate(limitDate INSDate) {
-	objc.Send[objc.ID](r.ID, objc.Sel("runUntilDate:"), limitDate)
+	objc.Send[struct{}](r.ID, objc.Sel("runUntilDate:"), limitDate)
 }
 
 // Runs the loop once or until the specified date, accepting input only for
@@ -416,7 +416,7 @@ func (r RunLoop) RunUntilDate(limitDate INSDate) {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/acceptInput(forMode:before:)
 func (r RunLoop) AcceptInputForModeBeforeDate(mode NSRunLoopMode, limitDate INSDate) {
-	objc.Send[objc.ID](r.ID, objc.Sel("acceptInputForMode:beforeDate:"), objc.String(string(mode)), limitDate)
+	objc.Send[struct{}](r.ID, objc.Sel("acceptInputForMode:beforeDate:"), objc.String(string(mode)), limitDate)
 }
 
 // Schedules a block that the run loop invokes.
@@ -426,7 +426,7 @@ func (r RunLoop) AcceptInputForModeBeforeDate(mode NSRunLoopMode, limitDate INSD
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/perform(_:)
 func (r RunLoop) PerformBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](r.ID, objc.Sel("performBlock:"), _block0)
+	objc.Send[struct{}](r.ID, objc.Sel("performBlock:"), _block0)
 }
 
 // Schedules a block that the run loop invokes when it’s running in any of
@@ -439,7 +439,7 @@ func (r RunLoop) PerformBlock(block VoidHandler) {
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/perform(inModes:block:)
 func (r RunLoop) PerformInModesBlock(modes []string, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](r.ID, objc.Sel("performInModes:block:"), modes, _block1)
+	objc.Send[struct{}](r.ID, objc.Sel("performInModes:block:"), modes, _block1)
 }
 
 // Schedules the sending of a message on the receiver.
@@ -480,7 +480,7 @@ func (r RunLoop) PerformInModesBlock(modes []string, block VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/perform(_:target:argument:order:modes:)
 func (r RunLoop) PerformSelectorTargetArgumentOrderModes(aSelector objc.SEL, target objectivec.IObject, arg objectivec.IObject, order uint, modes []string) {
-	objc.Send[objc.ID](r.ID, objc.Sel("performSelector:target:argument:order:modes:"), aSelector, target, arg, order, objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](r.ID, objc.Sel("performSelector:target:argument:order:modes:"), aSelector, target, arg, order, objectivec.StringSliceToNSArray(modes))
 }
 
 // Cancels the sending of a previously scheduled message.
@@ -501,7 +501,7 @@ func (r RunLoop) PerformSelectorTargetArgumentOrderModes(aSelector objc.SEL, tar
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/cancelPerform(_:target:argument:)
 func (r RunLoop) CancelPerformSelectorTargetArgument(aSelector objc.SEL, target objectivec.IObject, arg objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("cancelPerformSelector:target:argument:"), aSelector, target, arg)
+	objc.Send[struct{}](r.ID, objc.Sel("cancelPerformSelector:target:argument:"), aSelector, target, arg)
 }
 
 // Cancels all outstanding ordered performs scheduled with a given target.
@@ -519,7 +519,7 @@ func (r RunLoop) CancelPerformSelectorTargetArgument(aSelector objc.SEL, target 
 //
 // See: https://developer.apple.com/documentation/Foundation/RunLoop/cancelPerformSelectors(withTarget:)
 func (r RunLoop) CancelPerformSelectorsWithTarget(target objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("cancelPerformSelectorsWithTarget:"), target)
+	objc.Send[struct{}](r.ID, objc.Sel("cancelPerformSelectorsWithTarget:"), target)
 }
 
 // The receiver’s current input mode.

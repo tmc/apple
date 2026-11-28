@@ -710,7 +710,7 @@ func NewScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubber/register(_:forItemIdentifier:)-2rb69
 func (s NSScrubber) RegisterClassForItemIdentifier(itemViewClass objc.Class, itemIdentifier NSUserInterfaceItemIdentifier) {
-	objc.Send[objc.ID](s.ID, objc.Sel("registerClass:forItemIdentifier:"), itemViewClass, objc.String(string(itemIdentifier)))
+	objc.Send[struct{}](s.ID, objc.Sel("registerClass:forItemIdentifier:"), itemViewClass, objc.String(string(itemIdentifier)))
 }
 
 // Registers a nib file for the scrubber to use when it creates new items in
@@ -728,7 +728,7 @@ func (s NSScrubber) RegisterClassForItemIdentifier(itemViewClass objc.Class, ite
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubber/register(_:forItemIdentifier:)-6jye0
 func (s NSScrubber) RegisterNibForItemIdentifier(nib INSNib, itemIdentifier NSUserInterfaceItemIdentifier) {
-	objc.Send[objc.ID](s.ID, objc.Sel("registerNib:forItemIdentifier:"), nib, objc.String(string(itemIdentifier)))
+	objc.Send[struct{}](s.ID, objc.Sel("registerNib:forItemIdentifier:"), nib, objc.String(string(itemIdentifier)))
 }
 
 // Creates or returns a reusable item object with the specified identifier.
@@ -756,7 +756,7 @@ func (s NSScrubber) MakeItemWithIdentifierOwner(itemIdentifier NSUserInterfaceIt
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubber/reloadData()
 func (s NSScrubber) ReloadData() {
-	objc.Send[objc.ID](s.ID, objc.Sel("reloadData"))
+	objc.Send[struct{}](s.ID, objc.Sel("reloadData"))
 }
 
 // Reloads the items at the specified indexes.
@@ -772,7 +772,7 @@ func (s NSScrubber) ReloadData() {
 //
 // [IndexSet]: https://developer.apple.com/documentation/Foundation/IndexSet
 func (s NSScrubber) ReloadItemsAtIndexes(indexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](s.ID, objc.Sel("reloadItemsAtIndexes:"), indexes)
+	objc.Send[struct{}](s.ID, objc.Sel("reloadItemsAtIndexes:"), indexes)
 }
 
 // Inserts new items at the specified indexes into the scrubber.
@@ -787,7 +787,7 @@ func (s NSScrubber) ReloadItemsAtIndexes(indexes foundation.NSIndexSet) {
 //
 // [IndexSet]: https://developer.apple.com/documentation/Foundation/IndexSet
 func (s NSScrubber) InsertItemsAtIndexes(indexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](s.ID, objc.Sel("insertItemsAtIndexes:"), indexes)
+	objc.Send[struct{}](s.ID, objc.Sel("insertItemsAtIndexes:"), indexes)
 }
 
 // Moves an item from one index to another in the scrubber.
@@ -798,7 +798,7 @@ func (s NSScrubber) InsertItemsAtIndexes(indexes foundation.NSIndexSet) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubber/moveItem(at:to:)
 func (s NSScrubber) MoveItemAtIndexToIndex(oldIndex int, newIndex int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("moveItemAtIndex:toIndex:"), oldIndex, newIndex)
+	objc.Send[struct{}](s.ID, objc.Sel("moveItemAtIndex:toIndex:"), oldIndex, newIndex)
 }
 
 // Removes the items at the specified indexes from the scrubber.
@@ -809,7 +809,7 @@ func (s NSScrubber) MoveItemAtIndexToIndex(oldIndex int, newIndex int) {
 //
 // [IndexSet]: https://developer.apple.com/documentation/Foundation/IndexSet
 func (s NSScrubber) RemoveItemsAtIndexes(indexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeItemsAtIndexes:"), indexes)
+	objc.Send[struct{}](s.ID, objc.Sel("removeItemsAtIndexes:"), indexes)
 }
 
 // Combines multiple scrubber content updates into a single action.
@@ -821,7 +821,7 @@ func (s NSScrubber) RemoveItemsAtIndexes(indexes foundation.NSIndexSet) {
 func (s NSScrubber) PerformSequentialBatchUpdates(updateBlock VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(updateBlock)
 	defer _cleanup0()
-	objc.Send[objc.ID](s.ID, objc.Sel("performSequentialBatchUpdates:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("performSequentialBatchUpdates:"), _block0)
 }
 
 // Scrolls an item to a specified alignment within the scrubber.
@@ -842,7 +842,7 @@ func (s NSScrubber) PerformSequentialBatchUpdates(updateBlock VoidHandler) {
 //
 // [NSScrubber.Alignment]: https://developer.apple.com/documentation/AppKit/NSScrubber/Alignment
 func (s NSScrubber) ScrollItemAtIndexToAlignment(index int, alignment NSScrubberAlignment) {
-	objc.Send[objc.ID](s.ID, objc.Sel("scrollItemAtIndex:toAlignment:"), index, alignment)
+	objc.Send[struct{}](s.ID, objc.Sel("scrollItemAtIndex:toAlignment:"), index, alignment)
 }
 
 // Returns the view for the item at the specified index.

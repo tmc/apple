@@ -112,7 +112,7 @@ func (a AVVCMicUsageReporter) CanGetAuditToken() bool {
 	return objc.RespondsToSelector(a.ID, objc.Sel("_getAuditToken:"))
 }
 func (a AVVCMicUsageReporter) ReportMicUsage(usage bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("reportMicUsage:"), usage)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("reportMicUsage:"), usage)
 }
 
 func (_AVVCMicUsageReporterClass AVVCMicUsageReporterClass) SharedInstance() AVVCMicUsageReporter {

@@ -108,7 +108,7 @@ func NewVZVirtualMachineConfigurationDecoderWithBaseURL(url foundation.NSURL) VZ
 
 func (v VZVirtualMachineConfigurationDecoder) ConfigurationFromDataFormatError(data objectivec.IObject, format *uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("configurationFromData:format:error:"), data, format, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("configurationFromData:format:error:"), data, unsafe.Pointer(format), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

@@ -238,7 +238,7 @@ func (d NSDecimalNumberHandler) InitWithRoundingModeScaleRaiseOnExactnessRaiseOn
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDecimalNumberHandler) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Specifies what an [NSDecimalNumber] object will do when it encounters an

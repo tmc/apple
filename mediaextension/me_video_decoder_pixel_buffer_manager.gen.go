@@ -172,7 +172,7 @@ func (m MEVideoDecoderPixelBufferManager) CreatePixelBufferAndReturnError() (cor
 //
 // [CVPixelFormatDescriptionCreateWithPixelFormatType(_:_:)]: https://developer.apple.com/documentation/CoreVideo/CVPixelFormatDescriptionCreateWithPixelFormatType(_:_:)
 func (m MEVideoDecoderPixelBufferManager) RegisterCustomPixelFormat(customPixelFormat foundation.INSDictionary) {
-	objc.Send[objc.ID](m.ID, objc.Sel("registerCustomPixelFormat:"), customPixelFormat)
+	objc.Send[struct{}](m.ID, objc.Sel("registerCustomPixelFormat:"), customPixelFormat)
 }
 
 // A dictionary that contains the attributes Video Toolbox uses to create a

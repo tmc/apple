@@ -181,34 +181,61 @@ func (s *AERemoteProcessResolverContext) SetInfo(v uintptr) {
 	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
-// Retain returns the Retain field from the record's packed storage.
-func (s *AERemoteProcessResolverContext) Retain() corefoundation.CFAllocatorRetainCallBack {
-	return *(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16]))
+// Retain returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *AERemoteProcessResolverContext) Retain() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[16:24]))
 }
 
-// SetRetain updates the Retain field in the record's packed storage.
-func (s *AERemoteProcessResolverContext) SetRetain(v corefoundation.CFAllocatorRetainCallBack) {
-	*(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16])) = v
+// SetRetain stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *AERemoteProcessResolverContext) SetRetain(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
-// Release returns the Release field from the record's packed storage.
-func (s *AERemoteProcessResolverContext) Release() corefoundation.CFAllocatorReleaseCallBack {
-	return *(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24]))
+// Release returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *AERemoteProcessResolverContext) Release() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[24:32]))
 }
 
-// SetRelease updates the Release field in the record's packed storage.
-func (s *AERemoteProcessResolverContext) SetRelease(v corefoundation.CFAllocatorReleaseCallBack) {
-	*(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24])) = v
+// SetRelease stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *AERemoteProcessResolverContext) SetRelease(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
-// CopyDescription returns the CopyDescription field from the record's packed storage.
-func (s *AERemoteProcessResolverContext) CopyDescription() corefoundation.CFAllocatorCopyDescriptionCallBack {
-	return *(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32]))
+// CopyDescription returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *AERemoteProcessResolverContext) CopyDescription() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[32:40]))
 }
 
-// SetCopyDescription updates the CopyDescription field in the record's packed storage.
-func (s *AERemoteProcessResolverContext) SetCopyDescription(v corefoundation.CFAllocatorCopyDescriptionCallBack) {
-	*(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32])) = v
+// SetCopyDescription stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *AERemoteProcessResolverContext) SetCopyDescription(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
 }
 
 // CSIdentityClientContext
@@ -256,34 +283,61 @@ func (s *CSIdentityClientContext) SetInfo(v uintptr) {
 	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
-// Retain returns the Retain field from the record's packed storage.
-func (s *CSIdentityClientContext) Retain() corefoundation.CFAllocatorRetainCallBack {
-	return *(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16]))
+// Retain returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *CSIdentityClientContext) Retain() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[16:24]))
 }
 
-// SetRetain updates the Retain field in the record's packed storage.
-func (s *CSIdentityClientContext) SetRetain(v corefoundation.CFAllocatorRetainCallBack) {
-	*(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16])) = v
+// SetRetain stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *CSIdentityClientContext) SetRetain(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
-// Release returns the Release field from the record's packed storage.
-func (s *CSIdentityClientContext) Release() corefoundation.CFAllocatorReleaseCallBack {
-	return *(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24]))
+// Release returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *CSIdentityClientContext) Release() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[24:32]))
 }
 
-// SetRelease updates the Release field in the record's packed storage.
-func (s *CSIdentityClientContext) SetRelease(v corefoundation.CFAllocatorReleaseCallBack) {
-	*(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24])) = v
+// SetRelease stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *CSIdentityClientContext) SetRelease(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
-// CopyDescription returns the CopyDescription field from the record's packed storage.
-func (s *CSIdentityClientContext) CopyDescription() corefoundation.CFAllocatorCopyDescriptionCallBack {
-	return *(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32]))
+// CopyDescription returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *CSIdentityClientContext) CopyDescription() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[32:40]))
 }
 
-// SetCopyDescription updates the CopyDescription field in the record's packed storage.
-func (s *CSIdentityClientContext) SetCopyDescription(v corefoundation.CFAllocatorCopyDescriptionCallBack) {
-	*(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32])) = v
+// SetCopyDescription stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *CSIdentityClientContext) SetCopyDescription(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
 }
 
 // StatusUpdated returns the StatusUpdated field from the record's packed storage.
@@ -346,34 +400,61 @@ func (s *CSIdentityQueryClientContext) SetInfo(v uintptr) {
 	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
-// RetainInfo returns the RetainInfo field from the record's packed storage.
-func (s *CSIdentityQueryClientContext) RetainInfo() corefoundation.CFAllocatorRetainCallBack {
-	return *(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16]))
+// RetainInfo returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *CSIdentityQueryClientContext) RetainInfo() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[16:24]))
 }
 
-// SetRetainInfo updates the RetainInfo field in the record's packed storage.
-func (s *CSIdentityQueryClientContext) SetRetainInfo(v corefoundation.CFAllocatorRetainCallBack) {
-	*(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16])) = v
+// SetRetainInfo stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *CSIdentityQueryClientContext) SetRetainInfo(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
-// ReleaseInfo returns the ReleaseInfo field from the record's packed storage.
-func (s *CSIdentityQueryClientContext) ReleaseInfo() corefoundation.CFAllocatorReleaseCallBack {
-	return *(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24]))
+// ReleaseInfo returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *CSIdentityQueryClientContext) ReleaseInfo() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[24:32]))
 }
 
-// SetReleaseInfo updates the ReleaseInfo field in the record's packed storage.
-func (s *CSIdentityQueryClientContext) SetReleaseInfo(v corefoundation.CFAllocatorReleaseCallBack) {
-	*(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24])) = v
+// SetReleaseInfo stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *CSIdentityQueryClientContext) SetReleaseInfo(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
-// CopyInfoDescription returns the CopyInfoDescription field from the record's packed storage.
-func (s *CSIdentityQueryClientContext) CopyInfoDescription() corefoundation.CFAllocatorCopyDescriptionCallBack {
-	return *(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32]))
+// CopyInfoDescription returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *CSIdentityQueryClientContext) CopyInfoDescription() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[32:40]))
 }
 
-// SetCopyInfoDescription updates the CopyInfoDescription field in the record's packed storage.
-func (s *CSIdentityQueryClientContext) SetCopyInfoDescription(v corefoundation.CFAllocatorCopyDescriptionCallBack) {
-	*(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32])) = v
+// SetCopyInfoDescription stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *CSIdentityQueryClientContext) SetCopyInfoDescription(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
 }
 
 // ReceiveEvent returns the ReceiveEvent field from the record's packed storage.
@@ -436,34 +517,61 @@ func (s *FSEventStreamContext) SetInfo(v uintptr) {
 	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
-// Retain returns the Retain field from the record's packed storage.
-func (s *FSEventStreamContext) Retain() corefoundation.CFAllocatorRetainCallBack {
-	return *(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16]))
+// Retain returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *FSEventStreamContext) Retain() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[16:24]))
 }
 
-// SetRetain updates the Retain field in the record's packed storage.
-func (s *FSEventStreamContext) SetRetain(v corefoundation.CFAllocatorRetainCallBack) {
-	*(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[16])) = v
+// SetRetain stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *FSEventStreamContext) SetRetain(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[16:24], uint64(v))
 }
 
-// Release returns the Release field from the record's packed storage.
-func (s *FSEventStreamContext) Release() corefoundation.CFAllocatorReleaseCallBack {
-	return *(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24]))
+// Release returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *FSEventStreamContext) Release() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[24:32]))
 }
 
-// SetRelease updates the Release field in the record's packed storage.
-func (s *FSEventStreamContext) SetRelease(v corefoundation.CFAllocatorReleaseCallBack) {
-	*(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[24])) = v
+// SetRelease stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *FSEventStreamContext) SetRelease(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[24:32], uint64(v))
 }
 
-// CopyDescription returns the CopyDescription field from the record's packed storage.
-func (s *FSEventStreamContext) CopyDescription() corefoundation.CFAllocatorCopyDescriptionCallBack {
-	return *(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32]))
+// CopyDescription returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *FSEventStreamContext) CopyDescription() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[32:40]))
 }
 
-// SetCopyDescription updates the CopyDescription field in the record's packed storage.
-func (s *FSEventStreamContext) SetCopyDescription(v corefoundation.CFAllocatorCopyDescriptionCallBack) {
-	*(*corefoundation.CFAllocatorCopyDescriptionCallBack)(unsafe.Pointer(&s.storage[32])) = v
+// SetCopyDescription stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *FSEventStreamContext) SetCopyDescription(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[32:40], uint64(v))
 }
 
 // IntlText - International text consists of an ordered series of bytes, beginning with a 4-byte language code and a 4-byte script code that together determine the format of the bytes that follow.
@@ -548,22 +656,22 @@ func (s *LSApplicationParameters) SetAsyncLaunchRefCon(v uintptr) {
 
 // Environment returns the Environment field from the record's packed storage.
 func (s *LSApplicationParameters) Environment() corefoundation.CFDictionaryRef {
-	return *(*corefoundation.CFDictionaryRef)(unsafe.Pointer(&s.storage[28]))
+	return corefoundation.CFDictionaryRef(binary.NativeEndian.Uint64(s.storage[28:36]))
 }
 
 // SetEnvironment updates the Environment field in the record's packed storage.
 func (s *LSApplicationParameters) SetEnvironment(v corefoundation.CFDictionaryRef) {
-	*(*corefoundation.CFDictionaryRef)(unsafe.Pointer(&s.storage[28])) = v
+	binary.NativeEndian.PutUint64(s.storage[28:36], uint64(v))
 }
 
 // Argv returns the Argv field from the record's packed storage.
 func (s *LSApplicationParameters) Argv() corefoundation.CFArrayRef {
-	return *(*corefoundation.CFArrayRef)(unsafe.Pointer(&s.storage[36]))
+	return corefoundation.CFArrayRef(binary.NativeEndian.Uint64(s.storage[36:44]))
 }
 
 // SetArgv updates the Argv field in the record's packed storage.
 func (s *LSApplicationParameters) SetArgv(v corefoundation.CFArrayRef) {
-	*(*corefoundation.CFArrayRef)(unsafe.Pointer(&s.storage[36])) = v
+	binary.NativeEndian.PutUint64(s.storage[36:44], uint64(v))
 }
 
 // InitialEvent returns the InitialEvent field from the record's packed storage.
@@ -633,12 +741,12 @@ func (s *LSItemInfoRecord) SetCreator(v uint32) {
 
 // Extension returns the Extension field from the record's packed storage.
 func (s *LSItemInfoRecord) Extension() corefoundation.CFStringRef {
-	return *(*corefoundation.CFStringRef)(unsafe.Pointer(&s.storage[12]))
+	return corefoundation.CFStringRef(binary.NativeEndian.Uint64(s.storage[12:20]))
 }
 
 // SetExtension updates the Extension field in the record's packed storage.
 func (s *LSItemInfoRecord) SetExtension(v corefoundation.CFStringRef) {
-	*(*corefoundation.CFStringRef)(unsafe.Pointer(&s.storage[12])) = v
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
 }
 
 // LSLaunchFSRefSpec - The specification that defines, by file-system reference, an app to launch, items to open, or both, along with related information.
@@ -763,22 +871,22 @@ type LSLaunchURLSpec struct {
 
 // AppURL returns the AppURL field from the record's packed storage.
 func (s *LSLaunchURLSpec) AppURL() corefoundation.CFURLRef {
-	return *(*corefoundation.CFURLRef)(unsafe.Pointer(&s.storage[0]))
+	return corefoundation.CFURLRef(binary.NativeEndian.Uint64(s.storage[0:8]))
 }
 
 // SetAppURL updates the AppURL field in the record's packed storage.
 func (s *LSLaunchURLSpec) SetAppURL(v corefoundation.CFURLRef) {
-	*(*corefoundation.CFURLRef)(unsafe.Pointer(&s.storage[0])) = v
+	binary.NativeEndian.PutUint64(s.storage[0:8], uint64(v))
 }
 
 // ItemURLs returns the ItemURLs field from the record's packed storage.
 func (s *LSLaunchURLSpec) ItemURLs() corefoundation.CFArrayRef {
-	return *(*corefoundation.CFArrayRef)(unsafe.Pointer(&s.storage[8]))
+	return corefoundation.CFArrayRef(binary.NativeEndian.Uint64(s.storage[8:16]))
 }
 
 // SetItemURLs updates the ItemURLs field in the record's packed storage.
 func (s *LSLaunchURLSpec) SetItemURLs(v corefoundation.CFArrayRef) {
-	*(*corefoundation.CFArrayRef)(unsafe.Pointer(&s.storage[8])) = v
+	binary.NativeEndian.PutUint64(s.storage[8:16], uint64(v))
 }
 
 // PassThruParams returns the PassThruParams field from the record's packed storage.

@@ -945,7 +945,7 @@ func (a NSAppleEventDescriptor) DescriptorAtIndex(index int) INSAppleEventDescri
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/insert(_:at:)
 func (a NSAppleEventDescriptor) InsertDescriptorAtIndex(descriptor INSAppleEventDescriptor, index int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("insertDescriptor:atIndex:"), descriptor, index)
+	objc.Send[struct{}](a.ID, objc.Sel("insertDescriptor:atIndex:"), descriptor, index)
 }
 
 // Removes the descriptor at the specified (one-based) position in the
@@ -960,7 +960,7 @@ func (a NSAppleEventDescriptor) InsertDescriptorAtIndex(descriptor INSAppleEvent
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/remove(at:)
 func (a NSAppleEventDescriptor) RemoveDescriptorAtIndex(index int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeDescriptorAtIndex:"), index)
+	objc.Send[struct{}](a.ID, objc.Sel("removeDescriptorAtIndex:"), index)
 }
 
 // Returns the receiver’s descriptor for the specified keyword.
@@ -1005,7 +1005,7 @@ func (a NSAppleEventDescriptor) KeywordForDescriptorAtIndex(index int) uint32 {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/remove(withKeyword:)
 func (a NSAppleEventDescriptor) RemoveDescriptorWithKeyword(keyword uint32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeDescriptorWithKeyword:"), keyword)
+	objc.Send[struct{}](a.ID, objc.Sel("removeDescriptorWithKeyword:"), keyword)
 }
 
 // Adds a descriptor, identified by a keyword, to the receiver.
@@ -1023,7 +1023,7 @@ func (a NSAppleEventDescriptor) RemoveDescriptorWithKeyword(keyword uint32) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/setDescriptor(_:forKeyword:)
 func (a NSAppleEventDescriptor) SetDescriptorForKeyword(descriptor INSAppleEventDescriptor, keyword uint32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setDescriptor:forKeyword:"), descriptor, keyword)
+	objc.Send[struct{}](a.ID, objc.Sel("setDescriptor:forKeyword:"), descriptor, keyword)
 }
 
 // Returns a descriptor for the receiver’s Apple event attribute identified
@@ -1079,7 +1079,7 @@ func (a NSAppleEventDescriptor) ParamDescriptorForKeyword(keyword uint32) INSApp
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/removeParamDescriptor(withKeyword:)
 func (a NSAppleEventDescriptor) RemoveParamDescriptorWithKeyword(keyword uint32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeParamDescriptorWithKeyword:"), keyword)
+	objc.Send[struct{}](a.ID, objc.Sel("removeParamDescriptorWithKeyword:"), keyword)
 }
 
 // Adds a descriptor to the receiver as an attribute identified by the
@@ -1098,7 +1098,7 @@ func (a NSAppleEventDescriptor) RemoveParamDescriptorWithKeyword(keyword uint32)
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/setAttribute(_:forKeyword:)
 func (a NSAppleEventDescriptor) SetAttributeDescriptorForKeyword(descriptor INSAppleEventDescriptor, keyword uint32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAttributeDescriptor:forKeyword:"), descriptor, keyword)
+	objc.Send[struct{}](a.ID, objc.Sel("setAttributeDescriptor:forKeyword:"), descriptor, keyword)
 }
 
 // Adds a descriptor to the receiver as an Apple event parameter identified by
@@ -1117,7 +1117,7 @@ func (a NSAppleEventDescriptor) SetAttributeDescriptorForKeyword(descriptor INSA
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/setParam(_:forKeyword:)
 func (a NSAppleEventDescriptor) SetParamDescriptorForKeyword(descriptor INSAppleEventDescriptor, keyword uint32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setParamDescriptor:forKeyword:"), descriptor, keyword)
+	objc.Send[struct{}](a.ID, objc.Sel("setParamDescriptor:forKeyword:"), descriptor, keyword)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/sendEvent(options:timeout:)
@@ -1138,7 +1138,7 @@ func (a NSAppleEventDescriptor) SendEventWithOptionsTimeoutError(sendOptions NSA
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSAppleEventDescriptor) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventDescriptor/init(coder:)

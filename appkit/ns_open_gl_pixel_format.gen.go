@@ -251,7 +251,7 @@ func NewOpenGLPixelFormatWithData(attribs foundation.NSData) NSOpenGLPixelFormat
 }
 
 func (o NSOpenGLPixelFormat) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The low-level, platform-specific Core OpenGL (CGL) pixel format object

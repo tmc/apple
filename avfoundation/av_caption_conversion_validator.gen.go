@@ -212,7 +212,7 @@ func (c AVCaptionConversionValidator) InitWithCaptionsTimeRangeConversionSetting
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/validateCaptionConversion(warningHandler:)
 func (c AVCaptionConversionValidator) ValidateCaptionConversionWithWarningHandler(handler AVCaptionConversionWarningHandler) {
 	_block0, _ := NewAVCaptionConversionWarningBlock(handler)
-	objc.Send[objc.ID](c.ID, objc.Sel("validateCaptionConversionWithWarningHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("validateCaptionConversionWithWarningHandler:"), _block0)
 }
 
 // Stops the active validation operation.
@@ -228,7 +228,7 @@ func (c AVCaptionConversionValidator) ValidateCaptionConversionWithWarningHandle
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionConversionValidator/stopValidating()
 func (c AVCaptionConversionValidator) StopValidating() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopValidating"))
+	objc.Send[struct{}](c.ID, objc.Sel("stopValidating"))
 }
 
 // A convenience initializer to create an object that validates captions for a

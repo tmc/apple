@@ -127,7 +127,7 @@ func NewSignpostAggregationAccumulatorEntry() SignpostAggregationAccumulatorEntr
 }
 
 func (s SignpostAggregationAccumulatorEntry) _handleInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleInterval:"), interval)
 }
 
 // HandleInterval is an exported wrapper for the private method _handleInterval.
@@ -164,7 +164,7 @@ func (s SignpostAggregationAccumulatorEntry) CanInitWithSubsystemCategoryNameAgg
 }
 
 func (_SignpostAggregationAccumulatorEntryClass SignpostAggregationAccumulatorEntryClass) _bumpErrorCountCountDict(count objectivec.IObject, dict objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationAccumulatorEntryClass.class), objc.Sel("_bumpErrorCount:countDict:"), count, dict)
+	objc.SendIfResponds[struct{}](objc.ID(_SignpostAggregationAccumulatorEntryClass.class), objc.Sel("_bumpErrorCount:countDict:"), count, dict)
 }
 
 // BumpErrorCountCountDict is an exported wrapper for the private method _bumpErrorCountCountDict.

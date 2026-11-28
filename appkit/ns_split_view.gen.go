@@ -320,7 +320,7 @@ func NewSplitViewWithFrame(frameRect corefoundation.CGRect) NSSplitView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitView/addArrangedSubview(_:)
 func (s NSSplitView) AddArrangedSubview(view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addArrangedSubview:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("addArrangedSubview:"), view)
 }
 
 // Adds a view as an arranged split pane at the specified index.
@@ -337,7 +337,7 @@ func (s NSSplitView) AddArrangedSubview(view INSView) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitView/insertArrangedSubview(_:at:)
 func (s NSSplitView) InsertArrangedSubviewAtIndex(view INSView, index int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("insertArrangedSubview:atIndex:"), view, index)
+	objc.Send[struct{}](s.ID, objc.Sel("insertArrangedSubview:atIndex:"), view, index)
 }
 
 // Removes a view as an arranged split pane.
@@ -355,7 +355,7 @@ func (s NSSplitView) InsertArrangedSubviewAtIndex(view INSView, index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitView/removeArrangedSubview(_:)
 func (s NSSplitView) RemoveArrangedSubview(view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeArrangedSubview:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("removeArrangedSubview:"), view)
 }
 
 // Adjusts the sizes of the split view’s subviews so they (plus the
@@ -379,7 +379,7 @@ func (s NSSplitView) RemoveArrangedSubview(view INSView) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitView/adjustSubviews()
 func (s NSSplitView) AdjustSubviews() {
-	objc.Send[objc.ID](s.ID, objc.Sel("adjustSubviews"))
+	objc.Send[struct{}](s.ID, objc.Sel("adjustSubviews"))
 }
 
 // Returns whether the specified view is in a collapsed state.
@@ -443,7 +443,7 @@ func (s NSSplitView) HoldingPriorityForSubviewAtIndex(subviewIndex int) NSLayout
 // [defaultLow]: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct/defaultLow
 // [dragThatCannotResizeWindow]: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct/dragThatCannotResizeWindow
 func (s NSSplitView) SetHoldingPriorityForSubviewAtIndex(priority NSLayoutPriority, subviewIndex int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setHoldingPriority:forSubviewAtIndex:"), priority, subviewIndex)
+	objc.Send[struct{}](s.ID, objc.Sel("setHoldingPriority:forSubviewAtIndex:"), priority, subviewIndex)
 }
 
 // Draws a divider between two of the split view’s subviews.
@@ -458,7 +458,7 @@ func (s NSSplitView) SetHoldingPriorityForSubviewAtIndex(priority NSLayoutPriori
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitView/drawDivider(in:)
 func (s NSSplitView) DrawDividerInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawDividerInRect:"), rect)
+	objc.Send[struct{}](s.ID, objc.Sel("drawDividerInRect:"), rect)
 }
 
 // Returns the minimum possible position of the divider at the specified
@@ -545,7 +545,7 @@ func (s NSSplitView) MaxPossiblePositionOfDividerAtIndex(dividerIndex int) float
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitView/setPosition(_:ofDividerAt:)
 func (s NSSplitView) SetPositionOfDividerAtIndex(position float64, dividerIndex int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setPosition:ofDividerAtIndex:"), position, dividerIndex)
+	objc.Send[struct{}](s.ID, objc.Sel("setPosition:ofDividerAtIndex:"), position, dividerIndex)
 }
 
 // The split view’s delegate.

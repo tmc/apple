@@ -217,7 +217,7 @@ func (p AVPlaybackCoordinator) ParticipantLimitForWaitingOutSuspensionsWithReaso
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlaybackCoordinator/setParticipantLimit(_:forWaitingOutSuspensionsWithReason:)
 func (p AVPlaybackCoordinator) SetParticipantLimitForWaitingOutSuspensionsWithReason(participantLimit int, reason AVCoordinatedPlaybackSuspensionReason) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setParticipantLimit:forWaitingOutSuspensionsWithReason:"), participantLimit, objc.String(string(reason)))
+	objc.Send[struct{}](p.ID, objc.Sel("setParticipantLimit:forWaitingOutSuspensionsWithReason:"), participantLimit, objc.String(string(reason)))
 }
 
 // Tells the coordinator to stop sending playback commands temporarily when

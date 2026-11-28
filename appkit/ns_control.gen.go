@@ -577,7 +577,7 @@ func NewControlWithFrame(frameRect corefoundation.CGRect) NSControl {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/takeDoubleValueFrom(_:)
 func (c NSControl) TakeDoubleValueFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("takeDoubleValueFrom:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("takeDoubleValueFrom:"), sender)
 }
 
 // Sets the value of the receiver’s cell to a single-precision
@@ -598,7 +598,7 @@ func (c NSControl) TakeDoubleValueFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/takeFloatValueFrom(_:)
 func (c NSControl) TakeFloatValueFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("takeFloatValueFrom:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("takeFloatValueFrom:"), sender)
 }
 
 // Sets the value of the receiver’s cell to an integer value obtained from
@@ -619,7 +619,7 @@ func (c NSControl) TakeFloatValueFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/takeIntValueFrom(_:)
 func (c NSControl) TakeIntValueFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("takeIntValueFrom:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("takeIntValueFrom:"), sender)
 }
 
 // Sets the value of the receiver’s cell to an [NSInteger] value obtained
@@ -640,7 +640,7 @@ func (c NSControl) TakeIntValueFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/takeIntegerValueFrom(_:)
 func (c NSControl) TakeIntegerValueFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("takeIntegerValueFrom:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("takeIntegerValueFrom:"), sender)
 }
 
 // Sets the value of the receiver’s cell to the object value obtained from
@@ -661,7 +661,7 @@ func (c NSControl) TakeIntegerValueFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/takeObjectValueFrom(_:)
 func (c NSControl) TakeObjectValueFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("takeObjectValueFrom:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("takeObjectValueFrom:"), sender)
 }
 
 // Sets the value of the receiver’s cell to the string value obtained from
@@ -682,7 +682,7 @@ func (c NSControl) TakeObjectValueFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/takeStringValueFrom(_:)
 func (c NSControl) TakeStringValueFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("takeStringValueFrom:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("takeStringValueFrom:"), sender)
 }
 
 // Performs custom expansion tool tip drawing.
@@ -698,7 +698,7 @@ func (c NSControl) TakeStringValueFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/draw(withExpansionFrame:in:)
 func (c NSControl) DrawWithExpansionFrameInView(contentFrame corefoundation.CGRect, view INSView) {
-	objc.Send[objc.ID](c.ID, objc.Sel("drawWithExpansionFrame:inView:"), contentFrame, view)
+	objc.Send[struct{}](c.ID, objc.Sel("drawWithExpansionFrame:inView:"), contentFrame, view)
 }
 
 // The frame in which a tool tip can be displayed, if needed.
@@ -783,7 +783,7 @@ func (c NSControl) CurrentEditor() INSText {
 //
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (c NSControl) ValidateEditing() {
-	objc.Send[objc.ID](c.ID, objc.Sel("validateEditing"))
+	objc.Send[struct{}](c.ID, objc.Sel("validateEditing"))
 }
 
 // Begins editing of the receiver’s text using the specified field editor.
@@ -811,7 +811,7 @@ func (c NSControl) ValidateEditing() {
 //
 // [NSLeftMouseDown]: https://developer.apple.com/documentation/AppKit/NSLeftMouseDown
 func (c NSControl) EditWithFrameEditorDelegateEvent(rect corefoundation.CGRect, textObj INSText, delegate objectivec.IObject, event INSEvent) {
-	objc.Send[objc.ID](c.ID, objc.Sel("editWithFrame:editor:delegate:event:"), rect, textObj, delegate, event)
+	objc.Send[struct{}](c.ID, objc.Sel("editWithFrame:editor:delegate:event:"), rect, textObj, delegate, event)
 }
 
 // Ends the editing of text in the receiver using the specified field editor.
@@ -826,7 +826,7 @@ func (c NSControl) EditWithFrameEditorDelegateEvent(rect corefoundation.CGRect, 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/endEditing(_:)
 func (c NSControl) EndEditing(textObj INSText) {
-	objc.Send[objc.ID](c.ID, objc.Sel("endEditing:"), textObj)
+	objc.Send[struct{}](c.ID, objc.Sel("endEditing:"), textObj)
 }
 
 // Selects the specified text range in the receiver’s field editor.
@@ -852,7 +852,7 @@ func (c NSControl) EndEditing(textObj INSText) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/select(withFrame:editor:delegate:start:length:)
 func (c NSControl) SelectWithFrameEditorDelegateStartLength(rect corefoundation.CGRect, textObj INSText, delegate objectivec.IObject, selStart int, selLength int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("selectWithFrame:editor:delegate:start:length:"), rect, textObj, delegate, selStart, selLength)
+	objc.Send[struct{}](c.ID, objc.Sel("selectWithFrame:editor:delegate:start:length:"), rect, textObj, delegate, selStart, selLength)
 }
 
 // Asks the control to calculate and return the size that best fits the
@@ -889,7 +889,7 @@ func (c NSControl) SizeThatFits(size corefoundation.CGSize) corefoundation.CGSiz
 //
 // [setNeedsDisplay()]: https://developer.apple.com/documentation/AppKit/NSControl/setNeedsDisplay()
 func (c NSControl) SizeToFit() {
-	objc.Send[objc.ID](c.ID, objc.Sel("sizeToFit"))
+	objc.Send[struct{}](c.ID, objc.Sel("sizeToFit"))
 }
 
 // Causes the specified action to be sent to the target.
@@ -963,7 +963,7 @@ func (c NSControl) SendActionOn(mask NSEventMask) int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/performClick(_:)
 func (c NSControl) PerformClick(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("performClick:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("performClick:"), sender)
 }
 
 // Notifies the control that the intrinsic content size for its cell is no
@@ -981,7 +981,7 @@ func (c NSControl) PerformClick(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/invalidateIntrinsicContentSize(for:)
 func (c NSControl) InvalidateIntrinsicContentSizeForCell(cell INSCell) {
-	objc.Send[objc.ID](c.ID, objc.Sel("invalidateIntrinsicContentSizeForCell:"), cell)
+	objc.Send[struct{}](c.ID, objc.Sel("invalidateIntrinsicContentSizeForCell:"), cell)
 }
 
 // Draws the specified cell, as long as it belongs to the receiver.
@@ -997,7 +997,7 @@ func (c NSControl) InvalidateIntrinsicContentSizeForCell(cell INSCell) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/drawCell(_:)
 func (c NSControl) DrawCell(cell INSCell) {
-	objc.Send[objc.ID](c.ID, objc.Sel("drawCell:"), cell)
+	objc.Send[struct{}](c.ID, objc.Sel("drawCell:"), cell)
 }
 
 // Draws the inside of the receiver’s cell (the area within the bezel or
@@ -1015,7 +1015,7 @@ func (c NSControl) DrawCell(cell INSCell) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/drawCellInside(_:)
 func (c NSControl) DrawCellInside(cell INSCell) {
-	objc.Send[objc.ID](c.ID, objc.Sel("drawCellInside:"), cell)
+	objc.Send[struct{}](c.ID, objc.Sel("drawCellInside:"), cell)
 }
 
 // Selects the specified cell and redraws the control as needed.
@@ -1031,7 +1031,7 @@ func (c NSControl) DrawCellInside(cell INSCell) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/selectCell(_:)
 func (c NSControl) SelectCell(cell INSCell) {
-	objc.Send[objc.ID](c.ID, objc.Sel("selectCell:"), cell)
+	objc.Send[struct{}](c.ID, objc.Sel("selectCell:"), cell)
 }
 
 // Returns the receiver’s selected cell.
@@ -1083,7 +1083,7 @@ func (c NSControl) SelectedTag() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/updateCell(_:)
 func (c NSControl) UpdateCell(cell INSCell) {
-	objc.Send[objc.ID](c.ID, objc.Sel("updateCell:"), cell)
+	objc.Send[struct{}](c.ID, objc.Sel("updateCell:"), cell)
 }
 
 // Marks the inside of the specified cell as in need of redrawing.
@@ -1092,7 +1092,7 @@ func (c NSControl) UpdateCell(cell INSCell) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSControl/updateCellInside(_:)
 func (c NSControl) UpdateCellInside(cell INSCell) {
-	objc.Send[objc.ID](c.ID, objc.Sel("updateCellInside:"), cell)
+	objc.Send[struct{}](c.ID, objc.Sel("updateCellInside:"), cell)
 }
 
 // A Boolean value that indicates whether the receiver reacts to mouse events.

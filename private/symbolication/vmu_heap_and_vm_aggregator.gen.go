@@ -134,15 +134,15 @@ func (v VMUHeapAndVMAggregator) CanClassDisplayName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_classDisplayName:"))
 }
 func (v VMUHeapAndVMAggregator) AnalyzeMemgraph() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("analyzeMemgraph"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("analyzeMemgraph"))
 }
 func (v VMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
 func (v VMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (v VMUHeapAndVMAggregator) InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) VMUHeapAndVMAggregator {
 	rv := objc.SendIfResponds[VMUHeapAndVMAggregator](v.ID, objc.Sel("initWithGraph:options:"), graph, options)

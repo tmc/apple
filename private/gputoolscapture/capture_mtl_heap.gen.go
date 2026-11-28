@@ -289,7 +289,7 @@ func (c CaptureMTLHeap) SetPurgeableState(state uint64) uint64 {
 	return rv
 }
 func (c CaptureMTLHeap) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLHeap) UnfilteredResourceOptions() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("unfilteredResourceOptions"))

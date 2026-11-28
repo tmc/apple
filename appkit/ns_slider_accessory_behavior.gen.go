@@ -141,7 +141,7 @@ func NewSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, actio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessoryBehavior/handleAction(_:)
 func (s NSSliderAccessoryBehavior) HandleAction(sender INSSliderAccessory) {
-	objc.Send[objc.ID](s.ID, objc.Sel("handleAction:"), sender)
+	objc.Send[struct{}](s.ID, objc.Sel("handleAction:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessoryBehavior/init(coder:)
@@ -150,7 +150,7 @@ func (s NSSliderAccessoryBehavior) InitWithCoder(coder foundation.INSCoder) NSSl
 	return rv
 }
 func (s NSSliderAccessoryBehavior) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The handler block is invoked on interaction.

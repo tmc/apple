@@ -219,7 +219,7 @@ func NewMutableCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeR
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/removeBackgroundColorInRange:
 func (m AVMutableCaption) RemoveBackgroundColorInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeBackgroundColorInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeBackgroundColorInRange:"), range_)
 }
 
 // Removes a decoration from a range of text.
@@ -228,7 +228,7 @@ func (m AVMutableCaption) RemoveBackgroundColorInRange(range_ foundation.NSRange
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/removeDecorationInRange:
 func (m AVMutableCaption) RemoveDecorationInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeDecorationInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeDecorationInRange:"), range_)
 }
 
 // Removes a font style from a range of text.
@@ -237,7 +237,7 @@ func (m AVMutableCaption) RemoveDecorationInRange(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/removeFontStyleInRange:
 func (m AVMutableCaption) RemoveFontStyleInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeFontStyleInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeFontStyleInRange:"), range_)
 }
 
 // Removes a font weight from a range of text.
@@ -246,7 +246,7 @@ func (m AVMutableCaption) RemoveFontStyleInRange(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/removeFontWeightInRange:
 func (m AVMutableCaption) RemoveFontWeightInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeFontWeightInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeFontWeightInRange:"), range_)
 }
 
 // Removes ruby text from a range.
@@ -255,7 +255,7 @@ func (m AVMutableCaption) RemoveFontWeightInRange(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/removeRubyInRange:
 func (m AVMutableCaption) RemoveRubyInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeRubyInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeRubyInRange:"), range_)
 }
 
 // Removes the text color for a range of text.
@@ -264,7 +264,7 @@ func (m AVMutableCaption) RemoveRubyInRange(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/removeTextColorInRange:
 func (m AVMutableCaption) RemoveTextColorInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTextColorInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTextColorInRange:"), range_)
 }
 
 // Removes text combine from a range of text.
@@ -273,7 +273,7 @@ func (m AVMutableCaption) RemoveTextColorInRange(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/removeTextCombineInRange:
 func (m AVMutableCaption) RemoveTextCombineInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTextCombineInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTextCombineInRange:"), range_)
 }
 
 // Sets the background color for a range of text.
@@ -284,7 +284,7 @@ func (m AVMutableCaption) RemoveTextCombineInRange(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setBackgroundColor:inRange:
 func (m AVMutableCaption) SetBackgroundColorInRange(color coregraphics.CGColorRef, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setBackgroundColor:inRange:"), color, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setBackgroundColor:inRange:"), color, range_)
 }
 
 // Sets a decoration for a range of text.
@@ -295,7 +295,7 @@ func (m AVMutableCaption) SetBackgroundColorInRange(color coregraphics.CGColorRe
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setDecoration:inRange:
 func (m AVMutableCaption) SetDecorationInRange(decoration AVCaptionDecoration, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setDecoration:inRange:"), decoration, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setDecoration:inRange:"), decoration, range_)
 }
 
 // Sets the font style for a range of text.
@@ -306,7 +306,7 @@ func (m AVMutableCaption) SetDecorationInRange(decoration AVCaptionDecoration, r
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setFontStyle:inRange:
 func (m AVMutableCaption) SetFontStyleInRange(fontStyle AVCaptionFontStyle, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setFontStyle:inRange:"), fontStyle, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setFontStyle:inRange:"), fontStyle, range_)
 }
 
 // Sets the font weight for a range of text.
@@ -317,7 +317,7 @@ func (m AVMutableCaption) SetFontStyleInRange(fontStyle AVCaptionFontStyle, rang
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setFontWeight:inRange:
 func (m AVMutableCaption) SetFontWeightInRange(fontWeight AVCaptionFontWeight, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setFontWeight:inRange:"), fontWeight, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setFontWeight:inRange:"), fontWeight, range_)
 }
 
 // Sets ruby text for a range.
@@ -328,7 +328,7 @@ func (m AVMutableCaption) SetFontWeightInRange(fontWeight AVCaptionFontWeight, r
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setRuby:inRange:
 func (m AVMutableCaption) SetRubyInRange(ruby IAVCaptionRuby, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setRuby:inRange:"), ruby, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setRuby:inRange:"), ruby, range_)
 }
 
 // Sets the text color for a range of text.
@@ -339,7 +339,7 @@ func (m AVMutableCaption) SetRubyInRange(ruby IAVCaptionRuby, range_ foundation.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setTextColor:inRange:
 func (m AVMutableCaption) SetTextColorInRange(color coregraphics.CGColorRef, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setTextColor:inRange:"), color, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setTextColor:inRange:"), color, range_)
 }
 
 // Sets text combine for a range.
@@ -350,7 +350,7 @@ func (m AVMutableCaption) SetTextColorInRange(color coregraphics.CGColorRef, ran
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCaption/setTextCombine:inRange:
 func (m AVMutableCaption) SetTextCombineInRange(textCombine AVCaptionTextCombine, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setTextCombine:inRange:"), textCombine, range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setTextCombine:inRange:"), textCombine, range_)
 }
 
 // SetText sets the text property. The superclass provides its getter.

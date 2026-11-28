@@ -122,13 +122,13 @@ func (i IOGPUMetalDeviceShmemPool) AvailableCount() int32 {
 	return rv
 }
 func (i IOGPUMetalDeviceShmemPool) Prune() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("prune"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("prune"))
 }
 func (i IOGPUMetalDeviceShmemPool) Purge() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("purge"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("purge"))
 }
 func (i IOGPUMetalDeviceShmemPool) SetShmemSize(size uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setShmemSize:"), size)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setShmemSize:"), size)
 }
 func (i IOGPUMetalDeviceShmemPool) ShmemSize() uint32 {
 	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("shmemSize"))

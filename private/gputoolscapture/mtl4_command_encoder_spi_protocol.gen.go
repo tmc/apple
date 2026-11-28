@@ -3,6 +3,8 @@
 package gputoolscapture
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,7 +48,7 @@ func (o MTL4CommandEncoderSPIObject) CommandBatchIdOffset() uint32 {
 	return rv
 }
 func (o MTL4CommandEncoderSPIObject) CommandBatchIdRangeMinMax(min *uint32, max *uint32) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("commandBatchIdRangeMin:max:"), min, max)
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("commandBatchIdRangeMin:max:"), unsafe.Pointer(min), unsafe.Pointer(max))
 	return rv
 }
 func (o MTL4CommandEncoderSPIObject) EndEncodingAndRetrieveProgramAddressTable() objectivec.IObject {

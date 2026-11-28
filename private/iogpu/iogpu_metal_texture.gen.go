@@ -356,7 +356,7 @@ func NewIOGPUMetalTextureWithTexturePixelFormatTextureTypeLevelsSlices(texture o
 }
 
 func (i IOGPUMetalTexture) DidModifyData() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("didModifyData"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("didModifyData"))
 }
 func (i IOGPUMetalTexture) FormattedDescription(description uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("formattedDescription:"), description)
@@ -436,7 +436,7 @@ func (i IOGPUMetalTexture) InitWithTexturePixelFormatTextureTypeLevelsSlices(tex
 }
 
 func (_IOGPUMetalTextureClass IOGPUMetalTextureClass) InitNewTextureDataWithDeviceDescriptorSysMemSizeSysMemRowBytesVidMemSizeVidMemRowBytesArgs(device objectivec.IObject, descriptor objectivec.IObject, size uint64, bytes uint64, size2 uint64, bytes2 uint64, args *IOGPUNewResourceArgs) {
-	objc.SendIfResponds[objc.ID](objc.ID(_IOGPUMetalTextureClass.class), objc.Sel("initNewTextureDataWithDevice:descriptor:sysMemSize:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:"), device, descriptor, size, bytes, size2, bytes2, unsafe.Pointer(args))
+	objc.SendIfResponds[struct{}](objc.ID(_IOGPUMetalTextureClass.class), objc.Sel("initNewTextureDataWithDevice:descriptor:sysMemSize:sysMemRowBytes:vidMemSize:vidMemRowBytes:args:"), device, descriptor, size, bytes, size2, bytes2, unsafe.Pointer(args))
 }
 
 func (i IOGPUMetalTexture) AllowGPUOptimizedContents() bool {

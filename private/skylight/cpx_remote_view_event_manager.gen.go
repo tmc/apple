@@ -119,14 +119,14 @@ func (c CPXRemoteViewEventManager) ClientCount() uint64 {
 	return rv
 }
 func (c CPXRemoteViewEventManager) DidReceiveConnectionConfig(connection objectivec.IObject, config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("didReceiveConnection:config:"), connection, config)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("didReceiveConnection:config:"), connection, config)
 }
 func (c CPXRemoteViewEventManager) InvalidateConnections() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("invalidateConnections"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("invalidateConnections"))
 }
 func (c CPXRemoteViewEventManager) PassEventUpstreamToHostFullDispatchReply(host objectivec.IObject, dispatch objectivec.IObject, reply VoidHandler) {
 	_block2, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("passEventUpstreamToHost:fullDispatch:reply:"), host, dispatch, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("passEventUpstreamToHost:fullDispatch:reply:"), host, dispatch, _block2)
 }
 func (c CPXRemoteViewEventManager) PidForCurrentConnection() int32 {
 	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("pidForCurrentConnection"))
@@ -134,7 +134,7 @@ func (c CPXRemoteViewEventManager) PidForCurrentConnection() int32 {
 }
 func (c CPXRemoteViewEventManager) SendEventToHostPidFullDispatchReply(event *CGEvent, pid int32, dispatch objectivec.IObject, reply VoidHandler) {
 	_block3, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sendEvent:toHostPid:fullDispatch:reply:"), event, pid, dispatch, _block3)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("sendEvent:toHostPid:fullDispatch:reply:"), event, pid, dispatch, _block3)
 }
 func (c CPXRemoteViewEventManager) InitWithDeliveryManager(manager objectivec.IObject) CPXRemoteViewEventManager {
 	rv := objc.SendIfResponds[CPXRemoteViewEventManager](c.ID, objc.Sel("initWithDeliveryManager:"), manager)

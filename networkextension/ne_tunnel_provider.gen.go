@@ -212,7 +212,7 @@ func NewTunnelProvider() NETunnelProvider {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (t NETunnelProvider) SetTunnelNetworkSettingsCompletionHandler(tunnelNetworkSettings INETunnelNetworkSettings, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("setTunnelNetworkSettings:completionHandler:"), tunnelNetworkSettings, _block1)
+	objc.Send[struct{}](t.ID, objc.Sel("setTunnelNetworkSettings:completionHandler:"), tunnelNetworkSettings, _block1)
 }
 
 // Handle messages sent by the tunnel provider extension’s containing app.
@@ -232,7 +232,7 @@ func (t NETunnelProvider) SetTunnelNetworkSettingsCompletionHandler(tunnelNetwor
 // See: https://developer.apple.com/documentation/NetworkExtension/NETunnelProvider/handleAppMessage(_:completionHandler:)
 func (t NETunnelProvider) HandleAppMessageCompletionHandler(messageData foundation.NSData, completionHandler DataHandler) {
 	_block1, _ := NewDataBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("handleAppMessage:completionHandler:"), messageData, _block1)
+	objc.Send[struct{}](t.ID, objc.Sel("handleAppMessage:completionHandler:"), messageData, _block1)
 }
 
 // The configuration of the current tunneling session.

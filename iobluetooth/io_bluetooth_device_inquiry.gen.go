@@ -230,7 +230,7 @@ func (b IOBluetoothDeviceInquiry) InitWithDelegate(delegate objectivec.IObject) 
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDeviceInquiry/clearFoundDevices()
 func (b IOBluetoothDeviceInquiry) ClearFoundDevices() {
-	objc.Send[objc.ID](b.ID, objc.Sel("clearFoundDevices"))
+	objc.Send[struct{}](b.ID, objc.Sel("clearFoundDevices"))
 }
 
 // Returns found IOBluetoothDevice objects as an array.
@@ -281,7 +281,7 @@ func (b IOBluetoothDeviceInquiry) FoundDevices() foundation.INSArray {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDeviceInquiry/setSearchCriteria(_:majorDeviceClass:minorDeviceClass:)
 func (b IOBluetoothDeviceInquiry) SetSearchCriteriaMajorDeviceClassMinorDeviceClass(inServiceClassMajor BluetoothServiceClassMajor, inMajorDeviceClass BluetoothDeviceClassMajor, inMinorDeviceClass BluetoothDeviceClassMinor) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setSearchCriteria:majorDeviceClass:minorDeviceClass:"), inServiceClassMajor, inMajorDeviceClass, inMinorDeviceClass)
+	objc.Send[struct{}](b.ID, objc.Sel("setSearchCriteria:majorDeviceClass:minorDeviceClass:"), inServiceClassMajor, inMajorDeviceClass, inMinorDeviceClass)
 }
 
 // Tells inquiry object to begin the inquiry and name updating process, if

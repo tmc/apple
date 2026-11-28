@@ -160,7 +160,7 @@ func NewAudioEnvironmentReverbParameters() AVAudioEnvironmentReverbParameters {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEnvironmentReverbParameters/loadFactoryReverbPreset(_:)
 func (a AVAudioEnvironmentReverbParameters) LoadFactoryReverbPreset(preset AVAudioUnitReverbPreset) {
-	objc.Send[objc.ID](a.ID, objc.Sel("loadFactoryReverbPreset:"), preset)
+	objc.Send[struct{}](a.ID, objc.Sel("loadFactoryReverbPreset:"), preset)
 }
 
 // A Boolean value that indicates whether reverberation is in an enabled

@@ -214,7 +214,7 @@ type IAVAudioConverter interface {
 	// Topic: Converting Audio Formats
 
 	// Performs a conversion between audio formats, if the system supports it.
-	ConvertToBufferErrorWithInputFromBlock(outputBuffer IAVAudioBuffer, outError foundation.NSError, inputBlock AVAudioBufferUint32Handler) AVAudioConverterOutputStatus
+	ConvertToBufferErrorWithInputFromBlock(outputBuffer IAVAudioBuffer, outError *objc.ID, inputBlock AVAudioBufferUint32Handler) AVAudioConverterOutputStatus
 	// Performs a basic conversion between audio formats that doesn’t involve converting codecs or sample rates.
 	ConvertToBufferFromBufferError(outputBuffer IAVAudioPCMBuffer, inputBuffer IAVAudioPCMBuffer) (bool, error)
 
@@ -383,7 +383,7 @@ func (a AVAudioConverter) InitFromFormatToFormat(fromFormat IAVAudioFormat, toFo
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioConverter/convert(to:error:withInputFrom:)
 //
 // [AVAudioConverterOutputStatus]: https://developer.apple.com/documentation/AVFAudio/AVAudioConverterOutputStatus
-func (a AVAudioConverter) ConvertToBufferErrorWithInputFromBlock(outputBuffer IAVAudioBuffer, outError foundation.NSError, inputBlock AVAudioBufferUint32Handler) AVAudioConverterOutputStatus {
+func (a AVAudioConverter) ConvertToBufferErrorWithInputFromBlock(outputBuffer IAVAudioBuffer, outError *objc.ID, inputBlock AVAudioBufferUint32Handler) AVAudioConverterOutputStatus {
 	_block2, _cleanup2 := NewAVAudioBufferUint32Block(inputBlock)
 	defer _cleanup2()
 	rv := objc.Send[AVAudioConverterOutputStatus](a.ID, objc.Sel("convertToBuffer:error:withInputFromBlock:"), outputBuffer, outError, _block2)
@@ -422,7 +422,7 @@ func (a AVAudioConverter) ConvertToBufferFromBufferError(outputBuffer IAVAudioPC
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioConverter/reset()
 func (a AVAudioConverter) Reset() {
-	objc.Send[objc.ID](a.ID, objc.Sel("reset"))
+	objc.Send[struct{}](a.ID, objc.Sel("reset"))
 }
 
 // An array of integers that indicates which input to derive each output from.

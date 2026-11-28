@@ -104,5 +104,5 @@ func NewGanacheImageViewerGanacheImageViewerNotSoVisualEffectViewWithFrame(frame
 }
 
 func (g GanacheImageViewerGanacheImageViewerNotSoVisualEffectView) AwakeFromNib() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("awakeFromNib"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("awakeFromNib"))
 }

@@ -108,8 +108,8 @@ type INSAccessibilityCustomRotorItemResult interface {
 	// A token to determine which item to return.
 	ItemLoadingToken() NSAccessibilityLoadingToken
 	// A range that specifies the area of interest for text-based elements.
-	TargetRange() foundation.NSRange
-	SetTargetRange(value foundation.NSRange)
+	TargetRange() foundation.Range
+	SetTargetRange(value foundation.Range)
 	// A localized label to use instead of the default item label to describe the item result.
 	CustomLabel() string
 	SetCustomLabel(value string)
@@ -209,11 +209,11 @@ func (a NSAccessibilityCustomRotorItemResult) ItemLoadingToken() NSAccessibility
 // A range that specifies the area of interest for text-based elements.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityCustomRotor/ItemResult/targetRange
-func (a NSAccessibilityCustomRotorItemResult) TargetRange() foundation.NSRange {
+func (a NSAccessibilityCustomRotorItemResult) TargetRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("targetRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (a NSAccessibilityCustomRotorItemResult) SetTargetRange(value foundation.NSRange) {
+func (a NSAccessibilityCustomRotorItemResult) SetTargetRange(value foundation.Range) {
 	objc.Send[struct{}](a.ID, objc.Sel("setTargetRange:"), value)
 }
 

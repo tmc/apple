@@ -214,14 +214,14 @@ type ICaptureMTLVisibleFunctionTable interface {
 	ResponsibleProcess() int32
 	SetResponsibleProcess(value int32)
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetFunctionAtIndex(function objectivec.IObject, index uint64)
-	SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange)
+	SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange)
 	SetPurgeableState(state uint64) uint64
 	SetValueAtIndex(value uint64, index uint64)
 	SetValueWithRange(value uint64, range_ foundation.NSRange)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	StorageMode() uint64
 	StreamReference() uint64
 	Touch()
@@ -302,45 +302,45 @@ func (c CaptureMTLVisibleFunctionTable) IsWriteComplete() bool {
 	return rv
 }
 func (c CaptureMTLVisibleFunctionTable) MakeAliasable() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("makeAliasable"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("makeAliasable"))
 }
 func (c CaptureMTLVisibleFunctionTable) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLVisibleFunctionTable) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (c CaptureMTLVisibleFunctionTable) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (c CaptureMTLVisibleFunctionTable) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (c CaptureMTLVisibleFunctionTable) SetFunctionAtIndex(function objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setFunction:atIndex:"), function, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFunction:atIndex:"), function, index)
 }
-func (c CaptureMTLVisibleFunctionTable) SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setFunctions:withRange:"), objectivec.IObjectSliceToNSArray(functions), range_)
+func (c CaptureMTLVisibleFunctionTable) SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFunctions:withRange:"), unsafe.Pointer(functions), range_)
 }
 func (c CaptureMTLVisibleFunctionTable) SetPurgeableState(state uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("setPurgeableState:"), state)
 	return rv
 }
 func (c CaptureMTLVisibleFunctionTable) SetValueAtIndex(value uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setValue:atIndex:"), value, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setValue:atIndex:"), value, index)
 }
 func (c CaptureMTLVisibleFunctionTable) SetValueWithRange(value uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setValue:withRange:"), value, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setValue:withRange:"), value, range_)
 }
 func (c CaptureMTLVisibleFunctionTable) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (c CaptureMTLVisibleFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (c CaptureMTLVisibleFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (c CaptureMTLVisibleFunctionTable) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLVisibleFunctionTable) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
 func (c CaptureMTLVisibleFunctionTable) InitWithBaseObjectCaptureComputePipelineStateDescriptor(object objectivec.IObject, state objectivec.IObject, descriptor objectivec.IObject) CaptureMTLVisibleFunctionTable {
 	rv := objc.SendIfResponds[CaptureMTLVisibleFunctionTable](c.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:descriptor:"), object, state, descriptor)

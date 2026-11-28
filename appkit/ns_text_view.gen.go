@@ -895,17 +895,17 @@ type INSTextView interface {
 	// Updates the acceptable drag types of all text views associated with the receiver’s layout manager.
 	UpdateDragTypeRegistration()
 	// Returns an adjusted selected range based on the selection granularity.
-	SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.NSRange
+	SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.Range
 	// The range of characters affected by an action method that changes character (not paragraph) attributes.
-	RangeForUserCharacterAttributeChange() foundation.NSRange
+	RangeForUserCharacterAttributeChange() foundation.Range
 	// An array containing the ranges of characters affected by an action method that changes character (not paragraph) attributes.
 	RangesForUserCharacterAttributeChange() []foundation.NSValue
 	// The range of characters affected by an action method that changes paragraph (not character) attributes.
-	RangeForUserParagraphAttributeChange() foundation.NSRange
+	RangeForUserParagraphAttributeChange() foundation.Range
 	// An array containing the ranges of characters affected by a method that changes paragraph (not character) attributes.
 	RangesForUserParagraphAttributeChange() []foundation.NSValue
 	// The range of characters affected by a method that changes characters (as opposed to attributes).
-	RangeForUserTextChange() foundation.NSRange
+	RangeForUserTextChange() foundation.Range
 	// An array containing the ranges of characters affected by a method that changes characters (as opposed to attributes).
 	RangesForUserTextChange() []foundation.NSValue
 	// Initiates a series of delegate messages (and general notifications) to determine whether modifications can be made to the characters and attributes of the receiver’s text.
@@ -918,13 +918,13 @@ type INSTextView interface {
 	SmartInsertDeleteEnabled() bool
 	SetSmartInsertDeleteEnabled(value bool)
 	// Returns an extended range that includes adjacent whitespace that should be deleted along with the proposed range in order to preserve proper spacing and punctuation.
-	SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.NSRange
+	SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.Range
 	// Returns any whitespace that needs to be added after the string to preserve proper spacing and punctuation when the string replaces the characters in the specified range.
 	SmartInsertAfterStringForStringReplacingRange(pasteString string, charRangeToReplace foundation.NSRange) string
 	// Returns any whitespace that needs to be added before the string to preserve proper spacing and punctuation when the string replaces the characters in the specified range.
 	SmartInsertBeforeStringForStringReplacingRange(pasteString string, charRangeToReplace foundation.NSRange) string
 	// Determines whether whitespace needs to be added around the string to preserve proper spacing and punctuation when it replaces the characters in the specified range.
-	SmartInsertForStringReplacingRangeBeforeStringAfterString(pasteString string, charRangeToReplace foundation.NSRange, beforeString *foundation.NSString, afterString *foundation.NSString)
+	SmartInsertForStringReplacingRangeBeforeStringAfterString(pasteString string, charRangeToReplace foundation.NSRange, beforeString *objc.ID, afterString *objc.ID)
 	// Changes the state of smart insert and delete from enabled to disabled and vice versa.
 	ToggleSmartInsertDelete(sender objectivec.IObject)
 
@@ -994,7 +994,7 @@ type INSTextView interface {
 	// Inserts the selected completion into the text at the appropriate location.
 	InsertCompletionForPartialWordRangeMovementIsFinal(word string, charRange foundation.NSRange, movement int, flag bool)
 	// The partial range from the most recent beginning of a word up to the insertion point.
-	RangeForUserCompletion() foundation.NSRange
+	RangeForUserCompletion() foundation.Range
 
 	// Topic: Checking and substituting text
 
@@ -1124,7 +1124,7 @@ type INSTextView interface {
 	// The default layout orientation.
 	LayoutOrientation() NSTextLayoutOrientation
 	// Returns the range of the marked text.
-	MarkedRange() foundation.NSRange
+	MarkedRange() foundation.Range
 	PreferredTextAccessoryPlacement() NSTextCursorAccessoryPlacement
 	// Replaces a specified range in the receiver’s text storage with the given string and sets the selection.
 	SetMarkedTextSelectedRangeReplacementRange(string_ objectivec.IObject, selectedRange foundation.NSRange, replacementRange foundation.NSRange)
@@ -1333,7 +1333,7 @@ func (t NSTextView) InitUsingTextLayoutManager(usingTextLayoutManager bool) NSTe
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/replaceTextContainer(_:)
 func (t NSTextView) ReplaceTextContainer(newContainer INSTextContainer) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceTextContainer:"), newContainer)
+	objc.Send[struct{}](t.ID, objc.Sel("replaceTextContainer:"), newContainer)
 }
 
 // Invalidates the calculated origin of the text container.
@@ -1346,7 +1346,7 @@ func (t NSTextView) ReplaceTextContainer(newContainer INSTextContainer) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/invalidateTextContainerOrigin()
 func (t NSTextView) InvalidateTextContainerOrigin() {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidateTextContainerOrigin"))
+	objc.Send[struct{}](t.ID, objc.Sel("invalidateTextContainerOrigin"))
 }
 
 // An action method used to set the background color.
@@ -1363,7 +1363,7 @@ func (t NSTextView) InvalidateTextContainerOrigin() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/changeDocumentBackgroundColor(_:)
 func (t NSTextView) ChangeDocumentBackgroundColor(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("changeDocumentBackgroundColor:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("changeDocumentBackgroundColor:"), sender)
 }
 
 // Marks the receiver as requiring display.
@@ -1381,7 +1381,7 @@ func (t NSTextView) ChangeDocumentBackgroundColor(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/setNeedsDisplay(_:avoidAdditionalLayout:)
 func (t NSTextView) SetNeedsDisplayInRectAvoidAdditionalLayout(rect corefoundation.CGRect, flag bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setNeedsDisplayInRect:avoidAdditionalLayout:"), rect, flag)
+	objc.Send[struct{}](t.ID, objc.Sel("setNeedsDisplayInRect:avoidAdditionalLayout:"), rect, flag)
 }
 
 // Draws or erases the insertion point.
@@ -1399,7 +1399,7 @@ func (t NSTextView) SetNeedsDisplayInRectAvoidAdditionalLayout(rect corefoundati
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/drawInsertionPoint(in:color:turnedOn:)
 func (t NSTextView) DrawInsertionPointInRectColorTurnedOn(rect corefoundation.CGRect, color INSColor, flag bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawInsertionPointInRect:color:turnedOn:"), rect, color, flag)
+	objc.Send[struct{}](t.ID, objc.Sel("drawInsertionPointInRect:color:turnedOn:"), rect, color, flag)
 }
 
 // Draws the background of the text view.
@@ -1413,7 +1413,7 @@ func (t NSTextView) DrawInsertionPointInRectColorTurnedOn(rect corefoundation.CG
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/drawBackground(in:)
 func (t NSTextView) DrawViewBackgroundInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawViewBackgroundInRect:"), rect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawViewBackgroundInRect:"), rect)
 }
 
 // Attempts to set the frame size as if by user action.
@@ -1427,7 +1427,7 @@ func (t NSTextView) DrawViewBackgroundInRect(rect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/setConstrainedFrameSize(_:)
 func (t NSTextView) SetConstrainedFrameSize(desiredSize corefoundation.CGSize) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setConstrainedFrameSize:"), desiredSize)
+	objc.Send[struct{}](t.ID, objc.Sel("setConstrainedFrameSize:"), desiredSize)
 }
 
 // Releases the drag information still existing after the dragging session has
@@ -1441,7 +1441,7 @@ func (t NSTextView) SetConstrainedFrameSize(desiredSize corefoundation.CGSize) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/cleanUpAfterDragOperation()
 func (t NSTextView) CleanUpAfterDragOperation() {
-	objc.Send[objc.ID](t.ID, objc.Sel("cleanUpAfterDragOperation"))
+	objc.Send[struct{}](t.ID, objc.Sel("cleanUpAfterDragOperation"))
 }
 
 // Causes a temporary highlighting effect to appear around the visible portion
@@ -1465,7 +1465,7 @@ func (t NSTextView) CleanUpAfterDragOperation() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/showFindIndicator(for:)
 func (t NSTextView) ShowFindIndicatorForRange(charRange foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("showFindIndicatorForRange:"), charRange)
+	objc.Send[struct{}](t.ID, objc.Sel("showFindIndicatorForRange:"), charRange)
 }
 
 // Sets the base writing direction of a range of text.
@@ -1486,7 +1486,7 @@ func (t NSTextView) ShowFindIndicatorForRange(charRange foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/setBaseWritingDirection(_:range:)
 func (t NSTextView) SetBaseWritingDirectionRange(writingDirection NSWritingDirection, range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setBaseWritingDirection:range:"), writingDirection, range_)
+	objc.Send[struct{}](t.ID, objc.Sel("setBaseWritingDirection:range:"), writingDirection, range_)
 }
 
 // Adds the outline attribute to the selected text attributes if absent;
@@ -1507,7 +1507,7 @@ func (t NSTextView) SetBaseWritingDirectionRange(writingDirection NSWritingDirec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/outline(_:)
 func (t NSTextView) Outline(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("outline:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("outline:"), sender)
 }
 
 // Changes the state of automatic quotation mark substitution from enabled to
@@ -1523,7 +1523,7 @@ func (t NSTextView) Outline(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleAutomaticQuoteSubstitution(_:)
 func (t NSTextView) ToggleAutomaticQuoteSubstitution(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleAutomaticQuoteSubstitution:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleAutomaticQuoteSubstitution:"), sender)
 }
 
 // Changes the state of automatic link detection from enabled to disabled and
@@ -1538,12 +1538,12 @@ func (t NSTextView) ToggleAutomaticQuoteSubstitution(sender objectivec.IObject) 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleAutomaticLinkDetection(_:)
 func (t NSTextView) ToggleAutomaticLinkDetection(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleAutomaticLinkDetection:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleAutomaticLinkDetection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleAutomaticTextCompletion(_:)
 func (t NSTextView) ToggleAutomaticTextCompletion(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleAutomaticTextCompletion:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleAutomaticTextCompletion:"), sender)
 }
 
 // Sets the selection to a range of characters in response to user action.
@@ -1575,7 +1575,7 @@ func (t NSTextView) ToggleAutomaticTextCompletion(sender objectivec.IObject) {
 //
 // [didChangeSelectionNotification]: https://developer.apple.com/documentation/AppKit/NSTextView/didChangeSelectionNotification
 func (t NSTextView) SetSelectedRangeAffinityStillSelecting(charRange foundation.NSRange, affinity NSSelectionAffinity, stillSelectingFlag bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setSelectedRange:affinity:stillSelecting:"), charRange, affinity, stillSelectingFlag)
+	objc.Send[struct{}](t.ID, objc.Sel("setSelectedRange:affinity:stillSelecting:"), charRange, affinity, stillSelectingFlag)
 }
 
 // Sets the selection to the characters in an array of ranges in response to
@@ -1604,7 +1604,7 @@ func (t NSTextView) SetSelectedRangeAffinityStillSelecting(charRange foundation.
 //
 // [didChangeSelectionNotification]: https://developer.apple.com/documentation/AppKit/NSTextView/didChangeSelectionNotification
 func (t NSTextView) SetSelectedRangesAffinityStillSelecting(ranges []foundation.NSValue, affinity NSSelectionAffinity, stillSelectingFlag bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setSelectedRanges:affinity:stillSelecting:"), objectivec.IObjectSliceToNSArray(ranges), affinity, stillSelectingFlag)
+	objc.Send[struct{}](t.ID, objc.Sel("setSelectedRanges:affinity:stillSelecting:"), objectivec.IObjectSliceToNSArray(ranges), affinity, stillSelectingFlag)
 }
 
 // Updates the insertion point’s location and optionally restarts the
@@ -1620,7 +1620,7 @@ func (t NSTextView) SetSelectedRangesAffinityStillSelecting(ranges []foundation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/updateInsertionPointStateAndRestartTimer(_:)
 func (t NSTextView) UpdateInsertionPointStateAndRestartTimer(restartFlag bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateInsertionPointStateAndRestartTimer:"), restartFlag)
+	objc.Send[struct{}](t.ID, objc.Sel("updateInsertionPointStateAndRestartTimer:"), restartFlag)
 }
 
 // Returns a character index appropriate for placing a zero-length selection
@@ -1649,7 +1649,7 @@ func (t NSTextView) CharacterIndexForInsertionAtPoint(point corefoundation.CGPoi
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/updateCandidates()
 func (t NSTextView) UpdateCandidates() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateCandidates"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateCandidates"))
 }
 
 // Returns whatever type on the pasteboard would be most preferred for copying
@@ -1791,7 +1791,7 @@ func (t NSTextView) WriteSelectionToPasteboardTypes(pboard INSPasteboard, types 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/alignJustified(_:)
 func (t NSTextView) AlignJustified(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("alignJustified:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("alignJustified:"), sender)
 }
 
 // Changes the attributes of the current selection.
@@ -1807,7 +1807,7 @@ func (t NSTextView) AlignJustified(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/changeAttributes(_:)
 func (t NSTextView) ChangeAttributes(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("changeAttributes:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("changeAttributes:"), sender)
 }
 
 // Sets the color of the selected text.
@@ -1817,7 +1817,7 @@ func (t NSTextView) ChangeAttributes(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/changeColor(_:)
 func (t NSTextView) ChangeColor(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("changeColor:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("changeColor:"), sender)
 }
 
 // Sets the alignment of the paragraphs containing characters in the specified
@@ -1836,7 +1836,7 @@ func (t NSTextView) ChangeColor(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/setAlignment(_:range:)
 func (t NSTextView) SetAlignmentRange(alignment NSTextAlignment, range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setAlignment:range:"), alignment, range_)
+	objc.Send[struct{}](t.ID, objc.Sel("setAlignment:range:"), alignment, range_)
 }
 
 // Set the receiver to use pair kerning data for the glyphs in its selection,
@@ -1850,7 +1850,7 @@ func (t NSTextView) SetAlignmentRange(alignment NSTextAlignment, range_ foundati
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/useStandardKerning(_:)
 func (t NSTextView) UseStandardKerning(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("useStandardKerning:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("useStandardKerning:"), sender)
 }
 
 // Lowers the baseline offset of selected text by 1 point, or of all text if
@@ -1864,7 +1864,7 @@ func (t NSTextView) UseStandardKerning(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/lowerBaseline(_:)
 func (t NSTextView) LowerBaseline(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("lowerBaseline:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("lowerBaseline:"), sender)
 }
 
 // Raises the baseline offset of selected text by 1 point, or of all text if
@@ -1879,7 +1879,7 @@ func (t NSTextView) LowerBaseline(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/raiseBaseline(_:)
 func (t NSTextView) RaiseBaseline(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("raiseBaseline:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("raiseBaseline:"), sender)
 }
 
 // Sets the receiver to use nominal glyph spacing for the glyphs in its
@@ -1889,7 +1889,7 @@ func (t NSTextView) RaiseBaseline(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/turnOffKerning(_:)
 func (t NSTextView) TurnOffKerning(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("turnOffKerning:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("turnOffKerning:"), sender)
 }
 
 // Increases the space between glyphs in the receiver’s selection, or in all
@@ -1904,7 +1904,7 @@ func (t NSTextView) TurnOffKerning(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/loosenKerning(_:)
 func (t NSTextView) LoosenKerning(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("loosenKerning:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("loosenKerning:"), sender)
 }
 
 // Decreases the space between glyphs in the receiver’s selection, or for
@@ -1919,7 +1919,7 @@ func (t NSTextView) LoosenKerning(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/tightenKerning(_:)
 func (t NSTextView) TightenKerning(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tightenKerning:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("tightenKerning:"), sender)
 }
 
 // Sets the receiver to use the standard ligatures available for the fonts and
@@ -1931,7 +1931,7 @@ func (t NSTextView) TightenKerning(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/useStandardLigatures(_:)
 func (t NSTextView) UseStandardLigatures(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("useStandardLigatures:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("useStandardLigatures:"), sender)
 }
 
 // Sets the receiver to use only required ligatures when setting text, for the
@@ -1942,7 +1942,7 @@ func (t NSTextView) UseStandardLigatures(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/turnOffLigatures(_:)
 func (t NSTextView) TurnOffLigatures(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("turnOffLigatures:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("turnOffLigatures:"), sender)
 }
 
 // Sets the receiver to use all ligatures available for the fonts and
@@ -1954,7 +1954,7 @@ func (t NSTextView) TurnOffLigatures(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/useAllLigatures(_:)
 func (t NSTextView) UseAllLigatures(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("useAllLigatures:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("useAllLigatures:"), sender)
 }
 
 // Causes the text view to act as if the user clicked on some text with the
@@ -1985,7 +1985,7 @@ func (t NSTextView) UseAllLigatures(sender objectivec.IObject) {
 //
 // [link]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/link
 func (t NSTextView) ClickedOnLinkAtIndex(link objectivec.IObject, charIndex uint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("clickedOnLink:atIndex:"), link, charIndex)
+	objc.Send[struct{}](t.ID, objc.Sel("clickedOnLink:atIndex:"), link, charIndex)
 }
 
 // Inserts the contents of the pasteboard into the receiver’s text as plain
@@ -2001,7 +2001,7 @@ func (t NSTextView) ClickedOnLinkAtIndex(link objectivec.IObject, charIndex uint
 //
 // [insertText(_:)]: https://developer.apple.com/documentation/AppKit/NSTextView/insertText(_:)
 func (t NSTextView) PasteAsPlainText(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("pasteAsPlainText:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("pasteAsPlainText:"), sender)
 }
 
 // This action method inserts the contents of the pasteboard into the
@@ -2016,7 +2016,7 @@ func (t NSTextView) PasteAsPlainText(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/pasteAsRichText(_:)
 func (t NSTextView) PasteAsRichText(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("pasteAsRichText:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("pasteAsRichText:"), sender)
 }
 
 // Informs the receiver that it should begin coalescing successive typing
@@ -2030,7 +2030,7 @@ func (t NSTextView) PasteAsRichText(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/breakUndoCoalescing()
 func (t NSTextView) BreakUndoCoalescing() {
-	objc.Send[objc.ID](t.ID, objc.Sel("breakUndoCoalescing"))
+	objc.Send[struct{}](t.ID, objc.Sel("breakUndoCoalescing"))
 }
 
 // Updates the Font panel to contain the font attributes of the selection.
@@ -2043,7 +2043,7 @@ func (t NSTextView) BreakUndoCoalescing() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/updateFontPanel()
 func (t NSTextView) UpdateFontPanel() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateFontPanel"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateFontPanel"))
 }
 
 // Updates the ruler view in the receiver’s enclosing scroll view to reflect
@@ -2057,7 +2057,7 @@ func (t NSTextView) UpdateFontPanel() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/updateRuler()
 func (t NSTextView) UpdateRuler() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateRuler"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateRuler"))
 }
 
 // Updates the acceptable drag types of all text views associated with the
@@ -2077,7 +2077,7 @@ func (t NSTextView) UpdateRuler() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/updateDragTypeRegistration()
 func (t NSTextView) UpdateDragTypeRegistration() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateDragTypeRegistration"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateDragTypeRegistration"))
 }
 
 // Returns an adjusted selected range based on the selection granularity.
@@ -2096,9 +2096,9 @@ func (t NSTextView) UpdateDragTypeRegistration() {
 // of the selection. Override this method to specialize selection behavior.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/selectionRange(forProposedRange:granularity:)
-func (t NSTextView) SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.NSRange {
+func (t NSTextView) SelectionRangeForProposedRangeGranularity(proposedCharRange foundation.NSRange, granularity NSSelectionGranularity) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectionRangeForProposedRange:granularity:"), proposedCharRange, granularity)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Initiates a series of delegate messages (and general notifications) to
@@ -2206,7 +2206,7 @@ func (t NSTextView) ShouldChangeTextInRangesReplacementStrings(affectedRanges []
 // [Subclassing NSTextView]: https://developer.apple.com/library/archive/documentation/TextFonts/Conceptual/CocoaTextArchitecture/TextEditing/TextEditing.html#//apple_ref/doc/uid/TP40009459-CH3-SW16
 // [didChangeNotification]: https://developer.apple.com/documentation/AppKit/NSText/didChangeNotification
 func (t NSTextView) DidChangeText() {
-	objc.Send[objc.ID](t.ID, objc.Sel("didChangeText"))
+	objc.Send[struct{}](t.ID, objc.Sel("didChangeText"))
 }
 
 // Returns an extended range that includes adjacent whitespace that should be
@@ -2231,9 +2231,9 @@ func (t NSTextView) DidChangeText() {
 // characters from the proposed range onto the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/smartDeleteRange(forProposedRange:)
-func (t NSTextView) SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.NSRange {
+func (t NSTextView) SmartDeleteRangeForProposedRange(proposedCharRange foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("smartDeleteRangeForProposedRange:"), proposedCharRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns any whitespace that needs to be added after the string to preserve
@@ -2319,8 +2319,8 @@ func (t NSTextView) SmartInsertBeforeStringForStringReplacingRange(pasteString s
 // and `afterString` in order over `charRange`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/smartInsert(for:replacing:before:after:)
-func (t NSTextView) SmartInsertForStringReplacingRangeBeforeStringAfterString(pasteString string, charRangeToReplace foundation.NSRange, beforeString *foundation.NSString, afterString *foundation.NSString) {
-	objc.Send[objc.ID](t.ID, objc.Sel("smartInsertForString:replacingRange:beforeString:afterString:"), objc.String(pasteString), charRangeToReplace, unsafe.Pointer(beforeString), unsafe.Pointer(afterString))
+func (t NSTextView) SmartInsertForStringReplacingRangeBeforeStringAfterString(pasteString string, charRangeToReplace foundation.NSRange, beforeString *objc.ID, afterString *objc.ID) {
+	objc.Send[struct{}](t.ID, objc.Sel("smartInsertForString:replacingRange:beforeString:afterString:"), objc.String(pasteString), charRangeToReplace, unsafe.Pointer(beforeString), unsafe.Pointer(afterString))
 }
 
 // Changes the state of smart insert and delete from enabled to disabled and
@@ -2335,7 +2335,7 @@ func (t NSTextView) SmartInsertForStringReplacingRangeBeforeStringAfterString(pa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleSmartInsertDelete(_:)
 func (t NSTextView) ToggleSmartInsertDelete(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleSmartInsertDelete:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleSmartInsertDelete:"), sender)
 }
 
 // Toggles whether continuous spell checking is enabled for the receiver.
@@ -2344,7 +2344,7 @@ func (t NSTextView) ToggleSmartInsertDelete(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleContinuousSpellChecking(_:)
 func (t NSTextView) ToggleContinuousSpellChecking(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleContinuousSpellChecking:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleContinuousSpellChecking:"), sender)
 }
 
 // Changes the state of grammar checking from enabled to disabled and vice
@@ -2354,7 +2354,7 @@ func (t NSTextView) ToggleContinuousSpellChecking(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleGrammarChecking(_:)
 func (t NSTextView) ToggleGrammarChecking(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleGrammarChecking:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleGrammarChecking:"), sender)
 }
 
 // Sets the spelling state, which controls the display of the spelling and
@@ -2377,7 +2377,7 @@ func (t NSTextView) ToggleGrammarChecking(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/setSpellingState(_:range:)
 func (t NSTextView) SetSpellingStateRange(value int, charRange foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setSpellingState:range:"), value, charRange)
+	objc.Send[struct{}](t.ID, objc.Sel("setSpellingState:range:"), value, charRange)
 }
 
 // Creates and displays a new instance of the sharing service picker.
@@ -2396,7 +2396,7 @@ func (t NSTextView) SetSpellingStateRange(value int, charRange foundation.NSRang
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/orderFrontSharingServicePicker(_:)
 func (t NSTextView) OrderFrontSharingServicePicker(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("orderFrontSharingServicePicker:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("orderFrontSharingServicePicker:"), sender)
 }
 
 // Returns an appropriate drag image for the drag initiated by the specified
@@ -2482,7 +2482,7 @@ func (t NSTextView) DragSelectionWithEventOffsetSlideBack(event INSEvent, mouseO
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/startSpeaking(_:)
 func (t NSTextView) StartSpeaking(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("startSpeaking:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("startSpeaking:"), sender)
 }
 
 // Stops the speaking of text.
@@ -2491,7 +2491,7 @@ func (t NSTextView) StartSpeaking(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/stopSpeaking(_:)
 func (t NSTextView) StopSpeaking(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("stopSpeaking:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("stopSpeaking:"), sender)
 }
 
 // Performs a find panel action specified by the sender’s tag.
@@ -2507,7 +2507,7 @@ func (t NSTextView) StopSpeaking(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/performFindPanelAction(_:)
 func (t NSTextView) PerformFindPanelAction(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("performFindPanelAction:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("performFindPanelAction:"), sender)
 }
 
 // Brings forward a panel allowing the user to manipulate links in the text
@@ -2517,7 +2517,7 @@ func (t NSTextView) PerformFindPanelAction(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/orderFrontLinkPanel(_:)
 func (t NSTextView) OrderFrontLinkPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("orderFrontLinkPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("orderFrontLinkPanel:"), sender)
 }
 
 // Brings forward a panel allowing the user to manipulate text lists in the
@@ -2527,7 +2527,7 @@ func (t NSTextView) OrderFrontLinkPanel(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/orderFrontListPanel(_:)
 func (t NSTextView) OrderFrontListPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("orderFrontListPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("orderFrontListPanel:"), sender)
 }
 
 // Brings forward a panel allowing the user to manipulate text line heights,
@@ -2537,7 +2537,7 @@ func (t NSTextView) OrderFrontListPanel(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/orderFrontSpacingPanel(_:)
 func (t NSTextView) OrderFrontSpacingPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("orderFrontSpacingPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("orderFrontSpacingPanel:"), sender)
 }
 
 // Brings forward a panel allowing the user to manipulate text tables in the
@@ -2547,7 +2547,7 @@ func (t NSTextView) OrderFrontSpacingPanel(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/orderFrontTablePanel(_:)
 func (t NSTextView) OrderFrontTablePanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("orderFrontTablePanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("orderFrontTablePanel:"), sender)
 }
 
 // Brings forward a panel allowing the user to specify string substitutions in
@@ -2557,7 +2557,7 @@ func (t NSTextView) OrderFrontTablePanel(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/orderFrontSubstitutionsPanel(_:)
 func (t NSTextView) OrderFrontSubstitutionsPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("orderFrontSubstitutionsPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("orderFrontSubstitutionsPanel:"), sender)
 }
 
 // Returns an array of potential completions, in the order to be presented,
@@ -2619,7 +2619,7 @@ func (t NSTextView) CompletionsForPartialWordRangeIndexOfSelectedItem(charRange 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/insertCompletion(_:forPartialWordRange:movement:isFinal:)
 func (t NSTextView) InsertCompletionForPartialWordRangeMovementIsFinal(word string, charRange foundation.NSRange, movement int, flag bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertCompletion:forPartialWordRange:movement:isFinal:"), objc.String(word), charRange, movement, flag)
+	objc.Send[struct{}](t.ID, objc.Sel("insertCompletion:forPartialWordRange:movement:isFinal:"), objc.String(word), charRange, movement, flag)
 }
 
 // Performs the default text checking on the entire document.
@@ -2636,7 +2636,7 @@ func (t NSTextView) InsertCompletionForPartialWordRangeMovementIsFinal(word stri
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/checkTextInDocument(_:)
 func (t NSTextView) CheckTextInDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkTextInDocument:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("checkTextInDocument:"), sender)
 }
 
 // Performs the default text checking on the current selection.
@@ -2653,7 +2653,7 @@ func (t NSTextView) CheckTextInDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/checkTextInSelection(_:)
 func (t NSTextView) CheckTextInSelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkTextInSelection:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("checkTextInSelection:"), sender)
 }
 
 // Check and replace the text in the range using the specified checking types
@@ -2681,7 +2681,7 @@ func (t NSTextView) CheckTextInSelection(sender objectivec.IObject) {
 //
 // [NSTextCheckingTypes]: https://developer.apple.com/documentation/Foundation/NSTextCheckingTypes
 func (t NSTextView) CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkTextInRange:types:options:"), range_, checkingTypes, options)
+	objc.Send[struct{}](t.ID, objc.Sel("checkTextInRange:types:options:"), range_, checkingTypes, options)
 }
 
 // Handles the text checking results returned by the text view
@@ -2716,7 +2716,7 @@ func (t NSTextView) CheckTextInRangeTypesOptions(range_ foundation.NSRange, chec
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
 // [NSTextCheckingTypes]: https://developer.apple.com/documentation/Foundation/NSTextCheckingTypes
 func (t NSTextView) HandleTextCheckingResultsForRangeTypesOptionsOrthographyWordCount(results []foundation.NSTextCheckingResult, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, orthography foundation.NSOrthography, wordCount int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("handleTextCheckingResults:forRange:types:options:orthography:wordCount:"), objectivec.IObjectSliceToNSArray(results), range_, checkingTypes, options, orthography, wordCount)
+	objc.Send[struct{}](t.ID, objc.Sel("handleTextCheckingResults:forRange:types:options:orthography:wordCount:"), objectivec.IObjectSliceToNSArray(results), range_, checkingTypes, options, orthography, wordCount)
 }
 
 // Toggles the state of the automatic dash substitution.
@@ -2730,7 +2730,7 @@ func (t NSTextView) HandleTextCheckingResultsForRangeTypesOptionsOrthographyWord
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleAutomaticDashSubstitution(_:)
 func (t NSTextView) ToggleAutomaticDashSubstitution(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleAutomaticDashSubstitution:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleAutomaticDashSubstitution:"), sender)
 }
 
 // Toggles the state of the automatic data detection.
@@ -2744,7 +2744,7 @@ func (t NSTextView) ToggleAutomaticDashSubstitution(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleAutomaticDataDetection(_:)
 func (t NSTextView) ToggleAutomaticDataDetection(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleAutomaticDataDetection:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleAutomaticDataDetection:"), sender)
 }
 
 // Toggles the state of the automatic spelling correction.
@@ -2753,7 +2753,7 @@ func (t NSTextView) ToggleAutomaticDataDetection(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleAutomaticSpellingCorrection(_:)
 func (t NSTextView) ToggleAutomaticSpellingCorrection(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleAutomaticSpellingCorrection:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleAutomaticSpellingCorrection:"), sender)
 }
 
 // Toggles the state of the automatic text replacement.
@@ -2767,7 +2767,7 @@ func (t NSTextView) ToggleAutomaticSpellingCorrection(sender objectivec.IObject)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleAutomaticTextReplacement(_:)
 func (t NSTextView) ToggleAutomaticTextReplacement(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleAutomaticTextReplacement:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleAutomaticTextReplacement:"), sender)
 }
 
 // Replaces text in the range you specify with the attributed string you
@@ -2799,7 +2799,7 @@ func (t NSTextView) PerformValidatedReplacementInRangeWithAttributedString(range
 //
 // [QLPreviewPanel]: https://developer.apple.com/documentation/QuickLookUI/QLPreviewPanel
 func (t NSTextView) UpdateQuickLookPreviewPanel() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateQuickLookPreviewPanel"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateQuickLookPreviewPanel"))
 }
 
 // An action message that toggles the visibility state of the Quick Look
@@ -2814,7 +2814,7 @@ func (t NSTextView) UpdateQuickLookPreviewPanel() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/toggleQuickLookPreviewPanel(_:)
 func (t NSTextView) ToggleQuickLookPreviewPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleQuickLookPreviewPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleQuickLookPreviewPanel:"), sender)
 }
 
 // Returns an array of URLs for items that can be displayed by QuickLook in
@@ -2852,7 +2852,7 @@ func (t NSTextView) QuickLookPreviewableItemsInRanges(ranges []foundation.NSValu
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/changeLayoutOrientation(_:)
 func (t NSTextView) ChangeLayoutOrientation(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("changeLayoutOrientation:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("changeLayoutOrientation:"), sender)
 }
 
 // Changes the receiver’s layout orientation and invalidates the contents.
@@ -2871,22 +2871,22 @@ func (t NSTextView) ChangeLayoutOrientation(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/setLayoutOrientation(_:)
 func (t NSTextView) SetLayoutOrientation(orientation NSTextLayoutOrientation) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setLayoutOrientation:"), orientation)
+	objc.Send[struct{}](t.ID, objc.Sel("setLayoutOrientation:"), orientation)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/updateTextTouchBarItems()
 func (t NSTextView) UpdateTextTouchBarItems() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateTextTouchBarItems"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateTextTouchBarItems"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/updateTouchBarItemIdentifiers()
 func (t NSTextView) UpdateTouchBarItemIdentifiers() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateTouchBarItemIdentifiers"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateTouchBarItemIdentifiers"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/drawTextHighlightBackground(for:origin:)
 func (t NSTextView) DrawTextHighlightBackgroundForTextRangeOrigin(textRange INSTextRange, origin corefoundation.CGPoint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawTextHighlightBackgroundForTextRange:origin:"), textRange, origin)
+	objc.Send[struct{}](t.ID, objc.Sel("drawTextHighlightBackgroundForTextRange:origin:"), textRange, origin)
 }
 
 // An action for toggling [NSTextHighlightStyleAttributeName] in the
@@ -2895,7 +2895,7 @@ func (t NSTextView) DrawTextHighlightBackgroundForTextRangeOrigin(textRange INST
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/highlight(_:)
 func (t NSTextView) Highlight(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("highlight:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("highlight:"), sender)
 }
 
 // Returns an attributed string representing the receiver’s text storage.
@@ -2976,7 +2976,7 @@ func (t NSTextView) BaselineDeltaForCharacterAtIndex(anIndex uint) float64 {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItemDelegate/candidateListTouchBarItem(_:beginSelectingCandidateAt:)
 func (t NSTextView) CandidateListTouchBarItemBeginSelectingCandidateAtIndex(anItem INSCandidateListTouchBarItem, index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("candidateListTouchBarItem:beginSelectingCandidateAtIndex:"), anItem, index)
+	objc.Send[struct{}](t.ID, objc.Sel("candidateListTouchBarItem:beginSelectingCandidateAtIndex:"), anItem, index)
 }
 
 // Tells the delegate that user has moved from touching one candidate in the
@@ -2990,7 +2990,7 @@ func (t NSTextView) CandidateListTouchBarItemBeginSelectingCandidateAtIndex(anIt
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItemDelegate/candidateListTouchBarItem(_:changeSelectionFromCandidateAt:to:)
 func (t NSTextView) CandidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex(anItem INSCandidateListTouchBarItem, previousIndex int, index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("candidateListTouchBarItem:changeSelectionFromCandidateAtIndex:toIndex:"), anItem, previousIndex, index)
+	objc.Send[struct{}](t.ID, objc.Sel("candidateListTouchBarItem:changeSelectionFromCandidateAtIndex:toIndex:"), anItem, previousIndex, index)
 }
 
 // Tells the delegate that the visibility of the candidate list has changed.
@@ -3002,7 +3002,7 @@ func (t NSTextView) CandidateListTouchBarItemChangeSelectionFromCandidateAtIndex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItemDelegate/candidateListTouchBarItem(_:changedCandidateListVisibility:)
 func (t NSTextView) CandidateListTouchBarItemChangedCandidateListVisibility(anItem INSCandidateListTouchBarItem, isVisible bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("candidateListTouchBarItem:changedCandidateListVisibility:"), anItem, isVisible)
+	objc.Send[struct{}](t.ID, objc.Sel("candidateListTouchBarItem:changedCandidateListVisibility:"), anItem, isVisible)
 }
 
 // Tells the delegate that a user has stopped touching candidates in the
@@ -3020,7 +3020,7 @@ func (t NSTextView) CandidateListTouchBarItemChangedCandidateListVisibility(anIt
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItemDelegate/candidateListTouchBarItem(_:endSelectingCandidateAt:)
 func (t NSTextView) CandidateListTouchBarItemEndSelectingCandidateAtIndex(anItem INSCandidateListTouchBarItem, index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("candidateListTouchBarItem:endSelectingCandidateAtIndex:"), anItem, index)
+	objc.Send[struct{}](t.ID, objc.Sel("candidateListTouchBarItem:endSelectingCandidateAtIndex:"), anItem, index)
 }
 
 // Returns the index of the character whose bounding rectangle includes the
@@ -3066,7 +3066,7 @@ func (t NSTextView) DocumentVisibleRect() corefoundation.CGRect {
 //
 // [NSDragOperation]: https://developer.apple.com/documentation/AppKit/NSDragOperation
 func (t NSTextView) DraggingSessionEndedAtPointOperation(session INSDraggingSession, screenPoint corefoundation.CGPoint, operation NSDragOperation) {
-	objc.Send[objc.ID](t.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, screenPoint, operation)
+	objc.Send[struct{}](t.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, screenPoint, operation)
 }
 
 // Invoked when the drag moves on the screen.
@@ -3077,7 +3077,7 @@ func (t NSTextView) DraggingSessionEndedAtPointOperation(session INSDraggingSess
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingSource/draggingSession(_:movedTo:)
 func (t NSTextView) DraggingSessionMovedToPoint(session INSDraggingSession, screenPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("draggingSession:movedToPoint:"), session, screenPoint)
+	objc.Send[struct{}](t.ID, objc.Sel("draggingSession:movedToPoint:"), session, screenPoint)
 }
 
 // Declares the types of operations the source allows to be performed.
@@ -3112,7 +3112,7 @@ func (t NSTextView) DraggingSessionSourceOperationMaskForDraggingContext(session
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingSource/draggingSession(_:willBeginAt:)
 func (t NSTextView) DraggingSessionWillBeginAtPoint(session INSDraggingSession, screenPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, screenPoint)
+	objc.Send[struct{}](t.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, screenPoint)
 }
 
 // Informs the text input management system whether the protocol-conforming
@@ -3240,7 +3240,7 @@ func (t NSTextView) IgnoreModifierKeysForDraggingSession(session INSDraggingSess
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/insert(_:replacementRange:)
 func (t NSTextView) InsertAdaptiveImageGlyphReplacementRange(adaptiveImageGlyph INSAdaptiveImageGlyph, replacementRange foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertAdaptiveImageGlyph:replacementRange:"), adaptiveImageGlyph, replacementRange)
+	objc.Send[struct{}](t.ID, objc.Sel("insertAdaptiveImageGlyph:replacementRange:"), adaptiveImageGlyph, replacementRange)
 }
 
 // Inserts the given string into the receiver, replacing the specified
@@ -3260,7 +3260,7 @@ func (t NSTextView) InsertAdaptiveImageGlyphReplacementRange(adaptiveImageGlyph 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/insertText(_:replacementRange:)
 func (t NSTextView) InsertTextReplacementRange(string_ objectivec.IObject, replacementRange foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertText:replacementRange:"), string_, replacementRange)
+	objc.Send[struct{}](t.ID, objc.Sel("insertText:replacementRange:"), string_, replacementRange)
 }
 
 // The default layout orientation.
@@ -3284,9 +3284,9 @@ func (t NSTextView) LayoutOrientation() NSTextLayoutOrientation {
 // is 0 if and only if [HasMarkedText] returns false.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/markedRange()
-func (t NSTextView) MarkedRange() foundation.NSRange {
+func (t NSTextView) MarkedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("markedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/preferredTextAccessoryPlacement()
@@ -3317,7 +3317,7 @@ func (t NSTextView) PreferredTextAccessoryPlacement() NSTextCursorAccessoryPlace
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/setMarkedText(_:selectedRange:replacementRange:)
 func (t NSTextView) SetMarkedTextSelectedRangeReplacementRange(string_ objectivec.IObject, selectedRange foundation.NSRange, replacementRange foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setMarkedText:selectedRange:replacementRange:"), string_, selectedRange, replacementRange)
+	objc.Send[struct{}](t.ID, objc.Sel("setMarkedText:selectedRange:replacementRange:"), string_, selectedRange, replacementRange)
 }
 
 // A Boolean value that indicates whether the document supports adaptive
@@ -3370,7 +3370,7 @@ func (t NSTextView) UnionRectInVisibleSelectedRange() corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/unmarkText()
 func (t NSTextView) UnmarkText() {
-	objc.Send[objc.ID](t.ID, objc.Sel("unmarkText"))
+	objc.Send[struct{}](t.ID, objc.Sel("unmarkText"))
 }
 
 // Returns an array of attribute names recognized by the receiver.
@@ -3467,7 +3467,7 @@ func (t NSTextView) WindowLevel() int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/registerForServices()
 func (_NSTextViewClass NSTextViewClass) RegisterForServices() {
-	objc.Send[objc.ID](objc.ID(_NSTextViewClass.class), objc.Sel("registerForServices"))
+	objc.Send[struct{}](objc.ID(_NSTextViewClass.class), objc.Sel("registerForServices"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/scrollableDocumentContentTextView()
@@ -4009,9 +4009,9 @@ func (t NSTextView) AcceptableDragTypes() []string {
 // the range has a location of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserCharacterAttributeChange
-func (t NSTextView) RangeForUserCharacterAttributeChange() foundation.NSRange {
+func (t NSTextView) RangeForUserCharacterAttributeChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserCharacterAttributeChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by an action method
@@ -4047,9 +4047,9 @@ func (t NSTextView) RangesForUserCharacterAttributeChange() []foundation.NSValue
 // of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserParagraphAttributeChange
-func (t NSTextView) RangeForUserParagraphAttributeChange() foundation.NSRange {
+func (t NSTextView) RangeForUserParagraphAttributeChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserParagraphAttributeChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by a method that
@@ -4077,9 +4077,9 @@ func (t NSTextView) RangesForUserParagraphAttributeChange() []foundation.NSValue
 // If the receiver isn’t editable the range has a location of [NSNotFound].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserTextChange
-func (t NSTextView) RangeForUserTextChange() foundation.NSRange {
+func (t NSTextView) RangeForUserTextChange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserTextChange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // An array containing the ranges of characters affected by a method that
@@ -4203,9 +4203,9 @@ func (t NSTextView) SetUsesFindPanel(value bool) {
 // [NSTextView.CompletionsForPartialWordRangeIndexOfSelectedItem].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextView/rangeForUserCompletion
-func (t NSTextView) RangeForUserCompletion() foundation.NSRange {
+func (t NSTextView) RangeForUserCompletion() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rangeForUserCompletion"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The default text checking types.

@@ -194,7 +194,7 @@ func NewMatrixNeuronWithDevice(device metal.MTLDevice) MPSMatrixNeuron {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/encode(commandBuffer:inputMatrix:biasVector:resultMatrix:)
 func (m MPSMatrixNeuron) EncodeToCommandBufferInputMatrixBiasVectorResultMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, biasVector IMPSVector, resultMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:biasVector:resultMatrix:"), commandBuffer, inputMatrix, biasVector, resultMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:biasVector:resultMatrix:"), commandBuffer, inputMatrix, biasVector, resultMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/neuronParameterA()
@@ -223,12 +223,12 @@ func (m MPSMatrixNeuron) NeuronType() MPSCNNNeuronType {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/setNeuronToPReLUWithParametersA(_:)
 func (m MPSMatrixNeuron) SetNeuronToPReLUWithParametersA(A foundation.NSData) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronToPReLUWithParametersA:"), A)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronToPReLUWithParametersA:"), A)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/setNeuronType(_:parameterA:parameterB:parameterC:)
 func (m MPSMatrixNeuron) SetNeuronTypeParameterAParameterBParameterC(neuronType MPSCNNNeuronType, parameterA float32, parameterB float32, parameterC float32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuron/alpha

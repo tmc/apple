@@ -154,17 +154,17 @@ func (m AVMetricEventStream) AddPublisher(publisher AVMetricEventStreamPublisher
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/subscribeToAllMetricEvents
 func (m AVMetricEventStream) SubscribeToAllMetricEvents() {
-	objc.Send[objc.ID](m.ID, objc.Sel("subscribeToAllMetricEvents"))
+	objc.Send[struct{}](m.ID, objc.Sel("subscribeToAllMetricEvents"))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/subscribeToMetricEvent:
 func (m AVMetricEventStream) SubscribeToMetricEvent(metricEventClass objc.Class) {
-	objc.Send[objc.ID](m.ID, objc.Sel("subscribeToMetricEvent:"), metricEventClass)
+	objc.Send[struct{}](m.ID, objc.Sel("subscribeToMetricEvent:"), metricEventClass)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/subscribeToMetricEvents:
 func (m AVMetricEventStream) SubscribeToMetricEvents(metricEventClasses []objc.Class) {
-	objc.Send[objc.ID](m.ID, objc.Sel("subscribeToMetricEvents:"), objectivec.ClassSliceToNSArray(metricEventClasses))
+	objc.Send[struct{}](m.ID, objc.Sel("subscribeToMetricEvents:"), objectivec.ClassSliceToNSArray(metricEventClasses))
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEventStream/setSubscriber:queue:

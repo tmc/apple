@@ -171,7 +171,7 @@ func NewIOGPUMetal4CommandQueueWithDeviceDescriptorArgsArgsSize(device objective
 }
 
 func (i IOGPUMetal4CommandQueue) _commitCountCommitFeedback(_commit []objectivec.IObject, count uint64, feedback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_commit:count:commitFeedback:"), objc.CArray(_commit), count, feedback)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_commit:count:commitFeedback:"), objc.CArray(_commit), count, feedback)
 }
 
 // CommitCountCommitFeedback is an exported wrapper for the private method _commitCountCommitFeedback.
@@ -189,50 +189,50 @@ func (i IOGPUMetal4CommandQueue) CanCommitCountCommitFeedback() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_commit:count:commitFeedback:"))
 }
 func (i IOGPUMetal4CommandQueue) AddInternalResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addInternalResidencySet:"), set)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addInternalResidencySet:"), set)
 }
 func (i IOGPUMetal4CommandQueue) AddInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addInternalResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addInternalResidencySets:count:"), objc.CArray(sets), count)
 }
 func (i IOGPUMetal4CommandQueue) AllocateMappingCommandBuffer() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocateMappingCommandBuffer"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("allocateMappingCommandBuffer"))
 }
 func (i IOGPUMetal4CommandQueue) CommandAllocator() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commandAllocator"))
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetal4CommandQueue) CommandBufferCompleteCommandAllocatorCommandAllocatorGenerationStorageSubmissionIDStartTimeCompletionTimeKernelErrorErrorCommitFeedbackCommitComplete(complete objectivec.IObject, allocator objectivec.IObject, generation uint32, storage *IOGPUMetalCommandBufferStorage, id uint64, time uint64, time2 uint64, kernelError uint32, underlyingError objectivec.IObject, feedback objectivec.IObject, complete2 bool) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commandBufferComplete:commandAllocator:commandAllocatorGeneration:storage:submissionID:startTime:completionTime:kernelError:error:commitFeedback:commitComplete:"), complete, allocator, generation, unsafe.Pointer(storage), id, time, time2, kernelError, underlyingError, feedback, complete2)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("commandBufferComplete:commandAllocator:commandAllocatorGeneration:storage:submissionID:startTime:completionTime:kernelError:error:commitFeedback:commitComplete:"), complete, allocator, generation, unsafe.Pointer(storage), id, time, time2, kernelError, underlyingError, feedback, complete2)
 }
 func (i IOGPUMetal4CommandQueue) CommitFillArgsCountArgsArgsSizeCommitFeedback(args []objectivec.IObject, count uint64, args2 uint64, size uint32, feedback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commitFillArgs:count:args:argsSize:commitFeedback:"), objc.CArray(args), count, args2, size, feedback)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("commitFillArgs:count:args:argsSize:commitFeedback:"), objc.CArray(args), count, args2, size, feedback)
 }
 func (i IOGPUMetal4CommandQueue) CommitMappingCommandBuffer() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commitMappingCommandBuffer"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("commitMappingCommandBuffer"))
 }
 func (i IOGPUMetal4CommandQueue) EndTier1MappingCommands() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("endTier1MappingCommands"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("endTier1MappingCommands"))
 }
 func (i IOGPUMetal4CommandQueue) PreCommitCountOptions(commit []objectivec.IObject, count uint64, options objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("preCommit:count:options:"), objc.CArray(commit), count, options)
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetal4CommandQueue) RemoveInternalResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeInternalResidencySet:"), set)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeInternalResidencySet:"), set)
 }
 func (i IOGPUMetal4CommandQueue) RemoveInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeInternalResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeInternalResidencySets:count:"), objc.CArray(sets), count)
 }
 func (i IOGPUMetal4CommandQueue) SetScheduledHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setScheduledHandler:"), _block0)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setScheduledHandler:"), _block0)
 }
 func (i IOGPUMetal4CommandQueue) SupportsBackgroundAppRole() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("supportsBackgroundAppRole"))
 	return rv
 }
 func (i IOGPUMetal4CommandQueue) WaitForEventValueTimeout(event objectivec.IObject, value uint64, timeout uint16) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("waitForEvent:value:timeout:"), event, value, timeout)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("waitForEvent:value:timeout:"), event, value, timeout)
 }
 func (i IOGPUMetal4CommandQueue) InitIOGPUMTL4CommandQueueDescriptorArgsArgsSize(queue objectivec.IObject, descriptor objectivec.IObject, args *IOGPUDeviceNewCommandQueueArgs, size uint32) IOGPUMetal4CommandQueue {
 	rv := objc.SendIfResponds[IOGPUMetal4CommandQueue](i.ID, objc.Sel("initIOGPUMTL4CommandQueue:descriptor:args:argsSize:"), queue, descriptor, unsafe.Pointer(args), size)

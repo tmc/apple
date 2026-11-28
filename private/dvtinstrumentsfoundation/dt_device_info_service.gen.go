@@ -335,7 +335,7 @@ func (d DTDeviceInfoService) DirectoryListingForPath(path objectivec.IObject) ob
 	return objectivec.Object{ID: rv}
 }
 func (d DTDeviceInfoService) EnableExpiredPidTracking(tracking objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableExpiredPidTracking:"), tracking)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableExpiredPidTracking:"), tracking)
 }
 func (d DTDeviceInfoService) ExecnameForPid(pid objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("execnameForPid:"), pid)
@@ -382,7 +382,7 @@ func (d DTDeviceInfoService) MachTimeInfo() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTDeviceInfoService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTDeviceInfoService) NameForUID(uid objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("nameForUID:"), uid)
@@ -441,7 +441,7 @@ func (d DTDeviceInfoService) UniqueID() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTDeviceInfoService) UnregisterSignatureTrackingForPid(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unregisterSignatureTrackingForPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unregisterSignatureTrackingForPid:"), pid)
 }
 func (d DTDeviceInfoService) InitWithChannel(channel objectivec.IObject) DTDeviceInfoService {
 	rv := objc.SendIfResponds[DTDeviceInfoService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -449,7 +449,7 @@ func (d DTDeviceInfoService) InitWithChannel(channel objectivec.IObject) DTDevic
 }
 
 func (_DTDeviceInfoServiceClass DTDeviceInfoServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTDeviceInfoServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTDeviceInfoServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTDeviceInfoService) DebugDescription() string {

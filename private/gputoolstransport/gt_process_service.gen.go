@@ -121,7 +121,7 @@ func NewGTProcessServiceWithServiceProcessInfo(service objectivec.IObject, info 
 }
 
 func (g GTProcessService) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTProcessService) InitWithCoder(coder foundation.INSCoder) GTProcessService {
 	rv := objc.SendIfResponds[GTProcessService](g.ID, objc.Sel("initWithCoder:"), coder)

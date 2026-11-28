@@ -202,7 +202,7 @@ func NewURLSessionStreamTask() URLSessionStreamTask {
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/readData(ofMinLength:maxLength:timeout:completionHandler:)
 func (u URLSessionStreamTask) ReadDataOfMinLengthMaxLengthTimeoutCompletionHandler(minBytes uint, maxBytes uint, timeout float64, completionHandler DataBoolErrorHandler) {
 	_block3, _ := NewDataBoolErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("readDataOfMinLength:maxLength:timeout:completionHandler:"), minBytes, maxBytes, timeout, _block3)
+	objc.Send[struct{}](u.ID, objc.Sel("readDataOfMinLength:maxLength:timeout:completionHandler:"), minBytes, maxBytes, timeout, _block3)
 }
 
 // Asynchronously writes the specified data to the stream, and calls a handler
@@ -231,7 +231,7 @@ func (u URLSessionStreamTask) ReadDataOfMinLengthMaxLengthTimeoutCompletionHandl
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/write(_:timeout:completionHandler:)
 func (u URLSessionStreamTask) WriteDataTimeoutCompletionHandler(data INSData, timeout float64, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("writeData:timeout:completionHandler:"), data, timeout, _block2)
+	objc.Send[struct{}](u.ID, objc.Sel("writeData:timeout:completionHandler:"), data, timeout, _block2)
 }
 
 // Completes any already enqueued reads and writes, and then invokes the
@@ -239,7 +239,7 @@ func (u URLSessionStreamTask) WriteDataTimeoutCompletionHandler(data INSData, ti
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/captureStreams()
 func (u URLSessionStreamTask) CaptureStreams() {
-	objc.Send[objc.ID](u.ID, objc.Sel("captureStreams"))
+	objc.Send[struct{}](u.ID, objc.Sel("captureStreams"))
 }
 
 // Completes any enqueued reads and writes, and then closes the read side of
@@ -255,7 +255,7 @@ func (u URLSessionStreamTask) CaptureStreams() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/closeRead()
 func (u URLSessionStreamTask) CloseRead() {
-	objc.Send[objc.ID](u.ID, objc.Sel("closeRead"))
+	objc.Send[struct{}](u.ID, objc.Sel("closeRead"))
 }
 
 // Completes any enqueued reads and writes, and then closes the write side of
@@ -275,7 +275,7 @@ func (u URLSessionStreamTask) CloseRead() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/closeWrite()
 func (u URLSessionStreamTask) CloseWrite() {
-	objc.Send[objc.ID](u.ID, objc.Sel("closeWrite"))
+	objc.Send[struct{}](u.ID, objc.Sel("closeWrite"))
 }
 
 // Completes any enqueued reads and writes, and establishes a secure
@@ -288,7 +288,7 @@ func (u URLSessionStreamTask) CloseWrite() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask/startSecureConnection()
 func (u URLSessionStreamTask) StartSecureConnection() {
-	objc.Send[objc.ID](u.ID, objc.Sel("startSecureConnection"))
+	objc.Send[struct{}](u.ID, objc.Sel("startSecureConnection"))
 }
 
 // WriteDataTimeout is a synchronous wrapper around [URLSessionStreamTask.WriteDataTimeoutCompletionHandler].

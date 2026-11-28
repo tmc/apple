@@ -202,7 +202,7 @@ func (c CSPerson) InitWithCoder(coder foundation.INSCoder) CSPerson {
 	return rv
 }
 func (c CSPerson) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The identifier for the contact associated with the person.

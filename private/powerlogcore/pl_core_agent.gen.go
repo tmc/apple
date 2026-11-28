@@ -92,8 +92,8 @@ func NewPLCoreAgent() PLCoreAgent {
 }
 
 func (p PLCoreAgent) StartAgents() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startAgents"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startAgents"))
 }
 func (p PLCoreAgent) StopAgents() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopAgents"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopAgents"))
 }

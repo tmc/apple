@@ -133,7 +133,7 @@ func NewSignpostStatisticsAggregation() SignpostStatisticsAggregation {
 }
 
 func (s SignpostStatisticsAggregation) _calculateStats() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_calculateStats"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_calculateStats"))
 }
 
 // CalculateStats is an exported wrapper for the private method _calculateStats.

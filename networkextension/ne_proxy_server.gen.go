@@ -183,7 +183,7 @@ func (p NEProxyServer) InitWithAddressPort(address string, port int) NEProxyServ
 	return rv
 }
 func (p NEProxyServer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The address of the proxy server.

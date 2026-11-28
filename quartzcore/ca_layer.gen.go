@@ -1069,7 +1069,7 @@ func (l CALayer) ModelLayer() ICALayer {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/display()
 func (l CALayer) Display() {
-	objc.Send[objc.ID](l.ID, objc.Sel("display"))
+	objc.Send[struct{}](l.ID, objc.Sel("display"))
 }
 
 // Draws the layer’s content using the specified graphics context.
@@ -1092,7 +1092,7 @@ func (l CALayer) Display() {
 //
 // [boundingBoxOfClipPath]: https://developer.apple.com/documentation/CoreGraphics/CGContext/boundingBoxOfClipPath
 func (l CALayer) DrawInContext(ctx coregraphics.CGContextRef) {
-	objc.Send[objc.ID](l.ID, objc.Sel("drawInContext:"), ctx)
+	objc.Send[struct{}](l.ID, objc.Sel("drawInContext:"), ctx)
 }
 
 // Returns a Boolean indicating whether the layer content is implicitly
@@ -1142,7 +1142,7 @@ func (l CALayer) ContentsAreFlipped() bool {
 // [UIGraphicsGetImageFromCurrentImageContext()]: https://developer.apple.com/documentation/UIKit/UIGraphicsGetImageFromCurrentImageContext()
 // [UIImage]: https://developer.apple.com/documentation/UIKit/UIImage
 func (l CALayer) RenderInContext(ctx coregraphics.CGContextRef) {
-	objc.Send[objc.ID](l.ID, objc.Sel("renderInContext:"), ctx)
+	objc.Send[struct{}](l.ID, objc.Sel("renderInContext:"), ctx)
 }
 
 // Returns an affine version of the layer’s transform.
@@ -1164,7 +1164,7 @@ func (l CALayer) AffineTransform() corefoundation.CGAffineTransform {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/setAffineTransform(_:)
 func (l CALayer) SetAffineTransform(m corefoundation.CGAffineTransform) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setAffineTransform:"), m)
+	objc.Send[struct{}](l.ID, objc.Sel("setAffineTransform:"), m)
 }
 
 // Appends the layer to the layer’s list of sublayers.
@@ -1178,7 +1178,7 @@ func (l CALayer) SetAffineTransform(m corefoundation.CGAffineTransform) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/addSublayer(_:)
 func (l CALayer) AddSublayer(layer ICALayer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("addSublayer:"), layer)
+	objc.Send[struct{}](l.ID, objc.Sel("addSublayer:"), layer)
 }
 
 // Detaches the layer from its parent layer.
@@ -1191,7 +1191,7 @@ func (l CALayer) AddSublayer(layer ICALayer) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/removeFromSuperlayer()
 func (l CALayer) RemoveFromSuperlayer() {
-	objc.Send[objc.ID](l.ID, objc.Sel("removeFromSuperlayer"))
+	objc.Send[struct{}](l.ID, objc.Sel("removeFromSuperlayer"))
 }
 
 // Inserts the specified layer into the receiver’s list of sublayers at the
@@ -1204,7 +1204,7 @@ func (l CALayer) RemoveFromSuperlayer() {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/insertSublayer(_:at:)
 func (l CALayer) InsertSublayerAtIndex(layer ICALayer, idx uint32) {
-	objc.Send[objc.ID](l.ID, objc.Sel("insertSublayer:atIndex:"), layer, idx)
+	objc.Send[struct{}](l.ID, objc.Sel("insertSublayer:atIndex:"), layer, idx)
 }
 
 // Inserts the specified sublayer below a different sublayer that already
@@ -1223,7 +1223,7 @@ func (l CALayer) InsertSublayerAtIndex(layer ICALayer, idx uint32) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/insertSublayer(_:below:)
 func (l CALayer) InsertSublayerBelow(layer ICALayer, sibling ICALayer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("insertSublayer:below:"), layer, sibling)
+	objc.Send[struct{}](l.ID, objc.Sel("insertSublayer:below:"), layer, sibling)
 }
 
 // Inserts the specified sublayer above a different sublayer that already
@@ -1242,7 +1242,7 @@ func (l CALayer) InsertSublayerBelow(layer ICALayer, sibling ICALayer) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/insertSublayer(_:above:)
 func (l CALayer) InsertSublayerAbove(layer ICALayer, sibling ICALayer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("insertSublayer:above:"), layer, sibling)
+	objc.Send[struct{}](l.ID, objc.Sel("insertSublayer:above:"), layer, sibling)
 }
 
 // Replaces the specified sublayer with a different layer object.
@@ -1258,7 +1258,7 @@ func (l CALayer) InsertSublayerAbove(layer ICALayer, sibling ICALayer) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/replaceSublayer(_:with:)
 func (l CALayer) ReplaceSublayerWith(oldLayer ICALayer, newLayer ICALayer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("replaceSublayer:with:"), oldLayer, newLayer)
+	objc.Send[struct{}](l.ID, objc.Sel("replaceSublayer:with:"), oldLayer, newLayer)
 }
 
 // Marks the layer’s contents as needing to be updated.
@@ -1273,7 +1273,7 @@ func (l CALayer) ReplaceSublayerWith(oldLayer ICALayer, newLayer ICALayer) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/setNeedsDisplay()
 func (l CALayer) SetNeedsDisplay() {
-	objc.Send[objc.ID](l.ID, objc.Sel("setNeedsDisplay"))
+	objc.Send[struct{}](l.ID, objc.Sel("setNeedsDisplay"))
 }
 
 // Marks the region within the specified rectangle as needing to be updated.
@@ -1283,7 +1283,7 @@ func (l CALayer) SetNeedsDisplay() {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/setNeedsDisplay(_:)
 func (l CALayer) SetNeedsDisplayInRect(r corefoundation.CGRect) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setNeedsDisplayInRect:"), r)
+	objc.Send[struct{}](l.ID, objc.Sel("setNeedsDisplayInRect:"), r)
 }
 
 // Initiates the update process for a layer if it is currently marked as
@@ -1299,7 +1299,7 @@ func (l CALayer) SetNeedsDisplayInRect(r corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/displayIfNeeded()
 func (l CALayer) DisplayIfNeeded() {
-	objc.Send[objc.ID](l.ID, objc.Sel("displayIfNeeded"))
+	objc.Send[struct{}](l.ID, objc.Sel("displayIfNeeded"))
 }
 
 // Returns a Boolean indicating whether the layer has been marked as needing
@@ -1337,7 +1337,7 @@ func (l CALayer) NeedsDisplay() bool {
 // [kCATransition]: https://developer.apple.com/documentation/QuartzCore/kCATransition
 // [kCATransactionAnimationDuration]: https://developer.apple.com/documentation/QuartzCore/kCATransactionAnimationDuration
 func (l CALayer) AddAnimationForKey(anim ICAAnimation, key string) {
-	objc.Send[objc.ID](l.ID, objc.Sel("addAnimation:forKey:"), anim, objc.String(key))
+	objc.Send[struct{}](l.ID, objc.Sel("addAnimation:forKey:"), anim, objc.String(key))
 }
 
 // Returns the animation object with the specified identifier.
@@ -1367,7 +1367,7 @@ func (l CALayer) AnimationForKey(key string) ICAAnimation {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/removeAllAnimations()
 func (l CALayer) RemoveAllAnimations() {
-	objc.Send[objc.ID](l.ID, objc.Sel("removeAllAnimations"))
+	objc.Send[struct{}](l.ID, objc.Sel("removeAllAnimations"))
 }
 
 // Remove the animation object with the specified key.
@@ -1376,7 +1376,7 @@ func (l CALayer) RemoveAllAnimations() {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/removeAnimation(forKey:)
 func (l CALayer) RemoveAnimationForKey(key string) {
-	objc.Send[objc.ID](l.ID, objc.Sel("removeAnimationForKey:"), objc.String(key))
+	objc.Send[struct{}](l.ID, objc.Sel("removeAnimationForKey:"), objc.String(key))
 }
 
 // Returns an array of strings that identify the animations currently attached
@@ -1415,7 +1415,7 @@ func (l CALayer) AnimationKeys() []string {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/setNeedsLayout()
 func (l CALayer) SetNeedsLayout() {
-	objc.Send[objc.ID](l.ID, objc.Sel("setNeedsLayout"))
+	objc.Send[struct{}](l.ID, objc.Sel("setNeedsLayout"))
 }
 
 // Tells the layer to update its layout.
@@ -1435,7 +1435,7 @@ func (l CALayer) SetNeedsLayout() {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/layoutSublayers()
 func (l CALayer) LayoutSublayers() {
-	objc.Send[objc.ID](l.ID, objc.Sel("layoutSublayers"))
+	objc.Send[struct{}](l.ID, objc.Sel("layoutSublayers"))
 }
 
 // Recalculate the receiver’s layout, if required.
@@ -1448,7 +1448,7 @@ func (l CALayer) LayoutSublayers() {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/layoutIfNeeded()
 func (l CALayer) LayoutIfNeeded() {
-	objc.Send[objc.ID](l.ID, objc.Sel("layoutIfNeeded"))
+	objc.Send[struct{}](l.ID, objc.Sel("layoutIfNeeded"))
 }
 
 // Returns a Boolean indicating whether the layer has been marked as needing a
@@ -1479,7 +1479,7 @@ func (l CALayer) NeedsLayout() bool {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/resize(withOldSuperlayerSize:)
 func (l CALayer) ResizeWithOldSuperlayerSize(size corefoundation.CGSize) {
-	objc.Send[objc.ID](l.ID, objc.Sel("resizeWithOldSuperlayerSize:"), size)
+	objc.Send[struct{}](l.ID, objc.Sel("resizeWithOldSuperlayerSize:"), size)
 }
 
 // Informs the receiver’s sublayers that the receiver’s size has changed.
@@ -1496,7 +1496,7 @@ func (l CALayer) ResizeWithOldSuperlayerSize(size corefoundation.CGSize) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/resizeSublayers(withOldSize:)
 func (l CALayer) ResizeSublayersWithOldSize(size corefoundation.CGSize) {
-	objc.Send[objc.ID](l.ID, objc.Sel("resizeSublayersWithOldSize:"), size)
+	objc.Send[struct{}](l.ID, objc.Sel("resizeSublayersWithOldSize:"), size)
 }
 
 // Returns the preferred size of the layer in the coordinate space of its
@@ -1540,7 +1540,7 @@ func (l CALayer) PreferredFrameSize() corefoundation.CGSize {
 //
 // [Core Animation Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40004514
 func (l CALayer) AddConstraint(c ICAConstraint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("addConstraint:"), c)
+	objc.Send[struct{}](l.ID, objc.Sel("addConstraint:"), c)
 }
 
 // Returns the action object assigned to the specified key.
@@ -1830,7 +1830,7 @@ func (l CALayer) ContainsPoint(p corefoundation.CGPoint) bool {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/scroll(_:)
 func (l CALayer) ScrollPoint(p corefoundation.CGPoint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("scrollPoint:"), p)
+	objc.Send[struct{}](l.ID, objc.Sel("scrollPoint:"), p)
 }
 
 // Initiates a scroll in the layer’s closest ancestor scroll layer so that
@@ -1845,7 +1845,7 @@ func (l CALayer) ScrollPoint(p corefoundation.CGPoint) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayer/scrollRectToVisible(_:)
 func (l CALayer) ScrollRectToVisible(r corefoundation.CGRect) {
-	objc.Send[objc.ID](l.ID, objc.Sel("scrollRectToVisible:"), r)
+	objc.Send[struct{}](l.ID, objc.Sel("scrollRectToVisible:"), r)
 }
 
 // Returns a Boolean indicating whether the value of the specified key should
@@ -1935,12 +1935,12 @@ func (l CALayer) TimeOffset() corefoundation.CFTimeInterval {
 	return corefoundation.CFTimeInterval(rv)
 }
 func (l CALayer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Sets the value of the property identified by the given key. [Full Topic]
 func (l CALayer) SetValueForKey(value objectivec.IObject, key string) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](l.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
 }
 
 // Returns the value of the property identified by the given key. [Full Topic]

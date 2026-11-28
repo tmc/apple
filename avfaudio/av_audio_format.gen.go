@@ -748,7 +748,7 @@ func (a AVAudioFormat) InitWithFormatDescriptionChecked(formatDescription coreme
 	return a.InitWithFormatDescription(formatDescription), nil
 }
 func (a AVAudioFormat) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The audio format properties of a stream of audio data.

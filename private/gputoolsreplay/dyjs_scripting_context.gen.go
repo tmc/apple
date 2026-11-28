@@ -166,7 +166,7 @@ func (d DYJSScriptingContext) CanCachedStringFromString() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_cachedStringFromString:"))
 }
 func (d DYJSScriptingContext) _clearCache() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_clearCache"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_clearCache"))
 }
 
 // ClearCache is an exported wrapper for the private method _clearCache.
@@ -184,7 +184,7 @@ func (d DYJSScriptingContext) CanClearCache() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_clearCache"))
 }
 func (d DYJSScriptingContext) AllocNewContext() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allocNewContext"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("allocNewContext"))
 }
 func (d DYJSScriptingContext) CallFunctionWithArguments(function objectivec.IObject, arguments objectivec.IObject) float64 {
 	rv := objc.SendIfResponds[float64](d.ID, objc.Sel("callFunction:withArguments:"), function, arguments)
@@ -216,27 +216,27 @@ func (d DYJSScriptingContext) GetValue(value objectivec.IObject) objectivec.IObj
 }
 func (d DYJSScriptingContext) SetExceptionHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setExceptionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setExceptionHandler:"), _block0)
 }
 func (d DYJSScriptingContext) SetGlobalDoubleValue(double string, value float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setGlobalDouble:value:"), unsafe.Pointer(unsafe.StringData(double+"\x00")), value)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setGlobalDouble:value:"), unsafe.Pointer(unsafe.StringData(double+"\x00")), value)
 }
 func (d DYJSScriptingContext) SetGlobalJSONObjectValue(jSONObject string, value objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setGlobalJSONObject:value:"), unsafe.Pointer(unsafe.StringData(jSONObject+"\x00")), value)
 	return rv
 }
 func (d DYJSScriptingContext) SetRawArrayValuesWithUint32ValuesAndNumCounters(values objectivec.IObject, uint32Values *uint32, counters uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRawArrayValues:withUint32Values:andNumCounters:"), values, uint32Values, counters)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRawArrayValues:withUint32Values:andNumCounters:"), values, unsafe.Pointer(uint32Values), counters)
 }
 func (d DYJSScriptingContext) SetRawArrayValuesWithUint64ValuesAndNumCounters(values objectivec.IObject, uint64Values *uint64, counters uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRawArrayValues:withUint64Values:andNumCounters:"), values, uint64Values, counters)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRawArrayValues:withUint64Values:andNumCounters:"), values, unsafe.Pointer(uint64Values), counters)
 }
 func (d DYJSScriptingContext) SetValueValue(value objectivec.IObject, value2 objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setValue:value:"), value, value2)
 	return objectivec.Object{ID: rv}
 }
 func (d DYJSScriptingContext) SetValues(values objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setValues:"), values)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setValues:"), values)
 }
 
 func (_DYJSScriptingContextClass DYJSScriptingContextClass) SharedContext() DYJSScriptingContext {

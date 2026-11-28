@@ -261,35 +261,35 @@ func (g GTMioUSCTraceData) CostForScopeScopeIdentifierCost(scope uint16, identif
 }
 func (g GTMioUSCTraceData) EnumerateCliquesForTimeRangeBeginEndEnumerator(begin uint64, end uint64, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateCliquesForTimeRangeBegin:end:enumerator:"), begin, end, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateCliquesForTimeRangeBegin:end:enumerator:"), begin, end, _block2)
 }
 func (g GTMioUSCTraceData) EnumerateInstructionTracesForCliqueRequiresTimestampsEnumerator(clique *GTMioUSCCliqueMetadata, timestamps bool, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateInstructionTracesForClique:requiresTimestamps:enumerator:"), clique, timestamps, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionTracesForClique:requiresTimestamps:enumerator:"), clique, timestamps, _block2)
 }
 func (g GTMioUSCTraceData) EnumerateKickAtFunctionIndexEnumerator(index uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, _block1)
 }
 func (g GTMioUSCTraceData) EnumerateKickCliquesEnumerator(cliques *GTMioUSCKickMetadata, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateKickCliques:enumerator:"), cliques, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickCliques:enumerator:"), cliques, _block1)
 }
 func (g GTMioUSCTraceData) EnumerateKickCliquesAtFunctionIndexDataMasterEnumerator(index uint32, master uint16, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateKickCliquesAtFunctionIndex:dataMaster:enumerator:"), index, master, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickCliquesAtFunctionIndex:dataMaster:enumerator:"), index, master, _block2)
 }
 func (g GTMioUSCTraceData) EnumerateKickTilesEnumerator(tiles *GTMioUSCKickMetadata, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateKickTiles:enumerator:"), tiles, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickTiles:enumerator:"), tiles, _block1)
 }
 func (g GTMioUSCTraceData) EnumerateKickTilesAtFunctionIndexDataMasterEnumerator(index uint32, master uint16, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateKickTilesAtFunctionIndex:dataMaster:enumerator:"), index, master, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickTilesAtFunctionIndex:dataMaster:enumerator:"), index, master, _block2)
 }
 func (g GTMioUSCTraceData) EnumerateTileCliquesEnumerator(cliques *GTMioUSCTileMetadata, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateTileCliques:enumerator:"), cliques, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateTileCliques:enumerator:"), cliques, _block1)
 }
 func (g GTMioUSCTraceData) FirstBinaryAddressForCliqueAtIndex(index uint32) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("firstBinaryAddressForCliqueAtIndex:"), index)

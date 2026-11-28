@@ -206,7 +206,7 @@ func (c CaptureMTL4Archive) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4Archive) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4Archive) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4Archive {
 	rv := objc.SendIfResponds[CaptureMTL4Archive](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

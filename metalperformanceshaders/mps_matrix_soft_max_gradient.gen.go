@@ -170,7 +170,7 @@ func NewMatrixSoftMaxGradientWithDevice(device metal.MTLDevice) MPSMatrixSoftMax
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/encode(to:gradientMatrix:forwardOutputMatrix:resultMatrix:)
 func (m MPSMatrixSoftMaxGradient) EncodeToCommandBufferGradientMatrixForwardOutputMatrixResultMatrix(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, forwardOutputMatrix IMPSMatrix, resultMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:gradientMatrix:forwardOutputMatrix:resultMatrix:"), commandBuffer, gradientMatrix, forwardOutputMatrix, resultMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:gradientMatrix:forwardOutputMatrix:resultMatrix:"), commandBuffer, gradientMatrix, forwardOutputMatrix, resultMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSoftMaxGradient/sourceColumns

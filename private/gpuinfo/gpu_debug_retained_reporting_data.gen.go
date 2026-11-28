@@ -128,10 +128,10 @@ func NewGPUDebugRetainedReportingDataWithValue(init_ objectivec.IObject) GPUDebu
 }
 
 func (g GPUDebugRetainedReportingData) AddUsedBuffer(buffer MetalBuffer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addUsedBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addUsedBuffer:"), buffer)
 }
 func (g GPUDebugRetainedReportingData) SetEncoderLabelForIndexEncoderIndex(index objectivec.IObject, index2 uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setEncoderLabelForIndex:encoderIndex:"), index, index2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setEncoderLabelForIndex:encoderIndex:"), index, index2)
 }
 func (g GPUDebugRetainedReportingData) InitWithValue(init_ objectivec.IObject) GPUDebugRetainedReportingData {
 	rv := objc.SendIfResponds[GPUDebugRetainedReportingData](g.ID, objc.Sel("init:"), init_)

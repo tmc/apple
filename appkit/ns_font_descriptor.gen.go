@@ -525,7 +525,7 @@ func (f NSFontDescriptor) InitWithCoder(coder foundation.INSCoder) NSFontDescrip
 	return rv
 }
 func (f NSFontDescriptor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a font descriptor that contains the text style.

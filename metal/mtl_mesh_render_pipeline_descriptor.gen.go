@@ -281,7 +281,7 @@ func NewMeshRenderPipelineDescriptor() MTLMeshRenderPipelineDescriptor {
 
 // See: https://developer.apple.com/documentation/Metal/MTLMeshRenderPipelineDescriptor/reset()
 func (m MTLMeshRenderPipelineDescriptor) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // See: https://developer.apple.com/documentation/Metal/MTLMeshRenderPipelineDescriptor/binaryArchives

@@ -109,7 +109,7 @@ func (g GTRemoteDeviceBrowserXPCProxy) AllDevices() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTRemoteDeviceBrowserXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTRemoteDeviceBrowserXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)

@@ -727,7 +727,7 @@ func (m NSManagedObject) HasFaultForRelationshipNamed(key string) bool {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/awakeFromFetch()
 func (m NSManagedObject) AwakeFromFetch() {
-	objc.Send[objc.ID](m.ID, objc.Sel("awakeFromFetch"))
+	objc.Send[struct{}](m.ID, objc.Sel("awakeFromFetch"))
 }
 
 // Provides an opportunity to add code into the life cycle of the managed
@@ -764,7 +764,7 @@ func (m NSManagedObject) AwakeFromFetch() {
 //
 // [NSArrayController]: https://developer.apple.com/documentation/AppKit/NSArrayController
 func (m NSManagedObject) AwakeFromInsert() {
-	objc.Send[objc.ID](m.ID, objc.Sel("awakeFromInsert"))
+	objc.Send[struct{}](m.ID, objc.Sel("awakeFromInsert"))
 }
 
 // Provides an opportunity to add code into the life cycle of the managed
@@ -791,7 +791,7 @@ func (m NSManagedObject) AwakeFromInsert() {
 //
 // [NSSnapshotEventType]: https://developer.apple.com/documentation/CoreData/NSSnapshotEventType
 func (m NSManagedObject) AwakeFromSnapshotEvents(flags NSSnapshotEventType) {
-	objc.Send[objc.ID](m.ID, objc.Sel("awakeFromSnapshotEvents:"), flags)
+	objc.Send[struct{}](m.ID, objc.Sel("awakeFromSnapshotEvents:"), flags)
 }
 
 // Returns a dictionary containing the keys and new values of persistent
@@ -884,7 +884,7 @@ func (m NSManagedObject) CommittedValuesForKeys(keys []string) foundation.INSDic
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/prepareForDeletion()
 func (m NSManagedObject) PrepareForDeletion() {
-	objc.Send[objc.ID](m.ID, objc.Sel("prepareForDeletion"))
+	objc.Send[struct{}](m.ID, objc.Sel("prepareForDeletion"))
 }
 
 // Provides an opportunity to add code into the life cycle of the managed
@@ -924,7 +924,7 @@ func (m NSManagedObject) PrepareForDeletion() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/willSave()
 func (m NSManagedObject) WillSave() {
-	objc.Send[objc.ID](m.ID, objc.Sel("willSave"))
+	objc.Send[struct{}](m.ID, objc.Sel("willSave"))
 }
 
 // Provides an opportunity to add code into the life cycle of the managed
@@ -957,7 +957,7 @@ func (m NSManagedObject) WillSave() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/didSave()
 func (m NSManagedObject) DidSave() {
-	objc.Send[objc.ID](m.ID, objc.Sel("didSave"))
+	objc.Send[struct{}](m.ID, objc.Sel("didSave"))
 }
 
 // Provides an opportunity to add code into the life cycle of the managed
@@ -972,7 +972,7 @@ func (m NSManagedObject) DidSave() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/willTurnIntoFault()
 func (m NSManagedObject) WillTurnIntoFault() {
-	objc.Send[objc.ID](m.ID, objc.Sel("willTurnIntoFault"))
+	objc.Send[struct{}](m.ID, objc.Sel("willTurnIntoFault"))
 }
 
 // Provides an opportunity to add code into the life cycle of the managed
@@ -987,7 +987,7 @@ func (m NSManagedObject) WillTurnIntoFault() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/didTurnIntoFault()
 func (m NSManagedObject) DidTurnIntoFault() {
-	objc.Send[objc.ID](m.ID, objc.Sel("didTurnIntoFault"))
+	objc.Send[struct{}](m.ID, objc.Sel("didTurnIntoFault"))
 }
 
 // Returns the value for the specified property from the managed object’s
@@ -1089,7 +1089,7 @@ func (m NSManagedObject) PrimitiveValueForKey(key string) objectivec.IObject {
 // [didChangeValue(forKey:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/didChangeValue(forKey:)
 // [willChangeValue(forKey:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/willChangeValue(forKey:)
 func (m NSManagedObject) SetPrimitiveValueForKey(value objectivec.IObject, key string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setPrimitiveValue:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](m.ID, objc.Sel("setPrimitiveValue:forKey:"), value, objc.String(key))
 }
 
 // Returns the object IDs for all of the managed objects that are in the named
@@ -1195,7 +1195,7 @@ func (m NSManagedObject) ValidateForUpdate() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/didAccessValue(forKey:)
 func (m NSManagedObject) DidAccessValueForKey(key string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("didAccessValueForKey:"), objc.String(key))
+	objc.Send[struct{}](m.ID, objc.Sel("didAccessValueForKey:"), objc.String(key))
 }
 
 // Returns the observation info of the managed object.
@@ -1230,7 +1230,7 @@ func (m NSManagedObject) ObservationInfo() unsafe.Pointer {
 //
 // [Key-Value Observing Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/KeyValueObserving.html#//apple_ref/doc/uid/10000177i
 func (m NSManagedObject) SetObservationInfo(inObservationInfo unsafe.Pointer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObservationInfo:"), inObservationInfo)
+	objc.Send[struct{}](m.ID, objc.Sel("setObservationInfo:"), inObservationInfo)
 }
 
 // Provides support for key-value observing access notification.
@@ -1245,7 +1245,7 @@ func (m NSManagedObject) SetObservationInfo(inObservationInfo unsafe.Pointer) {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObject/willAccessValue(forKey:)
 func (m NSManagedObject) WillAccessValueForKey(key string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("willAccessValueForKey:"), objc.String(key))
+	objc.Send[struct{}](m.ID, objc.Sel("willAccessValueForKey:"), objc.String(key))
 }
 
 // Provides an opportunity to respond when a change was made to a specified
@@ -1269,7 +1269,7 @@ func (m NSManagedObject) WillAccessValueForKey(key string) {
 // [NSKeyValueSetMutationKind]: https://developer.apple.com/documentation/Foundation/NSKeyValueSetMutationKind
 // [Key-Value Observing Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/KeyValueObserving.html#//apple_ref/doc/uid/10000177i
 func (m NSManagedObject) DidChangeValueForKeyWithSetMutationUsingObjects(inKey string, inMutationKind uint, inObjects foundation.INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("didChangeValueForKey:withSetMutation:usingObjects:"), objc.String(inKey), inMutationKind, inObjects)
+	objc.Send[struct{}](m.ID, objc.Sel("didChangeValueForKey:withSetMutation:usingObjects:"), objc.String(inKey), inMutationKind, inObjects)
 }
 
 // Provides an opportunity to respond when a change is about to be made to a
@@ -1293,7 +1293,7 @@ func (m NSManagedObject) DidChangeValueForKeyWithSetMutationUsingObjects(inKey s
 // [NSKeyValueSetMutationKind]: https://developer.apple.com/documentation/Foundation/NSKeyValueSetMutationKind
 // [Key-Value Observing Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/KeyValueObserving.html#//apple_ref/doc/uid/10000177i
 func (m NSManagedObject) WillChangeValueForKeyWithSetMutationUsingObjects(inKey string, inMutationKind uint, inObjects foundation.INSSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("willChangeValueForKey:withSetMutation:usingObjects:"), objc.String(inKey), inMutationKind, inObjects)
+	objc.Send[struct{}](m.ID, objc.Sel("willChangeValueForKey:withSetMutation:usingObjects:"), objc.String(inKey), inMutationKind, inObjects)
 }
 
 // Returns the entity description that is associated with this subclass.

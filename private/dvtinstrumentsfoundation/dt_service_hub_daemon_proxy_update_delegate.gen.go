@@ -110,7 +110,7 @@ func NewDTServiceHubDaemonProxyUpdateDelegate() DTServiceHubDaemonProxyUpdateDel
 }
 
 func (d DTServiceHubDaemonProxyUpdateDelegate) RefreshContentsForDataTypeUserInfo(type_ uint32, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("refreshContentsForDataType:userInfo:"), type_, info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("refreshContentsForDataType:userInfo:"), type_, info)
 }
 
 func (d DTServiceHubDaemonProxyUpdateDelegate) Channel() unsafe.Pointer {

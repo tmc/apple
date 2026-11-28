@@ -97,7 +97,7 @@ func NewTTSSpeechThread() TTSSpeechThread {
 }
 
 func (t TTSSpeechThread) Stop() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stop"))
 }
 
 func (t TTSSpeechThread) Voucher() objectivec.Object {

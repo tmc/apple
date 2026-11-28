@@ -125,21 +125,21 @@ func (g GTServiceProviderXPCProxy) AllServices() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTServiceProviderXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTServiceProviderXPCProxy) DeregisterService(service uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterService:"), service)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterService:"), service)
 }
 func (g GTServiceProviderXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)
 	return rv
 }
 func (g GTServiceProviderXPCProxy) RegisterServiceForProcess(service objectivec.IObject, process objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerService:forProcess:"), service, process)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("registerService:forProcess:"), service, process)
 }
 func (g GTServiceProviderXPCProxy) WaitForServiceCompletionHandler(service objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitForService:completionHandler:"), service, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitForService:completionHandler:"), service, _block1)
 }
 func (g GTServiceProviderXPCProxy) WaitForServiceError(service objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID

@@ -1264,7 +1264,7 @@ func (u URLSession) WebSocketTaskWithURLProtocols(url INSURL, protocols []string
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/finishTasksAndInvalidate()
 func (u URLSession) FinishTasksAndInvalidate() {
-	objc.Send[objc.ID](u.ID, objc.Sel("finishTasksAndInvalidate"))
+	objc.Send[struct{}](u.ID, objc.Sel("finishTasksAndInvalidate"))
 }
 
 // Flushes cookies and credentials to disk, clears transient caches, and
@@ -1276,7 +1276,7 @@ func (u URLSession) FinishTasksAndInvalidate() {
 // See: https://developer.apple.com/documentation/Foundation/URLSession/flush(completionHandler:)
 func (u URLSession) FlushWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("flushWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("flushWithCompletionHandler:"), _block0)
 }
 
 // Asynchronously calls a completion callback with all data, upload, and
@@ -1294,7 +1294,7 @@ func (u URLSession) FlushWithCompletionHandler(completionHandler VoidHandler) {
 // See: https://developer.apple.com/documentation/Foundation/URLSession/getTasksWithCompletionHandler(_:)
 func (u URLSession) GetTasksWithCompletionHandler(completionHandler NSURLSessionDataTaskArrayNSURLSessionUploadTaskArrayNSURLSessionDownloadTaskArrayHandler) {
 	_block0, _ := NewNSURLSessionDataTaskArrayNSURLSessionUploadTaskArrayNSURLSessionDownloadTaskArrayBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getTasksWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("getTasksWithCompletionHandler:"), _block0)
 }
 
 // Asynchronously calls a completion callback with all tasks in a session
@@ -1304,7 +1304,7 @@ func (u URLSession) GetTasksWithCompletionHandler(completionHandler NSURLSession
 // See: https://developer.apple.com/documentation/Foundation/URLSession/getAllTasks(completionHandler:)
 func (u URLSession) GetAllTasksWithCompletionHandler(completionHandler NSURLSessionTaskArrayHandler) {
 	_block0, _ := NewNSURLSessionTaskArrayBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getAllTasksWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("getAllTasksWithCompletionHandler:"), _block0)
 }
 
 // Cancels all outstanding tasks and then invalidates the session.
@@ -1319,7 +1319,7 @@ func (u URLSession) GetAllTasksWithCompletionHandler(completionHandler NSURLSess
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSession/invalidateAndCancel()
 func (u URLSession) InvalidateAndCancel() {
-	objc.Send[objc.ID](u.ID, objc.Sel("invalidateAndCancel"))
+	objc.Send[struct{}](u.ID, objc.Sel("invalidateAndCancel"))
 }
 
 // Empties all cookies, caches and credential stores, removes disk files,
@@ -1332,7 +1332,7 @@ func (u URLSession) InvalidateAndCancel() {
 // See: https://developer.apple.com/documentation/Foundation/URLSession/reset(completionHandler:)
 func (u URLSession) ResetWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("resetWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("resetWithCompletionHandler:"), _block0)
 }
 
 // A copy of the configuration object for this session.

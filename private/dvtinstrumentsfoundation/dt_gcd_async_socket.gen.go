@@ -397,8 +397,8 @@ type IDtGCDAsyncSocket interface {
 	ErrnoError() objectivec.IObject
 	ErrnoErrorWithReason(reason objectivec.IObject) objectivec.IObject
 	FlushSSLBuffers()
-	GetDelegateDelegateQueue(delegate []objectivec.IObject, queue []objectivec.IObject)
-	GetInterfaceAddress4Address6FromDescriptionPort(address4 []objectivec.IObject, address6 []objectivec.IObject, description objectivec.IObject, port uint16)
+	GetDelegateDelegateQueue(delegate *objc.ID, queue *objc.ID)
+	GetInterfaceAddress4Address6FromDescriptionPort(address4 *objc.ID, address6 *objc.ID, description objectivec.IObject, port uint16)
 	IsConnected() bool
 	IsDisconnected() bool
 	IsIPv4() bool
@@ -554,13 +554,13 @@ func (d DtGCDAsyncSocket) BadParamError(error_ objectivec.IObject) objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 func (d DtGCDAsyncSocket) CloseWithError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("closeWithError:"), error_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("closeWithError:"), error_)
 }
 func (d DtGCDAsyncSocket) CompleteCurrentRead() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("completeCurrentRead"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("completeCurrentRead"))
 }
 func (d DtGCDAsyncSocket) CompleteCurrentWrite() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("completeCurrentWrite"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("completeCurrentWrite"))
 }
 func (d DtGCDAsyncSocket) ConnectTimeoutError() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("connectTimeoutError"))
@@ -694,59 +694,59 @@ func (d DtGCDAsyncSocket) ConnectionClosedError() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DtGCDAsyncSocket) DidConnect(connect int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("didConnect:"), connect)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("didConnect:"), connect)
 }
 func (d DtGCDAsyncSocket) DidNotConnectError(connect int32, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("didNotConnect:error:"), connect, error_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("didNotConnect:error:"), connect, error_)
 }
 func (d DtGCDAsyncSocket) Disconnect() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("disconnect"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("disconnect"))
 }
 func (d DtGCDAsyncSocket) DisconnectAfterReading() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("disconnectAfterReading"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("disconnectAfterReading"))
 }
 func (d DtGCDAsyncSocket) DisconnectAfterReadingAndWriting() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("disconnectAfterReadingAndWriting"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("disconnectAfterReadingAndWriting"))
 }
 func (d DtGCDAsyncSocket) DisconnectAfterWriting() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("disconnectAfterWriting"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("disconnectAfterWriting"))
 }
 func (d DtGCDAsyncSocket) DoAccept(accept int32) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("doAccept:"), accept)
 	return rv
 }
 func (d DtGCDAsyncSocket) DoConnectTimeout() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doConnectTimeout"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doConnectTimeout"))
 }
 func (d DtGCDAsyncSocket) DoReadData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doReadData"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doReadData"))
 }
 func (d DtGCDAsyncSocket) DoReadEOF() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doReadEOF"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doReadEOF"))
 }
 func (d DtGCDAsyncSocket) DoReadTimeout() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doReadTimeout"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doReadTimeout"))
 }
 func (d DtGCDAsyncSocket) DoReadTimeoutWithExtension(extension float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doReadTimeoutWithExtension:"), extension)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doReadTimeoutWithExtension:"), extension)
 }
 func (d DtGCDAsyncSocket) DoWriteData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doWriteData"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doWriteData"))
 }
 func (d DtGCDAsyncSocket) DoWriteTimeout() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doWriteTimeout"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doWriteTimeout"))
 }
 func (d DtGCDAsyncSocket) DoWriteTimeoutWithExtension(extension float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("doWriteTimeoutWithExtension:"), extension)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("doWriteTimeoutWithExtension:"), extension)
 }
 func (d DtGCDAsyncSocket) EndConnectTimeout() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("endConnectTimeout"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("endConnectTimeout"))
 }
 func (d DtGCDAsyncSocket) EndCurrentRead() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("endCurrentRead"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("endCurrentRead"))
 }
 func (d DtGCDAsyncSocket) EndCurrentWrite() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("endCurrentWrite"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("endCurrentWrite"))
 }
 func (d DtGCDAsyncSocket) ErrnoError() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("errnoError"))
@@ -757,13 +757,13 @@ func (d DtGCDAsyncSocket) ErrnoErrorWithReason(reason objectivec.IObject) object
 	return objectivec.Object{ID: rv}
 }
 func (d DtGCDAsyncSocket) FlushSSLBuffers() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("flushSSLBuffers"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("flushSSLBuffers"))
 }
-func (d DtGCDAsyncSocket) GetDelegateDelegateQueue(delegate []objectivec.IObject, queue []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getDelegate:delegateQueue:"), objectivec.IObjectSliceToNSArray(delegate), objectivec.IObjectSliceToNSArray(queue))
+func (d DtGCDAsyncSocket) GetDelegateDelegateQueue(delegate *objc.ID, queue *objc.ID) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("getDelegate:delegateQueue:"), unsafe.Pointer(delegate), unsafe.Pointer(queue))
 }
-func (d DtGCDAsyncSocket) GetInterfaceAddress4Address6FromDescriptionPort(address4 []objectivec.IObject, address6 []objectivec.IObject, description objectivec.IObject, port uint16) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getInterfaceAddress4:address6:fromDescription:port:"), objectivec.IObjectSliceToNSArray(address4), objectivec.IObjectSliceToNSArray(address6), description, port)
+func (d DtGCDAsyncSocket) GetInterfaceAddress4Address6FromDescriptionPort(address4 *objc.ID, address6 *objc.ID, description objectivec.IObject, port uint16) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("getInterfaceAddress4:address6:fromDescription:port:"), unsafe.Pointer(address4), unsafe.Pointer(address6), description, port)
 }
 func (d DtGCDAsyncSocket) LocalHost4() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("localHost4"))
@@ -798,25 +798,25 @@ func (d DtGCDAsyncSocket) LocalPortFromSocket6(socket6 int32) uint16 {
 	return rv
 }
 func (d DtGCDAsyncSocket) LookupDidFail(lookup int32, fail objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("lookup:didFail:"), lookup, fail)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("lookup:didFail:"), lookup, fail)
 }
 func (d DtGCDAsyncSocket) LookupDidSucceedWithAddress4Address6(lookup int32, address4 objectivec.IObject, address6 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("lookup:didSucceedWithAddress4:address6:"), lookup, address4, address6)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("lookup:didSucceedWithAddress4:address6:"), lookup, address4, address6)
 }
 func (d DtGCDAsyncSocket) MarkSocketQueueTargetQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("markSocketQueueTargetQueue:"), queue)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("markSocketQueueTargetQueue:"), queue)
 }
 func (d DtGCDAsyncSocket) MaybeClose() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("maybeClose"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("maybeClose"))
 }
 func (d DtGCDAsyncSocket) MaybeDequeueRead() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("maybeDequeueRead"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("maybeDequeueRead"))
 }
 func (d DtGCDAsyncSocket) MaybeDequeueWrite() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("maybeDequeueWrite"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("maybeDequeueWrite"))
 }
 func (d DtGCDAsyncSocket) MaybeStartTLS() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("maybeStartTLS"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("maybeStartTLS"))
 }
 func (d DtGCDAsyncSocket) OtherError(error_ objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("otherError:"), error_)
@@ -824,7 +824,7 @@ func (d DtGCDAsyncSocket) OtherError(error_ objectivec.IObject) objectivec.IObje
 }
 func (d DtGCDAsyncSocket) PerformBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("performBlock:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("performBlock:"), _block0)
 }
 func (d DtGCDAsyncSocket) PreConnectWithInterfaceError(interface_ objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -840,39 +840,39 @@ func (d DtGCDAsyncSocket) PreConnectWithInterfaceError(interface_ objectivec.IOb
 
 }
 func (d DtGCDAsyncSocket) ProgressOfReadReturningTagBytesDoneTotal(tag *int64, done *uint64, total *uint64) float32 {
-	rv := objc.SendIfResponds[float32](d.ID, objc.Sel("progressOfReadReturningTag:bytesDone:total:"), tag, done, total)
+	rv := objc.SendIfResponds[float32](d.ID, objc.Sel("progressOfReadReturningTag:bytesDone:total:"), tag, unsafe.Pointer(done), unsafe.Pointer(total))
 	return rv
 }
 func (d DtGCDAsyncSocket) ProgressOfWriteReturningTagBytesDoneTotal(tag *int64, done *uint64, total *uint64) float32 {
-	rv := objc.SendIfResponds[float32](d.ID, objc.Sel("progressOfWriteReturningTag:bytesDone:total:"), tag, done, total)
+	rv := objc.SendIfResponds[float32](d.ID, objc.Sel("progressOfWriteReturningTag:bytesDone:total:"), tag, unsafe.Pointer(done), unsafe.Pointer(total))
 	return rv
 }
 func (d DtGCDAsyncSocket) ReadDataToDataWithTimeoutBufferBufferOffsetMaxLengthTag(data objectivec.IObject, timeout float64, buffer objectivec.IObject, offset uint64, length uint64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataToData:withTimeout:buffer:bufferOffset:maxLength:tag:"), data, timeout, buffer, offset, length, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataToData:withTimeout:buffer:bufferOffset:maxLength:tag:"), data, timeout, buffer, offset, length, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataToDataWithTimeoutBufferBufferOffsetTag(data objectivec.IObject, timeout float64, buffer objectivec.IObject, offset uint64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataToData:withTimeout:buffer:bufferOffset:tag:"), data, timeout, buffer, offset, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataToData:withTimeout:buffer:bufferOffset:tag:"), data, timeout, buffer, offset, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataToDataWithTimeoutMaxLengthTag(data objectivec.IObject, timeout float64, length uint64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataToData:withTimeout:maxLength:tag:"), data, timeout, length, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataToData:withTimeout:maxLength:tag:"), data, timeout, length, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataToDataWithTimeoutTag(data objectivec.IObject, timeout float64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataToData:withTimeout:tag:"), data, timeout, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataToData:withTimeout:tag:"), data, timeout, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataToLengthWithTimeoutBufferBufferOffsetTag(length uint64, timeout float64, buffer objectivec.IObject, offset uint64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataToLength:withTimeout:buffer:bufferOffset:tag:"), length, timeout, buffer, offset, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataToLength:withTimeout:buffer:bufferOffset:tag:"), length, timeout, buffer, offset, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataToLengthWithTimeoutTag(length uint64, timeout float64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataToLength:withTimeout:tag:"), length, timeout, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataToLength:withTimeout:tag:"), length, timeout, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataWithTimeoutBufferBufferOffsetMaxLengthTag(timeout float64, buffer objectivec.IObject, offset uint64, length uint64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataWithTimeout:buffer:bufferOffset:maxLength:tag:"), timeout, buffer, offset, length, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataWithTimeout:buffer:bufferOffset:maxLength:tag:"), timeout, buffer, offset, length, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataWithTimeoutBufferBufferOffsetTag(timeout float64, buffer objectivec.IObject, offset uint64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataWithTimeout:buffer:bufferOffset:tag:"), timeout, buffer, offset, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataWithTimeout:buffer:bufferOffset:tag:"), timeout, buffer, offset, tag)
 }
 func (d DtGCDAsyncSocket) ReadDataWithTimeoutTag(timeout float64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataWithTimeout:tag:"), timeout, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataWithTimeout:tag:"), timeout, tag)
 }
 func (d DtGCDAsyncSocket) ReadMaxedOutError() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readMaxedOutError"))
@@ -883,31 +883,31 @@ func (d DtGCDAsyncSocket) ReadTimeoutError() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DtGCDAsyncSocket) ResumeReadSource() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resumeReadSource"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resumeReadSource"))
 }
 func (d DtGCDAsyncSocket) ResumeWriteSource() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resumeWriteSource"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resumeWriteSource"))
 }
 func (d DtGCDAsyncSocket) SetDelegateDelegateQueue(delegate objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setDelegate:delegateQueue:"), delegate, queue)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDelegate:delegateQueue:"), delegate, queue)
 }
 func (d DtGCDAsyncSocket) SetDelegateDelegateQueueSynchronously(delegate objectivec.IObject, queue objectivec.IObject, synchronously bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setDelegate:delegateQueue:synchronously:"), delegate, queue, synchronously)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDelegate:delegateQueue:synchronously:"), delegate, queue, synchronously)
 }
 func (d DtGCDAsyncSocket) SetDelegateSynchronously(delegate objectivec.IObject, synchronously bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setDelegate:synchronously:"), delegate, synchronously)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDelegate:synchronously:"), delegate, synchronously)
 }
 func (d DtGCDAsyncSocket) SetDelegateQueueSynchronously(queue objectivec.IObject, synchronously bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setDelegateQueue:synchronously:"), queue, synchronously)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDelegateQueue:synchronously:"), queue, synchronously)
 }
 func (d DtGCDAsyncSocket) SetupReadAndWriteSourcesForNewlyConnectedSocket(socket int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupReadAndWriteSourcesForNewlyConnectedSocket:"), socket)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setupReadAndWriteSourcesForNewlyConnectedSocket:"), socket)
 }
 func (d DtGCDAsyncSocket) SetupReadTimerWithTimeout(timeout float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupReadTimerWithTimeout:"), timeout)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setupReadTimerWithTimeout:"), timeout)
 }
 func (d DtGCDAsyncSocket) SetupWriteTimerWithTimeout(timeout float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupWriteTimerWithTimeout:"), timeout)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setupWriteTimerWithTimeout:"), timeout)
 }
 func (d DtGCDAsyncSocket) Socket4FD() int32 {
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("socket4FD"))
@@ -930,45 +930,45 @@ func (d DtGCDAsyncSocket) SslError(error_ int32) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DtGCDAsyncSocket) SslReadWithBufferLength(buffer unsafe.Pointer, length *uint64) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("sslReadWithBuffer:length:"), buffer, length)
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("sslReadWithBuffer:length:"), buffer, unsafe.Pointer(length))
 	return rv
 }
 func (d DtGCDAsyncSocket) SslWriteWithBufferLength(buffer unsafe.Pointer, length *uint64) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("sslWriteWithBuffer:length:"), buffer, length)
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("sslWriteWithBuffer:length:"), buffer, unsafe.Pointer(length))
 	return rv
 }
 func (d DtGCDAsyncSocket) Ssl_continueSSLHandshake() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ssl_continueSSLHandshake"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("ssl_continueSSLHandshake"))
 }
 func (d DtGCDAsyncSocket) Ssl_shouldTrustPeerStateIndex(peer bool, index int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ssl_shouldTrustPeer:stateIndex:"), peer, index)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("ssl_shouldTrustPeer:stateIndex:"), peer, index)
 }
 func (d DtGCDAsyncSocket) Ssl_startTLS() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ssl_startTLS"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("ssl_startTLS"))
 }
 func (d DtGCDAsyncSocket) StartConnectTimeout(timeout float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startConnectTimeout:"), timeout)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startConnectTimeout:"), timeout)
 }
 func (d DtGCDAsyncSocket) StartTLS(tls objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startTLS:"), tls)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startTLS:"), tls)
 }
 func (d DtGCDAsyncSocket) SuspendReadSource() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("suspendReadSource"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("suspendReadSource"))
 }
 func (d DtGCDAsyncSocket) SuspendWriteSource() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("suspendWriteSource"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("suspendWriteSource"))
 }
 func (d DtGCDAsyncSocket) SynchronouslySetDelegate(delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("synchronouslySetDelegate:"), delegate)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("synchronouslySetDelegate:"), delegate)
 }
 func (d DtGCDAsyncSocket) SynchronouslySetDelegateDelegateQueue(delegate objectivec.IObject, queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("synchronouslySetDelegate:delegateQueue:"), delegate, queue)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("synchronouslySetDelegate:delegateQueue:"), delegate, queue)
 }
 func (d DtGCDAsyncSocket) SynchronouslySetDelegateQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("synchronouslySetDelegateQueue:"), queue)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("synchronouslySetDelegateQueue:"), queue)
 }
 func (d DtGCDAsyncSocket) UnmarkSocketQueueTargetQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unmarkSocketQueueTargetQueue:"), queue)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unmarkSocketQueueTargetQueue:"), queue)
 }
 func (d DtGCDAsyncSocket) UsingCFStreamForTLS() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("usingCFStreamForTLS"))
@@ -979,7 +979,7 @@ func (d DtGCDAsyncSocket) UsingSecureTransportForTLS() bool {
 	return rv
 }
 func (d DtGCDAsyncSocket) WriteDataWithTimeoutTag(data objectivec.IObject, timeout float64, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("writeData:withTimeout:tag:"), data, timeout, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("writeData:withTimeout:tag:"), data, timeout, tag)
 }
 func (d DtGCDAsyncSocket) WriteTimeoutError() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("writeTimeoutError"))
@@ -1018,12 +1018,12 @@ func (_DtGCDAsyncSocketClass DtGCDAsyncSocketClass) GaiError(error_ int32) objec
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DtGCDAsyncSocketClass.class), objc.Sel("gaiError:"), error_)
 	return objectivec.Object{ID: rv}
 }
-func (_DtGCDAsyncSocketClass DtGCDAsyncSocketClass) GetHostPortFamilyFromAddress(host []objectivec.IObject, port *uint16, family string, address objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_DtGCDAsyncSocketClass.class), objc.Sel("getHost:port:family:fromAddress:"), objectivec.IObjectSliceToNSArray(host), port, unsafe.Pointer(unsafe.StringData(family+"\x00")), address)
+func (_DtGCDAsyncSocketClass DtGCDAsyncSocketClass) GetHostPortFamilyFromAddress(host *objc.ID, port *uint16, family string, address objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DtGCDAsyncSocketClass.class), objc.Sel("getHost:port:family:fromAddress:"), unsafe.Pointer(host), unsafe.Pointer(port), unsafe.Pointer(unsafe.StringData(family+"\x00")), address)
 	return rv
 }
-func (_DtGCDAsyncSocketClass DtGCDAsyncSocketClass) GetHostPortFromAddress(host []objectivec.IObject, port *uint16, address objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_DtGCDAsyncSocketClass.class), objc.Sel("getHost:port:fromAddress:"), objectivec.IObjectSliceToNSArray(host), port, address)
+func (_DtGCDAsyncSocketClass DtGCDAsyncSocketClass) GetHostPortFromAddress(host *objc.ID, port *uint16, address objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DtGCDAsyncSocketClass.class), objc.Sel("getHost:port:fromAddress:"), unsafe.Pointer(host), unsafe.Pointer(port), address)
 	return rv
 }
 func (_DtGCDAsyncSocketClass DtGCDAsyncSocketClass) HostFromAddress(address objectivec.IObject) objectivec.IObject {

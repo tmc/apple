@@ -7,7 +7,6 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coreservices"
 )
 
@@ -907,24 +906,42 @@ func (s *ATSFontQuerySourceContext) SetRefCon(v uintptr) {
 	binary.NativeEndian.PutUint64(s.storage[4:12], uint64(v))
 }
 
-// Retain returns the Retain field from the record's packed storage.
-func (s *ATSFontQuerySourceContext) Retain() corefoundation.CFAllocatorRetainCallBack {
-	return *(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[12]))
+// Retain returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *ATSFontQuerySourceContext) Retain() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[12:20]))
 }
 
-// SetRetain updates the Retain field in the record's packed storage.
-func (s *ATSFontQuerySourceContext) SetRetain(v corefoundation.CFAllocatorRetainCallBack) {
-	*(*corefoundation.CFAllocatorRetainCallBack)(unsafe.Pointer(&s.storage[12])) = v
+// SetRetain stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *ATSFontQuerySourceContext) SetRetain(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[12:20], uint64(v))
 }
 
-// Release returns the Release field from the record's packed storage.
-func (s *ATSFontQuerySourceContext) Release() corefoundation.CFAllocatorReleaseCallBack {
-	return *(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[20]))
+// Release returns a raw C code address from the record's packed storage.
+// The address is not callable from Go. To call C through it, use purego to
+// bind a Go function value to the address.
+func (s *ATSFontQuerySourceContext) Release() uintptr {
+	return uintptr(binary.NativeEndian.Uint64(s.storage[20:28]))
 }
 
-// SetRelease updates the Release field in the record's packed storage.
-func (s *ATSFontQuerySourceContext) SetRelease(v corefoundation.CFAllocatorReleaseCallBack) {
-	*(*corefoundation.CFAllocatorReleaseCallBack)(unsafe.Pointer(&s.storage[20])) = v
+// SetRelease stores a raw C code address in the record's packed storage.
+// Use purego.NewCallback to obtain the address for a Go callback. The callback
+// and its address must outlive every use C can make through this record.
+//
+// v is stored as a raw address. The storage is a byte array, so the garbage
+// collector scans it as integers and an address written here keeps nothing
+// alive. v must name C-owned memory, or Go memory the caller pins with
+// runtime.Pinner for as long as C reads the record.
+func (s *ATSFontQuerySourceContext) SetRelease(v uintptr) {
+	binary.NativeEndian.PutUint64(s.storage[20:28], uint64(v))
 }
 
 // ATSGlyphIdealMetrics

@@ -155,7 +155,7 @@ func NewDownload() WKDownload {
 // See: https://developer.apple.com/documentation/WebKit/WKDownload/cancel(_:)
 func (d WKDownload) Cancel(completionHandler DataHandler) {
 	_block0, _ := NewDataBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("cancel:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("cancel:"), _block0)
 }
 
 // An object you use to track download progress and handle redirects,

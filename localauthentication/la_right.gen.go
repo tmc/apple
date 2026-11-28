@@ -198,7 +198,7 @@ func (r LARight) InitWithRequirement(requirement ILAAuthenticationRequirement) L
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/authorize(localizedReason:completion:)
 func (r LARight) AuthorizeWithLocalizedReasonCompletion(localizedReason string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("authorizeWithLocalizedReason:completion:"), objc.String(localizedReason), _block1)
+	objc.Send[struct{}](r.ID, objc.Sel("authorizeWithLocalizedReason:completion:"), objc.String(localizedReason), _block1)
 }
 
 // Performs an authorization on the right with a window context you supply.
@@ -208,7 +208,7 @@ func (r LARight) AuthorizeWithLocalizedReasonCompletion(localizedReason string, 
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/authorize(localizedReason:in:completion:)
 func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason string, presentationContext appkit.NSWindow, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("authorizeWithLocalizedReason:inPresentationContext:completion:"), objc.String(localizedReason), presentationContext, _block2)
+	objc.Send[struct{}](r.ID, objc.Sel("authorizeWithLocalizedReason:inPresentationContext:completion:"), objc.String(localizedReason), presentationContext, _block2)
 }
 
 // Invalidates a previously authorized right.
@@ -218,7 +218,7 @@ func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletion(loc
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/deauthorize(completion:)
 func (r LARight) DeauthorizeWithCompletion(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("deauthorizeWithCompletion:"), _block0)
+	objc.Send[struct{}](r.ID, objc.Sel("deauthorizeWithCompletion:"), _block0)
 }
 
 // Checks whether the right has permission to perform authorization.
@@ -232,7 +232,7 @@ func (r LARight) DeauthorizeWithCompletion(handler VoidHandler) {
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/checkCanAuthorize(completion:)
 func (r LARight) CheckCanAuthorizeWithCompletion(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("checkCanAuthorizeWithCompletion:"), _block0)
+	objc.Send[struct{}](r.ID, objc.Sel("checkCanAuthorizeWithCompletion:"), _block0)
 }
 
 // An integer you use to identify a right.

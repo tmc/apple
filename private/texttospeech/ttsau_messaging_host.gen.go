@@ -119,7 +119,7 @@ func NewTTSAUMessagingHostWithMessageChannel(channel objectivec.IObject) TTSAUMe
 }
 
 func (t TTSAUMessagingHost) _loadProtocolMethods() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_loadProtocolMethods"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_loadProtocolMethods"))
 }
 
 // LoadProtocolMethods is an exported wrapper for the private method _loadProtocolMethods.

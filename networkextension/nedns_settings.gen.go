@@ -208,7 +208,7 @@ func (d NEDNSSettings) InitWithServers(servers []string) NEDNSSettings {
 	return rv
 }
 func (d NEDNSSettings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The DNS server IP addresses.

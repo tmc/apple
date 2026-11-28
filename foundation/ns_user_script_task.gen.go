@@ -219,7 +219,7 @@ func (u NSUserScriptTask) InitWithURLError(url INSURL) (NSUserScriptTask, error)
 // See: https://developer.apple.com/documentation/Foundation/NSUserScriptTask/execute(completionHandler:)
 func (u NSUserScriptTask) ExecuteWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithCompletionHandler:"), _block0)
 }
 
 // The URL of the script file.

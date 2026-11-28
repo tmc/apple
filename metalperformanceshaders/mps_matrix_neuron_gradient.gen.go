@@ -194,7 +194,7 @@ func NewMatrixNeuronGradientWithDevice(device metal.MTLDevice) MPSMatrixNeuronGr
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/encode(to:gradientMatrix:inputMatrix:biasVector:resultGradientForDataMatrix:resultGradientForBiasVector:)
 func (m MPSMatrixNeuronGradient) EncodeToCommandBufferGradientMatrixInputMatrixBiasVectorResultGradientForDataMatrixResultGradientForBiasVector(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, inputMatrix IMPSMatrix, biasVector IMPSVector, resultGradientForDataMatrix IMPSMatrix, resultGradientForBiasVector IMPSVector) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:gradientMatrix:inputMatrix:biasVector:resultGradientForDataMatrix:resultGradientForBiasVector:"), commandBuffer, gradientMatrix, inputMatrix, biasVector, resultGradientForDataMatrix, resultGradientForBiasVector)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:gradientMatrix:inputMatrix:biasVector:resultGradientForDataMatrix:resultGradientForBiasVector:"), commandBuffer, gradientMatrix, inputMatrix, biasVector, resultGradientForDataMatrix, resultGradientForBiasVector)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/neuronParameterA()
@@ -223,12 +223,12 @@ func (m MPSMatrixNeuronGradient) NeuronType() MPSCNNNeuronType {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/setNeuronToPReLUWithParametersA(_:)
 func (m MPSMatrixNeuronGradient) SetNeuronToPReLUWithParametersA(A foundation.NSData) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronToPReLUWithParametersA:"), A)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronToPReLUWithParametersA:"), A)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/setNeuronType(_:parameterA:parameterB:parameterC:)
 func (m MPSMatrixNeuronGradient) SetNeuronTypeParameterAParameterBParameterC(neuronType MPSCNNNeuronType, parameterA float32, parameterB float32, parameterC float32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixNeuronGradient/alpha

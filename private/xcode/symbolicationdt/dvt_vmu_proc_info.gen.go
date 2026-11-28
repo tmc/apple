@@ -5,6 +5,7 @@ package symbolicationdt
 import (
 	"sync"
 
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -164,7 +165,7 @@ type IDvtVMUProcInfo interface {
 	RequestedAppName() objectivec.IObject
 	ShouldAnalyzeWithCorpse() bool
 	Signal(signal int32) bool
-	StartTime() Timeval
+	StartTime() kernel.Timeval
 	Task() uint32
 	Terminate() bool
 	Update()
@@ -318,9 +319,9 @@ func (d DvtVMUProcInfo) Signal(signal int32) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("signal:"), signal)
 	return rv
 }
-func (d DvtVMUProcInfo) StartTime() Timeval {
-	rv := objc.SendIfResponds[Timeval](d.ID, objc.Sel("startTime"))
-	return Timeval(rv)
+func (d DvtVMUProcInfo) StartTime() kernel.Timeval {
+	rv := objc.SendIfResponds[kernel.Timeval](d.ID, objc.Sel("startTime"))
+	return kernel.Timeval(rv)
 }
 func (d DvtVMUProcInfo) Task() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("task"))
@@ -331,7 +332,7 @@ func (d DvtVMUProcInfo) Terminate() bool {
 	return rv
 }
 func (d DvtVMUProcInfo) Update() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("update"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("update"))
 }
 func (d DvtVMUProcInfo) UserAppName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("userAppName"))

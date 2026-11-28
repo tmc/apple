@@ -23,10 +23,10 @@ type SLSDisplayControlClientProtocol interface {
 	Notification() unsafe.Pointer
 
 	// RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock protocol.
-	RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject
+	RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject
 
 	// RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock protocol.
-	RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject
+	RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject
 
 	// TerminateConnection protocol.
 	TerminateConnection()
@@ -61,16 +61,16 @@ func (o SLSDisplayControlClientProtocolObject) Notification() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("notification"))
 	return rv
 }
-func (o SLSDisplayControlClientProtocolObject) RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject {
+func (o SLSDisplayControlClientProtocolObject) RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject {
 	_block5, _cleanup5 := NewUnsafePointerBlock(block)
 	defer _cleanup5()
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("registerDaemonClient:withAutoreconnect:error:notifyQueue:notificationType:notificationBlock:"), client, autoreconnect, objectivec.IObjectSliceToNSArray(error_), queue, type_, objc.ID(_block5))
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("registerDaemonClient:withAutoreconnect:error:notifyQueue:notificationType:notificationBlock:"), client, autoreconnect, unsafe.Pointer(error_), queue, type_, objc.ID(_block5))
 	return objectivec.Object{ID: rv}
 }
-func (o SLSDisplayControlClientProtocolObject) RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject {
+func (o SLSDisplayControlClientProtocolObject) RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject {
 	_block5, _cleanup5 := NewUnsafePointerBlock(block)
 	defer _cleanup5()
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("registerGUIClient:connectionPort:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, port, objectivec.IObjectSliceToNSArray(error_), queue, type_, objc.ID(_block5))
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("registerGUIClient:connectionPort:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, port, unsafe.Pointer(error_), queue, type_, objc.ID(_block5))
 	return objectivec.Object{ID: rv}
 }
 func (o SLSDisplayControlClientProtocolObject) TerminateConnection() {

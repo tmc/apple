@@ -121,10 +121,10 @@ func NewSLSEventAuthenticationMessageVersionedPIDWithPIDVersion(pid int32, versi
 }
 
 func (s SLSEventAuthenticationMessageVersionedPID) AddToSigningContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addToSigningContext:"), context)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addToSigningContext:"), context)
 }
 func (s SLSEventAuthenticationMessageVersionedPID) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s SLSEventAuthenticationMessageVersionedPID) InitWithCoder(coder foundation.INSCoder) SLSEventAuthenticationMessageVersionedPID {
 	rv := objc.SendIfResponds[SLSEventAuthenticationMessageVersionedPID](s.ID, objc.Sel("initWithCoder:"), coder)

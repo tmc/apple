@@ -4,6 +4,7 @@ package metalserializer
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -163,24 +164,24 @@ type IMTLSerializerComputeCommandEncoder interface {
 	SetBufferWithOffsetAttributeStrideAtIndex(buffer objectivec.IObject, offset uint64, stride uint64, index uint64)
 	SetBufferOffsetAtIndex(offset uint64, index uint64)
 	SetBufferOffsetAttributeStrideAtIndex(offset uint64, stride uint64, index uint64)
-	SetBuffersOffsetsAttributeStridesWithRange(buffers []objectivec.IObject, offsets *uint64, strides *uint64, range_ foundation.NSRange)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsAttributeStridesWithRange(buffers *objc.ID, offsets *uint64, strides *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetBytesLengthAtIndex(bytes []byte, index uint64)
 	SetBytesLengthAttributeStrideAtIndex(bytes []byte, stride uint64, index uint64)
 	SetComputePipelineState(state objectivec.IObject)
 	SetImageblockWidthHeight(width uint64, height uint64)
 	SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	SetSamplerStateAtIndex(state objectivec.IObject, index uint64)
 	SetSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64)
-	SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
-	SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
+	SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 	SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64)
 	SetTextureAtIndex(texture objectivec.IObject, index uint64)
-	SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange)
+	SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange)
 	SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	Split()
 	UpdateFence(fence objectivec.IObject)
 	WaitForFence(fence objectivec.IObject)
@@ -232,13 +233,13 @@ func NewMTLSerializerComputeCommandEncoderWithCommandBufferSerializer(buffer obj
 }
 
 func (m MTLSerializerComputeCommandEncoder) ExecuteCommandsInBufferIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:indirectBufferOffset:"), buffer, buffer2, offset)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:indirectBufferOffset:"), buffer, buffer2, offset)
 }
 func (m MTLSerializerComputeCommandEncoder) ExecuteCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (m MTLSerializerComputeCommandEncoder) FlushWrites() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("flushWrites"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("flushWrites"))
 }
 func (m MTLSerializerComputeCommandEncoder) GetType() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("getType"))
@@ -249,95 +250,95 @@ func (m MTLSerializerComputeCommandEncoder) HandleSplits() bool {
 	return rv
 }
 func (m MTLSerializerComputeCommandEncoder) MemoryBarrierWithResourcesCount(resources []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("memoryBarrierWithResources:count:"), objc.CArray(resources), count)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("memoryBarrierWithResources:count:"), objc.CArray(resources), count)
 }
 func (m MTLSerializerComputeCommandEncoder) MemoryBarrierWithScope(scope uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("memoryBarrierWithScope:"), scope)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("memoryBarrierWithScope:"), scope)
 }
 func (m MTLSerializerComputeCommandEncoder) NewKernelDebugInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newKernelDebugInfo"))
 	return objectivec.Object{ID: rv}
 }
 func (m MTLSerializerComputeCommandEncoder) SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
 }
 func (m MTLSerializerComputeCommandEncoder) SetAccelerationStructureAtBufferIndex(structure objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setAccelerationStructure:atBufferIndex:"), structure, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setAccelerationStructure:atBufferIndex:"), structure, index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetBufferWithOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetBufferWithOffsetAttributeStrideAtIndex(buffer objectivec.IObject, offset uint64, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetBufferOffsetAtIndex(offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBufferOffset:atIndex:"), offset, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBufferOffset:atIndex:"), offset, index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetBufferOffsetAttributeStrideAtIndex(offset uint64, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBufferOffset:attributeStride:atIndex:"), offset, stride, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBufferOffset:attributeStride:atIndex:"), offset, stride, index)
 }
-func (m MTLSerializerComputeCommandEncoder) SetBuffersOffsetsAttributeStridesWithRange(buffers []objectivec.IObject, offsets *uint64, strides *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBuffers:offsets:attributeStrides:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, strides, range_)
+func (m MTLSerializerComputeCommandEncoder) SetBuffersOffsetsAttributeStridesWithRange(buffers *objc.ID, offsets *uint64, strides *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBuffers:offsets:attributeStrides:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), unsafe.Pointer(strides), range_)
 }
-func (m MTLSerializerComputeCommandEncoder) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (m MTLSerializerComputeCommandEncoder) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (m MTLSerializerComputeCommandEncoder) SetBytesLengthAtIndex(bytes []byte, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBytes:length:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBytes:length:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetBytesLengthAttributeStrideAtIndex(bytes []byte, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBytes:length:attributeStride:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), stride, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBytes:length:attributeStride:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), stride, index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetComputePipelineState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setComputePipelineState:"), state)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setComputePipelineState:"), state)
 }
 func (m MTLSerializerComputeCommandEncoder) SetImageblockWidthHeight(width uint64, height uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setImageblockWidth:height:"), width, height)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setImageblockWidth:height:"), width, height)
 }
 func (m MTLSerializerComputeCommandEncoder) SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
 }
-func (m MTLSerializerComputeCommandEncoder) SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (m MTLSerializerComputeCommandEncoder) SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (m MTLSerializerComputeCommandEncoder) SetSamplerStateAtIndex(state objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setSamplerState:lodMinClamp:lodMaxClamp:atIndex:"), state, clamp, clamp2, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSamplerState:lodMinClamp:lodMaxClamp:atIndex:"), state, clamp, clamp2, index)
 }
-func (m MTLSerializerComputeCommandEncoder) SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), objectivec.IObjectSliceToNSArray(states), clamps, clamps2, range_)
+func (m MTLSerializerComputeCommandEncoder) SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), unsafe.Pointer(states), clamps, clamps2, range_)
 }
-func (m MTLSerializerComputeCommandEncoder) SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (m MTLSerializerComputeCommandEncoder) SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSamplerStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (m MTLSerializerComputeCommandEncoder) SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setStageInRegionWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setStageInRegionWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)
 }
 func (m MTLSerializerComputeCommandEncoder) SetTextureAtIndex(texture objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setTexture:atIndex:"), texture, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTexture:atIndex:"), texture, index)
 }
-func (m MTLSerializerComputeCommandEncoder) SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setTextures:withRange:"), objectivec.IObjectSliceToNSArray(textures), range_)
+func (m MTLSerializerComputeCommandEncoder) SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTextures:withRange:"), unsafe.Pointer(textures), range_)
 }
 func (m MTLSerializerComputeCommandEncoder) SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
 }
 func (m MTLSerializerComputeCommandEncoder) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (m MTLSerializerComputeCommandEncoder) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (m MTLSerializerComputeCommandEncoder) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (m MTLSerializerComputeCommandEncoder) Split() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("split"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("split"))
 }
 func (m MTLSerializerComputeCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateFence:"), fence)
 }
 func (m MTLSerializerComputeCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("waitForFence:"), fence)
 }
 func (m MTLSerializerComputeCommandEncoder) InitWithCommandBufferDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerComputeCommandEncoder {
 	rv := objc.SendIfResponds[MTLSerializerComputeCommandEncoder](m.ID, objc.Sel("initWithCommandBuffer:descriptor:serializer:"), buffer, descriptor, serializer)

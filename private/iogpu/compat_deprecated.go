@@ -9,6 +9,7 @@ package iogpu
 import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/iosurface"
+	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
 
@@ -512,7 +513,7 @@ func NewGPUMetalIOCommandQueueWithDeviceDescriptor(device objectivec.IObject, de
 // Deprecated: use NewIOGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached.
 //
 //go:fix inline
-func NewGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleCompressed {
+func NewGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleCompressed {
 	return NewIOGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached(device, path, type_, error_, uncached)
 }
 
@@ -521,7 +522,7 @@ func NewGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached(dev
 // Deprecated: use NewIOGPUMetalIOHandleRawWithDevicePathErrorUncached.
 //
 //go:fix inline
-func NewGPUMetalIOHandleRawWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleRaw {
+func NewGPUMetalIOHandleRawWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleRaw {
 	return NewIOGPUMetalIOHandleRawWithDevicePathErrorUncached(device, path, error_, uncached)
 }
 

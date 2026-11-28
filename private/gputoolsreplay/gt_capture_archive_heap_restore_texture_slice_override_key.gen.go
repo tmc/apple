@@ -133,7 +133,7 @@ func NewGTCaptureArchiveHeapRestoreTextureSliceOverrideKeyWithSliceMipLevelDepth
 }
 
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureArchiveHeapRestoreTextureSliceOverrideKey) InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveHeapRestoreTextureSliceOverrideKey {
 	rv := objc.SendIfResponds[GTCaptureArchiveHeapRestoreTextureSliceOverrideKey](g.ID, objc.Sel("initWithCoder:"), coder)

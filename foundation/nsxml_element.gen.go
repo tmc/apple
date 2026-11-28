@@ -609,7 +609,7 @@ func (x XMLElement) ElementsForLocalNameURI(localName string, URI string) []NSXM
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/addChild(_:)
 func (x XMLElement) AddChild(child INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("addChild:"), child)
+	objc.Send[struct{}](x.ID, objc.Sel("addChild:"), child)
 }
 
 // Inserts a new child node at a specified location in the receiver’s list
@@ -626,7 +626,7 @@ func (x XMLElement) AddChild(child INSXMLNode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/insertChild(_:at:)
 func (x XMLElement) InsertChildAtIndex(child INSXMLNode, index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("insertChild:atIndex:"), child, index)
+	objc.Send[struct{}](x.ID, objc.Sel("insertChild:atIndex:"), child, index)
 }
 
 // Inserts an array of child nodes at a specified location in the receiver’s
@@ -644,7 +644,7 @@ func (x XMLElement) InsertChildAtIndex(child INSXMLNode, index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/insertChildren(_:at:)
 func (x XMLElement) InsertChildrenAtIndex(children []NSXMLNode, index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("insertChildren:atIndex:"), objectivec.IObjectSliceToNSArray(children), index)
+	objc.Send[struct{}](x.ID, objc.Sel("insertChildren:atIndex:"), objectivec.IObjectSliceToNSArray(children), index)
 }
 
 // Removes the child node of the receiver identified by a given index.
@@ -659,7 +659,7 @@ func (x XMLElement) InsertChildrenAtIndex(children []NSXMLNode, index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/removeChild(at:)
 func (x XMLElement) RemoveChildAtIndex(index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("removeChildAtIndex:"), index)
+	objc.Send[struct{}](x.ID, objc.Sel("removeChildAtIndex:"), index)
 }
 
 // Replaces a child node at a specified location with another child node.
@@ -675,7 +675,7 @@ func (x XMLElement) RemoveChildAtIndex(index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/replaceChild(at:with:)
 func (x XMLElement) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
+	objc.Send[struct{}](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
 }
 
 // Sets all child nodes of the receiver at once, replacing any existing
@@ -696,7 +696,7 @@ func (x XMLElement) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
 // [XMLNode.Kind.processingInstruction]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/processingInstruction
 // [XMLNode.Kind.text]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/text
 func (x XMLElement) SetChildren(children []NSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
+	objc.Send[struct{}](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
 }
 
 // Coalesces adjacent text nodes of the receiver that you have explicitly
@@ -714,7 +714,7 @@ func (x XMLElement) SetChildren(children []NSXMLNode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/normalizeAdjacentTextNodesPreservingCDATA(_:)
 func (x XMLElement) NormalizeAdjacentTextNodesPreservingCDATA(preserve bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("normalizeAdjacentTextNodesPreservingCDATA:"), preserve)
+	objc.Send[struct{}](x.ID, objc.Sel("normalizeAdjacentTextNodesPreservingCDATA:"), preserve)
 }
 
 // Adds an attribute node to the receiver.
@@ -730,7 +730,7 @@ func (x XMLElement) NormalizeAdjacentTextNodesPreservingCDATA(preserve bool) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/addAttribute(_:)
 func (x XMLElement) AddAttribute(attribute INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("addAttribute:"), attribute)
+	objc.Send[struct{}](x.ID, objc.Sel("addAttribute:"), attribute)
 }
 
 // Returns the attribute node of the receiver with the specified name.
@@ -779,7 +779,7 @@ func (x XMLElement) AttributeForLocalNameURI(localName string, URI string) INSXM
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/removeAttribute(forName:)
 func (x XMLElement) RemoveAttributeForName(name string) {
-	objc.Send[objc.ID](x.ID, objc.Sel("removeAttributeForName:"), objc.String(name))
+	objc.Send[struct{}](x.ID, objc.Sel("removeAttributeForName:"), objc.String(name))
 }
 
 // Sets the attributes of the receiver based on the key-value pairs specified
@@ -797,7 +797,7 @@ func (x XMLElement) RemoveAttributeForName(name string) {
 //
 // [XMLNode.Kind.attribute]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/attribute
 func (x XMLElement) SetAttributesWithDictionary(attributes INSDictionary) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setAttributesWithDictionary:"), attributes)
+	objc.Send[struct{}](x.ID, objc.Sel("setAttributesWithDictionary:"), attributes)
 }
 
 // Adds a namespace node to the receiver.
@@ -809,7 +809,7 @@ func (x XMLElement) SetAttributesWithDictionary(attributes INSDictionary) {
 //
 // [XMLNode.Kind.namespace]: https://developer.apple.com/documentation/Foundation/XMLNode/Kind-swift.enum/namespace
 func (x XMLElement) AddNamespace(aNamespace INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("addNamespace:"), aNamespace)
+	objc.Send[struct{}](x.ID, objc.Sel("addNamespace:"), aNamespace)
 }
 
 // Returns the namespace node with a specified prefix.
@@ -839,7 +839,7 @@ func (x XMLElement) NamespaceForPrefix(name string) INSXMLNode {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLElement/removeNamespace(forPrefix:)
 func (x XMLElement) RemoveNamespaceForPrefix(name string) {
-	objc.Send[objc.ID](x.ID, objc.Sel("removeNamespaceForPrefix:"), objc.String(name))
+	objc.Send[struct{}](x.ID, objc.Sel("removeNamespaceForPrefix:"), objc.String(name))
 }
 
 // Returns the namespace node with the prefix matching the given qualified

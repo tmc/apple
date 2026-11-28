@@ -250,17 +250,17 @@ func NewRendererWithDevice(device metal.MTLDevice) SKRenderer {
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKRenderer/render(withViewport:commandBuffer:renderPassDescriptor:)
 func (r SKRenderer) RenderWithViewportCommandBufferRenderPassDescriptor(viewport corefoundation.CGRect, commandBuffer metal.MTLCommandBuffer, renderPassDescriptor metal.MTLRenderPassDescriptor) {
-	objc.Send[objc.ID](r.ID, objc.Sel("renderWithViewport:commandBuffer:renderPassDescriptor:"), viewport, commandBuffer, renderPassDescriptor)
+	objc.Send[struct{}](r.ID, objc.Sel("renderWithViewport:commandBuffer:renderPassDescriptor:"), viewport, commandBuffer, renderPassDescriptor)
 }
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKRenderer/render(withViewport:renderCommandEncoder:renderPassDescriptor:commandQueue:)
 func (r SKRenderer) RenderWithViewportRenderCommandEncoderRenderPassDescriptorCommandQueue(viewport corefoundation.CGRect, renderCommandEncoder metal.MTLRenderCommandEncoder, renderPassDescriptor metal.MTLRenderPassDescriptor, commandQueue metal.MTLCommandQueue) {
-	objc.Send[objc.ID](r.ID, objc.Sel("renderWithViewport:renderCommandEncoder:renderPassDescriptor:commandQueue:"), viewport, renderCommandEncoder, renderPassDescriptor, commandQueue)
+	objc.Send[struct{}](r.ID, objc.Sel("renderWithViewport:renderCommandEncoder:renderPassDescriptor:commandQueue:"), viewport, renderCommandEncoder, renderPassDescriptor, commandQueue)
 }
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKRenderer/update(atTime:)
 func (r SKRenderer) UpdateAtTime(currentTime foundation.NSTimeInterval) {
-	objc.Send[objc.ID](r.ID, objc.Sel("updateAtTime:"), currentTime)
+	objc.Send[struct{}](r.ID, objc.Sel("updateAtTime:"), currentTime)
 }
 
 // The scene this renderer will draw into the Metal command buffer.

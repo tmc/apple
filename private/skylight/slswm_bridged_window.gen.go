@@ -137,7 +137,7 @@ func NewSLSWMBridgedWindowWithWindowID(id uint32) SLSWMBridgedWindow {
 }
 
 func (s SLSWMBridgedWindow) _rebuildChildWindowInfos() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_rebuildChildWindowInfos"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_rebuildChildWindowInfos"))
 }
 
 // RebuildChildWindowInfos is an exported wrapper for the private method _rebuildChildWindowInfos.
@@ -155,28 +155,28 @@ func (s SLSWMBridgedWindow) CanRebuildChildWindowInfos() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_rebuildChildWindowInfos"))
 }
 func (s SLSWMBridgedWindow) AddChildWindowOrdered(window objectivec.IObject, ordered int32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addChildWindow:ordered:"), window, ordered)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addChildWindow:ordered:"), window, ordered)
 }
 func (s SLSWMBridgedWindow) ClearOrderingGroup() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clearOrderingGroup"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("clearOrderingGroup"))
 }
 func (s SLSWMBridgedWindow) OrderWindowRelativeToIDRelativeToOrderGroup(window int32, id uint32, to objectivec.IObject, group bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("orderWindow:relativeToID:relativeTo:orderGroup:"), window, id, to, group)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("orderWindow:relativeToID:relativeTo:orderGroup:"), window, id, to, group)
 }
 func (s SLSWMBridgedWindow) RemoveChildWindow(window objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("removeChildWindow:"), window)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("removeChildWindow:"), window)
 }
 func (s SLSWMBridgedWindow) RemoveFromParent() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("removeFromParent"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("removeFromParent"))
 }
 func (s SLSWMBridgedWindow) SetFrameForceAsync(frame corefoundation.CGRect, async bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFrame:forceAsync:"), frame, async)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrame:forceAsync:"), frame, async)
 }
 func (s SLSWMBridgedWindow) SetWindowLevel(level int32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setWindowLevel:"), level)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setWindowLevel:"), level)
 }
 func (s SLSWMBridgedWindow) WindowDidUpdateWithChangedProperties(window objectivec.IObject, properties uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("window:didUpdateWithChangedProperties:"), window, properties)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("window:didUpdateWithChangedProperties:"), window, properties)
 }
 func (s SLSWMBridgedWindow) InitWithWindowID(id uint32) SLSWMBridgedWindow {
 	rv := objc.SendIfResponds[SLSWMBridgedWindow](s.ID, objc.Sel("initWithWindowID:"), id)

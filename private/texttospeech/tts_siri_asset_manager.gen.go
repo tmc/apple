@@ -259,11 +259,11 @@ func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) DeprecatedVoicesMap() 
 }
 func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) DownloadAssetProgressHandler(asset objectivec.IObject, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("downloadAsset:progressHandler:"), asset, _block1)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("downloadAsset:progressHandler:"), asset, _block1)
 }
 func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) DownloadVoiceResourceForLanguageCompletion(language objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("downloadVoiceResourceForLanguage:completion:"), language, _block1)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("downloadVoiceResourceForLanguage:completion:"), language, _block1)
 }
 func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) InstalledAssetForLanguageGenderFootprintVoiceNameVoiceType(language objectivec.IObject, gender int64, footprint int64, name objectivec.IObject, type_ int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("installedAssetForLanguage:gender:footprint:voiceName:voiceType:"), language, gender, footprint, name, type_)
@@ -278,14 +278,14 @@ func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) InstalledVoiceResource
 	return objectivec.Object{ID: rv}
 }
 func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) PurgeAsset(asset objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("purgeAsset:"), asset)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("purgeAsset:"), asset)
 }
 func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) SpaceCheck(check objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("spaceCheck:"), check)
 	return rv
 }
 func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) StopDownload(download objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("stopDownload:"), download)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("stopDownload:"), download)
 }
 func (_TTSSiriAssetManagerClass TTSSiriAssetManagerClass) TtsAssetFromVoiceAsset(asset objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_TTSSiriAssetManagerClass.class), objc.Sel("ttsAssetFromVoiceAsset:"), asset)

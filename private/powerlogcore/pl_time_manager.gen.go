@@ -186,7 +186,7 @@ func (p PLTimeManager) CurrentTimeFromTimeReferenceToTimeReference(reference int
 	return objectivec.Object{ID: rv}
 }
 func (p PLTimeManager) GetBootSessionUUID() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getBootSessionUUID"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("getBootSessionUUID"))
 }
 func (p PLTimeManager) HourBucketBaseSnapOffsetWithMonotonicTime(time int64) float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("hourBucketBaseSnapOffsetWithMonotonicTime:"), time)
@@ -201,14 +201,14 @@ func (p PLTimeManager) InitialMonotonicTime() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLTimeManager) InitializeTimeOffsets() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeTimeOffsets"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initializeTimeOffsets"))
 }
 func (p PLTimeManager) LogTimeEntry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logTimeEntry"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logTimeEntry"))
 }
 func (p PLTimeManager) RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier objectivec.IObject, reference int64, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:forTimeReference:usingBlock:"), identifier, reference, _block2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:forTimeReference:usingBlock:"), identifier, reference, _block2)
 }
 func (p PLTimeManager) StorageQueue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageQueue"))
@@ -223,7 +223,7 @@ func (p PLTimeManager) TimeZoneHourBucketShift(shift float64) float64 {
 	return rv
 }
 func (p PLTimeManager) UnregisterForTimeChangedCallbackWithIdentifierForTimeReference(identifier objectivec.IObject, reference int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:forTimeReference:"), identifier, reference)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:forTimeReference:"), identifier, reference)
 }
 
 func (_PLTimeManagerClass PLTimeManagerClass) SharedInstance() PLTimeManager {

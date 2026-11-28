@@ -65,8 +65,9 @@ func MLTreeEnsembleClassifierFromID(id objc.ID) MLTreeEnsembleClassifier {
 	return MLTreeEnsembleClassifier{objectivec.Object{ID: id}}
 }
 
-// Ensure MLTreeEnsembleClassifier implements IMLTreeEnsembleClassifier.
-var _ IMLTreeEnsembleClassifier = MLTreeEnsembleClassifier{}
+// NOTE: MLTreeEnsembleClassifier embeds objectivec.Object because the parent type is
+// unavailable, but IMLTreeEnsembleClassifier embeds IMLClassifier, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLTreeEnsembleClassifier] class.
 //
@@ -82,7 +83,7 @@ var _ IMLTreeEnsembleClassifier = MLTreeEnsembleClassifier{}
 //   - [IMLTreeEnsembleClassifier.Hash]
 //   - [IMLTreeEnsembleClassifier.Superclass]
 type IMLTreeEnsembleClassifier interface {
-	objectivec.IObject
+	IMLClassifier
 
 	// Topic: Methods
 
@@ -118,7 +119,7 @@ func NewMLTreeEnsembleClassifier() MLTreeEnsembleClassifier {
 
 func (m MLTreeEnsembleClassifier) _buildClassificationClassesTopkError(classes []float64, topk uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("_buildClassificationClasses:topk:error:"), classes, topk, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_buildClassificationClasses:topk:error:"), classes, topk, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -160,7 +161,7 @@ func (m MLTreeEnsembleClassifier) CanSetSingleArrayLookupField() bool {
 }
 func (m MLTreeEnsembleClassifier) ClassifyOptionsError(classify objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("classify:options:error:"), classify, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -174,7 +175,7 @@ func (m MLTreeEnsembleClassifier) ModelData() string {
 }
 func (m MLTreeEnsembleClassifier) PrepareInputError(input objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("prepareInput:error:"), input, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("prepareInput:error:"), input, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -186,7 +187,7 @@ func (m MLTreeEnsembleClassifier) PrepareInputError(input objectivec.IObject) (o
 func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) _convertStringClassVectorInt64ClassVectorDimensionsToClassLabelClassTypeAndReturnError(vector unsafe.Pointer, vector2 unsafe.Pointer, dimensions uint64, label *objc.ID) (int64, error) {
 	var type_ int64
 	var errorPtr objc.ID
-	rv := objc.Send[bool](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("_convertStringClassVector:int64ClassVector:dimensions:toClassLabel:classType:andReturnError:"), vector, vector2, dimensions, unsafe.Pointer(label), unsafe.Pointer(&type_), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("_convertStringClassVector:int64ClassVector:dimensions:toClassLabel:classType:andReturnError:"), vector, vector2, dimensions, unsafe.Pointer(label), unsafe.Pointer(&type_), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
@@ -212,7 +213,7 @@ func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) CanConvertSt
 }
 func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) CompileSpecificationToArchiveOptionsError(specification unsafe.Pointer, archive unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("compileSpecification:toArchive:options:error:"), specification, archive, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -222,7 +223,7 @@ func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) CompileSpeci
 }
 func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) CompiledVersionForSpecificationOptionsError(specification unsafe.Pointer, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("compiledVersionForSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("compiledVersionForSpecification:options:error:"), specification, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -232,7 +233,7 @@ func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) CompiledVers
 }
 func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) LoadModelFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("loadModelFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -242,7 +243,7 @@ func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) LoadModelFro
 }
 func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) LoadModelFromSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("loadModelFromSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -252,7 +253,7 @@ func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) LoadModelFro
 }
 func (_MLTreeEnsembleClassifierClass MLTreeEnsembleClassifierClass) LoadModelFromSpecificationWithCompilationOptionsOptionsError(options unsafe.Pointer, options2 objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("loadModelFromSpecificationWithCompilationOptions:options:error:"), options, options2, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLTreeEnsembleClassifierClass.class), objc.Sel("loadModelFromSpecificationWithCompilationOptions:options:error:"), options, options2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)

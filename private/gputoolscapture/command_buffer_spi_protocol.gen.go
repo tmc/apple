@@ -236,7 +236,7 @@ func (o MTLCommandBufferSPIObject) DeadlineProfile() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (o MTLCommandBufferSPIObject) DebugBufferContentsWithLength(length *uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("debugBufferContentsWithLength:"), length)
+	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("debugBufferContentsWithLength:"), unsafe.Pointer(length))
 	return rv
 }
 func (o MTLCommandBufferSPIObject) DebugCommandEncoder() objectivec.IObject {

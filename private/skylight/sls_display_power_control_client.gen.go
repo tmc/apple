@@ -3,6 +3,7 @@
 package skylight
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -83,8 +84,8 @@ type ISLSDisplayPowerControlClient interface {
 	SendStateChangeRequestUuid(request objectivec.IObject, uuid *uint64) int32
 	Service() ISLSXPCService
 	SetService(value ISLSXPCService)
-	InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient
-	InitPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient
+	InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient
+	InitPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient
 }
 
 // Init initializes the instance.
@@ -117,15 +118,15 @@ func (s SLSDisplayPowerControlClient) RequestStateChangeError(change objectivec.
 
 }
 func (s SLSDisplayPowerControlClient) SendStateChangeRequestUuid(request objectivec.IObject, uuid *uint64) int32 {
-	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("sendStateChangeRequest:uuid:"), request, uuid)
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("sendStateChangeRequest:uuid:"), request, unsafe.Pointer(uuid))
 	return rv
 }
-func (s SLSDisplayPowerControlClient) InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient {
+func (s SLSDisplayPowerControlClient) InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient {
 	_block3, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[SLSDisplayPowerControlClient](s.ID, objc.Sel("initAsyncPowerControlClient:notifyQueue:notificationType:notificationBlock:"), client, queue, type_, _block3)
 	return rv
 }
-func (s SLSDisplayPowerControlClient) InitPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient {
+func (s SLSDisplayPowerControlClient) InitPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSDisplayPowerControlClient {
 	_block3, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[SLSDisplayPowerControlClient](s.ID, objc.Sel("initPowerControlClient:notifyQueue:notificationType:notificationBlock:"), client, queue, type_, _block3)
 	return rv
@@ -137,4 +138,34 @@ func (s SLSDisplayPowerControlClient) Service() ISLSXPCService {
 }
 func (s SLSDisplayPowerControlClient) SetService(value ISLSXPCService) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setService:"), value)
+}
+
+// InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayPowerControlClient.InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSDisplayPowerControlClient) InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client *objc.ID, queue objectivec.IObject, type_ uint64) error {
+	done := make(chan struct{}, 1)
+	s.InitAsyncPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client, queue, type_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitPowerControlClientNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayPowerControlClient.InitPowerControlClientNotifyQueueNotificationTypeNotificationBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSDisplayPowerControlClient) InitPowerControlClientNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client *objc.ID, queue objectivec.IObject, type_ uint64) error {
+	done := make(chan struct{}, 1)
+	s.InitPowerControlClientNotifyQueueNotificationTypeNotificationBlock(client, queue, type_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

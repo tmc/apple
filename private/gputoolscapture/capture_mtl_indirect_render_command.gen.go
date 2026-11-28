@@ -302,7 +302,7 @@ func NewCaptureMTLIndirectRenderCommandWithBaseObjectCaptureContext(object objec
 }
 
 func (c CaptureMTLIndirectRenderCommand) ClearBarrier() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clearBarrier"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clearBarrier"))
 }
 func (c CaptureMTLIndirectRenderCommand) DrawArguments() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawArguments"))
@@ -313,14 +313,14 @@ func (c CaptureMTLIndirectRenderCommand) DrawIndexedArguments() objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIndirectRenderCommand) DrawIndexedPatchesPatchStartPatchCountPatchIndexBufferPatchIndexBufferOffsetControlPointIndexBufferControlPointIndexBufferOffsetInstanceCountBaseInstanceTessellationFactorBufferTessellationFactorBufferOffsetTessellationFactorBufferInstanceStride(patches uint64, start uint64, count uint64, buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, count2 uint64, instance uint64, buffer3 objectivec.IObject, offset3 uint64, stride uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:"), patches, start, count, buffer, offset, buffer2, offset2, count2, instance, buffer3, offset3, stride)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("drawIndexedPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:controlPointIndexBuffer:controlPointIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:"), patches, start, count, buffer, offset, buffer2, offset2, count2, instance, buffer3, offset3, stride)
 }
 func (c CaptureMTLIndirectRenderCommand) DrawIndexedPatchesArguments() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawIndexedPatchesArguments"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIndirectRenderCommand) DrawIndexedPrimitivesIndexCountIndexTypeIndexBufferIndexBufferOffsetInstanceCountBaseVertexBaseInstance(primitives uint64, count uint64, type_ uint64, buffer objectivec.IObject, offset uint64, count2 uint64, vertex int64, instance uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:"), primitives, count, type_, buffer, offset, count2, vertex, instance)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("drawIndexedPrimitives:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:"), primitives, count, type_, buffer, offset, count2, vertex, instance)
 }
 func (c CaptureMTLIndirectRenderCommand) DrawMeshThreadgroupsArguments() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawMeshThreadgroupsArguments"))
@@ -331,14 +331,14 @@ func (c CaptureMTLIndirectRenderCommand) DrawMeshThreadsArguments() objectivec.I
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIndirectRenderCommand) DrawPatchesPatchStartPatchCountPatchIndexBufferPatchIndexBufferOffsetInstanceCountBaseInstanceTessellationFactorBufferTessellationFactorBufferOffsetTessellationFactorBufferInstanceStride(patches uint64, start uint64, count uint64, buffer objectivec.IObject, offset uint64, count2 uint64, instance uint64, buffer2 objectivec.IObject, offset2 uint64, stride uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:"), patches, start, count, buffer, offset, count2, instance, buffer2, offset2, stride)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("drawPatches:patchStart:patchCount:patchIndexBuffer:patchIndexBufferOffset:instanceCount:baseInstance:tessellationFactorBuffer:tessellationFactorBufferOffset:tessellationFactorBufferInstanceStride:"), patches, start, count, buffer, offset, count2, instance, buffer2, offset2, stride)
 }
 func (c CaptureMTLIndirectRenderCommand) DrawPatchesArguments() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawPatchesArguments"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIndirectRenderCommand) DrawPrimitivesVertexStartVertexCountInstanceCountBaseInstance(primitives uint64, start uint64, count uint64, count2 uint64, instance uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:"), primitives, start, count, count2, instance)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("drawPrimitives:vertexStart:vertexCount:instanceCount:baseInstance:"), primitives, start, count, count2, instance)
 }
 func (c CaptureMTLIndirectRenderCommand) GetBlendColor() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("getBlendColor"))
@@ -445,73 +445,73 @@ func (c CaptureMTLIndirectRenderCommand) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIndirectRenderCommand) Reset() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reset"))
 }
 func (c CaptureMTLIndirectRenderCommand) SetBarrier() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBarrier"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBarrier"))
 }
 func (c CaptureMTLIndirectRenderCommand) SetBlendColorRedGreenBlueAlpha(red float32, green float32, blue float32, alpha float32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBlendColorRed:green:blue:alpha:"), red, green, blue, alpha)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBlendColorRed:green:blue:alpha:"), red, green, blue, alpha)
 }
 func (c CaptureMTLIndirectRenderCommand) SetCullMode(mode uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setCullMode:"), mode)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setCullMode:"), mode)
 }
 func (c CaptureMTLIndirectRenderCommand) SetDepthBiasSlopeScaleClamp(bias float32, scale float32, clamp float32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthBias:slopeScale:clamp:"), bias, scale, clamp)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthBias:slopeScale:clamp:"), bias, scale, clamp)
 }
 func (c CaptureMTLIndirectRenderCommand) SetDepthClipMode(mode uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthClipMode:"), mode)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthClipMode:"), mode)
 }
 func (c CaptureMTLIndirectRenderCommand) SetDepthStencilState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthStencilState:"), state)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthStencilState:"), state)
 }
 func (c CaptureMTLIndirectRenderCommand) SetDepthTestMinBoundMaxBound(bound float32, bound2 float32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthTestMinBound:maxBound:"), bound, bound2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthTestMinBound:maxBound:"), bound, bound2)
 }
 func (c CaptureMTLIndirectRenderCommand) SetFragmentBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setFragmentBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFragmentBuffer:offset:atIndex:"), buffer, offset, index)
 }
 func (c CaptureMTLIndirectRenderCommand) SetFrontFacingWinding(winding uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setFrontFacingWinding:"), winding)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFrontFacingWinding:"), winding)
 }
 func (c CaptureMTLIndirectRenderCommand) SetMeshBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setMeshBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMeshBuffer:offset:atIndex:"), buffer, offset, index)
 }
 func (c CaptureMTLIndirectRenderCommand) SetObjectBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setObjectBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setObjectBuffer:offset:atIndex:"), buffer, offset, index)
 }
 func (c CaptureMTLIndirectRenderCommand) SetObjectThreadgroupMemoryLengthAtIndex(length uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setObjectThreadgroupMemoryLength:atIndex:"), length, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setObjectThreadgroupMemoryLength:atIndex:"), length, index)
 }
 func (c CaptureMTLIndirectRenderCommand) SetRenderPipelineState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setRenderPipelineState:"), state)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setRenderPipelineState:"), state)
 }
 func (c CaptureMTLIndirectRenderCommand) SetScissorRectsCount(rects unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setScissorRects:count:"), objc.CArray(rects), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setScissorRects:count:"), objc.CArray(rects), count)
 }
 func (c CaptureMTLIndirectRenderCommand) SetStencilFrontReferenceValueBackReferenceValue(value uint32, value2 uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setStencilFrontReferenceValue:backReferenceValue:"), value, value2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setStencilFrontReferenceValue:backReferenceValue:"), value, value2)
 }
 func (c CaptureMTLIndirectRenderCommand) SetStencilReferenceValue(value uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setStencilReferenceValue:"), value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setStencilReferenceValue:"), value)
 }
 func (c CaptureMTLIndirectRenderCommand) SetToolsDispatchBufferSPIAtIndexStages(spi uint64, index uint64, stages uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setToolsDispatchBufferSPI:atIndex:stages:"), spi, index, stages)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setToolsDispatchBufferSPI:atIndex:stages:"), spi, index, stages)
 }
 func (c CaptureMTLIndirectRenderCommand) SetTriangleFillMode(mode uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setTriangleFillMode:"), mode)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setTriangleFillMode:"), mode)
 }
 func (c CaptureMTLIndirectRenderCommand) SetVertexBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVertexBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVertexBuffer:offset:atIndex:"), buffer, offset, index)
 }
 func (c CaptureMTLIndirectRenderCommand) SetVertexBufferOffsetAttributeStrideAtIndex(buffer objectivec.IObject, offset uint64, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVertexBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVertexBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
 }
 func (c CaptureMTLIndirectRenderCommand) SetViewportsCount(viewports unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setViewports:count:"), objc.CArray(viewports), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setViewports:count:"), objc.CArray(viewports), count)
 }
 func (c CaptureMTLIndirectRenderCommand) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIndirectRenderCommand) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLIndirectRenderCommand {
 	rv := objc.SendIfResponds[CaptureMTLIndirectRenderCommand](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

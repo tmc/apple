@@ -105,13 +105,13 @@ func NewDTProcessorTraceTapMemoHandlerDelegateWithFileReadLength(length uint64) 
 }
 
 func (d DTProcessorTraceTapMemoHandlerDelegate) SendDataMemoToBulkReceiver(memo objectivec.IObject, receiver objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendDataMemo:toBulkReceiver:"), memo, receiver)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendDataMemo:toBulkReceiver:"), memo, receiver)
 }
 func (d DTProcessorTraceTapMemoHandlerDelegate) SendDataMemoToClientUsingConfig(memo objectivec.IObject, config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendDataMemo:toClientUsingConfig:"), memo, config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendDataMemo:toClientUsingConfig:"), memo, config)
 }
 func (d DTProcessorTraceTapMemoHandlerDelegate) SendHeartbeatMemoToClientUsingConfig(memo objectivec.IObject, config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendHeartbeatMemo:toClientUsingConfig:"), memo, config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendHeartbeatMemo:toClientUsingConfig:"), memo, config)
 }
 func (d DTProcessorTraceTapMemoHandlerDelegate) InitWithFileReadLength(length uint64) DTProcessorTraceTapMemoHandlerDelegate {
 	rv := objc.SendIfResponds[DTProcessorTraceTapMemoHandlerDelegate](d.ID, objc.Sel("initWithFileReadLength:"), length)

@@ -485,7 +485,7 @@ func NewPasteboardWithName(name NSPasteboardName) NSPasteboard {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPasteboard/releaseGlobally()
 func (p NSPasteboard) ReleaseGlobally() {
-	objc.Send[objc.ID](p.ID, objc.Sel("releaseGlobally"))
+	objc.Send[struct{}](p.ID, objc.Sel("releaseGlobally"))
 }
 
 // Clears the existing contents of the pasteboard.

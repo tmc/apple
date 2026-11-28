@@ -127,7 +127,7 @@ func NewConstraintLayoutManager() CAConstraintLayoutManager {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayoutManager/invalidateLayout(of:)
 func (c CAConstraintLayoutManager) InvalidateLayoutOfLayer(layer ICALayer) {
-	objc.Send[objc.ID](c.ID, objc.Sel("invalidateLayoutOfLayer:"), layer)
+	objc.Send[struct{}](c.ID, objc.Sel("invalidateLayoutOfLayer:"), layer)
 }
 
 // Override to customize layout of sublayers whenever the layer needs
@@ -135,7 +135,7 @@ func (c CAConstraintLayoutManager) InvalidateLayoutOfLayer(layer ICALayer) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CALayoutManager/layoutSublayers(of:)
 func (c CAConstraintLayoutManager) LayoutSublayersOfLayer(layer ICALayer) {
-	objc.Send[objc.ID](c.ID, objc.Sel("layoutSublayersOfLayer:"), layer)
+	objc.Send[struct{}](c.ID, objc.Sel("layoutSublayersOfLayer:"), layer)
 }
 
 // Override to customize layer size.

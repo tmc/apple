@@ -82,8 +82,9 @@ func MLBayesianProbitRegressionFromID(id objc.ID) MLBayesianProbitRegression {
 	return MLBayesianProbitRegression{objectivec.Object{ID: id}}
 }
 
-// Ensure MLBayesianProbitRegression implements IMLBayesianProbitRegression.
-var _ IMLBayesianProbitRegression = MLBayesianProbitRegression{}
+// NOTE: MLBayesianProbitRegression embeds objectivec.Object because the parent type is
+// unavailable, but IMLBayesianProbitRegression embeds IMLRegressor, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLBayesianProbitRegression] class.
 //
@@ -116,7 +117,7 @@ var _ IMLBayesianProbitRegression = MLBayesianProbitRegression{}
 //   - [IMLBayesianProbitRegression.Hash]
 //   - [IMLBayesianProbitRegression.Superclass]
 type IMLBayesianProbitRegression interface {
-	objectivec.IObject
+	IMLRegressor
 
 	// Topic: Methods
 

@@ -272,7 +272,7 @@ func NewDisplayLinkWithTargetSelector(target objectivec.IObject, sel objc.SEL) C
 //
 // [RunLoop]: https://developer.apple.com/documentation/Foundation/RunLoop
 func (d CADisplayLink) AddToRunLoopForMode(runloop foundation.NSRunLoop, mode foundation.NSRunLoopMode) {
-	objc.Send[objc.ID](d.ID, objc.Sel("addToRunLoop:forMode:"), runloop, objc.String(string(mode)))
+	objc.Send[struct{}](d.ID, objc.Sel("addToRunLoop:forMode:"), runloop, objc.String(string(mode)))
 }
 
 // Removes the display link from the run loop for the given mode.
@@ -288,7 +288,7 @@ func (d CADisplayLink) AddToRunLoopForMode(runloop foundation.NSRunLoop, mode fo
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CADisplayLink/remove(from:forMode:)
 func (d CADisplayLink) RemoveFromRunLoopForMode(runloop foundation.NSRunLoop, mode foundation.NSRunLoopMode) {
-	objc.Send[objc.ID](d.ID, objc.Sel("removeFromRunLoop:forMode:"), runloop, objc.String(string(mode)))
+	objc.Send[struct{}](d.ID, objc.Sel("removeFromRunLoop:forMode:"), runloop, objc.String(string(mode)))
 }
 
 // Removes the display link from all run loop modes.
@@ -303,7 +303,7 @@ func (d CADisplayLink) RemoveFromRunLoopForMode(runloop foundation.NSRunLoop, mo
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CADisplayLink/invalidate()
 func (d CADisplayLink) Invalidate() {
-	objc.Send[objc.ID](d.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](d.ID, objc.Sel("invalidate"))
 }
 
 // The time interval between screen refresh updates.

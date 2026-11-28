@@ -97,7 +97,7 @@ func NewVZVirtualMachineStartOptions() VZVirtualMachineStartOptions {
 }
 
 func (v VZVirtualMachineStartOptions) _setDelegatedExceptionClasses(classes objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDelegatedExceptionClasses:"), classes)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegatedExceptionClasses:"), classes)
 }
 
 // SetDelegatedExceptionClasses is an exported wrapper for the private method _setDelegatedExceptionClasses.

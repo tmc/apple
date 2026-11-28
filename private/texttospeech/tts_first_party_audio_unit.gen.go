@@ -117,7 +117,7 @@ func (t TTSFirstPartyAudioUnit) Echo(echo objectivec.IObject) objectivec.IObject
 	return objectivec.Object{ID: rv}
 }
 func (t TTSFirstPartyAudioUnit) PrewarmWithVoice(voice objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("prewarmWithVoice:"), voice)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("prewarmWithVoice:"), voice)
 }
 func (t TTSFirstPartyAudioUnit) RequireFirstUnlockForVoiceLoad() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("requireFirstUnlockForVoiceLoad"))
@@ -129,7 +129,7 @@ func (t TTSFirstPartyAudioUnit) VoicesExternallyManaged() objectivec.IObject {
 }
 
 func (_TTSFirstPartyAudioUnitClass TTSFirstPartyAudioUnitClass) RegisterInProcess() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSFirstPartyAudioUnitClass.class), objc.Sel("registerInProcess"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSFirstPartyAudioUnitClass.class), objc.Sel("registerInProcess"))
 }
 func (_TTSFirstPartyAudioUnitClass TTSFirstPartyAudioUnitClass) ShouldLogSensitiveSpeech() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_TTSFirstPartyAudioUnitClass.class), objc.Sel("shouldLogSensitiveSpeech"))

@@ -236,101 +236,101 @@ func NewCaptureMTLAccelerationStructureCommandEncoderWithBaseObjectCaptureComman
 }
 
 func (c CaptureMTLAccelerationStructureCommandEncoder) BarrierAfterQueueStagesBeforeStages(stages uint64, stages2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) BuildAccelerationStructureDescriptorScratchBufferScratchBufferOffset(structure objectivec.IObject, descriptor objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("buildAccelerationStructure:descriptor:scratchBuffer:scratchBufferOffset:"), structure, descriptor, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("buildAccelerationStructure:descriptor:scratchBuffer:scratchBufferOffset:"), structure, descriptor, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) CopyAccelerationStructureToAccelerationStructure(structure objectivec.IObject, structure2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyAccelerationStructure:toAccelerationStructure:"), structure, structure2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyAccelerationStructure:toAccelerationStructure:"), structure, structure2)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) CopyAndCompactAccelerationStructureToAccelerationStructure(structure objectivec.IObject, structure2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyAndCompactAccelerationStructure:toAccelerationStructure:"), structure, structure2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyAndCompactAccelerationStructure:toAccelerationStructure:"), structure, structure2)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) DeserializeInstanceAccelerationStructurePrimitiveAccelerationStructuresFromBufferSerializedBufferOffset(structure objectivec.IObject, structures objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:primitiveAccelerationStructures:fromBuffer:serializedBufferOffset:"), structure, structures, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:primitiveAccelerationStructures:fromBuffer:serializedBufferOffset:"), structure, structures, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) DeserializeInstanceAccelerationStructurePrimitiveAccelerationStructuresFromBufferSerializedBufferOffsetWithDescriptor(structure objectivec.IObject, structures objectivec.IObject, buffer objectivec.IObject, offset uint64, descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:primitiveAccelerationStructures:fromBuffer:serializedBufferOffset:withDescriptor:"), structure, structures, buffer, offset, descriptor)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:primitiveAccelerationStructures:fromBuffer:serializedBufferOffset:withDescriptor:"), structure, structures, buffer, offset, descriptor)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) DeserializePrimitiveAccelerationStructureFromBufferSerializedBufferOffset(structure objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBuffer:serializedBufferOffset:"), structure, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBuffer:serializedBufferOffset:"), structure, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) DeserializePrimitiveAccelerationStructureFromBufferSerializedBufferOffsetWithDescriptor(structure objectivec.IObject, buffer objectivec.IObject, offset uint64, descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBuffer:serializedBufferOffset:withDescriptor:"), structure, buffer, offset, descriptor)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBuffer:serializedBufferOffset:withDescriptor:"), structure, buffer, offset, descriptor)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) InsertSplit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertSplit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertSplit"))
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) RefitAccelerationStructureDescriptorDestinationScratchBufferScratchBufferOffset(structure objectivec.IObject, descriptor objectivec.IObject, destination objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:"), structure, descriptor, destination, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:"), structure, descriptor, destination, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) RefitAccelerationStructureDescriptorDestinationScratchBufferScratchBufferOffsetOptions(structure objectivec.IObject, descriptor objectivec.IObject, destination objectivec.IObject, buffer objectivec.IObject, offset uint64, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:options:"), structure, descriptor, destination, buffer, offset, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:scratchBufferOffset:options:"), structure, descriptor, destination, buffer, offset, options)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) SerializeInstanceAccelerationStructurePrimitiveAccelerationStructuresToBufferSerializedBufferOffset(structure objectivec.IObject, structures objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("serializeInstanceAccelerationStructure:primitiveAccelerationStructures:toBuffer:serializedBufferOffset:"), structure, structures, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("serializeInstanceAccelerationStructure:primitiveAccelerationStructures:toBuffer:serializedBufferOffset:"), structure, structures, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) SerializePrimitiveAccelerationStructureToBufferSerializedBufferOffset(structure objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("serializePrimitiveAccelerationStructure:toBuffer:serializedBufferOffset:"), structure, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("serializePrimitiveAccelerationStructure:toBuffer:serializedBufferOffset:"), structure, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateFence:"), fence)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) UseHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useHeap:"), heap)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useHeap:"), heap)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) UseHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) UseResourceUsage(resource objectivec.IObject, usage uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResource:usage:"), resource, usage)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResource:usage:"), resource, usage)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) UseResourcesCountUsage(resources []objectivec.IObject, count uint64, usage uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForFence:"), fence)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteAccelerationStructureSerializationDataToBufferOffset(data objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeAccelerationStructureSerializationData:toBuffer:offset:"), data, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeAccelerationStructureSerializationData:toBuffer:offset:"), data, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteAccelerationStructureTraversalDepthToBufferOffset(depth objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeAccelerationStructureTraversalDepth:toBuffer:offset:"), depth, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeAccelerationStructureTraversalDepth:toBuffer:offset:"), depth, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteCompactedAccelerationStructureSizeToBufferOffset(size objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeCompactedAccelerationStructureSize:toBuffer:offset:"), size, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeCompactedAccelerationStructureSize:toBuffer:offset:"), size, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteCompactedAccelerationStructureSizeToBufferOffsetSizeDataType(size objectivec.IObject, buffer objectivec.IObject, offset uint64, type_ uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeCompactedAccelerationStructureSize:toBuffer:offset:sizeDataType:"), size, buffer, offset, type_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeCompactedAccelerationStructureSize:toBuffer:offset:sizeDataType:"), size, buffer, offset, type_)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteDeserializedAccelerationStructureSizeSerializedOffsetToBufferSizeBufferOffset(size objectivec.IObject, offset uint64, buffer objectivec.IObject, offset2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeDeserializedAccelerationStructureSize:serializedOffset:toBuffer:sizeBufferOffset:"), size, offset, buffer, offset2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeDeserializedAccelerationStructureSize:serializedOffset:toBuffer:sizeBufferOffset:"), size, offset, buffer, offset2)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteDeserializedPrimitiveAccelerationStructureSizesSerializedOffsetToBufferSizesBufferOffset(sizes objectivec.IObject, offset uint64, buffer objectivec.IObject, offset2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeDeserializedPrimitiveAccelerationStructureSizes:serializedOffset:toBuffer:sizesBufferOffset:"), sizes, offset, buffer, offset2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeDeserializedPrimitiveAccelerationStructureSizes:serializedOffset:toBuffer:sizesBufferOffset:"), sizes, offset, buffer, offset2)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteGenericBVHStructureOfAccelerationStructureInto(structure objectivec.IObject, into objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("writeGenericBVHStructureOfAccelerationStructure:into:"), structure, into)
@@ -341,7 +341,7 @@ func (c CaptureMTLAccelerationStructureCommandEncoder) WriteGenericBVHStructureS
 	return rv
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) WriteSerializedAccelerationStructureSizeToBufferSizeBufferOffset(size objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeSerializedAccelerationStructureSize:toBuffer:sizeBufferOffset:"), size, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeSerializedAccelerationStructureSize:toBuffer:sizeBufferOffset:"), size, buffer, offset)
 }
 func (c CaptureMTLAccelerationStructureCommandEncoder) InitWithBaseObjectCaptureCommandBufferCopyEventValue(object objectivec.IObject, buffer objectivec.IObject, value uint64) CaptureMTLAccelerationStructureCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTLAccelerationStructureCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:copyEventValue:"), object, buffer, value)

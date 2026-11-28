@@ -601,7 +601,7 @@ func (v NSViewController) InitWithNibNameBundle(nibNameOrNil NSNibName, nibBundl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/loadView()
 func (v NSViewController) LoadView() {
-	objc.Send[objc.ID](v.ID, objc.Sel("loadView"))
+	objc.Send[struct{}](v.ID, objc.Sel("loadView"))
 }
 
 // Attempt to commit any currently edited results of the receiver.
@@ -643,7 +643,7 @@ func (v NSViewController) LoadView() {
 // [objectDidBeginEditing:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/objectDidBeginEditing:
 // [objectDidEndEditing:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/objectDidEndEditing:
 func (v NSViewController) CommitEditingWithDelegateDidCommitSelectorContextInfo(delegate objectivec.IObject, didCommitSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](v.ID, objc.Sel("commitEditingWithDelegate:didCommitSelector:contextInfo:"), delegate, didCommitSelector, contextInfo)
+	objc.Send[struct{}](v.ID, objc.Sel("commitEditingWithDelegate:didCommitSelector:contextInfo:"), delegate, didCommitSelector, contextInfo)
 }
 
 // Returns whether the receiver was able to commit any pending edits.
@@ -668,14 +668,14 @@ func (v NSViewController) CommitEditing() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/discardEditing()
 func (v NSViewController) DiscardEditing() {
-	objc.Send[objc.ID](v.ID, objc.Sel("discardEditing"))
+	objc.Send[struct{}](v.ID, objc.Sel("discardEditing"))
 }
 
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/dismiss(_:)-3n76y
 func (v NSViewController) DismissController(sender objectivec.IObject) {
-	objc.Send[objc.ID](v.ID, objc.Sel("dismissController:"), sender)
+	objc.Send[struct{}](v.ID, objc.Sel("dismissController:"), sender)
 }
 
 // Called after the view controller’s view has been loaded into memory.
@@ -699,12 +699,12 @@ func (v NSViewController) DismissController(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewDidLoad()
 func (v NSViewController) ViewDidLoad() {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewDidLoad"))
+	objc.Send[struct{}](v.ID, objc.Sel("viewDidLoad"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/loadViewIfNeeded()
 func (v NSViewController) LoadViewIfNeeded() {
-	objc.Send[objc.ID](v.ID, objc.Sel("loadViewIfNeeded"))
+	objc.Send[struct{}](v.ID, objc.Sel("loadViewIfNeeded"))
 }
 
 // Called after the view controller’s view has been loaded into memory is
@@ -727,7 +727,7 @@ func (v NSViewController) LoadViewIfNeeded() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewWillAppear()
 func (v NSViewController) ViewWillAppear() {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewWillAppear"))
+	objc.Send[struct{}](v.ID, objc.Sel("viewWillAppear"))
 }
 
 // Called when the view controller’s view is fully transitioned onto the
@@ -748,7 +748,7 @@ func (v NSViewController) ViewWillAppear() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewDidAppear()
 func (v NSViewController) ViewDidAppear() {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewDidAppear"))
+	objc.Send[struct{}](v.ID, objc.Sel("viewDidAppear"))
 }
 
 // Called when the view controller’s view is about to be removed from the
@@ -773,7 +773,7 @@ func (v NSViewController) ViewDidAppear() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewWillDisappear()
 func (v NSViewController) ViewWillDisappear() {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewWillDisappear"))
+	objc.Send[struct{}](v.ID, objc.Sel("viewWillDisappear"))
 }
 
 // Called after the view controller’s view is removed from the view
@@ -793,7 +793,7 @@ func (v NSViewController) ViewWillDisappear() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewDidDisappear()
 func (v NSViewController) ViewDidDisappear() {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewDidDisappear"))
+	objc.Send[struct{}](v.ID, objc.Sel("viewDidDisappear"))
 }
 
 // Called during Auto Layout constraint updating to enable the view controller
@@ -818,7 +818,7 @@ func (v NSViewController) ViewDidDisappear() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/updateViewConstraints()
 func (v NSViewController) UpdateViewConstraints() {
-	objc.Send[objc.ID](v.ID, objc.Sel("updateViewConstraints"))
+	objc.Send[struct{}](v.ID, objc.Sel("updateViewConstraints"))
 }
 
 // Called just before the [NSView.Layout] method of the view controller’s
@@ -835,7 +835,7 @@ func (v NSViewController) UpdateViewConstraints() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewWillLayout()
 func (v NSViewController) ViewWillLayout() {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewWillLayout"))
+	objc.Send[struct{}](v.ID, objc.Sel("viewWillLayout"))
 }
 
 // Called immediately after the [NSView.Layout] method of the view
@@ -852,7 +852,7 @@ func (v NSViewController) ViewWillLayout() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewDidLayout()
 func (v NSViewController) ViewDidLayout() {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewDidLayout"))
+	objc.Send[struct{}](v.ID, objc.Sel("viewDidLayout"))
 }
 
 // A convenience method for adding a child view controller at the end of the
@@ -863,7 +863,7 @@ func (v NSViewController) ViewDidLayout() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/addChild(_:)
 func (v NSViewController) AddChildViewController(childViewController INSViewController) {
-	objc.Send[objc.ID](v.ID, objc.Sel("addChildViewController:"), childViewController)
+	objc.Send[struct{}](v.ID, objc.Sel("addChildViewController:"), childViewController)
 }
 
 // Performs a transition between two sibling child view controllers of the
@@ -901,7 +901,7 @@ func (v NSViewController) AddChildViewController(childViewController INSViewCont
 // [NSViewController.TransitionOptions]: https://developer.apple.com/documentation/AppKit/NSViewController/TransitionOptions
 func (v NSViewController) TransitionFromViewControllerToViewControllerOptionsCompletionHandler(fromViewController INSViewController, toViewController INSViewController, options NSViewControllerTransitionOptions, completion VoidHandler) {
 	_block3, _ := NewVoidBlock(completion)
-	objc.Send[objc.ID](v.ID, objc.Sel("transitionFromViewController:toViewController:options:completionHandler:"), fromViewController, toViewController, options, _block3)
+	objc.Send[struct{}](v.ID, objc.Sel("transitionFromViewController:toViewController:options:completionHandler:"), fromViewController, toViewController, options, _block3)
 }
 
 // Inserts a specified child view controller into the
@@ -926,7 +926,7 @@ func (v NSViewController) TransitionFromViewControllerToViewControllerOptionsCom
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/insertChild(_:at:)
 func (v NSViewController) InsertChildViewControllerAtIndex(childViewController INSViewController, index int) {
-	objc.Send[objc.ID](v.ID, objc.Sel("insertChildViewController:atIndex:"), childViewController, index)
+	objc.Send[struct{}](v.ID, objc.Sel("insertChildViewController:atIndex:"), childViewController, index)
 }
 
 // Removes a specified child controller from the view controller.
@@ -945,7 +945,7 @@ func (v NSViewController) InsertChildViewControllerAtIndex(childViewController I
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/removeChild(at:)
 func (v NSViewController) RemoveChildViewControllerAtIndex(index int) {
-	objc.Send[objc.ID](v.ID, objc.Sel("removeChildViewControllerAtIndex:"), index)
+	objc.Send[struct{}](v.ID, objc.Sel("removeChildViewControllerAtIndex:"), index)
 }
 
 // Removes the called view controller from its parent view controller.
@@ -964,7 +964,7 @@ func (v NSViewController) RemoveChildViewControllerAtIndex(index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/removeFromParent()
 func (v NSViewController) RemoveFromParentViewController() {
-	objc.Send[objc.ID](v.ID, objc.Sel("removeFromParentViewController"))
+	objc.Send[struct{}](v.ID, objc.Sel("removeFromParentViewController"))
 }
 
 // Called when there is a change in value of the
@@ -981,7 +981,7 @@ func (v NSViewController) RemoveFromParentViewController() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/preferredContentSizeDidChange(for:)
 func (v NSViewController) PreferredContentSizeDidChangeForViewController(viewController INSViewController) {
-	objc.Send[objc.ID](v.ID, objc.Sel("preferredContentSizeDidChangeForViewController:"), viewController)
+	objc.Send[struct{}](v.ID, objc.Sel("preferredContentSizeDidChangeForViewController:"), viewController)
 }
 
 // Presents another view controller using a specified, custom animator for
@@ -1010,7 +1010,7 @@ func (v NSViewController) PreferredContentSizeDidChangeForViewController(viewCon
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/present(_:animator:)
 func (v NSViewController) PresentViewControllerAnimator(viewController INSViewController, animator NSViewControllerPresentationAnimator) {
-	objc.Send[objc.ID](v.ID, objc.Sel("presentViewController:animator:"), viewController, animator)
+	objc.Send[struct{}](v.ID, objc.Sel("presentViewController:animator:"), viewController, animator)
 }
 
 // Dismisses a presented view controller, using the same animator that
@@ -1025,7 +1025,7 @@ func (v NSViewController) PresentViewControllerAnimator(viewController INSViewCo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/dismiss(_:)-91my5
 func (v NSViewController) DismissViewController(viewController INSViewController) {
-	objc.Send[objc.ID](v.ID, objc.Sel("dismissViewController:"), viewController)
+	objc.Send[struct{}](v.ID, objc.Sel("dismissViewController:"), viewController)
 }
 
 // Presents another view controller as a popover.
@@ -1061,12 +1061,12 @@ func (v NSViewController) DismissViewController(viewController INSViewController
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 // [NSPopover.Behavior]: https://developer.apple.com/documentation/AppKit/NSPopover/Behavior-swift.enum
 func (v NSViewController) PresentViewControllerAsPopoverRelativeToRectOfViewPreferredEdgeBehavior(viewController INSViewController, positioningRect corefoundation.CGRect, positioningView INSView, preferredEdge foundation.NSRectEdge, behavior NSPopoverBehavior) {
-	objc.Send[objc.ID](v.ID, objc.Sel("presentViewController:asPopoverRelativeToRect:ofView:preferredEdge:behavior:"), viewController, positioningRect, positioningView, preferredEdge, behavior)
+	objc.Send[struct{}](v.ID, objc.Sel("presentViewController:asPopoverRelativeToRect:ofView:preferredEdge:behavior:"), viewController, positioningRect, positioningView, preferredEdge, behavior)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/present(_:asPopoverRelativeTo:of:preferredEdge:behavior:hasFullSizeContent:)
 func (v NSViewController) PresentViewControllerAsPopoverRelativeToRectOfViewPreferredEdgeBehaviorHasFullSizeContent(viewController INSViewController, positioningRect corefoundation.CGRect, positioningView INSView, preferredEdge foundation.NSRectEdge, behavior NSPopoverBehavior, hasFullSizeContent bool) {
-	objc.Send[objc.ID](v.ID, objc.Sel("presentViewController:asPopoverRelativeToRect:ofView:preferredEdge:behavior:hasFullSizeContent:"), viewController, positioningRect, positioningView, preferredEdge, behavior, hasFullSizeContent)
+	objc.Send[struct{}](v.ID, objc.Sel("presentViewController:asPopoverRelativeToRect:ofView:preferredEdge:behavior:hasFullSizeContent:"), viewController, positioningRect, positioningView, preferredEdge, behavior, hasFullSizeContent)
 }
 
 // Presents another view controller as a modal window, also known as an alert.
@@ -1089,7 +1089,7 @@ func (v NSViewController) PresentViewControllerAsPopoverRelativeToRectOfViewPref
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/presentAsModalWindow(_:)
 func (v NSViewController) PresentViewControllerAsModalWindow(viewController INSViewController) {
-	objc.Send[objc.ID](v.ID, objc.Sel("presentViewControllerAsModalWindow:"), viewController)
+	objc.Send[struct{}](v.ID, objc.Sel("presentViewControllerAsModalWindow:"), viewController)
 }
 
 // Presents another view controller as a sheet.
@@ -1110,7 +1110,7 @@ func (v NSViewController) PresentViewControllerAsModalWindow(viewController INSV
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/presentAsSheet(_:)
 func (v NSViewController) PresentViewControllerAsSheet(viewController INSViewController) {
-	objc.Send[objc.ID](v.ID, objc.Sel("presentViewControllerAsSheet:"), viewController)
+	objc.Send[struct{}](v.ID, objc.Sel("presentViewControllerAsSheet:"), viewController)
 }
 
 // For a view controller that is part of an app extension, called when its
@@ -1125,7 +1125,7 @@ func (v NSViewController) PresentViewControllerAsSheet(viewController INSViewCon
 //
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/viewWillTransition(to:)
 func (v NSViewController) ViewWillTransitionToSize(newSize corefoundation.CGSize) {
-	objc.Send[objc.ID](v.ID, objc.Sel("viewWillTransitionToSize:"), newSize)
+	objc.Send[struct{}](v.ID, objc.Sel("viewWillTransitionToSize:"), newSize)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSEditor/commitEditingWithoutPresentingError()
@@ -1174,7 +1174,7 @@ func (v NSViewController) Identifier() NSUserInterfaceItemIdentifier {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSeguePerforming/performSegue(withIdentifier:sender:)
 func (v NSViewController) PerformSegueWithIdentifierSender(identifier NSStoryboardSegueIdentifier, sender objectivec.IObject) {
-	objc.Send[objc.ID](v.ID, objc.Sel("performSegueWithIdentifier:sender:"), objc.String(string(identifier)), sender)
+	objc.Send[struct{}](v.ID, objc.Sel("performSegueWithIdentifier:sender:"), objc.String(string(identifier)), sender)
 }
 
 // Called when a segue is about to be performed.
@@ -1203,7 +1203,7 @@ func (v NSViewController) PerformSegueWithIdentifierSender(identifier NSStoryboa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSeguePerforming/prepare(for:sender:)
 func (v NSViewController) PrepareForSegueSender(segue INSStoryboardSegue, sender objectivec.IObject) {
-	objc.Send[objc.ID](v.ID, objc.Sel("prepareForSegue:sender:"), segue, sender)
+	objc.Send[struct{}](v.ID, objc.Sel("prepareForSegue:sender:"), segue, sender)
 }
 
 // Called immediately prior to the performance of a storyboard segue.

@@ -89,7 +89,7 @@ type IDVTDataBlockStream interface {
 
 	// Topic: Methods
 
-	CreateNextStream(stream []objectivec.IObject) objectivec.IObject
+	CreateNextStream(stream *objc.ID) objectivec.IObject
 	HasData() bool
 	HasSpace() bool
 	PeekError(peek uint64) (objectivec.IObject, error)
@@ -121,8 +121,8 @@ func NewDVTDataBlockStream() DVTDataBlockStream {
 	return rv
 }
 
-func (d DVTDataBlockStream) CreateNextStream(stream []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createNextStream:"), objectivec.IObjectSliceToNSArray(stream))
+func (d DVTDataBlockStream) CreateNextStream(stream *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createNextStream:"), unsafe.Pointer(stream))
 	return objectivec.Object{ID: rv}
 }
 func (d DVTDataBlockStream) HasData() bool {

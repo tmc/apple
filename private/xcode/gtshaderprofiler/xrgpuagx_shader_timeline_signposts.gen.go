@@ -123,7 +123,7 @@ func NewXRGPUAGXShaderTimelineSignpostsWithCoder(coder objectivec.IObject) XRGPU
 }
 
 func (x XRGPUAGXShaderTimelineSignposts) _setupExtractor() {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_setupExtractor"))
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_setupExtractor"))
 }
 
 // SetupExtractor is an exported wrapper for the private method _setupExtractor.
@@ -145,14 +145,14 @@ func (x XRGPUAGXShaderTimelineSignposts) Encode() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (x XRGPUAGXShaderTimelineSignposts) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (x XRGPUAGXShaderTimelineSignposts) EnumerateKickIds(ids VoidHandler) {
 	_block0, _ := NewVoidBlock(ids)
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("enumerateKickIds:"), _block0)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enumerateKickIds:"), _block0)
 }
 func (x XRGPUAGXShaderTimelineSignposts) GetShadersCount(shaders []XRGPUAGXShaderTimelineSignpostProcessRef, count *uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("getShaders:count:"), objc.CArray(shaders), count)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("getShaders:count:"), objc.CArray(shaders), unsafe.Pointer(count))
 }
 func (x XRGPUAGXShaderTimelineSignposts) Load(load objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("load:"), load)
@@ -163,7 +163,7 @@ func (x XRGPUAGXShaderTimelineSignposts) Start() bool {
 	return rv
 }
 func (x XRGPUAGXShaderTimelineSignposts) Stop() {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("stop"))
 }
 func (x XRGPUAGXShaderTimelineSignposts) InitWithCoder(coder foundation.INSCoder) XRGPUAGXShaderTimelineSignposts {
 	rv := objc.SendIfResponds[XRGPUAGXShaderTimelineSignposts](x.ID, objc.Sel("initWithCoder:"), coder)

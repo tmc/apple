@@ -114,16 +114,16 @@ func (g GTLoopbackServiceXPCProxy) Echo(echo objectivec.IObject) objectivec.IObj
 }
 func (g GTLoopbackServiceXPCProxy) EchoCompletionHandler(echo objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:completionHandler:"), echo, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("echo:completionHandler:"), echo, _block1)
 }
 func (g GTLoopbackServiceXPCProxy) EchoRepeatCallback(echo objectivec.IObject, repeat uint64, callback VoidHandler) {
 	_block2, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:repeat:callback:"), echo, repeat, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("echo:repeat:callback:"), echo, repeat, _block2)
 }
 func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackComplete(echo objectivec.IObject, repeat uint64, callback VoidHandler, complete VoidHandler) {
 	_block2, _ := NewVoidBlock(callback)
 	_block3, _ := NewVoidBlock(complete)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("echo:repeat:callback:complete:"), echo, repeat, _block2, _block3)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("echo:repeat:callback:complete:"), echo, repeat, _block2, _block3)
 }
 func (g GTLoopbackServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLoopbackServiceXPCProxy {
 	rv := objc.SendIfResponds[GTLoopbackServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)

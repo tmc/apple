@@ -197,7 +197,7 @@ func NewDCAppAttestService() DCAppAttestService {
 // [DCError]: https://developer.apple.com/documentation/DeviceCheck/DCError-swift.struct
 func (d DCAppAttestService) GenerateKeyWithCompletionHandler(completionHandler StringErrorHandler) {
 	_block0, _ := NewStringErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("generateKeyWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("generateKeyWithCompletionHandler:"), _block0)
 }
 
 // Asks Apple to attest to the validity of a generated cryptographic key.
@@ -254,7 +254,7 @@ func (d DCAppAttestService) GenerateKeyWithCompletionHandler(completionHandler S
 // [serverUnavailable]: https://developer.apple.com/documentation/DeviceCheck/DCError-swift.struct/serverUnavailable
 func (d DCAppAttestService) AttestKeyClientDataHashCompletionHandler(keyId string, clientDataHash foundation.NSData, completionHandler DataErrorHandler) {
 	_block2, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("attestKey:clientDataHash:completionHandler:"), objc.String(keyId), clientDataHash, _block2)
+	objc.Send[struct{}](d.ID, objc.Sel("attestKey:clientDataHash:completionHandler:"), objc.String(keyId), clientDataHash, _block2)
 }
 
 // Creates a block of data that demonstrates the legitimacy of an instance of
@@ -297,7 +297,7 @@ func (d DCAppAttestService) AttestKeyClientDataHashCompletionHandler(keyId strin
 // [Establishing your app’s integrity]: https://developer.apple.com/documentation/DeviceCheck/establishing-your-app-s-integrity
 func (d DCAppAttestService) GenerateAssertionClientDataHashCompletionHandler(keyId string, clientDataHash foundation.NSData, completionHandler DataErrorHandler) {
 	_block2, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("generateAssertion:clientDataHash:completionHandler:"), objc.String(keyId), clientDataHash, _block2)
+	objc.Send[struct{}](d.ID, objc.Sel("generateAssertion:clientDataHash:completionHandler:"), objc.String(keyId), clientDataHash, _block2)
 }
 
 // A Boolean value that indicates whether a particular device provides the App

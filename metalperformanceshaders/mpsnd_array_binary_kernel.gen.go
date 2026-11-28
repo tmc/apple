@@ -121,7 +121,7 @@ type IMPSNDArrayBinaryKernel interface {
 	EncodeToCommandBufferPrimarySourceArraySecondarySourceArray(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray) IMPSNDArray
 	EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayDestinationArray(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, destination IMPSNDArray)
 	EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateDestinationArray(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, outGradientState IMPSState, destination IMPSNDArray)
-	EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray
+	EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, outGradientState *objc.ID, outputStateIsTemporary bool) IMPSNDArray
 }
 
 // Init initializes the instance.
@@ -214,16 +214,16 @@ func (n MPSNDArrayBinaryKernel) EncodeToCommandBufferPrimarySourceArraySecondary
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/encode(to:primarySourceArray:secondarySourceArray:destinationArray:)
 func (n MPSNDArrayBinaryKernel) EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayDestinationArray(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, destination IMPSNDArray) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:primarySourceArray:secondarySourceArray:destinationArray:"), cmdBuf, primarySourceArray, secondarySourceArray, destination)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeToCommandBuffer:primarySourceArray:secondarySourceArray:destinationArray:"), cmdBuf, primarySourceArray, secondarySourceArray, destination)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/encode(to:primarySourceArray:secondarySourceArray:resultState:destinationArray:)
 func (n MPSNDArrayBinaryKernel) EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateDestinationArray(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, outGradientState IMPSState, destination IMPSNDArray) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:primarySourceArray:secondarySourceArray:resultState:destinationArray:"), cmdBuf, primarySourceArray, secondarySourceArray, outGradientState, destination)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeToCommandBuffer:primarySourceArray:secondarySourceArray:resultState:destinationArray:"), cmdBuf, primarySourceArray, secondarySourceArray, outGradientState, destination)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayBinaryKernel/encode(to:primarySourceArray:secondarySourceArray:resultState:outputStateIsTemporary:)
-func (n MPSNDArrayBinaryKernel) EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray {
+func (n MPSNDArrayBinaryKernel) EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, primarySourceArray IMPSNDArray, secondarySourceArray IMPSNDArray, outGradientState *objc.ID, outputStateIsTemporary bool) IMPSNDArray {
 	rv := objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:primarySourceArray:secondarySourceArray:resultState:outputStateIsTemporary:"), cmdBuf, primarySourceArray, secondarySourceArray, unsafe.Pointer(outGradientState), outputStateIsTemporary)
 	return MPSNDArrayFromID(rv)
 }

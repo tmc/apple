@@ -457,7 +457,7 @@ func (u NSURLRequest) ValueForHTTPHeaderField(field string) string {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u NSURLRequest) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

@@ -229,7 +229,7 @@ func (p NSPositionalSpecifier) InitWithPositionObjectSpecifier(position NSInsert
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPositionalSpecifier/setInsertionClassDescription(_:)
 func (p NSPositionalSpecifier) SetInsertionClassDescription(classDescription INSScriptClassDescription) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setInsertionClassDescription:"), classDescription)
+	objc.Send[struct{}](p.ID, objc.Sel("setInsertionClassDescription:"), classDescription)
 }
 
 // Causes the receiver to evaluate its position.
@@ -244,7 +244,7 @@ func (p NSPositionalSpecifier) SetInsertionClassDescription(classDescription INS
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPositionalSpecifier/evaluate()
 func (p NSPositionalSpecifier) Evaluate() {
-	objc.Send[objc.ID](p.ID, objc.Sel("evaluate"))
+	objc.Send[struct{}](p.ID, objc.Sel("evaluate"))
 }
 
 // Returns the container in which the new or copied object or objects should

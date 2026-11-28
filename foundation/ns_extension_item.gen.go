@@ -164,7 +164,7 @@ func NewExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSExtensionItem) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionItem/init(coder:)

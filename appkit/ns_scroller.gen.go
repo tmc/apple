@@ -347,7 +347,7 @@ func (s NSScroller) TestPart(point corefoundation.CGPoint) NSScrollerPart {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScroller/checkSpaceForParts()
 func (s NSScroller) CheckSpaceForParts() {
-	objc.Send[objc.ID](s.ID, objc.Sel("checkSpaceForParts"))
+	objc.Send[struct{}](s.ID, objc.Sel("checkSpaceForParts"))
 }
 
 // Draws the portion of the scroller’s track, possibly including the line
@@ -366,7 +366,7 @@ func (s NSScroller) CheckSpaceForParts() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScroller/drawKnobSlot(in:highlight:)
 func (s NSScroller) DrawKnobSlotInRectHighlight(slotRect corefoundation.CGRect, flag bool) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawKnobSlotInRect:highlight:"), slotRect, flag)
+	objc.Send[struct{}](s.ID, objc.Sel("drawKnobSlotInRect:highlight:"), slotRect, flag)
 }
 
 // Draws the knob.
@@ -378,7 +378,7 @@ func (s NSScroller) DrawKnobSlotInRectHighlight(slotRect corefoundation.CGRect, 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScroller/drawKnob()
 func (s NSScroller) DrawKnob() {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawKnob"))
+	objc.Send[struct{}](s.ID, objc.Sel("drawKnob"))
 }
 
 // Tracks the knob and sends action messages to the receiver’s target.
@@ -390,7 +390,7 @@ func (s NSScroller) DrawKnob() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScroller/trackKnob(with:)
 func (s NSScroller) TrackKnob(event INSEvent) {
-	objc.Send[objc.ID](s.ID, objc.Sel("trackKnob:"), event)
+	objc.Send[struct{}](s.ID, objc.Sel("trackKnob:"), event)
 }
 
 // Returns the width for scrollers of the receiving class for a given control

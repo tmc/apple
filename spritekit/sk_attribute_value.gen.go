@@ -248,7 +248,7 @@ func NewAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
 }
 
 func (a SKAttributeValue) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The receiver’s floating point value.

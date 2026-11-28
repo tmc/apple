@@ -448,7 +448,7 @@ func (c CKShare) InitWithRecordZoneID(recordZoneID ICKRecordZoneID) CKShare {
 //
 // [CKShare.ParticipantPermission.none]: https://developer.apple.com/documentation/CloudKit/CKShare/ParticipantPermission/none
 func (c CKShare) AddParticipant(participant ICKShareParticipant) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addParticipant:"), participant)
+	objc.Send[struct{}](c.ID, objc.Sel("addParticipant:"), participant)
 }
 
 // Removes a participant from the share.
@@ -467,7 +467,7 @@ func (c CKShare) AddParticipant(participant ICKShareParticipant) {
 //
 // [CKShare.ParticipantPermission.none]: https://developer.apple.com/documentation/CloudKit/CKShare/ParticipantPermission/none
 func (c CKShare) RemoveParticipant(participant ICKShareParticipant) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeParticipant:"), participant)
+	objc.Send[struct{}](c.ID, objc.Sel("removeParticipant:"), participant)
 }
 
 // Blocks specified users from requesting access to this share.
@@ -488,7 +488,7 @@ func (c CKShare) RemoveParticipant(participant ICKShareParticipant) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKShare/blockRequesters(_:)
 func (c CKShare) BlockRequesters(requesters []CKShareAccessRequester) {
-	objc.Send[objc.ID](c.ID, objc.Sel("blockRequesters:"), objectivec.IObjectSliceToNSArray(requesters))
+	objc.Send[struct{}](c.ID, objc.Sel("blockRequesters:"), objectivec.IObjectSliceToNSArray(requesters))
 }
 
 // Denies access requests from specified users.
@@ -510,7 +510,7 @@ func (c CKShare) BlockRequesters(requesters []CKShareAccessRequester) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKShare/denyRequesters(_:)
 func (c CKShare) DenyRequesters(requesters []CKShareAccessRequester) {
-	objc.Send[objc.ID](c.ID, objc.Sel("denyRequesters:"), objectivec.IObjectSliceToNSArray(requesters))
+	objc.Send[struct{}](c.ID, objc.Sel("denyRequesters:"), objectivec.IObjectSliceToNSArray(requesters))
 }
 
 // Unblocks previously blocked users, allowing them to request access again.
@@ -531,7 +531,7 @@ func (c CKShare) DenyRequesters(requesters []CKShareAccessRequester) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKShare/unblockIdentities(_:)
 func (c CKShare) UnblockIdentities(blockedIdentities []CKShareBlockedIdentity) {
-	objc.Send[objc.ID](c.ID, objc.Sel("unblockIdentities:"), objectivec.IObjectSliceToNSArray(blockedIdentities))
+	objc.Send[struct{}](c.ID, objc.Sel("unblockIdentities:"), objectivec.IObjectSliceToNSArray(blockedIdentities))
 }
 
 // The participant that represents the share’s owner.

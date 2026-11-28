@@ -139,7 +139,7 @@ func (c CaptureMTLResourceGroup) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLResourceGroup) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLResourceGroup) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLResourceGroup {
 	rv := objc.SendIfResponds[CaptureMTLResourceGroup](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

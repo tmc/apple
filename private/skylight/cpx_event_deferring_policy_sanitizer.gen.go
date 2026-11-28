@@ -127,7 +127,7 @@ func (c CPXEventDeferringPolicySanitizer) CanIsValidProcessAuditHistoryDebugProc
 	return objc.RespondsToSelector(c.ID, objc.Sel("_isValidProcess:auditHistory:debugProcessType:"))
 }
 func (c CPXEventDeferringPolicySanitizer) _sanitizeFrontmost(frontmost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_sanitizeFrontmost:"), frontmost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_sanitizeFrontmost:"), frontmost)
 }
 
 // SanitizeFrontmost is an exported wrapper for the private method _sanitizeFrontmost.
@@ -145,7 +145,7 @@ func (c CPXEventDeferringPolicySanitizer) CanSanitizeFrontmost() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_sanitizeFrontmost:"))
 }
 func (c CPXEventDeferringPolicySanitizer) _sanitizeKeyThief(thief objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_sanitizeKeyThief:"), thief)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_sanitizeKeyThief:"), thief)
 }
 
 // SanitizeKeyThief is an exported wrapper for the private method _sanitizeKeyThief.

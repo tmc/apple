@@ -216,7 +216,7 @@ func NewAlignmentFeedbackFilter() NSAlignmentFeedbackFilter {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackFilter/update(with:)
 func (a NSAlignmentFeedbackFilter) UpdateWithEvent(event INSEvent) {
-	objc.Send[objc.ID](a.ID, objc.Sel("updateWithEvent:"), event)
+	objc.Send[struct{}](a.ID, objc.Sel("updateWithEvent:"), event)
 }
 
 // Informs the feedback filter about a new pan (drag) gesture recognizer
@@ -233,7 +233,7 @@ func (a NSAlignmentFeedbackFilter) UpdateWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackFilter/update(withPanRecognizer:)
 func (a NSAlignmentFeedbackFilter) UpdateWithPanRecognizer(panRecognizer INSPanGestureRecognizer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("updateWithPanRecognizer:"), panRecognizer)
+	objc.Send[struct{}](a.ID, objc.Sel("updateWithPanRecognizer:"), panRecognizer)
 }
 
 // Requests a feedback token for the alignment of an object requiring
@@ -394,7 +394,7 @@ func (a NSAlignmentFeedbackFilter) AlignmentFeedbackTokenForVerticalMovementInVi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAlignmentFeedbackFilter/performFeedback(_:performanceTime:)
 func (a NSAlignmentFeedbackFilter) PerformFeedbackPerformanceTime(alignmentFeedbackTokens []objectivec.IObject, performanceTime NSHapticFeedbackPerformanceTime) {
-	objc.Send[objc.ID](a.ID, objc.Sel("performFeedback:performanceTime:"), objectivec.IObjectSliceToNSArray(alignmentFeedbackTokens), performanceTime)
+	objc.Send[struct{}](a.ID, objc.Sel("performFeedback:performanceTime:"), objectivec.IObjectSliceToNSArray(alignmentFeedbackTokens), performanceTime)
 }
 
 // Retrieves the event types the filter accepts.

@@ -96,7 +96,7 @@ func NewDTOSLogLoaderPrepareTicket() DTOSLogLoaderPrepareTicket {
 }
 
 func (d DTOSLogLoaderPrepareTicket) _setupLoaderForLoggedEventStoreAgentSetDatesBasedOnSourceGenericFailureReason(store objectivec.IObject, agent objectivec.IObject, source bool, reason objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setupLoaderForLoggedEventStore:agent:setDatesBasedOnSource:genericFailureReason:"), store, agent, source, reason)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setupLoaderForLoggedEventStore:agent:setDatesBasedOnSource:genericFailureReason:"), store, agent, source, reason)
 }
 
 // SetupLoaderForLoggedEventStoreAgentSetDatesBasedOnSourceGenericFailureReason is an exported wrapper for the private method _setupLoaderForLoggedEventStoreAgentSetDatesBasedOnSourceGenericFailureReason.

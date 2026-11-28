@@ -146,15 +146,15 @@ func (d DvtVMURangeToStringMap) Count() uint32 {
 	return rv
 }
 func (d DvtVMURangeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMURangeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
 	_block0, _ := NewVoidBlock(strings)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
 }
 func (d DvtVMURangeToStringMap) EnumerateRanges(ranges VoidHandler) {
 	_block0, _ := NewVoidBlock(ranges)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateRanges:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateRanges:"), _block0)
 }
 func (d DvtVMURangeToStringMap) IndexForStringInsertIfMissing(string_ objectivec.IObject, missing bool) uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("indexForString:insertIfMissing:"), string_, missing)
@@ -169,13 +169,13 @@ func (d DvtVMURangeToStringMap) RangeForStringStartingAtAddress(string_ objectiv
 	return VMURange(rv)
 }
 func (d DvtVMURangeToStringMap) ResymbolicateStringsWithSymbolicator(symbolicator CSTypeRef) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resymbolicateStringsWithSymbolicator:"), symbolicator)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resymbolicateStringsWithSymbolicator:"), symbolicator)
 }
 func (d DvtVMURangeToStringMap) SetStringForRange(string_ objectivec.IObject, range_ VMURange) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setString:forRange:"), string_, range_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setString:forRange:"), string_, range_)
 }
 func (d DvtVMURangeToStringMap) Sort() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sort"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sort"))
 }
 func (d DvtVMURangeToStringMap) StringForAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stringForAddress:"), address)

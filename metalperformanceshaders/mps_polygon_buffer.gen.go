@@ -158,7 +158,7 @@ func NewPolygonBufferWithCoder(aDecoder foundation.INSCoder) MPSPolygonBuffer {
 }
 
 func (p MPSPolygonBuffer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSPolygonBuffer/indexBuffer

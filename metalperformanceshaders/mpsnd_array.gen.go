@@ -267,7 +267,7 @@ func (n MPSNDArray) ArrayViewWithCommandBufferDescriptorAliasing(cmdBuf metal.MT
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/arrayView(withDimensionCount:dimensionSizes:strides:)
 func (n MPSNDArray) ArrayViewWithDimensionCountDimensionSizesStrides(numberOfDimensions uint, dimensionSizes *uint, dimStrides *uint) IMPSNDArray {
-	rv := objc.Send[objc.ID](n.ID, objc.Sel("arrayViewWithDimensionCount:dimensionSizes:strides:"), numberOfDimensions, dimensionSizes, dimStrides)
+	rv := objc.Send[objc.ID](n.ID, objc.Sel("arrayViewWithDimensionCount:dimensionSizes:strides:"), numberOfDimensions, unsafe.Pointer(dimensionSizes), unsafe.Pointer(dimStrides))
 	return MPSNDArrayFromID(rv)
 }
 
@@ -285,22 +285,22 @@ func (n MPSNDArray) Descriptor() IMPSNDArrayDescriptor {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/exportData(with:to:destinationDataType:offset:rowStrides:)
 func (n MPSNDArray) ExportDataWithCommandBufferToBufferDestinationDataTypeOffsetRowStrides(cmdBuf metal.MTLCommandBuffer, buffer metal.MTLBuffer, destinationDataType MPSDataType, offset uint, rowStrides *int) {
-	objc.Send[objc.ID](n.ID, objc.Sel("exportDataWithCommandBuffer:toBuffer:destinationDataType:offset:rowStrides:"), cmdBuf, buffer, destinationDataType, offset, rowStrides)
+	objc.Send[struct{}](n.ID, objc.Sel("exportDataWithCommandBuffer:toBuffer:destinationDataType:offset:rowStrides:"), cmdBuf, buffer, destinationDataType, offset, rowStrides)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/exportData(with:to:offset:)
 func (n MPSNDArray) ExportDataWithCommandBufferToImagesOffset(cmdBuf metal.MTLCommandBuffer, images MPSImageBatch, offset MPSImageCoordinate) {
-	objc.Send[objc.ID](n.ID, objc.Sel("exportDataWithCommandBuffer:toImages:offset:"), cmdBuf, images, offset)
+	objc.Send[struct{}](n.ID, objc.Sel("exportDataWithCommandBuffer:toImages:offset:"), cmdBuf, images, offset)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/importData(with:from:offset:)
 func (n MPSNDArray) ImportDataWithCommandBufferFromImagesOffset(cmdBuf metal.MTLCommandBuffer, images MPSImageBatch, offset MPSImageCoordinate) {
-	objc.Send[objc.ID](n.ID, objc.Sel("importDataWithCommandBuffer:fromImages:offset:"), cmdBuf, images, offset)
+	objc.Send[struct{}](n.ID, objc.Sel("importDataWithCommandBuffer:fromImages:offset:"), cmdBuf, images, offset)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/importData(with:from:sourceDataType:offset:rowStrides:)
 func (n MPSNDArray) ImportDataWithCommandBufferFromBufferSourceDataTypeOffsetRowStrides(cmdBuf metal.MTLCommandBuffer, buffer metal.MTLBuffer, sourceDataType MPSDataType, offset uint, rowStrides *int) {
-	objc.Send[objc.ID](n.ID, objc.Sel("importDataWithCommandBuffer:fromBuffer:sourceDataType:offset:rowStrides:"), cmdBuf, buffer, sourceDataType, offset, rowStrides)
+	objc.Send[struct{}](n.ID, objc.Sel("importDataWithCommandBuffer:fromBuffer:sourceDataType:offset:rowStrides:"), cmdBuf, buffer, sourceDataType, offset, rowStrides)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/length(ofDimension:)
@@ -311,7 +311,7 @@ func (n MPSNDArray) LengthOfDimension(dimensionIndex uint) uint {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/readBytes(_:strideBytes:)
 func (n MPSNDArray) ReadBytesStrideBytes(buffer unsafe.Pointer, strideBytesPerDimension *int) {
-	objc.Send[objc.ID](n.ID, objc.Sel("readBytes:strideBytes:"), buffer, strideBytesPerDimension)
+	objc.Send[struct{}](n.ID, objc.Sel("readBytes:strideBytes:"), buffer, strideBytesPerDimension)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/resourceSize()
@@ -322,7 +322,7 @@ func (n MPSNDArray) ResourceSize() uint {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/synchronize(on:)
 func (n MPSNDArray) SynchronizeOnCommandBuffer(commandBuffer metal.MTLCommandBuffer) {
-	objc.Send[objc.ID](n.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
+	objc.Send[struct{}](n.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/userBuffer()
@@ -333,7 +333,7 @@ func (n MPSNDArray) UserBuffer() metal.MTLBuffer {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/writeBytes(_:strideBytes:)
 func (n MPSNDArray) WriteBytesStrideBytes(buffer unsafe.Pointer, strideBytesPerDimension *int) {
-	objc.Send[objc.ID](n.ID, objc.Sel("writeBytes:strideBytes:"), buffer, strideBytesPerDimension)
+	objc.Send[struct{}](n.ID, objc.Sel("writeBytes:strideBytes:"), buffer, strideBytesPerDimension)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArray/defaultAllocator()

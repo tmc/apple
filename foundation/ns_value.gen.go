@@ -1031,7 +1031,7 @@ func (v NSValue) InitWithCoder(coder INSCoder) NSValue {
 
 // See: https://developer.apple.com/documentation/Foundation/NSValue/getValue(_:size:)
 func (v NSValue) GetValueSize(value unsafe.Pointer, size uint) {
-	objc.Send[objc.ID](v.ID, objc.Sel("getValue:size:"), value, size)
+	objc.Send[struct{}](v.ID, objc.Sel("getValue:size:"), value, size)
 }
 
 // Encodes the receiver using a given archiver.
@@ -1040,7 +1040,7 @@ func (v NSValue) GetValueSize(value unsafe.Pointer, size uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (v NSValue) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a value object containing the specified value, interpreted with the

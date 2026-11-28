@@ -172,24 +172,24 @@ func (d DvtVMUMallocZoneAggregate) ClassInfosSortedByTotalInternalFragmentation(
 }
 func (d DvtVMUMallocZoneAggregate) EnumerateAllocationSizesWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateAllocationSizesWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateAllocationSizesWithBlock:"), _block0)
 }
 func (d DvtVMUMallocZoneAggregate) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
 func (d DvtVMUMallocZoneAggregate) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (d DvtVMUMallocZoneAggregate) IncrementAllocationCountForClassInfoSize(info objectivec.IObject, size uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("incrementAllocationCountForClassInfo:size:"), info, size)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("incrementAllocationCountForClassInfo:size:"), info, size)
 }
 func (d DvtVMUMallocZoneAggregate) IncrementVirtualSize(size int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("incrementVirtualSize:"), size)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("incrementVirtualSize:"), size)
 }
 func (d DvtVMUMallocZoneAggregate) ModifySizeCountForClassInfo(size int64, count int64, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("modifySize:count:forClassInfo:"), size, count, info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("modifySize:count:forClassInfo:"), size, count, info)
 }
 func (d DvtVMUMallocZoneAggregate) InitWithZoneNameOptions(name objectivec.IObject, options objectivec.IObject) DvtVMUMallocZoneAggregate {
 	rv := objc.SendIfResponds[DvtVMUMallocZoneAggregate](d.ID, objc.Sel("initWithZoneName:options:"), name, options)

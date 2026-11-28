@@ -3,6 +3,8 @@
 package gputoolscapture
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -127,7 +129,7 @@ func (o MTLComputePipelineStateSPIObject) GpuHandle() uint64 {
 	return rv
 }
 func (o MTLComputePipelineStateSPIObject) NewComputePipelineStateWithAdditionalBinaryFunctionsResourceIndicesError(functions objectivec.IObject, indices *uint64) (objectivec.IObject, error) {
-	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:"), functions, indices)
+	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:"), functions, unsafe.Pointer(indices))
 	if err != nil {
 		return nil, err
 	}

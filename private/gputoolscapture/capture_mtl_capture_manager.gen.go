@@ -117,19 +117,19 @@ func NewCaptureMTLCaptureManagerWithCaptureContextAndIsToolsManager(context GTTr
 }
 
 func (c CaptureMTLCaptureManager) NotifyPostPresentHandoffSPI() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("notifyPostPresentHandoffSPI"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("notifyPostPresentHandoffSPI"))
 }
 func (c CaptureMTLCaptureManager) NotifySubmissionForEyeSPIIosurfaceBoundsSubmitFlags(spi uint64, iosurface iosurface.IOSurfaceRef, bounds *MTLVRTextureBounds, flags uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("notifySubmissionForEyeSPI:iosurface:bounds:submitFlags:"), spi, iosurface, unsafe.Pointer(bounds), flags)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("notifySubmissionForEyeSPI:iosurface:bounds:submitFlags:"), spi, iosurface, unsafe.Pointer(bounds), flags)
 }
 func (c CaptureMTLCaptureManager) StartCaptureWithCommandQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCaptureWithCommandQueue:"), queue)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("startCaptureWithCommandQueue:"), queue)
 }
 func (c CaptureMTLCaptureManager) StartCaptureWithDevice(device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCaptureWithDevice:"), device)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("startCaptureWithDevice:"), device)
 }
 func (c CaptureMTLCaptureManager) StartCaptureWithScope(scope objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startCaptureWithScope:"), scope)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("startCaptureWithScope:"), scope)
 }
 func (c CaptureMTLCaptureManager) InitWithCaptureContextAndIsToolsManager(context GTTraceContextRef, manager bool) CaptureMTLCaptureManager {
 	rv := objc.SendIfResponds[CaptureMTLCaptureManager](c.ID, objc.Sel("initWithCaptureContext:andIsToolsManager:"), context, manager)

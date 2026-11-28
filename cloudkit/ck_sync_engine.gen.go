@@ -343,7 +343,7 @@ func (c CKSyncEngine) InitWithConfiguration(configuration ICKSyncEngineConfigura
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngine-4b4w9/fetchChangesWithCompletionHandler:
 func (c CKSyncEngine) FetchChangesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchChangesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchChangesWithCompletionHandler:"), _block0)
 }
 
 // Fetches pending remote changes from the server using the specified options.
@@ -367,7 +367,7 @@ func (c CKSyncEngine) FetchChangesWithCompletionHandler(completionHandler ErrorH
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngine-4b4w9/fetchChangesWithOptions:completionHandler:
 func (c CKSyncEngine) FetchChangesWithOptionsCompletionHandler(options ICKSyncEngineFetchChangesOptions, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchChangesWithOptions:completionHandler:"), options, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchChangesWithOptions:completionHandler:"), options, _block1)
 }
 
 // Sends pending local changes to the server.
@@ -388,7 +388,7 @@ func (c CKSyncEngine) FetchChangesWithOptionsCompletionHandler(options ICKSyncEn
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngine-4b4w9/sendChangesWithCompletionHandler:
 func (c CKSyncEngine) SendChangesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("sendChangesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("sendChangesWithCompletionHandler:"), _block0)
 }
 
 // Sends pending local changes to the server using the specified options.
@@ -412,7 +412,7 @@ func (c CKSyncEngine) SendChangesWithCompletionHandler(completionHandler ErrorHa
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngine-4b4w9/sendChangesWithOptions:completionHandler:
 func (c CKSyncEngine) SendChangesWithOptionsCompletionHandler(options ICKSyncEngineSendChangesOptions, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("sendChangesWithOptions:completionHandler:"), options, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("sendChangesWithOptions:completionHandler:"), options, _block1)
 }
 
 // Cancels any in-progress or pending sync operations.
@@ -426,7 +426,7 @@ func (c CKSyncEngine) SendChangesWithOptionsCompletionHandler(options ICKSyncEng
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngine-4b4w9/cancelOperationsWithCompletionHandler:
 func (c CKSyncEngine) CancelOperationsWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("cancelOperationsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("cancelOperationsWithCompletionHandler:"), _block0)
 }
 
 // The associated database.

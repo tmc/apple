@@ -188,7 +188,7 @@ func NewScrubberArrangedViewWithFrame(frameRect corefoundation.CGRect) NSScrubbe
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberArrangedView/apply(_:)
 func (s NSScrubberArrangedView) ApplyLayoutAttributes(layoutAttributes INSScrubberLayoutAttributes) {
-	objc.Send[objc.ID](s.ID, objc.Sel("applyLayoutAttributes:"), layoutAttributes)
+	objc.Send[struct{}](s.ID, objc.Sel("applyLayoutAttributes:"), layoutAttributes)
 }
 
 // A Boolean value that specifies whether the view is currently highlighted.

@@ -201,15 +201,15 @@ func (d DYWorkloadGPUTimelineInfo) CreateCounterGroup() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DYWorkloadGPUTimelineInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedData(data VoidHandler) {
 	_block0, _ := NewVoidBlock(data)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateEncoderDerivedData:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateEncoderDerivedData:"), _block0)
 }
 func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateEncoderDerivedDataAtIndex:withBlock:"), index, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateEncoderDerivedDataAtIndex:withBlock:"), index, _block1)
 }
 func (d DYWorkloadGPUTimelineInfo) IsMio() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isMio"))

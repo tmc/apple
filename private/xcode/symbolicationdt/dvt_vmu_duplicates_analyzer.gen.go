@@ -210,7 +210,7 @@ func (d DvtVMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReade
 }
 func (d DvtVMUDuplicatesAnalyzer) SummaryWithGraphBlock(graph objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("summaryWithGraph:block:"), graph, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("summaryWithGraph:block:"), graph, _block1)
 }
 
 func (d DvtVMUDuplicatesAnalyzer) FullStacks() bool {

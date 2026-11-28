@@ -257,7 +257,7 @@ type INSPrintOperation interface {
 	// The current page number being printed.
 	CurrentPage() int
 	// The range of pages associated with the print operation.
-	PageRange() foundation.NSRange
+	PageRange() foundation.Range
 	// The print order for the pages of the operation.
 	PageOrder() NSPrintingPageOrder
 	SetPageOrder(value NSPrintingPageOrder)
@@ -406,7 +406,7 @@ func (p NSPrintOperation) RunOperation() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/runModal(for:delegate:didRun:contextInfo:)
 func (p NSPrintOperation) RunOperationModalForWindowDelegateDidRunSelectorContextInfo(docWindow INSWindow, delegate objectivec.IObject, didRunSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](p.ID, objc.Sel("runOperationModalForWindow:delegate:didRunSelector:contextInfo:"), docWindow, delegate, didRunSelector, contextInfo)
+	objc.Send[struct{}](p.ID, objc.Sel("runOperationModalForWindow:delegate:didRunSelector:contextInfo:"), docWindow, delegate, didRunSelector, contextInfo)
 }
 
 // Called at the end of a print operation to remove the print operation as the
@@ -418,7 +418,7 @@ func (p NSPrintOperation) RunOperationModalForWindowDelegateDidRunSelectorContex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/cleanUp()
 func (p NSPrintOperation) CleanUpOperation() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cleanUpOperation"))
+	objc.Send[struct{}](p.ID, objc.Sel("cleanUpOperation"))
 }
 
 // Delivers the results of the print operation to the intended destination.
@@ -466,7 +466,7 @@ func (p NSPrintOperation) CreateContext() INSGraphicsContext {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/destroyContext()
 func (p NSPrintOperation) DestroyContext() {
-	objc.Send[objc.ID](p.ID, objc.Sel("destroyContext"))
+	objc.Send[struct{}](p.ID, objc.Sel("destroyContext"))
 }
 
 // Creates and returns a new print operation object ready to control the
@@ -827,9 +827,9 @@ func (p NSPrintOperation) CurrentPage() int {
 // count may be set to [NSIntegerMax].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintOperation/pageRange
-func (p NSPrintOperation) PageRange() foundation.NSRange {
+func (p NSPrintOperation) PageRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](p.ID, objc.Sel("pageRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The print order for the pages of the operation.

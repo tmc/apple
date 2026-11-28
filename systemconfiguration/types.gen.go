@@ -13,11 +13,14 @@ import (
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreContext
 type SCDynamicStoreContext struct {
-	Version         int                                 // The version number of the structure type being passed in as a parameter to the [SCDynamicStore] creation function (such as [SCDynamicStoreCreate(_:_:_:_:)](<https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCreate(_:_:_:_:)>)). This structure is version `0`.
-	Info            unsafe.Pointer                      // A C pointer to a user-specified block of data.
-	Retain          func(unsafe.Pointer) unsafe.Pointer // The callback used to add a retain for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value of this parameter can be [NULL].
-	Release         func(unsafe.Pointer)                // The callback used to remove a retain previously added for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value of this parameter can be [NULL].
-	CopyDescription func(unsafe.Pointer) uintptr        // The callback used to provide a description of the `info` field.
+	Version int            // The version number of the structure type being passed in as a parameter to the [SCDynamicStore] creation function (such as [SCDynamicStoreCreate(_:_:_:_:)](<https://developer.apple.com/documentation/SystemConfiguration/SCDynamicStoreCreate(_:_:_:_:)>)). This structure is version `0`.
+	Info    unsafe.Pointer // A C pointer to a user-specified block of data.
+	// C: const void *(*)(const void *)
+	Retain uintptr // The callback used to add a retain for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value of this parameter can be [NULL].
+	// C: void (*)(const void *)
+	Release uintptr // The callback used to remove a retain previously added for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value of this parameter can be [NULL].
+	// C: const struct __CFString *(*)(const void *)
+	CopyDescription uintptr // The callback used to provide a description of the `info` field.
 
 }
 
@@ -26,11 +29,14 @@ type SCDynamicStoreContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionContext
 type SCNetworkConnectionContext struct {
-	Version         int                                 // The version number of the structure type being passed in as a parameter to the [SCNetworkConnectionCreateWithServiceID(_:_:_:_:)](<https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCreateWithServiceID(_:_:_:_:)>) function. This structure is version `0`.
-	Info            unsafe.Pointer                      // A C pointer to a user-specified block of data.
-	Retain          func(unsafe.Pointer) unsafe.Pointer // The callback used to add a retain for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
-	Release         func(unsafe.Pointer)                // The calllback used to remove a retain previously added for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
-	CopyDescription func(unsafe.Pointer) uintptr        // The callback used to provide a description of the `info` field.
+	Version int            // The version number of the structure type being passed in as a parameter to the [SCNetworkConnectionCreateWithServiceID(_:_:_:_:)](<https://developer.apple.com/documentation/SystemConfiguration/SCNetworkConnectionCreateWithServiceID(_:_:_:_:)>) function. This structure is version `0`.
+	Info    unsafe.Pointer // A C pointer to a user-specified block of data.
+	// C: const void *(*)(const void *)
+	Retain uintptr // The callback used to add a retain for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
+	// C: void (*)(const void *)
+	Release uintptr // The calllback used to remove a retain previously added for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
+	// C: const struct __CFString *(*)(const void *)
+	CopyDescription uintptr // The callback used to provide a description of the `info` field.
 
 }
 
@@ -39,11 +45,14 @@ type SCNetworkConnectionContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/SystemConfiguration/SCNetworkReachabilityContext
 type SCNetworkReachabilityContext struct {
-	Version         int                                 // The version number of the structure type being passed in as a parameter to an [SCDynamicStore] creation function. This structure is version `0`.
-	Info            unsafe.Pointer                      // A C pointer to a user-specified block of data.
-	Retain          func(unsafe.Pointer) unsafe.Pointer // The callback used to add a retain for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value can be [NULL].
-	Release         func(unsafe.Pointer)                // The callback used to remove a retain previously added for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value can be [NULL].
-	CopyDescription func(unsafe.Pointer) uintptr        // The callback used to provide a description of the `info` field.
+	Version int            // The version number of the structure type being passed in as a parameter to an [SCDynamicStore] creation function. This structure is version `0`.
+	Info    unsafe.Pointer // A C pointer to a user-specified block of data.
+	// C: const void *(*)(const void *)
+	Retain uintptr // The callback used to add a retain for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value can be [NULL].
+	// C: void (*)(const void *)
+	Release uintptr // The callback used to remove a retain previously added for the info field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value can be [NULL].
+	// C: const struct __CFString *(*)(const void *)
+	CopyDescription uintptr // The callback used to provide a description of the `info` field.
 
 }
 
@@ -52,10 +61,13 @@ type SCNetworkReachabilityContext struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesContext
 type SCPreferencesContext struct {
-	Version         int                                 // The version number of the structure type being passed in as a parameter to [SCPreferencesSetCallback(_:_:_:)](<https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSetCallback(_:_:_:)>). This structure is version `0`.
-	Info            unsafe.Pointer                      // A C pointer to a user-specified block of data.
-	Retain          func(unsafe.Pointer) unsafe.Pointer // The callback used to add a retain for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
-	Release         func(unsafe.Pointer)                // The calllback used to remove a retain previously added for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
-	CopyDescription func(unsafe.Pointer) uintptr        // The callback used to provide a description of the `info` field.
+	Version int            // The version number of the structure type being passed in as a parameter to [SCPreferencesSetCallback(_:_:_:)](<https://developer.apple.com/documentation/SystemConfiguration/SCPreferencesSetCallback(_:_:_:)>). This structure is version `0`.
+	Info    unsafe.Pointer // A C pointer to a user-specified block of data.
+	// C: const void *(*)(const void *)
+	Retain uintptr // The callback used to add a retain for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
+	// C: void (*)(const void *)
+	Release uintptr // The calllback used to remove a retain previously added for the `info` field. If this parameter is not a pointer to a function of the correct prototype, the behavior is undefined. The value may be [NULL].
+	// C: const struct __CFString *(*)(const void *)
+	CopyDescription uintptr // The callback used to provide a description of the `info` field.
 
 }

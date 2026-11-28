@@ -262,7 +262,7 @@ func (a AVAudioUnitMIDIInstrument) InitWithAudioComponentDescription(description
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendController(_:withValue:onChannel:)
 func (a AVAudioUnitMIDIInstrument) SendControllerWithValueOnChannel(controller uint8, value uint8, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendController:withValue:onChannel:"), controller, value, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("sendController:withValue:onChannel:"), controller, value, channel)
 }
 
 // Sends a MIDI event which contains one data byte to the instrument.
@@ -273,7 +273,7 @@ func (a AVAudioUnitMIDIInstrument) SendControllerWithValueOnChannel(controller u
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendMIDIEvent(_:data1:)
 func (a AVAudioUnitMIDIInstrument) SendMIDIEventData1(midiStatus uint8, data1 uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendMIDIEvent:data1:"), midiStatus, data1)
+	objc.Send[struct{}](a.ID, objc.Sel("sendMIDIEvent:data1:"), midiStatus, data1)
 }
 
 // Sends a MIDI event which contains two data bytes to the instrument.
@@ -286,7 +286,7 @@ func (a AVAudioUnitMIDIInstrument) SendMIDIEventData1(midiStatus uint8, data1 ui
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendMIDIEvent(_:data1:data2:)
 func (a AVAudioUnitMIDIInstrument) SendMIDIEventData1Data2(midiStatus uint8, data1 uint8, data2 uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendMIDIEvent:data1:data2:"), midiStatus, data1, data2)
+	objc.Send[struct{}](a.ID, objc.Sel("sendMIDIEvent:data1:data2:"), midiStatus, data1, data2)
 }
 
 // Sends a MIDI System Exclusive event to the instrument.
@@ -300,7 +300,7 @@ func (a AVAudioUnitMIDIInstrument) SendMIDIEventData1Data2(midiStatus uint8, dat
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendMIDISysExEvent(_:)
 func (a AVAudioUnitMIDIInstrument) SendMIDISysExEvent(midiData foundation.NSData) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendMIDISysExEvent:"), midiData)
+	objc.Send[struct{}](a.ID, objc.Sel("sendMIDISysExEvent:"), midiData)
 }
 
 // Sends a MIDI Pitch Bend event to the instrument.
@@ -317,7 +317,7 @@ func (a AVAudioUnitMIDIInstrument) SendMIDISysExEvent(midiData foundation.NSData
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendPitchBend(_:onChannel:)
 func (a AVAudioUnitMIDIInstrument) SendPitchBendOnChannel(pitchbend uint16, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendPitchBend:onChannel:"), pitchbend, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("sendPitchBend:onChannel:"), pitchbend, channel)
 }
 
 // Sends a MIDI channel pressure event to the instrument.
@@ -328,7 +328,7 @@ func (a AVAudioUnitMIDIInstrument) SendPitchBendOnChannel(pitchbend uint16, chan
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendPressure(_:onChannel:)
 func (a AVAudioUnitMIDIInstrument) SendPressureOnChannel(pressure uint8, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendPressure:onChannel:"), pressure, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("sendPressure:onChannel:"), pressure, channel)
 }
 
 // Sends a MIDI Polyphonic key pressure event to the instrument.
@@ -342,7 +342,7 @@ func (a AVAudioUnitMIDIInstrument) SendPressureOnChannel(pressure uint8, channel
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendPressure(forKey:withValue:onChannel:)
 func (a AVAudioUnitMIDIInstrument) SendPressureForKeyWithValueOnChannel(key uint8, value uint8, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendPressureForKey:withValue:onChannel:"), key, value, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("sendPressureForKey:withValue:onChannel:"), key, value, channel)
 }
 
 // Sends MIDI Program Change and Bank Select events to the instrument.
@@ -360,7 +360,7 @@ func (a AVAudioUnitMIDIInstrument) SendPressureForKeyWithValueOnChannel(key uint
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendProgramChange(_:onChannel:)
 func (a AVAudioUnitMIDIInstrument) SendProgramChangeOnChannel(program uint8, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendProgramChange:onChannel:"), program, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("sendProgramChange:onChannel:"), program, channel)
 }
 
 // Sends MIDI Program Change and Bank Select events to the instrument.
@@ -378,7 +378,7 @@ func (a AVAudioUnitMIDIInstrument) SendProgramChangeOnChannel(program uint8, cha
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/sendProgramChange(_:bankMSB:bankLSB:onChannel:)
 func (a AVAudioUnitMIDIInstrument) SendProgramChangeBankMSBBankLSBOnChannel(program uint8, bankMSB uint8, bankLSB uint8, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendProgramChange:bankMSB:bankLSB:onChannel:"), program, bankMSB, bankLSB, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("sendProgramChange:bankMSB:bankLSB:onChannel:"), program, bankMSB, bankLSB, channel)
 }
 
 // Sends a MIDI event list to the instrument.
@@ -387,7 +387,7 @@ func (a AVAudioUnitMIDIInstrument) SendProgramChangeBankMSBBankLSBOnChannel(prog
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/send(_:)
 func (a AVAudioUnitMIDIInstrument) SendMIDIEventList(eventList *coremidi.MIDIEventList) {
-	objc.Send[objc.ID](a.ID, objc.Sel("sendMIDIEventList:"), unsafe.Pointer(eventList))
+	objc.Send[struct{}](a.ID, objc.Sel("sendMIDIEventList:"), unsafe.Pointer(eventList))
 }
 
 // Sends a MIDI Note On event to the instrument.
@@ -400,7 +400,7 @@ func (a AVAudioUnitMIDIInstrument) SendMIDIEventList(eventList *coremidi.MIDIEve
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/startNote(_:withVelocity:onChannel:)
 func (a AVAudioUnitMIDIInstrument) StartNoteWithVelocityOnChannel(note uint8, velocity uint8, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("startNote:withVelocity:onChannel:"), note, velocity, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("startNote:withVelocity:onChannel:"), note, velocity, channel)
 }
 
 // Sends a MIDI Note Off event to the instrument.
@@ -411,7 +411,7 @@ func (a AVAudioUnitMIDIInstrument) StartNoteWithVelocityOnChannel(note uint8, ve
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitMIDIInstrument/stopNote(_:onChannel:)
 func (a AVAudioUnitMIDIInstrument) StopNoteOnChannel(note uint8, channel uint8) {
-	objc.Send[objc.ID](a.ID, objc.Sel("stopNote:onChannel:"), note, channel)
+	objc.Send[struct{}](a.ID, objc.Sel("stopNote:onChannel:"), note, channel)
 }
 
 // Gets the audio mixing destination object that corresponds to the specified

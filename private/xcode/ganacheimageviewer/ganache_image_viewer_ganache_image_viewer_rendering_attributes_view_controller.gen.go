@@ -368,50 +368,50 @@ func NewGanacheImageViewerGanacheImageViewerRenderingAttributesViewControllerWit
 }
 
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeAlphaChannelEnabled(enabled objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeAlphaChannelEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeAlphaChannelEnabled:"), enabled)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeAlphaChannelMapping(mapping objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeAlphaChannelMapping:"), mapping)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeAlphaChannelMapping:"), mapping)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeBlueChannelEnabled(enabled objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeBlueChannelEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeBlueChannelEnabled:"), enabled)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeBlueChannelMapping(mapping objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeBlueChannelMapping:"), mapping)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeBlueChannelMapping:"), mapping)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeColorSpace(space objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeColorSpace:"), space)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeColorSpace:"), space)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeGreenChannelEnabled(enabled objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeGreenChannelEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeGreenChannelEnabled:"), enabled)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeGreenChannelMapping(mapping objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeGreenChannelMapping:"), mapping)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeGreenChannelMapping:"), mapping)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangePremultipliedAlpha(alpha objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changePremultipliedAlpha:"), alpha)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changePremultipliedAlpha:"), alpha)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeRedChannelEnabled(enabled objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeRedChannelEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeRedChannelEnabled:"), enabled)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeRedChannelMapping(mapping objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeRedChannelMapping:"), mapping)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeRedChannelMapping:"), mapping)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ChangeWantsExtendedDynamicRangeContent(content objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("changeWantsExtendedDynamicRangeContent:"), content)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("changeWantsExtendedDynamicRangeContent:"), content)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) ControlTextDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("controlTextDidChange:"), change)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("controlTextDidChange:"), change)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) PopoverShouldDetach(detach objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("popoverShouldDetach:"), detach)
 	return rv
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) UpdateCombineWithSender(sender objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateCombineWithSender:"), sender)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateCombineWithSender:"), sender)
 }
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) UpdateTonemappingStrategy(strategy objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateTonemappingStrategy:"), strategy)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateTonemappingStrategy:"), strategy)
 }
 
 func (g GanacheImageViewerGanacheImageViewerRenderingAttributesViewController) AlphaChannelEnabledView() appkit.NSButton {

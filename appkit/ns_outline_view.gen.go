@@ -436,7 +436,7 @@ func (o NSOutlineView) IsItemExpanded(item objectivec.IObject) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/expandItem(_:)
 func (o NSOutlineView) ExpandItem(item objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("expandItem:"), item)
+	objc.Send[struct{}](o.ID, objc.Sel("expandItem:"), item)
 }
 
 // Expands a specified item and, optionally, its children.
@@ -459,7 +459,7 @@ func (o NSOutlineView) ExpandItem(item objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/expandItem(_:expandChildren:)
 func (o NSOutlineView) ExpandItemExpandChildren(item objectivec.IObject, expandChildren bool) {
-	objc.Send[objc.ID](o.ID, objc.Sel("expandItem:expandChildren:"), item, expandChildren)
+	objc.Send[struct{}](o.ID, objc.Sel("expandItem:expandChildren:"), item, expandChildren)
 }
 
 // Collapses a given item.
@@ -474,7 +474,7 @@ func (o NSOutlineView) ExpandItemExpandChildren(item objectivec.IObject, expandC
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/collapseItem(_:)
 func (o NSOutlineView) CollapseItem(item objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("collapseItem:"), item)
+	objc.Send[struct{}](o.ID, objc.Sel("collapseItem:"), item)
 }
 
 // Collapses a given item and, optionally, its children.
@@ -497,7 +497,7 @@ func (o NSOutlineView) CollapseItem(item objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/collapseItem(_:collapseChildren:)
 func (o NSOutlineView) CollapseItemCollapseChildren(item objectivec.IObject, collapseChildren bool) {
-	objc.Send[objc.ID](o.ID, objc.Sel("collapseItem:collapseChildren:"), item, collapseChildren)
+	objc.Send[struct{}](o.ID, objc.Sel("collapseItem:collapseChildren:"), item, collapseChildren)
 }
 
 // Reloads and redisplays the data for the given item.
@@ -514,7 +514,7 @@ func (o NSOutlineView) CollapseItemCollapseChildren(item objectivec.IObject, col
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/reloadItem(_:)
 func (o NSOutlineView) ReloadItem(item objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("reloadItem:"), item)
+	objc.Send[struct{}](o.ID, objc.Sel("reloadItem:"), item)
 }
 
 // Reloads a given item and, optionally, its children.
@@ -532,7 +532,7 @@ func (o NSOutlineView) ReloadItem(item objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/reloadItem(_:reloadChildren:)
 func (o NSOutlineView) ReloadItemReloadChildren(item objectivec.IObject, reloadChildren bool) {
-	objc.Send[objc.ID](o.ID, objc.Sel("reloadItem:reloadChildren:"), item, reloadChildren)
+	objc.Send[struct{}](o.ID, objc.Sel("reloadItem:reloadChildren:"), item, reloadChildren)
 }
 
 // Returns the item associated with a given row.
@@ -620,7 +620,7 @@ func (o NSOutlineView) LevelForRow(row int) int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/setDropItem(_:dropChildIndex:)
 func (o NSOutlineView) SetDropItemDropChildIndex(item objectivec.IObject, index int) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setDropItem:dropChildIndex:"), item, index)
+	objc.Send[struct{}](o.ID, objc.Sel("setDropItem:dropChildIndex:"), item, index)
 }
 
 // Returns a Boolean value that indicates whether auto-expanded items should
@@ -776,7 +776,7 @@ func (o NSOutlineView) FrameOfOutlineCellAtRow(row int) corefoundation.CGRect {
 // [NSMutableArray]: https://developer.apple.com/documentation/Foundation/NSMutableArray
 // [insert(_:at:)]: https://developer.apple.com/documentation/Foundation/NSMutableArray/insert(_:at:)-73pln
 func (o NSOutlineView) InsertItemsAtIndexesInParentWithAnimation(indexes foundation.NSIndexSet, parent objectivec.IObject, animationOptions NSTableViewAnimationOptions) {
-	objc.Send[objc.ID](o.ID, objc.Sel("insertItemsAtIndexes:inParent:withAnimation:"), indexes, parent, animationOptions)
+	objc.Send[struct{}](o.ID, objc.Sel("insertItemsAtIndexes:inParent:withAnimation:"), indexes, parent, animationOptions)
 }
 
 // Moves an item at a given index in the given parent to a new index in a new
@@ -802,7 +802,7 @@ func (o NSOutlineView) InsertItemsAtIndexesInParentWithAnimation(indexes foundat
 //
 // See: https://developer.apple.com/documentation/AppKit/NSOutlineView/moveItem(at:inParent:to:inParent:)
 func (o NSOutlineView) MoveItemAtIndexInParentToIndexInParent(fromIndex int, oldParent objectivec.IObject, toIndex int, newParent objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("moveItemAtIndex:inParent:toIndex:inParent:"), fromIndex, oldParent, toIndex, newParent)
+	objc.Send[struct{}](o.ID, objc.Sel("moveItemAtIndex:inParent:toIndex:inParent:"), fromIndex, oldParent, toIndex, newParent)
 }
 
 // Removes items at the given indexes in the given parent with the specified
@@ -832,7 +832,7 @@ func (o NSOutlineView) MoveItemAtIndexInParentToIndexInParent(fromIndex int, old
 // [NSMutableArray]: https://developer.apple.com/documentation/Foundation/NSMutableArray
 // [removeObjects(at:)]: https://developer.apple.com/documentation/Foundation/NSMutableArray/removeObjects(at:)
 func (o NSOutlineView) RemoveItemsAtIndexesInParentWithAnimation(indexes foundation.NSIndexSet, parent objectivec.IObject, animationOptions NSTableViewAnimationOptions) {
-	objc.Send[objc.ID](o.ID, objc.Sel("removeItemsAtIndexes:inParent:withAnimation:"), indexes, parent, animationOptions)
+	objc.Send[struct{}](o.ID, objc.Sel("removeItemsAtIndexes:inParent:withAnimation:"), indexes, parent, animationOptions)
 }
 
 // Informs the delegate that the text object has begun editing (that the user
@@ -846,7 +846,7 @@ func (o NSOutlineView) RemoveItemsAtIndexesInParentWithAnimation(indexes foundat
 //
 // [didBeginEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didBeginEditingNotification
 func (o NSOutlineView) TextDidBeginEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](o.ID, objc.Sel("textDidBeginEditing:"), notification)
+	objc.Send[struct{}](o.ID, objc.Sel("textDidBeginEditing:"), notification)
 }
 
 // Informs the delegate that the text object has changed its characters or
@@ -860,7 +860,7 @@ func (o NSOutlineView) TextDidBeginEditing(notification foundation.NSNotificatio
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/AppKit/NSText/didChangeNotification
 func (o NSOutlineView) TextDidChange(notification foundation.NSNotification) {
-	objc.Send[objc.ID](o.ID, objc.Sel("textDidChange:"), notification)
+	objc.Send[struct{}](o.ID, objc.Sel("textDidChange:"), notification)
 }
 
 // Informs the delegate that the text object has finished editing (that it has
@@ -874,7 +874,7 @@ func (o NSOutlineView) TextDidChange(notification foundation.NSNotification) {
 //
 // [didEndEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didEndEditingNotification
 func (o NSOutlineView) TextDidEndEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](o.ID, objc.Sel("textDidEndEditing:"), notification)
+	objc.Send[struct{}](o.ID, objc.Sel("textDidEndEditing:"), notification)
 }
 
 // Invoked when a text object begins to change its text, this method requests

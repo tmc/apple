@@ -341,7 +341,7 @@ func (u URLProtectionSpace) InitWithProxyHostPortTypeRealmAuthenticationMethod(h
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u URLProtectionSpace) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)

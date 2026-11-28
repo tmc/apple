@@ -224,7 +224,7 @@ func (c AVCaptureAudioDataOutput) RecommendedAudioSettingsForAssetWriterWithOutp
 // [dispatch_release]: https://developer.apple.com/documentation/Dispatch/dispatch_release
 // [dispatch_retain]: https://developer.apple.com/documentation/Dispatch/dispatch_retain
 func (c AVCaptureAudioDataOutput) SetSampleBufferDelegateQueue(sampleBufferDelegate AVCaptureAudioDataOutputSampleBufferDelegate, sampleBufferCallbackQueue dispatch.Queue) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setSampleBufferDelegate:queue:"), sampleBufferDelegate, uintptr(sampleBufferCallbackQueue.Handle()))
+	objc.Send[struct{}](c.ID, objc.Sel("setSampleBufferDelegate:queue:"), sampleBufferDelegate, uintptr(sampleBufferCallbackQueue.Handle()))
 }
 
 // The settings used to decode or re-encode audio before it’s output.

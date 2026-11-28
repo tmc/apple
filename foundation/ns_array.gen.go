@@ -1354,7 +1354,7 @@ func (a NSArray) IndexOfObjectInSortedRangeOptionsUsingComparator(obj objectivec
 func (a NSArray) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 	_block0, _cleanup0 := NewIObjectUintBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
 }
 
 // Executes a given closure or block using each object in the array with the
@@ -1386,7 +1386,7 @@ func (a NSArray) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 func (a NSArray) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block1, _cleanup1 := NewIObjectUintBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Executes a given block using the objects in the array at the specified
@@ -1424,7 +1424,7 @@ func (a NSArray) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions
 func (a NSArray) EnumerateObjectsAtIndexesOptionsUsingBlock(s INSIndexSet, opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block2, _cleanup2 := NewIObjectUintBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
 }
 
 // Returns the first object contained in the receiving array that’s equal to
@@ -1870,7 +1870,7 @@ func (a NSArray) PathsMatchingExtensions(filterTypes []string) []string {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/removeObserver(_:fromObjectsAt:forKeyPath:context:)
 func (a NSArray) RemoveObserverFromObjectsAtIndexesForKeyPathContext(observer objectivec.NSObject, indexes INSIndexSet, keyPath string, context unsafe.Pointer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:context:"), observer, indexes, objc.String(keyPath), context)
+	objc.Send[struct{}](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:context:"), observer, indexes, objc.String(keyPath), context)
 }
 
 // Registers an observer to receive key value observer notifications for the
@@ -1899,7 +1899,7 @@ func (a NSArray) RemoveObserverFromObjectsAtIndexesForKeyPathContext(observer ob
 //
 // [addObserver(_:forKeyPath:options:context:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/addObserver(_:forKeyPath:options:context:)
 func (a NSArray) AddObserverToObjectsAtIndexesForKeyPathOptionsContext(observer objectivec.NSObject, indexes INSIndexSet, keyPath string, options uint, context unsafe.Pointer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addObserver:toObjectsAtIndexes:forKeyPath:options:context:"), observer, indexes, objc.String(keyPath), options, context)
+	objc.Send[struct{}](a.ID, objc.Sel("addObserver:toObjectsAtIndexes:forKeyPath:options:context:"), observer, indexes, objc.String(keyPath), options, context)
 }
 
 // Removes `anObserver` from all key value observer notifications associated
@@ -1922,7 +1922,7 @@ func (a NSArray) AddObserverToObjectsAtIndexesForKeyPathOptionsContext(observer 
 //
 // [removeObserver(_:forKeyPath:)]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/removeObserver(_:forKeyPath:)
 func (a NSArray) RemoveObserverFromObjectsAtIndexesForKeyPath(observer objectivec.NSObject, indexes INSIndexSet, keyPath string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:"), observer, indexes, objc.String(keyPath))
+	objc.Send[struct{}](a.ID, objc.Sel("removeObserver:fromObjectsAtIndexes:forKeyPath:"), observer, indexes, objc.String(keyPath))
 }
 
 // Returns a new array that lists this array’s elements in a random order.
@@ -2102,7 +2102,7 @@ func (a NSArray) DifferenceFromArrayWithOptionsUsingEquivalenceTest(other []obje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSArray) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated array by placing in it the objects in the
@@ -2146,7 +2146,7 @@ func (a NSArray) InitWithObjects(firstObj objectivec.IObject) NSArray {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/makeObjectsPerformSelector:
 func (a NSArray) MakeObjectsPerformSelector(aSelector objc.SEL) {
-	objc.Send[objc.ID](a.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
+	objc.Send[struct{}](a.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
 }
 
 // Sends the `aSelector` message to each object in the array, starting with
@@ -2166,7 +2166,7 @@ func (a NSArray) MakeObjectsPerformSelector(aSelector objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArray/makeObjectsPerformSelector:withObject:
 func (a NSArray) MakeObjectsPerformSelectorWithObject(aSelector objc.SEL, argument objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
+	objc.Send[struct{}](a.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
 }
 
 // Creates and returns an empty array.

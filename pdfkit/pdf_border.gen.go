@@ -150,7 +150,7 @@ func NewPDFBorderWithCoder(coder foundation.INSCoder) PDFBorder {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFBorder/draw(in:)
 func (p PDFBorder) DrawInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](p.ID, objc.Sel("drawInRect:"), rect)
+	objc.Send[struct{}](p.ID, objc.Sel("drawInRect:"), rect)
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFBorder/init(coder:)
@@ -159,7 +159,7 @@ func (p PDFBorder) InitWithCoder(coder foundation.INSCoder) PDFBorder {
 	return rv
 }
 func (p PDFBorder) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Sets the border style.

@@ -237,7 +237,7 @@ func (l MPSNNLossGradient) EncodeBatchToCommandBufferSourceGradientsSourceImages
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradient/encodeBatch(commandBuffer:sourceGradients:sourceImages:labels:weights:sourceStates:destinationGradients:)
 func (l MPSNNLossGradient) EncodeBatchToCommandBufferSourceGradientsSourceImagesLabelsWeightsSourceStatesDestinationGradients(commandBuffer metal.MTLCommandBuffer, sourceGradients MPSImageBatch, sourceImages MPSImageBatch, labels MPSImageBatch, weights MPSImageBatch, sourceStates MPSStateBatch, destinationGradients MPSImageBatch) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeBatchToCommandBuffer:sourceGradients:sourceImages:labels:weights:sourceStates:destinationGradients:"), commandBuffer, sourceGradients, sourceImages, labels, weights, sourceStates, destinationGradients)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeBatchToCommandBuffer:sourceGradients:sourceImages:labels:weights:sourceStates:destinationGradients:"), commandBuffer, sourceGradients, sourceImages, labels, weights, sourceStates, destinationGradients)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNLossGradient/computeLabelGradients

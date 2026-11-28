@@ -831,7 +831,7 @@ func (t NSTouchBar) ItemForIdentifier(identifier NSTouchBarItemIdentifier) INSTo
 	return NSTouchBarItemFromID(rv)
 }
 func (t NSTouchBar) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The delegate that provides items to the Touch Bar.

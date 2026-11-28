@@ -192,7 +192,7 @@ func (f FIFinderSyncController) SelectedItemURLs() []foundation.NSURL {
 //
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncController/setBadgeIdentifier(_:for:)
 func (f FIFinderSyncController) SetBadgeIdentifierForURL(badgeID string, url foundation.NSURL) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setBadgeIdentifier:forURL:"), objc.String(badgeID), url)
+	objc.Send[struct{}](f.ID, objc.Sel("setBadgeIdentifier:forURL:"), objc.String(badgeID), url)
 }
 
 // Sets the badge image and label for the given ID.
@@ -217,7 +217,7 @@ func (f FIFinderSyncController) SetBadgeIdentifierForURL(badgeID string, url fou
 //
 // [NSImage]: https://developer.apple.com/documentation/AppKit/NSImage
 func (f FIFinderSyncController) SetBadgeImageLabelForBadgeIdentifier(image appkit.NSImage, label string, badgeID string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setBadgeImage:label:forBadgeIdentifier:"), image, objc.String(label), objc.String(badgeID))
+	objc.Send[struct{}](f.ID, objc.Sel("setBadgeImage:label:forBadgeIdentifier:"), image, objc.String(label), objc.String(badgeID))
 }
 
 // Returns the URL of the Finder’s current target.
@@ -255,7 +255,7 @@ func (f FIFinderSyncController) LastUsedDateForItemWithURL(itemURL foundation.NS
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncController/setLastUsedDate(_:forItemWith:completion:)
 func (f FIFinderSyncController) SetLastUsedDateForItemWithURLCompletion(lastUsedDate foundation.NSDate, itemURL foundation.NSURL, completion ErrorHandler) {
 	_block2, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](f.ID, objc.Sel("setLastUsedDate:forItemWithURL:completion:"), lastUsedDate, itemURL, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("setLastUsedDate:forItemWithURL:completion:"), lastUsedDate, itemURL, _block2)
 }
 
 // # Overview
@@ -263,7 +263,7 @@ func (f FIFinderSyncController) SetLastUsedDateForItemWithURLCompletion(lastUsed
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncController/setTagData(_:forItemWith:completion:)
 func (f FIFinderSyncController) SetTagDataForItemWithURLCompletion(tagData foundation.NSData, itemURL foundation.NSURL, completion ErrorHandler) {
 	_block2, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](f.ID, objc.Sel("setTagData:forItemWithURL:completion:"), tagData, itemURL, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("setTagData:forItemWithURL:completion:"), tagData, itemURL, _block2)
 }
 
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncController/tagDataForItem(with:)
@@ -286,7 +286,7 @@ func (_FIFinderSyncControllerClass FIFinderSyncControllerClass) DefaultControlle
 
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncController/showExtensionManagementInterface()
 func (_FIFinderSyncControllerClass FIFinderSyncControllerClass) ShowExtensionManagementInterface() {
-	objc.Send[objc.ID](objc.ID(_FIFinderSyncControllerClass.class), objc.Sel("showExtensionManagementInterface"))
+	objc.Send[struct{}](objc.ID(_FIFinderSyncControllerClass.class), objc.Sel("showExtensionManagementInterface"))
 }
 
 // The directories managed by this extension.

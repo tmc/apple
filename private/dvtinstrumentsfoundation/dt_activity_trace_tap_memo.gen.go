@@ -115,7 +115,7 @@ func NewDTActivityTraceTapMemoWithMessage(message objectivec.IObject) DTActivity
 }
 
 func (d DTActivityTraceTapMemo) GetBufferWithLength(length *uint64) unsafe.Pointer {
-	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("getBufferWithLength:"), length)
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("getBufferWithLength:"), unsafe.Pointer(length))
 	return rv
 }
 func (d DTActivityTraceTapMemo) InitWithData(data objectivec.IObject) DTActivityTraceTapMemo {

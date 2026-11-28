@@ -132,11 +132,11 @@ func (v VZCustomVirtioDevice) QueueAtIndex(index uint16) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VZCustomVirtioDevice) RequestDeviceReset() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("requestDeviceReset"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("requestDeviceReset"))
 }
 func (v VZCustomVirtioDevice) UpdateDeviceSpecificConfigurationCompletionHandler(configuration objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("updateDeviceSpecificConfiguration:completionHandler:"), configuration, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("updateDeviceSpecificConfiguration:completionHandler:"), configuration, _block1)
 }
 
 func (v VZCustomVirtioDevice) Delegate() unsafe.Pointer {

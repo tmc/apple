@@ -105,10 +105,10 @@ func NewGTMioTraceAggregatedDrawTrackWithIdScopeScopeIdentifierLevelLevelIdentif
 }
 
 func (g GTMioTraceAggregatedDrawTrack) PostProcess() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("postProcess"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("postProcess"))
 }
 func (g GTMioTraceAggregatedDrawTrack) Take(take *GTMioDrawTrace) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("take:"), unsafe.Pointer(take))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("take:"), unsafe.Pointer(take))
 }
 
 func (g GTMioTraceAggregatedDrawTrack) TraceCount() uint64 {

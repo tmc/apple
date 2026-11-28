@@ -136,14 +136,14 @@ func (p PLTimeReferenceKernel) GetTimebaseInfo() *MachTimebaseInfo {
 	return (*MachTimebaseInfo)(rv)
 }
 func (p PLTimeReferenceKernel) QuarantineWithExitReason(reason int16) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("quarantineWithExitReason:"), reason)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("quarantineWithExitReason:"), reason)
 }
 func (p PLTimeReferenceKernel) Resolution() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("resolution"))
 	return rv
 }
 func (p PLTimeReferenceKernel) SetSystemReboot(reboot bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setSystemReboot:"), reboot)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSystemReboot:"), reboot)
 }
 
 func (p PLTimeReferenceKernel) LastKernelTimeRecalibrated() foundation.NSDate {

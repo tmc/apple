@@ -105,7 +105,7 @@ func NewSignpostCAIntervalAggregationStats() SignpostCAIntervalAggregationStats 
 }
 
 func (s SignpostCAIntervalAggregationStats) _addAggregationStats(stats objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addAggregationStats:"), stats)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_addAggregationStats:"), stats)
 }
 
 // AddAggregationStats is an exported wrapper for the private method _addAggregationStats.
@@ -123,7 +123,7 @@ func (s SignpostCAIntervalAggregationStats) CanAddAggregationStats() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_addAggregationStats:"))
 }
 func (s SignpostCAIntervalAggregationStats) _addDurationNsToAggregation(aggregation uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addDurationNsToAggregation:"), aggregation)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_addDurationNsToAggregation:"), aggregation)
 }
 
 // AddDurationNsToAggregation is an exported wrapper for the private method _addDurationNsToAggregation.

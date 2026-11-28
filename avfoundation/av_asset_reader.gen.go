@@ -253,7 +253,7 @@ func (a AVAssetReader) CanAddOutput(output IAVAssetReaderOutput) bool {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReader/cancelReading()
 func (a AVAssetReader) CancelReading() {
-	objc.Send[objc.ID](a.ID, objc.Sel("cancelReading"))
+	objc.Send[struct{}](a.ID, objc.Sel("cancelReading"))
 }
 
 // Returns a new object to read media data from an asset.

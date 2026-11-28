@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -153,7 +154,7 @@ type ISignpostSupportLogMessage interface {
 	SetTv_usec(value int32)
 	SetTz_dsttime(value int32)
 	SetTz_minuteswest(value int32)
-	InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone) SignpostSupportLogMessage
+	InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone) SignpostSupportLogMessage
 }
 
 // Init initializes the instance.
@@ -187,13 +188,13 @@ func NewSignpostSupportLogMessageWithSubsystemCategoryTimebaseRatio(subsystem ob
 	return SignpostSupportLogMessageFromID(rv)
 }
 
-func NewSignpostSupportLogMessageWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone) SignpostSupportLogMessage {
+func NewSignpostSupportLogMessageWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone) SignpostSupportLogMessage {
 	instance := getSignpostSupportLogMessageClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone))
 	return SignpostSupportLogMessageFromID(rv)
 }
 
-func (s SignpostSupportLogMessage) InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone) SignpostSupportLogMessage {
+func (s SignpostSupportLogMessage) InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone) SignpostSupportLogMessage {
 	rv := objc.SendIfResponds[SignpostSupportLogMessage](s.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone))
 	return rv
 }

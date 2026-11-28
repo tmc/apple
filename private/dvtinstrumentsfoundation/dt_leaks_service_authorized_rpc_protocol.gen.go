@@ -3,6 +3,8 @@
 package dvtinstrumentsfoundation
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,11 +48,11 @@ func (o DTLeaksServiceAuthorizedRPCObject) RequestGraphOptions(graph uint64, opt
 	return objectivec.Object{ID: rv}
 }
 func (o DTLeaksServiceAuthorizedRPCObject) RequestMallocStackLogForAddressSizeIsLiteZone(log int32, address *uint64, size uint64, zone uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("requestMallocStackLog:forAddress:size:isLiteZone:"), log, address, size, zone)
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("requestMallocStackLog:forAddress:size:isLiteZone:"), log, unsafe.Pointer(address), size, zone)
 	return objectivec.Object{ID: rv}
 }
 func (o DTLeaksServiceAuthorizedRPCObject) RequestVMregionStackLogForAddressSize(log int32, address *uint64, size uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("requestVMregionStackLog:forAddress:size:"), log, address, size)
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("requestVMregionStackLog:forAddress:size:"), log, unsafe.Pointer(address), size)
 	return objectivec.Object{ID: rv}
 }
 func (o DTLeaksServiceAuthorizedRPCObject) SetMallocStackLoggingModeForPid(mode int32, pid int32) int32 {

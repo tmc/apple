@@ -160,7 +160,7 @@ func NewDYShaderAnalyzerResultWithCoder(coder objectivec.IObject) DYShaderAnalyz
 }
 
 func (d DYShaderAnalyzerResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderAnalyzerResult) InitWithCoder(coder foundation.INSCoder) DYShaderAnalyzerResult {
 	rv := objc.SendIfResponds[DYShaderAnalyzerResult](d.ID, objc.Sel("initWithCoder:"), coder)

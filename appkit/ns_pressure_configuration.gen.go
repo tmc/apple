@@ -205,7 +205,7 @@ func (p NSPressureConfiguration) InitWithPressureBehavior(pressureBehavior NSPre
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPressureConfiguration/set()
 func (p NSPressureConfiguration) Set() {
-	objc.Send[objc.ID](p.ID, objc.Sel("set"))
+	objc.Send[struct{}](p.ID, objc.Sel("set"))
 }
 
 // The pressure behavior of the pressure configuration object.

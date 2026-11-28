@@ -86,7 +86,9 @@ func (nc NSTreeControllerClass) Alloc() NSTreeController {
 //
 // # Getting the current selection
 //
+//   - [NSTreeController.SetSelectionIndexPath]: Sets the tree controller’s current selection.
 //   - [NSTreeController.SelectionIndexPath]: The index path of the first selected object.
+//   - [NSTreeController.SetSelectionIndexPaths]: Sets the tree controller’s current selection to the specified index paths.
 //   - [NSTreeController.SelectionIndexPaths]: An array containing the index paths of the currently selected objects.
 //   - [NSTreeController.SelectedNodes]: An array containing the tree controller’s selected tree nodes.
 //
@@ -161,7 +163,9 @@ func NSTreeControllerFromID(id objc.ID) NSTreeController {
 //
 // # Getting the current selection
 //
+//   - [INSTreeController.SetSelectionIndexPath]: Sets the tree controller’s current selection.
 //   - [INSTreeController.SelectionIndexPath]: The index path of the first selected object.
+//   - [INSTreeController.SetSelectionIndexPaths]: Sets the tree controller’s current selection to the specified index paths.
 //   - [INSTreeController.SelectionIndexPaths]: An array containing the index paths of the currently selected objects.
 //   - [INSTreeController.SelectedNodes]: An array containing the tree controller’s selected tree nodes.
 //
@@ -224,8 +228,12 @@ type INSTreeController interface {
 
 	// Topic: Getting the current selection
 
+	// Sets the tree controller’s current selection.
+	SetSelectionIndexPath(indexPath foundation.NSIndexPath) bool
 	// The index path of the first selected object.
 	SelectionIndexPath() foundation.NSIndexPath
+	// Sets the tree controller’s current selection to the specified index paths.
+	SetSelectionIndexPaths(indexPaths []foundation.NSIndexPath) bool
 	// An array containing the index paths of the currently selected objects.
 	SelectionIndexPaths() []foundation.NSIndexPath
 	// An array containing the tree controller’s selected tree nodes.
@@ -369,7 +377,48 @@ func NewTreeControllerWithContent(content objectivec.IObject) NSTreeController {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/rearrangeObjects()
 func (t NSTreeController) RearrangeObjects() {
-	objc.Send[objc.ID](t.ID, objc.Sel("rearrangeObjects"))
+	objc.Send[struct{}](t.ID, objc.Sel("rearrangeObjects"))
+}
+
+// Sets the tree controller’s current selection.
+//
+// indexPath: The proposed new selection.
+//
+// # Return Value
+//
+// Return true if the selection has changed, otherwise false.
+//
+// # Discussion
+//
+// Attempting to change the selection may cause a `commitEditing` message
+// which fails, thus denying the selection change.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTreeController/setSelectionIndexPath(_:)
+func (t NSTreeController) SetSelectionIndexPath(indexPath foundation.NSIndexPath) bool {
+	rv := objc.Send[bool](t.ID, objc.Sel("setSelectionIndexPath:"), indexPath)
+	return rv
+}
+
+// Sets the tree controller’s current selection to the specified index
+// paths.
+//
+// indexPaths: An array of [NSIndexPath] objects specifying the selected objects.
+//
+// # Return Value
+//
+// Return true if the selection has changed, otherwise false.
+//
+// # Discussion
+//
+// Attempting to change the selection may cause a `commitEditing` message
+// which fails, thus denying the selection change.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTreeController/setSelectionIndexPaths(_:)
+//
+// [NSIndexPath]: https://developer.apple.com/documentation/Foundation/NSIndexPath
+func (t NSTreeController) SetSelectionIndexPaths(indexPaths []foundation.NSIndexPath) bool {
+	rv := objc.Send[bool](t.ID, objc.Sel("setSelectionIndexPaths:"), objectivec.IObjectSliceToNSArray(indexPaths))
+	return rv
 }
 
 // Adds the objects at the specified `indexPaths` in the tree controller’s
@@ -423,7 +472,7 @@ func (t NSTreeController) RemoveSelectionIndexPaths(indexPaths []foundation.NSIn
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/addChild(_:)
 func (t NSTreeController) AddChild(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("addChild:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("addChild:"), sender)
 }
 
 // Creates a new object of the class specified by `objectClass` and inserts it
@@ -446,7 +495,7 @@ func (t NSTreeController) AddChild(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/insert(_:)
 func (t NSTreeController) Insert(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insert:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("insert:"), sender)
 }
 
 // Creates a new object of the class specified by `objectClass` and inserts it
@@ -469,7 +518,7 @@ func (t NSTreeController) Insert(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/insertChild(_:)
 func (t NSTreeController) InsertChild(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertChild:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("insertChild:"), sender)
 }
 
 // Inserts `object` into the tree controller’s arranged objects array at the
@@ -478,7 +527,7 @@ func (t NSTreeController) InsertChild(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/insert(_:atArrangedObjectIndexPath:)
 func (t NSTreeController) InsertObjectAtArrangedObjectIndexPath(object objectivec.IObject, indexPath foundation.NSIndexPath) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertObject:atArrangedObjectIndexPath:"), object, indexPath)
+	objc.Send[struct{}](t.ID, objc.Sel("insertObject:atArrangedObjectIndexPath:"), object, indexPath)
 }
 
 // Inserts `objects` into the tree controller’s arranged objects array at
@@ -487,7 +536,7 @@ func (t NSTreeController) InsertObjectAtArrangedObjectIndexPath(object objective
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/insert(_:atArrangedObjectIndexPaths:)
 func (t NSTreeController) InsertObjectsAtArrangedObjectIndexPaths(objects foundation.INSArray, indexPaths []foundation.NSIndexPath) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertObjects:atArrangedObjectIndexPaths:"), objects, objectivec.IObjectSliceToNSArray(indexPaths))
+	objc.Send[struct{}](t.ID, objc.Sel("insertObjects:atArrangedObjectIndexPaths:"), objects, objectivec.IObjectSliceToNSArray(indexPaths))
 }
 
 // Removes the object at the specified `indexPath` in the tree controller’s
@@ -495,7 +544,7 @@ func (t NSTreeController) InsertObjectsAtArrangedObjectIndexPaths(objects founda
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/removeObject(atArrangedObjectIndexPath:)
 func (t NSTreeController) RemoveObjectAtArrangedObjectIndexPath(indexPath foundation.NSIndexPath) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeObjectAtArrangedObjectIndexPath:"), indexPath)
+	objc.Send[struct{}](t.ID, objc.Sel("removeObjectAtArrangedObjectIndexPath:"), indexPath)
 }
 
 // Removes the objects at the specified `indexPaths` in the tree
@@ -503,7 +552,7 @@ func (t NSTreeController) RemoveObjectAtArrangedObjectIndexPath(indexPath founda
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/removeObjects(atArrangedObjectIndexPaths:)
 func (t NSTreeController) RemoveObjectsAtArrangedObjectIndexPaths(indexPaths []foundation.NSIndexPath) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeObjectsAtArrangedObjectIndexPaths:"), objectivec.IObjectSliceToNSArray(indexPaths))
+	objc.Send[struct{}](t.ID, objc.Sel("removeObjectsAtArrangedObjectIndexPaths:"), objectivec.IObjectSliceToNSArray(indexPaths))
 }
 
 // Moves the specified tree node to the new index path.
@@ -515,7 +564,7 @@ func (t NSTreeController) RemoveObjectsAtArrangedObjectIndexPaths(indexPaths []f
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/move(_:to:)-s5xp
 func (t NSTreeController) MoveNodeToIndexPath(node INSTreeNode, indexPath foundation.NSIndexPath) {
-	objc.Send[objc.ID](t.ID, objc.Sel("moveNode:toIndexPath:"), node, indexPath)
+	objc.Send[struct{}](t.ID, objc.Sel("moveNode:toIndexPath:"), node, indexPath)
 }
 
 // Moves the specified tree nodes to the new index path.
@@ -527,7 +576,7 @@ func (t NSTreeController) MoveNodeToIndexPath(node INSTreeNode, indexPath founda
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeController/move(_:to:)-moi9
 func (t NSTreeController) MoveNodesToIndexPath(nodes []NSTreeNode, startingIndexPath foundation.NSIndexPath) {
-	objc.Send[objc.ID](t.ID, objc.Sel("moveNodes:toIndexPath:"), objectivec.IObjectSliceToNSArray(nodes), startingIndexPath)
+	objc.Send[struct{}](t.ID, objc.Sel("moveNodes:toIndexPath:"), objectivec.IObjectSliceToNSArray(nodes), startingIndexPath)
 }
 
 // Returns the key path used to find the children in the specified tree node.

@@ -149,7 +149,7 @@ func (p NEPacket) InitWithDataProtocolFamily(data foundation.NSData, protocolFam
 	return rv
 }
 func (p NEPacket) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacket/data

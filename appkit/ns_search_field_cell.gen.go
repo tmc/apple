@@ -304,7 +304,7 @@ func NewSearchFieldCellWithCoder(coder foundation.INSCoder) NSSearchFieldCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSearchFieldCell/resetSearchButtonCell()
 func (s NSSearchFieldCell) ResetSearchButtonCell() {
-	objc.Send[objc.ID](s.ID, objc.Sel("resetSearchButtonCell"))
+	objc.Send[struct{}](s.ID, objc.Sel("resetSearchButtonCell"))
 }
 
 // Resets the cancel button cell to its default attributes.
@@ -320,7 +320,7 @@ func (s NSSearchFieldCell) ResetSearchButtonCell() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSearchFieldCell/resetCancelButtonCell()
 func (s NSSearchFieldCell) ResetCancelButtonCell() {
-	objc.Send[objc.ID](s.ID, objc.Sel("resetCancelButtonCell"))
+	objc.Send[struct{}](s.ID, objc.Sel("resetCancelButtonCell"))
 }
 
 // Modifies the bounding rectangle for the search-text field cell.

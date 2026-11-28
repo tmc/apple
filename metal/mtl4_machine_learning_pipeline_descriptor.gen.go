@@ -139,7 +139,7 @@ func (m MTL4MachineLearningPipelineDescriptor) InputDimensionsAtBufferIndex(buff
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4MachineLearningPipelineDescriptor/reset()
 func (m MTL4MachineLearningPipelineDescriptor) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // Sets the dimension of an input tensor at a buffer index.
@@ -157,7 +157,7 @@ func (m MTL4MachineLearningPipelineDescriptor) Reset() {
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4MachineLearningPipelineDescriptor/setInputDimensions(_:bufferIndex:)-34gir
 func (m MTL4MachineLearningPipelineDescriptor) SetInputDimensionsAtBufferIndex(dimensions IMTLTensorExtents, bufferIndex int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setInputDimensions:atBufferIndex:"), dimensions, bufferIndex)
+	objc.Send[struct{}](m.ID, objc.Sel("setInputDimensions:atBufferIndex:"), dimensions, bufferIndex)
 }
 
 // Sets the dimensions of multiple input tensors on a range of buffer
@@ -179,7 +179,7 @@ func (m MTL4MachineLearningPipelineDescriptor) SetInputDimensionsAtBufferIndex(d
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4MachineLearningPipelineDescriptor/setInputDimensions:withRange:
 func (m MTL4MachineLearningPipelineDescriptor) SetInputDimensionsWithRange(dimensions []MTLTensorExtents, range_ foundation.NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setInputDimensions:withRange:"), objectivec.IObjectSliceToNSArray(dimensions), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("setInputDimensions:withRange:"), objectivec.IObjectSliceToNSArray(dimensions), range_)
 }
 
 // Assigns the function that the machine learning pipeline you create from

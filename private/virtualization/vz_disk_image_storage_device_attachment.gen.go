@@ -93,7 +93,7 @@ func NewVZDiskImageStorageDeviceAttachment() VZDiskImageStorageDeviceAttachment 
 }
 
 func (v VZDiskImageStorageDeviceAttachment) _updateDiskSize(size uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_updateDiskSize:"), size)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_updateDiskSize:"), size)
 }
 
 // UpdateDiskSize is an exported wrapper for the private method _updateDiskSize.

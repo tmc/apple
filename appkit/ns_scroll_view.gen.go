@@ -558,7 +558,7 @@ func NewScrollViewWithFrame(frameRect corefoundation.CGRect) NSScrollView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/addFloatingSubview(_:for:)
 func (s NSScrollView) AddFloatingSubviewForAxis(view INSView, axis NSEventGestureAxis) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addFloatingSubview:forAxis:"), view, axis)
+	objc.Send[struct{}](s.ID, objc.Sel("addFloatingSubview:forAxis:"), view, axis)
 }
 
 // Lays out the components of the receiver: the content view, the scrollers,
@@ -571,7 +571,7 @@ func (s NSScrollView) AddFloatingSubviewForAxis(view INSView, axis NSEventGestur
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/tile()
 func (s NSScrollView) Tile() {
-	objc.Send[objc.ID](s.ID, objc.Sel("tile"))
+	objc.Send[struct{}](s.ID, objc.Sel("tile"))
 }
 
 // Flash the overlay scroll bars.
@@ -588,7 +588,7 @@ func (s NSScrollView) Tile() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/flashScrollers()
 func (s NSScrollView) FlashScrollers() {
-	objc.Send[objc.ID](s.ID, objc.Sel("flashScrollers"))
+	objc.Send[struct{}](s.ID, objc.Sel("flashScrollers"))
 }
 
 // Magnifies the content view proportionally such that the given rectangle
@@ -605,7 +605,7 @@ func (s NSScrollView) FlashScrollers() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/magnify(toFit:)
 func (s NSScrollView) MagnifyToFitRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](s.ID, objc.Sel("magnifyToFitRect:"), rect)
+	objc.Send[struct{}](s.ID, objc.Sel("magnifyToFitRect:"), rect)
 }
 
 // Magnify the content by the given amount and center the result on the given
@@ -625,7 +625,7 @@ func (s NSScrollView) MagnifyToFitRect(rect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrollView/setMagnification(_:centeredAt:)
 func (s NSScrollView) SetMagnificationCenteredAtPoint(magnification float64, point corefoundation.CGPoint) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setMagnification:centeredAtPoint:"), magnification, point)
+	objc.Send[struct{}](s.ID, objc.Sel("setMagnification:centeredAtPoint:"), magnification, point)
 }
 
 // The view assigned by the text bar as the find bar view for the container.
@@ -645,7 +645,7 @@ func (s NSScrollView) FindBarView() INSView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFinderBarContainer/findBarViewDidChangeHeight()
 func (s NSScrollView) FindBarViewDidChangeHeight() {
-	objc.Send[objc.ID](s.ID, objc.Sel("findBarViewDidChangeHeight"))
+	objc.Send[struct{}](s.ID, objc.Sel("findBarViewDidChangeHeight"))
 }
 
 // Returns whether the container should display its find bar.

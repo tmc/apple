@@ -395,7 +395,7 @@ func NewCapturePhotoOutput() AVCapturePhotoOutput {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutput/capturePhoto(with:delegate:)
 func (c AVCapturePhotoOutput) CapturePhotoWithSettingsDelegate(settings IAVCapturePhotoSettings, delegate AVCapturePhotoCaptureDelegate) {
-	objc.Send[objc.ID](c.ID, objc.Sel("capturePhotoWithSettings:delegate:"), settings, delegate)
+	objc.Send[struct{}](c.ID, objc.Sel("capturePhotoWithSettings:delegate:"), settings, delegate)
 }
 
 // Returns the list of photo codecs (such as JPEG or HEVC) supported for photo

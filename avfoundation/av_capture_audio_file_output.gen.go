@@ -187,7 +187,7 @@ func NewCaptureAudioFileOutput() AVCaptureAudioFileOutput {
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 func (c AVCaptureAudioFileOutput) StartRecordingToOutputFileURLOutputFileTypeRecordingDelegate(outputFileURL foundation.NSURL, fileType AVFileType, delegate AVCaptureFileOutputRecordingDelegate) {
-	objc.Send[objc.ID](c.ID, objc.Sel("startRecordingToOutputFileURL:outputFileType:recordingDelegate:"), outputFileURL, objc.String(string(fileType)), delegate)
+	objc.Send[struct{}](c.ID, objc.Sel("startRecordingToOutputFileURL:outputFileType:recordingDelegate:"), outputFileURL, objc.String(string(fileType)), delegate)
 }
 
 // Returns an array containing UTIs identifying the file types

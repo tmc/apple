@@ -226,46 +226,46 @@ func NewMTLDeserializerObjectMapObjectDelegate() MTLDeserializerObjectMapObjectD
 }
 
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteArgumentBufferLayoutForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteArgumentEncoderForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteBufferForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteBufferForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteBufferForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteCommandQueueForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteComputePipelineStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteComputePipelineStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteComputePipelineStateForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteDepthStencilStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteDepthStencilStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteDepthStencilStateForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteEventForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteEventForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteEventForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteFenceForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteFenceForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteFenceForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteFunctionForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteFunctionForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteFunctionForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteHeapForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteHeapForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteHeapForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteRenderPipelineStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteRenderPipelineStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteRenderPipelineStateForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteResourceForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteResourceForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteResourceForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteSamplerStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) DeleteTextureForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteTextureForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteTextureForReference:"), reference)
 }
 func (m MTLDeserializerObjectMapObjectDelegate) FunctionWithFunctionRef(ref uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("functionWithFunctionRef:"), ref)

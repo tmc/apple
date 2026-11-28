@@ -355,7 +355,7 @@ func NewCameraFile() ICCameraFile {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestThumbnailData(options:completion:)
 func (c ICCameraFile) RequestThumbnailDataWithOptionsCompletion(options foundation.INSDictionary, completion DataErrorHandler) {
 	_block1, _ := NewDataErrorBlock(completion)
-	objc.Send[objc.ID](c.ID, objc.Sel("requestThumbnailDataWithOptions:completion:"), options, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("requestThumbnailDataWithOptions:completion:"), options, _block1)
 }
 
 // Requests a download and executes the completion block in place of the
@@ -384,19 +384,19 @@ func (c ICCameraFile) RequestDownloadWithOptionsCompletion(options foundation.IN
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestReadData(atOffset:length:completion:)
 func (c ICCameraFile) RequestReadDataAtOffsetLengthCompletion(offset int64, length int64, completion DataErrorHandler) {
 	_block2, _ := NewDataErrorBlock(completion)
-	objc.Send[objc.ID](c.ID, objc.Sel("requestReadDataAtOffset:length:completion:"), offset, length, _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("requestReadDataAtOffset:length:completion:"), offset, length, _block2)
 }
 
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestFingerprint(completion:)
 func (c ICCameraFile) RequestFingerprintWithCompletion(completion StringErrorHandler) {
 	_block0, _ := NewStringErrorBlock(completion)
-	objc.Send[objc.ID](c.ID, objc.Sel("requestFingerprintWithCompletion:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("requestFingerprintWithCompletion:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestSecurityScopedURL(completion:)
 func (c ICCameraFile) RequestSecurityScopedURLWithCompletion(completion URLErrorHandler) {
 	_block0, _ := NewURLErrorBlock(completion)
-	objc.Send[objc.ID](c.ID, objc.Sel("requestSecurityScopedURLWithCompletion:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("requestSecurityScopedURLWithCompletion:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/fingerprintForFile(at:)

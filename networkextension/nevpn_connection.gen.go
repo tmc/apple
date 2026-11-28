@@ -234,7 +234,7 @@ func (v NEVPNConnection) StartVPNTunnelWithOptionsAndReturnError(options foundat
 //
 // [NEVPNStatusDidChangeNotification]: https://developer.apple.com/documentation/NetworkExtension/NEVPNStatusDidChangeNotification
 func (v NEVPNConnection) StopVPNTunnel() {
-	objc.Send[objc.ID](v.ID, objc.Sel("stopVPNTunnel"))
+	objc.Send[struct{}](v.ID, objc.Sel("stopVPNTunnel"))
 }
 
 // Retrives the most recent error that caused the VPN to disconnect.
@@ -254,7 +254,7 @@ func (v NEVPNConnection) StopVPNTunnel() {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNConnection) FetchLastDisconnectErrorWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](v.ID, objc.Sel("fetchLastDisconnectErrorWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](v.ID, objc.Sel("fetchLastDisconnectErrorWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEVPNConnection/manager

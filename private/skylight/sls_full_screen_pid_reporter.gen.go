@@ -110,22 +110,22 @@ func (s SLSFullScreenPidReporter) EqualCurrentSeed(seed uint64) bool {
 	return rv
 }
 func (s SLSFullScreenPidReporter) HandleConnectionInterrupt() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleConnectionInterrupt"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleConnectionInterrupt"))
 }
 func (s SLSFullScreenPidReporter) IncrementSeed() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("incrementSeed"))
 	return rv
 }
 func (s SLSFullScreenPidReporter) ReceiveMessages(messages objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("receiveMessages:"), messages)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("receiveMessages:"), messages)
 }
 func (s SLSFullScreenPidReporter) ReportFullScreenStatusWithFilterAndHandler(filter objectivec.IObject, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("reportFullScreenStatusWithFilter:andHandler:"), filter, _block1)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("reportFullScreenStatusWithFilter:andHandler:"), filter, _block1)
 }
 func (s SLSFullScreenPidReporter) SetDisconnectHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setDisconnectHandler:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisconnectHandler:"), _block0)
 }
 
 func (_SLSFullScreenPidReporterClass SLSFullScreenPidReporterClass) SharedReporter() SLSFullScreenPidReporter {

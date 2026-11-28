@@ -274,27 +274,27 @@ func (o MPSNNOptimizerStochasticGradientDescent) InitWithDeviceMomentumScaleUseN
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/encode(commandBuffer:batchNormalizationGradientState:batchNormalizationSourceState:inputMomentumVectors:resultState:)
 func (o MPSNNOptimizerStochasticGradientDescent) EncodeToCommandBufferBatchNormalizationGradientStateBatchNormalizationSourceStateInputMomentumVectorsResultState(commandBuffer metal.MTLCommandBuffer, batchNormalizationGradientState IMPSCNNBatchNormalizationState, batchNormalizationSourceState IMPSCNNBatchNormalizationState, inputMomentumVectors []MPSVector, resultState IMPSCNNNormalizationGammaAndBetaState) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationGradientState:batchNormalizationSourceState:inputMomentumVectors:resultState:"), commandBuffer, batchNormalizationGradientState, batchNormalizationSourceState, objectivec.IObjectSliceToNSArray(inputMomentumVectors), resultState)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationGradientState:batchNormalizationSourceState:inputMomentumVectors:resultState:"), commandBuffer, batchNormalizationGradientState, batchNormalizationSourceState, objectivec.IObjectSliceToNSArray(inputMomentumVectors), resultState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/encode(commandBuffer:batchNormalizationState:inputMomentumVectors:resultState:)
 func (o MPSNNOptimizerStochasticGradientDescent) EncodeToCommandBufferBatchNormalizationStateInputMomentumVectorsResultState(commandBuffer metal.MTLCommandBuffer, batchNormalizationState IMPSCNNBatchNormalizationState, inputMomentumVectors []MPSVector, resultState IMPSCNNNormalizationGammaAndBetaState) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationState:inputMomentumVectors:resultState:"), commandBuffer, batchNormalizationState, objectivec.IObjectSliceToNSArray(inputMomentumVectors), resultState)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:batchNormalizationState:inputMomentumVectors:resultState:"), commandBuffer, batchNormalizationState, objectivec.IObjectSliceToNSArray(inputMomentumVectors), resultState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/encode(commandBuffer:convolutionGradientState:convolutionSourceState:inputMomentumVectors:resultState:)
 func (o MPSNNOptimizerStochasticGradientDescent) EncodeToCommandBufferConvolutionGradientStateConvolutionSourceStateInputMomentumVectorsResultState(commandBuffer metal.MTLCommandBuffer, convolutionGradientState IMPSCNNConvolutionGradientState, convolutionSourceState IMPSCNNConvolutionWeightsAndBiasesState, inputMomentumVectors []MPSVector, resultState IMPSCNNConvolutionWeightsAndBiasesState) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:convolutionGradientState:convolutionSourceState:inputMomentumVectors:resultState:"), commandBuffer, convolutionGradientState, convolutionSourceState, objectivec.IObjectSliceToNSArray(inputMomentumVectors), resultState)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:convolutionGradientState:convolutionSourceState:inputMomentumVectors:resultState:"), commandBuffer, convolutionGradientState, convolutionSourceState, objectivec.IObjectSliceToNSArray(inputMomentumVectors), resultState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/encode(commandBuffer:inputGradientMatrix:inputValuesMatrix:inputMomentumMatrix:resultValuesMatrix:)
 func (o MPSNNOptimizerStochasticGradientDescent) EncodeToCommandBufferInputGradientMatrixInputValuesMatrixInputMomentumMatrixResultValuesMatrix(commandBuffer metal.MTLCommandBuffer, inputGradientMatrix IMPSMatrix, inputValuesMatrix IMPSMatrix, inputMomentumMatrix IMPSMatrix, resultValuesMatrix IMPSMatrix) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientMatrix:inputValuesMatrix:inputMomentumMatrix:resultValuesMatrix:"), commandBuffer, inputGradientMatrix, inputValuesMatrix, inputMomentumMatrix, resultValuesMatrix)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientMatrix:inputValuesMatrix:inputMomentumMatrix:resultValuesMatrix:"), commandBuffer, inputGradientMatrix, inputValuesMatrix, inputMomentumMatrix, resultValuesMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/encode(commandBuffer:inputGradientVector:inputValuesVector:inputMomentumVector:resultValuesVector:)
 func (o MPSNNOptimizerStochasticGradientDescent) EncodeToCommandBufferInputGradientVectorInputValuesVectorInputMomentumVectorResultValuesVector(commandBuffer metal.MTLCommandBuffer, inputGradientVector IMPSVector, inputValuesVector IMPSVector, inputMomentumVector IMPSVector, resultValuesVector IMPSVector) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientVector:inputValuesVector:inputMomentumVector:resultValuesVector:"), commandBuffer, inputGradientVector, inputValuesVector, inputMomentumVector, resultValuesVector)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeToCommandBuffer:inputGradientVector:inputValuesVector:inputMomentumVector:resultValuesVector:"), commandBuffer, inputGradientVector, inputValuesVector, inputMomentumVector, resultValuesVector)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizerStochasticGradientDescent/momentumScale

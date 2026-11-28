@@ -1551,7 +1551,7 @@ func (b Bundle) Unload() bool {
 
 // See: https://developer.apple.com/documentation/Foundation/Bundle/loadAppleScriptObjectiveCScripts()
 func (b Bundle) LoadAppleScriptObjectiveCScripts() {
-	objc.Send[objc.ID](b.ID, objc.Sel("loadAppleScriptObjectiveCScripts"))
+	objc.Send[struct{}](b.ID, objc.Sel("loadAppleScriptObjectiveCScripts"))
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSBundle/localizedAttributedStringForKey:value:table:

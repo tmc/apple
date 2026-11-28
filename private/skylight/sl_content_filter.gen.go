@@ -205,10 +205,10 @@ func NewSLContentFilterWithDisplayWindow(display uint32, window uint32) SLConten
 }
 
 func (s SLContentFilter) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s SLContentFilter) ExcludeMenuBar(bar bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("excludeMenuBar:"), bar)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("excludeMenuBar:"), bar)
 }
 func (s SLContentFilter) GetFilterType() uint32 {
 	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("getFilterType"))

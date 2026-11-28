@@ -399,7 +399,7 @@ func (c CaptureMTLBinaryArchive) StoreTileRenderPipelineDescriptor(descriptor ob
 	return rv
 }
 func (c CaptureMTLBinaryArchive) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLBinaryArchive) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLBinaryArchive {
 	rv := objc.SendIfResponds[CaptureMTLBinaryArchive](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

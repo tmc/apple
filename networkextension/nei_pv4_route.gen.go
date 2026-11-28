@@ -168,7 +168,7 @@ func (i NEIPv4Route) InitWithDestinationAddressSubnetMask(address string, subnet
 	return rv
 }
 func (i NEIPv4Route) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A convenience method for creating the default IPv4 route.

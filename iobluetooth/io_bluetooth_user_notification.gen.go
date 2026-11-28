@@ -121,5 +121,5 @@ func NewBluetoothUserNotification() IOBluetoothUserNotification {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothUserNotification/unregister()
 func (b IOBluetoothUserNotification) Unregister() {
-	objc.Send[objc.ID](b.ID, objc.Sel("unregister"))
+	objc.Send[struct{}](b.ID, objc.Sel("unregister"))
 }

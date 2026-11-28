@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -221,7 +222,7 @@ type ISignpostEvent interface {
 
 	// Topic: Methods
 
-	_adjustTimeStructAsBegin(struct_ *Timeval, begin bool)
+	_adjustTimeStructAsBegin(struct_ *kernel.Timeval, begin bool)
 	_argumentObjectWithName(name objectivec.IObject) objectivec.IObject
 	_argumentObjectWithNameExpectedClass(name objectivec.IObject, class objc.Class) objectivec.IObject
 	_dataArgumentWithName(name objectivec.IObject) objectivec.IObject
@@ -297,7 +298,7 @@ type ISignpostEvent interface {
 	SetTz_dsttime(value int32)
 	SetTz_minuteswest(value int32)
 	InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent(name objectivec.IObject, mct uint64, mct2 uint64, mct3 uint64, id uint64, event objectivec.IObject) SignpostEvent
-	InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone, frames objectivec.IObject) SignpostEvent
+	InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone, frames objectivec.IObject) SignpostEvent
 }
 
 // Init initializes the instance.
@@ -343,18 +344,18 @@ func NewSignpostEventWithSubsystemCategoryTimebaseRatio(subsystem objectivec.IOb
 	return SignpostEventFromID(rv)
 }
 
-func NewSignpostEventWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone, frames objectivec.IObject) SignpostEvent {
+func NewSignpostEventWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone, frames objectivec.IObject) SignpostEvent {
 	instance := getSignpostEventClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone), frames)
 	return SignpostEventFromID(rv)
 }
 
-func (s SignpostEvent) _adjustTimeStructAsBegin(struct_ *Timeval, begin bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_adjustTimeStruct:asBegin:"), unsafe.Pointer(struct_), begin)
+func (s SignpostEvent) _adjustTimeStructAsBegin(struct_ *kernel.Timeval, begin bool) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_adjustTimeStruct:asBegin:"), unsafe.Pointer(struct_), begin)
 }
 
 // AdjustTimeStructAsBegin is an exported wrapper for the private method _adjustTimeStructAsBegin.
-func (s SignpostEvent) AdjustTimeStructAsBegin(struct_ *Timeval, begin bool) error {
+func (s SignpostEvent) AdjustTimeStructAsBegin(struct_ *kernel.Timeval, begin bool) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_adjustTimeStruct:asBegin:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_adjustTimeStruct:asBegin:"}
 		return err
@@ -462,7 +463,7 @@ func (s SignpostEvent) CanNumberArgumentWithName() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_numberArgumentWithName:"))
 }
 func (s SignpostEvent) _populateMetrics() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_populateMetrics"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_populateMetrics"))
 }
 
 // PopulateMetrics is an exported wrapper for the private method _populateMetrics.
@@ -557,7 +558,7 @@ func (s SignpostEvent) InitWithNameBeginMctEndMctEmitMctSignpostIdGeneratorEvent
 	rv := objc.SendIfResponds[SignpostEvent](s.ID, objc.Sel("initWithName:beginMct:endMct:emitMct:signpostId:generatorEvent:"), name, mct, mct2, mct3, id, event)
 	return rv
 }
-func (s SignpostEvent) InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *Timeval, zone *Timezone, frames objectivec.IObject) SignpostEvent {
+func (s SignpostEvent) InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZoneStackFrames(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone, frames objectivec.IObject) SignpostEvent {
 	rv := objc.SendIfResponds[SignpostEvent](s.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:stackFrames:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone), frames)
 	return rv
 }

@@ -143,5 +143,5 @@ func (v MTLVertexAttributeDescriptorArray) ObjectAtIndexedSubscript(index uint) 
 //
 // See: https://developer.apple.com/documentation/Metal/MTLVertexAttributeDescriptorArray/setObject:atIndexedSubscript:
 func (v MTLVertexAttributeDescriptorArray) SetObjectAtIndexedSubscript(attributeDesc IMTLVertexAttributeDescriptor, index uint) {
-	objc.Send[objc.ID](v.ID, objc.Sel("setObject:atIndexedSubscript:"), attributeDesc, index)
+	objc.Send[struct{}](v.ID, objc.Sel("setObject:atIndexedSubscript:"), attributeDesc, index)
 }

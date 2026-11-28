@@ -289,7 +289,7 @@ func (f MPSFunction) FunctionPrototypeChecked() (string, error) {
 	return f.FunctionPrototype(), nil
 }
 func (f MPSFunction) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // EncodeWithCoderChecked calls EncodeWithCoder if the receiver responds to encodeWithCoder:.

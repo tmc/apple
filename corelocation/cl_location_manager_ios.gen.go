@@ -24,7 +24,7 @@ import (
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/stopUpdatingHeading()
 func (l CLLocationManager) StopUpdatingHeading() {
-	objc.Send[objc.ID](l.ID, objc.Sel("stopUpdatingHeading"))
+	objc.Send[struct{}](l.ID, objc.Sel("stopUpdatingHeading"))
 }
 
 // Starts monitoring for the delivery of Apple Push Notification service
@@ -63,7 +63,7 @@ func (l CLLocationManager) StopUpdatingHeading() {
 // [Creating a location push service extension]: https://developer.apple.com/documentation/CoreLocation/creating-a-location-push-service-extension
 func (l CLLocationManager) StartMonitoringLocationPushesWithCompletion(completion DataErrorHandler) {
 	_block0, _ := NewDataErrorBlock(completion)
-	objc.Send[objc.ID](l.ID, objc.Sel("startMonitoringLocationPushesWithCompletion:"), _block0)
+	objc.Send[struct{}](l.ID, objc.Sel("startMonitoringLocationPushesWithCompletion:"), _block0)
 }
 
 // Stops monitoring for Apple Push Notification service (APNs) location
@@ -77,7 +77,7 @@ func (l CLLocationManager) StartMonitoringLocationPushesWithCompletion(completio
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/stopMonitoringLocationPushes()
 func (l CLLocationManager) StopMonitoringLocationPushes() {
-	objc.Send[objc.ID](l.ID, objc.Sel("stopMonitoringLocationPushes"))
+	objc.Send[struct{}](l.ID, objc.Sel("stopMonitoringLocationPushes"))
 }
 
 // # Discussion
@@ -85,7 +85,7 @@ func (l CLLocationManager) StopMonitoringLocationPushes() {
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/requestHistoricalLocations(purposeKey:sampleCount:completionHandler:)
 func (l CLLocationManager) RequestHistoricalLocationsWithPurposeKeySampleCountCompletionHandler(purposeKey string, sampleCount int, handler CLLocationArrayErrorHandler) {
 	_block2, _ := NewCLLocationArrayErrorBlock(handler)
-	objc.Send[objc.ID](l.ID, objc.Sel("requestHistoricalLocationsWithPurposeKey:sampleCount:completionHandler:"), objc.String(purposeKey), sampleCount, _block2)
+	objc.Send[struct{}](l.ID, objc.Sel("requestHistoricalLocationsWithPurposeKey:sampleCount:completionHandler:"), objc.String(purposeKey), sampleCount, _block2)
 }
 
 // A Boolean value that indicates whether the status bar changes its

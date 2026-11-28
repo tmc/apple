@@ -132,7 +132,7 @@ func NewDvtVMUProcList() DvtVMUProcList {
 }
 
 func (d DvtVMUProcList) _populateFromSystem() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_populateFromSystem"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_populateFromSystem"))
 }
 
 // PopulateFromSystem is an exported wrapper for the private method _populateFromSystem.
@@ -150,7 +150,7 @@ func (d DvtVMUProcList) CanPopulateFromSystem() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_populateFromSystem"))
 }
 func (d DvtVMUProcList) AddProcInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addProcInfo:"), info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addProcInfo:"), info)
 }
 func (d DvtVMUProcList) AllNames() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allNames"))
@@ -185,10 +185,10 @@ func (d DvtVMUProcList) ProcInfoWithPID(pid int32) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUProcList) RemoveProcInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeProcInfo:"), info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("removeProcInfo:"), info)
 }
 func (d DvtVMUProcList) SetProcInfos(infos objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setProcInfos:"), infos)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProcInfos:"), infos)
 }
 func (d DvtVMUProcList) Update() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("update"))

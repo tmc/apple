@@ -95,7 +95,7 @@ func NewVZNATNetworkDeviceAttachment() VZNATNetworkDeviceAttachment {
 }
 
 func (v VZNATNetworkDeviceAttachment) _setInterfaceIsolationEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setInterfaceIsolationEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setInterfaceIsolationEnabled:"), enabled)
 }
 
 // SetInterfaceIsolationEnabled is an exported wrapper for the private method _setInterfaceIsolationEnabled.

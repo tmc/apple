@@ -250,7 +250,7 @@ func NewTKSmartCard() TKSmartCard {
 // [TKErrorDomain]: https://developer.apple.com/documentation/CryptoTokenKit/TKErrorDomain
 func (t TKSmartCard) BeginSessionWithReply(reply BoolErrorHandler) {
 	_block0, _ := NewBoolErrorBlock(reply)
-	objc.Send[objc.ID](t.ID, objc.Sel("beginSessionWithReply:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("beginSessionWithReply:"), _block0)
 }
 
 // Transmits data in Application Protocol Data Unit (APDU) format to the Smart
@@ -277,7 +277,7 @@ func (t TKSmartCard) BeginSessionWithReply(reply BoolErrorHandler) {
 // [TKErrorDomain]: https://developer.apple.com/documentation/CryptoTokenKit/TKErrorDomain
 func (t TKSmartCard) TransmitRequestReply(request foundation.NSData, reply DataErrorHandler) {
 	_block1, _ := NewDataErrorBlock(reply)
-	objc.Send[objc.ID](t.ID, objc.Sel("transmitRequest:reply:"), request, _block1)
+	objc.Send[struct{}](t.ID, objc.Sel("transmitRequest:reply:"), request, _block1)
 }
 
 // Completes any pending transmissions and ends the session to the Smart Card.
@@ -289,7 +289,7 @@ func (t TKSmartCard) TransmitRequestReply(request foundation.NSData, reply DataE
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKSmartCard/endSession()
 func (t TKSmartCard) EndSession() {
-	objc.Send[objc.ID](t.ID, objc.Sel("endSession"))
+	objc.Send[struct{}](t.ID, objc.Sel("endSession"))
 }
 
 // Creates and returns a new user interaction object for secure PIN

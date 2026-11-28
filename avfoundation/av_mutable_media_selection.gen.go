@@ -124,5 +124,5 @@ func NewMutableMediaSelection() AVMutableMediaSelection {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMediaSelection/select(_:in:)
 func (m AVMutableMediaSelection) SelectMediaOptionInMediaSelectionGroup(mediaSelectionOption IAVMediaSelectionOption, mediaSelectionGroup IAVMediaSelectionGroup) {
-	objc.Send[objc.ID](m.ID, objc.Sel("selectMediaOption:inMediaSelectionGroup:"), mediaSelectionOption, mediaSelectionGroup)
+	objc.Send[struct{}](m.ID, objc.Sel("selectMediaOption:inMediaSelectionGroup:"), mediaSelectionOption, mediaSelectionGroup)
 }

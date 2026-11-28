@@ -146,7 +146,7 @@ func NewIOGPUMetalHeapWithDeviceSizeOptionsArgsArgsSizeDesc(device objectivec.IO
 }
 
 func (i IOGPUMetalHeap) DeallocHeapSubResource() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("deallocHeapSubResource"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("deallocHeapSubResource"))
 }
 func (i IOGPUMetalHeap) DetachBacking() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("detachBacking"))
@@ -169,7 +169,7 @@ func (i IOGPUMetalHeap) NewSubResourceAtOffsetWithLengthAlignmentOptions(offset 
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalHeap) NewSubResourceWithLengthAlignmentOptionsOffset(length uint64, alignment uint64, options uint64, offset *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newSubResourceWithLength:alignment:options:offset:"), length, alignment, options, offset)
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newSubResourceWithLength:alignment:options:offset:"), length, alignment, options, unsafe.Pointer(offset))
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalHeap) ReplaceBackingWithRangesReadOnly(ranges objectivec.IObject, only bool) bool {
@@ -177,7 +177,7 @@ func (i IOGPUMetalHeap) ReplaceBackingWithRangesReadOnly(ranges objectivec.IObje
 	return rv
 }
 func (i IOGPUMetalHeap) UnpinMemoryAtOffsetWithLength(offset uint64, length uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("unpinMemoryAtOffset:withLength:"), offset, length)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("unpinMemoryAtOffset:withLength:"), offset, length)
 }
 func (i IOGPUMetalHeap) InitWithDeviceSizeOptionsArgsArgsSize(device objectivec.IObject, size uint64, options uint64, args *IOGPUNewResourceArgs, size2 uint32) IOGPUMetalHeap {
 	rv := objc.SendIfResponds[IOGPUMetalHeap](i.ID, objc.Sel("initWithDevice:size:options:args:argsSize:"), device, size, options, unsafe.Pointer(args), size2)

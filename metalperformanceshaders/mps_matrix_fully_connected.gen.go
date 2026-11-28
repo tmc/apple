@@ -197,7 +197,7 @@ func NewMatrixFullyConnectedWithDevice(device metal.MTLDevice) MPSMatrixFullyCon
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/encode(commandBuffer:inputMatrix:weightMatrix:biasVector:resultMatrix:)
 func (m MPSMatrixFullyConnected) EncodeToCommandBufferInputMatrixWeightMatrixBiasVectorResultMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, weightMatrix IMPSMatrix, biasVector IMPSVector, resultMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:weightMatrix:biasVector:resultMatrix:"), commandBuffer, inputMatrix, weightMatrix, biasVector, resultMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:weightMatrix:biasVector:resultMatrix:"), commandBuffer, inputMatrix, weightMatrix, biasVector, resultMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/neuronParameterA()
@@ -226,7 +226,7 @@ func (m MPSMatrixFullyConnected) NeuronType() MPSCNNNeuronType {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/setNeuronType(_:parameterA:parameterB:parameterC:)
 func (m MPSMatrixFullyConnected) SetNeuronTypeParameterAParameterBParameterC(neuronType MPSCNNNeuronType, parameterA float32, parameterB float32, parameterC float32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnected/alpha

@@ -5,8 +5,6 @@ package coremediaio
 import (
 	"encoding/binary"
 	"unsafe"
-
-	"github.com/tmc/apple/corefoundation"
 )
 
 // C struct types
@@ -238,30 +236,53 @@ type CMIODeviceStreamConfiguration struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreMediaIO/CMIOHardwarePlugInInterface
 type CMIOHardwarePlugInInterface struct {
-	_reserved                 unsafe.Pointer
-	QueryInterface            func(unsafe.Pointer, corefoundation.CFUUIDBytes, unsafe.Pointer) int32
-	AddRef                    func(unsafe.Pointer) uint32
-	Release                   func(unsafe.Pointer) uint32
-	Initialize                func(uintptr) int32
-	InitializeWithObjectID    func(uintptr, uint32) int32
-	Teardown                  func(uintptr) int32
-	ObjectShow                func(uintptr, uint32)
-	ObjectHasProperty         func(uintptr, uint32, uintptr) uint8
-	ObjectIsPropertySettable  func(uintptr, uint32, uintptr, *byte) int32
-	ObjectGetPropertyDataSize func(uintptr, uint32, uintptr, uint32, unsafe.Pointer, *uint32) int32
-	ObjectGetPropertyData     func(uintptr, uint32, uintptr, uint32, unsafe.Pointer, uint32, *uint32, unsafe.Pointer) int32
-	ObjectSetPropertyData     func(uintptr, uint32, uintptr, uint32, unsafe.Pointer, uint32, unsafe.Pointer) int32
-	DeviceSuspend             func(uintptr, uint32) int32
-	DeviceResume              func(uintptr, uint32) int32
-	DeviceStartStream         func(uintptr, uint32, uint32) int32
-	DeviceStopStream          func(uintptr, uint32, uint32) int32
-	DeviceProcessAVCCommand   func(uintptr, uint32, uintptr) int32
-	DeviceProcessRS422Command func(uintptr, uint32, uintptr) int32
-	StreamCopyBufferQueue     func(uintptr, uint32, CMIODeviceStreamQueueAlteredProc, unsafe.Pointer, uintptr) int32
-	StreamDeckPlay            func(uintptr, uint32) int32
-	StreamDeckStop            func(uintptr, uint32) int32
-	StreamDeckJog             func(uintptr, uint32, int32) int32
-	StreamDeckCueTo           func(uintptr, uint32, float64, uint8) int32
+	_reserved unsafe.Pointer
+	// C: int (*)(void *, CFUUIDBytes, void **)
+	QueryInterface uintptr
+	// C: unsigned int (*)(void *)
+	AddRef uintptr
+	// C: unsigned int (*)(void *)
+	Release uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **)
+	Initialize uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int)
+	InitializeWithObjectID uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **)
+	Teardown uintptr
+	// C: void (*)(struct CMIOHardwarePlugInInterface **, unsigned int)
+	ObjectShow uintptr
+	// C: unsigned char (*)(struct CMIOHardwarePlugInInterface **, unsigned int, const struct CMIOObjectPropertyAddress *)
+	ObjectHasProperty uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, const struct CMIOObjectPropertyAddress *, unsigned char *)
+	ObjectIsPropertySettable uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, const struct CMIOObjectPropertyAddress *, unsigned int, const void *, unsigned int *)
+	ObjectGetPropertyDataSize uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, const struct CMIOObjectPropertyAddress *, unsigned int, const void *, unsigned int, unsigned int *, void *)
+	ObjectGetPropertyData uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, const struct CMIOObjectPropertyAddress *, unsigned int, const void *, unsigned int, const void *)
+	ObjectSetPropertyData uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int)
+	DeviceSuspend uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int)
+	DeviceResume uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, unsigned int)
+	DeviceStartStream uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, unsigned int)
+	DeviceStopStream uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, struct CMIODeviceAVCCommand *)
+	DeviceProcessAVCCommand uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, struct CMIODeviceRS422Command *)
+	DeviceProcessRS422Command uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, void (*)(unsigned int, void *, void *), void *, struct opaqueCMSimpleQueue **)
+	StreamCopyBufferQueue uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int)
+	StreamDeckPlay uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int)
+	StreamDeckStop uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, int)
+	StreamDeckJog uintptr
+	// C: int (*)(struct CMIOHardwarePlugInInterface **, unsigned int, double, unsigned char)
+	StreamDeckCueTo uintptr
 }
 
 // CMIOObjectPropertyAddress

@@ -112,7 +112,7 @@ func NewDTFileTransferRecord() DTFileTransferRecord {
 }
 
 func (d DTFileTransferRecord) CloseFileTransfer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("closeFileTransfer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("closeFileTransfer"))
 }
 
 func (d DTFileTransferRecord) DestinationDirectoryURLToRemoveOnDealloc() foundation.NSURL {
@@ -134,8 +134,8 @@ func (d DTFileTransferRecord) IsTransferOpen() bool {
 	return rv
 }
 func (d DTFileTransferRecord) WriteHandle() foundation.FileHandle {
-	rv := objc.SendIfResponds[foundation.NSFileHandle](d.ID, objc.Sel("writeHandle"))
-	return foundation.FileHandle(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("writeHandle"))
+	return foundation.FileHandleFromID(objc.ID(rv))
 }
 func (d DTFileTransferRecord) SetWriteHandle(value foundation.FileHandle) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setWriteHandle:"), value)

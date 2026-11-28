@@ -164,7 +164,7 @@ func NewGTMioShaderExecutionHistoryFunctionNodeWithTypeParent(type_ uint32, pare
 }
 
 func (g GTMioShaderExecutionHistoryFunctionNode) IncrementCallCount() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("incrementCallCount"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("incrementCallCount"))
 }
 func (g GTMioShaderExecutionHistoryFunctionNode) InitWithBinaryCliqueParentIdentifier(binary objectivec.IObject, clique *GTMioUSCCliqueMetadata, parent objectivec.IObject, identifier uint64) GTMioShaderExecutionHistoryFunctionNode {
 	rv := objc.SendIfResponds[GTMioShaderExecutionHistoryFunctionNode](g.ID, objc.Sel("initWithBinary:clique:parent:identifier:"), binary, unsafe.Pointer(clique), parent, identifier)

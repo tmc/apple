@@ -170,10 +170,10 @@ func NewDTActivityTapTableDecoder() DTActivityTapTableDecoder {
 }
 
 func (d DTActivityTapTableDecoder) AddData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addData:"), data)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addData:"), data)
 }
 func (d DTActivityTapTableDecoder) AddMemo(memo objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addMemo:"), memo)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addMemo:"), memo)
 }
 func (d DTActivityTapTableDecoder) Next() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("next"))

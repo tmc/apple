@@ -255,7 +255,7 @@ func NewAssetTrack() AVAssetTrack {
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/loadMetadata(for:completionHandler:)
 func (a AVAssetTrack) LoadMetadataForFormatCompletionHandler(format AVMetadataFormat, completionHandler AVMetadataItemArrayErrorHandler) {
 	_block1, _ := NewAVMetadataItemArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadMetadataForFormat:completionHandler:"), format, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadMetadataForFormat:completionHandler:"), format, _block1)
 }
 
 // Loads a segment with a target time range that contains, or is closest to,
@@ -277,7 +277,7 @@ func (a AVAssetTrack) LoadMetadataForFormatCompletionHandler(format AVMetadataFo
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/loadSegment(forTrackTime:completionHandler:)
 func (a AVAssetTrack) LoadSegmentForTrackTimeCompletionHandler(trackTime coremedia.CMTime, completionHandler AVAssetTrackSegmentErrorHandler) {
 	_block1, _ := NewAVAssetTrackSegmentErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadSegmentForTrackTime:completionHandler:"), trackTime, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadSegmentForTrackTime:completionHandler:"), trackTime, _block1)
 }
 
 // Loads associated tracks that have the specified association type.
@@ -294,7 +294,7 @@ func (a AVAssetTrack) LoadSegmentForTrackTimeCompletionHandler(trackTime coremed
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetTrack/loadAssociatedTracks(ofType:completionHandler:)
 func (a AVAssetTrack) LoadAssociatedTracksOfTypeCompletionHandler(trackAssociationType AVTrackAssociationType, completionHandler AVAssetTrackArrayErrorHandler) {
 	_block1, _ := NewAVAssetTrackArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadAssociatedTracksOfType:completionHandler:"), trackAssociationType, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadAssociatedTracksOfType:completionHandler:"), trackAssociationType, _block1)
 }
 
 // Creates a sample cursor and positions it at or near the specified

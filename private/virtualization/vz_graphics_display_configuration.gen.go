@@ -126,7 +126,7 @@ func (v VZGraphicsDisplayConfiguration) CanInitWithConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithConfiguration:"))
 }
 func (v VZGraphicsDisplayConfiguration) _setUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setUUID:"), uuid)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setUUID:"), uuid)
 }
 
 // SetUUID is an exported wrapper for the private method _setUUID.

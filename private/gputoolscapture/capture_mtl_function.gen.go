@@ -181,9 +181,9 @@ type ICaptureMTLFunction interface {
 	Name() string
 	NewArgumentEncoderWithBufferIndex(index uint64) objectivec.IObject
 	NewArgumentEncoderWithBufferIndexPipelineLibrary(index uint64, library objectivec.IObject) objectivec.IObject
-	NewArgumentEncoderWithBufferIndexReflection(index uint64, reflection []objectivec.IObject) objectivec.IObject
-	NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection []objectivec.IObject, archives objectivec.IObject) objectivec.IObject
-	NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection []objectivec.IObject, library objectivec.IObject) objectivec.IObject
+	NewArgumentEncoderWithBufferIndexReflection(index uint64, reflection *objc.ID) objectivec.IObject
+	NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection *objc.ID, archives objectivec.IObject) objectivec.IObject
+	NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection *objc.ID, library objectivec.IObject) objectivec.IObject
 	NewFunctionWithPluginDataBitcodeType(data objectivec.IObject, type_ byte) objectivec.IObject
 	Options() uint64
 	OriginalObject() objectivec.IObject
@@ -259,16 +259,16 @@ func (c CaptureMTLFunction) NewArgumentEncoderWithBufferIndexPipelineLibrary(ind
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newArgumentEncoderWithBufferIndex:pipelineLibrary:"), index, library)
 	return objectivec.Object{ID: rv}
 }
-func (c CaptureMTLFunction) NewArgumentEncoderWithBufferIndexReflection(index uint64, reflection []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:"), index, objectivec.IObjectSliceToNSArray(reflection))
+func (c CaptureMTLFunction) NewArgumentEncoderWithBufferIndexReflection(index uint64, reflection *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:"), index, unsafe.Pointer(reflection))
 	return objectivec.Object{ID: rv}
 }
-func (c CaptureMTLFunction) NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection []objectivec.IObject, archives objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:binaryArchives:"), index, objectivec.IObjectSliceToNSArray(reflection), archives)
+func (c CaptureMTLFunction) NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection *objc.ID, archives objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:binaryArchives:"), index, unsafe.Pointer(reflection), archives)
 	return objectivec.Object{ID: rv}
 }
-func (c CaptureMTLFunction) NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection []objectivec.IObject, library objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:pipelineLibrary:"), index, objectivec.IObjectSliceToNSArray(reflection), library)
+func (c CaptureMTLFunction) NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection *objc.ID, library objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:pipelineLibrary:"), index, unsafe.Pointer(reflection), library)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFunction) NewFunctionWithPluginDataBitcodeType(data objectivec.IObject, type_ byte) objectivec.IObject {
@@ -289,14 +289,14 @@ func (c CaptureMTLFunction) ReflectionWithOptionsBinaryArchives(options uint64, 
 }
 func (c CaptureMTLFunction) ReflectionWithOptionsCompletionHandler(options uint64, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reflectionWithOptions:completionHandler:"), options, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reflectionWithOptions:completionHandler:"), options, _block1)
 }
 func (c CaptureMTLFunction) ReflectionWithOptionsPipelineLibrary(options uint64, library objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reflectionWithOptions:pipelineLibrary:"), options, library)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFunction) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLFunction) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFunction {
 	rv := objc.SendIfResponds[CaptureMTLFunction](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

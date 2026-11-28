@@ -108,7 +108,7 @@ func NewVMUGroupByWithGraph(graph objectivec.IObject) VMUGroupBy {
 
 func (v VMUGroupBy) EnumerateGroupsWithBlock(groups unsafe.Pointer, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateGroups:withBlock:"), groups, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateGroups:withBlock:"), groups, _block1)
 }
 func (v VMUGroupBy) TypeNameForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("typeNameForNode:"), node)

@@ -323,7 +323,7 @@ func (a NSAtomicStore) ObjectIDForEntityReferenceObject(entity INSEntityDescript
 //
 // See: https://developer.apple.com/documentation/CoreData/NSAtomicStore/addCacheNodes(_:)
 func (a NSAtomicStore) AddCacheNodes(cacheNodes foundation.INSSet) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addCacheNodes:"), cacheNodes)
+	objc.Send[struct{}](a.ID, objc.Sel("addCacheNodes:"), cacheNodes)
 }
 
 // Returns a new cache node for a given managed object.
@@ -407,7 +407,7 @@ func (a NSAtomicStore) NewReferenceObjectForManagedObject(managedObject INSManag
 //
 // See: https://developer.apple.com/documentation/CoreData/NSAtomicStore/updateCacheNode(_:from:)
 func (a NSAtomicStore) UpdateCacheNodeFromManagedObject(node INSAtomicStoreCacheNode, managedObject INSManagedObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("updateCacheNode:fromManagedObject:"), node, managedObject)
+	objc.Send[struct{}](a.ID, objc.Sel("updateCacheNode:fromManagedObject:"), node, managedObject)
 }
 
 // Method invoked before the store removes the given collection of cache
@@ -426,7 +426,7 @@ func (a NSAtomicStore) UpdateCacheNodeFromManagedObject(node INSAtomicStoreCache
 //
 // See: https://developer.apple.com/documentation/CoreData/NSAtomicStore/willRemoveCacheNodes(_:)
 func (a NSAtomicStore) WillRemoveCacheNodes(cacheNodes foundation.INSSet) {
-	objc.Send[objc.ID](a.ID, objc.Sel("willRemoveCacheNodes:"), cacheNodes)
+	objc.Send[struct{}](a.ID, objc.Sel("willRemoveCacheNodes:"), cacheNodes)
 }
 
 // Saves the cache nodes.

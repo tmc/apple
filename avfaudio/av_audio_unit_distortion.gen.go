@@ -169,7 +169,7 @@ func NewAudioUnitDistortionWithAudioComponentDescription(audioComponentDescripti
 //
 // [AVAudioUnitDistortionPreset]: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitDistortionPreset
 func (a AVAudioUnitDistortion) LoadFactoryPreset(preset AVAudioUnitDistortionPreset) {
-	objc.Send[objc.ID](a.ID, objc.Sel("loadFactoryPreset:"), preset)
+	objc.Send[struct{}](a.ID, objc.Sel("loadFactoryPreset:"), preset)
 }
 
 // The gain that the audio unit applies to the signal before distortion, in

@@ -162,7 +162,7 @@ func (t NSTermOfAddress) InitWithCoder(coder INSCoder) NSTermOfAddress {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (t NSTermOfAddress) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Term of address that uses feminine pronouns (e.g. she/her/hers in English),

@@ -130,7 +130,7 @@ func NewDYShaderInlineBlockInfoWithCoder(coder objectivec.IObject) DYShaderInlin
 }
 
 func (d DYShaderInlineBlockInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderInlineBlockInfo) InitWithCoder(coder foundation.INSCoder) DYShaderInlineBlockInfo {
 	rv := objc.SendIfResponds[DYShaderInlineBlockInfo](d.ID, objc.Sel("initWithCoder:"), coder)

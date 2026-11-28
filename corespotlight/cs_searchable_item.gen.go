@@ -283,7 +283,7 @@ func (c CSSearchableItem) CompareByRank(other ICSSearchableItem) foundation.Comp
 	return foundation.ComparisonResult(rv)
 }
 func (c CSSearchableItem) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The value that uniquely identifies the searchable item within your app.

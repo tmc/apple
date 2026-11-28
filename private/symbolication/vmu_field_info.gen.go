@@ -80,6 +80,7 @@ func (vc VMUFieldInfoClass) Alloc() VMUFieldInfo {
 //   - [VMUFieldInfo.ScanType]
 //   - [VMUFieldInfo.ScannableSize]
 //   - [VMUFieldInfo.SerializeWithClassMapSimpleSerializerVersion]
+//   - [VMUFieldInfo.SetTypeName]
 //   - [VMUFieldInfo.Size]
 //   - [VMUFieldInfo.Stride]
 //   - [VMUFieldInfo.SubFieldArray]
@@ -145,6 +146,7 @@ var _ IVMUFieldInfo = VMUFieldInfo{}
 //   - [IVMUFieldInfo.ScanType]
 //   - [IVMUFieldInfo.ScannableSize]
 //   - [IVMUFieldInfo.SerializeWithClassMapSimpleSerializerVersion]
+//   - [IVMUFieldInfo.SetTypeName]
 //   - [IVMUFieldInfo.Size]
 //   - [IVMUFieldInfo.Stride]
 //   - [IVMUFieldInfo.SubFieldArray]
@@ -199,6 +201,7 @@ type IVMUFieldInfo interface {
 	ScanType() uint32
 	ScannableSize() uint32
 	SerializeWithClassMapSimpleSerializerVersion(map_ objectivec.IObject, serializer objectivec.IObject, version uint32)
+	SetTypeName(name objectivec.IObject)
 	Size() uint32
 	Stride() uint32
 	SubFieldArray() foundation.INSArray
@@ -249,13 +252,13 @@ func NewVMUFieldInfoStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSubField
 
 func NewVMUFieldInfoSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) VMUFieldInfo {
 	instance := getVMUFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
 	return VMUFieldInfoFromID(rv)
 }
 
 func NewVMUFieldInfoWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) VMUFieldInfo {
 	instance := getVMUFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
 	return VMUFieldInfoFromID(rv)
 }
 
@@ -288,7 +291,7 @@ func NewVMUFieldInfoWithSerializerClassMapVersionError(serializer objectivec.IOb
 func NewVMUFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (VMUFieldInfo, error) {
 	var errorPtr objc.ID
 	instance := getVMUFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, index, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUFieldInfo{}, foundation.NSErrorFrom(errorPtr)
@@ -300,7 +303,7 @@ func NewVMUFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutClassI
 }
 
 func (v VMUFieldInfo) _fullIvarNameAtOffsetLeafOffsetDepth(offset uint32, offset2 *uint32, depth uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_fullIvarNameAtOffset:leafOffset:depth:"), offset, offset2, depth)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_fullIvarNameAtOffset:leafOffset:depth:"), offset, unsafe.Pointer(offset2), depth)
 	return objectivec.Object{ID: rv}
 }
 
@@ -318,28 +321,28 @@ func (v VMUFieldInfo) CanFullIvarNameAtOffsetLeafOffsetDepth() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_fullIvarNameAtOffset:leafOffset:depth:"))
 }
 func (v VMUFieldInfo) _setFlags(flags uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFlags:"), flags)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFlags:"), flags)
 }
 func (v VMUFieldInfo) _setIvarName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setIvarName:"), name)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setIvarName:"), name)
 }
 func (v VMUFieldInfo) _setKind(kind uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setKind:"), kind)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setKind:"), kind)
 }
 func (v VMUFieldInfo) _setOffset(offset uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setOffset:"), offset)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setOffset:"), offset)
 }
 func (v VMUFieldInfo) _setScanType(type_ uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setScanType:"), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setScanType:"), type_)
 }
 func (v VMUFieldInfo) _setScannableSize(size uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setScannableSize:"), size)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setScannableSize:"), size)
 }
 func (v VMUFieldInfo) _setSize(size uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSize:"), size)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSize:"), size)
 }
 func (v VMUFieldInfo) _setStride(stride uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setStride:"), stride)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setStride:"), stride)
 }
 func (v VMUFieldInfo) DescriptionOfFieldValueInObjectMemoryScanner(memory unsafe.Pointer, scanner objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionOfFieldValueInObjectMemory:scanner:"), memory, scanner)
@@ -350,14 +353,17 @@ func (v VMUFieldInfo) FullIvarNameAtOffset(offset uint32) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VMUFieldInfo) GetLeafFieldAtOffsetLeafOffset(offset uint32, offset2 *uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getLeafFieldAtOffset:leafOffset:"), offset, offset2)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("getLeafFieldAtOffset:leafOffset:"), offset, unsafe.Pointer(offset2))
 	return objectivec.Object{ID: rv}
 }
 func (v VMUFieldInfo) InitializeSubFieldArray() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initializeSubFieldArray"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("initializeSubFieldArray"))
 }
 func (v VMUFieldInfo) SerializeWithClassMapSimpleSerializerVersion(map_ objectivec.IObject, serializer objectivec.IObject, version uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("serializeWithClassMap:simpleSerializer:version:"), map_, serializer, version)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("serializeWithClassMap:simpleSerializer:version:"), map_, serializer, version)
+}
+func (v VMUFieldInfo) SetTypeName(name objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setTypeName:"), name)
 }
 func (v VMUFieldInfo) InitStorageEntryFieldWithNameTypeKindScanOffsetSizeStrideSubFieldArray(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject) VMUFieldInfo {
 	rv := objc.SendIfResponds[VMUFieldInfo](v.ID, objc.Sel("initStorageEntryFieldWithName:type:kind:scan:offset:size:stride:subFieldArray:"), name, type_, kind, scan, offset, size, stride, array)
@@ -368,11 +374,11 @@ func (v VMUFieldInfo) InitStorageInfoFieldWithNameTypeKindScanOffsetSizeStrideSu
 	return rv
 }
 func (v VMUFieldInfo) InitSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) VMUFieldInfo {
-	rv := objc.SendIfResponds[VMUFieldInfo](v.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
+	rv := objc.SendIfResponds[VMUFieldInfo](v.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
 	return rv
 }
 func (v VMUFieldInfo) InitWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) VMUFieldInfo {
-	rv := objc.SendIfResponds[VMUFieldInfo](v.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
+	rv := objc.SendIfResponds[VMUFieldInfo](v.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
 	return rv
 }
 func (v VMUFieldInfo) InitWithNameTypeScanOffsetSize(name objectivec.IObject, type_ objectivec.IObject, scan uint32, offset uint32, size uint32) VMUFieldInfo {
@@ -395,7 +401,7 @@ func (v VMUFieldInfo) InitWithSerializerClassMapVersionError(serializer objectiv
 }
 func (v VMUFieldInfo) InitWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (VMUFieldInfo, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, index, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUFieldInfo{}, foundation.NSErrorFrom(errorPtr)

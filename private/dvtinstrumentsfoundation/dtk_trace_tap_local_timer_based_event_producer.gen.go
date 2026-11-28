@@ -105,7 +105,7 @@ func NewDTKTraceTapLocalTimerBasedEventProducer() DTKTraceTapLocalTimerBasedEven
 }
 
 func (d DTKTraceTapLocalTimerBasedEventProducer) _emitThermalStateCurrentState(state int64, state2 int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_emitThermalState:currentState:"), state, state2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_emitThermalState:currentState:"), state, state2)
 }
 
 // EmitThermalStateCurrentState is an exported wrapper for the private method _emitThermalStateCurrentState.
@@ -141,16 +141,16 @@ func (d DTKTraceTapLocalTimerBasedEventProducer) CanProcessInfoThermalStateToCLT
 	return objc.RespondsToSelector(d.ID, objc.Sel("_processInfoThermalStateToCLTMPressureLevel:"))
 }
 func (d DTKTraceTapLocalTimerBasedEventProducer) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTKTraceTapLocalTimerBasedEventProducer) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTKTraceTapLocalTimerBasedEventProducer) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTKTraceTapLocalTimerBasedEventProducer) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 
 func (_DTKTraceTapLocalTimerBasedEventProducerClass DTKTraceTapLocalTimerBasedEventProducerClass) SupportsConfig(config objectivec.IObject) bool {

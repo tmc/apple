@@ -243,7 +243,7 @@ func (n NWInterface) DescriptionWithIndentShowFullContent(indent int32, content 
 	return objectivec.Object{ID: rv}
 }
 func (n NWInterface) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (n NWInterface) Ipv4Broadcast() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("ipv4Broadcast"))

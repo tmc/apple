@@ -126,37 +126,37 @@ func NewPLStorageOperatorForTest() PLStorageOperator {
 }
 
 func (p PLStorageOperator) LogEventForwardConfiguration(configuration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventForwardConfiguration:"), configuration)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventForwardConfiguration:"), configuration)
 }
 func (p PLStorageOperator) LogEventForwardSchemaChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventForwardSchemaChange:"), change)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventForwardSchemaChange:"), change)
 }
 func (p PLStorageOperator) LogEventForwardTaskingMode(mode objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventForwardTaskingMode:"), mode)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventForwardTaskingMode:"), mode)
 }
 func (p PLStorageOperator) LogEventForwardTimeOffset(offset objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventForwardTimeOffset:"), offset)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventForwardTimeOffset:"), offset)
 }
 func (p PLStorageOperator) LogEventNoneAdditionalTablesTurnedOn(on objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventNoneAdditionalTablesTurnedOn:"), on)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventNoneAdditionalTablesTurnedOn:"), on)
 }
 func (p PLStorageOperator) LogEventPointArchive(archive objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventPointArchive:"), archive)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventPointArchive:"), archive)
 }
 func (p PLStorageOperator) LogEventPointCacheFlush(flush objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventPointCacheFlush:"), flush)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventPointCacheFlush:"), flush)
 }
 func (p PLStorageOperator) LogEventPointOTA(ota objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventPointOTA:"), ota)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventPointOTA:"), ota)
 }
 func (p PLStorageOperator) LogEventPointPLLog(pLLog objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventPointPLLog:"), pLLog)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventPointPLLog:"), pLLog)
 }
 func (p PLStorageOperator) LogEventPointPreUnlock(unlock objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventPointPreUnlock:"), unlock)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventPointPreUnlock:"), unlock)
 }
 func (p PLStorageOperator) LogEventPointTimeCorrection(correction objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEventPointTimeCorrection:"), correction)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEventPointTimeCorrection:"), correction)
 }
 
 func (_PLStorageOperatorClass PLStorageOperatorClass) EntryEventForwardDefinitionActivityStates() objectivec.IObject {

@@ -431,7 +431,7 @@ func (m NSManagedObjectModel) EntitiesForConfiguration(configuration string) []N
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectModel/setEntities(_:forConfigurationName:)
 func (m NSManagedObjectModel) SetEntitiesForConfiguration(entities []NSEntityDescription, configuration string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setEntities:forConfiguration:"), objectivec.IObjectSliceToNSArray(entities), objc.String(configuration))
+	objc.Send[struct{}](m.ID, objc.Sel("setEntities:forConfiguration:"), objectivec.IObjectSliceToNSArray(entities), objc.String(configuration))
 }
 
 // Returns the fetch request with a specified name.
@@ -507,7 +507,7 @@ func (m NSManagedObjectModel) FetchRequestFromTemplateWithNameSubstitutionVariab
 //
 // [Creating Predicates]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Predicates/Articles/pCreating.html#//apple_ref/doc/uid/TP40001793
 func (m NSManagedObjectModel) SetFetchRequestTemplateForName(fetchRequestTemplate INSFetchRequest, name string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setFetchRequestTemplate:forName:"), fetchRequestTemplate, objc.String(name))
+	objc.Send[struct{}](m.ID, objc.Sel("setFetchRequestTemplate:forName:"), fetchRequestTemplate, objc.String(name))
 }
 
 // Returns a Boolean value that indicates whether a given configuration in the
@@ -536,7 +536,7 @@ func (m NSManagedObjectModel) IsConfigurationCompatibleWithStoreMetadata(configu
 	return rv
 }
 func (m NSManagedObjectModel) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a model created by merging all the models found in given bundles.

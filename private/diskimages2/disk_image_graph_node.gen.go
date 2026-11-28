@@ -68,6 +68,7 @@ func (dc DiskImageGraphNodeClass) Alloc() DiskImageGraphNode {
 //   - [DiskImageGraphNode.PstackDict]
 //   - [DiskImageGraphNode.SetPstackDict]
 //   - [DiskImageGraphNode.RecursiveInfoWithExtraError]
+//   - [DiskImageGraphNode.SetIsCache]
 //   - [DiskImageGraphNode.Tag]
 //   - [DiskImageGraphNode.SetTag]
 //   - [DiskImageGraphNode.ToDIShadowNode]
@@ -112,6 +113,7 @@ var _ IDiskImageGraphNode = DiskImageGraphNode{}
 //   - [IDiskImageGraphNode.PstackDict]
 //   - [IDiskImageGraphNode.SetPstackDict]
 //   - [IDiskImageGraphNode.RecursiveInfoWithExtraError]
+//   - [IDiskImageGraphNode.SetIsCache]
 //   - [IDiskImageGraphNode.Tag]
 //   - [IDiskImageGraphNode.SetTag]
 //   - [IDiskImageGraphNode.ToDIShadowNode]
@@ -145,6 +147,7 @@ type IDiskImageGraphNode interface {
 	PstackDict() foundation.INSDictionary
 	SetPstackDict(value foundation.INSDictionary)
 	RecursiveInfoWithExtraError(extra bool) (objectivec.IObject, error)
+	SetIsCache(cache bool)
 	Tag() string
 	SetTag(value string)
 	ToDIShadowNode() objectivec.IObject
@@ -194,7 +197,7 @@ func NewDiskImageGraphNodeWithTagUUIDParentNodeMetadataIsCache(tag objectivec.IO
 }
 
 func (d DiskImageGraphNode) AddDecendantsToArray(array objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addDecendantsToArray:"), array)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addDecendantsToArray:"), array)
 }
 func (d DiskImageGraphNode) ChildrenInfoWithExtraError(extra bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -237,6 +240,9 @@ func (d DiskImageGraphNode) RecursiveInfoWithExtraError(extra bool) (objectivec.
 	}
 	return objectivec.Object{ID: rv}, nil
 
+}
+func (d DiskImageGraphNode) SetIsCache(cache bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsCache:"), cache)
 }
 func (d DiskImageGraphNode) ToDIShadowNode() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("toDIShadowNode"))

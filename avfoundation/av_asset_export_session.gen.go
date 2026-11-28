@@ -394,7 +394,7 @@ func (a AVAssetExportSession) InitWithAssetPresetName(asset IAVAsset, presetName
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/determineCompatibleFileTypes(completionHandler:)
 func (a AVAssetExportSession) DetermineCompatibleFileTypesWithCompletionHandler(handler stringArrayHandler) {
 	_block0, _ := NewstringArrayBlock(handler)
-	objc.Send[objc.ID](a.ID, objc.Sel("determineCompatibleFileTypesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("determineCompatibleFileTypesWithCompletionHandler:"), _block0)
 }
 
 // Starts estimating the output file length of the export while considering
@@ -409,7 +409,7 @@ func (a AVAssetExportSession) DetermineCompatibleFileTypesWithCompletionHandler(
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/estimateOutputFileLength(completionHandler:)
 func (a AVAssetExportSession) EstimateOutputFileLengthWithCompletionHandler(handler int64_tErrorHandler) {
 	_block0, _ := Newint64_tErrorBlock(handler)
-	objc.Send[objc.ID](a.ID, objc.Sel("estimateOutputFileLengthWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("estimateOutputFileLengthWithCompletionHandler:"), _block0)
 }
 
 // Returns all available export preset names.
@@ -448,7 +448,7 @@ func (_AVAssetExportSessionClass AVAssetExportSessionClass) AllExportPresets() [
 // [Export presets]: https://developer.apple.com/documentation/AVFoundation/export-presets
 func (_AVAssetExportSessionClass AVAssetExportSessionClass) DetermineCompatibilityOfExportPresetWithAssetOutputFileTypeCompletionHandler(presetName string, asset IAVAsset, outputFileType AVFileType, handler BoolHandler) {
 	_block3, _ := NewBoolBlock(handler)
-	objc.Send[objc.ID](objc.ID(_AVAssetExportSessionClass.class), objc.Sel("determineCompatibilityOfExportPreset:withAsset:outputFileType:completionHandler:"), objc.String(presetName), asset, outputFileType, _block3)
+	objc.Send[struct{}](objc.ID(_AVAssetExportSessionClass.class), objc.Sel("determineCompatibilityOfExportPreset:withAsset:outputFileType:completionHandler:"), objc.String(presetName), asset, outputFileType, _block3)
 }
 
 // Returns a new asset export session that uses the specified preset.

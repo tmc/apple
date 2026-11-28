@@ -444,7 +444,7 @@ func (h NSHashTable) ObjectEnumerator() INSEnumerator {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/add(_:)
 func (h NSHashTable) AddObject(object objectivec.IObject) {
-	objc.Send[objc.ID](h.ID, objc.Sel("addObject:"), object)
+	objc.Send[struct{}](h.ID, objc.Sel("addObject:"), object)
 }
 
 // Removes a given object from the hash table.
@@ -453,14 +453,14 @@ func (h NSHashTable) AddObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/remove(_:)
 func (h NSHashTable) RemoveObject(object objectivec.IObject) {
-	objc.Send[objc.ID](h.ID, objc.Sel("removeObject:"), object)
+	objc.Send[struct{}](h.ID, objc.Sel("removeObject:"), object)
 }
 
 // Removes all objects from the hash table.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/removeAllObjects()
 func (h NSHashTable) RemoveAllObjects() {
-	objc.Send[objc.ID](h.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](h.ID, objc.Sel("removeAllObjects"))
 }
 
 // Removes from the receiving hash table each element that isn’t a member of
@@ -480,7 +480,7 @@ func (h NSHashTable) RemoveAllObjects() {
 //
 // [NSPointerFunctions.Options]: https://developer.apple.com/documentation/Foundation/NSPointerFunctions/Options
 func (h NSHashTable) IntersectHashTable(other INSHashTable) {
-	objc.Send[objc.ID](h.ID, objc.Sel("intersectHashTable:"), other)
+	objc.Send[struct{}](h.ID, objc.Sel("intersectHashTable:"), other)
 }
 
 // Returns a Boolean value that indicates whether a given hash table
@@ -580,7 +580,7 @@ func (h NSHashTable) IsEqualToHashTable(other INSHashTable) bool {
 //
 // [NSPointerFunctions.Options]: https://developer.apple.com/documentation/Foundation/NSPointerFunctions/Options
 func (h NSHashTable) MinusHashTable(other INSHashTable) {
-	objc.Send[objc.ID](h.ID, objc.Sel("minusHashTable:"), other)
+	objc.Send[struct{}](h.ID, objc.Sel("minusHashTable:"), other)
 }
 
 // Adds each element in another given hash table to the receiving hash table,
@@ -600,7 +600,7 @@ func (h NSHashTable) MinusHashTable(other INSHashTable) {
 //
 // [NSPointerFunctions.Options]: https://developer.apple.com/documentation/Foundation/NSPointerFunctions/Options
 func (h NSHashTable) UnionHashTable(other INSHashTable) {
-	objc.Send[objc.ID](h.ID, objc.Sel("unionHashTable:"), other)
+	objc.Send[struct{}](h.ID, objc.Sel("unionHashTable:"), other)
 }
 
 // Encodes the receiver using a given archiver.
@@ -609,7 +609,7 @@ func (h NSHashTable) UnionHashTable(other INSHashTable) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (h NSHashTable) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](h.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](h.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/init(coder:)

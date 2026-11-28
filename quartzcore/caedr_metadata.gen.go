@@ -124,7 +124,7 @@ func (e CAEDRMetadata) InitWithCoder(coder foundation.INSCoder) CAEDRMetadata {
 	return rv
 }
 func (e CAEDRMetadata) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates EDR metadata for HDR10 content based on mastering display color

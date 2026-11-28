@@ -159,7 +159,7 @@ func NewSOSRLanguagePopUpButtonWithFrame(frame corefoundation.CGRect) SOSRLangua
 }
 
 func (s SOSRLanguagePopUpButton) _clearDownloadStatusFieldAfterPreHeat() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_clearDownloadStatusFieldAfterPreHeat"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_clearDownloadStatusFieldAfterPreHeat"))
 }
 
 // ClearDownloadStatusFieldAfterPreHeat is an exported wrapper for the private method _clearDownloadStatusFieldAfterPreHeat.
@@ -177,7 +177,7 @@ func (s SOSRLanguagePopUpButton) CanClearDownloadStatusFieldAfterPreHeat() bool 
 	return objc.RespondsToSelector(s.ID, objc.Sel("_clearDownloadStatusFieldAfterPreHeat"))
 }
 func (s SOSRLanguagePopUpButton) _initCommon() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initCommon"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_initCommon"))
 }
 
 // InitCommon is an exported wrapper for the private method _initCommon.
@@ -195,7 +195,7 @@ func (s SOSRLanguagePopUpButton) CanInitCommon() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initCommon"))
 }
 func (s SOSRLanguagePopUpButton) _startDelayedPopUpUpdate() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_startDelayedPopUpUpdate"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_startDelayedPopUpUpdate"))
 }
 
 // StartDelayedPopUpUpdate is an exported wrapper for the private method _startDelayedPopUpUpdate.
@@ -231,7 +231,7 @@ func (s SOSRLanguagePopUpButton) CanStatusStringForActiveDownloads() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_statusStringForActiveDownloads"))
 }
 func (s SOSRLanguagePopUpButton) _updateDownloadStatusFields() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateDownloadStatusFields"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateDownloadStatusFields"))
 }
 
 // UpdateDownloadStatusFields is an exported wrapper for the private method _updateDownloadStatusFields.
@@ -249,7 +249,7 @@ func (s SOSRLanguagePopUpButton) CanUpdateDownloadStatusFields() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateDownloadStatusFields"))
 }
 func (s SOSRLanguagePopUpButton) _updateSRLanguageMenu() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateSRLanguageMenu"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateSRLanguageMenu"))
 }
 
 // UpdateSRLanguageMenu is an exported wrapper for the private method _updateSRLanguageMenu.
@@ -267,10 +267,10 @@ func (s SOSRLanguagePopUpButton) CanUpdateSRLanguageMenu() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateSRLanguageMenu"))
 }
 func (s SOSRLanguagePopUpButton) BuildPopUpButtonAndSelectLocaleIdentifierNetworkSupportedLocaleIdentifiersOfflineSupportedLocaleIdentifiers(identifier objectivec.IObject, identifiers objectivec.IObject, identifiers2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("buildPopUpButtonAndSelectLocaleIdentifier:networkSupportedLocaleIdentifiers:offlineSupportedLocaleIdentifiers:"), identifier, identifiers, identifiers2)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("buildPopUpButtonAndSelectLocaleIdentifier:networkSupportedLocaleIdentifiers:offlineSupportedLocaleIdentifiers:"), identifier, identifiers, identifiers2)
 }
 func (s SOSRLanguagePopUpButton) InstallationFinished(finished objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("installationFinished:"), finished)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("installationFinished:"), finished)
 }
 func (s SOSRLanguagePopUpButton) SelectedLanguageItem() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("selectedLanguageItem"))

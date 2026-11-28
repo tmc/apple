@@ -112,7 +112,7 @@ func (a AVMIDIPlayer) BeatsForHostTime(time uint64) float64 {
 	return rv
 }
 func (a AVMIDIPlayer) DestroyBase() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("destroyBase"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("destroyBase"))
 }
 func (a AVMIDIPlayer) HostTimeForBeats(beats float64) uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("hostTimeForBeats:"), beats)

@@ -585,14 +585,14 @@ func CWKeychainSetWiFiPassword(domain CWKeychainDomain, ssid *foundation.NSData,
 	return result
 }
 
-var _cWMergeNetworks func(networks foundation.INSSet) foundation.INSSet
+var _cWMergeNetworks func(networks uintptr) uintptr
 var _cWMergeNetworksErr error
 
 // TryCWMergeNetworks is like [CWMergeNetworks] but returns an error
 // instead of panicking if CWMergeNetworks is unavailable at run time.
-func TryCWMergeNetworks(networks foundation.INSSet) (foundation.INSSet, error) {
+func TryCWMergeNetworks(networks uintptr) (uintptr, error) {
 	if _cWMergeNetworks == nil {
-		return nil, symbolCallError("CWMergeNetworks", "10.7", _cWMergeNetworksErr)
+		return 0, symbolCallError("CWMergeNetworks", "10.7", _cWMergeNetworksErr)
 	}
 	return _cWMergeNetworks(networks), nil
 }
@@ -603,7 +603,7 @@ func TryCWMergeNetworks(networks foundation.INSSet) (foundation.INSSet, error) {
 // use [TryCWMergeNetworks] to get an error instead.
 //
 // See: https://developer.apple.com/documentation/CoreWLAN/CWMergeNetworks(_:)
-func CWMergeNetworks(networks foundation.INSSet) foundation.INSSet {
+func CWMergeNetworks(networks uintptr) uintptr {
 	result, callErr := TryCWMergeNetworks(networks)
 	if callErr != nil {
 		panic(callErr)

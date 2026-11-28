@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -109,7 +110,7 @@ type ISignpostAggregationGroup interface {
 	_addGroup(group objectivec.IObject) objectivec.IObject
 	_coreAnalyticsFieldName() objectivec.IObject
 	_dictionaryRepresentation() objectivec.IObject
-	_initWithMetadataSegmentErrorOut(segment objectivec.IObject, out []objectivec.IObject) objectivec.IObject
+	_initWithMetadataSegmentErrorOut(segment objectivec.IObject, out *objc.ID) objectivec.IObject
 	_initWithNameCountCountUnitTelemetryEnabled(name objectivec.IObject, count uint64, unit objectivec.IObject, enabled bool) objectivec.IObject
 	_telemetryEnabledGroupDurations() objectivec.IObject
 	AddToPayloadDictionary(dictionary objectivec.IObject)
@@ -201,13 +202,13 @@ func (s SignpostAggregationGroup) DictionaryRepresentation() (objectivec.IObject
 func (s SignpostAggregationGroup) CanDictionaryRepresentation() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionaryRepresentation"))
 }
-func (s SignpostAggregationGroup) _initWithMetadataSegmentErrorOut(segment objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initWithMetadataSegment:errorOut:"), segment, objectivec.IObjectSliceToNSArray(out))
+func (s SignpostAggregationGroup) _initWithMetadataSegmentErrorOut(segment objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initWithMetadataSegment:errorOut:"), segment, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 
 // InitWithMetadataSegmentErrorOut is an exported wrapper for the private method _initWithMetadataSegmentErrorOut.
-func (s SignpostAggregationGroup) InitWithMetadataSegmentErrorOut(segment objectivec.IObject, out []objectivec.IObject) (objectivec.IObject, error) {
+func (s SignpostAggregationGroup) InitWithMetadataSegmentErrorOut(segment objectivec.IObject, out *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_initWithMetadataSegment:errorOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_initWithMetadataSegment:errorOut:"}
 		return nil, err
@@ -256,16 +257,16 @@ func (s SignpostAggregationGroup) CanTelemetryEnabledGroupDurations() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_telemetryEnabledGroupDurations"))
 }
 func (s SignpostAggregationGroup) AddToPayloadDictionary(dictionary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addToPayloadDictionary:"), dictionary)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addToPayloadDictionary:"), dictionary)
 }
 
-func (_SignpostAggregationGroupClass SignpostAggregationGroupClass) _sumOfGroup0Group1ErrorOut(group0 objectivec.IObject, group1 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationGroupClass.class), objc.Sel("_sumOfGroup0:group1:errorOut:"), group0, group1, objectivec.IObjectSliceToNSArray(out))
+func (_SignpostAggregationGroupClass SignpostAggregationGroupClass) _sumOfGroup0Group1ErrorOut(group0 objectivec.IObject, group1 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationGroupClass.class), objc.Sel("_sumOfGroup0:group1:errorOut:"), group0, group1, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 
 // SumOfGroup0Group1ErrorOut is an exported wrapper for the private method _sumOfGroup0Group1ErrorOut.
-func (_SignpostAggregationGroupClass SignpostAggregationGroupClass) SumOfGroup0Group1ErrorOut(group0 objectivec.IObject, group1 objectivec.IObject, out []objectivec.IObject) (objectivec.IObject, error) {
+func (_SignpostAggregationGroupClass SignpostAggregationGroupClass) SumOfGroup0Group1ErrorOut(group0 objectivec.IObject, group1 objectivec.IObject, out *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_SignpostAggregationGroupClass.class), objc.Sel("_sumOfGroup0:group1:errorOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_sumOfGroup0:group1:errorOut:"}
 		return nil, err

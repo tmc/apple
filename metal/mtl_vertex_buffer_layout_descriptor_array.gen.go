@@ -143,5 +143,5 @@ func (v MTLVertexBufferLayoutDescriptorArray) ObjectAtIndexedSubscript(index uin
 //
 // See: https://developer.apple.com/documentation/Metal/MTLVertexBufferLayoutDescriptorArray/setObject:atIndexedSubscript:
 func (v MTLVertexBufferLayoutDescriptorArray) SetObjectAtIndexedSubscript(bufferDesc IMTLVertexBufferLayoutDescriptor, index uint) {
-	objc.Send[objc.ID](v.ID, objc.Sel("setObject:atIndexedSubscript:"), bufferDesc, index)
+	objc.Send[struct{}](v.ID, objc.Sel("setObject:atIndexedSubscript:"), bufferDesc, index)
 }

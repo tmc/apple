@@ -176,7 +176,7 @@ func (s NSScriptWhoseTest) InitWithCoder(inCoder INSCoder) NSScriptWhoseTest {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSScriptWhoseTest) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Protocol methods for NSCoding

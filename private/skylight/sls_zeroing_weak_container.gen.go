@@ -108,7 +108,7 @@ func NewSLSZeroingWeakContainerWithObject(object objectivec.IObject) SLSZeroingW
 }
 
 func (s SLSZeroingWeakContainer) Invalidate() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invalidate"))
 }
 func (s SLSZeroingWeakContainer) InitWithObject(object objectivec.IObject) SLSZeroingWeakContainer {
 	rv := objc.SendIfResponds[SLSZeroingWeakContainer](s.ID, objc.Sel("initWithObject:"), object)

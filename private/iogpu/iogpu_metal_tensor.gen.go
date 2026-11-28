@@ -190,10 +190,10 @@ func NewIOGPUMetalTensorWithResource(resource objectivec.IObject) IOGPUMetalTens
 }
 
 func (i IOGPUMetalTensor) GetBytesStridesFromSlice(bytes unsafe.Pointer, strides objectivec.IObject, slice MTLTensorSlice) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getBytes:strides:fromSlice:"), bytes, strides, slice)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getBytes:strides:fromSlice:"), bytes, strides, slice)
 }
 func (i IOGPUMetalTensor) GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:"), bytes, strides, origin, dimensions)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:"), bytes, strides, origin, dimensions)
 }
 func (i IOGPUMetalTensor) InternalMTLBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("internalMTLBuffer"))
@@ -228,10 +228,10 @@ func (i IOGPUMetalTensor) NewTensorViewWithSliceError(slice MTLTensorSlice) (obj
 
 }
 func (i IOGPUMetalTensor) ReplaceSliceWithBytesStrides(slice MTLTensorSlice, bytes unsafe.Pointer, strides objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("replaceSlice:withBytes:strides:"), slice, bytes, strides)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("replaceSlice:withBytes:strides:"), slice, bytes, strides)
 }
 func (i IOGPUMetalTensor) ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:withBytes:strides:"), origin, dimensions, bytes, strides)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:withBytes:strides:"), origin, dimensions, bytes, strides)
 }
 func (i IOGPUMetalTensor) InitWithBuffer(buffer objectivec.IObject) IOGPUMetalTensor {
 	rv := objc.SendIfResponds[IOGPUMetalTensor](i.ID, objc.Sel("initWithBuffer:"), buffer)

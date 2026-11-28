@@ -402,7 +402,8 @@ func runChild() {
 	// `__strong id<MTLTexture> *texture`, the address of a texture variable.
 	// The shipped wrapper takes the texture by value, so this call hands MPS
 	// an object pointer to write through. It faults before `allocator` runs.
-	got := filter.EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator(buf, texture, allocator)
+	texID := texture.GetID()
+	got := filter.EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator(buf, &texID, allocator)
 	fmt.Printf("%s %v\n", markerReturned, got)
 	os.Stdout.Sync()
 

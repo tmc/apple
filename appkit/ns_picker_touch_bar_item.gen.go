@@ -285,7 +285,7 @@ func NewPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction(identifi
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/setLabel(_:at:)
 func (p NSPickerTouchBarItem) SetLabelAtIndex(label string, index int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setLabel:atIndex:"), objc.String(label), index)
+	objc.Send[struct{}](p.ID, objc.Sel("setLabel:atIndex:"), objc.String(label), index)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/label(at:)
@@ -296,7 +296,7 @@ func (p NSPickerTouchBarItem) LabelAtIndex(index int) string {
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/setImage(_:at:)
 func (p NSPickerTouchBarItem) SetImageAtIndex(image INSImage, index int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setImage:atIndex:"), image, index)
+	objc.Send[struct{}](p.ID, objc.Sel("setImage:atIndex:"), image, index)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/image(at:)
@@ -313,7 +313,7 @@ func (p NSPickerTouchBarItem) IsEnabledAtIndex(index int) bool {
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/setEnabled(_:at:)
 func (p NSPickerTouchBarItem) SetEnabledAtIndex(enabled bool, index int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setEnabled:atIndex:"), enabled, index)
+	objc.Send[struct{}](p.ID, objc.Sel("setEnabled:atIndex:"), enabled, index)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/numberOfOptions

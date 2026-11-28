@@ -454,15 +454,6 @@ func NewVCPrepareRecordSettingsWithStreamIDSettingsBufferDuration(id uint64, set
 	return NewAVVCPrepareRecordSettingsWithStreamIDSettingsBufferDuration(id, settings, duration)
 }
 
-// NewVCRecordDeviceInfoWithRecordingEngine is the pre-v0.6.19 name of NewAVVCRecordDeviceInfoWithRecordingEngine.
-//
-// Deprecated: use NewAVVCRecordDeviceInfoWithRecordingEngine.
-//
-//go:fix inline
-func NewVCRecordDeviceInfoWithRecordingEngine(engine unsafe.Pointer) AVVCRecordDeviceInfo {
-	return NewAVVCRecordDeviceInfoWithRecordingEngine(engine)
-}
-
 // NewVCSessionManagerWithSession is the pre-v0.6.19 name of NewAVVCSessionManagerWithSession.
 //
 // Deprecated: use NewAVVCSessionManagerWithSession.

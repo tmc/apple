@@ -136,7 +136,7 @@ func (s SLSIconAppearanceConfiguration) CanInitWithIconAppearanceThemeIconTintCo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initWithIconAppearanceTheme:iconTintColorName:otherIconTintColor:appearanceTheme:"))
 }
 func (s SLSIconAppearanceConfiguration) Save() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("save"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("save"))
 }
 
 func (_SLSIconAppearanceConfigurationClass SLSIconAppearanceConfigurationClass) FetchCurrentIconAppearanceConfiguration() objectivec.IObject {

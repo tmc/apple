@@ -149,9 +149,9 @@ func (o NSTextCheckingClientObject) HasMarkedText() bool {
 // is 0 if and only if [HasMarkedText] returns false.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/markedRange()
-func (o NSTextCheckingClientObject) MarkedRange() foundation.NSRange {
+func (o NSTextCheckingClientObject) MarkedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("markedRange"))
-	return rv
+	return foundation.Range(rv)
 }
 
 // Returns the range of selected text.
@@ -166,9 +166,9 @@ func (o NSTextCheckingClientObject) MarkedRange() foundation.NSRange {
 // storage, that is, from 0 to the document length.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/selectedRange()
-func (o NSTextCheckingClientObject) SelectedRange() foundation.NSRange {
+func (o NSTextCheckingClientObject) SelectedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](o.ID, objc.Sel("selectedRange"))
-	return rv
+	return foundation.Range(rv)
 }
 
 // Replaces a specified range in the receiver’s text storage with the given

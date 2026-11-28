@@ -429,7 +429,7 @@ func NewButtonCellWithCoder(coder foundation.INSCoder) NSButtonCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/setPeriodicDelay(_:interval:)
 func (b NSButtonCell) SetPeriodicDelayInterval(delay float32, interval float32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setPeriodicDelay:interval:"), delay, interval)
+	objc.Send[struct{}](b.ID, objc.Sel("setPeriodicDelay:interval:"), delay, interval)
 }
 
 // Sets how the button highlights while pressed and how it shows its state.
@@ -453,7 +453,7 @@ func (b NSButtonCell) SetPeriodicDelayInterval(delay float32, interval float32) 
 //
 // [NSButton.ButtonType]: https://developer.apple.com/documentation/AppKit/NSButton/ButtonType
 func (b NSButtonCell) SetButtonType(type_ NSButtonType) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setButtonType:"), type_)
+	objc.Send[struct{}](b.ID, objc.Sel("setButtonType:"), type_)
 }
 
 // Draws the button’s border.
@@ -467,7 +467,7 @@ func (b NSButtonCell) SetButtonType(type_ NSButtonType) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/mouseEntered(with:)
 func (b NSButtonCell) MouseEntered(event INSEvent) {
-	objc.Send[objc.ID](b.ID, objc.Sel("mouseEntered:"), event)
+	objc.Send[struct{}](b.ID, objc.Sel("mouseEntered:"), event)
 }
 
 // Erases the button’s border.
@@ -481,7 +481,7 @@ func (b NSButtonCell) MouseEntered(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/mouseExited(with:)
 func (b NSButtonCell) MouseExited(event INSEvent) {
-	objc.Send[objc.ID](b.ID, objc.Sel("mouseExited:"), event)
+	objc.Send[struct{}](b.ID, objc.Sel("mouseExited:"), event)
 }
 
 // Draws the border of the button using the current bezel style.
@@ -497,7 +497,7 @@ func (b NSButtonCell) MouseExited(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/drawBezel(withFrame:in:)
 func (b NSButtonCell) DrawBezelWithFrameInView(frame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](b.ID, objc.Sel("drawBezelWithFrame:inView:"), frame, controlView)
+	objc.Send[struct{}](b.ID, objc.Sel("drawBezelWithFrame:inView:"), frame, controlView)
 }
 
 // Draws the image associated with the button’s current state.
@@ -518,7 +518,7 @@ func (b NSButtonCell) DrawBezelWithFrameInView(frame corefoundation.CGRect, cont
 //
 // See: https://developer.apple.com/documentation/AppKit/NSButtonCell/drawImage(_:withFrame:in:)
 func (b NSButtonCell) DrawImageWithFrameInView(image INSImage, frame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](b.ID, objc.Sel("drawImage:withFrame:inView:"), image, frame, controlView)
+	objc.Send[struct{}](b.ID, objc.Sel("drawImage:withFrame:inView:"), image, frame, controlView)
 }
 
 // Draws the button’s title centered vertically in a specified rectangle.

@@ -140,7 +140,7 @@ func (f VNFaceLandmarkRegion) RequestRevision() uint {
 	return rv
 }
 func (f VNFaceLandmarkRegion) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The number of points in the face region.

@@ -216,7 +216,7 @@ func NewCaptureFileOutput() AVCaptureFileOutput {
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 func (c AVCaptureFileOutput) StartRecordingToOutputFileURLRecordingDelegate(outputFileURL foundation.NSURL, delegate AVCaptureFileOutputRecordingDelegate) {
-	objc.Send[objc.ID](c.ID, objc.Sel("startRecordingToOutputFileURL:recordingDelegate:"), outputFileURL, delegate)
+	objc.Send[struct{}](c.ID, objc.Sel("startRecordingToOutputFileURL:recordingDelegate:"), outputFileURL, delegate)
 }
 
 // Tells the receiver to stop recording to the current file.
@@ -248,7 +248,7 @@ func (c AVCaptureFileOutput) StartRecordingToOutputFileURLRecordingDelegate(outp
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureFileOutput/stopRecording()
 func (c AVCaptureFileOutput) StopRecording() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopRecording"))
+	objc.Send[struct{}](c.ID, objc.Sel("stopRecording"))
 }
 
 // Pauses recording to the current output file.
@@ -269,7 +269,7 @@ func (c AVCaptureFileOutput) StopRecording() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureFileOutput/pauseRecording()
 func (c AVCaptureFileOutput) PauseRecording() {
-	objc.Send[objc.ID](c.ID, objc.Sel("pauseRecording"))
+	objc.Send[struct{}](c.ID, objc.Sel("pauseRecording"))
 }
 
 // Resumes recording to the current output file after it was previously paused
@@ -290,7 +290,7 @@ func (c AVCaptureFileOutput) PauseRecording() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureFileOutput/resumeRecording()
 func (c AVCaptureFileOutput) ResumeRecording() {
-	objc.Send[objc.ID](c.ID, objc.Sel("resumeRecording"))
+	objc.Send[struct{}](c.ID, objc.Sel("resumeRecording"))
 }
 
 // The delegate object for the capture file output.

@@ -274,7 +274,7 @@ func NewMetadataItem() AVMetadataItem {
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (m AVMetadataItem) LoadValuesAsynchronouslyForKeysCompletionHandler(keys []string, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.Send[objc.ID](m.ID, objc.Sel("loadValuesAsynchronouslyForKeys:completionHandler:"), keys, _block1)
+	objc.Send[struct{}](m.ID, objc.Sel("loadValuesAsynchronouslyForKeys:completionHandler:"), keys, _block1)
 }
 
 // Reports whether the value for a given key is immediately available without

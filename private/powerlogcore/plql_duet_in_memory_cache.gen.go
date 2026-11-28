@@ -172,16 +172,16 @@ func NewPLQLDuetInMemoryCacheWithStartTimeWithStartargs(time float64, startargs 
 }
 
 func (p PLQLDuetInMemoryCache) AddDataWithCellInWithCellOutWithWifiInWithWifiOut(in float64, out float64, in2 float64, out2 float64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addDataWithCellIn:withCellOut:withWifiIn:withWifiOut:"), in, out, in2, out2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addDataWithCellIn:withCellOut:withWifiIn:withWifiOut:"), in, out, in2, out2)
 }
 func (p PLQLDuetInMemoryCache) AddStartEventWithArgs(event float64, args objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addStartEvent:withArgs:"), event, args)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addStartEvent:withArgs:"), event, args)
 }
 func (p PLQLDuetInMemoryCache) AddStopEventWithArgs(event float64, args objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addStopEvent:withArgs:"), event, args)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addStopEvent:withArgs:"), event, args)
 }
 func (p PLQLDuetInMemoryCache) ClearStop() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("clearStop"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("clearStop"))
 }
 func (p PLQLDuetInMemoryCache) IsStartPresent() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isStartPresent"))
@@ -192,7 +192,7 @@ func (p PLQLDuetInMemoryCache) IsStopPresent() bool {
 	return rv
 }
 func (p PLQLDuetInMemoryCache) UpdateDataStats(stats objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateDataStats:"), stats)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateDataStats:"), stats)
 }
 func (p PLQLDuetInMemoryCache) InitWithStartTimeWithStartargs(time float64, startargs objectivec.IObject) PLQLDuetInMemoryCache {
 	rv := objc.SendIfResponds[PLQLDuetInMemoryCache](p.ID, objc.Sel("initWithStartTime:withStartargs:"), time, startargs)

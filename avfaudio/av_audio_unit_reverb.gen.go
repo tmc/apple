@@ -168,7 +168,7 @@ func NewAudioUnitReverbWithAudioComponentDescription(audioComponentDescription a
 //
 // [AVAudioUnitReverbPreset]: https://developer.apple.com/documentation/AVFAudio/AVAudioUnitReverbPreset
 func (a AVAudioUnitReverb) LoadFactoryPreset(preset AVAudioUnitReverbPreset) {
-	objc.Send[objc.ID](a.ID, objc.Sel("loadFactoryPreset:"), preset)
+	objc.Send[struct{}](a.ID, objc.Sel("loadFactoryPreset:"), preset)
 }
 
 // The blend of the wet and dry signals.

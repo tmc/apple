@@ -149,51 +149,51 @@ func NewVoiceSettingsWindowController() VoiceSettingsWindowController {
 }
 
 func (v VoiceSettingsWindowController) CancelVoiceSettings(settings objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("cancelVoiceSettings:"), settings)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("cancelVoiceSettings:"), settings)
 }
 func (v VoiceSettingsWindowController) CloseWindow() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("closeWindow"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("closeWindow"))
 }
 func (v VoiceSettingsWindowController) PercentOfNormalFromSlider(slider objectivec.IObject) float32 {
 	rv := objc.SendIfResponds[float32](v.ID, objc.Sel("percentOfNormalFromSlider:"), slider)
 	return rv
 }
 func (v VoiceSettingsWindowController) PlayStopVoiceSettings(settings objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("playStopVoiceSettings:"), settings)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("playStopVoiceSettings:"), settings)
 }
 func (v VoiceSettingsWindowController) RateCheckboxClicked(clicked objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("rateCheckboxClicked:"), clicked)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("rateCheckboxClicked:"), clicked)
 }
 func (v VoiceSettingsWindowController) RateSliderChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("rateSliderChanged:"), changed)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("rateSliderChanged:"), changed)
 }
 func (v VoiceSettingsWindowController) SaveVoiceSettings(settings objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("saveVoiceSettings:"), settings)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("saveVoiceSettings:"), settings)
 }
 func (v VoiceSettingsWindowController) SetUpWindowWithVoiceSettingsModalDelegate(settings objectivec.IObject, delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setUpWindowWithVoiceSettings:modalDelegate:"), settings, delegate)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setUpWindowWithVoiceSettings:modalDelegate:"), settings, delegate)
 }
 func (v VoiceSettingsWindowController) SetValueOfSliderUsingPercentOfNormal(slider objectivec.IObject, normal float32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setValueOfSlider:usingPercentOfNormal:"), slider, normal)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setValueOfSlider:usingPercentOfNormal:"), slider, normal)
 }
 func (v VoiceSettingsWindowController) SetValueOfSliderUsingWordsPerMinute(slider objectivec.IObject, minute float32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setValueOfSlider:usingWordsPerMinute:"), slider, minute)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setValueOfSlider:usingWordsPerMinute:"), slider, minute)
 }
 func (v VoiceSettingsWindowController) SpeechSynthesizerDidFinishSpeaking(synthesizer objectivec.IObject, speaking bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("speechSynthesizer:didFinishSpeaking:"), synthesizer, speaking)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("speechSynthesizer:didFinishSpeaking:"), synthesizer, speaking)
 }
 func (v VoiceSettingsWindowController) VoicePopupMenuChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("voicePopupMenuChanged:"), changed)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("voicePopupMenuChanged:"), changed)
 }
 func (v VoiceSettingsWindowController) VoiceSettingsFromWindow() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("voiceSettingsFromWindow"))
 	return objectivec.Object{ID: rv}
 }
 func (v VoiceSettingsWindowController) VolumeCheckboxClicked(clicked objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("volumeCheckboxClicked:"), clicked)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("volumeCheckboxClicked:"), clicked)
 }
 func (v VoiceSettingsWindowController) VolumeSliderChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("volumeSliderChanged:"), changed)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("volumeSliderChanged:"), changed)
 }
 func (v VoiceSettingsWindowController) WordsPerMinuteFromSlider(slider objectivec.IObject) float32 {
 	rv := objc.SendIfResponds[float32](v.ID, objc.Sel("wordsPerMinuteFromSlider:"), slider)

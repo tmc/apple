@@ -108,7 +108,7 @@ func NewDvtVMUScanOverlayWithScanner(scanner objectivec.IObject) DvtVMUScanOverl
 
 func (d DvtVMUScanOverlay) AddMetadataRefinementRule(rule VoidHandler) {
 	_block0, _ := NewVoidBlock(rule)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addMetadataRefinementRule:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addMetadataRefinementRule:"), _block0)
 }
 func (d DvtVMUScanOverlay) InitWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay {
 	rv := objc.SendIfResponds[DvtVMUScanOverlay](d.ID, objc.Sel("initWithScanner:"), scanner)

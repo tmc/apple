@@ -232,7 +232,7 @@ func (e NSExceptionHandler) ExceptionHangingMask() uint {
 //
 // [Logging and Handling Constants]: https://developer.apple.com/documentation/ExceptionHandling/logging-and-handling-constants
 func (e NSExceptionHandler) SetExceptionHandlingMask(aMask uint) {
-	objc.Send[objc.ID](e.ID, objc.Sel("setExceptionHandlingMask:"), aMask)
+	objc.Send[struct{}](e.ID, objc.Sel("setExceptionHandlingMask:"), aMask)
 }
 
 // Sets the bit mask of constants specifying the types of exceptions that will
@@ -247,7 +247,7 @@ func (e NSExceptionHandler) SetExceptionHandlingMask(aMask uint) {
 //
 // [System Hang Constants]: https://developer.apple.com/documentation/ExceptionHandling/system-hang-constants
 func (e NSExceptionHandler) SetExceptionHangingMask(aMask uint) {
-	objc.Send[objc.ID](e.ID, objc.Sel("setExceptionHangingMask:"), aMask)
+	objc.Send[struct{}](e.ID, objc.Sel("setExceptionHangingMask:"), aMask)
 }
 
 // Returns the delegate of the [NSExceptionHandler] object.
@@ -267,7 +267,7 @@ func (e NSExceptionHandler) Delegate() objectivec.IObject {
 //
 // [NSExceptionHandlerDelegate]: https://developer.apple.com/documentation/ExceptionHandling/nsexceptionhandlerdelegate#Logging-and-handling-exceptions
 func (e NSExceptionHandler) SetDelegate(anObject objectivec.IObject) {
-	objc.Send[objc.ID](e.ID, objc.Sel("setDelegate:"), anObject)
+	objc.Send[struct{}](e.ID, objc.Sel("setDelegate:"), anObject)
 }
 
 // Returns the singleton [NSExceptionHandler] instance.

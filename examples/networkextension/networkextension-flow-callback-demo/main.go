@@ -561,13 +561,13 @@ func callGeneratedWrappers(id objc.ID) error {
 	session := networkextension.NETunnelProviderSessionFromID(id)
 	message := foundation.NewDataWithBytesLength([]byte("message"))
 	if err := expectDataCompletion("generated provider message", func(handler networkextension.DataHandler) {
-		if !session.SendProviderMessageReturnErrorResponseHandler(message, foundation.NSErrorFromID(0), handler) {
+		if !session.SendProviderMessageReturnErrorResponseHandler(message, nil, handler) {
 			panic("provider message returned false")
 		}
 	}); err != nil {
 		return err
 	}
-	response, err := session.SendProviderMessageReturnErrorResponseHandlerSync(ctx, message, foundation.NSErrorFromID(0))
+	response, err := session.SendProviderMessageReturnErrorResponseHandlerSync(ctx, message, nil)
 	if err != nil {
 		return fmt.Errorf("generated provider message sync: %w", err)
 	}

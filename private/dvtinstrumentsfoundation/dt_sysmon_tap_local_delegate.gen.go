@@ -158,7 +158,7 @@ func NewDTSysmonTapLocalDelegateWithConfig(config objectivec.IObject) DTSysmonTa
 }
 
 func (d DTSysmonTapLocalDelegate) _addCPUUsageToSample(sample objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_addCPUUsageToSample:"), sample)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_addCPUUsageToSample:"), sample)
 }
 
 // AddCPUUsageToSample is an exported wrapper for the private method _addCPUUsageToSample.
@@ -176,7 +176,7 @@ func (d DTSysmonTapLocalDelegate) CanAddCPUUsageToSample() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_addCPUUsageToSample:"))
 }
 func (d DTSysmonTapLocalDelegate) _addSample(sample objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_addSample:"), sample)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_addSample:"), sample)
 }
 
 // AddSample is an exported wrapper for the private method _addSample.
@@ -194,7 +194,7 @@ func (d DTSysmonTapLocalDelegate) CanAddSample() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_addSample:"))
 }
 func (d DTSysmonTapLocalDelegate) _createAttributesSample() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_createAttributesSample"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_createAttributesSample"))
 }
 
 // CreateAttributesSample is an exported wrapper for the private method _createAttributesSample.
@@ -230,7 +230,7 @@ func (d DTSysmonTapLocalDelegate) CanGetSessionMetadata() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_getSessionMetadata"))
 }
 func (d DTSysmonTapLocalDelegate) _handleSysmonCoalitionTableStartTimeEndTime(table objectivec.IObject, time uint64, time2 uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_handleSysmonCoalitionTable:startTime:endTime:"), table, time, time2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_handleSysmonCoalitionTable:startTime:endTime:"), table, time, time2)
 }
 
 // HandleSysmonCoalitionTableStartTimeEndTime is an exported wrapper for the private method _handleSysmonCoalitionTableStartTimeEndTime.
@@ -248,7 +248,7 @@ func (d DTSysmonTapLocalDelegate) CanHandleSysmonCoalitionTableStartTimeEndTime(
 	return objc.RespondsToSelector(d.ID, objc.Sel("_handleSysmonCoalitionTable:startTime:endTime:"))
 }
 func (d DTSysmonTapLocalDelegate) _handleSysmonProcessTableStartTimeEndTime(table objectivec.IObject, time uint64, time2 uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_handleSysmonProcessTable:startTime:endTime:"), table, time, time2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_handleSysmonProcessTable:startTime:endTime:"), table, time, time2)
 }
 
 // HandleSysmonProcessTableStartTimeEndTime is an exported wrapper for the private method _handleSysmonProcessTableStartTimeEndTime.
@@ -266,7 +266,7 @@ func (d DTSysmonTapLocalDelegate) CanHandleSysmonProcessTableStartTimeEndTime() 
 	return objc.RespondsToSelector(d.ID, objc.Sel("_handleSysmonProcessTable:startTime:endTime:"))
 }
 func (d DTSysmonTapLocalDelegate) _handleSysmonSystemTableStartTimeEndTime(table objectivec.IObject, time uint64, time2 uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_handleSysmonSystemTable:startTime:endTime:"), table, time, time2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_handleSysmonSystemTable:startTime:endTime:"), table, time, time2)
 }
 
 // HandleSysmonSystemTableStartTimeEndTime is an exported wrapper for the private method _handleSysmonSystemTableStartTimeEndTime.
@@ -284,7 +284,7 @@ func (d DTSysmonTapLocalDelegate) CanHandleSysmonSystemTableStartTimeEndTime() b
 	return objc.RespondsToSelector(d.ID, objc.Sel("_handleSysmonSystemTable:startTime:endTime:"))
 }
 func (d DTSysmonTapLocalDelegate) _purgeOldSamplesForCurrentTime(time uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_purgeOldSamplesForCurrentTime:"), time)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_purgeOldSamplesForCurrentTime:"), time)
 }
 
 // PurgeOldSamplesForCurrentTime is an exported wrapper for the private method _purgeOldSamplesForCurrentTime.
@@ -307,22 +307,22 @@ func (d DTSysmonTapLocalDelegate) CanFetchWhileArchiving() bool {
 }
 func (d DTSysmonTapLocalDelegate) FetchDataForReasonBlock(reason uint64, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
 }
 func (d DTSysmonTapLocalDelegate) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTSysmonTapLocalDelegate) SetTap(tap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTap:"), tap)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTap:"), tap)
 }
 func (d DTSysmonTapLocalDelegate) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTSysmonTapLocalDelegate) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTSysmonTapLocalDelegate) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 func (d DTSysmonTapLocalDelegate) ValidateConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("validateConfig"))

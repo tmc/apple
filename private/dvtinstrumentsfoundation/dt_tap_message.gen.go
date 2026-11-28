@@ -118,7 +118,7 @@ func NewDTTapMessageWithCoder(coder objectivec.IObject) DTTapMessage {
 }
 
 func (d DTTapMessage) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DTTapMessage) Plist() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("plist"))

@@ -136,7 +136,7 @@ func (u FSUnaryFileSystem) ContainerStatus() IFSContainerStatus {
 // See: https://developer.apple.com/documentation/FSKit/FSFileSystemBase/wipe(_:completionHandler:)
 func (u FSUnaryFileSystem) WipeResourceCompletionHandler(resource IFSBlockDeviceResource, completion ErrorHandler) {
 	_block1, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](u.ID, objc.Sel("wipeResource:completionHandler:"), resource, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("wipeResource:completionHandler:"), resource, _block1)
 }
 
 // Protocol methods for FSFileSystemBase

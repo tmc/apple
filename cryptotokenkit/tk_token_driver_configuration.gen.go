@@ -154,7 +154,7 @@ func (t TKTokenDriverConfiguration) AddTokenConfigurationForTokenInstanceID(inst
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenDriver/Configuration/removeTokenConfiguration(for:)
 func (t TKTokenDriverConfiguration) RemoveTokenConfigurationForTokenInstanceID(instanceID TKTokenInstanceID) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeTokenConfigurationForTokenInstanceID:"), objc.String(string(instanceID)))
+	objc.Send[struct{}](t.ID, objc.Sel("removeTokenConfigurationForTokenInstanceID:"), objc.String(string(instanceID)))
 }
 
 // The class identifier of the token driver.

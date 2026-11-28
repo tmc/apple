@@ -103,7 +103,7 @@ func NewPPSFeatureFlagReaderHelper() PPSFeatureFlagReaderHelper {
 }
 
 func (p PPSFeatureFlagReaderHelper) CloseXPCConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("closeXPCConnection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("closeXPCConnection"))
 }
 func (p PPSFeatureFlagReaderHelper) CreateXPCConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("createXPCConnection"))

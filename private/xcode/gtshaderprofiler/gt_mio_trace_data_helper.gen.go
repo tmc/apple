@@ -221,7 +221,7 @@ func NewGTMioTraceDataHelperWithTraceData(data objectivec.IObject) GTMioTraceDat
 }
 
 func (g GTMioTraceDataHelper) _cachePerEncoderShaderTracks() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cachePerEncoderShaderTracks"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cachePerEncoderShaderTracks"))
 }
 
 // CachePerEncoderShaderTracks is an exported wrapper for the private method _cachePerEncoderShaderTracks.

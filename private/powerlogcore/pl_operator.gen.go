@@ -240,57 +240,57 @@ func (p PLOperator) DefaultObjectForKey(key objectivec.IObject) objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (p PLOperator) EnableBufferFlushTimer(timer uint64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enableBufferFlushTimer:"), timer)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enableBufferFlushTimer:"), timer)
 }
 func (p PLOperator) FlushBuffer() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flushBuffer"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("flushBuffer"))
 }
 func (p PLOperator) Log() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("log"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("log"))
 }
 func (p PLOperator) LogDMAEntry(dMAEntry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logDMAEntry:"), dMAEntry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logDMAEntry:"), dMAEntry)
 }
 func (p PLOperator) LogEntriesWithGroupID(entries objectivec.IObject, id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEntries:withGroupID:"), entries, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEntries:withGroupID:"), entries, id)
 }
 func (p PLOperator) LogEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEntry:"), entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEntry:"), entry)
 }
 func (p PLOperator) LogForSubsystemCategoryData(subsystem objectivec.IObject, category objectivec.IObject, data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logForSubsystem:category:data:"), subsystem, category, data)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logForSubsystem:category:data:"), subsystem, category, data)
 }
 func (p PLOperator) LogForSubsystemCategoryDataDate(subsystem objectivec.IObject, category objectivec.IObject, data objectivec.IObject, date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logForSubsystem:category:data:date:"), subsystem, category, data, date)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logForSubsystem:category:data:date:"), subsystem, category, data, date)
 }
 func (p PLOperator) LogFromCFCallback(cFCallback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logFromCFCallback:"), cFCallback)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logFromCFCallback:"), cFCallback)
 }
 func (p PLOperator) LogProportionateAggregateEntryWithStartDateWithEndDate(entry objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logProportionateAggregateEntry:withStartDate:withEndDate:"), entry, date, date2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logProportionateAggregateEntry:withStartDate:withEndDate:"), entry, date, date2)
 }
 func (p PLOperator) LogRequestNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logRequestNotification:"), notification)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logRequestNotification:"), notification)
 }
 func (p PLOperator) PostEntries(entries objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("postEntries:"), entries)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("postEntries:"), entries)
 }
 func (p PLOperator) PostEntriesWithGroupID(entries objectivec.IObject, id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("postEntries:withGroupID:"), entries, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("postEntries:withGroupID:"), entries, id)
 }
 func (p PLOperator) PostFilteredNotificationForEntryWithFilteredDefitionWithNotificationName(entry objectivec.IObject, defition objectivec.IObject, name objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("postFilteredNotificationForEntry:withFilteredDefition:withNotificationName:"), entry, defition, name)
 	return rv
 }
 func (p PLOperator) SetupFilterRequest(request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupFilterRequest:"), request)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupFilterRequest:"), request)
 }
 func (p PLOperator) ShouldWriteEntryWithDebug(entry objectivec.IObject, debug bool) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("shouldWriteEntry:withDebug:"), entry, debug)
 	return rv
 }
 func (p PLOperator) SubscribeNotificationsForEntries() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("subscribeNotificationsForEntries"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("subscribeNotificationsForEntries"))
 }
 func (p PLOperator) TablesToTrimConditionsForTrimDate(date objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("tablesToTrimConditionsForTrimDate:"), date)
@@ -306,17 +306,17 @@ func (p PLOperator) TrimConditionsForEntryKeyForTrimDate(key objectivec.IObject,
 }
 func (p PLOperator) UpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateEntry:withBlock:"), entry, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateEntry:withBlock:"), entry, _block1)
 }
 func (p PLOperator) InitForTest() PLOperator {
 	rv := objc.SendIfResponds[PLOperator](p.ID, objc.Sel("initForTest"))
 	return rv
 }
 func (p PLOperator) InitOperatorDependancies() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initOperatorDependancies"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initOperatorDependancies"))
 }
 func (p PLOperator) InitTaskOperatorDependancies() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initTaskOperatorDependancies"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initTaskOperatorDependancies"))
 }
 
 func (_PLOperatorClass PLOperatorClass) AccountingGroupDefinitions() objectivec.IObject {
@@ -396,7 +396,7 @@ func (_PLOperatorClass PLOperatorClass) RailDefinitions() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (_PLOperatorClass PLOperatorClass) SetEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("setEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](objc.ID(_PLOperatorClass.class), objc.Sel("setEnabled:"), enabled)
 }
 func (_PLOperatorClass PLOperatorClass) TrimConditionsWithEntryKeyWithTrimDateWithCountWithStartDateKey(key objectivec.IObject, date objectivec.IObject, count objectivec.IObject, key2 objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("trimConditionsWithEntryKey:withTrimDate:withCount:withStartDateKey:"), key, date, count, key2)

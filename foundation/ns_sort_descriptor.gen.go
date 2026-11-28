@@ -441,7 +441,7 @@ func (s NSSortDescriptor) CompareObjectToObject(object1 objectivec.IObject, obje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSortDescriptor/allowEvaluation()
 func (s NSSortDescriptor) AllowEvaluation() {
-	objc.Send[objc.ID](s.ID, objc.Sel("allowEvaluation"))
+	objc.Send[struct{}](s.ID, objc.Sel("allowEvaluation"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -450,7 +450,7 @@ func (s NSSortDescriptor) AllowEvaluation() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSSortDescriptor) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns a sort descriptor with the specified key path and

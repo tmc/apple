@@ -110,7 +110,7 @@ func NewGTReplayRaytraceRequestWithCoder(coder objectivec.IObject) GTReplayRaytr
 
 func (g GTReplayRaytraceRequest) SetStreamHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setStreamHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStreamHandler:"), _block0)
 }
 
 func (g GTReplayRaytraceRequest) StreamRef() uint64 {

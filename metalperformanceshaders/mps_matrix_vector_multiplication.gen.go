@@ -218,5 +218,5 @@ func (m MPSMatrixVectorMultiplication) InitWithDeviceRowsColumns(device metal.MT
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixVectorMultiplication/encode(commandBuffer:inputMatrix:inputVector:resultVector:)
 func (m MPSMatrixVectorMultiplication) EncodeToCommandBufferInputMatrixInputVectorResultVector(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, inputVector IMPSVector, resultVector IMPSVector) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:inputVector:resultVector:"), commandBuffer, inputMatrix, inputVector, resultVector)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:inputVector:resultVector:"), commandBuffer, inputMatrix, inputVector, resultVector)
 }

@@ -141,7 +141,7 @@ func NewDTSamplingServiceWithChannel(channel objectivec.IObject) DTSamplingServi
 }
 
 func (d DTSamplingService) _allocateBuffer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_allocateBuffer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_allocateBuffer"))
 }
 
 // AllocateBuffer is an exported wrapper for the private method _allocateBuffer.
@@ -159,7 +159,7 @@ func (d DTSamplingService) CanAllocateBuffer() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_allocateBuffer"))
 }
 func (d DTSamplingService) _outputData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_outputData"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_outputData"))
 }
 
 // OutputData is an exported wrapper for the private method _outputData.
@@ -177,7 +177,7 @@ func (d DTSamplingService) CanOutputData() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_outputData"))
 }
 func (d DTSamplingService) _resetBuffer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_resetBuffer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_resetBuffer"))
 }
 
 // ResetBuffer is an exported wrapper for the private method _resetBuffer.
@@ -195,25 +195,25 @@ func (d DTSamplingService) CanResetBuffer() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_resetBuffer"))
 }
 func (d DTSamplingService) AddSampleWithTimeInfoUseZeroDelta(info corefoundation.CFDictionaryRef, delta bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addSampleWithTimeInfo:useZeroDelta:"), info, delta)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addSampleWithTimeInfo:useZeroDelta:"), info, delta)
 }
 func (d DTSamplingService) CollectData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("collectData"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("collectData"))
 }
 func (d DTSamplingService) SetOutputRate(rate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setOutputRate:"), rate)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOutputRate:"), rate)
 }
 func (d DTSamplingService) SetSamplingRate(rate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSamplingRate:"), rate)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSamplingRate:"), rate)
 }
 func (d DTSamplingService) SetTargetPid(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTargetPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTargetPid:"), pid)
 }
 func (d DTSamplingService) StartSampling() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startSampling"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startSampling"))
 }
 func (d DTSamplingService) StopSampling() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSampling"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopSampling"))
 }
 func (d DTSamplingService) InitWithChannel(channel objectivec.IObject) DTSamplingService {
 	rv := objc.SendIfResponds[DTSamplingService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -221,7 +221,7 @@ func (d DTSamplingService) InitWithChannel(channel objectivec.IObject) DTSamplin
 }
 
 func (_DTSamplingServiceClass DTSamplingServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTSamplingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTSamplingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTSamplingService) DebugDescription() string {

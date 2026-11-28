@@ -936,7 +936,7 @@ func (w WKWebView) Reload() IWKNavigation {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/reload(_:)
 func (w WKWebView) ReloadWithSender(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("reload:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("reload:"), sender)
 }
 
 // Reloads the current webpage, and performs end-to-end revalidation of the
@@ -965,14 +965,14 @@ func (w WKWebView) ReloadFromOrigin() IWKNavigation {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/reloadFromOrigin(_:)
 func (w WKWebView) ReloadFromOriginWithSender(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("reloadFromOrigin:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("reloadFromOrigin:"), sender)
 }
 
 // Stops loading all resources on the current page.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/stopLoading()
 func (w WKWebView) StopLoading() {
-	objc.Send[objc.ID](w.ID, objc.Sel("stopLoading"))
+	objc.Send[struct{}](w.ID, objc.Sel("stopLoading"))
 }
 
 // Stops loading all resources on the current page.
@@ -987,7 +987,7 @@ func (w WKWebView) StopLoading() {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/stopLoading(_:)
 func (w WKWebView) StopLoadingWithSender(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("stopLoading:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("stopLoading:"), sender)
 }
 
 // Starts to download the resource at the URL in the request.
@@ -1005,7 +1005,7 @@ func (w WKWebView) StopLoadingWithSender(sender objectivec.IObject) {
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/startDownload(using:completionHandler:)
 func (w WKWebView) StartDownloadUsingRequestCompletionHandler(request foundation.NSURLRequest, completionHandler WKDownloadHandler) {
 	_block1, _ := NewWKDownloadBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("startDownloadUsingRequest:completionHandler:"), request, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("startDownloadUsingRequest:completionHandler:"), request, _block1)
 }
 
 // Resumes a failed or canceled download.
@@ -1022,7 +1022,7 @@ func (w WKWebView) StartDownloadUsingRequestCompletionHandler(request foundation
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/resumeDownload(fromResumeData:completionHandler:)
 func (w WKWebView) ResumeDownloadFromResumeDataCompletionHandler(resumeData foundation.NSData, completionHandler WKDownloadHandler) {
 	_block1, _ := NewWKDownloadBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("resumeDownloadFromResumeData:completionHandler:"), resumeData, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("resumeDownloadFromResumeData:completionHandler:"), resumeData, _block1)
 }
 
 // Scales the page content and centers the result on the specified point.
@@ -1033,7 +1033,7 @@ func (w WKWebView) ResumeDownloadFromResumeDataCompletionHandler(resumeData foun
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setMagnification(_:centeredAt:)
 func (w WKWebView) SetMagnificationCenteredAtPoint(magnification float64, point corefoundation.CGPoint) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setMagnification:centeredAtPoint:"), magnification, point)
+	objc.Send[struct{}](w.ID, objc.Sel("setMagnification:centeredAtPoint:"), magnification, point)
 }
 
 // Pauses playback of all media in the web view.
@@ -1043,7 +1043,7 @@ func (w WKWebView) SetMagnificationCenteredAtPoint(magnification float64, point 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/pauseAllMediaPlayback(completionHandler:)
 func (w WKWebView) PauseAllMediaPlaybackWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("pauseAllMediaPlaybackWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](w.ID, objc.Sel("pauseAllMediaPlaybackWithCompletionHandler:"), _block0)
 }
 
 // Requests the playback status of media in the web view.
@@ -1054,7 +1054,7 @@ func (w WKWebView) PauseAllMediaPlaybackWithCompletionHandler(completionHandler 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/requestMediaPlaybackState(completionHandler:)
 func (w WKWebView) RequestMediaPlaybackStateWithCompletionHandler(completionHandler WKMediaPlaybackStateHandler) {
 	_block0, _ := NewWKMediaPlaybackStateBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("requestMediaPlaybackStateWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](w.ID, objc.Sel("requestMediaPlaybackStateWithCompletionHandler:"), _block0)
 }
 
 // Changes whether the webpage is suspending playback of all media in the
@@ -1075,7 +1075,7 @@ func (w WKWebView) RequestMediaPlaybackStateWithCompletionHandler(completionHand
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setAllMediaPlaybackSuspended(_:completionHandler:)
 func (w WKWebView) SetAllMediaPlaybackSuspendedCompletionHandler(suspended bool, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("setAllMediaPlaybackSuspended:completionHandler:"), suspended, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("setAllMediaPlaybackSuspended:completionHandler:"), suspended, _block1)
 }
 
 // Closes all media the web view is presenting, including picture-in-picture
@@ -1087,7 +1087,7 @@ func (w WKWebView) SetAllMediaPlaybackSuspendedCompletionHandler(suspended bool,
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/closeAllMediaPresentations(completionHandler:)
 func (w WKWebView) CloseAllMediaPresentationsWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("closeAllMediaPresentationsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](w.ID, objc.Sel("closeAllMediaPresentationsWithCompletionHandler:"), _block0)
 }
 
 // Changes whether the webpage is using the camera to capture images or video.
@@ -1101,7 +1101,7 @@ func (w WKWebView) CloseAllMediaPresentationsWithCompletionHandler(completionHan
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setCameraCaptureState(_:completionHandler:)
 func (w WKWebView) SetCameraCaptureStateCompletionHandler(state WKMediaCaptureState, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("setCameraCaptureState:completionHandler:"), state, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("setCameraCaptureState:completionHandler:"), state, _block1)
 }
 
 // Changes whether the webpage is using the microphone to capture audio.
@@ -1115,7 +1115,7 @@ func (w WKWebView) SetCameraCaptureStateCompletionHandler(state WKMediaCaptureSt
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setMicrophoneCaptureState(_:completionHandler:)
 func (w WKWebView) SetMicrophoneCaptureStateCompletionHandler(state WKMediaCaptureState, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("setMicrophoneCaptureState:completionHandler:"), state, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("setMicrophoneCaptureState:completionHandler:"), state, _block1)
 }
 
 // Navigates to the back item in the back-forward list.
@@ -1124,7 +1124,7 @@ func (w WKWebView) SetMicrophoneCaptureStateCompletionHandler(state WKMediaCaptu
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/goBack(_:)
 func (w WKWebView) GoBackWithSender(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("goBack:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("goBack:"), sender)
 }
 
 // Navigates to the back item in the back-forward list.
@@ -1146,7 +1146,7 @@ func (w WKWebView) GoBack() IWKNavigation {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/goForward(_:)
 func (w WKWebView) GoForwardWithSender(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("goForward:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("goForward:"), sender)
 }
 
 // Navigates to the forward item in the back-forward list.
@@ -1200,7 +1200,7 @@ func (w WKWebView) GoToBackForwardListItem(item IWKBackForwardListItem) IWKNavig
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/evaluateJavaScript(_:completionHandler:)
 func (w WKWebView) EvaluateJavaScriptCompletionHandler(javaScriptString string, completionHandler ObjectErrorHandler) {
 	_block1, _ := NewObjectErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("evaluateJavaScript:completionHandler:"), objc.String(javaScriptString), _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("evaluateJavaScript:completionHandler:"), objc.String(javaScriptString), _block1)
 }
 
 // Generates a platform-native image from the web view’s contents
@@ -1219,7 +1219,7 @@ func (w WKWebView) EvaluateJavaScriptCompletionHandler(javaScriptString string, 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/takeSnapshot(with:completionHandler:)
 func (w WKWebView) TakeSnapshotWithConfigurationCompletionHandler(snapshotConfiguration IWKSnapshotConfiguration, completionHandler ImageErrorHandler) {
 	_block1, _ := NewImageErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("takeSnapshotWithConfiguration:completionHandler:"), snapshotConfiguration, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("takeSnapshotWithConfiguration:completionHandler:"), snapshotConfiguration, _block1)
 }
 
 // Returns the print operation object to use when printing the contents of the
@@ -1240,19 +1240,19 @@ func (w WKWebView) PrintOperationWithPrintInfo(printInfo appkit.NSPrintInfo) app
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setMinimumViewportInset(_:maximumViewportInset:)
 func (w WKWebView) SetMinimumViewportInsetMaximumViewportInset(minimumViewportInset foundation.NSEdgeInsets, maximumViewportInset foundation.NSEdgeInsets) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setMinimumViewportInset:maximumViewportInset:"), minimumViewportInset, maximumViewportInset)
+	objc.Send[struct{}](w.ID, objc.Sel("setMinimumViewportInset:maximumViewportInset:"), minimumViewportInset, maximumViewportInset)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/fetchData(of:completionHandler:)
 func (w WKWebView) FetchDataOfTypesCompletionHandler(dataTypes WKWebViewDataType, completionHandler DataErrorHandler) {
 	_block1, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("fetchDataOfTypes:completionHandler:"), dataTypes, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("fetchDataOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/restoreData(_:completionHandler:)
 func (w WKWebView) RestoreDataCompletionHandler(data foundation.NSData, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("restoreData:completionHandler:"), data, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("restoreData:completionHandler:"), data, _block1)
 }
 
 // Generates PDF data from the web view’s contents asynchronously.
@@ -1270,7 +1270,7 @@ func (w WKWebView) RestoreDataCompletionHandler(data foundation.NSData, completi
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/createPDFWithConfiguration:completionHandler:
 func (w WKWebView) CreatePDFWithConfigurationCompletionHandler(pdfConfiguration IWKPDFConfiguration, completionHandler DataErrorHandler) {
 	_block1, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("createPDFWithConfiguration:completionHandler:"), pdfConfiguration, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("createPDFWithConfiguration:completionHandler:"), pdfConfiguration, _block1)
 }
 
 // Creates a web archive of the web view’s contents asynchronously.
@@ -1284,7 +1284,7 @@ func (w WKWebView) CreatePDFWithConfigurationCompletionHandler(pdfConfiguration 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/createWebArchiveDataWithCompletionHandler:
 func (w WKWebView) CreateWebArchiveDataWithCompletionHandler(completionHandler DataErrorHandler) {
 	_block0, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("createWebArchiveDataWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](w.ID, objc.Sel("createWebArchiveDataWithCompletionHandler:"), _block0)
 }
 
 // Searches for the specified string in the web view’s content.
@@ -1303,7 +1303,7 @@ func (w WKWebView) CreateWebArchiveDataWithCompletionHandler(completionHandler D
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/findString:withConfiguration:completionHandler:
 func (w WKWebView) FindStringWithConfigurationCompletionHandler(string_ string, configuration IWKFindConfiguration, completionHandler WKFindResultHandler) {
 	_block2, _ := NewWKFindResultBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("findString:withConfiguration:completionHandler:"), objc.String(string_), configuration, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("findString:withConfiguration:completionHandler:"), objc.String(string_), configuration, _block2)
 }
 
 // Returns a Boolean value that indicates whether WebKit natively supports

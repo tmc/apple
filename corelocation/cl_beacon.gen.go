@@ -200,7 +200,7 @@ func (b CLBeacon) InitWithCoder(coder foundation.INSCoder) CLBeacon {
 	return rv
 }
 func (b CLBeacon) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The UUID that the observed beacon transmitted.

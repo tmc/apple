@@ -124,7 +124,7 @@ func NewDYGTGPUToolsVersionInfoWithCoder(coder objectivec.IObject) DYGTGPUToolsV
 }
 
 func (d DYGTGPUToolsVersionInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGTGPUToolsVersionInfo) InitWithCoder(coder foundation.INSCoder) DYGTGPUToolsVersionInfo {
 	rv := objc.SendIfResponds[DYGTGPUToolsVersionInfo](d.ID, objc.Sel("initWithCoder:"), coder)

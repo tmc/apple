@@ -246,7 +246,7 @@ func (c AVCaptureExternalDisplayConfigurator) InitWithDevicePreviewLayerConfigur
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureExternalDisplayConfigurator/stop()
 func (c AVCaptureExternalDisplayConfigurator) Stop() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stop"))
+	objc.Send[struct{}](c.ID, objc.Sel("stop"))
 }
 
 // The currently configured frame rate on the external display that’s

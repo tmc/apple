@@ -105,10 +105,10 @@ func NewGTMioTraceCliqueInstructionTraceTrackWithIdScopeScopeIdentifierLevelLeve
 }
 
 func (g GTMioTraceCliqueInstructionTraceTrack) PostProcess() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("postProcess"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("postProcess"))
 }
 func (g GTMioTraceCliqueInstructionTraceTrack) TakeCliqueTraces(clique uint32, traces unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("takeClique:traces:"), clique, traces)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("takeClique:traces:"), clique, traces)
 }
 
 func (g GTMioTraceCliqueInstructionTraceTrack) TraceCount() uint64 {

@@ -105,10 +105,10 @@ func NewGTDisplayRequestTokenWithID(id uint64) GTDisplayRequestToken {
 }
 
 func (g GTDisplayRequestToken) Completed() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("completed"))
 }
 func (g GTDisplayRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTDisplayRequestToken) InitWithID(id uint64) GTDisplayRequestToken {
 	rv := objc.SendIfResponds[GTDisplayRequestToken](g.ID, objc.Sel("initWithID:"), id)

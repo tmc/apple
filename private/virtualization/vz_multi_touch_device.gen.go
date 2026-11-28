@@ -94,7 +94,7 @@ func NewVZMultiTouchDevice() VZMultiTouchDevice {
 }
 
 func (v VZMultiTouchDevice) SendMultiTouchEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMultiTouchEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMultiTouchEvents:"), events)
 }
 
 func (v VZMultiTouchDevice) AssociationIdentifier() foundation.NSUUID {

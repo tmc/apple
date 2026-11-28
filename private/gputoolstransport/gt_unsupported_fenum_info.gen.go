@@ -128,7 +128,7 @@ func (g GTUnsupportedFenumInfo) AsError() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTUnsupportedFenumInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTUnsupportedFenumInfo) InitWithCoder(coder foundation.INSCoder) GTUnsupportedFenumInfo {
 	rv := objc.SendIfResponds[GTUnsupportedFenumInfo](g.ID, objc.Sel("initWithCoder:"), coder)

@@ -191,7 +191,7 @@ func NewDNSProxyProvider() NEDNSProxyProvider {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSProxyProvider/startProxy(options:completionHandler:)
 func (d NEDNSProxyProvider) StartProxyWithOptionsCompletionHandler(options foundation.INSDictionary, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("startProxyWithOptions:completionHandler:"), options, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("startProxyWithOptions:completionHandler:"), options, _block1)
 }
 
 // Stops the DNS proxy.
@@ -211,7 +211,7 @@ func (d NEDNSProxyProvider) StartProxyWithOptionsCompletionHandler(options found
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSProxyProvider/stopProxy(with:completionHandler:)
 func (d NEDNSProxyProvider) StopProxyWithReasonCompletionHandler(reason NEProviderStopReason, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("stopProxyWithReason:completionHandler:"), reason, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("stopProxyWithReason:completionHandler:"), reason, _block1)
 }
 
 // Cancels the DNS proxy.
@@ -226,7 +226,7 @@ func (d NEDNSProxyProvider) StopProxyWithReasonCompletionHandler(reason NEProvid
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEDNSProxyProvider/cancelProxyWithError(_:)
 func (d NEDNSProxyProvider) CancelProxyWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](d.ID, objc.Sel("cancelProxyWithError:"), error_)
+	objc.Send[struct{}](d.ID, objc.Sel("cancelProxyWithError:"), error_)
 }
 
 // Handles a new flow of DNS traffic.

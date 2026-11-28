@@ -154,22 +154,22 @@ func (c CaptureMTL4ArgumentTable) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4ArgumentTable) SetAddressAtIndex(address uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setAddress:atIndex:"), address, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setAddress:atIndex:"), address, index)
 }
 func (c CaptureMTL4ArgumentTable) SetAddressAttributeStrideAtIndex(address uint64, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setAddress:attributeStride:atIndex:"), address, stride, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setAddress:attributeStride:atIndex:"), address, stride, index)
 }
 func (c CaptureMTL4ArgumentTable) SetResourceAtBufferIndex(resource metal.MTLResourceID, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setResource:atBufferIndex:"), resource, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setResource:atBufferIndex:"), resource, index)
 }
 func (c CaptureMTL4ArgumentTable) SetSamplerStateAtIndex(state metal.MTLResourceID, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
 }
 func (c CaptureMTL4ArgumentTable) SetTextureAtIndex(texture metal.MTLResourceID, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setTexture:atIndex:"), texture, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setTexture:atIndex:"), texture, index)
 }
 func (c CaptureMTL4ArgumentTable) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4ArgumentTable) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4ArgumentTable {
 	rv := objc.SendIfResponds[CaptureMTL4ArgumentTable](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

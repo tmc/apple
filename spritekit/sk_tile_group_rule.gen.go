@@ -187,7 +187,7 @@ func (t SKTileGroupRule) InitWithAdjacencyTileDefinitions(adjacency SKTileAdjace
 	return rv
 }
 func (t SKTileGroupRule) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The adjacency requirement for this rule.

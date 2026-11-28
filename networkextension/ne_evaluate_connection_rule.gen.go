@@ -198,7 +198,7 @@ func (e NEEvaluateConnectionRule) InitWithMatchDomainsAndAction(domains []string
 	return rv
 }
 func (e NEEvaluateConnectionRule) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // An array of domains used to match the destination hostname of connections.

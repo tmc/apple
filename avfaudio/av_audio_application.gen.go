@@ -227,7 +227,7 @@ func (a AVAudioApplication) SetInputMuteStateChangeHandlerError(inputMuteHandler
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioApplication/requestRecordPermission(completionHandler:)
 func (_AVAudioApplicationClass AVAudioApplicationClass) RequestRecordPermissionWithCompletionHandler(response BoolHandler) {
 	_block0, _ := NewBoolBlock(response)
-	objc.Send[objc.ID](objc.ID(_AVAudioApplicationClass.class), objc.Sel("requestRecordPermissionWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_AVAudioApplicationClass.class), objc.Sel("requestRecordPermissionWithCompletionHandler:"), _block0)
 }
 
 // The app’s permission to record audio.

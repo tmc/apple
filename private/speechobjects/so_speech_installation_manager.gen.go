@@ -172,8 +172,8 @@ type ISOSpeechInstallationManager interface {
 	ActiveInstallations() objectivec.IObject
 	ActiveVoiceInstallations() objectivec.IObject
 	AreBackgroundDownloadsAllowed() bool
-	BundleForRemovableLanguagePassingBackTagName(language objectivec.IObject, name []objectivec.IObject) objectivec.IObject
-	BundleForRemovableVoicePassingBackTagName(voice objectivec.IObject, name []objectivec.IObject) objectivec.IObject
+	BundleForRemovableLanguagePassingBackTagName(language objectivec.IObject, name *objc.ID) objectivec.IObject
+	BundleForRemovableVoicePassingBackTagName(voice objectivec.IObject, name *objc.ID) objectivec.IObject
 	CancelAllInstallations()
 	CancelPurgingByInitiator(initiator objectivec.IObject)
 	CancelPurgingOfSpeechBundleIdentifiersInitiator(identifiers objectivec.IObject, initiator objectivec.IObject)
@@ -385,22 +385,22 @@ func (s SOSpeechInstallationManager) AreBackgroundDownloadsAllowed() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("areBackgroundDownloadsAllowed"))
 	return rv
 }
-func (s SOSpeechInstallationManager) BundleForRemovableLanguagePassingBackTagName(language objectivec.IObject, name []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bundleForRemovableLanguage:passingBackTagName:"), language, objectivec.IObjectSliceToNSArray(name))
+func (s SOSpeechInstallationManager) BundleForRemovableLanguagePassingBackTagName(language objectivec.IObject, name *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bundleForRemovableLanguage:passingBackTagName:"), language, unsafe.Pointer(name))
 	return objectivec.Object{ID: rv}
 }
-func (s SOSpeechInstallationManager) BundleForRemovableVoicePassingBackTagName(voice objectivec.IObject, name []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bundleForRemovableVoice:passingBackTagName:"), voice, objectivec.IObjectSliceToNSArray(name))
+func (s SOSpeechInstallationManager) BundleForRemovableVoicePassingBackTagName(voice objectivec.IObject, name *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bundleForRemovableVoice:passingBackTagName:"), voice, unsafe.Pointer(name))
 	return objectivec.Object{ID: rv}
 }
 func (s SOSpeechInstallationManager) CancelAllInstallations() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cancelAllInstallations"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("cancelAllInstallations"))
 }
 func (s SOSpeechInstallationManager) CancelPurgingByInitiator(initiator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cancelPurgingByInitiator:"), initiator)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("cancelPurgingByInitiator:"), initiator)
 }
 func (s SOSpeechInstallationManager) CancelPurgingOfSpeechBundleIdentifiersInitiator(identifiers objectivec.IObject, initiator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cancelPurgingOfSpeechBundleIdentifiers:initiator:"), identifiers, initiator)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("cancelPurgingOfSpeechBundleIdentifiers:initiator:"), identifiers, initiator)
 }
 func (s SOSpeechInstallationManager) DoesLanguageDataNeedToBeDownloadedForLocaleIdentifier(identifier objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("doesLanguageDataNeedToBeDownloadedForLocaleIdentifier:"), identifier)
@@ -455,7 +455,7 @@ func (s SOSpeechInstallationManager) LowestQualityVoiceIdentifierForRootVoiceIde
 	return objectivec.Object{ID: rv}
 }
 func (s SOSpeechInstallationManager) MarkDownloadableVoiceObjectWithAutoDownloadProhibitFlag(object objectivec.IObject, flag bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("markDownloadableVoiceObject:withAutoDownloadProhibitFlag:"), object, flag)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("markDownloadableVoiceObject:withAutoDownloadProhibitFlag:"), object, flag)
 }
 func (s SOSpeechInstallationManager) OnDiskVersionForBundlePath(path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onDiskVersionForBundlePath:"), path)
@@ -466,16 +466,16 @@ func (s SOSpeechInstallationManager) PercentageOfBatteryCharge() float64 {
 	return rv
 }
 func (s SOSpeechInstallationManager) ResetAllVoiceDownloadAttemptsForInitiator(initiator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("resetAllVoiceDownloadAttemptsForInitiator:"), initiator)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("resetAllVoiceDownloadAttemptsForInitiator:"), initiator)
 }
 func (s SOSpeechInstallationManager) ShowProgressWindow() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("showProgressWindow"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("showProgressWindow"))
 }
 func (s SOSpeechInstallationManager) ShowSRLanguagesSelectionSheetForWindowNetworkSupportedLocaleIdentifiersRequiredLocaleIdentifierSupportDownloadsShowOnlyNetworkSupportedItems(window objectivec.IObject, identifiers objectivec.IObject, identifier objectivec.IObject, downloads bool, items bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("showSRLanguagesSelectionSheetForWindow:networkSupportedLocaleIdentifiers:requiredLocaleIdentifier:supportDownloads:showOnlyNetworkSupportedItems:"), window, identifiers, identifier, downloads, items)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("showSRLanguagesSelectionSheetForWindow:networkSupportedLocaleIdentifiers:requiredLocaleIdentifier:supportDownloads:showOnlyNetworkSupportedItems:"), window, identifiers, identifier, downloads, items)
 }
 func (s SOSpeechInstallationManager) ShowVoiceSelectionSheetForWindowShowIndividualVoiceQualitiesVoiceIdentifiersNotToBeRemoved(window objectivec.IObject, qualities bool, removed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("showVoiceSelectionSheetForWindow:showIndividualVoiceQualities:voiceIdentifiersNotToBeRemoved:"), window, qualities, removed)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("showVoiceSelectionSheetForWindow:showIndividualVoiceQualities:voiceIdentifiersNotToBeRemoved:"), window, qualities, removed)
 }
 func (s SOSpeechInstallationManager) StartInstallingDownloadableSpeechItemsUserInteractionMode(items objectivec.IObject, mode uint32) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("startInstallingDownloadableSpeechItems:userInteractionMode:"), items, mode)
@@ -494,13 +494,13 @@ func (s SOSpeechInstallationManager) StartInstallingDownloadableVoicesUseRootNam
 	return rv
 }
 func (s SOSpeechInstallationManager) StartRemovingDownloadedSpeechBundleIdentifiersInitiatorImmediately(identifiers objectivec.IObject, initiator objectivec.IObject, immediately bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startRemovingDownloadedSpeechBundleIdentifiers:initiator:immediately:"), identifiers, initiator, immediately)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("startRemovingDownloadedSpeechBundleIdentifiers:initiator:immediately:"), identifiers, initiator, immediately)
 }
 func (s SOSpeechInstallationManager) StartRemovingDownloadedSpeechItems(items objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startRemovingDownloadedSpeechItems:"), items)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("startRemovingDownloadedSpeechItems:"), items)
 }
 func (s SOSpeechInstallationManager) StartRemovingDownloadedSpeechItemsInitiatorImmediately(items objectivec.IObject, initiator objectivec.IObject, immediately bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startRemovingDownloadedSpeechItems:initiator:immediately:"), items, initiator, immediately)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("startRemovingDownloadedSpeechItems:initiator:immediately:"), items, initiator, immediately)
 }
 
 func (_SOSpeechInstallationManagerClass SOSpeechInstallationManagerClass) SharedManager() SOSpeechInstallationManager {

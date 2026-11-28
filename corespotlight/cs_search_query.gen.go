@@ -301,7 +301,7 @@ func (c CSSearchQuery) InitWithQueryStringQueryContext(queryString string, query
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchQuery/start()
 func (c CSSearchQuery) Start() {
-	objc.Send[objc.ID](c.ID, objc.Sel("start"))
+	objc.Send[struct{}](c.ID, objc.Sel("start"))
 }
 
 // Cancels the current query operation.
@@ -318,7 +318,7 @@ func (c CSSearchQuery) Start() {
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchQuery/cancel()
 func (c CSSearchQuery) Cancel() {
-	objc.Send[objc.ID](c.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](c.ID, objc.Sel("cancel"))
 }
 
 // The protection types of the indexes you want to search.

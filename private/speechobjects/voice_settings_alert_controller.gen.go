@@ -90,7 +90,7 @@ func NewVoiceSettingsAlertController() VoiceSettingsAlertController {
 }
 
 func (v VoiceSettingsAlertController) ShowWindowWithVoiceSettingsModalDelegateWindowTitle(settings objectivec.IObject, delegate objectivec.IObject, title objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("showWindowWithVoiceSettings:modalDelegate:windowTitle:"), settings, delegate, title)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("showWindowWithVoiceSettings:modalDelegate:windowTitle:"), settings, delegate, title)
 }
 
 func (_VoiceSettingsAlertControllerClass VoiceSettingsAlertControllerClass) DefaultVoiceSettingsAlertController() objectivec.IObject {

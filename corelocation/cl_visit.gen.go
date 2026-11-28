@@ -177,7 +177,7 @@ func (v CLVisit) InitWithCoder(coder foundation.INSCoder) CLVisit {
 	return rv
 }
 func (v CLVisit) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The geographical coordinate information.

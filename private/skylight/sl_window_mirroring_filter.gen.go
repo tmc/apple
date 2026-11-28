@@ -132,7 +132,7 @@ func NewSLWindowMirroringFilterWithIncludedWindowsAndIncludedApps(windows object
 }
 
 func (s SLWindowMirroringFilter) SetShieldWindow(window objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setShieldWindow:"), window)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setShieldWindow:"), window)
 }
 func (s SLWindowMirroringFilter) ShieldWindow() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("shieldWindow"))

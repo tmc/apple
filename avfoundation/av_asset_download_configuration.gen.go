@@ -175,7 +175,7 @@ func NewAssetDownloadConfigurationWithAssetTitle(asset IAVURLAsset, title string
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadConfiguration/setInterstitialMediaSelectionCriteria(_:forMediaCharacteristic:)
 func (a AVAssetDownloadConfiguration) SetInterstitialMediaSelectionCriteriaForMediaCharacteristic(criteria []AVPlayerMediaSelectionCriteria, mediaCharacteristic AVMediaCharacteristic) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setInterstitialMediaSelectionCriteria:forMediaCharacteristic:"), objectivec.IObjectSliceToNSArray(criteria), objc.String(string(mediaCharacteristic)))
+	objc.Send[struct{}](a.ID, objc.Sel("setInterstitialMediaSelectionCriteria:forMediaCharacteristic:"), objectivec.IObjectSliceToNSArray(criteria), objc.String(string(mediaCharacteristic)))
 }
 
 // A data value that represents the asset’s artwork.

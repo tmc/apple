@@ -311,7 +311,7 @@ func NewDvtVMULeakDetectorWithVMUTaskGraphScannerStackLogReader(vMUTask objectiv
 }
 
 func (d DvtVMULeakDetector) BuildLeakTree() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildLeakTree"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("buildLeakTree"))
 }
 func (d DvtVMULeakDetector) CheckTaskExistence() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("checkTaskExistence"))
@@ -350,13 +350,13 @@ func (d DvtVMULeakDetector) NodeTypeDescriptionDetailsMallocBySize(description u
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMULeakDetector) PrintContentsSize(contents unsafe.Pointer, size uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printContents:size:"), contents, size)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printContents:size:"), contents, size)
 }
 func (d DvtVMULeakDetector) PrintLeakTree() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printLeakTree"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printLeakTree"))
 }
 func (d DvtVMULeakDetector) Printout(printout string) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printout:"), unsafe.Pointer(unsafe.StringData(printout+"\x00")))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printout:"), unsafe.Pointer(unsafe.StringData(printout+"\x00")))
 }
 func (d DvtVMULeakDetector) ScannerOrGraph() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("scannerOrGraph"))

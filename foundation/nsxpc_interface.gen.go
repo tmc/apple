@@ -242,7 +242,7 @@ func (x NSXPCInterface) InterfaceForSelectorArgumentIndexOfReply(sel objc.SEL, a
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/setClasses(_:for:argumentIndex:ofReply:)
 func (x NSXPCInterface) SetClassesForSelectorArgumentIndexOfReply(classes INSSet, sel objc.SEL, arg uint, ofReply bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setClasses:forSelector:argumentIndex:ofReply:"), classes, sel, arg, ofReply)
+	objc.Send[struct{}](x.ID, objc.Sel("setClasses:forSelector:argumentIndex:ofReply:"), classes, sel, arg, ofReply)
 }
 
 // Configures a specific parameter of a method to be sent as a proxy object
@@ -271,12 +271,12 @@ func (x NSXPCInterface) SetClassesForSelectorArgumentIndexOfReply(classes INSSet
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/setInterface(_:for:argumentIndex:ofReply:)
 func (x NSXPCInterface) SetInterfaceForSelectorArgumentIndexOfReply(ifc INSXPCInterface, sel objc.SEL, arg uint, ofReply bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setInterface:forSelector:argumentIndex:ofReply:"), ifc, sel, arg, ofReply)
+	objc.Send[struct{}](x.ID, objc.Sel("setInterface:forSelector:argumentIndex:ofReply:"), ifc, sel, arg, ofReply)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/setXPCType(_:for:argumentIndex:ofReply:)
 func (x NSXPCInterface) SetXPCTypeForSelectorArgumentIndexOfReply(type_ xpc.Xpc_type_t, sel objc.SEL, arg uint, ofReply bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setXPCType:forSelector:argumentIndex:ofReply:"), type_, sel, arg, ofReply)
+	objc.Send[struct{}](x.ID, objc.Sel("setXPCType:forSelector:argumentIndex:ofReply:"), type_, sel, arg, ofReply)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCInterface/xpcType(for:argumentIndex:ofReply:)

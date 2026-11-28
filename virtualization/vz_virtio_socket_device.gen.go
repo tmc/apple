@@ -155,7 +155,7 @@ func NewVirtioSocketDevice() VZVirtioSocketDevice {
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioSocketDevice/setSocketListener(_:forPort:)
 func (v VZVirtioSocketDevice) SetSocketListenerForPort(listener IVZVirtioSocketListener, port uint32) {
-	objc.Send[objc.ID](v.ID, objc.Sel("setSocketListener:forPort:"), listener, port)
+	objc.Send[struct{}](v.ID, objc.Sel("setSocketListener:forPort:"), listener, port)
 }
 
 // Removes the listener object from the specfied port.
@@ -165,7 +165,7 @@ func (v VZVirtioSocketDevice) SetSocketListenerForPort(listener IVZVirtioSocketL
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioSocketDevice/removeSocketListener(forPort:)
 func (v VZVirtioSocketDevice) RemoveSocketListenerForPort(port uint32) {
-	objc.Send[objc.ID](v.ID, objc.Sel("removeSocketListenerForPort:"), port)
+	objc.Send[struct{}](v.ID, objc.Sel("removeSocketListenerForPort:"), port)
 }
 
 // Initiates a connection to the specified port of the guest operating system.
@@ -186,7 +186,7 @@ func (v VZVirtioSocketDevice) RemoveSocketListenerForPort(port uint32) {
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioSocketDevice/connect(toPort:)
 func (v VZVirtioSocketDevice) ConnectToPortCompletionHandler(port uint32, completionHandler VirtioSocketConnectionErrorHandler) {
 	_block1, _ := NewVirtioSocketConnectionErrorBlock(completionHandler)
-	objc.Send[objc.ID](v.ID, objc.Sel("connectToPort:completionHandler:"), port, _block1)
+	objc.Send[struct{}](v.ID, objc.Sel("connectToPort:completionHandler:"), port, _block1)
 }
 
 // ConnectToPort is a synchronous wrapper around [VZVirtioSocketDevice.ConnectToPortCompletionHandler].

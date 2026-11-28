@@ -175,5 +175,5 @@ func (m MPSMatrixCopyDescriptor) InitWithSourceMatricesDestinationMatricesOffset
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopyDescriptor/setCopyOperationAt(_:sourceMatrix:destinationMatrix:offsets:)
 func (m MPSMatrixCopyDescriptor) SetCopyOperationAtIndexSourceMatrixDestinationMatrixOffsets(index uint, sourceMatrix IMPSMatrix, destinationMatrix IMPSMatrix, offsets MPSMatrixCopyOffsets) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setCopyOperationAtIndex:sourceMatrix:destinationMatrix:offsets:"), index, sourceMatrix, destinationMatrix, offsets)
+	objc.Send[struct{}](m.ID, objc.Sel("setCopyOperationAtIndex:sourceMatrix:destinationMatrix:offsets:"), index, sourceMatrix, destinationMatrix, offsets)
 }

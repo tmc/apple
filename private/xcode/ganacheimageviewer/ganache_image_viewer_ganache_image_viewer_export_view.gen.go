@@ -167,10 +167,10 @@ func NewGanacheImageViewerGanacheImageViewerExportViewWithFrame(frame corefounda
 }
 
 func (g GanacheImageViewerGanacheImageViewerExportView) AwakeFromNib() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("awakeFromNib"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("awakeFromNib"))
 }
 func (g GanacheImageViewerGanacheImageViewerExportView) UpdateState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateState:"), state)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateState:"), state)
 }
 
 func (g GanacheImageViewerGanacheImageViewerExportView) AlphaView() appkit.NSButton {

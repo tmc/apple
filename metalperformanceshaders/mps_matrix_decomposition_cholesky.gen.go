@@ -208,5 +208,5 @@ func (m MPSMatrixDecompositionCholesky) InitWithDeviceLowerOrder(device metal.MT
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionCholesky/encode(commandBuffer:sourceMatrix:resultMatrix:status:)
 func (m MPSMatrixDecompositionCholesky) EncodeToCommandBufferSourceMatrixResultMatrixStatus(commandBuffer metal.MTLCommandBuffer, sourceMatrix IMPSMatrix, resultMatrix IMPSMatrix, status metal.MTLBuffer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:resultMatrix:status:"), commandBuffer, sourceMatrix, resultMatrix, status)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:resultMatrix:status:"), commandBuffer, sourceMatrix, resultMatrix, status)
 }

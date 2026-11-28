@@ -186,7 +186,7 @@ func NewTemporaryMatrixWithDeviceDescriptor(device metal.MTLDevice, descriptor I
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryMatrix/prefetchStorage(with:matrixDescriptorList:)
 func (_MPSTemporaryMatrixClass MPSTemporaryMatrixClass) PrefetchStorageWithCommandBufferMatrixDescriptorList(commandBuffer metal.MTLCommandBuffer, descriptorList []MPSMatrixDescriptor) {
-	objc.Send[objc.ID](objc.ID(_MPSTemporaryMatrixClass.class), objc.Sel("prefetchStorageWithCommandBuffer:matrixDescriptorList:"), commandBuffer, objectivec.IObjectSliceToNSArray(descriptorList))
+	objc.Send[struct{}](objc.ID(_MPSTemporaryMatrixClass.class), objc.Sel("prefetchStorageWithCommandBuffer:matrixDescriptorList:"), commandBuffer, objectivec.IObjectSliceToNSArray(descriptorList))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryMatrix/readCount

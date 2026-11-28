@@ -205,5 +205,5 @@ func (m MPSMatrixDecompositionLU) InitWithDeviceRowsColumns(device metal.MTLDevi
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixDecompositionLU/encode(commandBuffer:sourceMatrix:resultMatrix:pivotIndices:info:)
 func (m MPSMatrixDecompositionLU) EncodeToCommandBufferSourceMatrixResultMatrixPivotIndicesStatus(commandBuffer metal.MTLCommandBuffer, sourceMatrix IMPSMatrix, resultMatrix IMPSMatrix, pivotIndices IMPSMatrix, status metal.MTLBuffer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:resultMatrix:pivotIndices:status:"), commandBuffer, sourceMatrix, resultMatrix, pivotIndices, status)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:resultMatrix:pivotIndices:status:"), commandBuffer, sourceMatrix, resultMatrix, pivotIndices, status)
 }

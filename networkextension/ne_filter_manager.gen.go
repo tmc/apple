@@ -231,7 +231,7 @@ func NewFilterManager() NEFilterManager {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Save the filter configuration in the Network Extension preferences.
@@ -253,7 +253,7 @@ func (f NEFilterManager) LoadFromPreferencesWithCompletionHandler(completionHand
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Remove the filter configuration from the Network Extension preferences.
@@ -278,7 +278,7 @@ func (f NEFilterManager) SaveToPreferencesWithCompletionHandler(completionHandle
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Access the single instance of [NEFilterManager].

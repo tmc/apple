@@ -121,7 +121,7 @@ func NewGTPMControllerWithGPUFamily(gPUFamily objectivec.IObject) GTPMController
 }
 
 func (g GTPMController) _initGTPM() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_initGTPM"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_initGTPM"))
 }
 
 // InitGTPM is an exported wrapper for the private method _initGTPM.
@@ -139,17 +139,17 @@ func (g GTPMController) CanInitGTPM() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_initGTPM"))
 }
 func (g GTPMController) ClearStateOccupancy() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("clearStateOccupancy"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("clearStateOccupancy"))
 }
 func (g GTPMController) GetStateOccupancy() float64 {
 	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("getStateOccupancy"))
 	return rv
 }
 func (g GTPMController) SetPerfState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setPerfState:"), state)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPerfState:"), state)
 }
 func (g GTPMController) TearDown() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("tearDown"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("tearDown"))
 }
 func (g GTPMController) InitWithGPUFamily(gPUFamily objectivec.IObject) GTPMController {
 	rv := objc.SendIfResponds[GTPMController](g.ID, objc.Sel("initWithGPUFamily:"), gPUFamily)

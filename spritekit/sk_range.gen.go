@@ -269,7 +269,7 @@ func (r SKRange) InitWithLowerLimitUpperLimit(lower float64, upper float64) SKRa
 	return rv
 }
 func (r SKRange) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and initializes a new range object that encompasses all possible

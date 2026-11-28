@@ -155,7 +155,7 @@ func NewMonitor() CLMonitor {
 //
 // [CLCondition]: https://developer.apple.com/documentation/CoreLocation/CLCondition-swift.protocol
 func (m CLMonitor) AddConditionForMonitoringIdentifier(condition ICLCondition, identifier string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addConditionForMonitoring:identifier:"), condition, objc.String(identifier))
+	objc.Send[struct{}](m.ID, objc.Sel("addConditionForMonitoring:identifier:"), condition, objc.String(identifier))
 }
 
 // Adds a condition to monitor with the state and identifier you provide.
@@ -171,7 +171,7 @@ func (m CLMonitor) AddConditionForMonitoringIdentifier(condition ICLCondition, i
 // [CLCondition]: https://developer.apple.com/documentation/CoreLocation/CLCondition-swift.protocol
 // [CLMonitoringState]: https://developer.apple.com/documentation/CoreLocation/CLMonitoringState
 func (m CLMonitor) AddConditionForMonitoringIdentifierAssumedState(condition ICLCondition, identifier string, state CLMonitoringState) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addConditionForMonitoring:identifier:assumedState:"), condition, objc.String(identifier), state)
+	objc.Send[struct{}](m.ID, objc.Sel("addConditionForMonitoring:identifier:assumedState:"), condition, objc.String(identifier), state)
 }
 
 // Gets the monitoring record containing the condition and most recent
@@ -195,7 +195,7 @@ func (m CLMonitor) MonitoringRecordForIdentifier(identifier string) ICLMonitorin
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLMonitor-6ynwz/removeConditionFromMonitoringWithIdentifier:
 func (m CLMonitor) RemoveConditionFromMonitoringWithIdentifier(identifier string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeConditionFromMonitoringWithIdentifier:"), objc.String(identifier))
+	objc.Send[struct{}](m.ID, objc.Sel("removeConditionFromMonitoringWithIdentifier:"), objc.String(identifier))
 }
 
 // Creates a location monitor with the configuration and event handler you
@@ -247,7 +247,7 @@ func (m CLMonitor) RemoveConditionFromMonitoringWithIdentifier(identifier string
 // [protectedDataDidBecomeAvailableNotification]: https://developer.apple.com/documentation/UIKit/UIApplication/protectedDataDidBecomeAvailableNotification
 func (_CLMonitorClass CLMonitorClass) RequestMonitorWithConfigurationCompletion(config ICLMonitorConfiguration, completionHandler CLMonitorHandler) {
 	_block1, _ := NewCLMonitorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_CLMonitorClass.class), objc.Sel("requestMonitorWithConfiguration:completion:"), config, _block1)
+	objc.Send[struct{}](objc.ID(_CLMonitorClass.class), objc.Sel("requestMonitorWithConfiguration:completion:"), config, _block1)
 }
 
 // An array that contains all the identifiers for each condition that the

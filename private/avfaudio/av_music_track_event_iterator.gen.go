@@ -127,10 +127,10 @@ func NewAVMusicTrackEventIteratorWithImpl(impl *MusicTrackEventIteratorImpl) AVM
 }
 
 func (a AVMusicTrackEventIterator) DeleteEvent() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("deleteEvent"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deleteEvent"))
 }
 func (a AVMusicTrackEventIterator) GetEventInfoOutEventTypeEventDataDataSize(info []float64, type_ *uint32, data unsafe.Pointer, size *uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getEventInfo:outEventType:eventData:dataSize:"), info, type_, data, size)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getEventInfo:outEventType:eventData:dataSize:"), info, unsafe.Pointer(type_), data, unsafe.Pointer(size))
 }
 func (a AVMusicTrackEventIterator) HasCurrentEvent() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("hasCurrentEvent"))
@@ -153,7 +153,7 @@ func (a AVMusicTrackEventIterator) PreviousEvent() int32 {
 	return rv
 }
 func (a AVMusicTrackEventIterator) Seek(seek float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("seek:"), seek)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("seek:"), seek)
 }
 func (a AVMusicTrackEventIterator) SetEventInfoData(info uint32, data unsafe.Pointer) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setEventInfo:data:"), info, data)

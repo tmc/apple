@@ -126,11 +126,16 @@ type NSHashEnumerator struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Foundation/NSHashTableCallBacks
 type NSHashTableCallBacks struct {
-	Hash     func(NSHashTable, unsafe.Pointer) uint                                   // Points to the function that must produce hash code for elements of the hash table. If [NULL], the pointer value is used as the hash code. Second parameter is the element for which hash code should be produced.
-	IsEqual  func(NSHashTable, unsafe.Pointer, unsafe.Pointer) bool                   // Points to the function that compares second and third parameters. If [NULL], then == is used for comparison.
-	Retain   func(NSHashTable, unsafe.Pointer)                                        // Points to the function that increments a reference count for the given element. If [NULL], then nothing is done for reference counting.
-	Release  func(NSHashTable, unsafe.Pointer)                                        // Points to the function that decrements a reference count for the given element, and if the reference count becomes 0, frees the given element. If [NULL], then nothing is done for reference counting or releasing.
-	Describe func(NSHashTable, unsafe.Pointer) NSAttributedStringFormattingContextKey // Points to the function that produces an autoreleased NSString * describing the given element. If [NULL], then the hash table produces a generic string description.
+	// C: unsigned long (*)(NSHashTable *, const void *)
+	Hash uintptr // Points to the function that must produce hash code for elements of the hash table. If [NULL], the pointer value is used as the hash code. Second parameter is the element for which hash code should be produced.
+	// C: _Bool (*)(NSHashTable *, const void *, const void *)
+	IsEqual uintptr // Points to the function that compares second and third parameters. If [NULL], then == is used for comparison.
+	// C: void (*)(NSHashTable *, const void *)
+	Retain uintptr // Points to the function that increments a reference count for the given element. If [NULL], then nothing is done for reference counting.
+	// C: void (*)(NSHashTable *, void *)
+	Release uintptr // Points to the function that decrements a reference count for the given element, and if the reference count becomes 0, frees the given element. If [NULL], then nothing is done for reference counting or releasing.
+	// C: NSString *(*)(NSHashTable *, const void *)
+	Describe uintptr // Points to the function that produces an autoreleased NSString * describing the given element. If [NULL], then the hash table produces a generic string description.
 
 }
 
@@ -149,12 +154,17 @@ type NSMapEnumerator struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Foundation/NSMapTableKeyCallBacks
 type NSMapTableKeyCallBacks struct {
-	Hash          func(NSMapTable, unsafe.Pointer) uint                                   // Points to the function which must produce hash code for key elements of the map table. If [NULL], the pointer value is used as the hash code. Second parameter is the element for which hash code should be produced.
-	IsEqual       func(NSMapTable, unsafe.Pointer, unsafe.Pointer) bool                   // Points to the function which compares second and third parameters. If [NULL], then == is used for comparison.
-	Retain        func(NSMapTable, unsafe.Pointer)                                        // Points to the function which increments a reference count for the given element. If [NULL], then nothing is done for reference counting.
-	Release       func(NSMapTable, unsafe.Pointer)                                        // Points to the function which decrements a reference count for the given element, and if the reference count becomes zero, frees the given element. If [NULL], then nothing is done for reference counting or releasing.
-	Describe      func(NSMapTable, unsafe.Pointer) NSAttributedStringFormattingContextKey // Points to the function which produces an autoreleased NSString * describing the given element. If [NULL], then the map table produces a generic string description.
-	NotAKeyMarker unsafe.Pointer                                                          // No key put in map table can be this value. An exception is raised if attempt is made to use this value as a key
+	// C: unsigned long (*)(NSMapTable *, const void *)
+	Hash uintptr // Points to the function which must produce hash code for key elements of the map table. If [NULL], the pointer value is used as the hash code. Second parameter is the element for which hash code should be produced.
+	// C: _Bool (*)(NSMapTable *, const void *, const void *)
+	IsEqual uintptr // Points to the function which compares second and third parameters. If [NULL], then == is used for comparison.
+	// C: void (*)(NSMapTable *, const void *)
+	Retain uintptr // Points to the function which increments a reference count for the given element. If [NULL], then nothing is done for reference counting.
+	// C: void (*)(NSMapTable *, void *)
+	Release uintptr // Points to the function which decrements a reference count for the given element, and if the reference count becomes zero, frees the given element. If [NULL], then nothing is done for reference counting or releasing.
+	// C: NSString *(*)(NSMapTable *, const void *)
+	Describe      uintptr        // Points to the function which produces an autoreleased NSString * describing the given element. If [NULL], then the map table produces a generic string description.
+	NotAKeyMarker unsafe.Pointer // No key put in map table can be this value. An exception is raised if attempt is made to use this value as a key
 
 }
 
@@ -163,9 +173,12 @@ type NSMapTableKeyCallBacks struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Foundation/NSMapTableValueCallBacks
 type NSMapTableValueCallBacks struct {
-	Retain   func(NSMapTable, unsafe.Pointer)                                        // Points to the function that increments a reference count for the given element. If [NULL], then nothing is done for reference counting.
-	Release  func(NSMapTable, unsafe.Pointer)                                        // Points to the function that decrements a reference count for the given element, and if the reference count becomes zero, frees the given element. If [NULL], then nothing is done for reference counting or releasing.
-	Describe func(NSMapTable, unsafe.Pointer) NSAttributedStringFormattingContextKey // Points to the function that produces an autoreleased NSString * describing the given element. If [NULL], then the map table produces a generic string description.
+	// C: void (*)(NSMapTable *, const void *)
+	Retain uintptr // Points to the function that increments a reference count for the given element. If [NULL], then nothing is done for reference counting.
+	// C: void (*)(NSMapTable *, void *)
+	Release uintptr // Points to the function that decrements a reference count for the given element, and if the reference count becomes zero, frees the given element. If [NULL], then nothing is done for reference counting or releasing.
+	// C: NSString *(*)(NSMapTable *, const void *)
+	Describe uintptr // Points to the function that produces an autoreleased NSString * describing the given element. If [NULL], then the map table produces a generic string description.
 
 }
 

@@ -156,7 +156,7 @@ func NewMLSVMEngineWithLibSVMFileClassLabels(sVMFile objectivec.IObject, labels 
 
 func NewMLSVMEngineWithSVMModelFreeOnDeallocIsInputSizeLowerBoundOnlyInputSizeClassLabels(sVMModel *SvmModel, dealloc bool, only bool, size uint64, labels objectivec.IObject) MLSVMEngine {
 	instance := getMLSVMEngineClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:"), sVMModel, dealloc, only, size, labels)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:"), unsafe.Pointer(sVMModel), dealloc, only, size, labels)
 	return MLSVMEngineFromID(rv)
 }
 
@@ -179,7 +179,7 @@ func (m MLSVMEngine) AllocSVMNodeVector(vector uint64) unsafe.Pointer {
 	return rv
 }
 func (m MLSVMEngine) DeallocSVMNodeVector(vector *SvmNode) {
-	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deallocSVMNodeVector:"), vector)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deallocSVMNodeVector:"), unsafe.Pointer(vector))
 }
 func (m MLSVMEngine) FillSVMNodeVectorValuesCount(vector *SvmNode, values []float64, count uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fillSVMNodeVector:values:count:"), objc.CArray(vector), objc.CArray(values), count)
@@ -200,12 +200,12 @@ func (m MLSVMEngine) InitWithLibSVMFileClassLabels(sVMFile objectivec.IObject, l
 	return rv
 }
 func (m MLSVMEngine) InitWithSVMModelFreeOnDeallocIsInputSizeLowerBoundOnlyInputSizeClassLabels(sVMModel *SvmModel, dealloc bool, only bool, size uint64, labels objectivec.IObject) MLSVMEngine {
-	rv := objc.SendIfResponds[MLSVMEngine](m.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:"), sVMModel, dealloc, only, size, labels)
+	rv := objc.SendIfResponds[MLSVMEngine](m.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:"), unsafe.Pointer(sVMModel), dealloc, only, size, labels)
 	return rv
 }
 func (m MLSVMEngine) InitWithSpecificationError(specification unsafe.Pointer) (MLSVMEngine, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLSVMEngine{}, foundation.NSErrorFrom(errorPtr)

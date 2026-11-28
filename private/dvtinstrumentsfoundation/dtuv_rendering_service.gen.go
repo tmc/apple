@@ -148,7 +148,7 @@ func (d DTUVRenderingService) CanLaunchCLIFromPathMessageArgumentsEnvironmentErr
 	return objc.RespondsToSelector(d.ID, objc.Sel("_launchCLIFromPath:message:arguments:environment:error:"))
 }
 func (d DTUVRenderingService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTUVRenderingService) ProcessCommandFromMessageError(command objectivec.IObject, message objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -221,5 +221,5 @@ func (d DTUVRenderingService) InitWithChannel(channel objectivec.IObject) DTUVRe
 }
 
 func (_DTUVRenderingServiceClass DTUVRenderingServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTUVRenderingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTUVRenderingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }

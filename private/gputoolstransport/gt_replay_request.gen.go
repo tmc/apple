@@ -121,13 +121,13 @@ func NewGTReplayRequestWithCoder(coder objectivec.IObject) GTReplayRequest {
 }
 
 func (g GTReplayRequest) DecodeXPCOnlyObjects(objects objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("decodeXPCOnlyObjects:"), objects)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("decodeXPCOnlyObjects:"), objects)
 }
 func (g GTReplayRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTReplayRequest) EncodeXPCOnlyObjects(objects objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeXPCOnlyObjects:"), objects)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeXPCOnlyObjects:"), objects)
 }
 func (g GTReplayRequest) InitNoRequestID() GTReplayRequest {
 	rv := objc.SendIfResponds[GTReplayRequest](g.ID, objc.Sel("initNoRequestID"))

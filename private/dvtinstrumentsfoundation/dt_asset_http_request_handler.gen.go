@@ -159,32 +159,32 @@ func NewDTAssetHTTPRequestHandlerWithSocketChannel(socket objectivec.IObject, ch
 }
 
 func (d DTAssetHTTPRequestHandler) ReceivedMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("receivedMessage:"), message)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("receivedMessage:"), message)
 }
 func (d DTAssetHTTPRequestHandler) RequestAssetAtPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestAssetAtPath:"), path)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("requestAssetAtPath:"), path)
 }
 func (d DTAssetHTTPRequestHandler) SendDataChunk(chunk objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendDataChunk:"), chunk)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendDataChunk:"), chunk)
 }
 func (d DTAssetHTTPRequestHandler) ServeErrorMessageForError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serveErrorMessageForError:"), error_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("serveErrorMessageForError:"), error_)
 }
 func (d DTAssetHTTPRequestHandler) ServeResponseAndDisconnect(disconnect uintptr) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serveResponseAndDisconnect:"), disconnect)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("serveResponseAndDisconnect:"), disconnect)
 }
 func (d DTAssetHTTPRequestHandler) SetCompletion(completion VoidHandler) {
 	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setCompletion:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCompletion:"), _block0)
 }
 func (d DTAssetHTTPRequestHandler) SocketDidReadDataWithTag(socket objectivec.IObject, data objectivec.IObject, tag int64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("socket:didReadData:withTag:"), socket, data, tag)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("socket:didReadData:withTag:"), socket, data, tag)
 }
 func (d DTAssetHTTPRequestHandler) SocketDidDisconnectWithError(disconnect objectivec.IObject, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("socketDidDisconnect:withError:"), disconnect, error_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("socketDidDisconnect:withError:"), disconnect, error_)
 }
 func (d DTAssetHTTPRequestHandler) StartReading() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startReading"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startReading"))
 }
 func (d DTAssetHTTPRequestHandler) InitWithSocketChannel(socket objectivec.IObject, channel objectivec.IObject) DTAssetHTTPRequestHandler {
 	rv := objc.SendIfResponds[DTAssetHTTPRequestHandler](d.ID, objc.Sel("initWithSocket:channel:"), socket, channel)

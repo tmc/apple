@@ -837,7 +837,7 @@ func (c CIContext) CreateCGImageFromRectFormatColorSpaceDeferred(image ICIImage,
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/render(_:toBitmap:rowBytes:bounds:format:colorSpace:)
 func (c CIContext) RenderToBitmapRowBytesBoundsFormatColorSpace(image ICIImage, data unsafe.Pointer, rowBytes int, bounds corefoundation.CGRect, format CIFormat, colorSpace coregraphics.CGColorSpaceRef) {
-	objc.Send[objc.ID](c.ID, objc.Sel("render:toBitmap:rowBytes:bounds:format:colorSpace:"), image, data, rowBytes, bounds, format, colorSpace)
+	objc.Send[struct{}](c.ID, objc.Sel("render:toBitmap:rowBytes:bounds:format:colorSpace:"), image, data, rowBytes, bounds, format, colorSpace)
 }
 
 // Renders an image into a pixel buffer.
@@ -848,7 +848,7 @@ func (c CIContext) RenderToBitmapRowBytesBoundsFormatColorSpace(image ICIImage, 
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/render(_:to:)
 func (c CIContext) RenderToCVPixelBuffer(image ICIImage, buffer corevideo.CVImageBufferRef) {
-	objc.Send[objc.ID](c.ID, objc.Sel("render:toCVPixelBuffer:"), image, buffer)
+	objc.Send[struct{}](c.ID, objc.Sel("render:toCVPixelBuffer:"), image, buffer)
 }
 
 // Renders a region of an image into a pixel buffer.
@@ -863,7 +863,7 @@ func (c CIContext) RenderToCVPixelBuffer(image ICIImage, buffer corevideo.CVImag
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/render(_:to:bounds:colorSpace:)-2k8l2
 func (c CIContext) RenderToCVPixelBufferBoundsColorSpace(image ICIImage, buffer corevideo.CVImageBufferRef, bounds corefoundation.CGRect, colorSpace coregraphics.CGColorSpaceRef) {
-	objc.Send[objc.ID](c.ID, objc.Sel("render:toCVPixelBuffer:bounds:colorSpace:"), image, buffer, bounds, colorSpace)
+	objc.Send[struct{}](c.ID, objc.Sel("render:toCVPixelBuffer:bounds:colorSpace:"), image, buffer, bounds, colorSpace)
 }
 
 // Renders a region of an image into an IOSurface object.
@@ -878,7 +878,7 @@ func (c CIContext) RenderToCVPixelBufferBoundsColorSpace(image ICIImage, buffer 
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/render(_:to:bounds:colorSpace:)-54b9l
 func (c CIContext) RenderToIOSurfaceBoundsColorSpace(image ICIImage, surface iosurface.IOSurfaceRef, bounds corefoundation.CGRect, colorSpace coregraphics.CGColorSpaceRef) {
-	objc.Send[objc.ID](c.ID, objc.Sel("render:toIOSurface:bounds:colorSpace:"), image, surface, bounds, colorSpace)
+	objc.Send[struct{}](c.ID, objc.Sel("render:toIOSurface:bounds:colorSpace:"), image, surface, bounds, colorSpace)
 }
 
 // Renders a region of an image to a Metal texture.
@@ -915,7 +915,7 @@ func (c CIContext) RenderToIOSurfaceBoundsColorSpace(image ICIImage, surface ios
 // [MTLTextureType.type2D]: https://developer.apple.com/documentation/Metal/MTLTextureType/type2D
 // [sampleCount]: https://developer.apple.com/documentation/Metal/MTLTexture/sampleCount
 func (c CIContext) RenderToMTLTextureCommandBufferBoundsColorSpace(image ICIImage, texture metal.MTLTexture, commandBuffer metal.MTLCommandBuffer, bounds corefoundation.CGRect, colorSpace coregraphics.CGColorSpaceRef) {
-	objc.Send[objc.ID](c.ID, objc.Sel("render:toMTLTexture:commandBuffer:bounds:colorSpace:"), image, texture, commandBuffer, bounds, colorSpace)
+	objc.Send[struct{}](c.ID, objc.Sel("render:toMTLTexture:commandBuffer:bounds:colorSpace:"), image, texture, commandBuffer, bounds, colorSpace)
 }
 
 // Renders a region of an image to a rectangle in the context destination.
@@ -944,7 +944,7 @@ func (c CIContext) RenderToMTLTextureCommandBufferBoundsColorSpace(image ICIImag
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/draw(_:in:from:)
 func (c CIContext) DrawImageInRectFromRect(image ICIImage, inRect corefoundation.CGRect, fromRect corefoundation.CGRect) {
-	objc.Send[objc.ID](c.ID, objc.Sel("drawImage:inRect:fromRect:"), image, inRect, fromRect)
+	objc.Send[struct{}](c.ID, objc.Sel("drawImage:inRect:fromRect:"), image, inRect, fromRect)
 }
 
 // Frees any cached data, such as temporary images, associated with the
@@ -957,7 +957,7 @@ func (c CIContext) DrawImageInRectFromRect(image ICIImage, inRect corefoundation
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/clearCaches()
 func (c CIContext) ClearCaches() {
-	objc.Send[objc.ID](c.ID, objc.Sel("clearCaches"))
+	objc.Send[struct{}](c.ID, objc.Sel("clearCaches"))
 }
 
 // Runs the garbage collector to reclaim any resources that the context no
@@ -971,7 +971,7 @@ func (c CIContext) ClearCaches() {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/reclaimResources()
 func (c CIContext) ReclaimResources() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reclaimResources"))
+	objc.Send[struct{}](c.ID, objc.Sel("reclaimResources"))
 }
 
 // Renders the image and exports the resulting image data in TIFF format.
@@ -1725,7 +1725,7 @@ func (c CIContext) CalculateHDRStatsForCGImage(cgimage coregraphics.CGImageRef) 
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/calculateHDRStats(for:)-6lwmz
 func (c CIContext) CalculateHDRStatsForIOSurface(surface iosurface.IOSurfaceRef) {
-	objc.Send[objc.ID](c.ID, objc.Sel("calculateHDRStatsForIOSurface:"), surface)
+	objc.Send[struct{}](c.ID, objc.Sel("calculateHDRStatsForIOSurface:"), surface)
 }
 
 // Given a CVPixelBuffer, use the receiving Core Image context to calculate
@@ -1741,7 +1741,7 @@ func (c CIContext) CalculateHDRStatsForIOSurface(surface iosurface.IOSurfaceRef)
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIContext/calculateHDRStats(for:)-7bcki
 func (c CIContext) CalculateHDRStatsForCVPixelBuffer(buffer corevideo.CVImageBufferRef) {
-	objc.Send[objc.ID](c.ID, objc.Sel("calculateHDRStatsForCVPixelBuffer:"), buffer)
+	objc.Send[struct{}](c.ID, objc.Sel("calculateHDRStatsForCVPixelBuffer:"), buffer)
 }
 
 // Given a Core Image image, use the receiving Core Image context to calculate

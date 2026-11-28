@@ -69,6 +69,7 @@ func (dc DTTapConfigClass) Alloc() DTTapConfig {
 //   - [DTTapConfig.SetServiceName]
 //   - [DTTapConfig.ServiceVersion]
 //   - [DTTapConfig.SetServiceVersion]
+//   - [DTTapConfig.SetIsDeferredDisplay]
 //   - [DTTapConfig.SetRecordingInfoHandler]
 //   - [DTTapConfig.SetRunningMetadataChangedHandler]
 //   - [DTTapConfig.SetSpoolToDiskWhenPossible]
@@ -117,6 +118,7 @@ var _ IDTTapConfig = DTTapConfig{}
 //   - [IDTTapConfig.SetServiceName]
 //   - [IDTTapConfig.ServiceVersion]
 //   - [IDTTapConfig.SetServiceVersion]
+//   - [IDTTapConfig.SetIsDeferredDisplay]
 //   - [IDTTapConfig.SetRecordingInfoHandler]
 //   - [IDTTapConfig.SetRunningMetadataChangedHandler]
 //   - [IDTTapConfig.SetSpoolToDiskWhenPossible]
@@ -154,6 +156,7 @@ type IDTTapConfig interface {
 	SetServiceName(value string)
 	ServiceVersion() int64
 	SetServiceVersion(value int64)
+	SetIsDeferredDisplay(display bool)
 	SetRecordingInfoHandler(handler VoidHandler)
 	SetRunningMetadataChangedHandler(handler VoidHandler)
 	SetSpoolToDiskWhenPossible(possible bool)
@@ -192,7 +195,7 @@ func NewDTTapConfigWithPlist(plist objectivec.IObject) DTTapConfig {
 }
 
 func (d DTTapConfig) _dispatchStatusTimestampNoticeInfo(status uint32, timestamp uint64, notice objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_dispatchStatus:timestamp:notice:info:"), status, timestamp, notice, info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_dispatchStatus:timestamp:notice:info:"), status, timestamp, notice, info)
 }
 
 // DispatchStatusTimestampNoticeInfo is an exported wrapper for the private method _dispatchStatusTimestampNoticeInfo.
@@ -228,7 +231,7 @@ func (d DTTapConfig) CanGetSerializableObjectForKey() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_getSerializableObjectForKey:"))
 }
 func (d DTTapConfig) _removeSerializableObjectForKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_removeSerializableObjectForKey:"), key)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_removeSerializableObjectForKey:"), key)
 }
 
 // RemoveSerializableObjectForKey is an exported wrapper for the private method _removeSerializableObjectForKey.
@@ -246,7 +249,7 @@ func (d DTTapConfig) CanRemoveSerializableObjectForKey() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_removeSerializableObjectForKey:"))
 }
 func (d DTTapConfig) _runningMetadataChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_runningMetadataChanged:"), changed)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_runningMetadataChanged:"), changed)
 }
 
 // RunningMetadataChanged is an exported wrapper for the private method _runningMetadataChanged.
@@ -264,7 +267,7 @@ func (d DTTapConfig) CanRunningMetadataChanged() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_runningMetadataChanged:"))
 }
 func (d DTTapConfig) _setSerializableObjectForKey(object objectivec.IObject, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setSerializableObject:forKey:"), object, key)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setSerializableObject:forKey:"), object, key)
 }
 
 // SetSerializableObjectForKey is an exported wrapper for the private method _setSerializableObjectForKey.
@@ -286,22 +289,25 @@ func (d DTTapConfig) Plist() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTTapConfig) RefreshUUID() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("refreshUUID"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("refreshUUID"))
+}
+func (d DTTapConfig) SetIsDeferredDisplay(display bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsDeferredDisplay:"), display)
 }
 func (d DTTapConfig) SetRecordingInfoHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRecordingInfoHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRecordingInfoHandler:"), _block0)
 }
 func (d DTTapConfig) SetRunningMetadataChangedHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRunningMetadataChangedHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRunningMetadataChangedHandler:"), _block0)
 }
 func (d DTTapConfig) SetSpoolToDiskWhenPossible(possible bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSpoolToDiskWhenPossible:"), possible)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSpoolToDiskWhenPossible:"), possible)
 }
 func (d DTTapConfig) SetStatusHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setStatusHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStatusHandler:"), _block0)
 }
 func (d DTTapConfig) SpoolToDiskWhenPossible() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("spoolToDiskWhenPossible"))

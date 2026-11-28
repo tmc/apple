@@ -160,7 +160,7 @@ func NewSpeechAudioBufferRecognitionRequest() SFSpeechAudioBufferRecognitionRequ
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechAudioBufferRecognitionRequest/append(_:)
 func (s SFSpeechAudioBufferRecognitionRequest) AppendAudioPCMBuffer(audioPCMBuffer avfaudio.AVAudioPCMBuffer) {
-	objc.Send[objc.ID](s.ID, objc.Sel("appendAudioPCMBuffer:"), audioPCMBuffer)
+	objc.Send[struct{}](s.ID, objc.Sel("appendAudioPCMBuffer:"), audioPCMBuffer)
 }
 
 // Appends audio to the end of the recognition request.
@@ -173,7 +173,7 @@ func (s SFSpeechAudioBufferRecognitionRequest) AppendAudioPCMBuffer(audioPCMBuff
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechAudioBufferRecognitionRequest/appendAudioSampleBuffer(_:)
 func (s SFSpeechAudioBufferRecognitionRequest) AppendAudioSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) {
-	objc.Send[objc.ID](s.ID, objc.Sel("appendAudioSampleBuffer:"), sampleBuffer)
+	objc.Send[struct{}](s.ID, objc.Sel("appendAudioSampleBuffer:"), sampleBuffer)
 }
 
 // Marks the end of audio input for the recognition request.
@@ -185,7 +185,7 @@ func (s SFSpeechAudioBufferRecognitionRequest) AppendAudioSampleBuffer(sampleBuf
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechAudioBufferRecognitionRequest/endAudio()
 func (s SFSpeechAudioBufferRecognitionRequest) EndAudio() {
-	objc.Send[objc.ID](s.ID, objc.Sel("endAudio"))
+	objc.Send[struct{}](s.ID, objc.Sel("endAudio"))
 }
 
 // The preferred audio format for optimal speech recognition.

@@ -114,19 +114,19 @@ func NewVZPointingDeviceWithTypeVirtualMachinePointingDeviceIndex(type_ int64, m
 }
 
 func (v VZPointingDevice) SendMagnifyEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMagnifyEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMagnifyEvents:"), events)
 }
 func (v VZPointingDevice) SendQuickLookEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendQuickLookEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendQuickLookEvents:"), events)
 }
 func (v VZPointingDevice) SendRotationEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendRotationEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendRotationEvents:"), events)
 }
 func (v VZPointingDevice) SendScrollWheelEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendScrollWheelEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendScrollWheelEvents:"), events)
 }
 func (v VZPointingDevice) SendSmartMagnifyEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendSmartMagnifyEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendSmartMagnifyEvents:"), events)
 }
 func (v VZPointingDevice) InitWithTypeVirtualMachinePointingDeviceIndex(type_ int64, machine objectivec.IObject, index uint64) VZPointingDevice {
 	rv := objc.SendIfResponds[VZPointingDevice](v.ID, objc.Sel("initWithType:virtualMachine:pointingDeviceIndex:"), type_, machine, index)

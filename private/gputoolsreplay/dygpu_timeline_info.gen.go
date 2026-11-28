@@ -161,15 +161,15 @@ func NewDYGPUTimelineInfoWithCoder(coder objectivec.IObject) DYGPUTimelineInfo {
 }
 
 func (d DYGPUTimelineInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGPUTimelineInfo) EnumerateActiveShadersForAllSamples(samples VoidHandler) {
 	_block0, _ := NewVoidBlock(samples)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateActiveShadersForAllSamples:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateActiveShadersForAllSamples:"), _block0)
 }
 func (d DYGPUTimelineInfo) EnumerateActiveShadersForSampleAtIndexWithBlock(index uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateActiveShadersForSampleAtIndex:withBlock:"), index, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateActiveShadersForSampleAtIndex:withBlock:"), index, _block1)
 }
 func (d DYGPUTimelineInfo) InitWithCoder(coder foundation.INSCoder) DYGPUTimelineInfo {
 	rv := objc.SendIfResponds[DYGPUTimelineInfo](d.ID, objc.Sel("initWithCoder:"), coder)

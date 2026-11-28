@@ -416,7 +416,7 @@ func (c CaptureMTLTexture) CanGenerateMipmapLevels() bool {
 	return rv
 }
 func (c CaptureMTLTexture) DidModifyData() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("didModifyData"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("didModifyData"))
 }
 func (c CaptureMTLTexture) DoesAliasAllResourcesCount(resources []objectivec.IObject, count uint64) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("doesAliasAllResources:count:"), objc.CArray(resources), count)
@@ -435,7 +435,7 @@ func (c CaptureMTLTexture) FormattedDescription(description uint64) objectivec.I
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLTexture) GenerateMipmapLevelSlice(level uint64, slice uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("generateMipmapLevel:slice:"), level, slice)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("generateMipmapLevel:slice:"), level, slice)
 }
 func (c CaptureMTLTexture) IsAliasable() bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("isAliasable"))
@@ -454,7 +454,7 @@ func (c CaptureMTLTexture) IsWriteComplete() bool {
 	return rv
 }
 func (c CaptureMTLTexture) MakeAliasable() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("makeAliasable"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("makeAliasable"))
 }
 func (c CaptureMTLTexture) NewCompressedTextureViewWithPixelFormatTextureTypeLevelSlice(format uint64, type_ uint64, level uint64, slice uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newCompressedTextureViewWithPixelFormat:textureType:level:slice:"), format, type_, level, slice)
@@ -501,10 +501,10 @@ func (c CaptureMTLTexture) TailSize() uint64 {
 	return rv
 }
 func (c CaptureMTLTexture) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLTexture) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
 func (c CaptureMTLTexture) InitWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLTexture {
 	rv := objc.SendIfResponds[CaptureMTLTexture](c.ID, objc.Sel("initWithBaseObject:captureBuffer:"), object, buffer)

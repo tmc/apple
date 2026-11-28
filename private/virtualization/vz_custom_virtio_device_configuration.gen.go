@@ -256,7 +256,7 @@ func (v VZCustomVirtioDeviceConfiguration) CanPCIVendorID() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_PCIVendorID"))
 }
 func (v VZCustomVirtioDeviceConfiguration) _setPCIDeviceID(id uint16) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPCIDeviceID:"), id)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPCIDeviceID:"), id)
 }
 
 // SetPCIDeviceID is an exported wrapper for the private method _setPCIDeviceID.
@@ -274,7 +274,7 @@ func (v VZCustomVirtioDeviceConfiguration) CanSetPCIDeviceID() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPCIDeviceID:"))
 }
 func (v VZCustomVirtioDeviceConfiguration) _setPCISubsystemID(id uint16) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPCISubsystemID:"), id)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPCISubsystemID:"), id)
 }
 
 // SetPCISubsystemID is an exported wrapper for the private method _setPCISubsystemID.
@@ -292,7 +292,7 @@ func (v VZCustomVirtioDeviceConfiguration) CanSetPCISubsystemID() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPCISubsystemID:"))
 }
 func (v VZCustomVirtioDeviceConfiguration) _setPCISubsystemVendorID(id uint16) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPCISubsystemVendorID:"), id)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPCISubsystemVendorID:"), id)
 }
 
 // SetPCISubsystemVendorID is an exported wrapper for the private method _setPCISubsystemVendorID.
@@ -310,7 +310,7 @@ func (v VZCustomVirtioDeviceConfiguration) CanSetPCISubsystemVendorID() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPCISubsystemVendorID:"))
 }
 func (v VZCustomVirtioDeviceConfiguration) _setPCIVendorID(id uint16) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPCIVendorID:"), id)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPCIVendorID:"), id)
 }
 
 // SetPCIVendorID is an exported wrapper for the private method _setPCIVendorID.
@@ -328,7 +328,7 @@ func (v VZCustomVirtioDeviceConfiguration) CanSetPCIVendorID() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPCIVendorID:"))
 }
 func (v VZCustomVirtioDeviceConfiguration) _setPluginName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPluginName:"), name)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPluginName:"), name)
 }
 
 // SetPluginName is an exported wrapper for the private method _setPluginName.
@@ -346,7 +346,7 @@ func (v VZCustomVirtioDeviceConfiguration) CanSetPluginName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPluginName:"))
 }
 func (v VZCustomVirtioDeviceConfiguration) _setPluginPersonality(personality objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPluginPersonality:"), personality)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPluginPersonality:"), personality)
 }
 
 // SetPluginPersonality is an exported wrapper for the private method _setPluginPersonality.
@@ -364,7 +364,7 @@ func (v VZCustomVirtioDeviceConfiguration) CanSetPluginPersonality() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPluginPersonality:"))
 }
 func (v VZCustomVirtioDeviceConfiguration) _setSupportsSaveRestore(restore bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSupportsSaveRestore:"), restore)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSupportsSaveRestore:"), restore)
 }
 
 // SetSupportsSaveRestore is an exported wrapper for the private method _setSupportsSaveRestore.
@@ -408,10 +408,10 @@ func (v VZCustomVirtioDeviceConfiguration) OptionalFeaturesAtIndex(index uint64)
 	return rv
 }
 func (v VZCustomVirtioDeviceConfiguration) SetMandatoryFeaturesAtIndex(features uint32, index uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setMandatoryFeatures:atIndex:"), features, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setMandatoryFeatures:atIndex:"), features, index)
 }
 func (v VZCustomVirtioDeviceConfiguration) SetOptionalFeaturesAtIndex(features uint32, index uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setOptionalFeatures:atIndex:"), features, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setOptionalFeatures:atIndex:"), features, index)
 }
 
 func (v VZCustomVirtioDeviceConfiguration) PCIClassID() byte {

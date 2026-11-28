@@ -192,7 +192,7 @@ func NewCKShareParticipant() CKShareParticipant {
 }
 
 func (c CKShareParticipant) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Generate a unique URL for inviting a participant without knowing their

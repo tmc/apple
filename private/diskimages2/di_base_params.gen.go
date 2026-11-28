@@ -165,7 +165,7 @@ type IDIBaseParams interface {
 	SupportsPstack() bool
 	SymmetricKey() foundation.NSData
 	SetSymmetricKey(value foundation.NSData)
-	TryResolvePstackChain(chain []objectivec.IObject) bool
+	TryResolvePstackChain(chain *objc.ID) bool
 	UnlockWithPassphraseError(passphrase string) (bool, error)
 	ValidateDeserializationWithError() (bool, error)
 	InitWithCoder(coder foundation.INSCoder) DIBaseParams
@@ -212,10 +212,10 @@ func NewDIBaseParamsWithURLError(url foundation.NSURL) (DIBaseParams, error) {
 }
 
 func (d DIBaseParams) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DIBaseParams) Invalidate() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("invalidate"))
 }
 func (d DIBaseParams) OpenExistingImageWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -273,8 +273,8 @@ func (d DIBaseParams) SupportsPstack() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("supportsPstack"))
 	return rv
 }
-func (d DIBaseParams) TryResolvePstackChain(chain []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("tryResolvePstackChain:"), objectivec.IObjectSliceToNSArray(chain))
+func (d DIBaseParams) TryResolvePstackChain(chain *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("tryResolvePstackChain:"), unsafe.Pointer(chain))
 	return rv
 }
 func (d DIBaseParams) UnlockWithPassphraseError(passphrase string) (bool, error) {

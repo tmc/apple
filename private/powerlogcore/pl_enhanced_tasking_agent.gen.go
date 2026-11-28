@@ -110,7 +110,7 @@ func (p PLEnhancedTaskingAgent) GetSignpostNameValueGroupTypeFor(for_ objectivec
 	return rv
 }
 func (p PLEnhancedTaskingAgent) LogAggregatedDataFromSignpostWithPayloadWithStartDateWithEndDate(payload objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logAggregatedDataFromSignpostWithPayload:withStartDate:withEndDate:"), payload, date, date2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logAggregatedDataFromSignpostWithPayload:withStartDate:withEndDate:"), payload, date, date2)
 }
 
 func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) AllowlistForSignpostAggregatedData() objectivec.IObject {
@@ -134,5 +134,5 @@ func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) EntryEventNoneDe
 	return objectivec.Object{ID: rv}
 }
 func (_PLEnhancedTaskingAgentClass PLEnhancedTaskingAgentClass) LogAggregatedDataFromSignpostWithStartDateWithEndDate(date objectivec.IObject, date2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("logAggregatedDataFromSignpostWithStartDate:withEndDate:"), date, date2)
+	objc.SendIfResponds[struct{}](objc.ID(_PLEnhancedTaskingAgentClass.class), objc.Sel("logAggregatedDataFromSignpostWithStartDate:withEndDate:"), date, date2)
 }

@@ -177,7 +177,7 @@ func (c AVCaptionRenderer) CaptionSceneChangesInRange(consideredTimeRange coreme
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRenderer/render(in:for:)
 func (c AVCaptionRenderer) RenderInContextForTime(ctx coregraphics.CGContextRef, time coremedia.CMTime) {
-	objc.Send[objc.ID](c.ID, objc.Sel("renderInContext:forTime:"), ctx, time)
+	objc.Send[struct{}](c.ID, objc.Sel("renderInContext:forTime:"), ctx, time)
 }
 
 // profileID: The identifier of the accessibility profile to use for caption appearance.

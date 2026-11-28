@@ -120,7 +120,7 @@ func NewDvtVMUNodeGroupWithNameGraph(name objectivec.IObject, graph objectivec.I
 }
 
 func (d DvtVMUNodeGroup) _createGroup() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_createGroup"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_createGroup"))
 }
 
 // CreateGroup is an exported wrapper for the private method _createGroup.
@@ -138,7 +138,7 @@ func (d DvtVMUNodeGroup) CanCreateGroup() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_createGroup"))
 }
 func (d DvtVMUNodeGroup) AddNode(node uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addNode:"), node)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addNode:"), node)
 }
 func (d DvtVMUNodeGroup) Count() int64 {
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("count"))
@@ -146,7 +146,7 @@ func (d DvtVMUNodeGroup) Count() int64 {
 }
 func (d DvtVMUNodeGroup) EnumerateNodesWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
 }
 func (d DvtVMUNodeGroup) Nodes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("nodes"))

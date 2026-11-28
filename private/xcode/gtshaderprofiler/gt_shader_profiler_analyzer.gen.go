@@ -83,7 +83,7 @@ type IGTShaderProfilerAnalyzer interface {
 
 	// Topic: Methods
 
-	_executeTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError(task objectivec.IObject, arguments objectivec.IObject, environment objectivec.IObject, output []objectivec.IObject, directory objectivec.IObject, description objectivec.IObject) (bool, error)
+	_executeTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError(task objectivec.IObject, arguments objectivec.IObject, environment objectivec.IObject, output *objc.ID, directory objectivec.IObject, description objectivec.IObject) (bool, error)
 	_generateMCAOutputSync(sync bool) MCAOutput
 	Binary() unsafe.Pointer
 	GenerateFullMCAReport(mCAReport VoidHandler)
@@ -117,9 +117,9 @@ func NewGTShaderProfilerAnalyzerWithToolchainBinaryGpu(toolchain objectivec.IObj
 	return GTShaderProfilerAnalyzerFromID(rv)
 }
 
-func (g GTShaderProfilerAnalyzer) _executeTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError(task objectivec.IObject, arguments objectivec.IObject, environment objectivec.IObject, output []objectivec.IObject, directory objectivec.IObject, description objectivec.IObject) (bool, error) {
+func (g GTShaderProfilerAnalyzer) _executeTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError(task objectivec.IObject, arguments objectivec.IObject, environment objectivec.IObject, output *objc.ID, directory objectivec.IObject, description objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_executeTask:arguments:environment:standardOutput:workingDirectory:description:error:"), task, arguments, environment, objectivec.IObjectSliceToNSArray(output), directory, description, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_executeTask:arguments:environment:standardOutput:workingDirectory:description:error:"), task, arguments, environment, unsafe.Pointer(output), directory, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -132,7 +132,7 @@ func (g GTShaderProfilerAnalyzer) _executeTaskArgumentsEnvironmentStandardOutput
 }
 
 // ExecuteTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError is an exported wrapper for the private method _executeTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError.
-func (g GTShaderProfilerAnalyzer) ExecuteTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError(task objectivec.IObject, arguments objectivec.IObject, environment objectivec.IObject, output []objectivec.IObject, directory objectivec.IObject, description objectivec.IObject) (bool, error) {
+func (g GTShaderProfilerAnalyzer) ExecuteTaskArgumentsEnvironmentStandardOutputWorkingDirectoryDescriptionError(task objectivec.IObject, arguments objectivec.IObject, environment objectivec.IObject, output *objc.ID, directory objectivec.IObject, description objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_executeTask:arguments:environment:standardOutput:workingDirectory:description:error:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_executeTask:arguments:environment:standardOutput:workingDirectory:description:error:"}
 		return false, err
@@ -164,15 +164,15 @@ func (g GTShaderProfilerAnalyzer) CanGenerateMCAOutputSync() bool {
 }
 func (g GTShaderProfilerAnalyzer) GenerateFullMCAReport(mCAReport VoidHandler) {
 	_block0, _ := NewVoidBlock(mCAReport)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("generateFullMCAReport:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("generateFullMCAReport:"), _block0)
 }
 func (g GTShaderProfilerAnalyzer) GenerateMCAOutputCallback(mCAOutput bool, callback VoidHandler) {
 	_block1, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("generateMCAOutput:callback:"), mCAOutput, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("generateMCAOutput:callback:"), mCAOutput, _block1)
 }
 func (g GTShaderProfilerAnalyzer) GenerateRegisterPressureView(view VoidHandler) {
 	_block0, _ := NewVoidBlock(view)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("generateRegisterPressureView:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("generateRegisterPressureView:"), _block0)
 }
 func (g GTShaderProfilerAnalyzer) InitWithToolchainBinaryGpu(toolchain objectivec.IObject, binary objectivec.IObject, gpu uint32) GTShaderProfilerAnalyzer {
 	rv := objc.SendIfResponds[GTShaderProfilerAnalyzer](g.ID, objc.Sel("initWithToolchain:binary:gpu:"), toolchain, binary, gpu)

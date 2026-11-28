@@ -170,44 +170,44 @@ func NewCaptureMTLResourceStateCommandEncoderWithBaseObjectCaptureCommandBuffer(
 }
 
 func (c CaptureMTLResourceStateCommandEncoder) BarrierAfterQueueStagesBeforeStages(stages uint64, stages2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
 }
 func (c CaptureMTLResourceStateCommandEncoder) CopyMappingStateFromTextureMipLevelSliceToBufferOffsetNumTiles(texture objectivec.IObject, level uint64, slice uint64, buffer objectivec.IObject, offset uint64, tiles uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyMappingStateFromTexture:mipLevel:slice:toBuffer:offset:numTiles:"), texture, level, slice, buffer, offset, tiles)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyMappingStateFromTexture:mipLevel:slice:toBuffer:offset:numTiles:"), texture, level, slice, buffer, offset, tiles)
 }
 func (c CaptureMTLResourceStateCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTLResourceStateCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTLResourceStateCommandEncoder) InsertSplit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertSplit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertSplit"))
 }
 func (c CaptureMTLResourceStateCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLResourceStateCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLResourceStateCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLResourceStateCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLResourceStateCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateFence:"), fence)
 }
 func (c CaptureMTLResourceStateCommandEncoder) UpdateTextureMappingModeIndirectBufferIndirectBufferOffset(mapping objectivec.IObject, mode uint64, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:"), mapping, mode, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:"), mapping, mode, buffer, offset)
 }
 func (c CaptureMTLResourceStateCommandEncoder) UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions(mappings objectivec.IObject, mode uint64, regions unsafe.Pointer, levels *uint64, slices *uint64, regions2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateTextureMappings:mode:regions:mipLevels:slices:numRegions:"), mappings, mode, regions, levels, slices, regions2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateTextureMappings:mode:regions:mipLevels:slices:numRegions:"), mappings, mode, regions, unsafe.Pointer(levels), unsafe.Pointer(slices), regions2)
 }
 func (c CaptureMTLResourceStateCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForFence:"), fence)
 }
 func (c CaptureMTLResourceStateCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLResourceStateCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTLResourceStateCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

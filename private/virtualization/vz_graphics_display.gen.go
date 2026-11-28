@@ -211,7 +211,7 @@ func (v VZGraphicsDisplay) CanMatchesConfiguration() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_matchesConfiguration:"))
 }
 func (v VZGraphicsDisplay) _setGraphicsDevice(device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setGraphicsDevice:"), device)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGraphicsDevice:"), device)
 }
 
 // SetGraphicsDevice is an exported wrapper for the private method _setGraphicsDevice.
@@ -230,7 +230,7 @@ func (v VZGraphicsDisplay) CanSetGraphicsDevice() bool {
 }
 func (v VZGraphicsDisplay) _takeScreenshotWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_takeScreenshotWithCompletionHandler:"), _block0)
 }
 
 // TakeScreenshotWithCompletionHandler is an exported wrapper for the private method _takeScreenshotWithCompletionHandler.

@@ -498,7 +498,7 @@ func (s NSScriptObjectSpecifier) InitWithCoder(inCoder INSCoder) NSScriptObjectS
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSScriptObjectSpecifier) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the actual object represented by the nested series of object

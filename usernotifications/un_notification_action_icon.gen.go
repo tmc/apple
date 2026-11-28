@@ -143,5 +143,5 @@ func (u UNNotificationActionIcon) InitWithCoder(coder foundation.INSCoder) UNNot
 	return rv
 }
 func (u UNNotificationActionIcon) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }

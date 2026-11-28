@@ -397,7 +397,7 @@ func NewVMUClassInfoWithSerializerClassMapVersionError(serializer objectivec.IOb
 func (v VMUClassInfo) _addComplexActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
 	_block0, _ := NewVoidBlock(action)
 	_block1, _ := NewVoidBlock(evaluator)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_addComplexAction:withEvaluator:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_addComplexAction:withEvaluator:"), _block0, _block1)
 }
 
 // AddComplexActionWithEvaluator is an exported wrapper for the private method _addComplexActionWithEvaluator.
@@ -415,7 +415,7 @@ func (v VMUClassInfo) CanAddComplexActionWithEvaluator() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_addComplexAction:withEvaluator:"))
 }
 func (v VMUClassInfo) _addFields(fields objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_addFields:"), fields)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_addFields:"), fields)
 }
 
 // AddFields is an exported wrapper for the private method _addFields.
@@ -435,7 +435,7 @@ func (v VMUClassInfo) CanAddFields() bool {
 func (v VMUClassInfo) _addVariantActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
 	_block0, _ := NewVoidBlock(action)
 	_block1, _ := NewVoidBlock(evaluator)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_addVariantAction:withEvaluator:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_addVariantAction:withEvaluator:"), _block0, _block1)
 }
 
 // AddVariantActionWithEvaluator is an exported wrapper for the private method _addVariantActionWithEvaluator.
@@ -453,7 +453,7 @@ func (v VMUClassInfo) CanAddVariantActionWithEvaluator() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_addVariantAction:withEvaluator:"))
 }
 func (v VMUClassInfo) _adjustInstanceSize() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_adjustInstanceSize"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_adjustInstanceSize"))
 }
 
 // AdjustInstanceSize is an exported wrapper for the private method _adjustInstanceSize.
@@ -471,7 +471,7 @@ func (v VMUClassInfo) CanAdjustInstanceSize() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_adjustInstanceSize"))
 }
 func (v VMUClassInfo) _applyExtendedLayoutWithSize(layout string, size uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_applyExtendedLayout:withSize:"), unsafe.Pointer(unsafe.StringData(layout+"\x00")), size)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_applyExtendedLayout:withSize:"), unsafe.Pointer(unsafe.StringData(layout+"\x00")), size)
 }
 
 // ApplyExtendedLayoutWithSize is an exported wrapper for the private method _applyExtendedLayoutWithSize.
@@ -507,7 +507,7 @@ func (v VMUClassInfo) CanCopyWithInstanceSizeSuperclassOffsetAsVariantMutable() 
 	return objc.RespondsToSelector(v.ID, objc.Sel("_copyWithInstanceSize:superclassOffset:asVariant:mutable:"))
 }
 func (v VMUClassInfo) _demangleClassName() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_demangleClassName"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_demangleClassName"))
 }
 
 // DemangleClassName is an exported wrapper for the private method _demangleClassName.
@@ -525,7 +525,7 @@ func (v VMUClassInfo) CanDemangleClassName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_demangleClassName"))
 }
 func (v VMUClassInfo) _determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc(identifier objectivec.IObject, loc uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_determineBinaryPathUsingObjectIdentifier:remoteClassNameLoc:"), identifier, loc)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_determineBinaryPathUsingObjectIdentifier:remoteClassNameLoc:"), identifier, loc)
 }
 
 // DetermineBinaryPathUsingObjectIdentifierRemoteClassNameLoc is an exported wrapper for the private method _determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc.
@@ -543,7 +543,7 @@ func (v VMUClassInfo) CanDetermineBinaryPathUsingObjectIdentifierRemoteClassName
 	return objc.RespondsToSelector(v.ID, objc.Sel("_determineBinaryPathUsingObjectIdentifier:remoteClassNameLoc:"))
 }
 func (v VMUClassInfo) _freeLocalIvarList() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_freeLocalIvarList"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_freeLocalIvarList"))
 }
 
 // FreeLocalIvarList is an exported wrapper for the private method _freeLocalIvarList.
@@ -562,7 +562,7 @@ func (v VMUClassInfo) CanFreeLocalIvarList() bool {
 }
 func (v VMUClassInfo) _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock(isa uint64, metaclass bool, scanner objectivec.IObject, block VoidHandler) {
 	_block3, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_identifyObjCClassStructureBlocksForIsa:isMetaclass:withScanner:addressIdentifierBlock:"), isa, metaclass, scanner, _block3)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyObjCClassStructureBlocksForIsa:isMetaclass:withScanner:addressIdentifierBlock:"), isa, metaclass, scanner, _block3)
 }
 
 // IdentifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock is an exported wrapper for the private method _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock.
@@ -617,7 +617,7 @@ func (v VMUClassInfo) CanIvarGapForClass() bool {
 }
 func (v VMUClassInfo) _logDescriptionWithSuperclassesIndentationToLogger(superclasses bool, indentation int32, logger VoidHandler) {
 	_block2, _ := NewVoidBlock(logger)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_logDescriptionWithSuperclasses:indentation:toLogger:"), superclasses, indentation, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_logDescriptionWithSuperclasses:indentation:toLogger:"), superclasses, indentation, _block2)
 }
 
 // LogDescriptionWithSuperclassesIndentationToLogger is an exported wrapper for the private method _logDescriptionWithSuperclassesIndentationToLogger.
@@ -653,7 +653,7 @@ func (v VMUClassInfo) CanObjcABIFromObjectIdentifier() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_objcABIFromObjectIdentifier:"))
 }
 func (v VMUClassInfo) _parseIvarsAndLayouts() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_parseIvarsAndLayouts"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_parseIvarsAndLayouts"))
 }
 
 // ParseIvarsAndLayouts is an exported wrapper for the private method _parseIvarsAndLayouts.
@@ -671,7 +671,7 @@ func (v VMUClassInfo) CanParseIvarsAndLayouts() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_parseIvarsAndLayouts"))
 }
 func (v VMUClassInfo) _processARRLayoutScanType(aRRLayout string, type_ uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_processARRLayout:scanType:"), unsafe.Pointer(unsafe.StringData(aRRLayout+"\x00")), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_processARRLayout:scanType:"), unsafe.Pointer(unsafe.StringData(aRRLayout+"\x00")), type_)
 }
 
 // ProcessARRLayoutScanType is an exported wrapper for the private method _processARRLayoutScanType.
@@ -689,7 +689,7 @@ func (v VMUClassInfo) CanProcessARRLayoutScanType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_processARRLayout:scanType:"))
 }
 func (v VMUClassInfo) _replaceFieldWithFields(field objectivec.IObject, fields objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_replaceField:withFields:"), field, fields)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_replaceField:withFields:"), field, fields)
 }
 
 // ReplaceFieldWithFields is an exported wrapper for the private method _replaceFieldWithFields.
@@ -707,7 +707,7 @@ func (v VMUClassInfo) CanReplaceFieldWithFields() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_replaceField:withFields:"))
 }
 func (v VMUClassInfo) _replaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_replaceFieldRecursively:atOffset:withField:"), recursively, offset, field)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_replaceFieldRecursively:atOffset:withField:"), recursively, offset, field)
 }
 
 // ReplaceFieldRecursivelyAtOffsetWithField is an exported wrapper for the private method _replaceFieldRecursivelyAtOffsetWithField.
@@ -725,7 +725,7 @@ func (v VMUClassInfo) CanReplaceFieldRecursivelyAtOffsetWithField() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_replaceFieldRecursively:atOffset:withField:"))
 }
 func (v VMUClassInfo) _setBinaryPathSanitize(path objectivec.IObject, sanitize bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setBinaryPath:sanitize:"), path, sanitize)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setBinaryPath:sanitize:"), path, sanitize)
 }
 
 // SetBinaryPathSanitize is an exported wrapper for the private method _setBinaryPathSanitize.
@@ -743,7 +743,7 @@ func (v VMUClassInfo) CanSetBinaryPathSanitize() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setBinaryPath:sanitize:"))
 }
 func (v VMUClassInfo) _setClassNameWithAddressTargetTask(address uint64, task objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setClassNameWithAddress:targetTask:"), address, task)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setClassNameWithAddress:targetTask:"), address, task)
 }
 
 // SetClassNameWithAddressTargetTask is an exported wrapper for the private method _setClassNameWithAddressTargetTask.
@@ -761,13 +761,13 @@ func (v VMUClassInfo) CanSetClassNameWithAddressTargetTask() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setClassNameWithAddress:targetTask:"))
 }
 func (v VMUClassInfo) _setDefaultScanType(type_ uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDefaultScanType:"), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDefaultScanType:"), type_)
 }
 func (v VMUClassInfo) _setDisplayName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDisplayName:"), name)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayName:"), name)
 }
 func (v VMUClassInfo) _setFields(fields objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFields:"), fields)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFields:"), fields)
 }
 
 // SetFields is an exported wrapper for the private method _setFields.
@@ -785,25 +785,25 @@ func (v VMUClassInfo) CanSetFields() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFields:"))
 }
 func (v VMUClassInfo) _setHasStorageIvar(ivar bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setHasStorageIvar:"), ivar)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setHasStorageIvar:"), ivar)
 }
 func (v VMUClassInfo) _setInfoType(type_ uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setInfoType:"), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setInfoType:"), type_)
 }
 func (v VMUClassInfo) _setInstanceSize(size uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setInstanceSize:"), size)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setInstanceSize:"), size)
 }
 func (v VMUClassInfo) _setIsCoreMediaFigObject(object bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setIsCoreMediaFigObject:"), object)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setIsCoreMediaFigObject:"), object)
 }
 func (v VMUClassInfo) _setIsRootClass(class bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setIsRootClass:"), class)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setIsRootClass:"), class)
 }
 func (v VMUClassInfo) _setIsStorageForSpecificOwnerClassInfo(info bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setIsStorageForSpecificOwnerClassInfo:"), info)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setIsStorageForSpecificOwnerClassInfo:"), info)
 }
 func (v VMUClassInfo) _setIsa(isa uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setIsa:"), isa)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setIsa:"), isa)
 }
 
 // SetIsa is an exported wrapper for the private method _setIsa.
@@ -821,10 +821,10 @@ func (v VMUClassInfo) CanSetIsa() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setIsa:"))
 }
 func (v VMUClassInfo) _setSuperclassInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSuperclassInfo:"), info)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSuperclassInfo:"), info)
 }
 func (v VMUClassInfo) _setSuperclassOffset(offset uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSuperclassOffset:"), offset)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSuperclassOffset:"), offset)
 }
 func (v VMUClassInfo) _totalIvarCount() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("_totalIvarCount"))
@@ -845,27 +845,27 @@ func (v VMUClassInfo) CanTotalIvarCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_totalIvarCount"))
 }
 func (v VMUClassInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMUClassInfo) EnumerateAllFieldsWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateAllFieldsWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateAllFieldsWithBlock:"), _block0)
 }
 func (v VMUClassInfo) EnumerateClassHierarchyWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateClassHierarchyWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateClassHierarchyWithBlock:"), _block0)
 }
 func (v VMUClassInfo) EnumerateScanningLocationsForSizeWithBlock(size uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateScanningLocationsForSize:withBlock:"), size, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateScanningLocationsForSize:withBlock:"), size, _block1)
 }
 func (v VMUClassInfo) EnumerateSublayoutsForSizeWithBlock(size uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateSublayoutsForSize:withBlock:"), size, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateSublayoutsForSize:withBlock:"), size, _block1)
 }
 func (v VMUClassInfo) EnumerateTypeFieldsWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateTypeFieldsWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateTypeFieldsWithBlock:"), _block0)
 }
 func (v VMUClassInfo) FieldAtOrBeforeOffset(offset uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fieldAtOrBeforeOffset:"), offset)
@@ -877,7 +877,7 @@ func (v VMUClassInfo) FirstFieldWithName(name objectivec.IObject) objectivec.IOb
 }
 func (v VMUClassInfo) IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlock(scanner objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("identifyObjCClassStructureBlocksWithScanner:addressIdentifierBlock:"), scanner, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("identifyObjCClassStructureBlocksWithScanner:addressIdentifierBlock:"), scanner, _block1)
 }
 func (v VMUClassInfo) InstanceSpecificInfoForObjectOfSizeWithScannerMemoryCache(object uint64, size uint32, scanner objectivec.IObject, cache objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("instanceSpecificInfoForObject:ofSize:withScanner:memoryCache:"), object, size, scanner, cache)
@@ -896,7 +896,7 @@ func (v VMUClassInfo) ScanDescriptionWithSize(size uint32) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VMUClassInfo) SerializeWithClassMapSimpleSerializerVersion(map_ objectivec.IObject, serializer objectivec.IObject, version uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("serializeWithClassMap:simpleSerializer:version:"), map_, serializer, version)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("serializeWithClassMap:simpleSerializer:version:"), map_, serializer, version)
 }
 func (v VMUClassInfo) Type() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("type"))

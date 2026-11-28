@@ -145,7 +145,7 @@ func (v AVVideoOutputSpecification) InitWithTagCollections(tagCollections founda
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/setOutputSettings:forTagCollection:
 func (v AVVideoOutputSpecification) SetOutputSettingsForTagCollection(outputSettings foundation.INSDictionary, tagCollection coremedia.CMTagCollectionRef) {
-	objc.Send[objc.ID](v.ID, objc.Sel("setOutputSettings:forTagCollection:"), outputSettings, tagCollection)
+	objc.Send[struct{}](v.ID, objc.Sel("setOutputSettings:forTagCollection:"), outputSettings, tagCollection)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/defaultOutputSettings

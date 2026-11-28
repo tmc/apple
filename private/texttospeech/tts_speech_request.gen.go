@@ -259,21 +259,21 @@ func NewTTSSpeechRequestWithCoder(coder objectivec.IObject) TTSSpeechRequest {
 }
 
 func (t TTSSpeechRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 var _ttsspeechrequest_setaudiobuffercallback_p0_key byte
 
 func (t TTSSpeechRequest) SetAudioBufferCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setAudioBufferCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioBufferCallback:"), _block0)
 }
 
 var _ttsspeechrequest_setlatencycallback_p0_key byte
 
 func (t TTSSpeechRequest) SetLatencyCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setLatencyCallback:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setLatencyCallback:"), _block0)
 }
 func (t TTSSpeechRequest) InitWithCoder(coder foundation.INSCoder) TTSSpeechRequest {
 	rv := objc.SendIfResponds[TTSSpeechRequest](t.ID, objc.Sel("initWithCoder:"), coder)

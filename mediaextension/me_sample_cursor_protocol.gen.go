@@ -246,7 +246,7 @@ func (o MESampleCursorObject) EstimatedSampleLocationReturningError() (IMEEstima
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MESampleCursor/refineSampleLocation(_:refinementData:refinementDataLength:refinedLocation:)
 func (o MESampleCursorObject) RefineSampleLocationRefinementDataRefinementDataLengthRefinedLocationError(estimatedSampleLocation avfoundation.AVSampleCursorStorageRange, refinementData *uint8, refinementDataLength uintptr, refinedLocationOut *avfoundation.AVSampleCursorStorageRange) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("refineSampleLocation:refinementData:refinementDataLength:refinedLocation:error:"), estimatedSampleLocation, refinementData, refinementDataLength, unsafe.Pointer(refinedLocationOut))
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("refineSampleLocation:refinementData:refinementDataLength:refinedLocation:error:"), estimatedSampleLocation, unsafe.Pointer(refinementData), refinementDataLength, unsafe.Pointer(refinedLocationOut))
 	if err != nil {
 		return false, err
 	}

@@ -179,7 +179,7 @@ func (v VZStorageDevice) CanInitWithVirtualMachineStorageDeviceIndexAttachment()
 }
 func (v VZStorageDevice) _setAttachmentCompletionHandler(attachment objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setAttachment:completionHandler:"), attachment, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setAttachment:completionHandler:"), attachment, _block1)
 }
 
 // SetAttachmentCompletionHandler is an exported wrapper for the private method _setAttachmentCompletionHandler.
@@ -197,7 +197,7 @@ func (v VZStorageDevice) CanSetAttachmentCompletionHandler() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setAttachment:completionHandler:"))
 }
 func (v VZStorageDevice) _setVirtualMachine(machine objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setVirtualMachine:"), machine)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setVirtualMachine:"), machine)
 }
 
 // SetVirtualMachine is an exported wrapper for the private method _setVirtualMachine.

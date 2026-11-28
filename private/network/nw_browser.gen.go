@@ -124,14 +124,14 @@ func NewNWBrowserWithDescriptorParameters(descriptor objectivec.IObject, paramet
 }
 
 func (n NWBrowser) Cancel() {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("cancel"))
 }
 func (n NWBrowser) CopyDiscoveredEndpoints() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("copyDiscoveredEndpoints"))
 	return objectivec.Object{ID: rv}
 }
 func (n NWBrowser) SetUpdateHandler() {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("setUpdateHandler"))
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setUpdateHandler"))
 }
 func (n NWBrowser) InitWithDescriptorParameters(descriptor objectivec.IObject, parameters objectivec.IObject) NWBrowser {
 	rv := objc.SendIfResponds[NWBrowser](n.ID, objc.Sel("initWithDescriptor:parameters:"), descriptor, parameters)

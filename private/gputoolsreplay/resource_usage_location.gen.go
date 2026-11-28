@@ -112,7 +112,7 @@ func NewResourceUsageLocationWithCoder(coder objectivec.IObject) ResourceUsageLo
 }
 
 func (r ResourceUsageLocation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (r ResourceUsageLocation) InitWithCoder(coder foundation.INSCoder) ResourceUsageLocation {
 	rv := objc.SendIfResponds[ResourceUsageLocation](r.ID, objc.Sel("initWithCoder:"), coder)

@@ -453,10 +453,10 @@ func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmRecordModeError
 
 }
 func (a AVVoiceController) AlertPlaybackFinishedWithSettings(settings objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("alertPlaybackFinishedWithSettings:"), settings)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("alertPlaybackFinishedWithSettings:"), settings)
 }
 func (a AVVoiceController) BeganRecordingStatus(recording uint64, status int32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("beganRecording:status:"), recording, status)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("beganRecording:status:"), recording, status)
 }
 func (a AVVoiceController) CleanSlateWithError() error {
 	var errorPtr objc.ID
@@ -470,7 +470,7 @@ func (a AVVoiceController) CleanSlateWithError() error {
 }
 func (a AVVoiceController) ConfigureAlertBehaviorForStreamCompletion(stream objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("configureAlertBehaviorForStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("configureAlertBehaviorForStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) ConfigureAlertBehaviorForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -486,11 +486,11 @@ func (a AVVoiceController) ConfigureAlertBehaviorForStreamError(stream objective
 
 }
 func (a AVVoiceController) ConfigureVoiceTriggerClientCompletionBlocks() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("configureVoiceTriggerClientCompletionBlocks"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("configureVoiceTriggerClientCompletionBlocks"))
 }
 func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsCompletion(stream uint64, options uint64, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("deactivateAudioSessionForStream:withOptions:completion:"), stream, options, _block2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deactivateAudioSessionForStream:withOptions:completion:"), stream, options, _block2)
 }
 func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsError(stream uint64, options uint64) error {
 	var errorPtr objc.ID
@@ -503,7 +503,7 @@ func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsError(strea
 
 }
 func (a AVVoiceController) DeactivateAudioSessionWithOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("deactivateAudioSessionWithOptions:"), options)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deactivateAudioSessionWithOptions:"), options)
 }
 func (a AVVoiceController) EnableSmartRoutingConsiderationForStreamEnableError(stream uint64, enable bool) (bool, error) {
 	var errorPtr objc.ID
@@ -520,16 +520,16 @@ func (a AVVoiceController) EnableSmartRoutingConsiderationForStreamEnableError(s
 }
 func (a AVVoiceController) EnableTriangleModeForStreamEnableWithCompletion(stream uint64, enable bool, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableTriangleModeForStream:enable:withCompletion:"), stream, enable, _block2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableTriangleModeForStream:enable:withCompletion:"), stream, enable, _block2)
 }
 func (a AVVoiceController) EncodeError(error_ int32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeError:"), error_)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeError:"), error_)
 }
 func (a AVVoiceController) EndpointDetectedAtTime(time float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("endpointDetectedAtTime:"), time)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("endpointDetectedAtTime:"), time)
 }
 func (a AVVoiceController) FinishedRecordingStatus(recording uint64, status int32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("finishedRecording:status:"), recording, status)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("finishedRecording:status:"), recording, status)
 }
 func (a AVVoiceController) GetAveragePowerForStreamForChannel(stream uint64, channel uint64) float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("getAveragePowerForStream:forChannel:"), stream, channel)
@@ -549,11 +549,11 @@ func (a AVVoiceController) GetCurrentStreamState(state uint64) int64 {
 }
 func (a AVVoiceController) GetDeviceLatenciesForStreamWithCompletion(stream uint64, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getDeviceLatenciesForStream:withCompletion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getDeviceLatenciesForStream:withCompletion:"), stream, _block1)
 }
 func (a AVVoiceController) GetInputChannelInfoForStreamCompletion(stream uint64, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getInputChannelInfoForStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getInputChannelInfoForStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) GetPeakPowerForStreamForChannel(stream uint64, channel uint64) float32 {
 	rv := objc.SendIfResponds[float32](a.ID, objc.Sel("getPeakPowerForStream:forChannel:"), stream, channel)
@@ -561,7 +561,7 @@ func (a AVVoiceController) GetPeakPowerForStreamForChannel(stream uint64, channe
 }
 func (a AVVoiceController) GetPlaybackRouteForStreamWithCompletion(stream uint64, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getPlaybackRouteForStream:withCompletion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getPlaybackRouteForStream:withCompletion:"), stream, _block1)
 }
 func (a AVVoiceController) GetPlaybackRouteForStreamWithError(stream uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -590,16 +590,16 @@ func (a AVVoiceController) GetRecordSettingsForStream(stream uint64) objectivec.
 	return objectivec.Object{ID: rv}
 }
 func (a AVVoiceController) HandleAudioHALDeviceWentAway(away uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("handleAudioHALDeviceWentAway:"), away)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("handleAudioHALDeviceWentAway:"), away)
 }
 func (a AVVoiceController) HandlePluginDidPublishDeviceWithDevice(device objectivec.IObject, device2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("handlePluginDidPublishDevice:withDevice:"), device, device2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("handlePluginDidPublishDevice:withDevice:"), device, device2)
 }
 func (a AVVoiceController) HandlePluginDidUnpublishDeviceWithDevice(device objectivec.IObject, device2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("handlePluginDidUnpublishDevice:withDevice:"), device, device2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("handlePluginDidUnpublishDevice:withDevice:"), device, device2)
 }
 func (a AVVoiceController) InterspeechPointDetectedAtTime(time float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("interspeechPointDetectedAtTime:"), time)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("interspeechPointDetectedAtTime:"), time)
 }
 func (a AVVoiceController) IsDuckingSupportedOnPickedRouteForStreamError(stream uint64) (bool, error) {
 	var errorPtr objc.ID
@@ -623,14 +623,14 @@ func (a AVVoiceController) MockPluginEndpoint() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (a AVVoiceController) NotifyEventOccuredError(occured uint64, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("notifyEventOccured:error:"), occured, error_)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyEventOccured:error:"), occured, error_)
 }
 func (a AVVoiceController) NotifyStreamInvalidated(invalidated uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("notifyStreamInvalidated:"), invalidated)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyStreamInvalidated:"), invalidated)
 }
 func (a AVVoiceController) PlayAlertWithOverrideCompletion(alert int32, override int64, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("playAlert:withOverride:completion:"), alert, override, _block2)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("playAlert:withOverride:completion:"), alert, override, _block2)
 }
 func (a AVVoiceController) PlayAlertSoundForTypeOverrideMode(type_ int32, mode int64) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("playAlertSoundForType:overrideMode:"), type_, mode)
@@ -638,7 +638,7 @@ func (a AVVoiceController) PlayAlertSoundForTypeOverrideMode(type_ int32, mode i
 }
 func (a AVVoiceController) PrepareRecordForStreamCompletion(stream objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("prepareRecordForStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("prepareRecordForStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) PrepareRecordForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -655,7 +655,7 @@ func (a AVVoiceController) PrepareRecordForStreamError(stream objectivec.IObject
 }
 func (a AVVoiceController) RemoveStreamCompletion(stream uint64, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("removeStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("removeStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) SetAlertSoundFromURLForType(url foundation.NSURL, type_ int32) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setAlertSoundFromURL:forType:"), url, type_)
@@ -667,7 +667,7 @@ func (a AVVoiceController) SetAnnounceCallsEnabledForStreamEnable(stream uint64,
 }
 func (a AVVoiceController) SetContextCompletion(context objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setContext:completion:"), context, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setContext:completion:"), context, _block1)
 }
 func (a AVVoiceController) SetContextError(context objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
@@ -746,15 +746,15 @@ var _avvoicecontroller_setrecordstatuschangeblock_p0_key byte
 
 func (a AVVoiceController) SetRecordStatusChangeBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setRecordStatusChangeBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRecordStatusChangeBlock:"), _block0)
 }
 func (a AVVoiceController) StartKeepAliveQueueForStreamCompletion(stream uint64, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("startKeepAliveQueueForStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startKeepAliveQueueForStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) StartRecordForStreamCompletion(stream objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("startRecordForStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startRecordForStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) StartRecordForStreamError(stream objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -773,18 +773,18 @@ func (a AVVoiceController) StartRecordWithSettingsCompletionAlertCompletionAudio
 	_block1, _ := NewVoidBlock(completion)
 	_block2, _ := NewVoidBlock(completion2)
 	_block3, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("startRecordWithSettings:completion:alertCompletion:audioCallback:"), settings, _block1, _block2, _block3)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startRecordWithSettings:completion:alertCompletion:audioCallback:"), settings, _block1, _block2, _block3)
 }
 func (a AVVoiceController) StartpointDetected() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("startpointDetected"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("startpointDetected"))
 }
 func (a AVVoiceController) StopKeepAliveQueueForStreamCompletion(stream uint64, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("stopKeepAliveQueueForStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("stopKeepAliveQueueForStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) StopRecordForStreamCompletion(stream uint64, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("stopRecordForStream:completion:"), stream, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("stopRecordForStream:completion:"), stream, _block1)
 }
 func (a AVVoiceController) StopRecordForStreamError(stream uint64) (bool, error) {
 	var errorPtr objc.ID

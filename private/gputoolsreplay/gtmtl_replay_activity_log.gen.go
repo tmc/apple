@@ -172,40 +172,40 @@ func NewGTMTLReplayActivityLogWithValue(init_ bool) GTMTLReplayActivityLog {
 }
 
 func (g GTMTLReplayActivityLog) EnterActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterActivity:"), activity)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterActivity:"), activity)
 }
 func (g GTMTLReplayActivityLog) EnterArgumentBufferDownload() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterArgumentBufferDownload"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterArgumentBufferDownload"))
 }
 func (g GTMTLReplayActivityLog) EnterArgumentBufferUpload() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterArgumentBufferUpload"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterArgumentBufferUpload"))
 }
 func (g GTMTLReplayActivityLog) EnterCollectCountersStatLocationsWithIndex(counters objectivec.IObject, locations uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterCollectCounters:statLocations:withIndex:"), counters, locations, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterCollectCounters:statLocations:withIndex:"), counters, locations, index)
 }
 func (g GTMTLReplayActivityLog) EnterHarvestResourceObjectWithAttributes(attributes objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterHarvestResourceObjectWithAttributes:"), attributes)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterHarvestResourceObjectWithAttributes:"), attributes)
 }
 func (g GTMTLReplayActivityLog) EnterLoadArchiveWithPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterLoadArchiveWithPath:"), path)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterLoadArchiveWithPath:"), path)
 }
 func (g GTMTLReplayActivityLog) EnterMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterMessage:"), message)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterMessage:"), message)
 }
 func (g GTMTLReplayActivityLog) EnterOptimizeRestores() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterOptimizeRestores"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterOptimizeRestores"))
 }
 func (g GTMTLReplayActivityLog) EnterPerformFrameTimingForIndex(index int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterPerformFrameTimingForIndex:"), index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterPerformFrameTimingForIndex:"), index)
 }
 func (g GTMTLReplayActivityLog) EnterRestoreCommandBufferAtIndex(index uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterRestoreCommandBufferAtIndex:"), index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterRestoreCommandBufferAtIndex:"), index)
 }
 func (g GTMTLReplayActivityLog) EnterRestoreResourcesCount(resources []GTResourceRestoreRequest, count int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterRestoreResources:count:"), objc.CArray(resources), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterRestoreResources:count:"), objc.CArray(resources), count)
 }
 func (g GTMTLReplayActivityLog) EnterRewind() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enterRewind"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enterRewind"))
 }
 func (g GTMTLReplayActivityLog) GetBreadcrumbSummary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("getBreadcrumbSummary"))
@@ -216,25 +216,25 @@ func (g GTMTLReplayActivityLog) GetBreadcrumbsAsJSON() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayActivityLog) LeaveActivity() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("leaveActivity"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("leaveActivity"))
 }
 func (g GTMTLReplayActivityLog) LogActivitiesToFile(file objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logActivitiesToFile:"), file)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("logActivitiesToFile:"), file)
 }
 func (g GTMTLReplayActivityLog) LogCommandBufferAtIndex(buffer objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logCommandBuffer:atIndex:"), buffer, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("logCommandBuffer:atIndex:"), buffer, index)
 }
 func (g GTMTLReplayActivityLog) LogCommandBufferWithKey(buffer objectivec.IObject, key uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logCommandBuffer:withKey:"), buffer, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("logCommandBuffer:withKey:"), buffer, key)
 }
 func (g GTMTLReplayActivityLog) LogMTL4QueueCommitOptionsAtIndex(mTL4Queue objectivec.IObject, commit objectivec.IObject, options objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logMTL4Queue:commit:options:atIndex:"), mTL4Queue, commit, options, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("logMTL4Queue:commit:options:atIndex:"), mTL4Queue, commit, options, index)
 }
 func (g GTMTLReplayActivityLog) LogMTL4QueueCommitOptionsWithKeys(mTL4Queue objectivec.IObject, commit objectivec.IObject, options objectivec.IObject, keys objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logMTL4Queue:commit:options:withKeys:"), mTL4Queue, commit, options, keys)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("logMTL4Queue:commit:options:withKeys:"), mTL4Queue, commit, options, keys)
 }
 func (g GTMTLReplayActivityLog) LogSharedCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("logSharedCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("logSharedCommandBuffer:"), buffer)
 }
 func (g GTMTLReplayActivityLog) InitWithValue(init_ bool) GTMTLReplayActivityLog {
 	rv := objc.SendIfResponds[GTMTLReplayActivityLog](g.ID, objc.Sel("init:"), init_)

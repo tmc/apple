@@ -147,10 +147,10 @@ type IMPSCNNConvolutionTranspose interface {
 
 	EncodeToCommandBufferSourceImageConvolutionGradientState(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState) IMPSImage
 	EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, destinationImage IMPSImage)
-	EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState *MPSCNNConvolutionTransposeGradientState, isTemporary bool) IMPSImage
+	EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState *objc.ID, isTemporary bool) IMPSImage
 	EncodeBatchToCommandBufferSourceImagesConvolutionGradientStates(commandBuffer metal.MTLCommandBuffer, sourceImage MPSImageBatch, convolutionGradientState MPSCNNConvolutionGradientStateBatch) MPSImageBatch
 	EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImage MPSImageBatch, convolutionGradientState MPSCNNConvolutionGradientStateBatch, destinationImage MPSImageBatch)
-	EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, convolutionGradientStates MPSCNNConvolutionGradientStateBatch, outStates MPSCNNConvolutionTransposeGradientStateBatch, isTemporary bool) MPSImageBatch
+	EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, convolutionGradientStates MPSCNNConvolutionGradientStateBatch, outStates *objc.ID, isTemporary bool) MPSImageBatch
 	ExportWeightsAndBiasesWithCommandBufferResultStateCanBeTemporary(commandBuffer metal.MTLCommandBuffer, resultStateCanBeTemporary bool) IMPSCNNConvolutionWeightsAndBiasesState
 	ReloadWeightsAndBiasesWithCommandBufferState(commandBuffer metal.MTLCommandBuffer, state IMPSCNNConvolutionWeightsAndBiasesState)
 	ReloadWeightsAndBiasesFromDataSource()
@@ -258,11 +258,11 @@ func (c MPSCNNConvolutionTranspose) EncodeToCommandBufferSourceImageConvolutionG
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/encode(commandBuffer:sourceImage:convolutionGradientState:destinationImage:)
 func (c MPSCNNConvolutionTranspose) EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, destinationImage IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:convolutionGradientState:destinationImage:"), commandBuffer, sourceImage, convolutionGradientState, destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:convolutionGradientState:destinationImage:"), commandBuffer, sourceImage, convolutionGradientState, destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/encode(commandBuffer:sourceImage:convolutionGradientState:destinationState:destinationStateIsTemporary:)
-func (c MPSCNNConvolutionTranspose) EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState *MPSCNNConvolutionTransposeGradientState, isTemporary bool) IMPSImage {
+func (c MPSCNNConvolutionTranspose) EncodeToCommandBufferSourceImageConvolutionGradientStateDestinationStateDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, convolutionGradientState IMPSCNNConvolutionGradientState, outState *objc.ID, isTemporary bool) IMPSImage {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:convolutionGradientState:destinationState:destinationStateIsTemporary:"), commandBuffer, sourceImage, convolutionGradientState, unsafe.Pointer(outState), isTemporary)
 	return MPSImageFromID(rv)
 }
@@ -275,12 +275,12 @@ func (c MPSCNNConvolutionTranspose) EncodeBatchToCommandBufferSourceImagesConvol
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/encodeBatch(commandBuffer:sourceImages:convolutionGradientStates:destinationImages:)
 func (c MPSCNNConvolutionTranspose) EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImage MPSImageBatch, convolutionGradientState MPSCNNConvolutionGradientStateBatch, destinationImage MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:convolutionGradientStates:destinationImages:"), commandBuffer, sourceImage, convolutionGradientState, destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:convolutionGradientStates:destinationImages:"), commandBuffer, sourceImage, convolutionGradientState, destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/encodeBatch(commandBuffer:sourceImages:convolutionGradientStates:destinationStates:destinationStateIsTemporary:)
-func (c MPSCNNConvolutionTranspose) EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, convolutionGradientStates MPSCNNConvolutionGradientStateBatch, outStates MPSCNNConvolutionTransposeGradientStateBatch, isTemporary bool) MPSImageBatch {
-	rv := objc.Send[MPSImageBatch](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:convolutionGradientStates:destinationStates:destinationStateIsTemporary:"), commandBuffer, sourceImages, convolutionGradientStates, outStates, isTemporary)
+func (c MPSCNNConvolutionTranspose) EncodeBatchToCommandBufferSourceImagesConvolutionGradientStatesDestinationStatesDestinationStateIsTemporary(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, convolutionGradientStates MPSCNNConvolutionGradientStateBatch, outStates *objc.ID, isTemporary bool) MPSImageBatch {
+	rv := objc.Send[MPSImageBatch](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:convolutionGradientStates:destinationStates:destinationStateIsTemporary:"), commandBuffer, sourceImages, convolutionGradientStates, unsafe.Pointer(outStates), isTemporary)
 	return MPSImageBatch(rv)
 }
 
@@ -292,12 +292,12 @@ func (c MPSCNNConvolutionTranspose) ExportWeightsAndBiasesWithCommandBufferResul
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/reloadWeightsAndBiases(with:state:)
 func (c MPSCNNConvolutionTranspose) ReloadWeightsAndBiasesWithCommandBufferState(commandBuffer metal.MTLCommandBuffer, state IMPSCNNConvolutionWeightsAndBiasesState) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:state:"), commandBuffer, state)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:state:"), commandBuffer, state)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/reloadWeightsAndBiasesFromDataSource()
 func (c MPSCNNConvolutionTranspose) ReloadWeightsAndBiasesFromDataSource() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesFromDataSource"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesFromDataSource"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionTranspose/groups

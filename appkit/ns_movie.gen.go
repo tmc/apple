@@ -120,5 +120,5 @@ func NewMovieWithMovie(movie *uintptr) NSMovie {
 }
 
 func (m NSMovie) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }

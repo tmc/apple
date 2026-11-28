@@ -145,7 +145,7 @@ func (t TTSRuleReplacement) EffectiveIndex() uint64 {
 }
 func (t TTSRuleReplacement) SetPostMatch(match VoidHandler) {
 	_block0, _ := NewVoidBlock(match)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setPostMatch:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setPostMatch:"), _block0)
 }
 
 func (t TTSRuleReplacement) Group() ITTSRuleGroup {

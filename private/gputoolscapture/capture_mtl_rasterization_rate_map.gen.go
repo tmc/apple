@@ -152,7 +152,7 @@ func NewCaptureMTLRasterizationRateMapWithBaseObjectCaptureDevice(object objecti
 }
 
 func (c CaptureMTLRasterizationRateMap) CopyParameterDataToBufferOffset(buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyParameterDataToBuffer:offset:"), buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyParameterDataToBuffer:offset:"), buffer, offset)
 }
 func (c CaptureMTLRasterizationRateMap) FormattedDescription(description uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("formattedDescription:"), description)
@@ -171,10 +171,10 @@ func (c CaptureMTLRasterizationRateMap) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLRasterizationRateMap) ResetUsingDescriptor(descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("resetUsingDescriptor:"), descriptor)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("resetUsingDescriptor:"), descriptor)
 }
 func (c CaptureMTLRasterizationRateMap) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLRasterizationRateMap) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLRasterizationRateMap {
 	rv := objc.SendIfResponds[CaptureMTLRasterizationRateMap](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

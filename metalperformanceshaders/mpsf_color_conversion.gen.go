@@ -593,7 +593,7 @@ func (f MPSFColorConversion) EffectiveRangeChecked(inputRange MPSFunctions_AABB)
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize1DTexture1(_:)
 func (f MPSFColorConversion) Initialize1DTexture1(tex metal.MTLTexture) {
-	objc.Send[objc.ID](f.ID, objc.Sel("initialize1DTexture1:"), tex)
+	objc.Send[struct{}](f.ID, objc.Sel("initialize1DTexture1:"), tex)
 }
 
 // Initialize1DTexture1Checked calls Initialize1DTexture1 if the receiver responds to initialize1DTexture1:.
@@ -613,7 +613,7 @@ func (f MPSFColorConversion) Initialize1DTexture1Checked(tex metal.MTLTexture) e
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize3DTexture1(_:)
 func (f MPSFColorConversion) Initialize3DTexture1(tex metal.MTLTexture) {
-	objc.Send[objc.ID](f.ID, objc.Sel("initialize3DTexture1:"), tex)
+	objc.Send[struct{}](f.ID, objc.Sel("initialize3DTexture1:"), tex)
 }
 
 // Initialize3DTexture1Checked calls Initialize3DTexture1 if the receiver responds to initialize3DTexture1:.
@@ -633,7 +633,7 @@ func (f MPSFColorConversion) Initialize3DTexture1Checked(tex metal.MTLTexture) e
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSFColorConversion/initialize3DTexture2(_:)
 func (f MPSFColorConversion) Initialize3DTexture2(tex metal.MTLTexture) {
-	objc.Send[objc.ID](f.ID, objc.Sel("initialize3DTexture2:"), tex)
+	objc.Send[struct{}](f.ID, objc.Sel("initialize3DTexture2:"), tex)
 }
 
 // Initialize3DTexture2Checked calls Initialize3DTexture2 if the receiver responds to initialize3DTexture2:.

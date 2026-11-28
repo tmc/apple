@@ -105,7 +105,7 @@ func NewVMUScanOverlayWithScanner(scanner objectivec.IObject) VMUScanOverlay {
 
 func (v VMUScanOverlay) AddMetadataRefinementRule(rule VoidHandler) {
 	_block0, _ := NewVoidBlock(rule)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addMetadataRefinementRule:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addMetadataRefinementRule:"), _block0)
 }
 func (v VMUScanOverlay) InitWithScanner(scanner objectivec.IObject) VMUScanOverlay {
 	rv := objc.SendIfResponds[VMUScanOverlay](v.ID, objc.Sel("initWithScanner:"), scanner)

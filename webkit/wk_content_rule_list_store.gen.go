@@ -201,7 +201,7 @@ func NewContentRuleListStoreWithURL(url foundation.NSURL) WKContentRuleListStore
 // [Creating a content blocker]: https://developer.apple.com/documentation/SafariServices/creating-a-content-blocker
 func (c WKContentRuleListStore) CompileContentRuleListForIdentifierEncodedContentRuleListCompletionHandler(identifier string, encodedContentRuleList string, completionHandler WKContentRuleListErrorHandler) {
 	_block2, _ := NewWKContentRuleListErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("compileContentRuleListForIdentifier:encodedContentRuleList:completionHandler:"), objc.String(identifier), objc.String(encodedContentRuleList), _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("compileContentRuleListForIdentifier:encodedContentRuleList:completionHandler:"), objc.String(identifier), objc.String(encodedContentRuleList), _block2)
 }
 
 // Removes a rule list from the current data store asynchronously.
@@ -221,7 +221,7 @@ func (c WKContentRuleListStore) CompileContentRuleListForIdentifierEncodedConten
 // See: https://developer.apple.com/documentation/WebKit/WKContentRuleListStore/removeContentRuleList(forIdentifier:completionHandler:)
 func (c WKContentRuleListStore) RemoveContentRuleListForIdentifierCompletionHandler(identifier string, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("removeContentRuleListForIdentifier:completionHandler:"), objc.String(identifier), _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("removeContentRuleListForIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 
 // Fetches the identifiers for all rule lists in the store asynchronously.
@@ -237,7 +237,7 @@ func (c WKContentRuleListStore) RemoveContentRuleListForIdentifierCompletionHand
 // See: https://developer.apple.com/documentation/WebKit/WKContentRuleListStore/getAvailableContentRuleListIdentifiers(_:)
 func (c WKContentRuleListStore) GetAvailableContentRuleListIdentifiers(completionHandler stringArrayHandler) {
 	_block0, _ := NewstringArrayBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("getAvailableContentRuleListIdentifiers:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("getAvailableContentRuleListIdentifiers:"), _block0)
 }
 
 // Searches asynchronously for a specific rule list in the data store.
@@ -254,7 +254,7 @@ func (c WKContentRuleListStore) GetAvailableContentRuleListIdentifiers(completio
 // See: https://developer.apple.com/documentation/WebKit/WKContentRuleListStore/lookUpContentRuleList(forIdentifier:completionHandler:)
 func (c WKContentRuleListStore) LookUpContentRuleListForIdentifierCompletionHandler(identifier string, completionHandler WKContentRuleListErrorHandler) {
 	_block1, _ := NewWKContentRuleListErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("lookUpContentRuleListForIdentifier:completionHandler:"), objc.String(identifier), _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("lookUpContentRuleListForIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 
 // Returns the default content rule list store.

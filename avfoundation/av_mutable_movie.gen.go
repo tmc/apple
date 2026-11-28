@@ -802,7 +802,7 @@ func (m AVMutableMovie) AddMutableTracksCopyingSettingsFromTracksOptions(existin
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/removeTrack(_:)
 func (m AVMutableMovie) RemoveTrack(track IAVMovieTrack) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTrack:"), track)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTrack:"), track)
 }
 
 // Adds an empty time range to a movie.
@@ -815,7 +815,7 @@ func (m AVMutableMovie) RemoveTrack(track IAVMovieTrack) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/insertEmptyTimeRange(_:)
 func (m AVMutableMovie) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
 }
 
 // Inserts all of the tracks in a specified time range of an asset into a
@@ -859,7 +859,7 @@ func (m AVMutableMovie) InsertTimeRangeOfAssetAtTimeCopySampleDataError(timeRang
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/scale(_:toDuration:)
 func (m AVMutableMovie) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
-	objc.Send[objc.ID](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
 }
 
 // Removes the specified time range from a movie.
@@ -868,7 +868,7 @@ func (m AVMutableMovie) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovie/removeTimeRange(_:)
 func (m AVMutableMovie) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
 }
 
 // Returns an array of metadata items from the container with the specified

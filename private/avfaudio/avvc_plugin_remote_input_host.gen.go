@@ -4,6 +4,7 @@ package avfaudio
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -85,7 +86,7 @@ type IAVVCPluginRemoteInputHost interface {
 
 	// Topic: Methods
 
-	AllBundles(bundles []objectivec.IObject) objectivec.IObject
+	AllBundles(bundles *objc.ID) objectivec.IObject
 	FindDeviceWithIdentifier(identifier objectivec.IObject) objectivec.IObject
 	FindFirstBluetoothDevice() objectivec.IObject
 	InputPluginDidPublishDevice(plugin objectivec.IObject, device objectivec.IObject)
@@ -116,8 +117,8 @@ func NewAVVCPluginRemoteInputHost() AVVCPluginRemoteInputHost {
 	return rv
 }
 
-func (a AVVCPluginRemoteInputHost) AllBundles(bundles []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("allBundles:"), objectivec.IObjectSliceToNSArray(bundles))
+func (a AVVCPluginRemoteInputHost) AllBundles(bundles *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("allBundles:"), unsafe.Pointer(bundles))
 	return objectivec.Object{ID: rv}
 }
 func (a AVVCPluginRemoteInputHost) FindDeviceWithIdentifier(identifier objectivec.IObject) objectivec.IObject {
@@ -129,20 +130,20 @@ func (a AVVCPluginRemoteInputHost) FindFirstBluetoothDevice() objectivec.IObject
 	return objectivec.Object{ID: rv}
 }
 func (a AVVCPluginRemoteInputHost) InputPluginDidPublishDevice(plugin objectivec.IObject, device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("inputPlugin:didPublishDevice:"), plugin, device)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("inputPlugin:didPublishDevice:"), plugin, device)
 }
 func (a AVVCPluginRemoteInputHost) InputPluginDidUnpublishDevice(plugin objectivec.IObject, device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("inputPlugin:didUnpublishDevice:"), plugin, device)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("inputPlugin:didUnpublishDevice:"), plugin, device)
 }
 func (a AVVCPluginRemoteInputHost) InvalidatePlugins() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("invalidatePlugins"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("invalidatePlugins"))
 }
 func (a AVVCPluginRemoteInputHost) MockPluginEndpoint() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("mockPluginEndpoint"))
 	return objectivec.Object{ID: rv}
 }
 func (a AVVCPluginRemoteInputHost) SetParentVoiceController(controller objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setParentVoiceController:"), controller)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setParentVoiceController:"), controller)
 }
 
 func (a AVVCPluginRemoteInputHost) MMotherController() IAVVoiceController {

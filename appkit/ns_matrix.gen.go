@@ -814,7 +814,7 @@ func (m NSMatrix) InitWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/addColumn()
 func (m NSMatrix) AddColumn() {
-	objc.Send[objc.ID](m.ID, objc.Sel("addColumn"))
+	objc.Send[struct{}](m.ID, objc.Sel("addColumn"))
 }
 
 // Adds a new column of cells to the right of the last column, using the given
@@ -835,7 +835,7 @@ func (m NSMatrix) AddColumn() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/addColumn(with:)
 func (m NSMatrix) AddColumnWithCells(newCells []NSCell) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addColumnWithCells:"), objectivec.IObjectSliceToNSArray(newCells))
+	objc.Send[struct{}](m.ID, objc.Sel("addColumnWithCells:"), objectivec.IObjectSliceToNSArray(newCells))
 }
 
 // Adds a new row of cells below the last row.
@@ -857,7 +857,7 @@ func (m NSMatrix) AddColumnWithCells(newCells []NSCell) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/addRow()
 func (m NSMatrix) AddRow() {
-	objc.Send[objc.ID](m.ID, objc.Sel("addRow"))
+	objc.Send[struct{}](m.ID, objc.Sel("addRow"))
 }
 
 // Adds a new row of cells below the last row, using the specified cells.
@@ -877,7 +877,7 @@ func (m NSMatrix) AddRow() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/addRow(with:)
 func (m NSMatrix) AddRowWithCells(newCells []NSCell) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addRowWithCells:"), objectivec.IObjectSliceToNSArray(newCells))
+	objc.Send[struct{}](m.ID, objc.Sel("addRowWithCells:"), objectivec.IObjectSliceToNSArray(newCells))
 }
 
 // Returns the frame rectangle of the cell that would be drawn at the
@@ -906,7 +906,7 @@ func (m NSMatrix) CellFrameAtRowColumn(row int, col int) corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/getNumberOfRows(_:columns:)
 func (m NSMatrix) GetNumberOfRowsColumns(rowCount *int, colCount *int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("getNumberOfRows:columns:"), rowCount, colCount)
+	objc.Send[struct{}](m.ID, objc.Sel("getNumberOfRows:columns:"), rowCount, colCount)
 }
 
 // Inserts a new column of cells at the specified location.
@@ -929,7 +929,7 @@ func (m NSMatrix) GetNumberOfRowsColumns(rowCount *int, colCount *int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/insertColumn(_:)
 func (m NSMatrix) InsertColumn(column int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertColumn:"), column)
+	objc.Send[struct{}](m.ID, objc.Sel("insertColumn:"), column)
 }
 
 // Inserts a new column of cells before the specified column, using the given
@@ -957,7 +957,7 @@ func (m NSMatrix) InsertColumn(column int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/insertColumn(_:with:)
 func (m NSMatrix) InsertColumnWithCells(column int, newCells []NSCell) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertColumn:withCells:"), column, objectivec.IObjectSliceToNSArray(newCells))
+	objc.Send[struct{}](m.ID, objc.Sel("insertColumn:withCells:"), column, objectivec.IObjectSliceToNSArray(newCells))
 }
 
 // Inserts a new row of cells before the specified row.
@@ -980,7 +980,7 @@ func (m NSMatrix) InsertColumnWithCells(column int, newCells []NSCell) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/insertRow(_:)
 func (m NSMatrix) InsertRow(row int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertRow:"), row)
+	objc.Send[struct{}](m.ID, objc.Sel("insertRow:"), row)
 }
 
 // Inserts a new row of cells before the specified row, using the given cells.
@@ -1007,7 +1007,7 @@ func (m NSMatrix) InsertRow(row int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/insertRow(_:with:)
 func (m NSMatrix) InsertRowWithCells(row int, newCells []NSCell) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertRow:withCells:"), row, objectivec.IObjectSliceToNSArray(newCells))
+	objc.Send[struct{}](m.ID, objc.Sel("insertRow:withCells:"), row, objectivec.IObjectSliceToNSArray(newCells))
 }
 
 // Creates a new cell at the location specified by the given row and column in
@@ -1049,7 +1049,7 @@ func (m NSMatrix) MakeCellAtRowColumn(row int, col int) INSCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/putCell(_:atRow:column:)
 func (m NSMatrix) PutCellAtRowColumn(newCell INSCell, row int, col int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("putCell:atRow:column:"), newCell, row, col)
+	objc.Send[struct{}](m.ID, objc.Sel("putCell:atRow:column:"), newCell, row, col)
 }
 
 // Removes the specified column at from the receiver.
@@ -1064,7 +1064,7 @@ func (m NSMatrix) PutCellAtRowColumn(newCell INSCell, row int, col int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/removeColumn(_:)
 func (m NSMatrix) RemoveColumn(col int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeColumn:"), col)
+	objc.Send[struct{}](m.ID, objc.Sel("removeColumn:"), col)
 }
 
 // Removes the specified row from the receiver.
@@ -1079,7 +1079,7 @@ func (m NSMatrix) RemoveColumn(col int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/removeRow(_:)
 func (m NSMatrix) RemoveRow(row int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeRow:"), row)
+	objc.Send[struct{}](m.ID, objc.Sel("removeRow:"), row)
 }
 
 // Changes the number of rows and columns in the receiver.
@@ -1098,7 +1098,7 @@ func (m NSMatrix) RemoveRow(row int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/renewRows(_:columns:)
 func (m NSMatrix) RenewRowsColumns(newRows int, newCols int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("renewRows:columns:"), newRows, newCols)
+	objc.Send[struct{}](m.ID, objc.Sel("renewRows:columns:"), newRows, newCols)
 }
 
 // Sorts the receiver’s cells in ascending order as defined by the specified
@@ -1117,7 +1117,7 @@ func (m NSMatrix) RenewRowsColumns(newRows int, newCols int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/sort(using:context:)
 func (m NSMatrix) SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe.Pointer) int, context unsafe.Pointer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingFunction:context:"), compare, context)
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingFunction:context:"), compare, context)
 }
 
 // Sorts the receiver’s cells in ascending order as defined by the
@@ -1136,7 +1136,7 @@ func (m NSMatrix) SortUsingFunctionContext(compare func(objc.ID, objc.ID, unsafe
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/sort(using:)
 func (m NSMatrix) SortUsingSelector(comparator objc.SEL) {
-	objc.Send[objc.ID](m.ID, objc.Sel("sortUsingSelector:"), comparator)
+	objc.Send[struct{}](m.ID, objc.Sel("sortUsingSelector:"), comparator)
 }
 
 // Indicates whether the specified point lies within one of the cells of the
@@ -1207,7 +1207,7 @@ func (m NSMatrix) GetRowColumnOfCell(cell NSCell) (int, int, bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/setState(_:atRow:column:)
 func (m NSMatrix) SetStateAtRowColumn(value int, row int, col int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setState:atRow:column:"), value, row, col)
+	objc.Send[struct{}](m.ID, objc.Sel("setState:atRow:column:"), value, row, col)
 }
 
 // Sets the tooltip for the cell.
@@ -1218,7 +1218,7 @@ func (m NSMatrix) SetStateAtRowColumn(value int, row int, col int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/setToolTip(_:for:)
 func (m NSMatrix) SetToolTipForCell(toolTipString string, cell INSCell) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setToolTip:forCell:"), objc.String(toolTipString), cell)
+	objc.Send[struct{}](m.ID, objc.Sel("setToolTip:forCell:"), objc.String(toolTipString), cell)
 }
 
 // Returns the tooltip for the specified cell.
@@ -1250,7 +1250,7 @@ func (m NSMatrix) ToolTipForCell(cell INSCell) string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/selectCell(atRow:column:)
 func (m NSMatrix) SelectCellAtRowColumn(row int, col int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("selectCellAtRow:column:"), row, col)
+	objc.Send[struct{}](m.ID, objc.Sel("selectCellAtRow:column:"), row, col)
 }
 
 // Selects the last cell with the given tag.
@@ -1302,7 +1302,7 @@ func (m NSMatrix) SelectCellWithTag(tag int) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/setSelectionFrom(_:to:anchor:highlight:)
 func (m NSMatrix) SetSelectionFromToAnchorHighlight(startPos int, endPos int, anchorPos int, lit bool) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setSelectionFrom:to:anchor:highlight:"), startPos, endPos, anchorPos, lit)
+	objc.Send[struct{}](m.ID, objc.Sel("setSelectionFrom:to:anchor:highlight:"), startPos, endPos, anchorPos, lit)
 }
 
 // Deselects all cells in the receiver and, if necessary, redisplays the
@@ -1315,7 +1315,7 @@ func (m NSMatrix) SetSelectionFromToAnchorHighlight(startPos int, endPos int, an
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/deselectAllCells()
 func (m NSMatrix) DeselectAllCells() {
-	objc.Send[objc.ID](m.ID, objc.Sel("deselectAllCells"))
+	objc.Send[struct{}](m.ID, objc.Sel("deselectAllCells"))
 }
 
 // Deselects the selected cell or cells.
@@ -1328,7 +1328,7 @@ func (m NSMatrix) DeselectAllCells() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/deselectSelectedCell()
 func (m NSMatrix) DeselectSelectedCell() {
-	objc.Send[objc.ID](m.ID, objc.Sel("deselectSelectedCell"))
+	objc.Send[struct{}](m.ID, objc.Sel("deselectSelectedCell"))
 }
 
 // Returns the cell at the specified row and column.
@@ -1372,7 +1372,7 @@ func (m NSMatrix) CellWithTag(tag int) INSCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/selectText(_:)
 func (m NSMatrix) SelectText(sender objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("selectText:"), sender)
+	objc.Send[struct{}](m.ID, objc.Sel("selectText:"), sender)
 }
 
 // Selects the text in the cell at the specified location and returns the
@@ -1443,7 +1443,7 @@ func (m NSMatrix) TextShouldBeginEditing(textObject INSText) bool {
 //
 // [textDidBeginEditingNotification]: https://developer.apple.com/documentation/AppKit/NSControl/textDidBeginEditingNotification
 func (m NSMatrix) TextDidBeginEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](m.ID, objc.Sel("textDidBeginEditing:"), notification)
+	objc.Send[struct{}](m.ID, objc.Sel("textDidBeginEditing:"), notification)
 }
 
 // Invoked when a key-down event or paste operation occurs that changes the
@@ -1467,7 +1467,7 @@ func (m NSMatrix) TextDidBeginEditing(notification foundation.NSNotification) {
 //
 // [textDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSControl/textDidChangeNotification
 func (m NSMatrix) TextDidChange(notification foundation.NSNotification) {
-	objc.Send[objc.ID](m.ID, objc.Sel("textDidChange:"), notification)
+	objc.Send[struct{}](m.ID, objc.Sel("textDidChange:"), notification)
 }
 
 // Requests permission to end editing.
@@ -1522,7 +1522,7 @@ func (m NSMatrix) TextShouldEndEditing(textObject INSText) bool {
 //
 // [textDidEndEditingNotification]: https://developer.apple.com/documentation/AppKit/NSControl/textDidEndEditingNotification
 func (m NSMatrix) TextDidEndEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](m.ID, objc.Sel("textDidEndEditing:"), notification)
+	objc.Send[struct{}](m.ID, objc.Sel("textDidEndEditing:"), notification)
 }
 
 // Specifies whether the receiver’s size information is validated.
@@ -1535,7 +1535,7 @@ func (m NSMatrix) TextDidEndEditing(notification foundation.NSNotification) {
 //
 // [calcSize()]: https://developer.apple.com/documentation/AppKit/NSControl/calcSize()
 func (m NSMatrix) SetValidateSize(flag bool) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setValidateSize:"), flag)
+	objc.Send[struct{}](m.ID, objc.Sel("setValidateSize:"), flag)
 }
 
 // Changes the width and the height of the receiver’s frame so it exactly
@@ -1547,7 +1547,7 @@ func (m NSMatrix) SetValidateSize(flag bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/sizeToCells()
 func (m NSMatrix) SizeToCells() {
-	objc.Send[objc.ID](m.ID, objc.Sel("sizeToCells"))
+	objc.Send[struct{}](m.ID, objc.Sel("sizeToCells"))
 }
 
 // Specifies whether the cells in the matrix are scrollable.
@@ -1559,7 +1559,7 @@ func (m NSMatrix) SizeToCells() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/setScrollable(_:)
 func (m NSMatrix) SetScrollable(flag bool) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setScrollable:"), flag)
+	objc.Send[struct{}](m.ID, objc.Sel("setScrollable:"), flag)
 }
 
 // Scrolls the receiver so the specified cell is visible.
@@ -1575,7 +1575,7 @@ func (m NSMatrix) SetScrollable(flag bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/scrollCellToVisible(atRow:column:)
 func (m NSMatrix) ScrollCellToVisibleAtRowColumn(row int, col int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("scrollCellToVisibleAtRow:column:"), row, col)
+	objc.Send[struct{}](m.ID, objc.Sel("scrollCellToVisibleAtRow:column:"), row, col)
 }
 
 // Displays the cell at the specified row and column.
@@ -1586,7 +1586,7 @@ func (m NSMatrix) ScrollCellToVisibleAtRowColumn(row int, col int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/drawCell(atRow:column:)
 func (m NSMatrix) DrawCellAtRowColumn(row int, col int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("drawCellAtRow:column:"), row, col)
+	objc.Send[struct{}](m.ID, objc.Sel("drawCellAtRow:column:"), row, col)
 }
 
 // Highlights or unhighlights the cell at the specified row and column
@@ -1600,7 +1600,7 @@ func (m NSMatrix) DrawCellAtRowColumn(row int, col int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/highlightCell(_:atRow:column:)
 func (m NSMatrix) HighlightCellAtRowColumn(flag bool, row int, col int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("highlightCell:atRow:column:"), flag, row, col)
+	objc.Send[struct{}](m.ID, objc.Sel("highlightCell:atRow:column:"), flag, row, col)
 }
 
 // If the selected cell has both an action and a target, sends its action to
@@ -1653,7 +1653,7 @@ func (m NSMatrix) SendAction() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/sendAction(_:to:forAllCells:)
 func (m NSMatrix) SendActionToForAllCells(selector objc.SEL, object objectivec.IObject, flag bool) {
-	objc.Send[objc.ID](m.ID, objc.Sel("sendAction:to:forAllCells:"), selector, object, flag)
+	objc.Send[struct{}](m.ID, objc.Sel("sendAction:to:forAllCells:"), selector, object, flag)
 }
 
 // Sends the double-click action message to the target of the receiver.
@@ -1674,7 +1674,7 @@ func (m NSMatrix) SendActionToForAllCells(selector objc.SEL, object objectivec.I
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/sendDoubleAction()
 func (m NSMatrix) SendDoubleAction() {
-	objc.Send[objc.ID](m.ID, objc.Sel("sendDoubleAction"))
+	objc.Send[struct{}](m.ID, objc.Sel("sendDoubleAction"))
 }
 
 // Returns a Boolean value that indicates whether the sender should be

@@ -301,7 +301,7 @@ func (s NSSharingCollaborationModeRestriction) InitWithDisabledModeAlertTitleAle
 	return rv
 }
 func (s NSSharingCollaborationModeRestriction) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The label on the alert button which will simply confirm that the alert was

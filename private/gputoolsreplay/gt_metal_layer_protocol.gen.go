@@ -23,7 +23,7 @@ type GTMetalLayer interface {
 	Bounds() corefoundation.CGRect
 
 	// Colorspace protocol.
-	Colorspace() CGColorSpace
+	Colorspace() coregraphics.CGColorSpaceRef
 
 	// ContentsScale protocol.
 	ContentsScale() float64
@@ -105,8 +105,8 @@ func (o GTMetalLayerObject) Bounds() corefoundation.CGRect {
 	rv := objc.SendIfResponds[corefoundation.CGRect](o.ID, objc.Sel("bounds"))
 	return rv
 }
-func (o GTMetalLayerObject) Colorspace() CGColorSpace {
-	rv := objc.SendIfResponds[CGColorSpace](o.ID, objc.Sel("colorspace"))
+func (o GTMetalLayerObject) Colorspace() coregraphics.CGColorSpaceRef {
+	rv := objc.SendIfResponds[coregraphics.CGColorSpaceRef](o.ID, objc.Sel("colorspace"))
 	return rv
 }
 func (o GTMetalLayerObject) ContentsScale() float64 {

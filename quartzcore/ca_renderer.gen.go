@@ -230,7 +230,7 @@ func NewRendererWithMTLTextureOptions(tex metal.MTLTexture, dict foundation.INSD
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARenderer/beginFrame(atTime:timeStamp:)
 func (r CARenderer) BeginFrameAtTimeTimeStamp(t corefoundation.CFTimeInterval, ts *corevideo.CVTimeStamp) {
-	objc.Send[objc.ID](r.ID, objc.Sel("beginFrameAtTime:timeStamp:"), t, unsafe.Pointer(ts))
+	objc.Send[struct{}](r.ID, objc.Sel("beginFrameAtTime:timeStamp:"), t, unsafe.Pointer(ts))
 }
 
 // Returns the bounds of the update region that contains all pixels that will
@@ -257,14 +257,14 @@ func (r CARenderer) UpdateBounds() corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARenderer/addUpdate(_:)
 func (r_ CARenderer) AddUpdateRect(r corefoundation.CGRect) {
-	objc.Send[objc.ID](r_.ID, objc.Sel("addUpdateRect:"), r)
+	objc.Send[struct{}](r_.ID, objc.Sel("addUpdateRect:"), r)
 }
 
 // Render the update region of the current frame to the target context.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARenderer/render()
 func (r CARenderer) Render() {
-	objc.Send[objc.ID](r.ID, objc.Sel("render"))
+	objc.Send[struct{}](r.ID, objc.Sel("render"))
 }
 
 // Returns the time at which the next update should happen.
@@ -289,12 +289,12 @@ func (r CARenderer) NextFrameTime() corefoundation.CFTimeInterval {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARenderer/endFrame()
 func (r CARenderer) EndFrame() {
-	objc.Send[objc.ID](r.ID, objc.Sel("endFrame"))
+	objc.Send[struct{}](r.ID, objc.Sel("endFrame"))
 }
 
 // See: https://developer.apple.com/documentation/QuartzCore/CARenderer/setDestination(_:)
 func (r CARenderer) SetDestination(tex metal.MTLTexture) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setDestination:"), tex)
+	objc.Send[struct{}](r.ID, objc.Sel("setDestination:"), tex)
 }
 
 // The root layer of the layer-tree the receiver should render.

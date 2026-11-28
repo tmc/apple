@@ -132,7 +132,7 @@ type IDvtVMUTask interface {
 	CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAncestorForkCorpseRetryTimeError(options uint32, seconds uint64, ancestor *bool, time uint64) (objectivec.IObject, error)
 	CreateSymbolicatorWithFlagsAndNotification(flags uint32, notification VoidHandler) CSTypeRef
 	ExclaveType() uint64
-	HasStartedWithErrorString(string_ []objectivec.IObject) bool
+	HasStartedWithErrorString(string_ *objc.ID) bool
 	IoSurfaceDescriptions() objectivec.IObject
 	IsCore() bool
 	IsCorpse() bool
@@ -225,8 +225,8 @@ func (d DvtVMUTask) ExclaveType() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("exclaveType"))
 	return rv
 }
-func (d DvtVMUTask) HasStartedWithErrorString(string_ []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasStartedWithErrorString:"), objectivec.IObjectSliceToNSArray(string_))
+func (d DvtVMUTask) HasStartedWithErrorString(string_ *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasStartedWithErrorString:"), unsafe.Pointer(string_))
 	return rv
 }
 func (d DvtVMUTask) IoSurfaceDescriptions() objectivec.IObject {

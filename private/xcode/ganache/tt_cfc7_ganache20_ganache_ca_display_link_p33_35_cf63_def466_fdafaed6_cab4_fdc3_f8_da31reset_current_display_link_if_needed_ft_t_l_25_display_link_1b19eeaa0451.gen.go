@@ -77,5 +77,5 @@ func (d DisplayLinkCallbackTarget) Autorelease() DisplayLinkCallbackTarget {
 }
 
 func (d DisplayLinkCallbackTarget) DisplayLinkCallbackWithDisplayLink(link objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("displayLinkCallbackWithDisplayLink:"), link)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("displayLinkCallbackWithDisplayLink:"), link)
 }

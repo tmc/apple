@@ -110,13 +110,13 @@ func NewCPXEventDispatcher() CPXEventDispatcher {
 }
 
 func (c CPXEventDispatcher) PostBackgroundEvent(event *SLSEventRecord) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("postBackgroundEvent:"), unsafe.Pointer(event))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("postBackgroundEvent:"), unsafe.Pointer(event))
 }
 func (c CPXEventDispatcher) PostEventToConnectionID(event *SLSEventRecord, id uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("postEvent:toConnectionID:"), unsafe.Pointer(event), id)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("postEvent:toConnectionID:"), unsafe.Pointer(event), id)
 }
 func (c CPXEventDispatcher) PostEventToDestination(event *SLSEventRecord, destination objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("postEvent:toDestination:"), unsafe.Pointer(event), destination)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("postEvent:toDestination:"), unsafe.Pointer(event), destination)
 }
 
 func (c CPXEventDispatcher) DebugDescription() string {

@@ -110,7 +110,7 @@ func NewVZDRMLayerWithParentLayer(layer objectivec.IObject) VZDRMLayer {
 }
 
 func (v VZDRMLayer) LayerDidResize(resize corefoundation.CGSize) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("layerDidResize:"), resize)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("layerDidResize:"), resize)
 }
 func (v VZDRMLayer) InitForTestingContent(testing objectivec.IObject, content objectivec.IObject) VZDRMLayer {
 	rv := objc.SendIfResponds[VZDRMLayer](v.ID, objc.Sel("initForTesting:content:"), testing, content)

@@ -112,7 +112,7 @@ func NewDYShaderBinaryRangeInfoWithCoder(coder objectivec.IObject) DYShaderBinar
 }
 
 func (d DYShaderBinaryRangeInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderBinaryRangeInfo) InitWithCoder(coder foundation.INSCoder) DYShaderBinaryRangeInfo {
 	rv := objc.SendIfResponds[DYShaderBinaryRangeInfo](d.ID, objc.Sel("initWithCoder:"), coder)

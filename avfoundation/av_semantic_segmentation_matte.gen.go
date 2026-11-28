@@ -115,7 +115,7 @@ type IAVSemanticSegmentationMatte interface {
 	// Returns a new semantic segmentation matte instance with the specified Exif orientation applied.
 	SemanticSegmentationMatteByApplyingExifOrientation(exifOrientation imageio.CGImagePropertyOrientation) IAVSemanticSegmentationMatte
 	// Returns a dictionary of primitive map information to use when writing an image file with a semantic segmentation matte.
-	DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *foundation.NSString) foundation.INSDictionary
+	DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *objc.ID) foundation.INSDictionary
 
 	// Topic: Inspecting a segmentation matte
 
@@ -264,7 +264,7 @@ func (s AVSemanticSegmentationMatte) SemanticSegmentationMatteByApplyingExifOrie
 // See: https://developer.apple.com/documentation/AVFoundation/AVSemanticSegmentationMatte/dictionaryRepresentation(forAuxiliaryDataType:)
 //
 // [CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)]: https://developer.apple.com/documentation/ImageIO/CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)
-func (s AVSemanticSegmentationMatte) DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *foundation.NSString) foundation.INSDictionary {
+func (s AVSemanticSegmentationMatte) DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *objc.ID) foundation.INSDictionary {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("dictionaryRepresentationForAuxiliaryDataType:"), unsafe.Pointer(outAuxDataType))
 	return foundation.NSDictionaryFromID(rv)
 }

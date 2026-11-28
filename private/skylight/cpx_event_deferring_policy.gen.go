@@ -135,7 +135,7 @@ func (c CPXEventDeferringPolicy) CanInitWithCopyOf() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_initWithCopyOf:"))
 }
 func (c CPXEventDeferringPolicy) AppendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
 }
 
 func (_CPXEventDeferringPolicyClass CPXEventDeferringPolicyClass) Build(build VoidHandler) objectivec.IObject {

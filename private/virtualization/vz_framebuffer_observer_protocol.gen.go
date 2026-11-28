@@ -3,8 +3,6 @@
 package virtualization
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -12,12 +10,6 @@ import (
 // _VZFramebufferObserver protocol.
 type VZFramebufferObserver interface {
 	objectivec.IObject
-
-	// FramebufferDidUpdateCursor protocol.
-	FramebufferDidUpdateCursor(framebuffer objectivec.IObject, cursor unsafe.Pointer)
-
-	// FramebufferDidUpdateFrame protocol.
-	FramebufferDidUpdateFrame(framebuffer objectivec.IObject, frame unsafe.Pointer)
 
 	// FramebufferDidUpdateGraphicsOrientation protocol.
 	FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64)
@@ -43,12 +35,6 @@ func VZFramebufferObserverObjectFromID(id objc.ID) VZFramebufferObserverObject {
 	}
 }
 
-func (o VZFramebufferObserverObject) FramebufferDidUpdateCursor(framebuffer objectivec.IObject, cursor unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("framebuffer:didUpdateCursor:"), framebuffer, cursor)
-}
-func (o VZFramebufferObserverObject) FramebufferDidUpdateFrame(framebuffer objectivec.IObject, frame unsafe.Pointer) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("framebuffer:didUpdateFrame:"), framebuffer, frame)
-}
 func (o VZFramebufferObserverObject) FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("framebuffer:didUpdateGraphicsOrientation:"), framebuffer, orientation)
 }

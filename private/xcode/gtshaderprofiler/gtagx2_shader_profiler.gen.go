@@ -206,7 +206,7 @@ func NewGTAGX2ShaderProfilerWithStreamDataForTargetIndex(data objectivec.IObject
 }
 
 func (g GTAGX2ShaderProfiler) _analyzeShaderBinaries() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_analyzeShaderBinaries"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_analyzeShaderBinaries"))
 }
 
 // AnalyzeShaderBinaries is an exported wrapper for the private method _analyzeShaderBinaries.
@@ -224,7 +224,7 @@ func (g GTAGX2ShaderProfiler) CanAnalyzeShaderBinaries() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_analyzeShaderBinaries"))
 }
 func (g GTAGX2ShaderProfiler) _calculateAggregatedEffectiveGPUEncoderCost() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculateAggregatedEffectiveGPUEncoderCost"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_calculateAggregatedEffectiveGPUEncoderCost"))
 }
 
 // CalculateAggregatedEffectiveGPUEncoderCost is an exported wrapper for the private method _calculateAggregatedEffectiveGPUEncoderCost.
@@ -242,7 +242,7 @@ func (g GTAGX2ShaderProfiler) CanCalculateAggregatedEffectiveGPUEncoderCost() bo
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculateAggregatedEffectiveGPUEncoderCost"))
 }
 func (g GTAGX2ShaderProfiler) _calculateAndAppendPerBatchCostsForFrameIndexAtTimestampWithLimiterIndicesWithTimestampBuffersWithActiveBatchesWithPerRingBufferLimiterEncoderCosts(costs unsafe.Pointer, index uint32, timestamp uint64, indices unsafe.Pointer, buffers unsafe.Pointer, batches unsafe.Pointer, costs2 unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculateAndAppendPerBatchCosts:forFrameIndex:atTimestamp:withLimiterIndices:withTimestampBuffers:withActiveBatches:withPerRingBufferLimiterEncoderCosts:"), costs, index, timestamp, indices, buffers, batches, costs2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_calculateAndAppendPerBatchCosts:forFrameIndex:atTimestamp:withLimiterIndices:withTimestampBuffers:withActiveBatches:withPerRingBufferLimiterEncoderCosts:"), costs, index, timestamp, indices, buffers, batches, costs2)
 }
 
 // CalculateAndAppendPerBatchCostsForFrameIndexAtTimestampWithLimiterIndicesWithTimestampBuffersWithActiveBatchesWithPerRingBufferLimiterEncoderCosts is an exported wrapper for the private method _calculateAndAppendPerBatchCostsForFrameIndexAtTimestampWithLimiterIndicesWithTimestampBuffersWithActiveBatchesWithPerRingBufferLimiterEncoderCosts.
@@ -260,7 +260,7 @@ func (g GTAGX2ShaderProfiler) CanCalculateAndAppendPerBatchCostsForFrameIndexAtT
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculateAndAppendPerBatchCosts:forFrameIndex:atTimestamp:withLimiterIndices:withTimestampBuffers:withActiveBatches:withPerRingBufferLimiterEncoderCosts:"))
 }
 func (g GTAGX2ShaderProfiler) _calculateAverageGPUCommandDuration() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculateAverageGPUCommandDuration"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_calculateAverageGPUCommandDuration"))
 }
 
 // CalculateAverageGPUCommandDuration is an exported wrapper for the private method _calculateAverageGPUCommandDuration.
@@ -278,7 +278,7 @@ func (g GTAGX2ShaderProfiler) CanCalculateAverageGPUCommandDuration() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculateAverageGPUCommandDuration"))
 }
 func (g GTAGX2ShaderProfiler) _calculateEffectiveGPUEncoderCostForFrameIndex(index uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculateEffectiveGPUEncoderCostForFrameIndex:"), index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_calculateEffectiveGPUEncoderCostForFrameIndex:"), index)
 }
 
 // CalculateEffectiveGPUEncoderCostForFrameIndex is an exported wrapper for the private method _calculateEffectiveGPUEncoderCostForFrameIndex.
@@ -296,7 +296,7 @@ func (g GTAGX2ShaderProfiler) CanCalculateEffectiveGPUEncoderCostForFrameIndex()
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculateEffectiveGPUEncoderCostForFrameIndex:"))
 }
 func (g GTAGX2ShaderProfiler) _calculatePerDrawCostsResult(costs objectivec.IObject, result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculatePerDrawCosts:result:"), costs, result)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_calculatePerDrawCosts:result:"), costs, result)
 }
 
 // CalculatePerDrawCostsResult is an exported wrapper for the private method _calculatePerDrawCostsResult.
@@ -314,7 +314,7 @@ func (g GTAGX2ShaderProfiler) CanCalculatePerDrawCostsResult() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculatePerDrawCosts:result:"))
 }
 func (g GTAGX2ShaderProfiler) _cleanup() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cleanup"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cleanup"))
 }
 
 // Cleanup is an exported wrapper for the private method _cleanup.
@@ -368,7 +368,7 @@ func (g GTAGX2ShaderProfiler) CanConservativeLatencyAdjustmentWithLimiter() bool
 	return objc.RespondsToSelector(g.ID, objc.Sel("_conservativeLatencyAdjustment:withLimiter:"))
 }
 func (g GTAGX2ShaderProfiler) _dumpAggregatedGPUTimePerBatchForFrame(frame uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dumpAggregatedGPUTimePerBatchForFrame:"), frame)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dumpAggregatedGPUTimePerBatchForFrame:"), frame)
 }
 
 // DumpAggregatedGPUTimePerBatchForFrame is an exported wrapper for the private method _dumpAggregatedGPUTimePerBatchForFrame.
@@ -386,7 +386,7 @@ func (g GTAGX2ShaderProfiler) CanDumpAggregatedGPUTimePerBatchForFrame() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dumpAggregatedGPUTimePerBatchForFrame:"))
 }
 func (g GTAGX2ShaderProfiler) _dumpLimiterBatchInfoCostsForRingBufferForFrame(costs unsafe.Pointer, buffer uint32, frame uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dumpLimiterBatchInfoCosts:forRingBuffer:forFrame:"), costs, buffer, frame)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dumpLimiterBatchInfoCosts:forRingBuffer:forFrame:"), costs, buffer, frame)
 }
 
 // DumpLimiterBatchInfoCostsForRingBufferForFrame is an exported wrapper for the private method _dumpLimiterBatchInfoCostsForRingBufferForFrame.
@@ -404,7 +404,7 @@ func (g GTAGX2ShaderProfiler) CanDumpLimiterBatchInfoCostsForRingBufferForFrame(
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dumpLimiterBatchInfoCosts:forRingBuffer:forFrame:"))
 }
 func (g GTAGX2ShaderProfiler) _dumpShaderBinaries() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dumpShaderBinaries"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dumpShaderBinaries"))
 }
 
 // DumpShaderBinaries is an exported wrapper for the private method _dumpShaderBinaries.
@@ -422,7 +422,7 @@ func (g GTAGX2ShaderProfiler) CanDumpShaderBinaries() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dumpShaderBinaries"))
 }
 func (g GTAGX2ShaderProfiler) _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex(file *SFILE, packets *uint32, samples unsafe.Pointer, count uint32, index int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:"), unsafe.Pointer(file), packets, samples, count, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dumpTraceBufferPacketsInFile:usingTracePackets:withExtractedSamples:withTraceBufferCount:forTargetIndex:"), unsafe.Pointer(file), unsafe.Pointer(packets), samples, count, index)
 }
 
 // DumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex is an exported wrapper for the private method _dumpTraceBufferPacketsInFileUsingTracePacketsWithExtractedSamplesWithTraceBufferCountForTargetIndex.
@@ -566,7 +566,7 @@ func (g GTAGX2ShaderProfiler) CanMergeLegacyAndNewShadersInShaderInfoDictionary(
 	return objc.RespondsToSelector(g.ID, objc.Sel("_mergeLegacyAndNewShadersInShaderInfoDictionary:"))
 }
 func (g GTAGX2ShaderProfiler) _processTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex(packets *uint32, index uint32, list unsafe.Pointer, index2 int32, index3 uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processTracePackets:forRenderIndex:andGenerateSampleList:forTargetIndex:forLimiterIndex:"), packets, index, list, index2, index3)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processTracePackets:forRenderIndex:andGenerateSampleList:forTargetIndex:forLimiterIndex:"), unsafe.Pointer(packets), index, list, index2, index3)
 }
 
 // ProcessTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex is an exported wrapper for the private method _processTracePacketsForRenderIndexAndGenerateSampleListForTargetIndexForLimiterIndex.
@@ -584,7 +584,7 @@ func (g GTAGX2ShaderProfiler) CanProcessTracePacketsForRenderIndexAndGenerateSam
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processTracePackets:forRenderIndex:andGenerateSampleList:forTargetIndex:forLimiterIndex:"))
 }
 func (g GTAGX2ShaderProfiler) _setupShaderBinaryInfoWithBinaryKeyAndNumDraws(info objectivec.IObject, key unsafe.Pointer, draws uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setupShaderBinaryInfo:withBinaryKey:andNumDraws:"), info, key, draws)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setupShaderBinaryInfo:withBinaryKey:andNumDraws:"), info, key, draws)
 }
 
 // SetupShaderBinaryInfoWithBinaryKeyAndNumDraws is an exported wrapper for the private method _setupShaderBinaryInfoWithBinaryKeyAndNumDraws.
@@ -624,16 +624,16 @@ func (g GTAGX2ShaderProfiler) AdjustHWBiasAndFinalizeResultBlitKickIndicesBlitTi
 	return rv
 }
 func (g GTAGX2ShaderProfiler) DumpShaderBinarySamples(samples unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dumpShaderBinarySamples:"), samples)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dumpShaderBinarySamples:"), samples)
 }
 func (g GTAGX2ShaderProfiler) EvaluateStreamingSamplesWithUSCSampleNumWithProgramAddressLUTTargetIndexForRingBufferIndexWithMinEncoderIndexWithMaxEncoderIndexWithEncoderIdToEncoderIndexMapWithProfilingData(samples *uint64, num uint32, lut unsafe.Pointer, index int32, index2 uint32, index3 uint32, index4 uint32, map_ unsafe.Pointer, data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("evaluateStreamingSamples:withUSCSampleNum:withProgramAddressLUT:targetIndex:forRingBufferIndex:withMinEncoderIndex:withMaxEncoderIndex:withEncoderIdToEncoderIndexMap:withProfilingData:"), samples, num, lut, index, index2, index3, index4, map_, data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("evaluateStreamingSamples:withUSCSampleNum:withProgramAddressLUT:targetIndex:forRingBufferIndex:withMinEncoderIndex:withMaxEncoderIndex:withEncoderIdToEncoderIndexMap:withProfilingData:"), unsafe.Pointer(samples), num, lut, index, index2, index3, index4, map_, data)
 }
 func (g GTAGX2ShaderProfiler) HandleHarvestedBinaryInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("handleHarvestedBinaryInfo:"), info)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handleHarvestedBinaryInfo:"), info)
 }
 func (g GTAGX2ShaderProfiler) SetRingBufferCount(count uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRingBufferCount:"), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRingBufferCount:"), count)
 }
 func (g GTAGX2ShaderProfiler) InitWithStreamDataForTargetIndex(data objectivec.IObject, index int32) GTAGX2ShaderProfiler {
 	rv := objc.SendIfResponds[GTAGX2ShaderProfiler](g.ID, objc.Sel("initWithStreamData:forTargetIndex:"), data, index)

@@ -3,6 +3,8 @@
 package gputoolstransport
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -13,7 +15,7 @@ type GTFileWriterSession interface {
 	objectivec.IObject
 
 	// Finish protocol.
-	Finish(finish []objectivec.IObject) bool
+	Finish(finish *objc.ID) bool
 
 	// SessionWithFileEntriesRelativeToURLOptionsError protocol.
 	SessionWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error)
@@ -39,8 +41,8 @@ func GTFileWriterSessionObjectFromID(id objc.ID) GTFileWriterSessionObject {
 	}
 }
 
-func (o GTFileWriterSessionObject) Finish(finish []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("finish:"), objectivec.IObjectSliceToNSArray(finish))
+func (o GTFileWriterSessionObject) Finish(finish *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("finish:"), unsafe.Pointer(finish))
 	return rv
 }
 func (o GTFileWriterSessionObject) SessionWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {

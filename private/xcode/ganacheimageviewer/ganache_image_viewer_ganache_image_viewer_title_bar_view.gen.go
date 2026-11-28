@@ -143,16 +143,16 @@ func NewGanacheImageViewerGanacheImageViewerTitleBarViewWithFrame(frame corefoun
 }
 
 func (g GanacheImageViewerGanacheImageViewerTitleBarView) ShowHistogram(histogram objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("showHistogram:"), histogram)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("showHistogram:"), histogram)
 }
 func (g GanacheImageViewerGanacheImageViewerTitleBarView) ShowInfo(info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("showInfo:"), info)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("showInfo:"), info)
 }
 func (g GanacheImageViewerGanacheImageViewerTitleBarView) ShowIssues(issues objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("showIssues:"), issues)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("showIssues:"), issues)
 }
 func (g GanacheImageViewerGanacheImageViewerTitleBarView) UpdateActionMenuWithNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateActionMenuWithNotification:"), notification)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateActionMenuWithNotification:"), notification)
 }
 
 func (g GanacheImageViewerGanacheImageViewerTitleBarView) ActionButton() appkit.NSPopUpButton {

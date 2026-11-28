@@ -315,7 +315,7 @@ func (a AUAudioUnitBusArray) SetBusCountError(count uint) (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBusArray/addObserver(toAllBusses:forKeyPath:options:context:)
 func (a AUAudioUnitBusArray) AddObserverToAllBussesForKeyPathOptionsContext(observer objectivec.NSObject, keyPath string, options uint, context unsafe.Pointer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addObserverToAllBusses:forKeyPath:options:context:"), observer, objc.String(keyPath), options, context)
+	objc.Send[struct{}](a.ID, objc.Sel("addObserverToAllBusses:forKeyPath:options:context:"), observer, objc.String(keyPath), options, context)
 }
 
 // Removes a KVO observer for a given property on all busses in the array.
@@ -328,7 +328,7 @@ func (a AUAudioUnitBusArray) AddObserverToAllBussesForKeyPathOptionsContext(obse
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBusArray/removeObserver(fromAllBusses:forKeyPath:context:)
 func (a AUAudioUnitBusArray) RemoveObserverFromAllBussesForKeyPathContext(observer objectivec.NSObject, keyPath string, context unsafe.Pointer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObserverFromAllBusses:forKeyPath:context:"), observer, objc.String(keyPath), context)
+	objc.Send[struct{}](a.ID, objc.Sel("removeObserverFromAllBusses:forKeyPath:context:"), observer, objc.String(keyPath), context)
 }
 
 // Replaces the current bus array with a copy of the supplied bus array.
@@ -341,7 +341,7 @@ func (a AUAudioUnitBusArray) RemoveObserverFromAllBussesForKeyPathContext(observ
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBusArray/replaceBusses(_:)
 func (a AUAudioUnitBusArray) ReplaceBusses(busArray []AUAudioUnitBus) {
-	objc.Send[objc.ID](a.ID, objc.Sel("replaceBusses:"), objectivec.IObjectSliceToNSArray(busArray))
+	objc.Send[struct{}](a.ID, objc.Sel("replaceBusses:"), objectivec.IObjectSliceToNSArray(busArray))
 }
 
 // The number of busses in the array.

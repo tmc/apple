@@ -703,7 +703,7 @@ func (r NSResponder) ValidateProposedFirstResponderForEvent(responder INSRespond
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/mouseDown(with:)
 func (r NSResponder) MouseDown(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("mouseDown:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("mouseDown:"), event)
 }
 
 // Informs the receiver that the user has moved the mouse with the left button
@@ -718,7 +718,7 @@ func (r NSResponder) MouseDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/mouseDragged(with:)
 func (r NSResponder) MouseDragged(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("mouseDragged:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("mouseDragged:"), event)
 }
 
 // Informs the receiver that the user has released the left mouse button.
@@ -732,7 +732,7 @@ func (r NSResponder) MouseDragged(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/mouseUp(with:)
 func (r NSResponder) MouseUp(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("mouseUp:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("mouseUp:"), event)
 }
 
 // Informs the receiver that the mouse has moved.
@@ -746,7 +746,7 @@ func (r NSResponder) MouseUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/mouseMoved(with:)
 func (r NSResponder) MouseMoved(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("mouseMoved:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("mouseMoved:"), event)
 }
 
 // Informs the receiver that the cursor has entered a tracking rectangle.
@@ -760,7 +760,7 @@ func (r NSResponder) MouseMoved(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/mouseEntered(with:)
 func (r NSResponder) MouseEntered(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("mouseEntered:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("mouseEntered:"), event)
 }
 
 // Informs the receiver that the cursor has exited a tracking rectangle.
@@ -774,7 +774,7 @@ func (r NSResponder) MouseEntered(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/mouseExited(with:)
 func (r NSResponder) MouseExited(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("mouseExited:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("mouseExited:"), event)
 }
 
 // Informs the receiver that the user has pressed the right mouse button.
@@ -788,7 +788,7 @@ func (r NSResponder) MouseExited(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/rightMouseDown(with:)
 func (r NSResponder) RightMouseDown(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("rightMouseDown:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("rightMouseDown:"), event)
 }
 
 // Informs the receiver that the user has moved the mouse with the right
@@ -803,7 +803,7 @@ func (r NSResponder) RightMouseDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/rightMouseDragged(with:)
 func (r NSResponder) RightMouseDragged(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("rightMouseDragged:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("rightMouseDragged:"), event)
 }
 
 // Informs the receiver that the user has released the right mouse button.
@@ -817,7 +817,7 @@ func (r NSResponder) RightMouseDragged(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/rightMouseUp(with:)
 func (r NSResponder) RightMouseUp(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("rightMouseUp:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("rightMouseUp:"), event)
 }
 
 // Informs the receiver that the user has pressed a mouse button other than
@@ -832,7 +832,7 @@ func (r NSResponder) RightMouseUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/otherMouseDown(with:)
 func (r NSResponder) OtherMouseDown(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("otherMouseDown:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("otherMouseDown:"), event)
 }
 
 // Informs the receiver that the user has moved the mouse with a button other
@@ -847,7 +847,7 @@ func (r NSResponder) OtherMouseDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/otherMouseDragged(with:)
 func (r NSResponder) OtherMouseDragged(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("otherMouseDragged:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("otherMouseDragged:"), event)
 }
 
 // Informs the receiver that the user has released a mouse button other than
@@ -862,7 +862,7 @@ func (r NSResponder) OtherMouseDragged(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/otherMouseUp(with:)
 func (r NSResponder) OtherMouseUp(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("otherMouseUp:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("otherMouseUp:"), event)
 }
 
 // Informs the receiver that the user has pressed a key.
@@ -877,7 +877,7 @@ func (r NSResponder) OtherMouseUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/keyDown(with:)
 func (r NSResponder) KeyDown(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("keyDown:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("keyDown:"), event)
 }
 
 // Informs the receiver that the user has released a key.
@@ -891,7 +891,7 @@ func (r NSResponder) KeyDown(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/keyUp(with:)
 func (r NSResponder) KeyUp(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("keyUp:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("keyUp:"), event)
 }
 
 // Handles a series of key events.
@@ -912,7 +912,7 @@ func (r NSResponder) KeyUp(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/interpretKeyEvents(_:)
 func (r NSResponder) InterpretKeyEvents(eventArray []NSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("interpretKeyEvents:"), objectivec.IObjectSliceToNSArray(eventArray))
+	objc.Send[struct{}](r.ID, objc.Sel("interpretKeyEvents:"), objectivec.IObjectSliceToNSArray(eventArray))
 }
 
 // Handle a key equivalent.
@@ -936,7 +936,7 @@ func (r NSResponder) PerformKeyEquivalent(event INSEvent) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/flushBufferedKeyEvents()
 func (r NSResponder) FlushBufferedKeyEvents() {
-	objc.Send[objc.ID](r.ID, objc.Sel("flushBufferedKeyEvents"))
+	objc.Send[struct{}](r.ID, objc.Sel("flushBufferedKeyEvents"))
 }
 
 // Indicates a pressure change as the result of a user input event on a system
@@ -952,7 +952,7 @@ func (r NSResponder) FlushBufferedKeyEvents() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/pressureChange(with:)
 func (r NSResponder) PressureChangeWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("pressureChangeWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("pressureChangeWithEvent:"), event)
 }
 
 // Informs the receiver that the mouse cursor has moved into a cursor
@@ -975,7 +975,7 @@ func (r NSResponder) PressureChangeWithEvent(event INSEvent) {
 //
 // [NSCursorUpdate]: https://developer.apple.com/documentation/AppKit/NSCursorUpdate
 func (r NSResponder) CursorUpdate(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("cursorUpdate:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("cursorUpdate:"), event)
 }
 
 // Informs the receiver that the user has pressed or released a modifier key
@@ -990,7 +990,7 @@ func (r NSResponder) CursorUpdate(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/flagsChanged(with:)
 func (r NSResponder) FlagsChanged(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("flagsChanged:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("flagsChanged:"), event)
 }
 
 // Informs the receiver that a tablet-point event has occurred.
@@ -1011,7 +1011,7 @@ func (r NSResponder) FlagsChanged(event INSEvent) {
 //
 // [NSTabletPoint]: https://developer.apple.com/documentation/AppKit/NSTabletPoint
 func (r NSResponder) TabletPoint(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("tabletPoint:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("tabletPoint:"), event)
 }
 
 // Informs the receiver that a tablet-proximity event has occurred.
@@ -1033,7 +1033,7 @@ func (r NSResponder) TabletPoint(event INSEvent) {
 //
 // [NSTabletProximity]: https://developer.apple.com/documentation/AppKit/NSTabletProximity
 func (r NSResponder) TabletProximity(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("tabletProximity:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("tabletProximity:"), event)
 }
 
 // Displays context-sensitive help for the receiver if help has been
@@ -1050,7 +1050,7 @@ func (r NSResponder) TabletProximity(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/helpRequested(_:)
 func (r NSResponder) HelpRequested(eventPtr INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("helpRequested:"), eventPtr)
+	objc.Send[struct{}](r.ID, objc.Sel("helpRequested:"), eventPtr)
 }
 
 // Informs the receiver that the mouse’s scroll wheel has moved.
@@ -1063,7 +1063,7 @@ func (r NSResponder) HelpRequested(eventPtr INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/scrollWheel(with:)
 func (r NSResponder) ScrollWheel(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("scrollWheel:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("scrollWheel:"), event)
 }
 
 // Performs a Quick Look on the content at the location specified by the
@@ -1087,7 +1087,7 @@ func (r NSResponder) ScrollWheel(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/quickLook(with:)
 func (r NSResponder) QuickLookWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("quickLookWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("quickLookWithEvent:"), event)
 }
 
 // Informs the responder that performed a double-tap on the side of an Apple
@@ -1101,7 +1101,7 @@ func (r NSResponder) QuickLookWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/changeMode(with:)
 func (r NSResponder) ChangeModeWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("changeModeWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("changeModeWithEvent:"), event)
 }
 
 // Finds a target for an action method.
@@ -1158,7 +1158,7 @@ func (r NSResponder) SupplementalTargetForActionSender(action objc.SEL, sender o
 //
 // [Archives and Serializations Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Archiving.html#//apple_ref/doc/uid/10000047i
 func (r NSResponder) EncodeRestorableStateWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeRestorableStateWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeRestorableStateWithCoder:"), coder)
 }
 
 // Saves the interface-related state of the responder to a keyed archiver
@@ -1184,7 +1184,7 @@ func (r NSResponder) EncodeRestorableStateWithCoder(coder foundation.INSCoder) {
 //
 // [OperationQueue]: https://developer.apple.com/documentation/Foundation/OperationQueue
 func (r NSResponder) EncodeRestorableStateWithCoderBackgroundQueue(coder foundation.INSCoder, queue foundation.NSOperationQueue) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeRestorableStateWithCoder:backgroundQueue:"), coder, queue)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeRestorableStateWithCoder:backgroundQueue:"), coder, queue)
 }
 
 // Restores the interface-related state of the responder.
@@ -1213,7 +1213,7 @@ func (r NSResponder) EncodeRestorableStateWithCoderBackgroundQueue(coder foundat
 //
 // [Encoding and Decoding Custom Types]: https://developer.apple.com/documentation/Foundation/encoding-and-decoding-custom-types
 func (r NSResponder) RestoreStateWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("restoreStateWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("restoreStateWithCoder:"), coder)
 }
 
 // Marks the responder’s interface-related state as dirty.
@@ -1226,7 +1226,7 @@ func (r NSResponder) RestoreStateWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/invalidateRestorableState()
 func (r NSResponder) InvalidateRestorableState() {
-	objc.Send[objc.ID](r.ID, objc.Sel("invalidateRestorableState"))
+	objc.Send[struct{}](r.ID, objc.Sel("invalidateRestorableState"))
 }
 
 // Updates the state of the given user activity.
@@ -1250,7 +1250,7 @@ func (r NSResponder) InvalidateRestorableState() {
 // [addUserInfoEntries(from:)]: https://developer.apple.com/documentation/Foundation/NSUserActivity/addUserInfoEntries(from:)
 // [needsSave]: https://developer.apple.com/documentation/Foundation/NSUserActivity/needsSave
 func (r NSResponder) UpdateUserActivityState(userActivity foundation.NSUserActivity) {
-	objc.Send[objc.ID](r.ID, objc.Sel("updateUserActivityState:"), userActivity)
+	objc.Send[struct{}](r.ID, objc.Sel("updateUserActivityState:"), userActivity)
 }
 
 // Presents an error alert to the user as an application-modal dialog.
@@ -1339,7 +1339,7 @@ func (r NSResponder) PresentError(error_ foundation.NSError) bool {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NSResponder) PresentErrorModalForWindowDelegateDidPresentSelectorContextInfo(error_ foundation.NSError, window INSWindow, delegate objectivec.IObject, didPresentSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](r.ID, objc.Sel("presentError:modalForWindow:delegate:didPresentSelector:contextInfo:"), error_, window, delegate, didPresentSelector, contextInfo)
+	objc.Send[struct{}](r.ID, objc.Sel("presentError:modalForWindow:delegate:didPresentSelector:contextInfo:"), error_, window, delegate, didPresentSelector, contextInfo)
 }
 
 // Returns a custom version of the supplied error object that’s more
@@ -1479,7 +1479,7 @@ func (r NSResponder) ShouldBeTreatedAsInkEvent(event INSEvent) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/noResponder(for:)
 func (r NSResponder) NoResponderFor(eventSelector objc.SEL) {
-	objc.Send[objc.ID](r.ID, objc.Sel("noResponderFor:"), eventSelector)
+	objc.Send[struct{}](r.ID, objc.Sel("noResponderFor:"), eventSelector)
 }
 
 // Informs the receiver that the user has begun a touch gesture.
@@ -1497,7 +1497,7 @@ func (r NSResponder) NoResponderFor(eventSelector objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/beginGesture(with:)
 func (r NSResponder) BeginGestureWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("beginGestureWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("beginGestureWithEvent:"), event)
 }
 
 // Informs the receiver that the user has ended a touch gesture.
@@ -1513,7 +1513,7 @@ func (r NSResponder) BeginGestureWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/endGesture(with:)
 func (r NSResponder) EndGestureWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("endGestureWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("endGestureWithEvent:"), event)
 }
 
 // Informs the receiver that the user has begun a pinch gesture.
@@ -1526,7 +1526,7 @@ func (r NSResponder) EndGestureWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/magnify(with:)
 func (r NSResponder) MagnifyWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("magnifyWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("magnifyWithEvent:"), event)
 }
 
 // Informs the receiver that the user has begun a rotation gesture.
@@ -1539,7 +1539,7 @@ func (r NSResponder) MagnifyWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/rotate(with:)
 func (r NSResponder) RotateWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("rotateWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("rotateWithEvent:"), event)
 }
 
 // Informs the receiver that the user has begun a swipe gesture.
@@ -1552,7 +1552,7 @@ func (r NSResponder) RotateWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/swipe(with:)
 func (r NSResponder) SwipeWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("swipeWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("swipeWithEvent:"), event)
 }
 
 // Informs the receiver that new set of touches has been recognized.
@@ -1572,7 +1572,7 @@ func (r NSResponder) SwipeWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/touchesBegan(with:)
 func (r NSResponder) TouchesBeganWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("touchesBeganWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("touchesBeganWithEvent:"), event)
 }
 
 // Informs the receiver that one or more touches has moved.
@@ -1588,7 +1588,7 @@ func (r NSResponder) TouchesBeganWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/touchesMoved(with:)
 func (r NSResponder) TouchesMovedWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("touchesMovedWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("touchesMovedWithEvent:"), event)
 }
 
 // Informs the receiver that tracking of touches has been cancelled for any
@@ -1602,7 +1602,7 @@ func (r NSResponder) TouchesMovedWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/touchesCancelled(with:)
 func (r NSResponder) TouchesCancelledWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("touchesCancelledWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("touchesCancelledWithEvent:"), event)
 }
 
 // Returns that a set of touches have been removed.
@@ -1622,7 +1622,7 @@ func (r NSResponder) TouchesCancelledWithEvent(event INSEvent) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/touchesEnded(with:)
 func (r NSResponder) TouchesEndedWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("touchesEndedWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("touchesEndedWithEvent:"), event)
 }
 
 // Returns whether to forward elastic scrolling gesture events up the
@@ -1669,7 +1669,7 @@ func (r NSResponder) WantsForwardedScrollEventsForAxis(axis NSEventGestureAxis) 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/smartMagnify(with:)
 func (r NSResponder) SmartMagnifyWithEvent(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("smartMagnifyWithEvent:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("smartMagnifyWithEvent:"), event)
 }
 
 // Implement this method to track gesture scroll events such as a swipe.
@@ -1721,7 +1721,7 @@ func (r NSResponder) MakeTouchBar() INSTouchBar {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/performTextFinderAction(_:)
 func (r NSResponder) PerformTextFinderAction(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("performTextFinderAction:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("performTextFinderAction:"), sender)
 }
 
 // Creates a new window to show as a tab in a tabbed window.
@@ -1741,7 +1741,7 @@ func (r NSResponder) PerformTextFinderAction(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/newWindowForTab(_:)
 func (r NSResponder) NewWindowForTab(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("newWindowForTab:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("newWindowForTab:"), sender)
 }
 
 // Creates a new responder object with data in an unarchiver.
@@ -1784,29 +1784,29 @@ func (r NSResponder) InitWithCoder(coder foundation.INSCoder) NSResponder {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/contextMenuKeyDown(_:)
 func (r NSResponder) ContextMenuKeyDown(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("contextMenuKeyDown:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("contextMenuKeyDown:"), event)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/mouseCancelled(with:)
 func (r NSResponder) MouseCancelled(event INSEvent) {
-	objc.Send[objc.ID](r.ID, objc.Sel("mouseCancelled:"), event)
+	objc.Send[struct{}](r.ID, objc.Sel("mouseCancelled:"), event)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/showWritingTools(_:)
 func (r NSResponder) ShowWritingTools(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("showWritingTools:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("showWritingTools:"), sender)
 }
 
 // Cancels the current operation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/cancelOperation(_:)
 func (r NSResponder) CancelOperation(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("cancelOperation:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("cancelOperation:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/capitalizeWord(_:)
 func (r NSResponder) CapitalizeWord(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("capitalizeWord:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("capitalizeWord:"), sender)
 }
 
 // Moves the visible content region so the current selection is visually
@@ -1814,34 +1814,34 @@ func (r NSResponder) CapitalizeWord(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/centerSelectionInVisibleArea(_:)
 func (r NSResponder) CenterSelectionInVisibleArea(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("centerSelectionInVisibleArea:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("centerSelectionInVisibleArea:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/changeCaseOfLetter(_:)
 func (r NSResponder) ChangeCaseOfLetter(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("changeCaseOfLetter:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("changeCaseOfLetter:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/complete(_:)
 func (r NSResponder) Complete(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("complete:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("complete:"), sender)
 }
 
 // Deletes content moving backward from the current insertion point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteBackward(_:)
 func (r NSResponder) DeleteBackward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteBackward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteBackward:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteBackwardByDecomposingPreviousCharacter(_:)
 func (r NSResponder) DeleteBackwardByDecomposingPreviousCharacter(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteBackwardByDecomposingPreviousCharacter:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteBackwardByDecomposingPreviousCharacter:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteForward(_:)
 func (r NSResponder) DeleteForward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteForward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteForward:"), sender)
 }
 
 // Deletes content from the insertion point to the beginning of the current
@@ -1849,7 +1849,7 @@ func (r NSResponder) DeleteForward(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteToBeginningOfLine(_:)
 func (r NSResponder) DeleteToBeginningOfLine(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteToBeginningOfLine:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteToBeginningOfLine:"), sender)
 }
 
 // Deletes content from the insertion point to the beginning of the current
@@ -1857,14 +1857,14 @@ func (r NSResponder) DeleteToBeginningOfLine(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteToBeginningOfParagraph(_:)
 func (r NSResponder) DeleteToBeginningOfParagraph(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteToBeginningOfParagraph:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteToBeginningOfParagraph:"), sender)
 }
 
 // Deletes content from the insertion point to the end of the current line.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteToEndOfLine(_:)
 func (r NSResponder) DeleteToEndOfLine(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteToEndOfLine:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteToEndOfLine:"), sender)
 }
 
 // Deletes content from the insertion point to the end of the current
@@ -1872,12 +1872,12 @@ func (r NSResponder) DeleteToEndOfLine(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteToEndOfParagraph(_:)
 func (r NSResponder) DeleteToEndOfParagraph(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteToEndOfParagraph:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteToEndOfParagraph:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteToMark(_:)
 func (r NSResponder) DeleteToMark(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteToMark:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteToMark:"), sender)
 }
 
 // Deletes the word preceding the current insertion point.
@@ -1889,12 +1889,12 @@ func (r NSResponder) DeleteToMark(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteWordBackward(_:)
 func (r NSResponder) DeleteWordBackward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteWordBackward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteWordBackward:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/deleteWordForward(_:)
 func (r NSResponder) DeleteWordForward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("deleteWordForward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("deleteWordForward:"), sender)
 }
 
 // Performs the given selector if possible.
@@ -1903,28 +1903,28 @@ func (r NSResponder) DeleteWordForward(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/doCommand(by:)
 func (r NSResponder) DoCommandBySelector(selector objc.SEL) {
-	objc.Send[objc.ID](r.ID, objc.Sel("doCommandBySelector:"), selector)
+	objc.Send[struct{}](r.ID, objc.Sel("doCommandBySelector:"), selector)
 }
 
 // Indents the content at the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/indent(_:)
 func (r NSResponder) Indent(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("indent:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("indent:"), sender)
 }
 
 // Inserts a backtab character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertBacktab(_:)
 func (r NSResponder) InsertBacktab(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertBacktab:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertBacktab:"), sender)
 }
 
 // Inserts a container break, such as a new page break.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertContainerBreak(_:)
 func (r NSResponder) InsertContainerBreak(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertContainerBreak:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertContainerBreak:"), sender)
 }
 
 // Inserts a double quotation mark without substituting a curly quotation
@@ -1932,21 +1932,21 @@ func (r NSResponder) InsertContainerBreak(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertDoubleQuoteIgnoringSubstitution(_:)
 func (r NSResponder) InsertDoubleQuoteIgnoringSubstitution(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertDoubleQuoteIgnoringSubstitution:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertDoubleQuoteIgnoringSubstitution:"), sender)
 }
 
 // Inserts a line break character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertLineBreak(_:)
 func (r NSResponder) InsertLineBreak(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertLineBreak:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertLineBreak:"), sender)
 }
 
 // Inserts a newline character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertNewline(_:)
 func (r NSResponder) InsertNewline(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertNewline:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertNewline:"), sender)
 }
 
 // Inserts a newline character without invoking the field editor’s normal
@@ -1954,31 +1954,31 @@ func (r NSResponder) InsertNewline(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertNewlineIgnoringFieldEditor(_:)
 func (r NSResponder) InsertNewlineIgnoringFieldEditor(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertNewlineIgnoringFieldEditor:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertNewlineIgnoringFieldEditor:"), sender)
 }
 
 // Inserts a paragraph separator.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertParagraphSeparator(_:)
 func (r NSResponder) InsertParagraphSeparator(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertParagraphSeparator:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertParagraphSeparator:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertSingleQuoteIgnoringSubstitution(_:)
 func (r NSResponder) InsertSingleQuoteIgnoringSubstitution(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertSingleQuoteIgnoringSubstitution:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertSingleQuoteIgnoringSubstitution:"), sender)
 }
 
 // Inserts a tab character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertTab(_:)
 func (r NSResponder) InsertTab(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertTab:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertTab:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertTabIgnoringFieldEditor(_:)
 func (r NSResponder) InsertTabIgnoringFieldEditor(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertTabIgnoringFieldEditor:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("insertTabIgnoringFieldEditor:"), sender)
 }
 
 // Inserts the text you specify.
@@ -1987,91 +1987,91 @@ func (r NSResponder) InsertTabIgnoringFieldEditor(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/insertText(_:)
 func (r NSResponder) InsertText(insertString objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertText:"), insertString)
+	objc.Send[struct{}](r.ID, objc.Sel("insertText:"), insertString)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/lowercaseWord(_:)
 func (r NSResponder) LowercaseWord(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("lowercaseWord:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("lowercaseWord:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/makeBaseWritingDirectionLeftToRight(_:)
 func (r NSResponder) MakeBaseWritingDirectionLeftToRight(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("makeBaseWritingDirectionLeftToRight:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("makeBaseWritingDirectionLeftToRight:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/makeBaseWritingDirectionNatural(_:)
 func (r NSResponder) MakeBaseWritingDirectionNatural(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("makeBaseWritingDirectionNatural:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("makeBaseWritingDirectionNatural:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/makeBaseWritingDirectionRightToLeft(_:)
 func (r NSResponder) MakeBaseWritingDirectionRightToLeft(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("makeBaseWritingDirectionRightToLeft:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("makeBaseWritingDirectionRightToLeft:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/makeTextWritingDirectionLeftToRight(_:)
 func (r NSResponder) MakeTextWritingDirectionLeftToRight(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("makeTextWritingDirectionLeftToRight:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("makeTextWritingDirectionLeftToRight:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/makeTextWritingDirectionNatural(_:)
 func (r NSResponder) MakeTextWritingDirectionNatural(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("makeTextWritingDirectionNatural:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("makeTextWritingDirectionNatural:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/makeTextWritingDirectionRightToLeft(_:)
 func (r NSResponder) MakeTextWritingDirectionRightToLeft(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("makeTextWritingDirectionRightToLeft:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("makeTextWritingDirectionRightToLeft:"), sender)
 }
 
 // Moves the insertion pointer backward in the current content.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveBackward(_:)
 func (r NSResponder) MoveBackward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveBackward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveBackward:"), sender)
 }
 
 // Extends the selection to include the content before the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveBackwardAndModifySelection(_:)
 func (r NSResponder) MoveBackwardAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveBackwardAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveBackwardAndModifySelection:"), sender)
 }
 
 // Moves the insertion pointer down in the current content.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveDown(_:)
 func (r NSResponder) MoveDown(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveDown:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveDown:"), sender)
 }
 
 // Extends the selection to include the content below the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveDownAndModifySelection(_:)
 func (r NSResponder) MoveDownAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveDownAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveDownAndModifySelection:"), sender)
 }
 
 // Moves the insertion pointer forward in the current content.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveForward(_:)
 func (r NSResponder) MoveForward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveForward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveForward:"), sender)
 }
 
 // Extends the selection to include the content after the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveForwardAndModifySelection(_:)
 func (r NSResponder) MoveForwardAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveForwardAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveForwardAndModifySelection:"), sender)
 }
 
 // Moves the insertion pointer left in the current content.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveLeft(_:)
 func (r NSResponder) MoveLeft(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveLeft:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveLeft:"), sender)
 }
 
 // Extends the selection to include the content to the left of the current
@@ -2079,24 +2079,24 @@ func (r NSResponder) MoveLeft(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveLeftAndModifySelection(_:)
 func (r NSResponder) MoveLeftAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveLeftAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveLeftAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveParagraphBackwardAndModifySelection(_:)
 func (r NSResponder) MoveParagraphBackwardAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveParagraphBackwardAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveParagraphBackwardAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveParagraphForwardAndModifySelection(_:)
 func (r NSResponder) MoveParagraphForwardAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveParagraphForwardAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveParagraphForwardAndModifySelection:"), sender)
 }
 
 // Moves the insertion pointer right in the current content.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveRight(_:)
 func (r NSResponder) MoveRight(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveRight:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveRight:"), sender)
 }
 
 // Extends the selection to include the content to the right of the current
@@ -2104,148 +2104,148 @@ func (r NSResponder) MoveRight(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveRightAndModifySelection(_:)
 func (r NSResponder) MoveRightAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveRightAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveRightAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToBeginningOfDocument(_:)
 func (r NSResponder) MoveToBeginningOfDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToBeginningOfDocument:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToBeginningOfDocument:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToBeginningOfDocumentAndModifySelection(_:)
 func (r NSResponder) MoveToBeginningOfDocumentAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToBeginningOfDocumentAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToBeginningOfDocumentAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToBeginningOfLine(_:)
 func (r NSResponder) MoveToBeginningOfLine(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToBeginningOfLine:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToBeginningOfLine:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToBeginningOfLineAndModifySelection(_:)
 func (r NSResponder) MoveToBeginningOfLineAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToBeginningOfLineAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToBeginningOfLineAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToBeginningOfParagraph(_:)
 func (r NSResponder) MoveToBeginningOfParagraph(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToBeginningOfParagraph:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToBeginningOfParagraph:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToBeginningOfParagraphAndModifySelection(_:)
 func (r NSResponder) MoveToBeginningOfParagraphAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToBeginningOfParagraphAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToBeginningOfParagraphAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToEndOfDocument(_:)
 func (r NSResponder) MoveToEndOfDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToEndOfDocument:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToEndOfDocument:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToEndOfDocumentAndModifySelection(_:)
 func (r NSResponder) MoveToEndOfDocumentAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToEndOfDocumentAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToEndOfDocumentAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToEndOfLine(_:)
 func (r NSResponder) MoveToEndOfLine(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToEndOfLine:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToEndOfLine:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToEndOfLineAndModifySelection(_:)
 func (r NSResponder) MoveToEndOfLineAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToEndOfLineAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToEndOfLineAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToEndOfParagraph(_:)
 func (r NSResponder) MoveToEndOfParagraph(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToEndOfParagraph:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToEndOfParagraph:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToEndOfParagraphAndModifySelection(_:)
 func (r NSResponder) MoveToEndOfParagraphAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToEndOfParagraphAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToEndOfParagraphAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToLeftEndOfLine(_:)
 func (r NSResponder) MoveToLeftEndOfLine(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToLeftEndOfLine:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToLeftEndOfLine:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToLeftEndOfLineAndModifySelection(_:)
 func (r NSResponder) MoveToLeftEndOfLineAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToLeftEndOfLineAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToLeftEndOfLineAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToRightEndOfLine(_:)
 func (r NSResponder) MoveToRightEndOfLine(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToRightEndOfLine:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToRightEndOfLine:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveToRightEndOfLineAndModifySelection(_:)
 func (r NSResponder) MoveToRightEndOfLineAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveToRightEndOfLineAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveToRightEndOfLineAndModifySelection:"), sender)
 }
 
 // Moves the insertion pointer up in the current content.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveUp(_:)
 func (r NSResponder) MoveUp(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveUp:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveUp:"), sender)
 }
 
 // Extends the selection to include the content above the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveUpAndModifySelection(_:)
 func (r NSResponder) MoveUpAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveUpAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveUpAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordBackward(_:)
 func (r NSResponder) MoveWordBackward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordBackward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordBackward:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordBackwardAndModifySelection(_:)
 func (r NSResponder) MoveWordBackwardAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordBackwardAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordBackwardAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordForward(_:)
 func (r NSResponder) MoveWordForward(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordForward:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordForward:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordForwardAndModifySelection(_:)
 func (r NSResponder) MoveWordForwardAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordForwardAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordForwardAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordLeft(_:)
 func (r NSResponder) MoveWordLeft(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordLeft:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordLeft:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordLeftAndModifySelection(_:)
 func (r NSResponder) MoveWordLeftAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordLeftAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordLeftAndModifySelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordRight(_:)
 func (r NSResponder) MoveWordRight(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordRight:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordRight:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/moveWordRightAndModifySelection(_:)
 func (r NSResponder) MoveWordRightAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("moveWordRightAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("moveWordRightAndModifySelection:"), sender)
 }
 
 // Moves the visible content region down by a page.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/pageDown(_:)
 func (r NSResponder) PageDown(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("pageDown:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("pageDown:"), sender)
 }
 
 // Moves the visible content region down by a page, and extends the current
@@ -2253,14 +2253,14 @@ func (r NSResponder) PageDown(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/pageDownAndModifySelection(_:)
 func (r NSResponder) PageDownAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("pageDownAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("pageDownAndModifySelection:"), sender)
 }
 
 // Moves the visible content region up by a page.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/pageUp(_:)
 func (r NSResponder) PageUp(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("pageUp:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("pageUp:"), sender)
 }
 
 // Moves the visible content region up by a page, and extends the current
@@ -2268,14 +2268,14 @@ func (r NSResponder) PageUp(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/pageUpAndModifySelection(_:)
 func (r NSResponder) PageUpAndModifySelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("pageUpAndModifySelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("pageUpAndModifySelection:"), sender)
 }
 
 // Invokes QuickLook to preview the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/quickLookPreviewItems(_:)
 func (r NSResponder) QuickLookPreviewItems(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("quickLookPreviewItems:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("quickLookPreviewItems:"), sender)
 }
 
 // Restores the state necessary to continue the specified user activity.
@@ -2303,79 +2303,79 @@ func (r NSResponder) QuickLookPreviewItems(sender objectivec.IObject) {
 //
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSUserActivity/userInfo
 func (r NSResponder) RestoreUserActivityState(userActivity foundation.NSUserActivity) {
-	objc.Send[objc.ID](r.ID, objc.Sel("restoreUserActivityState:"), userActivity)
+	objc.Send[struct{}](r.ID, objc.Sel("restoreUserActivityState:"), userActivity)
 }
 
 // Scrolls the content down by a line.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/scrollLineDown(_:)
 func (r NSResponder) ScrollLineDown(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("scrollLineDown:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("scrollLineDown:"), sender)
 }
 
 // Scrolls the content up by a line.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/scrollLineUp(_:)
 func (r NSResponder) ScrollLineUp(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("scrollLineUp:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("scrollLineUp:"), sender)
 }
 
 // Scrolls the content down by a page.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/scrollPageDown(_:)
 func (r NSResponder) ScrollPageDown(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("scrollPageDown:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("scrollPageDown:"), sender)
 }
 
 // Scrolls the content up by a page.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/scrollPageUp(_:)
 func (r NSResponder) ScrollPageUp(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("scrollPageUp:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("scrollPageUp:"), sender)
 }
 
 // Scrolls the content to the beginning of the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/scrollToBeginningOfDocument(_:)
 func (r NSResponder) ScrollToBeginningOfDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("scrollToBeginningOfDocument:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("scrollToBeginningOfDocument:"), sender)
 }
 
 // Scrolls the content to the end of the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/scrollToEndOfDocument(_:)
 func (r NSResponder) ScrollToEndOfDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("scrollToEndOfDocument:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("scrollToEndOfDocument:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/selectAll(_:)
 func (r NSResponder) SelectAll(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("selectAll:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("selectAll:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/selectLine(_:)
 func (r NSResponder) SelectLine(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("selectLine:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("selectLine:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/selectParagraph(_:)
 func (r NSResponder) SelectParagraph(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("selectParagraph:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("selectParagraph:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/selectToMark(_:)
 func (r NSResponder) SelectToMark(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("selectToMark:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("selectToMark:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/selectWord(_:)
 func (r NSResponder) SelectWord(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("selectWord:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("selectWord:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/setMark(_:)
 func (r NSResponder) SetMark(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setMark:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("setMark:"), sender)
 }
 
 // Implemented by subclasses to invoke the help system, displaying information
@@ -2385,7 +2385,7 @@ func (r NSResponder) SetMark(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSResponder/showContextHelp(_:)
 func (r NSResponder) ShowContextHelp(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("showContextHelp:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("showContextHelp:"), sender)
 }
 
 // sender: The object that originated the display of the context menu.
@@ -2415,31 +2415,31 @@ func (r NSResponder) ShowContextHelp(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/showContextMenuForSelection(_:)
 func (r NSResponder) ShowContextMenuForSelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("showContextMenuForSelection:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("showContextMenuForSelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/swapWithMark(_:)
 func (r NSResponder) SwapWithMark(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("swapWithMark:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("swapWithMark:"), sender)
 }
 
 // Transposes the content around the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/transpose(_:)
 func (r NSResponder) Transpose(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("transpose:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("transpose:"), sender)
 }
 
 // Transposes the words around the current selection.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/transposeWords(_:)
 func (r NSResponder) TransposeWords(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("transposeWords:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("transposeWords:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/uppercaseWord(_:)
 func (r NSResponder) UppercaseWord(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("uppercaseWord:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("uppercaseWord:"), sender)
 }
 
 // Deletes the current selection, placing it in a temporary buffer, such as
@@ -2447,10 +2447,10 @@ func (r NSResponder) UppercaseWord(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStandardKeyBindingResponding/yank(_:)
 func (r NSResponder) Yank(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("yank:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("yank:"), sender)
 }
 func (r NSResponder) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the classes that support secure coding.

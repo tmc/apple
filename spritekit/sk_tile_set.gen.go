@@ -290,7 +290,7 @@ func (t SKTileSet) InitWithTileGroupsTileSetType(tileGroups []SKTileGroup, tileS
 	return rv
 }
 func (t SKTileSet) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The tile set’s default tile group.

@@ -151,10 +151,10 @@ func (c CaptureMTLEvent) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLEvent) SetEnableBarrier(barrier bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setEnableBarrier:"), barrier)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setEnableBarrier:"), barrier)
 }
 func (c CaptureMTLEvent) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLEvent) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLEvent {
 	rv := objc.SendIfResponds[CaptureMTLEvent](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

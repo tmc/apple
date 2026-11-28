@@ -198,7 +198,7 @@ func (d DTGPUDataSource) CanQueryDisplayInfoDict() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_queryDisplayInfoDict"))
 }
 func (d DTGPUDataSource) _sampleCounters() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_sampleCounters"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_sampleCounters"))
 }
 
 // SampleCounters is an exported wrapper for the private method _sampleCounters.
@@ -228,34 +228,34 @@ func (d DTGPUDataSource) DisableConsistentGPUPerformanceState() objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (d DTGPUDataSource) EnableCliquePositionTracing(tracing bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableCliquePositionTracing:"), tracing)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableCliquePositionTracing:"), tracing)
 }
 func (d DTGPUDataSource) EnableConsistentGPUPerformanceState(state uint64) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("enableConsistentGPUPerformanceState:"), state)
 	return rv
 }
 func (d DTGPUDataSource) EnableShaderProfiler(profiler bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableShaderProfiler:"), profiler)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableShaderProfiler:"), profiler)
 }
 func (d DTGPUDataSource) GetRemainingData(data VoidHandler) {
 	_block0, _ := NewVoidBlock(data)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getRemainingData:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("getRemainingData:"), _block0)
 }
 func (d DTGPUDataSource) OverideAPSConfig(aPSConfig objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("overideAPSConfig:"), aPSConfig)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("overideAPSConfig:"), aPSConfig)
 }
 func (d DTGPUDataSource) Reset() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("reset"))
 }
 func (d DTGPUDataSource) Run() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("run"))
 	return rv
 }
 func (d DTGPUDataSource) SetAPSCounterConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setAPSCounterConfig:"), config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAPSCounterConfig:"), config)
 }
 func (d DTGPUDataSource) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTGPUDataSource) TimestampOfFirstSample() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("timestampOfFirstSample"))

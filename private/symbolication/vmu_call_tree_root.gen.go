@@ -109,8 +109,8 @@ type IVMUCallTreeRoot interface {
 	DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion(address uint64, time uint64, frame bool, recursion bool) objectivec.IObject
 	SetStackLogReader(reader objectivec.IObject)
 	SetVMRegions(vMRegions objectivec.IObject)
-	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) VMUCallTreeRoot
-	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (VMUCallTreeRoot, error)
+	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) VMUCallTreeRoot
+	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) (VMUCallTreeRoot, error)
 	InitWithSymbolicatorSamplerOptions(symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) VMUCallTreeRoot
 }
 
@@ -133,16 +133,16 @@ func NewVMUCallTreeRoot() VMUCallTreeRoot {
 	return rv
 }
 
-func NewVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) VMUCallTreeRoot {
+func NewVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) VMUCallTreeRoot {
 	instance := getVMUCallTreeRootClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2))
 	return VMUCallTreeRootFromID(rv)
 }
 
-func NewVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (VMUCallTreeRoot, error) {
+func NewVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) (VMUCallTreeRoot, error) {
 	var errorPtr objc.ID
 	instance := getVMUCallTreeRootClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUCallTreeRoot{}, foundation.NSErrorFrom(errorPtr)
@@ -174,7 +174,7 @@ func (v VMUCallTreeRoot) AddBacktraceCountNumBytes(backtrace objectivec.IObject,
 	return objectivec.Object{ID: rv}
 }
 func (v VMUCallTreeRoot) AddChildCountsIntoNode() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addChildCountsIntoNode"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addChildCountsIntoNode"))
 }
 func (v VMUCallTreeRoot) AddChildWithNameAddressCountNumBytesToNode(name objectivec.IObject, address []uint64, count uint32, bytes uint64, node objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addChildWithName:address:count:numBytes:toNode:"), name, objc.CArray(address), count, bytes, node)
@@ -189,25 +189,25 @@ func (v VMUCallTreeRoot) AddUniqueChildWithNameAddressCountNumBytesToNodeIsLeafN
 	return objectivec.Object{ID: rv}
 }
 func (v VMUCallTreeRoot) AllBacktracesHaveBeenAdded() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("allBacktracesHaveBeenAdded"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("allBacktracesHaveBeenAdded"))
 }
 func (v VMUCallTreeRoot) DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion(address uint64, time uint64, frame bool, recursion bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("descriptionStringForAddress:atTime:leafFrame:startOfRecursion:"), address, time, frame, recursion)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUCallTreeRoot) SetStackLogReader(reader objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setStackLogReader:"), reader)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setStackLogReader:"), reader)
 }
 func (v VMUCallTreeRoot) SetVMRegions(vMRegions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVMRegions:"), vMRegions)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setVMRegions:"), vMRegions)
 }
-func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) VMUCallTreeRoot {
-	rv := objc.SendIfResponds[VMUCallTreeRoot](v.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2))
+func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) VMUCallTreeRoot {
+	rv := objc.SendIfResponds[VMUCallTreeRoot](v.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2))
 	return rv
 }
-func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (VMUCallTreeRoot, error) {
+func (v VMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) (VMUCallTreeRoot, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUCallTreeRoot{}, foundation.NSErrorFrom(errorPtr)

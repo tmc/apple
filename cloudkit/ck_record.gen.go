@@ -396,7 +396,7 @@ func (c CKRecord) AllTokens() []string {
 //
 // [changedKeys]: https://developer.apple.com/documentation/CloudKit/CKRecord/changedKeys
 func (c CKRecord) EncodeSystemFieldsWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeSystemFieldsWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeSystemFieldsWithCoder:"), coder)
 }
 
 // Creates and sets a reference object for a parent from its record.
@@ -413,7 +413,7 @@ func (c CKRecord) EncodeSystemFieldsWithCoder(coder foundation.INSCoder) {
 //
 // [CKRecord.ReferenceAction.none]: https://developer.apple.com/documentation/CloudKit/CKRecord/ReferenceAction/none
 func (c CKRecord) SetParentReferenceFromRecord(parentRecord ICKRecord) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setParentReferenceFromRecord:"), parentRecord)
+	objc.Send[struct{}](c.ID, objc.Sel("setParentReferenceFromRecord:"), parentRecord)
 }
 
 // Creates and sets a reference object for a parent from the parent’s record
@@ -432,7 +432,7 @@ func (c CKRecord) SetParentReferenceFromRecord(parentRecord ICKRecord) {
 //
 // [CKRecord.ReferenceAction.none]: https://developer.apple.com/documentation/CloudKit/CKRecord/ReferenceAction/none
 func (c CKRecord) SetParentReferenceFromRecordID(parentRecordID ICKRecordID) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setParentReferenceFromRecordID:"), parentRecordID)
+	objc.Send[struct{}](c.ID, objc.Sel("setParentReferenceFromRecordID:"), parentRecordID)
 }
 
 // See: https://developer.apple.com/documentation/CloudKit/CKRecord/init(coder:)
@@ -500,10 +500,10 @@ func (c CKRecord) ObjectForKey(key CKRecordFieldKey) CKRecordValue {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKRecordKeyValueSetting/setObject(_:forKey:)
 func (c CKRecord) SetObjectForKey(object CKRecordValue, key CKRecordFieldKey) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setObject:forKey:"), object, objc.String(string(key)))
+	objc.Send[struct{}](c.ID, objc.Sel("setObject:forKey:"), object, objc.String(string(key)))
 }
 func (c CKRecord) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (c CKRecord) InitWithRecordTypeRecordID(recordType CKRecordType, recordID ICKRecordID) CKRecord {
 	rv := objc.Send[CKRecord](c.ID, objc.Sel("initWithRecordType:recordID:"), objc.String(string(recordType)), recordID)

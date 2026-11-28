@@ -112,16 +112,16 @@ func NewPLActivityCriterion() PLActivityCriterion {
 }
 
 func (p PLActivityCriterion) DidCompleteActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didCompleteActivity:"), activity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("didCompleteActivity:"), activity)
 }
 func (p PLActivityCriterion) DidDisableActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didDisableActivity:"), activity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("didDisableActivity:"), activity)
 }
 func (p PLActivityCriterion) DidEnableActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didEnableActivity:"), activity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("didEnableActivity:"), activity)
 }
 func (p PLActivityCriterion) DidInterruptActivity(activity objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didInterruptActivity:"), activity)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("didInterruptActivity:"), activity)
 }
 
 func (p PLActivityCriterion) Delegate() unsafe.Pointer {

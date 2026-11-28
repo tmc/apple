@@ -106,10 +106,10 @@ func NewVZSpiceAgent() VZSpiceAgent {
 }
 
 func (v VZSpiceAgent) ConsoleDeviceDidClosePort(device objectivec.IObject, port objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("consoleDevice:didClosePort:"), device, port)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("consoleDevice:didClosePort:"), device, port)
 }
 func (v VZSpiceAgent) ConsoleDeviceDidOpenPort(device objectivec.IObject, port objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("consoleDevice:didOpenPort:"), device, port)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("consoleDevice:didOpenPort:"), device, port)
 }
 
 func (v VZSpiceAgent) DebugDescription() string {

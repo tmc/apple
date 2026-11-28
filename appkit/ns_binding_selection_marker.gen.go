@@ -96,7 +96,7 @@ func (_NSBindingSelectionMarkerClass NSBindingSelectionMarkerClass) DefaultPlace
 
 // See: https://developer.apple.com/documentation/AppKit/NSBindingSelectionMarker/setDefaultPlaceholder(_:for:on:withBinding:)
 func (_NSBindingSelectionMarkerClass NSBindingSelectionMarkerClass) SetDefaultPlaceholderForMarkerOnClassWithBinding(placeholder objectivec.IObject, marker INSBindingSelectionMarker, objectClass objc.Class, binding NSBindingName) {
-	objc.Send[objc.ID](objc.ID(_NSBindingSelectionMarkerClass.class), objc.Sel("setDefaultPlaceholder:forMarker:onClass:withBinding:"), placeholder, marker, objectClass, objc.String(string(binding)))
+	objc.Send[struct{}](objc.ID(_NSBindingSelectionMarkerClass.class), objc.Sel("setDefaultPlaceholder:forMarker:onClass:withBinding:"), placeholder, marker, objectClass, objc.String(string(binding)))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSBindingSelectionMarker/multipleValues

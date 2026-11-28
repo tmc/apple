@@ -131,7 +131,7 @@ func (p PLSQLStatement) Perform() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSQLStatement) Reset() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("reset"))
 }
 func (p PLSQLStatement) InitWithSQLQueryForDatabaseWithDBSemResult(sQLQuery objectivec.IObject, database Sqlite3Ref, dBSem objectivec.IObject, result *int32) PLSQLStatement {
 	rv := objc.SendIfResponds[PLSQLStatement](p.ID, objc.Sel("initWithSQLQuery:forDatabase:withDBSem:result:"), sQLQuery, database, dBSem, result)

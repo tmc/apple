@@ -194,9 +194,9 @@ type IAVAudioRecorder interface {
 	// Topic: Accessing recorder timing
 
 	// The time, in seconds, since the beginning of the recording.
-	CurrentTime() foundation.NSTimeInterval
+	CurrentTime() foundation.TimeInterval
 	// The time, in seconds, of the host audio device.
-	DeviceCurrentTime() foundation.NSTimeInterval
+	DeviceCurrentTime() foundation.TimeInterval
 
 	// Topic: Managing audio-level metering
 
@@ -504,14 +504,14 @@ func (a AVAudioRecorder) RecordAtTimeForDuration(time foundation.NSTimeInterval,
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/pause()
 func (a AVAudioRecorder) Pause() {
-	objc.Send[objc.ID](a.ID, objc.Sel("pause"))
+	objc.Send[struct{}](a.ID, objc.Sel("pause"))
 }
 
 // Stops recording and closes the audio file.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/stop()
 func (a AVAudioRecorder) Stop() {
-	objc.Send[objc.ID](a.ID, objc.Sel("stop"))
+	objc.Send[struct{}](a.ID, objc.Sel("stop"))
 }
 
 // Deletes a recorded audio file.
@@ -541,7 +541,7 @@ func (a AVAudioRecorder) DeleteRecording() bool {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/updateMeters()
 func (a AVAudioRecorder) UpdateMeters() {
-	objc.Send[objc.ID](a.ID, objc.Sel("updateMeters"))
+	objc.Send[struct{}](a.ID, objc.Sel("updateMeters"))
 }
 
 // Returns the average power, in decibels full-scale (dBFS), for an audio
@@ -604,9 +604,9 @@ func (a AVAudioRecorder) IsRecording() bool {
 // recorder.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/currentTime
-func (a AVAudioRecorder) CurrentTime() foundation.NSTimeInterval {
+func (a AVAudioRecorder) CurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("currentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The time, in seconds, of the host audio device.
@@ -618,9 +618,9 @@ func (a AVAudioRecorder) CurrentTime() foundation.NSTimeInterval {
 // [AVAudioRecorder.RecordAtTimeForDuration] methods.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRecorder/deviceCurrentTime
-func (a AVAudioRecorder) DeviceCurrentTime() foundation.NSTimeInterval {
+func (a AVAudioRecorder) DeviceCurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceCurrentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean value that indicates whether you’ve enabled the recorder to

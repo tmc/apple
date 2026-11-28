@@ -112,7 +112,7 @@ func NewGTBulkDataTransferOptionsWithCoder(coder objectivec.IObject) GTBulkDataT
 }
 
 func (g GTBulkDataTransferOptions) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTBulkDataTransferOptions) InitWithCoder(coder foundation.INSCoder) GTBulkDataTransferOptions {
 	rv := objc.SendIfResponds[GTBulkDataTransferOptions](g.ID, objc.Sel("initWithCoder:"), coder)

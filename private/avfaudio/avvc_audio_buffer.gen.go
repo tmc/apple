@@ -146,7 +146,7 @@ func NewAVVCAudioBufferWithAudioQueueBufferChannelsTimeStamp(buffer *MyAudioQueu
 }
 
 func (a AVVCAudioBuffer) SetPacketDescriptionsCount(descriptions []coreaudiotypes.AudioStreamPacketDescription, count int32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPacketDescriptions:count:"), objc.CArray(descriptions), count)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPacketDescriptions:count:"), objc.CArray(descriptions), count)
 }
 func (a AVVCAudioBuffer) InitWithAudioQueueBufferChannelsTimeStamp(buffer *MyAudioQueueBuffer, channels int32, stamp uint64) AVVCAudioBuffer {
 	rv := objc.SendIfResponds[AVVCAudioBuffer](a.ID, objc.Sel("initWithAudioQueueBuffer:channels:timeStamp:"), unsafe.Pointer(buffer), channels, stamp)

@@ -347,7 +347,7 @@ func (t NSTrackingArea) InitWithCoder(coder foundation.INSCoder) NSTrackingArea 
 	return rv
 }
 func (t NSTrackingArea) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The options specified for the receiver.

@@ -141,7 +141,7 @@ func (d DYShaderAnalyzer) PlatformShaderAnalyzer() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DYShaderAnalyzer) SetupForAnalysis() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupForAnalysis"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setupForAnalysis"))
 }
 func (d DYShaderAnalyzer) InitWithDelegate(delegate objectivec.IObject) DYShaderAnalyzer {
 	rv := objc.SendIfResponds[DYShaderAnalyzer](d.ID, objc.Sel("initWithDelegate:"), delegate)

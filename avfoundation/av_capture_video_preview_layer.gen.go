@@ -289,7 +289,7 @@ func (c AVCaptureVideoPreviewLayer) InitWithSessionWithNoConnection(session IAVC
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureVideoPreviewLayer/setSessionWithNoConnection(_:)
 func (c AVCaptureVideoPreviewLayer) SetSessionWithNoConnection(session IAVCaptureSession) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setSessionWithNoConnection:"), session)
+	objc.Send[struct{}](c.ID, objc.Sel("setSessionWithNoConnection:"), session)
 }
 
 // Converts a point from the coordinate space of the capture device to the

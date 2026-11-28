@@ -220,7 +220,7 @@ func (a NEAppRule) InitWithSigningIdentifierDesignatedRequirement(signingIdentif
 	return rv
 }
 func (a NEAppRule) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The signing identifier of the app that matches the rule.

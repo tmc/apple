@@ -4,6 +4,7 @@ package dvtinstrumentsfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -105,21 +106,21 @@ func NewDTAssertionManagerWithAssertionFactoriesAndDisableKeys(factories objecti
 }
 
 func (d DTAssertionManager) RemoveAssertionsForPidOnBehalfOfClient(pid int32, client objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeAssertionsForPid:onBehalfOfClient:"), pid, client)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("removeAssertionsForPid:onBehalfOfClient:"), pid, client)
 }
 func (d DTAssertionManager) RemoveClaimsHeldByClient(client objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeClaimsHeldByClient:"), client)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("removeClaimsHeldByClient:"), client)
 }
 func (d DTAssertionManager) TakeAssertionsForPidOnBehalfOfClientWithOptions(pid int32, client objectivec.IObject, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("takeAssertionsForPid:onBehalfOfClient:withOptions:"), pid, client, options)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("takeAssertionsForPid:onBehalfOfClient:withOptions:"), pid, client, options)
 }
 func (d DTAssertionManager) InitWithAssertionFactoriesAndDisableKeys(factories objectivec.IObject, keys objectivec.IObject) DTAssertionManager {
 	rv := objc.SendIfResponds[DTAssertionManager](d.ID, objc.Sel("initWithAssertionFactories:andDisableKeys:"), factories, keys)
 	return rv
 }
 
-func (_DTAssertionManagerClass DTAssertionManagerClass) DefaultAssertionFactoriesAndDisableKeys(factories []objectivec.IObject, keys []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTAssertionManagerClass.class), objc.Sel("defaultAssertionFactories:andDisableKeys:"), objectivec.IObjectSliceToNSArray(factories), objectivec.IObjectSliceToNSArray(keys))
+func (_DTAssertionManagerClass DTAssertionManagerClass) DefaultAssertionFactoriesAndDisableKeys(factories *objc.ID, keys *objc.ID) {
+	objc.SendIfResponds[struct{}](objc.ID(_DTAssertionManagerClass.class), objc.Sel("defaultAssertionFactories:andDisableKeys:"), unsafe.Pointer(factories), unsafe.Pointer(keys))
 }
 func (_DTAssertionManagerClass DTAssertionManagerClass) SharedInstance() DTAssertionManager {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTAssertionManagerClass.class), objc.Sel("sharedInstance"))

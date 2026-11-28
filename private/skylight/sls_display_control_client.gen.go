@@ -128,16 +128,16 @@ type ISLSDisplayControlClient interface {
 	CfStringToCStringPtr(ptr objectivec.IObject) string
 	Configured() bool
 	SetConfigured(value bool)
-	CreateNSErrorWithCGError(nSError []objectivec.IObject, cGError int64)
-	DecodeNotificationNotifyTypeUuidPayloadTypePayload(notification objectivec.IObject, type_ *uint64, uuid *uint64, type_2 *uint64, payload []objectivec.IObject)
+	CreateNSErrorWithCGError(nSError *objc.ID, cGError int64)
+	DecodeNotificationNotifyTypeUuidPayloadTypePayload(notification objectivec.IObject, type_ *uint64, uuid *uint64, type_2 *uint64, payload *objc.ID)
 	Enabled() bool
 	SetEnabled(value bool)
 	EncodeCommandWithUUIDPayloadTypePayload(command uint64, uuid *uint64, type_ uint64, payload objectivec.IObject) objectivec.IObject
 	IsTypeOfClassAClassError(class objectivec.IObject, class2 objc.Class) (int, bool)
 	PayloadTypeToCFType(cFType uint64) uint64
-	RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, port uint32, queue objectivec.IObject, type_ uint64, block VoidHandler)
-	RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject
-	RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject
+	RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, port uint32, queue objectivec.IObject, type_ uint64, block VoidHandler)
+	RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject
+	RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject
 	Semaphore() objectivec.Object
 	SetSemaphore(value objectivec.Object)
 	SemaphoreSignal()
@@ -171,26 +171,26 @@ func NewSLSDisplayControlClient() SLSDisplayControlClient {
 }
 
 func (s SLSDisplayControlClient) AddNotificationTypeTo(type_ uint64, to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addNotificationType:to:"), type_, to)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addNotificationType:to:"), type_, to)
 }
 func (s SLSDisplayControlClient) AddPayloadOfTypeTo(payload objectivec.IObject, type_ uint64, to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addPayload:ofType:to:"), payload, type_, to)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addPayload:ofType:to:"), payload, type_, to)
 }
 func (s SLSDisplayControlClient) AddUUIDTo(uuid uint64, to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addUUID:to:"), uuid, to)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addUUID:to:"), uuid, to)
 }
 func (s SLSDisplayControlClient) CfStringToCStringPtr(ptr objectivec.IObject) string {
 	rv := objc.SendIfResponds[*byte](s.ID, objc.Sel("cfStringToCStringPtr:"), ptr)
 	return objc.GoString(rv)
 }
-func (s SLSDisplayControlClient) CreateNSErrorWithCGError(nSError []objectivec.IObject, cGError int64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createNSError:withCGError:"), objectivec.IObjectSliceToNSArray(nSError), cGError)
+func (s SLSDisplayControlClient) CreateNSErrorWithCGError(nSError *objc.ID, cGError int64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("createNSError:withCGError:"), unsafe.Pointer(nSError), cGError)
 }
-func (s SLSDisplayControlClient) DecodeNotificationNotifyTypeUuidPayloadTypePayload(notification objectivec.IObject, type_ *uint64, uuid *uint64, type_2 *uint64, payload []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("decodeNotification:notifyType:uuid:payloadType:payload:"), notification, type_, uuid, type_2, objectivec.IObjectSliceToNSArray(payload))
+func (s SLSDisplayControlClient) DecodeNotificationNotifyTypeUuidPayloadTypePayload(notification objectivec.IObject, type_ *uint64, uuid *uint64, type_2 *uint64, payload *objc.ID) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("decodeNotification:notifyType:uuid:payloadType:payload:"), notification, unsafe.Pointer(type_), unsafe.Pointer(uuid), unsafe.Pointer(type_2), unsafe.Pointer(payload))
 }
 func (s SLSDisplayControlClient) EncodeCommandWithUUIDPayloadTypePayload(command uint64, uuid *uint64, type_ uint64, payload objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeCommand:withUUID:payloadType:payload:"), command, uuid, type_, payload)
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeCommand:withUUID:payloadType:payload:"), command, unsafe.Pointer(uuid), type_, payload)
 	return objectivec.Object{ID: rv}
 }
 func (s SLSDisplayControlClient) IsTypeOfClassAClassError(class objectivec.IObject, class2 objc.Class) (int, bool) {
@@ -202,22 +202,22 @@ func (s SLSDisplayControlClient) PayloadTypeToCFType(cFType uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("payloadTypeToCFType:"), cFType)
 	return rv
 }
-func (s SLSDisplayControlClient) RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, port uint32, queue objectivec.IObject, type_ uint64, block VoidHandler) {
+func (s SLSDisplayControlClient) RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, port uint32, queue objectivec.IObject, type_ uint64, block VoidHandler) {
 	_block4, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("registerClient:port:notifyQueue:notificationType:notificationBlock:"), client, port, queue, type_, _block4)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("registerClient:port:notifyQueue:notificationType:notificationBlock:"), client, port, queue, type_, _block4)
 }
-func (s SLSDisplayControlClient) RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject {
+func (s SLSDisplayControlClient) RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject {
 	_block5, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("registerDaemonClient:withAutoreconnect:error:notifyQueue:notificationType:notificationBlock:"), client, autoreconnect, error_, queue, type_, _block5)
 	return objectivec.Object{ID: rv}
 }
-func (s SLSDisplayControlClient) RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject {
+func (s SLSDisplayControlClient) RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject {
 	_block5, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("registerGUIClient:connectionPort:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, port, error_, queue, type_, _block5)
 	return objectivec.Object{ID: rv}
 }
 func (s SLSDisplayControlClient) SemaphoreSignal() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("semaphoreSignal"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("semaphoreSignal"))
 }
 func (s SLSDisplayControlClient) SemaphoreWait(wait byte) int32 {
 	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("semaphoreWait:"), wait)
@@ -225,10 +225,10 @@ func (s SLSDisplayControlClient) SemaphoreWait(wait byte) int32 {
 }
 func (s SLSDisplayControlClient) SetNotification(notification VoidHandler) {
 	_block0, _ := NewVoidBlock(notification)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setNotification:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNotification:"), _block0)
 }
 func (s SLSDisplayControlClient) TerminateConnection() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("terminateConnection"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("terminateConnection"))
 }
 func (s SLSDisplayControlClient) XpcEventToNotification(notification objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("xpcEventToNotification:"), notification)
@@ -271,6 +271,51 @@ func (s SLSDisplayControlClient) SetSemaphore(value objectivec.Object) {
 func (s SLSDisplayControlClient) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
+}
+
+// RegisterClientPortNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayControlClient.RegisterClientPortNotifyQueueNotificationTypeNotificationBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSDisplayControlClient) RegisterClientPortNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client *objc.ID, port uint32, queue objectivec.IObject, type_ uint64) error {
+	done := make(chan struct{}, 1)
+	s.RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client, port, queue, type_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayControlClient.RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSDisplayControlClient) RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client objectivec.IObject, autoreconnect bool, error_ *objc.ID, queue objectivec.IObject, type_ uint64) error {
+	done := make(chan struct{}, 1)
+	s.RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client, autoreconnect, error_, queue, type_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayControlClient.RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSDisplayControlClient) RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, gUIClient objectivec.IObject, port uint32, error_ *objc.ID, queue objectivec.IObject, type_ uint64) error {
+	done := make(chan struct{}, 1)
+	s.RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient, port, error_, queue, type_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
 
 // SetNotificationSync is a synchronous wrapper around [SLSDisplayControlClient.SetNotification].

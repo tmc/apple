@@ -157,7 +157,7 @@ func NewConstraint() SKConstraint {
 }
 
 func (c SKConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a constraint that restricts both coordinates of a node’s

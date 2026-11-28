@@ -134,7 +134,7 @@ func NewFilterFlow() NEFilterFlow {
 }
 
 func (f NEFilterFlow) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The flow’s HTTP URL.

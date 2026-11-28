@@ -238,7 +238,7 @@ func (a NSAdaptiveImageGlyph) InitWithCoder(coder foundation.INSCoder) NSAdaptiv
 	return rv
 }
 func (a NSAdaptiveImageGlyph) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The raw data for the image.

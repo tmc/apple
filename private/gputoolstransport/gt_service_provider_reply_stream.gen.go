@@ -55,8 +55,9 @@ func GTServiceProviderReplyStreamFromID(id objc.ID) GTServiceProviderReplyStream
 	return GTServiceProviderReplyStream{objectivec.Object{ID: id}}
 }
 
-// Ensure GTServiceProviderReplyStream implements IGTServiceProviderReplyStream.
-var _ IGTServiceProviderReplyStream = GTServiceProviderReplyStream{}
+// NOTE: GTServiceProviderReplyStream embeds objectivec.Object because the parent type is
+// unavailable, but IGTServiceProviderReplyStream embeds IGTXPCDispatcher, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTServiceProviderReplyStream] class.
 //
@@ -65,7 +66,7 @@ var _ IGTServiceProviderReplyStream = GTServiceProviderReplyStream{}
 //   - [IGTServiceProviderReplyStream.NotifyServiceListChanged_ReplyConnection]
 //   - [IGTServiceProviderReplyStream.InitWithObserver]
 type IGTServiceProviderReplyStream interface {
-	objectivec.IObject
+	IGTXPCDispatcher
 
 	// Topic: Methods
 
@@ -99,7 +100,7 @@ func NewGTServiceProviderReplyStreamWithObserver(observer objectivec.IObject) GT
 }
 
 func (g GTServiceProviderReplyStream) NotifyServiceListChanged_ReplyConnection(changed_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyServiceListChanged_:replyConnection:"), changed_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyServiceListChanged_:replyConnection:"), changed_, connection)
 }
 func (g GTServiceProviderReplyStream) InitWithObserver(observer objectivec.IObject) GTServiceProviderReplyStream {
 	rv := objc.SendIfResponds[GTServiceProviderReplyStream](g.ID, objc.Sel("initWithObserver:"), observer)

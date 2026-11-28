@@ -267,7 +267,7 @@ func (s NSSharingServicePicker) InitWithItems(items foundation.INSArray) NSShari
 // [NSZeroRect]: https://developer.apple.com/documentation/Foundation/NSZeroRect
 // [NSRectEdge]: https://developer.apple.com/documentation/Foundation/NSRectEdge
 func (s NSSharingServicePicker) ShowRelativeToRectOfViewPreferredEdge(rect corefoundation.CGRect, view INSView, preferredEdge foundation.NSRectEdge) {
-	objc.Send[objc.ID](s.ID, objc.Sel("showRelativeToRect:ofView:preferredEdge:"), rect, view, preferredEdge)
+	objc.Send[struct{}](s.ID, objc.Sel("showRelativeToRect:ofView:preferredEdge:"), rect, view, preferredEdge)
 }
 
 // Closes the picker interface.
@@ -279,7 +279,7 @@ func (s NSSharingServicePicker) ShowRelativeToRectOfViewPreferredEdge(rect coref
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingServicePicker/close()
 func (s NSSharingServicePicker) Close() {
-	objc.Send[objc.ID](s.ID, objc.Sel("close"))
+	objc.Send[struct{}](s.ID, objc.Sel("close"))
 }
 
 // The object for managing the sharing service picker.

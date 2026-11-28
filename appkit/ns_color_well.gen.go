@@ -328,7 +328,7 @@ func NewColorWellWithStyle(style NSColorWellStyle) NSColorWell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorWell/takeColorFrom(_:)
 func (c NSColorWell) TakeColorFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("takeColorFrom:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("takeColorFrom:"), sender)
 }
 
 // Activates the color well, displays the color panel, and synchronizes the
@@ -350,7 +350,7 @@ func (c NSColorWell) TakeColorFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorWell/activate(_:)
 func (c NSColorWell) Activate(exclusive bool) {
-	objc.Send[objc.ID](c.ID, objc.Sel("activate:"), exclusive)
+	objc.Send[struct{}](c.ID, objc.Sel("activate:"), exclusive)
 }
 
 // Deactivates the color well.
@@ -363,7 +363,7 @@ func (c NSColorWell) Activate(exclusive bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorWell/deactivate()
 func (c NSColorWell) Deactivate() {
-	objc.Send[objc.ID](c.ID, objc.Sel("deactivate"))
+	objc.Send[struct{}](c.ID, objc.Sel("deactivate"))
 }
 
 // Draws the area inside the color well at the specified location without
@@ -373,7 +373,7 @@ func (c NSColorWell) Deactivate() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorWell/drawWell(inside:)
 func (c NSColorWell) DrawWellInside(insideRect corefoundation.CGRect) {
-	objc.Send[objc.ID](c.ID, objc.Sel("drawWellInside:"), insideRect)
+	objc.Send[struct{}](c.ID, objc.Sel("drawWellInside:"), insideRect)
 }
 
 // The currently selected color for the color well.

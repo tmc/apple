@@ -141,8 +141,8 @@ type ISLContentStream interface {
 	Session() ISLSharingSession
 	SetSession(value ISLSharingSession)
 	SetHandler(handler VoidHandler)
-	Start(start []objectivec.IObject) bool
-	Stop(stop []objectivec.IObject) bool
+	Start(start *objc.ID) bool
+	Stop(stop *objc.ID) bool
 	Stream() coregraphics.CGDisplayStreamRef
 	SetStream(value coregraphics.CGDisplayStreamRef)
 	UpdateFilterError(filter objectivec.IObject) (bool, error)
@@ -196,18 +196,18 @@ func (s SLContentStream) CreateStreamWithSessionError(session objectivec.IObject
 
 }
 func (s SLContentStream) PopulateDisplayStreamPropertiesWith(properties objectivec.IObject, with objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("populateDisplayStreamProperties:with:"), properties, with)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("populateDisplayStreamProperties:with:"), properties, with)
 }
 func (s SLContentStream) SetHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setHandler:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHandler:"), _block0)
 }
-func (s SLContentStream) Start(start []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("start:"), objectivec.IObjectSliceToNSArray(start))
+func (s SLContentStream) Start(start *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("start:"), unsafe.Pointer(start))
 	return rv
 }
-func (s SLContentStream) Stop(stop []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("stop:"), objectivec.IObjectSliceToNSArray(stop))
+func (s SLContentStream) Stop(stop *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("stop:"), unsafe.Pointer(stop))
 	return rv
 }
 func (s SLContentStream) UpdateFilterError(filter objectivec.IObject) (bool, error) {

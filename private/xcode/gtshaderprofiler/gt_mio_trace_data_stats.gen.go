@@ -102,7 +102,7 @@ func NewGTMioTraceDataStatsWithTraceData(data objectivec.IObject) GTMioTraceData
 }
 
 func (g GTMioTraceDataStats) Build() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("build"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("build"))
 }
 func (g GTMioTraceDataStats) ShaderStatForShaderProgramType(shader uint64, type_ uint16) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("shaderStatForShader:programType:"), shader, type_)

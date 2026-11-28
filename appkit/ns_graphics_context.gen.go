@@ -403,7 +403,7 @@ func NewGraphicsContextWithWindow(window INSWindow) NSGraphicsContext {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/flushGraphics()
 func (g NSGraphicsContext) FlushGraphics() {
-	objc.Send[objc.ID](g.ID, objc.Sel("flushGraphics"))
+	objc.Send[struct{}](g.ID, objc.Sel("flushGraphics"))
 }
 
 // Pops a graphics context from the per-thread stack, makes it current, and
@@ -411,7 +411,7 @@ func (g NSGraphicsContext) FlushGraphics() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/restoreGraphicsState()-swift.type.method
 func (_NSGraphicsContextClass NSGraphicsContextClass) RestoreGraphicsState() {
-	objc.Send[objc.ID](objc.ID(_NSGraphicsContextClass.class), objc.Sel("restoreGraphicsState"))
+	objc.Send[struct{}](objc.ID(_NSGraphicsContextClass.class), objc.Sel("restoreGraphicsState"))
 }
 
 // Saves the graphics state of the current graphics context.
@@ -424,7 +424,7 @@ func (_NSGraphicsContextClass NSGraphicsContextClass) RestoreGraphicsState() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGraphicsContext/saveGraphicsState()-swift.type.method
 func (_NSGraphicsContextClass NSGraphicsContextClass) SaveGraphicsState() {
-	objc.Send[objc.ID](objc.ID(_NSGraphicsContextClass.class), objc.Sel("saveGraphicsState"))
+	objc.Send[struct{}](objc.ID(_NSGraphicsContextClass.class), objc.Sel("saveGraphicsState"))
 }
 
 // Returns a Boolean value that indicates whether the current context is

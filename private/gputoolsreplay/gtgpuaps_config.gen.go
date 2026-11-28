@@ -295,7 +295,7 @@ func NewGTGPUAPSConfigForTimelineConfigurationDetermination() GTGPUAPSConfig {
 }
 
 func (g GTGPUAPSConfig) ReadConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("readConfig:"), config)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("readConfig:"), config)
 }
 func (g GTGPUAPSConfig) ToDictionary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("toDictionary"))

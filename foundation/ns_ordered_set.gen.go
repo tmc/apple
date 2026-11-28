@@ -857,7 +857,7 @@ func (o NSOrderedSet) ContainsObject(object objectivec.IObject) bool {
 func (o NSOrderedSet) EnumerateObjectsAtIndexesOptionsUsingBlock(s INSIndexSet, opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block2, _cleanup2 := NewIObjectUintBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](o.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
+	objc.Send[struct{}](o.ID, objc.Sel("enumerateObjectsAtIndexes:options:usingBlock:"), s, opts, _block2)
 }
 
 // Executes a given block using each object in the ordered set.
@@ -878,7 +878,7 @@ func (o NSOrderedSet) EnumerateObjectsAtIndexesOptionsUsingBlock(s INSIndexSet, 
 func (o NSOrderedSet) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 	_block0, _cleanup0 := NewIObjectUintBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](o.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](o.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
 }
 
 // Executes a given block using each object in the set, using the specified
@@ -904,7 +904,7 @@ func (o NSOrderedSet) EnumerateObjectsUsingBlock(block IObjectUintBoolHandler) {
 func (o NSOrderedSet) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectUintBoolHandler) {
 	_block1, _cleanup1 := NewIObjectUintBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](o.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](o.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Returns the object at the specified index of the set.
@@ -1630,7 +1630,7 @@ func (o NSOrderedSet) DifferenceFromOrderedSetWithOptionsUsingEquivalenceTest(ot
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (o NSOrderedSet) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated set with members taken from the specified

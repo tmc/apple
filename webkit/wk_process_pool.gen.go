@@ -126,5 +126,5 @@ func NewProcessPoolWithCoder(coder foundation.INSCoder) WKProcessPool {
 }
 
 func (p WKProcessPool) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }

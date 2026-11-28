@@ -148,10 +148,10 @@ type IAVMIDIPlayer interface {
 	// Topic: Accessing player timing
 
 	// The current playback position, in seconds.
-	CurrentPosition() foundation.NSTimeInterval
-	SetCurrentPosition(value foundation.NSTimeInterval)
+	CurrentPosition() foundation.TimeInterval
+	SetCurrentPosition(value foundation.TimeInterval)
 	// The duration, in seconds, of the currently loaded file.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 }
 
 // Init initializes the instance.
@@ -306,7 +306,7 @@ func (m AVMIDIPlayer) InitWithDataSoundBankURLError(data foundation.NSData, bank
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/prepareToPlay()
 func (m AVMIDIPlayer) PrepareToPlay() {
-	objc.Send[objc.ID](m.ID, objc.Sel("prepareToPlay"))
+	objc.Send[struct{}](m.ID, objc.Sel("prepareToPlay"))
 }
 
 // Plays the MIDI sequence.
@@ -316,14 +316,14 @@ func (m AVMIDIPlayer) PrepareToPlay() {
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/play(_:)
 func (m AVMIDIPlayer) Play(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](m.ID, objc.Sel("play:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("play:"), _block0)
 }
 
 // Stops playing the sequence.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/stop()
 func (m AVMIDIPlayer) Stop() {
-	objc.Send[objc.ID](m.ID, objc.Sel("stop"))
+	objc.Send[struct{}](m.ID, objc.Sel("stop"))
 }
 
 // A Boolean value that indicates whether the sequence is playing.
@@ -352,20 +352,20 @@ func (m AVMIDIPlayer) SetRate(value float32) {
 // The current playback position, in seconds.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/currentPosition
-func (m AVMIDIPlayer) CurrentPosition() foundation.NSTimeInterval {
+func (m AVMIDIPlayer) CurrentPosition() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("currentPosition"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (m AVMIDIPlayer) SetCurrentPosition(value foundation.NSTimeInterval) {
+func (m AVMIDIPlayer) SetCurrentPosition(value foundation.TimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setCurrentPosition:"), value)
 }
 
 // The duration, in seconds, of the currently loaded file.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/duration
-func (m AVMIDIPlayer) Duration() foundation.NSTimeInterval {
+func (m AVMIDIPlayer) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // PlaySync is a synchronous wrapper around [AVMIDIPlayer.Play].

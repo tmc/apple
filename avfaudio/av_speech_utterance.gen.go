@@ -185,11 +185,11 @@ type IAVSpeechUtterance interface {
 	Rate() float32
 	SetRate(value float32)
 	// The amount of time the speech synthesizer pauses before speaking the utterance.
-	PreUtteranceDelay() foundation.NSTimeInterval
-	SetPreUtteranceDelay(value foundation.NSTimeInterval)
+	PreUtteranceDelay() foundation.TimeInterval
+	SetPreUtteranceDelay(value foundation.TimeInterval)
 	// The amount of time the speech synthesizer pauses after speaking an utterance before handling the next utterance in the queue.
-	PostUtteranceDelay() foundation.NSTimeInterval
-	SetPostUtteranceDelay(value foundation.NSTimeInterval)
+	PostUtteranceDelay() foundation.TimeInterval
+	SetPostUtteranceDelay(value foundation.TimeInterval)
 
 	// Topic: Inspecting utterance text
 
@@ -388,7 +388,7 @@ func (s AVSpeechUtterance) InitWithCoder(coder foundation.INSCoder) AVSpeechUtte
 	return rv
 }
 func (s AVSpeechUtterance) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates an utterance with the attributed text string that you specify for
@@ -559,11 +559,11 @@ func (s AVSpeechUtterance) SetRate(value float32) {
 // `preUtteranceDelay`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/preUtteranceDelay
-func (s AVSpeechUtterance) PreUtteranceDelay() foundation.NSTimeInterval {
+func (s AVSpeechUtterance) PreUtteranceDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("preUtteranceDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (s AVSpeechUtterance) SetPreUtteranceDelay(value foundation.NSTimeInterval) {
+func (s AVSpeechUtterance) SetPreUtteranceDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setPreUtteranceDelay:"), value)
 }
 
@@ -578,11 +578,11 @@ func (s AVSpeechUtterance) SetPreUtteranceDelay(value foundation.NSTimeInterval)
 // [AVSpeechUtterance.PreUtteranceDelay].
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechUtterance/postUtteranceDelay
-func (s AVSpeechUtterance) PostUtteranceDelay() foundation.NSTimeInterval {
+func (s AVSpeechUtterance) PostUtteranceDelay() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("postUtteranceDelay"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (s AVSpeechUtterance) SetPostUtteranceDelay(value foundation.NSTimeInterval) {
+func (s AVSpeechUtterance) SetPostUtteranceDelay(value foundation.TimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setPostUtteranceDelay:"), value)
 }
 

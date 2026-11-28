@@ -187,7 +187,7 @@ func NewRelay() NERelay {
 }
 
 func (r NERelay) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A URL identifying the relay server accessible using HTTP/3.

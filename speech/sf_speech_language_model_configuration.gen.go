@@ -226,7 +226,7 @@ func (s SFSpeechLanguageModelConfiguration) InitWithLanguageModelVocabularyWeigh
 	return rv
 }
 func (s SFSpeechLanguageModelConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The location of a compiled language model file.

@@ -122,7 +122,7 @@ func (d DTSysmonTapMessage) SessionMetadata() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTSysmonTapMessage) SetSessionMetadata(metadata objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSessionMetadata:"), metadata)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSessionMetadata:"), metadata)
 }
 
 func (d DTSysmonTapMessage) RunningMetadata() foundation.INSDictionary {

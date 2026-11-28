@@ -119,7 +119,7 @@ func NewOSLogEntry() OSLogEntry {
 }
 
 func (o OSLogEntry) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The fully formatted message for the entry.

@@ -105,7 +105,7 @@ func NewVZKeyboardWithTypeVirtualMachineDeviceIdentifier(type_ int64, machine ob
 }
 
 func (v VZKeyboard) SendKeyEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendKeyEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendKeyEvents:"), events)
 }
 func (v VZKeyboard) InitWithTypeVirtualMachineDeviceIdentifier(type_ int64, machine objectivec.IObject, identifier uint32) VZKeyboard {
 	rv := objc.SendIfResponds[VZKeyboard](v.ID, objc.Sel("initWithType:virtualMachine:deviceIdentifier:"), type_, machine, identifier)

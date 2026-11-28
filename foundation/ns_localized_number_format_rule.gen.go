@@ -104,7 +104,7 @@ func (l NSLocalizedNumberFormatRule) InitWithCoder(coder INSCoder) NSLocalizedNu
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (l NSLocalizedNumberFormatRule) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSLocalizedNumberFormatRule/automatic

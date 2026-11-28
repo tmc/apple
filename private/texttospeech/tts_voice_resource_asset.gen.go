@@ -145,10 +145,10 @@ func (t TTSVoiceResourceAsset) DefaultVoice() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (t TTSVoiceResourceAsset) SyncWithConfigDataVoiceType(data objectivec.IObject, type_ int64) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("syncWithConfigData:voiceType:"), data, type_)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("syncWithConfigData:voiceType:"), data, type_)
 }
 func (t TTSVoiceResourceAsset) SyncWithConfigFileVoiceType(file objectivec.IObject, type_ int64) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("syncWithConfigFile:voiceType:"), file, type_)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("syncWithConfigFile:voiceType:"), file, type_)
 }
 
 func (_TTSVoiceResourceAssetClass TTSVoiceResourceAssetClass) LegacyPlatforms() objectivec.IObject {

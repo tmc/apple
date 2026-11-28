@@ -109,13 +109,13 @@ func NewMTLByteIteratorWithBufferWithLength(buffer unsafe.Pointer, length uint64
 }
 
 func (m MTLByteIterator) Advance(advance uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("advance:"), advance)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("advance:"), advance)
 }
 func (m MTLByteIterator) ReadBytesInto(bytes uint64, into unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readBytes:into:"), bytes, into)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("readBytes:into:"), bytes, into)
 }
 func (m MTLByteIterator) TruncateTo(to uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("truncateTo:"), to)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("truncateTo:"), to)
 }
 func (m MTLByteIterator) InitWithBufferWithLength(buffer unsafe.Pointer, length uint64) MTLByteIterator {
 	rv := objc.SendIfResponds[MTLByteIterator](m.ID, objc.Sel("initWithBuffer:withLength:"), buffer, length)

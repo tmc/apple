@@ -3,6 +3,7 @@
 package skylight
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -114,18 +115,18 @@ type ISLSDisplayManager interface {
 	DispatchPowerStateNotificationPayload(notification byte, payload objectivec.IObject)
 	Enabled() bool
 	SetEnabled(value bool)
-	IdleDisplays(displays []objectivec.IObject) bool
+	IdleDisplays(displays *objc.ID) bool
 	LastPowerStateNotification() byte
 	SetLastPowerStateNotification(value byte)
-	RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlock(notification []objectivec.IObject, id objectivec.IObject, state bool, queue objectivec.IObject, refcon uintptr, option uint32, block VoidHandler, block2 VoidHandler) bool
+	RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlock(notification *objc.ID, id objectivec.IObject, state bool, queue objectivec.IObject, refcon uintptr, option uint32, block VoidHandler, block2 VoidHandler) bool
 	RegisteredNotifiers() unsafe.Pointer
 	SetRegisteredNotifiers(value unsafe.Pointer)
 	RunningInServer() bool
 	SetRunningInServer(value bool)
 	Semaphore() objectivec.Object
 	SetSemaphore(value objectivec.Object)
-	UnregisterPowerStateNotificationRegistrationIDNotificationOption(notification []objectivec.IObject, id objectivec.IObject, option uint32) bool
-	InitWith(with []objectivec.IObject) SLSDisplayManager
+	UnregisterPowerStateNotificationRegistrationIDNotificationOption(notification *objc.ID, id objectivec.IObject, option uint32) bool
+	InitWith(with *objc.ID) SLSDisplayManager
 }
 
 // Init initializes the instance.
@@ -147,39 +148,39 @@ func NewSLSDisplayManager() SLSDisplayManager {
 	return rv
 }
 
-func NewSLSDisplayManagerWith(with []objectivec.IObject) SLSDisplayManager {
+func NewSLSDisplayManagerWith(with *objc.ID) SLSDisplayManager {
 	instance := getSLSDisplayManagerClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWith:"), objectivec.IObjectSliceToNSArray(with))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWith:"), unsafe.Pointer(with))
 	return SLSDisplayManagerFromID(rv)
 }
 
 func (s SLSDisplayManager) DeliverPowerStateNotificationPayload(notification byte, payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("deliverPowerStateNotification:payload:"), notification, payload)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("deliverPowerStateNotification:payload:"), notification, payload)
 }
 func (s SLSDisplayManager) DispatchPowerStateNotificationPayload(notification byte, payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dispatchPowerStateNotification:payload:"), notification, payload)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("dispatchPowerStateNotification:payload:"), notification, payload)
 }
-func (s SLSDisplayManager) IdleDisplays(displays []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("idleDisplays:"), objectivec.IObjectSliceToNSArray(displays))
+func (s SLSDisplayManager) IdleDisplays(displays *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("idleDisplays:"), unsafe.Pointer(displays))
 	return rv
 }
-func (s SLSDisplayManager) RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlock(notification []objectivec.IObject, id objectivec.IObject, state bool, queue objectivec.IObject, refcon uintptr, option uint32, block VoidHandler, block2 VoidHandler) bool {
+func (s SLSDisplayManager) RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlock(notification *objc.ID, id objectivec.IObject, state bool, queue objectivec.IObject, refcon uintptr, option uint32, block VoidHandler, block2 VoidHandler) bool {
 	_block6, _ := NewVoidBlock(block)
 	_block7, _ := NewVoidBlock(block2)
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("registerPowerStateNotification:registrationID:sendInitialState:queue:refcon:notificationOption:notificationBlock:notificationPayloadBlock:"), notification, id, state, queue, refcon, option, _block6, _block7)
 	return rv
 }
-func (s SLSDisplayManager) UnregisterPowerStateNotificationRegistrationIDNotificationOption(notification []objectivec.IObject, id objectivec.IObject, option uint32) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("unregisterPowerStateNotification:registrationID:notificationOption:"), objectivec.IObjectSliceToNSArray(notification), id, option)
+func (s SLSDisplayManager) UnregisterPowerStateNotificationRegistrationIDNotificationOption(notification *objc.ID, id objectivec.IObject, option uint32) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("unregisterPowerStateNotification:registrationID:notificationOption:"), unsafe.Pointer(notification), id, option)
 	return rv
 }
-func (s SLSDisplayManager) InitWith(with []objectivec.IObject) SLSDisplayManager {
-	rv := objc.SendIfResponds[SLSDisplayManager](s.ID, objc.Sel("initWith:"), objectivec.IObjectSliceToNSArray(with))
+func (s SLSDisplayManager) InitWith(with *objc.ID) SLSDisplayManager {
+	rv := objc.SendIfResponds[SLSDisplayManager](s.ID, objc.Sel("initWith:"), unsafe.Pointer(with))
 	return rv
 }
 
 func (_SLSDisplayManagerClass SLSDisplayManagerClass) BroadcastPowerStateChangeEventPayload(event byte, payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SLSDisplayManagerClass.class), objc.Sel("broadcastPowerStateChangeEvent:payload:"), event, payload)
+	objc.SendIfResponds[struct{}](objc.ID(_SLSDisplayManagerClass.class), objc.Sel("broadcastPowerStateChangeEvent:payload:"), event, payload)
 }
 
 func (s SLSDisplayManager) Client() ISLSGUIClient {
@@ -230,4 +231,19 @@ func (s SLSDisplayManager) Semaphore() objectivec.Object {
 }
 func (s SLSDisplayManager) SetSemaphore(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSemaphore:"), value)
+}
+
+// RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlockSync is a synchronous wrapper around [SLSDisplayManager.RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSDisplayManager) RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlockSync(ctx context.Context, notification *objc.ID, id objectivec.IObject, state bool, queue objectivec.IObject, refcon uintptr, option uint32, block VoidHandler) error {
+	done := make(chan struct{}, 1)
+	s.RegisterPowerStateNotificationRegistrationIDSendInitialStateQueueRefconNotificationOptionNotificationBlockNotificationPayloadBlock(notification, id, state, queue, refcon, option, block, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

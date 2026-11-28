@@ -587,7 +587,7 @@ func (w NSWindowController) InitWithWindowNibPathOwner(windowNibPath string, own
 // [Bundle]: https://developer.apple.com/documentation/Foundation/Bundle
 // [init(for:)]: https://developer.apple.com/documentation/Foundation/Bundle/init(for:)
 func (w NSWindowController) LoadWindow() {
-	objc.Send[objc.ID](w.ID, objc.Sel("loadWindow"))
+	objc.Send[struct{}](w.ID, objc.Sel("loadWindow"))
 }
 
 // Displays the window associated with the receiver.
@@ -603,7 +603,7 @@ func (w NSWindowController) LoadWindow() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/showWindow(_:)
 func (w NSWindowController) ShowWindow(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("showWindow:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("showWindow:"), sender)
 }
 
 // Sent after the window owned by the receiver has been loaded.
@@ -614,7 +614,7 @@ func (w NSWindowController) ShowWindow(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/windowDidLoad()
 func (w NSWindowController) WindowDidLoad() {
-	objc.Send[objc.ID](w.ID, objc.Sel("windowDidLoad"))
+	objc.Send[struct{}](w.ID, objc.Sel("windowDidLoad"))
 }
 
 // Sent before the window owned by the receiver is loaded.
@@ -625,7 +625,7 @@ func (w NSWindowController) WindowDidLoad() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/windowWillLoad()
 func (w NSWindowController) WindowWillLoad() {
-	objc.Send[objc.ID](w.ID, objc.Sel("windowWillLoad"))
+	objc.Send[struct{}](w.ID, objc.Sel("windowWillLoad"))
 }
 
 // Sets the document edited flag for the window controller.
@@ -642,7 +642,7 @@ func (w NSWindowController) WindowWillLoad() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/setDocumentEdited(_:)
 func (w NSWindowController) SetDocumentEdited(dirtyFlag bool) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setDocumentEdited:"), dirtyFlag)
+	objc.Send[struct{}](w.ID, objc.Sel("setDocumentEdited:"), dirtyFlag)
 }
 
 // Closes the window if it was loaded.
@@ -656,7 +656,7 @@ func (w NSWindowController) SetDocumentEdited(dirtyFlag bool) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/close()
 func (w NSWindowController) Close() {
-	objc.Send[objc.ID](w.ID, objc.Sel("close"))
+	objc.Send[struct{}](w.ID, objc.Sel("close"))
 }
 
 // Synchronizes the displayed window title and the represented filename with
@@ -672,7 +672,7 @@ func (w NSWindowController) Close() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/synchronizeWindowTitleWithDocumentName()
 func (w NSWindowController) SynchronizeWindowTitleWithDocumentName() {
-	objc.Send[objc.ID](w.ID, objc.Sel("synchronizeWindowTitleWithDocumentName"))
+	objc.Send[struct{}](w.ID, objc.Sel("synchronizeWindowTitleWithDocumentName"))
 }
 
 // Returns the window title to be used for a given document display name.
@@ -703,7 +703,7 @@ func (w NSWindowController) WindowTitleForDocumentDisplayName(displayName string
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/dismissController(_:)
 func (w NSWindowController) DismissController(sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("dismissController:"), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("dismissController:"), sender)
 }
 
 // Performs the specified segue.
@@ -729,7 +729,7 @@ func (w NSWindowController) DismissController(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSeguePerforming/performSegue(withIdentifier:sender:)
 func (w NSWindowController) PerformSegueWithIdentifierSender(identifier NSStoryboardSegueIdentifier, sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("performSegueWithIdentifier:sender:"), objc.String(string(identifier)), sender)
+	objc.Send[struct{}](w.ID, objc.Sel("performSegueWithIdentifier:sender:"), objc.String(string(identifier)), sender)
 }
 
 // Called when a segue is about to be performed.
@@ -758,7 +758,7 @@ func (w NSWindowController) PerformSegueWithIdentifierSender(identifier NSStoryb
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSeguePerforming/prepare(for:sender:)
 func (w NSWindowController) PrepareForSegueSender(segue INSStoryboardSegue, sender objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("prepareForSegue:sender:"), segue, sender)
+	objc.Send[struct{}](w.ID, objc.Sel("prepareForSegue:sender:"), segue, sender)
 }
 
 // Called immediately prior to the performance of a storyboard segue.

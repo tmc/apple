@@ -180,7 +180,7 @@ type INSGradient interface {
 	// The number of color stops associated with the gradient.
 	NumberOfColorStops() int
 	// Returns information about the color stop at the specified index in the receiver’s color array.
-	GetColorLocationAtIndex(color *NSColor, location *float64, index int)
+	GetColorLocationAtIndex(color *objc.ID, location *float64, index int)
 	// Returns the color of the rendered gradient at the specified relative location.
 	InterpolatedColorAtLocation(location float64) INSColor
 
@@ -458,7 +458,7 @@ func (g NSGradient) InitWithCoder(coder foundation.INSCoder) NSGradient {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/draw(from:to:options:)
 func (g NSGradient) DrawFromPointToPointOptions(startingPoint corefoundation.CGPoint, endingPoint corefoundation.CGPoint, options NSGradientDrawingOptions) {
-	objc.Send[objc.ID](g.ID, objc.Sel("drawFromPoint:toPoint:options:"), startingPoint, endingPoint, options)
+	objc.Send[struct{}](g.ID, objc.Sel("drawFromPoint:toPoint:options:"), startingPoint, endingPoint, options)
 }
 
 // Fills the specified rectangle with a linear gradient.
@@ -488,7 +488,7 @@ func (g NSGradient) DrawFromPointToPointOptions(startingPoint corefoundation.CGP
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/draw(in:angle:)-7sdyh
 func (g NSGradient) DrawInRectAngle(rect corefoundation.CGRect, angle float64) {
-	objc.Send[objc.ID](g.ID, objc.Sel("drawInRect:angle:"), rect, angle)
+	objc.Send[struct{}](g.ID, objc.Sel("drawInRect:angle:"), rect, angle)
 }
 
 // Fills the specified path with a linear gradient.
@@ -510,7 +510,7 @@ func (g NSGradient) DrawInRectAngle(rect corefoundation.CGRect, angle float64) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/draw(in:angle:)-68adz
 func (g NSGradient) DrawInBezierPathAngle(path INSBezierPath, angle float64) {
-	objc.Send[objc.ID](g.ID, objc.Sel("drawInBezierPath:angle:"), path, angle)
+	objc.Send[struct{}](g.ID, objc.Sel("drawInBezierPath:angle:"), path, angle)
 }
 
 // Draws a radial gradient between the specified circles.
@@ -546,7 +546,7 @@ func (g NSGradient) DrawInBezierPathAngle(path INSBezierPath, angle float64) {
 //
 // [NSGradient.DrawingOptions]: https://developer.apple.com/documentation/AppKit/NSGradient/DrawingOptions
 func (g NSGradient) DrawFromCenterRadiusToCenterRadiusOptions(startCenter corefoundation.CGPoint, startRadius float64, endCenter corefoundation.CGPoint, endRadius float64, options NSGradientDrawingOptions) {
-	objc.Send[objc.ID](g.ID, objc.Sel("drawFromCenter:radius:toCenter:radius:options:"), startCenter, startRadius, endCenter, endRadius, options)
+	objc.Send[struct{}](g.ID, objc.Sel("drawFromCenter:radius:toCenter:radius:options:"), startCenter, startRadius, endCenter, endRadius, options)
 }
 
 // Draws a radial gradient starting at the center of the specified rectangle.
@@ -577,7 +577,7 @@ func (g NSGradient) DrawFromCenterRadiusToCenterRadiusOptions(startCenter corefo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/draw(in:relativeCenterPosition:)-3a83
 func (g NSGradient) DrawInRectRelativeCenterPosition(rect corefoundation.CGRect, relativeCenterPosition corefoundation.CGPoint) {
-	objc.Send[objc.ID](g.ID, objc.Sel("drawInRect:relativeCenterPosition:"), rect, relativeCenterPosition)
+	objc.Send[struct{}](g.ID, objc.Sel("drawInRect:relativeCenterPosition:"), rect, relativeCenterPosition)
 }
 
 // Draws a radial gradient starting at the center point of the specified path.
@@ -609,7 +609,7 @@ func (g NSGradient) DrawInRectRelativeCenterPosition(rect corefoundation.CGRect,
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/draw(in:relativeCenterPosition:)-502cc
 func (g NSGradient) DrawInBezierPathRelativeCenterPosition(path INSBezierPath, relativeCenterPosition corefoundation.CGPoint) {
-	objc.Send[objc.ID](g.ID, objc.Sel("drawInBezierPath:relativeCenterPosition:"), path, relativeCenterPosition)
+	objc.Send[struct{}](g.ID, objc.Sel("drawInBezierPath:relativeCenterPosition:"), path, relativeCenterPosition)
 }
 
 // Returns information about the color stop at the specified index in the
@@ -636,8 +636,8 @@ func (g NSGradient) DrawInBezierPathRelativeCenterPosition(path INSBezierPath, r
 // the locations can vary depending on how the receiver was created.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGradient/getColor(_:location:at:)
-func (g NSGradient) GetColorLocationAtIndex(color *NSColor, location *float64, index int) {
-	objc.Send[objc.ID](g.ID, objc.Sel("getColor:location:atIndex:"), unsafe.Pointer(color), location, index)
+func (g NSGradient) GetColorLocationAtIndex(color *objc.ID, location *float64, index int) {
+	objc.Send[struct{}](g.ID, objc.Sel("getColor:location:atIndex:"), unsafe.Pointer(color), location, index)
 }
 
 // Returns the color of the rendered gradient at the specified relative
@@ -688,7 +688,7 @@ func (g NSGradient) InitWithColorsAndLocations(firstColor INSColor) NSGradient {
 	return rv
 }
 func (g NSGradient) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The color space of the colors associated with the gradient.

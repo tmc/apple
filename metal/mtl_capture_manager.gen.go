@@ -270,7 +270,7 @@ func (c MTLCaptureManager) StartCaptureWithDescriptorError(descriptor IMTLCaptur
 //
 // See: https://developer.apple.com/documentation/Metal/MTLCaptureManager/stopCapture()
 func (c MTLCaptureManager) StopCapture() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopCapture"))
+	objc.Send[struct{}](c.ID, objc.Sel("stopCapture"))
 }
 
 // See: https://developer.apple.com/documentation/Metal/MTLCaptureManager/makeCaptureScope(commandQueue:)-9wie3

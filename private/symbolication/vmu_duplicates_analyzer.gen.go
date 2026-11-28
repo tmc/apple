@@ -205,7 +205,7 @@ func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFi
 }
 func (v VMUDuplicatesAnalyzer) SummaryWithGraphBlock(graph objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("summaryWithGraph:block:"), graph, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("summaryWithGraph:block:"), graph, _block1)
 }
 
 func (v VMUDuplicatesAnalyzer) FullStacks() bool {

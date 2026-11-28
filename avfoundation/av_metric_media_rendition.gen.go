@@ -127,7 +127,7 @@ func (m AVMetricMediaRendition) InitWithCoder(coder foundation.INSCoder) AVMetri
 	return rv
 }
 func (m AVMetricMediaRendition) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // # Discussion

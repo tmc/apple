@@ -106,7 +106,7 @@ func NewCKShareAccessRequester() CKShareAccessRequester {
 }
 
 func (c CKShareAccessRequester) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A displayable [CNContact] representing the requester.

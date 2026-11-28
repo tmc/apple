@@ -374,7 +374,7 @@ func (c NSColorList) ColorWithKey(key NSColorName) INSColor {
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/AppKit/NSColorList/didChangeNotification
 func (c NSColorList) InsertColorKeyAtIndex(color INSColor, key NSColorName, loc uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("insertColor:key:atIndex:"), color, objc.String(string(key)), loc)
+	objc.Send[struct{}](c.ID, objc.Sel("insertColor:key:atIndex:"), color, objc.String(string(key)), loc)
 }
 
 // Removes the color associated with the specified key from the color list.
@@ -391,7 +391,7 @@ func (c NSColorList) InsertColorKeyAtIndex(color INSColor, key NSColorName, loc 
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/AppKit/NSColorList/didChangeNotification
 func (c NSColorList) RemoveColorWithKey(key NSColorName) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeColorWithKey:"), objc.String(string(key)))
+	objc.Send[struct{}](c.ID, objc.Sel("removeColorWithKey:"), objc.String(string(key)))
 }
 
 // Associates the specified color object with the specified key.
@@ -408,7 +408,7 @@ func (c NSColorList) RemoveColorWithKey(key NSColorName) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/setColor(_:forKey:)
 func (c NSColorList) SetColorForKey(color INSColor, key NSColorName) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setColor:forKey:"), color, objc.String(string(key)))
+	objc.Send[struct{}](c.ID, objc.Sel("setColor:forKey:"), color, objc.String(string(key)))
 }
 
 // Saves the color list to the file at the specified URL.
@@ -451,7 +451,7 @@ func (c NSColorList) WriteToURLError(url foundation.NSURL) (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/removeFile()
 func (c NSColorList) RemoveFile() {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeFile"))
+	objc.Send[struct{}](c.ID, objc.Sel("removeFile"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/init(coder:)
@@ -460,7 +460,7 @@ func (c NSColorList) InitWithCoder(coder foundation.INSCoder) NSColorList {
 	return rv
 }
 func (c NSColorList) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of the color list.

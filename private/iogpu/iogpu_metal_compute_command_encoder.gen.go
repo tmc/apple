@@ -119,11 +119,11 @@ type IIOGPUMetalComputeCommandEncoder interface {
 	SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool)
 	SetAccelerationStructureAtBufferIndex(structure objectivec.IObject, index uint64)
 	SetFunctionTableAtIndex(table objectivec.IObject, index uint64)
-	SetFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange)
 	SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	UpdateFence(fence objectivec.IObject)
 	UseHeap(heap objectivec.IObject)
 	UseHeapsCount(heaps []objectivec.IObject, count uint64)
@@ -158,10 +158,10 @@ func NewIOGPUMetalComputeCommandEncoderWithCommandBuffer(buffer objectivec.IObje
 }
 
 func (i IOGPUMetalComputeCommandEncoder) ExecuteCommandsInBufferIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:indirectBufferOffset:"), buffer, buffer2, offset)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:indirectBufferOffset:"), buffer, buffer2, offset)
 }
 func (i IOGPUMetalComputeCommandEncoder) ExecuteCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (i IOGPUMetalComputeCommandEncoder) GetBufferContentsAtIndex(index uint64) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("getBufferContentsAtIndex:"), index)
@@ -176,50 +176,50 @@ func (i IOGPUMetalComputeCommandEncoder) GetType() uint64 {
 	return rv
 }
 func (i IOGPUMetalComputeCommandEncoder) MemoryBarrierWithResourcesCount(resources []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("memoryBarrierWithResources:count:"), objc.CArray(resources), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("memoryBarrierWithResources:count:"), objc.CArray(resources), count)
 }
 func (i IOGPUMetalComputeCommandEncoder) MemoryBarrierWithScope(scope uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("memoryBarrierWithScope:"), scope)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("memoryBarrierWithScope:"), scope)
 }
 func (i IOGPUMetalComputeCommandEncoder) SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
 }
 func (i IOGPUMetalComputeCommandEncoder) SetAccelerationStructureAtBufferIndex(structure objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setAccelerationStructure:atBufferIndex:"), structure, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setAccelerationStructure:atBufferIndex:"), structure, index)
 }
 func (i IOGPUMetalComputeCommandEncoder) SetFunctionTableAtIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunctionTable:atIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunctionTable:atIndex:"), table, index)
 }
-func (i IOGPUMetalComputeCommandEncoder) SetFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunctionTables:withRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalComputeCommandEncoder) SetFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunctionTables:withRange:"), unsafe.Pointer(tables), range_)
 }
 func (i IOGPUMetalComputeCommandEncoder) SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
 }
-func (i IOGPUMetalComputeCommandEncoder) SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalComputeCommandEncoder) SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (i IOGPUMetalComputeCommandEncoder) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (i IOGPUMetalComputeCommandEncoder) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalComputeCommandEncoder) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (i IOGPUMetalComputeCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("updateFence:"), fence)
 }
 func (i IOGPUMetalComputeCommandEncoder) UseHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("useHeap:"), heap)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("useHeap:"), heap)
 }
 func (i IOGPUMetalComputeCommandEncoder) UseHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
 }
 func (i IOGPUMetalComputeCommandEncoder) UseResourceUsage(resource objectivec.IObject, usage uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("useResource:usage:"), resource, usage)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("useResource:usage:"), resource, usage)
 }
 func (i IOGPUMetalComputeCommandEncoder) UseResourcesCountUsage(resources []objectivec.IObject, count uint64, usage uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
 }
 func (i IOGPUMetalComputeCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("waitForFence:"), fence)
 }

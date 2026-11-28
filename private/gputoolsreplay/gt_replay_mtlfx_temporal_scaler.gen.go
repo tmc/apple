@@ -276,10 +276,10 @@ func NewGTReplayMTLFXTemporalScalerWithDeviceDescriptor(device objectivec.IObjec
 }
 
 func (g GTReplayMTLFXTemporalScaler) EncodeToCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
 }
 func (g GTReplayMTLFXTemporalScaler) EncodeToCommandQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeToCommandQueue:"), queue)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeToCommandQueue:"), queue)
 }
 func (g GTReplayMTLFXTemporalScaler) InitWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) GTReplayMTLFXTemporalScaler {
 	rv := objc.SendIfResponds[GTReplayMTLFXTemporalScaler](g.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)

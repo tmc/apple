@@ -137,7 +137,7 @@ func (m NLModelConfiguration) InitWithCoder(coder foundation.INSCoder) NLModelCo
 	return rv
 }
 func (m NLModelConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the versions of the Natural Language framework the OS supports.

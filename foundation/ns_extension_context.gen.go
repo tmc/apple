@@ -222,7 +222,7 @@ func NewExtensionContext() NSExtensionContext {
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/completeRequest(returningItems:completionHandler:)
 func (e NSExtensionContext) CompleteRequestReturningItemsCompletionHandler(items INSArray, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](e.ID, objc.Sel("completeRequestReturningItems:completionHandler:"), items, _block1)
+	objc.Send[struct{}](e.ID, objc.Sel("completeRequestReturningItems:completionHandler:"), items, _block1)
 }
 
 // Tells the host app to cancel the app extension request, with a supplied
@@ -240,7 +240,7 @@ func (e NSExtensionContext) CompleteRequestReturningItemsCompletionHandler(items
 //
 // [NSExtensionItemsAndErrorsKey]: https://developer.apple.com/documentation/Foundation/NSExtensionItemsAndErrorsKey
 func (e NSExtensionContext) CancelRequestWithError(error_ INSError) {
-	objc.Send[objc.ID](e.ID, objc.Sel("cancelRequestWithError:"), error_)
+	objc.Send[struct{}](e.ID, objc.Sel("cancelRequestWithError:"), error_)
 }
 
 // Asks the system to open a URL on behalf of the currently running app
@@ -262,7 +262,7 @@ func (e NSExtensionContext) CancelRequestWithError(error_ INSError) {
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/open(_:completionHandler:)
 func (e NSExtensionContext) OpenURLCompletionHandler(URL INSURL, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](e.ID, objc.Sel("openURL:completionHandler:"), URL, _block1)
+	objc.Send[struct{}](e.ID, objc.Sel("openURL:completionHandler:"), URL, _block1)
 }
 
 // Tells the system that the Notification Content app extension began playing
@@ -281,7 +281,7 @@ func (e NSExtensionContext) OpenURLCompletionHandler(URL INSURL, completionHandl
 //
 // [UNNotificationContentExtension]: https://developer.apple.com/documentation/UserNotificationsUI/UNNotificationContentExtension
 func (e NSExtensionContext) MediaPlayingStarted() {
-	objc.Send[objc.ID](e.ID, objc.Sel("mediaPlayingStarted"))
+	objc.Send[struct{}](e.ID, objc.Sel("mediaPlayingStarted"))
 }
 
 // Tells the system that the Notification Content app extension stopped
@@ -299,7 +299,7 @@ func (e NSExtensionContext) MediaPlayingStarted() {
 //
 // [UNNotificationContentExtension]: https://developer.apple.com/documentation/UserNotificationsUI/UNNotificationContentExtension
 func (e NSExtensionContext) MediaPlayingPaused() {
-	objc.Send[objc.ID](e.ID, objc.Sel("mediaPlayingPaused"))
+	objc.Send[struct{}](e.ID, objc.Sel("mediaPlayingPaused"))
 }
 
 // # Discussion
@@ -307,22 +307,22 @@ func (e NSExtensionContext) MediaPlayingPaused() {
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/loadBroadcastingApplicationInfo(completion:)
 func (e NSExtensionContext) LoadBroadcastingApplicationInfoWithCompletion(handler StringStringImageHandler) {
 	_block0, _ := NewStringStringImageBlock(handler)
-	objc.Send[objc.ID](e.ID, objc.Sel("loadBroadcastingApplicationInfoWithCompletion:"), _block0)
+	objc.Send[struct{}](e.ID, objc.Sel("loadBroadcastingApplicationInfoWithCompletion:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/completeRequest(withBroadcast:setupInfo:)
 func (e NSExtensionContext) CompleteRequestWithBroadcastURLSetupInfo(broadcastURL INSURL, setupInfo INSDictionary) {
-	objc.Send[objc.ID](e.ID, objc.Sel("completeRequestWithBroadcastURL:setupInfo:"), broadcastURL, setupInfo)
+	objc.Send[struct{}](e.ID, objc.Sel("completeRequestWithBroadcastURL:setupInfo:"), broadcastURL, setupInfo)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/performNotificationDefaultAction()
 func (e NSExtensionContext) PerformNotificationDefaultAction() {
-	objc.Send[objc.ID](e.ID, objc.Sel("performNotificationDefaultAction"))
+	objc.Send[struct{}](e.ID, objc.Sel("performNotificationDefaultAction"))
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionContext/dismissNotificationContentExtension()
 func (e NSExtensionContext) DismissNotificationContentExtension() {
-	objc.Send[objc.ID](e.ID, objc.Sel("dismissNotificationContentExtension"))
+	objc.Send[struct{}](e.ID, objc.Sel("dismissNotificationContentExtension"))
 }
 
 // The list of input [NSExtensionItem] objects associated with the context.

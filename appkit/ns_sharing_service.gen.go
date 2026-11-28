@@ -334,7 +334,7 @@ func (s NSSharingService) CanPerformWithItems(items foundation.INSArray) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingService/perform(withItems:)
 func (s NSSharingService) PerformWithItems(items foundation.INSArray) {
-	objc.Send[objc.ID](s.ID, objc.Sel("performWithItems:"), items)
+	objc.Send[struct{}](s.ID, objc.Sel("performWithItems:"), items)
 }
 
 // Specifies the delegate of the sharing service.

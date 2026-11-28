@@ -118,7 +118,7 @@ func NewDYTimelineCounterGroupWithCoder(coder objectivec.IObject) DYTimelineCoun
 }
 
 func (d DYTimelineCounterGroup) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYTimelineCounterGroup) InitWithCoder(coder foundation.INSCoder) DYTimelineCounterGroup {
 	rv := objc.SendIfResponds[DYTimelineCounterGroup](d.ID, objc.Sel("initWithCoder:"), coder)

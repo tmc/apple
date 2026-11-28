@@ -202,7 +202,7 @@ func (r FSResource) MakeProxy() IFSResource {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSResource/revoke()
 func (r FSResource) Revoke() {
-	objc.Send[objc.ID](r.ID, objc.Sel("revoke"))
+	objc.Send[struct{}](r.ID, objc.Sel("revoke"))
 }
 
 // See: https://developer.apple.com/documentation/FSKit/FSResource/init(coder:)
@@ -211,7 +211,7 @@ func (r FSResource) InitWithCoder(coder foundation.INSCoder) FSResource {
 	return rv
 }
 func (r FSResource) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether the resource is revoked.

@@ -158,7 +158,7 @@ func NewTKTokenWatcher() TKTokenWatcher {
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenWatcher/addRemovalHandler(_:forTokenID:)
 func (t TKTokenWatcher) AddRemovalHandlerForTokenID(removalHandler StringHandler, tokenID string) {
 	_block0, _ := NewStringBlock(removalHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("addRemovalHandler:forTokenID:"), _block0, objc.String(tokenID))
+	objc.Send[struct{}](t.ID, objc.Sel("addRemovalHandler:forTokenID:"), _block0, objc.String(tokenID))
 }
 
 // Sets an insertion handler closure to be called when a new token is inserted
@@ -170,7 +170,7 @@ func (t TKTokenWatcher) AddRemovalHandlerForTokenID(removalHandler StringHandler
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenWatcher/setInsertionHandler(_:)
 func (t TKTokenWatcher) SetInsertionHandler(insertionHandler StringHandler) {
 	_block0, _ := NewStringBlock(insertionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("setInsertionHandler:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("setInsertionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenWatcher/tokenInfo(forTokenID:)

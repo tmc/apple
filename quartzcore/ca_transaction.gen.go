@@ -136,7 +136,7 @@ func NewTransaction() CATransaction {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/begin()
 func (_CATransactionClass CATransactionClass) Begin() {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("begin"))
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("begin"))
 }
 
 // Commit all changes made during the current transaction.
@@ -147,7 +147,7 @@ func (_CATransactionClass CATransactionClass) Begin() {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/commit()
 func (_CATransactionClass CATransactionClass) Commit() {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("commit"))
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("commit"))
 }
 
 // Flushes any extant implicit transaction.
@@ -168,7 +168,7 @@ func (_CATransactionClass CATransactionClass) Commit() {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/flush()
 func (_CATransactionClass CATransactionClass) Flush() {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("flush"))
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("flush"))
 }
 
 // Returns the animation duration used by all animations within this
@@ -207,7 +207,7 @@ func (_CATransactionClass CATransactionClass) AnimationDuration() corefoundation
 //
 // [kCATransactionAnimationDuration]: https://developer.apple.com/documentation/QuartzCore/kCATransactionAnimationDuration
 func (_CATransactionClass CATransactionClass) SetAnimationDuration(dur corefoundation.CFTimeInterval) {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("setAnimationDuration:"), dur)
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("setAnimationDuration:"), dur)
 }
 
 // Returns the timing function used for all animations within this transaction
@@ -246,7 +246,7 @@ func (_CATransactionClass CATransactionClass) AnimationTimingFunction() CAMediaT
 //
 // [kCATransactionAnimationTimingFunction]: https://developer.apple.com/documentation/QuartzCore/kCATransactionAnimationTimingFunction
 func (_CATransactionClass CATransactionClass) SetAnimationTimingFunction(function ICAMediaTimingFunction) {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("setAnimationTimingFunction:"), function)
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("setAnimationTimingFunction:"), function)
 }
 
 // Returns whether actions triggered as a result of property changes made
@@ -285,7 +285,7 @@ func (_CATransactionClass CATransactionClass) DisableActions() bool {
 //
 // [kCATransactionDisableActions]: https://developer.apple.com/documentation/QuartzCore/kCATransactionDisableActions
 func (_CATransactionClass CATransactionClass) SetDisableActions(flag bool) {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("setDisableActions:"), flag)
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("setDisableActions:"), flag)
 }
 
 // Returns the completion block object.
@@ -297,7 +297,7 @@ func (_CATransactionClass CATransactionClass) SetDisableActions(flag bool) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/completionBlock()
 func (_CATransactionClass CATransactionClass) CompletionBlock() {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("completionBlock"))
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("completionBlock"))
 }
 
 var _catransaction_setcompletionblock_p0_key byte
@@ -320,7 +320,7 @@ var _catransaction_setcompletionblock_p0_key byte
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/setCompletionBlock(_:)
 func (_CATransactionClass CATransactionClass) SetCompletionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("setCompletionBlock:"), _block0)
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("setCompletionBlock:"), _block0)
 }
 
 // Attempts to acquire a recursive spin-lock lock, ensuring that returned
@@ -336,14 +336,14 @@ func (_CATransactionClass CATransactionClass) SetCompletionBlock(block VoidHandl
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/lock()
 func (_CATransactionClass CATransactionClass) Lock() {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("lock"))
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("lock"))
 }
 
 // Relinquishes a previously acquired transaction lock.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/unlock()
 func (_CATransactionClass CATransactionClass) Unlock() {
-	objc.Send[objc.ID](objc.ID(_CATransactionClass.class), objc.Sel("unlock"))
+	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("unlock"))
 }
 
 // SetCompletionBlockSync is a synchronous wrapper around [CATransaction.SetCompletionBlock].

@@ -5,6 +5,7 @@ package powerlogcore
 import (
 	"context"
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -296,7 +297,7 @@ type IPLSQLiteConnection interface {
 	AttachDBWithName(db objectivec.IObject, name objectivec.IObject) bool
 	BeginTransaction()
 	BindEntryToPreparedStatementAtBindPosition(entry objectivec.IObject, statement objectivec.IObject, position int32) int32
-	BuildColumnInsertAndValueInsertForEntry(insert []objectivec.IObject, insert2 []objectivec.IObject, entry objectivec.IObject)
+	BuildColumnInsertAndValueInsertForEntry(insert *objc.ID, insert2 *objc.ID, entry objectivec.IObject)
 	CacheSize() int64
 	SetCacheSize(value int64)
 	CachedClassName() string
@@ -456,14 +457,14 @@ func (p PLSQLiteConnection) AttachDBWithName(db objectivec.IObject, name objecti
 	return rv
 }
 func (p PLSQLiteConnection) BeginTransaction() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("beginTransaction"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("beginTransaction"))
 }
 func (p PLSQLiteConnection) BindEntryToPreparedStatementAtBindPosition(entry objectivec.IObject, statement objectivec.IObject, position int32) int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("bindEntry:toPreparedStatement:atBindPosition:"), entry, statement, position)
 	return rv
 }
-func (p PLSQLiteConnection) BuildColumnInsertAndValueInsertForEntry(insert []objectivec.IObject, insert2 []objectivec.IObject, entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("buildColumnInsert:andValueInsert:forEntry:"), objectivec.IObjectSliceToNSArray(insert), objectivec.IObjectSliceToNSArray(insert2), entry)
+func (p PLSQLiteConnection) BuildColumnInsertAndValueInsertForEntry(insert *objc.ID, insert2 *objc.ID, entry objectivec.IObject) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("buildColumnInsert:andValueInsert:forEntry:"), unsafe.Pointer(insert), unsafe.Pointer(insert2), entry)
 }
 func (p PLSQLiteConnection) CachedStatementForMetadataInsert() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cachedStatementForMetadataInsert"))
@@ -474,10 +475,10 @@ func (p PLSQLiteConnection) CheckEmptyMasterTable(table objectivec.IObject) bool
 	return rv
 }
 func (p PLSQLiteConnection) ClearTableHasTimestampColumnCache() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("clearTableHasTimestampColumnCache"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("clearTableHasTimestampColumnCache"))
 }
 func (p PLSQLiteConnection) CloseConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("closeConnection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("closeConnection"))
 }
 func (p PLSQLiteConnection) CommonInitProcessWithFilePathWithCacheSize(path objectivec.IObject, size int64) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("commonInitProcessWithFilePath:withCacheSize:"), path, size)
@@ -512,41 +513,41 @@ func (p PLSQLiteConnection) CopyTableFromDBNameWithProperties(table objectivec.I
 	return rv
 }
 func (p PLSQLiteConnection) CreateCompositeIndexOnTableForColumns(table objectivec.IObject, columns objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("createCompositeIndexOnTable:forColumns:"), table, columns)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("createCompositeIndexOnTable:forColumns:"), table, columns)
 }
 func (p PLSQLiteConnection) CreateIndexOnTableForColumn(table objectivec.IObject, column objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("createIndexOnTable:forColumn:"), table, column)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("createIndexOnTable:forColumn:"), table, column)
 }
 func (p PLSQLiteConnection) CreateTableNameWithColumns(name objectivec.IObject, columns objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("createTableName:withColumns:"), name, columns)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("createTableName:withColumns:"), name, columns)
 }
 func (p PLSQLiteConnection) DeleteAllEntriesForKeyWithFilters(key objectivec.IObject, filters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteAllEntriesForKey:withFilters:"), key, filters)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteAllEntriesForKey:withFilters:"), key, filters)
 }
 func (p PLSQLiteConnection) DeleteArrayEntriesForKeyWithRowID(key objectivec.IObject, id int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteArrayEntriesForKey:withRowID:"), key, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteArrayEntriesForKey:withRowID:"), key, id)
 }
 func (p PLSQLiteConnection) DeleteDynamicEntriesForKeyWithRowID(key objectivec.IObject, id int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteDynamicEntriesForKey:withRowID:"), key, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteDynamicEntriesForKey:withRowID:"), key, id)
 }
 func (p PLSQLiteConnection) DeleteEntryForKeyWithRowID(key objectivec.IObject, id int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteEntryForKey:withRowID:"), key, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteEntryForKey:withRowID:"), key, id)
 }
 func (p PLSQLiteConnection) DetachDB(db objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("detachDB:"), db)
 	return rv
 }
 func (p PLSQLiteConnection) DisplaySchema(schema objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("displaySchema:"), schema)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("displaySchema:"), schema)
 }
 func (p PLSQLiteConnection) DropTable(table objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dropTable:"), table)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dropTable:"), table)
 }
 func (p PLSQLiteConnection) DropTables(tables objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dropTables:"), tables)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dropTables:"), tables)
 }
 func (p PLSQLiteConnection) EndTransaction() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("endTransaction"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("endTransaction"))
 }
 func (p PLSQLiteConnection) EntriesForKeyWithProperties(key objectivec.IObject, properties objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entriesForKey:withProperties:"), key, properties)
@@ -558,17 +559,17 @@ func (p PLSQLiteConnection) EntriesForKeyWithQuery(key objectivec.IObject, query
 }
 func (p PLSQLiteConnection) EnumerateAllTablesWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enumerateAllTablesWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateAllTablesWithBlock:"), _block0)
 }
 func (p PLSQLiteConnection) EnumerateTablesWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enumerateTablesWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateTablesWithBlock:"), _block0)
 }
 func (p PLSQLiteConnection) FreeMetadataState() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("freeMetadataState"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("freeMetadataState"))
 }
 func (p PLSQLiteConnection) FullVacuum() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fullVacuum"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("fullVacuum"))
 }
 func (p PLSQLiteConnection) GetCacheSpillValue() int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("getCacheSpillValue"))
@@ -579,7 +580,7 @@ func (p PLSQLiteConnection) GetIntegrityCheckCriteria() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSQLiteConnection) HashEntryKeyKeys(keys objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("hashEntryKeyKeys:"), keys)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("hashEntryKeyKeys:"), keys)
 }
 func (p PLSQLiteConnection) IsIncrementalVacuumEnabled() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isIncrementalVacuumEnabled"))
@@ -590,17 +591,17 @@ func (p PLSQLiteConnection) IsTransactionInProgress() bool {
 	return rv
 }
 func (p PLSQLiteConnection) LoadArrayValuesIntoEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("loadArrayValuesIntoEntry:"), entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("loadArrayValuesIntoEntry:"), entry)
 }
 func (p PLSQLiteConnection) LoadDynamicValuesIntoEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("loadDynamicValuesIntoEntry:"), entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("loadDynamicValuesIntoEntry:"), entry)
 }
 func (p PLSQLiteConnection) MergeDataFromOtherDBFile(dBFile objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("mergeDataFromOtherDBFile:"), dBFile)
 	return rv
 }
 func (p PLSQLiteConnection) MoveDatabaseToPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("moveDatabaseToPath:"), path)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("moveDatabaseToPath:"), path)
 }
 func (p PLSQLiteConnection) OpenCurrentFile() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("openCurrentFile"))
@@ -631,16 +632,16 @@ func (p PLSQLiteConnection) PerformStatement(statement objectivec.IObject) objec
 	return objectivec.Object{ID: rv}
 }
 func (p PLSQLiteConnection) PrintDBStatusString() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("printDBStatusString"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("printDBStatusString"))
 }
 func (p PLSQLiteConnection) RemoveEmptyOldTables() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeEmptyOldTables"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeEmptyOldTables"))
 }
 func (p PLSQLiteConnection) RemoveIDIndexes() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeIDIndexes"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeIDIndexes"))
 }
 func (p PLSQLiteConnection) RemoveTableNameFromMergeDB(db objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeTableNameFromMergeDB:"), db)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeTableNameFromMergeDB:"), db)
 }
 func (p PLSQLiteConnection) RowCountForTable(table objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("rowCountForTable:"), table)
@@ -651,26 +652,26 @@ func (p PLSQLiteConnection) RowCountForTableName(name objectivec.IObject) int32 
 	return rv
 }
 func (p PLSQLiteConnection) RunTrimQuery(query objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runTrimQuery:"), query)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("runTrimQuery:"), query)
 }
 func (p PLSQLiteConnection) ScheduleIntegrityCheck() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleIntegrityCheck"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("scheduleIntegrityCheck"))
 }
 func (p PLSQLiteConnection) SchemaVersionForTable(table objectivec.IObject) float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("schemaVersionForTable:"), table)
 	return rv
 }
 func (p PLSQLiteConnection) SetAllNullValuesForEntryKeyForKeyToValueWithFilters(key objectivec.IObject, key2 objectivec.IObject, value objectivec.IObject, filters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setAllNullValuesForEntryKey:forKey:toValue:withFilters:"), key, key2, value, filters)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAllNullValuesForEntryKey:forKey:toValue:withFilters:"), key, key2, value, filters)
 }
 func (p PLSQLiteConnection) SetJournalMode(mode int16) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setJournalMode:"), mode)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setJournalMode:"), mode)
 }
 func (p PLSQLiteConnection) SetSchemaVersionForTableName(version float64, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setSchemaVersion:forTableName:"), version, name)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSchemaVersion:forTableName:"), version, name)
 }
 func (p PLSQLiteConnection) SetVersionHashForTableName(hash objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setVersionHash:forTableName:"), hash, name)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setVersionHash:forTableName:"), hash, name)
 }
 func (p PLSQLiteConnection) SortedSqlFormatedColumnNamesForTableInsert(insert objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("sortedSqlFormatedColumnNamesForTableInsert:"), insert)
@@ -701,43 +702,43 @@ func (p PLSQLiteConnection) TableInfo(info objectivec.IObject) objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 func (p PLSQLiteConnection) TrimAllTablesFromDateToDate(date objectivec.IObject, date2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimAllTablesFromDate:toDate:"), date, date2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trimAllTablesFromDate:toDate:"), date, date2)
 }
 func (p PLSQLiteConnection) TrimAllTablesFromDateToDateWithTableFilters(date objectivec.IObject, date2 objectivec.IObject, filters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimAllTablesFromDate:toDate:withTableFilters:"), date, date2, filters)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trimAllTablesFromDate:toDate:withTableFilters:"), date, date2, filters)
 }
 func (p PLSQLiteConnection) TrimTableFromDateWithFilterWithTrimLimit(table objectivec.IObject, date objectivec.IObject, filter objectivec.IObject, limit int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimTable:fromDate:withFilter:withTrimLimit:"), table, date, filter, limit)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trimTable:fromDate:withFilter:withTrimLimit:"), table, date, filter, limit)
 }
 func (p PLSQLiteConnection) TruncateDB() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("truncateDB"))
 	return rv
 }
 func (p PLSQLiteConnection) UpdateEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateEntry:"), entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateEntry:"), entry)
 }
 func (p PLSQLiteConnection) Vacuum() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("vacuum"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("vacuum"))
 }
 func (p PLSQLiteConnection) VersionHashForTable(table objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("versionHashForTable:"), table)
 	return objectivec.Object{ID: rv}
 }
 func (p PLSQLiteConnection) WriteArrayEntries(entries objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeArrayEntries:"), entries)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeArrayEntries:"), entries)
 }
 func (p PLSQLiteConnection) WriteDynamicEntries(entries objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeDynamicEntries:"), entries)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeDynamicEntries:"), entries)
 }
 func (p PLSQLiteConnection) WriteDynamicEntriesToPPS(pps objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeDynamicEntriesToPPS:"), pps)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeDynamicEntriesToPPS:"), pps)
 }
 func (p PLSQLiteConnection) WriteEntry(entry objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("writeEntry:"), entry)
 	return rv
 }
 func (p PLSQLiteConnection) WriteMetadataForFKIDBuildNameVersion(metadata objectivec.IObject, fkid objectivec.IObject, build objectivec.IObject, name objectivec.IObject, version float64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeMetadata:forFKID:build:name:version:"), metadata, fkid, build, name, version)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeMetadata:forFKID:build:name:version:"), metadata, fkid, build, name, version)
 }
 func (p PLSQLiteConnection) InitWithFilePath(path objectivec.IObject) PLSQLiteConnection {
 	rv := objc.SendIfResponds[PLSQLiteConnection](p.ID, objc.Sel("initWithFilePath:"), path)
@@ -765,10 +766,10 @@ func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) PeriodicIntegrityCheckIn
 	return rv
 }
 func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) RemoveAdditionalFiles(files objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("removeAdditionalFiles:"), files)
+	objc.SendIfResponds[struct{}](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("removeAdditionalFiles:"), files)
 }
 func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) RemoveDBAtFilePath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("removeDBAtFilePath:"), path)
+	objc.SendIfResponds[struct{}](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("removeDBAtFilePath:"), path)
 }
 func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) SharedSQLiteConnection() PLSQLiteConnection {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("sharedSQLiteConnection"))

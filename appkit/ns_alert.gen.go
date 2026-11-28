@@ -333,7 +333,7 @@ func NewAlertWithError(error_ foundation.NSError) NSAlert {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAlert/layout()
 func (a NSAlert) Layout() {
-	objc.Send[objc.ID](a.ID, objc.Sel("layout"))
+	objc.Send[struct{}](a.ID, objc.Sel("layout"))
 }
 
 // Runs the alert as an app-modal dialog and returns the constant that
@@ -397,7 +397,7 @@ func (a NSAlert) RunModal() NSModalResponse {
 // [NSCriticalAlertStyle]: https://developer.apple.com/documentation/AppKit/NSCriticalAlertStyle
 func (a NSAlert) BeginSheetModalForWindowCompletionHandler(sheetWindow INSWindow, handler ModalResponseHandler) {
 	_block1, _ := NewModalResponseBlock(handler)
-	objc.Send[objc.ID](a.ID, objc.Sel("beginSheetModalForWindow:completionHandler:"), sheetWindow, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("beginSheetModalForWindow:completionHandler:"), sheetWindow, _block1)
 }
 
 // Adds a button with a given title to the alert.

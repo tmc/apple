@@ -262,10 +262,10 @@ type IAVAudioPlayer interface {
 	// Topic: Accessing player timing
 
 	// The current playback time, in seconds, within the audio timeline.
-	CurrentTime() foundation.NSTimeInterval
-	SetCurrentTime(value foundation.NSTimeInterval)
+	CurrentTime() foundation.TimeInterval
+	SetCurrentTime(value foundation.TimeInterval)
 	// The total duration, in seconds, of the player’s audio.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 
 	// Topic: Managing audio channels
 
@@ -307,7 +307,7 @@ type IAVAudioPlayer interface {
 	CurrentDevice() string
 	SetCurrentDevice(value string)
 	// The time value, in seconds, of the audio output device’s clock.
-	DeviceCurrentTime() foundation.NSTimeInterval
+	DeviceCurrentTime() foundation.TimeInterval
 }
 
 // Init initializes the instance.
@@ -673,7 +673,7 @@ func (a AVAudioPlayer) PlayAtTime(time foundation.NSTimeInterval) bool {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/pause()
 func (a AVAudioPlayer) Pause() {
-	objc.Send[objc.ID](a.ID, objc.Sel("pause"))
+	objc.Send[struct{}](a.ID, objc.Sel("pause"))
 }
 
 // Stops playback and undoes the setup the system requires for playback.
@@ -687,7 +687,7 @@ func (a AVAudioPlayer) Pause() {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/stop()
 func (a AVAudioPlayer) Stop() {
-	objc.Send[objc.ID](a.ID, objc.Sel("stop"))
+	objc.Send[struct{}](a.ID, objc.Sel("stop"))
 }
 
 // Changes the audio player’s volume over a duration of time.
@@ -698,7 +698,7 @@ func (a AVAudioPlayer) Stop() {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/setVolume(_:fadeDuration:)
 func (a AVAudioPlayer) SetVolumeFadeDuration(volume float32, duration foundation.NSTimeInterval) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setVolume:fadeDuration:"), volume, duration)
+	objc.Send[struct{}](a.ID, objc.Sel("setVolume:fadeDuration:"), volume, duration)
 }
 
 // Refreshes the average and peak power values for all channels of an audio
@@ -706,7 +706,7 @@ func (a AVAudioPlayer) SetVolumeFadeDuration(volume float32, duration foundation
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/updateMeters()
 func (a AVAudioPlayer) UpdateMeters() {
-	objc.Send[objc.ID](a.ID, objc.Sel("updateMeters"))
+	objc.Send[struct{}](a.ID, objc.Sel("updateMeters"))
 }
 
 // Returns the average power, in decibels full-scale (dBFS), for an audio
@@ -870,20 +870,20 @@ func (a AVAudioPlayer) SetNumberOfLoops(value int) {
 // implement audio fast-forward and rewind functions.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/currentTime
-func (a AVAudioPlayer) CurrentTime() foundation.NSTimeInterval {
+func (a AVAudioPlayer) CurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("currentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AVAudioPlayer) SetCurrentTime(value foundation.NSTimeInterval) {
+func (a AVAudioPlayer) SetCurrentTime(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setCurrentTime:"), value)
 }
 
 // The total duration, in seconds, of the player’s audio.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/duration
-func (a AVAudioPlayer) Duration() foundation.NSTimeInterval {
+func (a AVAudioPlayer) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of audio channels in the player’s audio.
@@ -986,7 +986,7 @@ func (a AVAudioPlayer) SetCurrentDevice(value string) {
 // paused state, device time reverts to `0.0`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/deviceCurrentTime
-func (a AVAudioPlayer) DeviceCurrentTime() foundation.NSTimeInterval {
+func (a AVAudioPlayer) DeviceCurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceCurrentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

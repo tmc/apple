@@ -355,7 +355,7 @@ func (e NSEntityDescription) RelationshipsWithDestinationEntity(entity INSEntity
 	})
 }
 func (e NSEntityDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates, configures, and returns an instance of the class for the entity

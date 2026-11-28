@@ -178,7 +178,7 @@ func (g GCRacingWheel) AcquireDeviceWithError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/GameController/GCRacingWheel/relinquishDevice()
 func (g GCRacingWheel) RelinquishDevice() {
-	objc.Send[objc.ID](g.ID, objc.Sel("relinquishDevice"))
+	objc.Send[struct{}](g.ID, objc.Sel("relinquishDevice"))
 }
 
 // Returns a snapshot of the racing wheel with its current element values.

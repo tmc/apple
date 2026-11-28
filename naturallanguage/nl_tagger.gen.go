@@ -174,11 +174,11 @@ type INLTagger interface {
 	// Finds multiple possible tags for a given linguistic unit, for a single scheme, at the specified character position.
 	TagHypothesesAtIndexUnitSchemeMaximumCountTokenRange(characterIndex uint, unit NLTokenUnit, scheme NLTagScheme, maximumCount uint, tokenRange foundation.NSRangePointer) foundation.INSDictionary
 	// Finds an array of linguistic tags and token ranges for a given string range and linguistic unit.
-	TagsInRangeUnitSchemeOptionsTokenRanges(range_ foundation.NSRange, unit NLTokenUnit, scheme NLTagScheme, options NLTaggerOptions, tokenRanges *foundation.NSArray) []string
+	TagsInRangeUnitSchemeOptionsTokenRanges(range_ foundation.NSRange, unit NLTokenUnit, scheme NLTagScheme, options NLTaggerOptions, tokenRanges *objc.ID) []string
 	// Returns the range of the linguistic unit containing the specified character index.
-	TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.NSRange
+	TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.Range
 	// Finds the entire range of all tokens of the specified linguistic unit contained completely or partially within the specified range.
-	TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.NSRange
+	TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.Range
 }
 
 // Init initializes the instance.
@@ -264,7 +264,7 @@ func (t NLTagger) InitWithTagSchemes(tagSchemes []string) NLTagger {
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/setModels(_:forTagScheme:)
 func (t NLTagger) SetModelsForTagScheme(models []NLModel, tagScheme NLTagScheme) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setModels:forTagScheme:"), objectivec.IObjectSliceToNSArray(models), objc.String(string(tagScheme)))
+	objc.Send[struct{}](t.ID, objc.Sel("setModels:forTagScheme:"), objectivec.IObjectSliceToNSArray(models), objc.String(string(tagScheme)))
 }
 
 // Returns the models that apply to the given tag scheme.
@@ -292,7 +292,7 @@ func (t NLTagger) ModelsForTagScheme(tagScheme NLTagScheme) []NLModel {
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/setGazetteers(_:for:)
 func (t NLTagger) SetGazetteersForTagScheme(gazetteers []NLGazetteer, tagScheme NLTagScheme) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setGazetteers:forTagScheme:"), objectivec.IObjectSliceToNSArray(gazetteers), objc.String(string(tagScheme)))
+	objc.Send[struct{}](t.ID, objc.Sel("setGazetteers:forTagScheme:"), objectivec.IObjectSliceToNSArray(gazetteers), objc.String(string(tagScheme)))
 }
 
 // Retrieves the gazetteers attached to a tag scheme.
@@ -356,7 +356,7 @@ func (t NLTagger) GazetteersForTagScheme(tagScheme NLTagScheme) []NLGazetteer {
 func (t NLTagger) EnumerateTagsInRangeUnitSchemeOptionsUsingBlock(range_ foundation.NSRange, unit NLTokenUnit, scheme NLTagScheme, options NLTaggerOptions, block StringNSRangeBoolHandler) {
 	_block4, _cleanup4 := NewStringNSRangeBoolBlock(block)
 	defer _cleanup4()
-	objc.Send[objc.ID](t.ID, objc.Sel("enumerateTagsInRange:unit:scheme:options:usingBlock:"), range_, unit, scheme, options, _block4)
+	objc.Send[struct{}](t.ID, objc.Sel("enumerateTagsInRange:unit:scheme:options:usingBlock:"), range_, unit, scheme, options, _block4)
 }
 
 // Sets the language for a range of text within the tagger’s string.
@@ -367,7 +367,7 @@ func (t NLTagger) EnumerateTagsInRangeUnitSchemeOptionsUsingBlock(range_ foundat
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/setLanguage:range:
 func (t NLTagger) SetLanguageRange(language NLLanguage, range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setLanguage:range:"), objc.String(string(language)), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("setLanguage:range:"), objc.String(string(language)), range_)
 }
 
 // Sets the orthography for the specified range.
@@ -384,7 +384,7 @@ func (t NLTagger) SetLanguageRange(language NLLanguage, range_ foundation.NSRang
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/setOrthography:range:
 func (t NLTagger) SetOrthographyRange(orthography foundation.NSOrthography, range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setOrthography:range:"), orthography, range_)
+	objc.Send[struct{}](t.ID, objc.Sel("setOrthography:range:"), orthography, range_)
 }
 
 // Finds a tag for a given linguistic unit, for a single scheme, at the
@@ -472,7 +472,7 @@ func (t NLTagger) TagHypothesesAtIndexUnitSchemeMaximumCountTokenRange(character
 //
 // [NLTokenUnit]: https://developer.apple.com/documentation/NaturalLanguage/NLTokenUnit
 // [NLTagger.Options]: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/Options
-func (t NLTagger) TagsInRangeUnitSchemeOptionsTokenRanges(range_ foundation.NSRange, unit NLTokenUnit, scheme NLTagScheme, options NLTaggerOptions, tokenRanges *foundation.NSArray) []string {
+func (t NLTagger) TagsInRangeUnitSchemeOptionsTokenRanges(range_ foundation.NSRange, unit NLTokenUnit, scheme NLTagScheme, options NLTaggerOptions, tokenRanges *objc.ID) []string {
 	rv := objc.Send[[]objc.ID](t.ID, objc.Sel("tagsInRange:unit:scheme:options:tokenRanges:"), range_, unit, objc.String(string(scheme)), options, unsafe.Pointer(tokenRanges))
 	return objc.ConvertSliceToStrings(rv)
 }
@@ -491,9 +491,9 @@ func (t NLTagger) TagsInRangeUnitSchemeOptionsTokenRanges(range_ foundation.NSRa
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/tokenRangeAtIndex:unit:
 //
 // [NLTokenUnit]: https://developer.apple.com/documentation/NaturalLanguage/NLTokenUnit
-func (t NLTagger) TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.NSRange {
+func (t NLTagger) TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeAtIndex:unit:"), characterIndex, unit)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Finds the entire range of all tokens of the specified linguistic unit
@@ -514,9 +514,9 @@ func (t NLTagger) TokenRangeAtIndexUnit(characterIndex uint, unit NLTokenUnit) f
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLTagger/tokenRangeForRange:unit:
 //
 // [NLTokenUnit]: https://developer.apple.com/documentation/NaturalLanguage/NLTokenUnit
-func (t NLTagger) TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.NSRange {
+func (t NLTagger) TokenRangeForRangeUnit(range_ foundation.NSRange, unit NLTokenUnit) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("tokenRangeForRange:unit:"), range_, unit)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Retrieves the tag schemes available for a particular unit (like word or
@@ -573,7 +573,7 @@ func (_NLTaggerClass NLTaggerClass) AvailableTagSchemesForUnitLanguage(unit NLTo
 // [Natural Language]: https://developer.apple.com/documentation/NaturalLanguage
 func (_NLTaggerClass NLTaggerClass) RequestAssetsForLanguageTagSchemeCompletionHandler(language NLLanguage, tagScheme NLTagScheme, completionHandler NLTaggerAssetsResultErrorHandler) {
 	_block2, _ := NewNLTaggerAssetsResultErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NLTaggerClass.class), objc.Sel("requestAssetsForLanguage:tagScheme:completionHandler:"), language, tagScheme, _block2)
+	objc.Send[struct{}](objc.ID(_NLTaggerClass.class), objc.Sel("requestAssetsForLanguage:tagScheme:completionHandler:"), language, tagScheme, _block2)
 }
 
 // The string being analyzed by the linguistic tagger.

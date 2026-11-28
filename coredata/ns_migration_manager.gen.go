@@ -374,7 +374,7 @@ func (m NSMigrationManager) SourceEntityForEntityMapping(mEntity INSEntityMappin
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMigrationManager/associate(sourceInstance:withDestinationInstance:for:)
 func (m NSMigrationManager) AssociateSourceInstanceWithDestinationInstanceForEntityMapping(sourceInstance INSManagedObject, destinationInstance INSManagedObject, entityMapping INSEntityMapping) {
-	objc.Send[objc.ID](m.ID, objc.Sel("associateSourceInstance:withDestinationInstance:forEntityMapping:"), sourceInstance, destinationInstance, entityMapping)
+	objc.Send[struct{}](m.ID, objc.Sel("associateSourceInstance:withDestinationInstance:forEntityMapping:"), sourceInstance, destinationInstance, entityMapping)
 }
 
 // Returns the managed object instances created in the destination store for
@@ -494,7 +494,7 @@ func (m NSMigrationManager) MigrateStoreFromURLTypeOptionsWithMappingModelToDest
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMigrationManager/cancelMigrationWithError(_:)
 func (m NSMigrationManager) CancelMigrationWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](m.ID, objc.Sel("cancelMigrationWithError:"), error_)
+	objc.Send[struct{}](m.ID, objc.Sel("cancelMigrationWithError:"), error_)
 }
 
 // Resets the association tables for the migration.
@@ -505,7 +505,7 @@ func (m NSMigrationManager) CancelMigrationWithError(error_ foundation.NSError) 
 //
 // See: https://developer.apple.com/documentation/CoreData/NSMigrationManager/reset()
 func (m NSMigrationManager) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // The managed object context the migration manager uses for writing the

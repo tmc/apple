@@ -169,7 +169,7 @@ func (u IOUSBHostControllerInterface) DescriptionForMessage(message *IOUSBHostCI
 
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostControllerInterface/destroy()
 func (u IOUSBHostControllerInterface) Destroy() {
-	objc.Send[objc.ID](u.ID, objc.Sel("destroy"))
+	objc.Send[struct{}](u.ID, objc.Sel("destroy"))
 }
 
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostControllerInterface/enqueueInterrupt(_:)

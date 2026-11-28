@@ -131,17 +131,17 @@ func NewCPXRemoteViewEventPendingConnectionWithConnectionHandler(connection obje
 }
 
 func (c CPXRemoteViewEventPendingConnection) AcceptConnection() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("acceptConnection"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("acceptConnection"))
 }
 func (c CPXRemoteViewEventPendingConnection) Activate() bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("activate"))
 	return rv
 }
 func (c CPXRemoteViewEventPendingConnection) ConnectionRevokedWithEvent(connection objectivec.IObject, event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("connection:revokedWithEvent:"), connection, event)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("connection:revokedWithEvent:"), connection, event)
 }
 func (c CPXRemoteViewEventPendingConnection) RejectConnection() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("rejectConnection"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("rejectConnection"))
 }
 func (c CPXRemoteViewEventPendingConnection) InitWithConnectionHandler(connection objectivec.IObject, handler objectivec.IObject) CPXRemoteViewEventPendingConnection {
 	rv := objc.SendIfResponds[CPXRemoteViewEventPendingConnection](c.ID, objc.Sel("initWithConnection:handler:"), connection, handler)

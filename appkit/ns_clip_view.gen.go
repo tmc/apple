@@ -334,7 +334,7 @@ func NewClipViewWithFrame(frameRect corefoundation.CGRect) NSClipView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSClipView/scroll(to:)
 func (c NSClipView) ScrollToPoint(newOrigin corefoundation.CGPoint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("scrollToPoint:"), newOrigin)
+	objc.Send[struct{}](c.ID, objc.Sel("scrollToPoint:"), newOrigin)
 }
 
 // Constrains the bounds of the clip view while the user is magnifying and
@@ -371,7 +371,7 @@ func (c NSClipView) ConstrainBoundsRect(proposedBounds corefoundation.CGRect) co
 //
 // [boundsDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSView/boundsDidChangeNotification
 func (c NSClipView) ViewBoundsChanged(notification foundation.NSNotification) {
-	objc.Send[objc.ID](c.ID, objc.Sel("viewBoundsChanged:"), notification)
+	objc.Send[struct{}](c.ID, objc.Sel("viewBoundsChanged:"), notification)
 }
 
 // Handles an [frameDidChangeNotification], passed in the `aNotification`
@@ -381,7 +381,7 @@ func (c NSClipView) ViewBoundsChanged(notification foundation.NSNotification) {
 //
 // [frameDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSView/frameDidChangeNotification
 func (c NSClipView) ViewFrameChanged(notification foundation.NSNotification) {
-	objc.Send[objc.ID](c.ID, objc.Sel("viewFrameChanged:"), notification)
+	objc.Send[struct{}](c.ID, objc.Sel("viewFrameChanged:"), notification)
 }
 
 // The clip view’s document view.

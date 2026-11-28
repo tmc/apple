@@ -52,6 +52,7 @@ func (gc GCControllerAxisInputClass) Alloc() GCControllerAxisInput {
 // # Accessing the input values
 //
 //   - [GCControllerAxisInput.Value]: The current value of the axis.
+//   - [GCControllerAxisInput.SetValue]: Sets the normalized value of the axis.
 //
 // # Getting change information
 //
@@ -78,6 +79,7 @@ func GCControllerAxisInputFromID(id objc.ID) GCControllerAxisInput {
 // # Accessing the input values
 //
 //   - [IGCControllerAxisInput.Value]: The current value of the axis.
+//   - [IGCControllerAxisInput.SetValue]: Sets the normalized value of the axis.
 //
 // # Getting change information
 //
@@ -92,6 +94,8 @@ type IGCControllerAxisInput interface {
 
 	// The current value of the axis.
 	Value() float32
+	// Sets the normalized value of the axis.
+	SetValue(value float32)
 
 	// Topic: Getting change information
 
@@ -117,6 +121,15 @@ func NewGCControllerAxisInput() GCControllerAxisInput {
 	class := getGCControllerAxisInputClass()
 	rv := objc.Send[GCControllerAxisInput](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Sets the normalized value of the axis.
+//
+// value: A normalized value ranging from `-1` to `1` where `0` is in the dead zone.
+//
+// See: https://developer.apple.com/documentation/GameController/GCControllerAxisInput/setValue(_:)
+func (g GCControllerAxisInput) SetValue(value float32) {
+	objc.Send[struct{}](g.ID, objc.Sel("setValue:"), value)
 }
 
 // The current value of the axis.

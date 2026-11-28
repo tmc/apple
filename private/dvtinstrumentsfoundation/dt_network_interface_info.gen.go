@@ -79,7 +79,7 @@ func NewDTNetworkInterfaceInfo() DTNetworkInterfaceInfo {
 }
 
 func (_DTNetworkInterfaceInfoClass DTNetworkInterfaceInfoClass) AddInterfaceToNameMapping(interface_ SCNetworkInterfaceRef, mapping objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTNetworkInterfaceInfoClass.class), objc.Sel("addInterface:toNameMapping:"), interface_, mapping)
+	objc.SendIfResponds[struct{}](objc.ID(_DTNetworkInterfaceInfoClass.class), objc.Sel("addInterface:toNameMapping:"), interface_, mapping)
 }
 func (_DTNetworkInterfaceInfoClass DTNetworkInterfaceInfoClass) InterfaceNameMappings() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTNetworkInterfaceInfoClass.class), objc.Sel("interfaceNameMappings"))

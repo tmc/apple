@@ -189,12 +189,12 @@ func NewMatrixRandomWithDevice(device metal.MTLDevice) MPSMatrixRandom {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandom/encode(commandBuffer:destinationMatrix:)
 func (m MPSMatrixRandom) EncodeToCommandBufferDestinationMatrix(commandBuffer metal.MTLCommandBuffer, destinationMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:destinationMatrix:"), commandBuffer, destinationMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:destinationMatrix:"), commandBuffer, destinationMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandom/encode(commandBuffer:destinationVector:)
 func (m MPSMatrixRandom) EncodeToCommandBufferDestinationVector(commandBuffer metal.MTLCommandBuffer, destinationVector IMPSVector) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:destinationVector:"), commandBuffer, destinationVector)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:destinationVector:"), commandBuffer, destinationVector)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixRandom/batchSize

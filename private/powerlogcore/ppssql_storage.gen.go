@@ -205,23 +205,23 @@ func (p PPSSQLStorage) XCSQLConnection() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PPSSQLStorage) CloseAllConnections() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("closeAllConnections"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("closeAllConnections"))
 }
 func (p PPSSQLStorage) ConnectionForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connectionForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (p PPSSQLStorage) CreateMetadataTable() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("createMetadataTable"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("createMetadataTable"))
 }
 func (p PPSSQLStorage) DeleteOldMetadataStore() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteOldMetadataStore"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteOldMetadataStore"))
 }
 func (p PPSSQLStorage) HandleMetadataVersionChange() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleMetadataVersionChange"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleMetadataVersionChange"))
 }
 func (p PPSSQLStorage) HandleSchemaMismatchForTable(table objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleSchemaMismatchForTable:"), table)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleSchemaMismatchForTable:"), table)
 }
 func (p PPSSQLStorage) MetricsToAddForStorageProcessedMetrics(storage objectivec.IObject, metrics objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("metricsToAddForStorage:processedMetrics:"), storage, metrics)
@@ -232,36 +232,36 @@ func (p PPSSQLStorage) MetricsToUpdateForStorageProcessedMetrics(storage objecti
 	return objectivec.Object{ID: rv}
 }
 func (p PPSSQLStorage) PersistMetadata() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("persistMetadata"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("persistMetadata"))
 }
 func (p PPSSQLStorage) SetupArrayTableForEntryKeyWithNameWithConnection(key objectivec.IObject, name objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupArrayTableForEntryKey:withName:withConnection:"), key, name, connection)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupArrayTableForEntryKey:withName:withConnection:"), key, name, connection)
 }
 func (p PPSSQLStorage) SetupDBConnectionAtPath(path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupDBConnectionAtPath:"), path)
 	return objectivec.Object{ID: rv}
 }
 func (p PPSSQLStorage) SetupDBConnections() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupDBConnections"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupDBConnections"))
 }
 func (p PPSSQLStorage) SetupDynamicTableForEntryKeyWithNameWithConnection(key objectivec.IObject, name objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupDynamicTableForEntryKey:withName:withConnection:"), key, name, connection)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupDynamicTableForEntryKey:withName:withConnection:"), key, name, connection)
 }
 func (p PPSSQLStorage) SetupFolders() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupFolders"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupFolders"))
 }
 func (p PPSSQLStorage) SetupTableForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupTableForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupTableForEntryKey:"), key)
 }
 func (p PPSSQLStorage) SetupTableForEntryKeyWithName(key objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupTableForEntryKey:withName:"), key, name)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupTableForEntryKey:withName:"), key, name)
 }
 func (p PPSSQLStorage) StorageForConnection(connection objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("storageForConnection:"), connection)
 	return rv
 }
 func (p PPSSQLStorage) UpdateMetadataUpdateMetricsAddMetrics(metadata objectivec.IObject, metrics objectivec.IObject, metrics2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateMetadata:updateMetrics:addMetrics:"), metadata, metrics, metrics2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateMetadata:updateMetrics:addMetrics:"), metadata, metrics, metrics2)
 }
 func (p PPSSQLStorage) UpdateTableTransferDataForKeys(table objectivec.IObject, keys objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("updateTable:transferDataForKeys:"), table, keys)

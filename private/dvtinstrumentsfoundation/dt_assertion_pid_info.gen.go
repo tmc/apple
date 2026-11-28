@@ -115,14 +115,14 @@ func NewDTAssertionPidInfoForPidWithRemoveBlocksOnBehalfOfClient(pid int32, bloc
 }
 
 func (d DTAssertionPidInfo) AddClaimForClient(client objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addClaimForClient:"), client)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addClaimForClient:"), client)
 }
 func (d DTAssertionPidInfo) HasNoMoreClients() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasNoMoreClients"))
 	return rv
 }
 func (d DTAssertionPidInfo) RemoveAssertions() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeAssertions"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("removeAssertions"))
 }
 func (d DTAssertionPidInfo) RemoveClaimFromClient(client objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("removeClaimFromClient:"), client)

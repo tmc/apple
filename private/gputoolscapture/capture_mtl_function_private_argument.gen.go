@@ -129,7 +129,7 @@ func (c CaptureMTLFunctionPrivateArgument) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFunctionPrivateArgument) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLFunctionPrivateArgument) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLFunctionPrivateArgument {
 	rv := objc.SendIfResponds[CaptureMTLFunctionPrivateArgument](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

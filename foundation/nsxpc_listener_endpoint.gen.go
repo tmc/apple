@@ -128,7 +128,7 @@ func NewXPCListenerEndpointWithCoder(coder INSCoder) NSXPCListenerEndpoint {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (x NSXPCListenerEndpoint) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](x.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSXPCListenerEndpoint/init(coder:)

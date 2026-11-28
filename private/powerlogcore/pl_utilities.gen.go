@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -202,11 +203,11 @@ func (_PLUtilitiesClass PLUtilitiesClass) CreateAndChownDirectoryIfDirectoryDoes
 	rv := objc.SendIfResponds[bool](objc.ID(_PLUtilitiesClass.class), objc.Sel("createAndChownDirectoryIfDirectoryDoesNotExist:"), exist)
 	return rv
 }
-func (_PLUtilitiesClass PLUtilitiesClass) DateFromTimeval(timeval Timeval) objectivec.IObject {
+func (_PLUtilitiesClass PLUtilitiesClass) DateFromTimeval(timeval kernel.Timeval) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("dateFromTimeval:"), timeval)
 	return objectivec.Object{ID: rv}
 }
-func (_PLUtilitiesClass PLUtilitiesClass) DateFromTimevalSystemTime(time Timeval) objectivec.IObject {
+func (_PLUtilitiesClass PLUtilitiesClass) DateFromTimevalSystemTime(time kernel.Timeval) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("dateFromTimevalSystemTime:"), time)
 	return objectivec.Object{ID: rv}
 }
@@ -248,26 +249,26 @@ func (_PLUtilitiesClass PLUtilitiesClass) DirectorySize(size objectivec.IObject)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) DispatchSyncIfNotCallerQueueWithBlock(queue objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("dispatchSyncIfNotCallerQueue:withBlock:"), queue, _block1)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("dispatchSyncIfNotCallerQueue:withBlock:"), queue, _block1)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) DispatchTimeInSeconds(seconds float64) uint64 {
 	rv := objc.SendIfResponds[uint64](objc.ID(_PLUtilitiesClass.class), objc.Sel("dispatchTimeInSeconds:"), seconds)
 	return rv
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ExitSafe(safe int32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitSafe:"), safe)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitSafe:"), safe)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ExitWithReason(reason int16) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReason:"), reason)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReason:"), reason)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ExitWithReasonAction(reason int16, action int16) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReason:action:"), reason, action)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReason:action:"), reason, action)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ExitWithReasonConnection(reason int16, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReason:connection:"), reason, connection)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReason:connection:"), reason, connection)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ExitWithReasonSync(sync int16) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReasonSync:"), sync)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("exitWithReasonSync:"), sync)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ExperimentGroup() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("experimentGroup"))
@@ -305,8 +306,8 @@ func (_PLUtilitiesClass PLUtilitiesClass) GetCurrMachAbsTimeInSecs() uint64 {
 	rv := objc.SendIfResponds[uint64](objc.ID(_PLUtilitiesClass.class), objc.Sel("getCurrMachAbsTimeInSecs"))
 	return rv
 }
-func (_PLUtilitiesClass PLUtilitiesClass) GetCurrentMonotonicAndMachAbsTimeMachAbsTimeMachContTime(time []objectivec.IObject, time2 *uint64, time3 *uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("getCurrentMonotonicAndMachAbsTime:machAbsTime:machContTime:"), objectivec.IObjectSliceToNSArray(time), time2, time3)
+func (_PLUtilitiesClass PLUtilitiesClass) GetCurrentMonotonicAndMachAbsTimeMachAbsTimeMachContTime(time *objc.ID, time2 *uint64, time3 *uint64) {
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("getCurrentMonotonicAndMachAbsTime:machAbsTime:machContTime:"), unsafe.Pointer(time), unsafe.Pointer(time2), unsafe.Pointer(time3))
 }
 func (_PLUtilitiesClass PLUtilitiesClass) GetDefaultL0bThresholdForDeviceType() float64 {
 	rv := objc.SendIfResponds[float64](objc.ID(_PLUtilitiesClass.class), objc.Sel("getDefaultL0bThresholdForDeviceType"))
@@ -522,7 +523,7 @@ func (_PLUtilitiesClass PLUtilitiesClass) PidForProcessName(name objectivec.IObj
 	return rv
 }
 func (_PLUtilitiesClass PLUtilitiesClass) PostNotificationNameObjectUserInfo(name objectivec.IObject, object objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("postNotificationName:object:userInfo:"), name, object, info)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("postNotificationName:object:userInfo:"), name, object, info)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) PowerlogDefaultForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("powerlogDefaultForKey:"), key)
@@ -533,10 +534,10 @@ func (_PLUtilitiesClass PLUtilitiesClass) ProcessNameForPid(pid int32) objective
 	return objectivec.Object{ID: rv}
 }
 func (_PLUtilitiesClass PLUtilitiesClass) QuarantineToPathAction(path objectivec.IObject, action int16) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("quarantineToPath:action:"), path, action)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("quarantineToPath:action:"), path, action)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) RefreshBUI() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("refreshBUI"))
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("refreshBUI"))
 }
 func (_PLUtilitiesClass PLUtilitiesClass) RemoveOldestFilesFromDirectoryContainingFileNameSubstring(remove int32, directory objectivec.IObject, substring objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](objc.ID(_PLUtilitiesClass.class), objc.Sel("remove:oldestFilesFromDirectory:containingFileNameSubstring:"), remove, directory, substring)
@@ -547,7 +548,7 @@ func (_PLUtilitiesClass PLUtilitiesClass) RemoveFirstPartyBundleIDPrefix(iDPrefi
 	return objectivec.Object{ID: rv}
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ReportZlibResultToCAForEvent(ca int32, event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("reportZlibResultToCA:forEvent:"), ca, event)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("reportZlibResultToCA:forEvent:"), ca, event)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) RoundToSigFigWithSigFig(fig int32, fig2 int32) int64 {
 	rv := objc.SendIfResponds[int64](objc.ID(_PLUtilitiesClass.class), objc.Sel("roundToSigFig:withSigFig:"), fig, fig2)
@@ -574,10 +575,10 @@ func (_PLUtilitiesClass PLUtilitiesClass) SecondsFromMachTime(time uint64) float
 	return rv
 }
 func (_PLUtilitiesClass PLUtilitiesClass) SetMobileOwnerForFile(file objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("setMobileOwnerForFile:"), file)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("setMobileOwnerForFile:"), file)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) SetPermissionsForFileToValue(file objectivec.IObject, value uint16) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("setPermissionsForFile:toValue:"), file, value)
+	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("setPermissionsForFile:toValue:"), file, value)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) ShortUUIDString() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("shortUUIDString"))

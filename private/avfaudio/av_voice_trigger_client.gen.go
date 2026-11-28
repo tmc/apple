@@ -236,36 +236,36 @@ func (a AVVoiceTriggerClient) ActivateSecureSession(session bool) objectivec.IOb
 	return objectivec.Object{ID: rv}
 }
 func (a AVVoiceTriggerClient) CallServerCrashedBlock() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callServerCrashedBlock"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callServerCrashedBlock"))
 }
 func (a AVVoiceTriggerClient) CallServerResetBlock() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callServerResetBlock"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callServerResetBlock"))
 }
 func (a AVVoiceTriggerClient) EnableBargeInModeCompletionBlock(mode bool, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableBargeInMode:completionBlock:"), mode, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableBargeInMode:completionBlock:"), mode, _block1)
 }
 func (a AVVoiceTriggerClient) EnableListeningOnPortsCompletionBlock(ports objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableListeningOnPorts:completionBlock:"), ports, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableListeningOnPorts:completionBlock:"), ports, _block1)
 }
 func (a AVVoiceTriggerClient) EnableSpeakerStateListening(listening bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableSpeakerStateListening:"), listening)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableSpeakerStateListening:"), listening)
 }
 func (a AVVoiceTriggerClient) EnableSpeakerStateListeningCompletionBlock(listening bool, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableSpeakerStateListening:completionBlock:"), listening, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableSpeakerStateListening:completionBlock:"), listening, _block1)
 }
 func (a AVVoiceTriggerClient) EnableVoiceTriggerListening(listening bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableVoiceTriggerListening:"), listening)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableVoiceTriggerListening:"), listening)
 }
 func (a AVVoiceTriggerClient) EnableVoiceTriggerListeningCompletionBlock(listening bool, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("enableVoiceTriggerListening:completionBlock:"), listening, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("enableVoiceTriggerListening:completionBlock:"), listening, _block1)
 }
 func (a AVVoiceTriggerClient) GetInputChannelInfoCompletion(completion VoidHandler) {
 	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getInputChannelInfoCompletion:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("getInputChannelInfoCompletion:"), _block0)
 }
 func (a AVVoiceTriggerClient) IsSiriClient() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isSiriClient"))
@@ -273,14 +273,14 @@ func (a AVVoiceTriggerClient) IsSiriClient() bool {
 }
 func (a AVVoiceTriggerClient) ListeningEnabledCompletionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("listeningEnabledCompletionBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("listeningEnabledCompletionBlock:"), _block0)
 }
 func (a AVVoiceTriggerClient) PortStateActiveCompletionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("portStateActiveCompletionBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("portStateActiveCompletionBlock:"), _block0)
 }
 func (a AVVoiceTriggerClient) PortStateChangedNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("portStateChangedNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("portStateChangedNotification:"), notification)
 }
 func (a AVVoiceTriggerClient) RecordingAuditTokenList() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("recordingAuditTokenList"))
@@ -291,91 +291,91 @@ func (a AVVoiceTriggerClient) RecordingPIDList() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (a AVVoiceTriggerClient) SecureSessionServerCrash() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("secureSessionServerCrash"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("secureSessionServerCrash"))
 }
 func (a AVVoiceTriggerClient) SecureSessionServerReset() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("secureSessionServerReset"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("secureSessionServerReset"))
 }
 func (a AVVoiceTriggerClient) SetAggressiveECModeCompletionBlock(eCMode bool, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAggressiveECMode:completionBlock:"), eCMode, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAggressiveECMode:completionBlock:"), eCMode, _block1)
 }
 
 var _avvoicetriggerclient_setavvcservercrashedblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetAvvcServerCrashedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAvvcServerCrashedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAvvcServerCrashedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setavvcserverresetblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetAvvcServerResetBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAvvcServerResetBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAvvcServerResetBlock:"), _block0)
 }
 func (a AVVoiceTriggerClient) SetListeningPropertyCompletionBlock(property bool, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setListeningProperty:completionBlock:"), property, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setListeningProperty:completionBlock:"), property, _block1)
 }
 
 var _avvoicetriggerclient_setportstatechangedblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetPortStateChangedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPortStateChangedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPortStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setservercrashedblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetServerCrashedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setServerCrashedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setServerCrashedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setserverresetblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetServerResetBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setServerResetBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setServerResetBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setsiriclientrecordstatechangedblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetSiriClientRecordStateChangedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSiriClientRecordStateChangedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSiriClientRecordStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setspeakermutestatechangedblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetSpeakerMuteStateChangedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSpeakerMuteStateChangedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSpeakerMuteStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setspeakerstatechangedblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetSpeakerStateChangedBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSpeakerStateChangedBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSpeakerStateChangedBlock:"), _block0)
 }
 
 var _avvoicetriggerclient_setvoicetriggerblock_p0_key byte
 
 func (a AVVoiceTriggerClient) SetVoiceTriggerBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setVoiceTriggerBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVoiceTriggerBlock:"), _block0)
 }
 func (a AVVoiceTriggerClient) SiriClientRecordStateChangedNotificationRecordingCount(notification bool, count uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("siriClientRecordStateChangedNotification:recordingCount:"), notification, count)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("siriClientRecordStateChangedNotification:recordingCount:"), notification, count)
 }
 func (a AVVoiceTriggerClient) SiriClientsRecordingCompletionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("siriClientsRecordingCompletionBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("siriClientsRecordingCompletionBlock:"), _block0)
 }
 func (a AVVoiceTriggerClient) SpeakerMuteStateChangedNotification(notification bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerMuteStateChangedNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerMuteStateChangedNotification:"), notification)
 }
 func (a AVVoiceTriggerClient) SpeakerStateActive() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("speakerStateActive"))
@@ -383,10 +383,10 @@ func (a AVVoiceTriggerClient) SpeakerStateActive() bool {
 }
 func (a AVVoiceTriggerClient) SpeakerStateActiveCompletionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerStateActiveCompletionBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerStateActiveCompletionBlock:"), _block0)
 }
 func (a AVVoiceTriggerClient) SpeakerStateChangedNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerStateChangedNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerStateChangedNotification:"), notification)
 }
 func (a AVVoiceTriggerClient) SpeakerStateMuted() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("speakerStateMuted"))
@@ -394,21 +394,21 @@ func (a AVVoiceTriggerClient) SpeakerStateMuted() bool {
 }
 func (a AVVoiceTriggerClient) SpeakerStateMutedCompletionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("speakerStateMutedCompletionBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("speakerStateMutedCompletionBlock:"), _block0)
 }
 func (a AVVoiceTriggerClient) UpdateVoiceTriggerConfiguration(configuration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateVoiceTriggerConfiguration:"), configuration)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateVoiceTriggerConfiguration:"), configuration)
 }
 func (a AVVoiceTriggerClient) UpdateVoiceTriggerConfigurationCompletionBlock(configuration objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateVoiceTriggerConfiguration:completionBlock:"), configuration, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateVoiceTriggerConfiguration:completionBlock:"), configuration, _block1)
 }
 func (a AVVoiceTriggerClient) VoiceTriggerNotification(notification objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voiceTriggerNotification:"), notification)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("voiceTriggerNotification:"), notification)
 }
 func (a AVVoiceTriggerClient) VoiceTriggerPastDataFramesAvailableCompletion(completion VoidHandler) {
 	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voiceTriggerPastDataFramesAvailableCompletion:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("voiceTriggerPastDataFramesAvailableCompletion:"), _block0)
 }
 func (a AVVoiceTriggerClient) VoiceTriggerServerConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("voiceTriggerServerConnection"))

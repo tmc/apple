@@ -137,7 +137,7 @@ func NewMIDICIDeviceInfoWithDestinationManufacturerFamilyModelRevision(midiDesti
 }
 
 func (m MIDICIDeviceInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The MIDI System Exclusive (SysEx) ID of the device manufacturer.

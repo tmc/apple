@@ -161,7 +161,7 @@ func NewDTActivityTraceTapLocalDelegateWithConfig(config objectivec.IObject) DTA
 }
 
 func (d DTActivityTraceTapLocalDelegate) _handleHARExternalNotificationChange() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_handleHARExternalNotificationChange"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_handleHARExternalNotificationChange"))
 }
 
 // HandleHARExternalNotificationChange is an exported wrapper for the private method _handleHARExternalNotificationChange.
@@ -179,7 +179,7 @@ func (d DTActivityTraceTapLocalDelegate) CanHandleHARExternalNotificationChange(
 	return objc.RespondsToSelector(d.ID, objc.Sel("_handleHARExternalNotificationChange"))
 }
 func (d DTActivityTraceTapLocalDelegate) _handleStopOfHARRecordingCausedByUser() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_handleStopOfHARRecordingCausedByUser"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_handleStopOfHARRecordingCausedByUser"))
 }
 
 // HandleStopOfHARRecordingCausedByUser is an exported wrapper for the private method _handleStopOfHARRecordingCausedByUser.
@@ -197,7 +197,7 @@ func (d DTActivityTraceTapLocalDelegate) CanHandleStopOfHARRecordingCausedByUser
 	return objc.RespondsToSelector(d.ID, objc.Sel("_handleStopOfHARRecordingCausedByUser"))
 }
 func (d DTActivityTraceTapLocalDelegate) _setupHARDisabledByExternalClientNotifications() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setupHARDisabledByExternalClientNotifications"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setupHARDisabledByExternalClientNotifications"))
 }
 
 // SetupHARDisabledByExternalClientNotifications is an exported wrapper for the private method _setupHARDisabledByExternalClientNotifications.
@@ -215,7 +215,7 @@ func (d DTActivityTraceTapLocalDelegate) CanSetupHARDisabledByExternalClientNoti
 	return objc.RespondsToSelector(d.ID, objc.Sel("_setupHARDisabledByExternalClientNotifications"))
 }
 func (d DTActivityTraceTapLocalDelegate) _tearDownHARDisabledNotifications() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_tearDownHARDisabledNotifications"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_tearDownHARDisabledNotifications"))
 }
 
 // TearDownHARDisabledNotifications is an exported wrapper for the private method _tearDownHARDisabledNotifications.
@@ -238,38 +238,38 @@ func (d DTActivityTraceTapLocalDelegate) CanFetchWhileArchiving() bool {
 }
 func (d DTActivityTraceTapLocalDelegate) FetchDataForReasonBlock(reason uint64, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
 }
 func (d DTActivityTraceTapLocalDelegate) InitializeHARTimer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initializeHARTimer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("initializeHARTimer"))
 }
 func (d DTActivityTraceTapLocalDelegate) LogLoaderNeedsFetchNow(now objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("logLoaderNeedsFetchNow:"), now)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("logLoaderNeedsFetchNow:"), now)
 }
 func (d DTActivityTraceTapLocalDelegate) NoticeForRecordingModeIsAllProcessesLossCount(mode uint64, processes bool, count uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("noticeForRecordingMode:isAllProcesses:lossCount:"), mode, processes, count)
 	return objectivec.Object{ID: rv}
 }
 func (d DTActivityTraceTapLocalDelegate) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTActivityTraceTapLocalDelegate) SetTap(tap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTap:"), tap)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTap:"), tap)
 }
 func (d DTActivityTraceTapLocalDelegate) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTActivityTraceTapLocalDelegate) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTActivityTraceTapLocalDelegate) TearDownHARTimer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("tearDownHARTimer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("tearDownHARTimer"))
 }
 func (d DTActivityTraceTapLocalDelegate) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 func (d DTActivityTraceTapLocalDelegate) UpdateHARLogPrefsWithIsEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("updateHARLogPrefsWithIsEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("updateHARLogPrefsWithIsEnabled:"), enabled)
 }
 func (d DTActivityTraceTapLocalDelegate) ValidateConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("validateConfig"))

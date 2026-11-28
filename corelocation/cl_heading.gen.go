@@ -195,7 +195,7 @@ func (h CLHeading) InitWithCoder(coder foundation.INSCoder) CLHeading {
 	return rv
 }
 func (h CLHeading) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](h.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](h.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The heading (measured in degrees) relative to magnetic north.

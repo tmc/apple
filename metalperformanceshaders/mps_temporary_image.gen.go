@@ -391,7 +391,7 @@ func NewTemporaryImageWithTextureFeatureChannels(texture metal.MTLTexture, featu
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryImage/prefetchStorage(with:imageDescriptorList:)
 func (_MPSTemporaryImageClass MPSTemporaryImageClass) PrefetchStorageWithCommandBufferImageDescriptorList(commandBuffer metal.MTLCommandBuffer, descriptorList []MPSImageDescriptor) {
-	objc.Send[objc.ID](objc.ID(_MPSTemporaryImageClass.class), objc.Sel("prefetchStorageWithCommandBuffer:imageDescriptorList:"), commandBuffer, objectivec.IObjectSliceToNSArray(descriptorList))
+	objc.Send[struct{}](objc.ID(_MPSTemporaryImageClass.class), objc.Sel("prefetchStorageWithCommandBuffer:imageDescriptorList:"), commandBuffer, objectivec.IObjectSliceToNSArray(descriptorList))
 }
 
 // The number of times a temporary image may be read by a CNN kernel before

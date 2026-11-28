@@ -142,13 +142,13 @@ func (i IOGPUMetal4CommandAllocator) GetGeneration() uint32 {
 	return rv
 }
 func (i IOGPUMetal4CommandAllocator) ReturnCommandBufferStorageCommandAllocatorGeneration(storage *IOGPUMetalCommandBufferStorage, generation uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("returnCommandBufferStorage:commandAllocatorGeneration:"), unsafe.Pointer(storage), generation)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("returnCommandBufferStorage:commandAllocatorGeneration:"), unsafe.Pointer(storage), generation)
 }
 func (i IOGPUMetal4CommandAllocator) SetCurrentCommandEncoder(encoder objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setCurrentCommandEncoder:"), encoder)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setCurrentCommandEncoder:"), encoder)
 }
 func (i IOGPUMetal4CommandAllocator) SetHwResourcePoolCount(pool []objectivec.IObject, count uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setHwResourcePool:count:"), objc.CArray(pool), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setHwResourcePool:count:"), objc.CArray(pool), count)
 }
 func (i IOGPUMetal4CommandAllocator) InitAllocatorWithDevice(device objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("initAllocatorWithDevice:"), device)

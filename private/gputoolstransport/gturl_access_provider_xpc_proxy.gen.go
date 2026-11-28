@@ -117,11 +117,11 @@ func NewGTURLAccessProviderXPCProxyWithConnectionRemoteProperties(connection obj
 
 func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, _block3)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, _block3)
 }
 func (g GTURLAccessProviderXPCProxy) MakeURL(url foundation.NSURL) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("makeURL:"), url)
@@ -129,11 +129,11 @@ func (g GTURLAccessProviderXPCProxy) MakeURL(url foundation.NSURL) objectivec.IO
 }
 func (g GTURLAccessProviderXPCProxy) SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, _block1)
 }
 func (g GTURLAccessProviderXPCProxy) TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (g GTURLAccessProviderXPCProxy) UrlForPath(path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("urlForPath:"), path)

@@ -135,7 +135,7 @@ func (i FSItemGetAttributesRequest) IsAttributeWanted(attribute FSItemAttribute)
 	return rv
 }
 func (i FSItemGetAttributesRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The attributes requested by the request.

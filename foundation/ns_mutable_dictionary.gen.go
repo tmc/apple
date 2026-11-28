@@ -583,7 +583,7 @@ func (m NSMutableDictionary) InitWithCapacity(numItems uint) NSMutableDictionary
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/setObject(_:forKey:)
 func (m NSMutableDictionary) SetObjectForKey(anObject objectivec.IObject, aKey NSCopying) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:forKey:"), anObject, aKey)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:forKey:"), anObject, aKey)
 }
 
 // Adds to the receiving dictionary the entries from another dictionary.
@@ -605,7 +605,7 @@ func (m NSMutableDictionary) SetObjectForKey(anObject objectivec.IObject, aKey N
 //
 // [retain]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/retain
 func (m NSMutableDictionary) AddEntriesFromDictionary(otherDictionary INSDictionary) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addEntriesFromDictionary:"), otherDictionary)
+	objc.Send[struct{}](m.ID, objc.Sel("addEntriesFromDictionary:"), otherDictionary)
 }
 
 // Sets the contents of the receiving dictionary to entries in a given
@@ -621,7 +621,7 @@ func (m NSMutableDictionary) AddEntriesFromDictionary(otherDictionary INSDiction
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/setDictionary(_:)
 func (m NSMutableDictionary) SetDictionary(otherDictionary INSDictionary) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setDictionary:"), otherDictionary)
+	objc.Send[struct{}](m.ID, objc.Sel("setDictionary:"), otherDictionary)
 }
 
 // Removes a given key and its associated value from the dictionary.
@@ -638,7 +638,7 @@ func (m NSMutableDictionary) SetDictionary(otherDictionary INSDictionary) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/removeObject(forKey:)
 func (m NSMutableDictionary) RemoveObjectForKey(aKey objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectForKey:"), aKey)
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectForKey:"), aKey)
 }
 
 // Empties the dictionary of its entries.
@@ -651,7 +651,7 @@ func (m NSMutableDictionary) RemoveObjectForKey(aKey objectivec.IObject) {
 //
 // [release]: https://developer.apple.com/documentation/ObjectiveC/NSObject-c.protocol/release
 func (m NSMutableDictionary) RemoveAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllObjects"))
 }
 
 // Removes from the dictionary entries specified by elements in a given array.
@@ -664,7 +664,7 @@ func (m NSMutableDictionary) RemoveAllObjects() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/removeObjects(forKeys:)
 func (m NSMutableDictionary) RemoveObjectsForKeys(keyArray []objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeObjectsForKeys:"), objectivec.IObjectSliceToNSArray(keyArray))
+	objc.Send[struct{}](m.ID, objc.Sel("removeObjectsForKeys:"), objectivec.IObjectSliceToNSArray(keyArray))
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/addApplicationParameterHeader(_:length:)
@@ -815,7 +815,7 @@ func (m NSMutableDictionary) GetHeaderBytes() INSMutableData {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableDictionary/setObject:forKeyedSubscript:
 func (m NSMutableDictionary) SetObjectForKeyedSubscript(obj objectivec.IObject, key NSCopying) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, key)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:forKeyedSubscript:"), obj, key)
 }
 
 // Creates a mutable dictionary which is optimized for dealing with a known

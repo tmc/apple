@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
@@ -258,42 +259,42 @@ func (r MPSRNNMatrixTrainingLayer) InitWithDeviceRnnDescriptorTrainableWeights(d
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/createTemporaryWeightGradientMatrices(_:dataType:commandBuffer:)
 func (r MPSRNNMatrixTrainingLayer) CreateTemporaryWeightGradientMatricesDataTypeCommandBuffer(matricesOut foundation.INSArray, dataType MPSDataType, commandBuffer metal.MTLCommandBuffer) {
-	objc.Send[objc.ID](r.ID, objc.Sel("createTemporaryWeightGradientMatrices:dataType:commandBuffer:"), matricesOut, dataType, commandBuffer)
+	objc.Send[struct{}](r.ID, objc.Sel("createTemporaryWeightGradientMatrices:dataType:commandBuffer:"), matricesOut, dataType, commandBuffer)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/createWeightGradientMatrices(_:dataType:)
 func (r MPSRNNMatrixTrainingLayer) CreateWeightGradientMatricesDataType(matricesOut foundation.INSArray, dataType MPSDataType) {
-	objc.Send[objc.ID](r.ID, objc.Sel("createWeightGradientMatrices:dataType:"), matricesOut, dataType)
+	objc.Send[struct{}](r.ID, objc.Sel("createWeightGradientMatrices:dataType:"), matricesOut, dataType)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/createWeightMatrices(_:)
 func (r MPSRNNMatrixTrainingLayer) CreateWeightMatrices(matricesOut foundation.INSArray) {
-	objc.Send[objc.ID](r.ID, objc.Sel("createWeightMatrices:"), matricesOut)
+	objc.Send[struct{}](r.ID, objc.Sel("createWeightMatrices:"), matricesOut)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/encodeCopyWeights(commandBuffer:weights:matrixId:matrix:copyFromWeightsToMatrix:matrixOffset:)
 func (r MPSRNNMatrixTrainingLayer) EncodeCopyWeightsToCommandBufferWeightsMatrixIdMatrixCopyFromWeightsToMatrixMatrixOffset(commandBuffer metal.MTLCommandBuffer, weights []MPSMatrix, matrixId MPSRNNMatrixId, matrix IMPSMatrix, copyFromWeightsToMatrix bool, matrixOffset metal.MTLOrigin) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeCopyWeightsToCommandBuffer:weights:matrixId:matrix:copyFromWeightsToMatrix:matrixOffset:"), commandBuffer, objectivec.IObjectSliceToNSArray(weights), matrixId, matrix, copyFromWeightsToMatrix, matrixOffset)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeCopyWeightsToCommandBuffer:weights:matrixId:matrix:copyFromWeightsToMatrix:matrixOffset:"), commandBuffer, objectivec.IObjectSliceToNSArray(weights), matrixId, matrix, copyFromWeightsToMatrix, matrixOffset)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/encodeForwardSequence(commandBuffer:sourceMatrices:destinationMatrices:trainingStates:weights:)
 func (r MPSRNNMatrixTrainingLayer) EncodeForwardSequenceToCommandBufferSourceMatricesDestinationMatricesTrainingStatesWeights(commandBuffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, destinationMatrices []MPSMatrix, trainingStates foundation.INSArray, weights []MPSMatrix) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeForwardSequenceToCommandBuffer:sourceMatrices:destinationMatrices:trainingStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), objectivec.IObjectSliceToNSArray(destinationMatrices), trainingStates, objectivec.IObjectSliceToNSArray(weights))
+	objc.Send[struct{}](r.ID, objc.Sel("encodeForwardSequenceToCommandBuffer:sourceMatrices:destinationMatrices:trainingStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), objectivec.IObjectSliceToNSArray(destinationMatrices), trainingStates, objectivec.IObjectSliceToNSArray(weights))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/encodeForwardSequence(commandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:trainingStates:recurrentInputState:recurrentOutputStates:weights:)
 func (r MPSRNNMatrixTrainingLayer) EncodeForwardSequenceToCommandBufferSourceMatricesSourceOffsetsDestinationMatricesDestinationOffsetsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights(commandBuffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, sourceOffsets *uint, destinationMatrices []MPSMatrix, destinationOffsets *uint, trainingStates foundation.INSArray, recurrentInputState IMPSRNNRecurrentMatrixState, recurrentOutputStates foundation.INSArray, weights []MPSMatrix) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeForwardSequenceToCommandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:trainingStates:recurrentInputState:recurrentOutputStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), sourceOffsets, objectivec.IObjectSliceToNSArray(destinationMatrices), destinationOffsets, trainingStates, recurrentInputState, recurrentOutputStates, objectivec.IObjectSliceToNSArray(weights))
+	objc.Send[struct{}](r.ID, objc.Sel("encodeForwardSequenceToCommandBuffer:sourceMatrices:sourceOffsets:destinationMatrices:destinationOffsets:trainingStates:recurrentInputState:recurrentOutputStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceMatrices), unsafe.Pointer(sourceOffsets), objectivec.IObjectSliceToNSArray(destinationMatrices), unsafe.Pointer(destinationOffsets), trainingStates, recurrentInputState, recurrentOutputStates, objectivec.IObjectSliceToNSArray(weights))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/encodeGradientSequence(commandBuffer:forwardSources:forwardSourceOffsets:sourceGradients:sourceOffsets:destinationGradients:destinationOffsets:weightGradients:trainingStates:recurrentInputState:recurrentOutputStates:weights:)
 func (r MPSRNNMatrixTrainingLayer) EncodeGradientSequenceToCommandBufferForwardSourcesForwardSourceOffsetsSourceGradientsSourceGradientOffsetsDestinationGradientsDestinationOffsetsWeightGradientsTrainingStatesRecurrentInputStateRecurrentOutputStatesWeights(commandBuffer metal.MTLCommandBuffer, forwardSources []MPSMatrix, forwardSourceOffsets *uint, sourceGradients []MPSMatrix, sourceGradientOffsets *uint, destinationGradients []MPSMatrix, destinationOffsets *uint, weightGradients []MPSMatrix, trainingStates []MPSRNNMatrixTrainingState, recurrentInputState IMPSRNNRecurrentMatrixState, recurrentOutputStates foundation.INSArray, weights []MPSMatrix) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeGradientSequenceToCommandBuffer:forwardSources:forwardSourceOffsets:sourceGradients:sourceGradientOffsets:destinationGradients:destinationOffsets:weightGradients:trainingStates:recurrentInputState:recurrentOutputStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(forwardSources), forwardSourceOffsets, objectivec.IObjectSliceToNSArray(sourceGradients), sourceGradientOffsets, objectivec.IObjectSliceToNSArray(destinationGradients), destinationOffsets, objectivec.IObjectSliceToNSArray(weightGradients), objectivec.IObjectSliceToNSArray(trainingStates), recurrentInputState, recurrentOutputStates, objectivec.IObjectSliceToNSArray(weights))
+	objc.Send[struct{}](r.ID, objc.Sel("encodeGradientSequenceToCommandBuffer:forwardSources:forwardSourceOffsets:sourceGradients:sourceGradientOffsets:destinationGradients:destinationOffsets:weightGradients:trainingStates:recurrentInputState:recurrentOutputStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(forwardSources), unsafe.Pointer(forwardSourceOffsets), objectivec.IObjectSliceToNSArray(sourceGradients), unsafe.Pointer(sourceGradientOffsets), objectivec.IObjectSliceToNSArray(destinationGradients), unsafe.Pointer(destinationOffsets), objectivec.IObjectSliceToNSArray(weightGradients), objectivec.IObjectSliceToNSArray(trainingStates), recurrentInputState, recurrentOutputStates, objectivec.IObjectSliceToNSArray(weights))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/encodeGradientSequence(commandBuffer:forwardSources:sourceGradients:destinationGradients:weightGradients:trainingStates:weights:)
 func (r MPSRNNMatrixTrainingLayer) EncodeGradientSequenceToCommandBufferForwardSourcesSourceGradientsDestinationGradientsWeightGradientsTrainingStatesWeights(commandBuffer metal.MTLCommandBuffer, forwardSources []MPSMatrix, sourceGradients []MPSMatrix, destinationGradients []MPSMatrix, weightGradients []MPSMatrix, trainingStates []MPSRNNMatrixTrainingState, weights []MPSMatrix) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeGradientSequenceToCommandBuffer:forwardSources:sourceGradients:destinationGradients:weightGradients:trainingStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(forwardSources), objectivec.IObjectSliceToNSArray(sourceGradients), objectivec.IObjectSliceToNSArray(destinationGradients), objectivec.IObjectSliceToNSArray(weightGradients), objectivec.IObjectSliceToNSArray(trainingStates), objectivec.IObjectSliceToNSArray(weights))
+	objc.Send[struct{}](r.ID, objc.Sel("encodeGradientSequenceToCommandBuffer:forwardSources:sourceGradients:destinationGradients:weightGradients:trainingStates:weights:"), commandBuffer, objectivec.IObjectSliceToNSArray(forwardSources), objectivec.IObjectSliceToNSArray(sourceGradients), objectivec.IObjectSliceToNSArray(destinationGradients), objectivec.IObjectSliceToNSArray(weightGradients), objectivec.IObjectSliceToNSArray(trainingStates), objectivec.IObjectSliceToNSArray(weights))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNMatrixTrainingLayer/accumulateWeightGradients

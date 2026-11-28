@@ -182,5 +182,5 @@ func (n MPSNDArrayUnaryGradientKernel) EncodeToCommandBufferSourceArraySourceGra
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayUnaryGradientKernel/encode(to:sourceArray:sourceGradient:gradientState:destinationArray:)
 func (n MPSNDArrayUnaryGradientKernel) EncodeToCommandBufferSourceArraySourceGradientGradientStateDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArray IMPSNDArray, gradient IMPSNDArray, state IMPSState, destination IMPSNDArray) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArray:sourceGradient:gradientState:destinationArray:"), cmdBuf, sourceArray, gradient, state, destination)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeToCommandBuffer:sourceArray:sourceGradient:gradientState:destinationArray:"), cmdBuf, sourceArray, gradient, state, destination)
 }

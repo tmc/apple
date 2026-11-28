@@ -116,7 +116,7 @@ type IAVAudioIONode interface {
 	// Topic: Getting the I/O Latency
 
 	// The presentation or hardware latency, applicable when rendering to or from an audio device.
-	PresentationLatency() foundation.NSTimeInterval
+	PresentationLatency() foundation.TimeInterval
 
 	// Topic: Getting and Setting the Voice Processing State
 
@@ -189,9 +189,9 @@ func (a AVAudioIONode) AudioUnit() audiotoolbox.AudioUnit {
 // `AudioHardwareBase.H()` in `CoreAudio.Framework`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioIONode/presentationLatency
-func (a AVAudioIONode) PresentationLatency() foundation.NSTimeInterval {
+func (a AVAudioIONode) PresentationLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("presentationLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean value that indicates whether voice processing is in an enabled

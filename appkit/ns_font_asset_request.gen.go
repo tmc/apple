@@ -151,7 +151,7 @@ func (f NSFontAssetRequest) InitWithFontDescriptorsOptions(fontDescriptors []NSF
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/download(withCompletionHandler:)
 func (f NSFontAssetRequest) DownloadFontAssetsWithCompletionHandler(completionHandler BoolErrorHandler) {
 	_block0, _ := NewBoolErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("downloadFontAssetsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("downloadFontAssetsWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/downloadedFontDescriptors

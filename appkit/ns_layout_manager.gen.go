@@ -655,7 +655,7 @@ type INSLayoutManager interface {
 	// Indicates whether the glyph at the specified index has a visible representation.
 	NotShownAttributeForGlyphAtIndex(glyphIndex uint) bool
 	// Returns the range of truncated glyphs for a line fragment that contains the specified index.
-	TruncatedGlyphRangeInLineFragmentForGlyphAtIndex(glyphIndex uint) foundation.NSRange
+	TruncatedGlyphRangeInLineFragmentForGlyphAtIndex(glyphIndex uint) foundation.Range
 
 	// Topic: Performing advanced layout queries
 
@@ -664,7 +664,7 @@ type INSLayoutManager interface {
 	// Returns the index of the character that lies beneath the specified point using the specified container’s coordinate system.
 	CharacterIndexForPointInTextContainerFractionOfDistanceBetweenInsertionPoints(point corefoundation.CGPoint, container INSTextContainer, partialFraction *float64) uint
 	// Returns the range of characters that correspond to the glyphs in the specified glyph range.
-	CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.NSRange
+	CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.Range
 	// Enumerates enclosing rectangles for the specified glyph range in a text container.
 	EnumerateEnclosingRectsForGlyphRangeWithinSelectedGlyphRangeInTextContainerUsingBlock(glyphRange foundation.NSRange, selectedRange foundation.NSRange, textContainer INSTextContainer, block CGRectBoolHandler)
 	// Enumerates line fragments intersecting with the specified glyph range.
@@ -678,15 +678,15 @@ type INSLayoutManager interface {
 	// Returns the index of the glyph at the specified point using the container’s coordinate system.
 	GlyphIndexForPointInTextContainerFractionOfDistanceThroughGlyph(point corefoundation.CGPoint, container INSTextContainer, partialFraction *float64) uint
 	// Returns the smallest contiguous range for glyphs lying wholly or partially within the specified rectangle of the text container.
-	GlyphRangeForBoundingRectInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.NSRange
+	GlyphRangeForBoundingRectInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.Range
 	// Returns the smallest contiguous range for glyphs lying wholly or partially within the specified rectangle of the text container.
-	GlyphRangeForBoundingRectWithoutAdditionalLayoutInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.NSRange
+	GlyphRangeForBoundingRectWithoutAdditionalLayoutInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.Range
 	// Returns the range of glyphs lying within the specified text container.
-	GlyphRangeForTextContainer(container INSTextContainer) foundation.NSRange
+	GlyphRangeForTextContainer(container INSTextContainer) foundation.Range
 	// Returns the range of glyphs that the specified range of characters generates.
-	GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.NSRange
+	GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.Range
 	// Returns the range of displayable glyphs that surround the glyph at the specified index.
-	RangeOfNominallySpacedGlyphsContainingIndex(glyphIndex uint) foundation.NSRange
+	RangeOfNominallySpacedGlyphsContainingIndex(glyphIndex uint) foundation.Range
 
 	// Topic: Drawing
 
@@ -875,7 +875,7 @@ func (l NSLayoutManager) InitWithCoder(coder foundation.INSCoder) NSLayoutManage
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/replaceTextStorage(_:)
 func (l NSLayoutManager) ReplaceTextStorage(newTextStorage NSTextStorage) {
-	objc.Send[objc.ID](l.ID, objc.Sel("replaceTextStorage:"), newTextStorage)
+	objc.Send[struct{}](l.ID, objc.Sel("replaceTextStorage:"), newTextStorage)
 }
 
 // Appends the specified text container to the series of text containers where
@@ -890,7 +890,7 @@ func (l NSLayoutManager) ReplaceTextStorage(newTextStorage NSTextStorage) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/addTextContainer(_:)
 func (l NSLayoutManager) AddTextContainer(container INSTextContainer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("addTextContainer:"), container)
+	objc.Send[struct{}](l.ID, objc.Sel("addTextContainer:"), container)
 }
 
 // Inserts a text container at the specified index in the list of text
@@ -908,7 +908,7 @@ func (l NSLayoutManager) AddTextContainer(container INSTextContainer) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/insertTextContainer(_:at:)
 func (l NSLayoutManager) InsertTextContainerAtIndex(container INSTextContainer, index uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("insertTextContainer:atIndex:"), container, index)
+	objc.Send[struct{}](l.ID, objc.Sel("insertTextContainer:atIndex:"), container, index)
 }
 
 // Removes the text container at the specified index and invalidates the
@@ -922,7 +922,7 @@ func (l NSLayoutManager) InsertTextContainerAtIndex(container INSTextContainer, 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/removeTextContainer(at:)
 func (l NSLayoutManager) RemoveTextContainerAtIndex(index uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("removeTextContainerAtIndex:"), index)
+	objc.Send[struct{}](l.ID, objc.Sel("removeTextContainerAtIndex:"), index)
 }
 
 // Associates a text container with the specified range of glyphs.
@@ -943,7 +943,7 @@ func (l NSLayoutManager) RemoveTextContainerAtIndex(index uint) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setTextContainer(_:forGlyphRange:)
 func (l NSLayoutManager) SetTextContainerForGlyphRange(container INSTextContainer, glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setTextContainer:forGlyphRange:"), container, glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("setTextContainer:forGlyphRange:"), container, glyphRange)
 }
 
 // Invalidates the layout information, and possibly glyphs, for the specified
@@ -962,7 +962,7 @@ func (l NSLayoutManager) SetTextContainerForGlyphRange(container INSTextContaine
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/textContainerChangedGeometry(_:)
 func (l NSLayoutManager) TextContainerChangedGeometry(container INSTextContainer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("textContainerChangedGeometry:"), container)
+	objc.Send[struct{}](l.ID, objc.Sel("textContainerChangedGeometry:"), container)
 }
 
 // Updates the information necessary to manage text view objects for the
@@ -978,7 +978,7 @@ func (l NSLayoutManager) TextContainerChangedGeometry(container INSTextContainer
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/textContainerChangedTextView(_:)
 func (l NSLayoutManager) TextContainerChangedTextView(container INSTextContainer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("textContainerChangedTextView:"), container)
+	objc.Send[struct{}](l.ID, objc.Sel("textContainerChangedTextView:"), container)
 }
 
 // Returns the text container that manages the layout for the specified glyph,
@@ -1073,7 +1073,7 @@ func (l NSLayoutManager) UsedRectForTextContainer(container INSTextContainer) co
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/invalidateDisplay(forCharacterRange:)
 func (l NSLayoutManager) InvalidateDisplayForCharacterRange(charRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("invalidateDisplayForCharacterRange:"), charRange)
+	objc.Send[struct{}](l.ID, objc.Sel("invalidateDisplayForCharacterRange:"), charRange)
 }
 
 // Invalidates a range of glyphs, requiring new layout information, and
@@ -1088,7 +1088,7 @@ func (l NSLayoutManager) InvalidateDisplayForCharacterRange(charRange foundation
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/invalidateDisplay(forGlyphRange:)
 func (l NSLayoutManager) InvalidateDisplayForGlyphRange(glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("invalidateDisplayForGlyphRange:"), glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("invalidateDisplayForGlyphRange:"), glyphRange)
 }
 
 // Invalidates and adjusts the glyphs in the specified character range.
@@ -1118,7 +1118,7 @@ func (l NSLayoutManager) InvalidateDisplayForGlyphRange(glyphRange foundation.NS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/invalidateGlyphs(forCharacterRange:changeInLength:actualCharacterRange:)
 func (l NSLayoutManager) InvalidateGlyphsForCharacterRangeChangeInLengthActualCharacterRange(charRange foundation.NSRange, delta int, actualCharRange foundation.NSRangePointer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("invalidateGlyphsForCharacterRange:changeInLength:actualCharacterRange:"), charRange, delta, actualCharRange)
+	objc.Send[struct{}](l.ID, objc.Sel("invalidateGlyphsForCharacterRange:changeInLength:actualCharacterRange:"), charRange, delta, actualCharRange)
 }
 
 // Invalidates the layout information for the glyphs that map to the specified
@@ -1142,7 +1142,7 @@ func (l NSLayoutManager) InvalidateGlyphsForCharacterRangeChangeInLengthActualCh
 //
 // [invalidateLayout(forCharacterRange:isSoft:actualCharacterRange:)]: https://developer.apple.com/documentation/AppKit/NSLayoutManager/invalidateLayout(forCharacterRange:isSoft:actualCharacterRange:)
 func (l NSLayoutManager) InvalidateLayoutForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("invalidateLayoutForCharacterRange:actualCharacterRange:"), charRange, actualCharRange)
+	objc.Send[struct{}](l.ID, objc.Sel("invalidateLayoutForCharacterRange:actualCharacterRange:"), charRange, actualCharRange)
 }
 
 // Notifies the layout manager when an edit action changes the contents of its
@@ -1169,7 +1169,7 @@ func (l NSLayoutManager) InvalidateLayoutForCharacterRangeActualCharacterRange(c
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/processEditing(for:edited:range:changeInLength:invalidatedRange:)
 func (l NSLayoutManager) ProcessEditingForTextStorageEditedRangeChangeInLengthInvalidatedRange(textStorage NSTextStorage, editMask NSTextStorageEditActions, newCharRange foundation.NSRange, delta int, invalidatedCharRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("processEditingForTextStorage:edited:range:changeInLength:invalidatedRange:"), textStorage, editMask, newCharRange, delta, invalidatedCharRange)
+	objc.Send[struct{}](l.ID, objc.Sel("processEditingForTextStorage:edited:range:changeInLength:invalidatedRange:"), textStorage, editMask, newCharRange, delta, invalidatedCharRange)
 }
 
 // Forces the layout manager to generate glyphs for the specified character
@@ -1185,7 +1185,7 @@ func (l NSLayoutManager) ProcessEditingForTextStorageEditedRangeChangeInLengthIn
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/ensureGlyphs(forCharacterRange:)
 func (l NSLayoutManager) EnsureGlyphsForCharacterRange(charRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("ensureGlyphsForCharacterRange:"), charRange)
+	objc.Send[struct{}](l.ID, objc.Sel("ensureGlyphsForCharacterRange:"), charRange)
 }
 
 // Forces the layout manager to generate glyphs for the specified glyph range
@@ -1201,7 +1201,7 @@ func (l NSLayoutManager) EnsureGlyphsForCharacterRange(charRange foundation.NSRa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/ensureGlyphs(forGlyphRange:)
 func (l NSLayoutManager) EnsureGlyphsForGlyphRange(glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("ensureGlyphsForGlyphRange:"), glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("ensureGlyphsForGlyphRange:"), glyphRange)
 }
 
 // Forces the layout manager to perform layout for the specified area in the
@@ -1219,7 +1219,7 @@ func (l NSLayoutManager) EnsureGlyphsForGlyphRange(glyphRange foundation.NSRange
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/ensureLayout(forBoundingRect:in:)
 func (l NSLayoutManager) EnsureLayoutForBoundingRectInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("ensureLayoutForBoundingRect:inTextContainer:"), bounds, container)
+	objc.Send[struct{}](l.ID, objc.Sel("ensureLayoutForBoundingRect:inTextContainer:"), bounds, container)
 }
 
 // Forces the layout manager to perform layout for the specified character
@@ -1235,7 +1235,7 @@ func (l NSLayoutManager) EnsureLayoutForBoundingRectInTextContainer(bounds coref
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/ensureLayout(forCharacterRange:)
 func (l NSLayoutManager) EnsureLayoutForCharacterRange(charRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("ensureLayoutForCharacterRange:"), charRange)
+	objc.Send[struct{}](l.ID, objc.Sel("ensureLayoutForCharacterRange:"), charRange)
 }
 
 // Forces the layout manager to perform layout for the specified glyph range
@@ -1251,7 +1251,7 @@ func (l NSLayoutManager) EnsureLayoutForCharacterRange(charRange foundation.NSRa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/ensureLayout(forGlyphRange:)
 func (l NSLayoutManager) EnsureLayoutForGlyphRange(glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("ensureLayoutForGlyphRange:"), glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("ensureLayoutForGlyphRange:"), glyphRange)
 }
 
 // Forces the layout manager to perform layout for the specified text
@@ -1267,7 +1267,7 @@ func (l NSLayoutManager) EnsureLayoutForGlyphRange(glyphRange foundation.NSRange
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/ensureLayout(for:)
 func (l NSLayoutManager) EnsureLayoutForTextContainer(container INSTextContainer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("ensureLayoutForTextContainer:"), container)
+	objc.Send[struct{}](l.ID, objc.Sel("ensureLayoutForTextContainer:"), container)
 }
 
 // Fills a passed-in buffer with a sequence of glyphs.
@@ -1300,7 +1300,7 @@ func (l NSLayoutManager) EnsureLayoutForTextContainer(container INSTextContainer
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/getGlyphs(in:glyphs:properties:characterIndexes:bidiLevels:)
 func (l NSLayoutManager) GetGlyphsInRangeGlyphsPropertiesCharacterIndexesBidiLevels(glyphRange foundation.NSRange, glyphBuffer *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexBuffer *uint, bidiLevelBuffer *uint8) uint {
-	rv := objc.Send[uint](l.ID, objc.Sel("getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels:"), glyphRange, unsafe.Pointer(glyphBuffer), unsafe.Pointer(props), charIndexBuffer, bidiLevelBuffer)
+	rv := objc.Send[uint](l.ID, objc.Sel("getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels:"), glyphRange, unsafe.Pointer(glyphBuffer), unsafe.Pointer(props), unsafe.Pointer(charIndexBuffer), unsafe.Pointer(bidiLevelBuffer))
 	return rv
 }
 
@@ -1384,7 +1384,7 @@ func (l NSLayoutManager) CGGlyphAtIndexIsValidIndex(glyphIndex uint, isValidInde
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setGlyphs(_:properties:characterIndexes:font:forGlyphRange:)
 func (l NSLayoutManager) SetGlyphsPropertiesCharacterIndexesFontForGlyphRange(glyphs *coregraphics.CGGlyph, props *NSGlyphProperty, charIndexes *uint, aFont INSFont, glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setGlyphs:properties:characterIndexes:font:forGlyphRange:"), unsafe.Pointer(glyphs), unsafe.Pointer(props), charIndexes, aFont, glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("setGlyphs:properties:characterIndexes:font:forGlyphRange:"), unsafe.Pointer(glyphs), unsafe.Pointer(props), unsafe.Pointer(charIndexes), aFont, glyphRange)
 }
 
 // Returns the index in the text storage for the first character of the
@@ -1498,7 +1498,7 @@ func (l NSLayoutManager) PropertyForGlyphAtIndex(glyphIndex uint) NSGlyphPropert
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setAttachmentSize(_:forGlyphRange:)
 func (l NSLayoutManager) SetAttachmentSizeForGlyphRange(attachmentSize corefoundation.CGSize, glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setAttachmentSize:forGlyphRange:"), attachmentSize, glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("setAttachmentSize:forGlyphRange:"), attachmentSize, glyphRange)
 }
 
 // Indicates whether the specified glyph exceeds the bounds of the line
@@ -1523,7 +1523,7 @@ func (l NSLayoutManager) SetAttachmentSizeForGlyphRange(attachmentSize corefound
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setDrawsOutsideLineFragment(_:forGlyphAt:)
 func (l NSLayoutManager) SetDrawsOutsideLineFragmentForGlyphAtIndex(flag bool, glyphIndex uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setDrawsOutsideLineFragment:forGlyphAtIndex:"), flag, glyphIndex)
+	objc.Send[struct{}](l.ID, objc.Sel("setDrawsOutsideLineFragment:forGlyphAtIndex:"), flag, glyphIndex)
 }
 
 // Sets the bounds and container for the extra line fragment.
@@ -1553,7 +1553,7 @@ func (l NSLayoutManager) SetDrawsOutsideLineFragmentForGlyphAtIndex(flag bool, g
 //
 // [NSZeroRect]: https://developer.apple.com/documentation/Foundation/NSZeroRect
 func (l NSLayoutManager) SetExtraLineFragmentRectUsedRectTextContainer(fragmentRect corefoundation.CGRect, usedRect corefoundation.CGRect, container INSTextContainer) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setExtraLineFragmentRect:usedRect:textContainer:"), fragmentRect, usedRect, container)
+	objc.Send[struct{}](l.ID, objc.Sel("setExtraLineFragmentRect:usedRect:textContainer:"), fragmentRect, usedRect, container)
 }
 
 // Associates the line fragment bounds for the specified range of glyphs.
@@ -1586,7 +1586,7 @@ func (l NSLayoutManager) SetExtraLineFragmentRectUsedRectTextContainer(fragmentR
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setLineFragmentRect(_:forGlyphRange:usedRect:)
 func (l NSLayoutManager) SetLineFragmentRectForGlyphRangeUsedRect(fragmentRect corefoundation.CGRect, glyphRange foundation.NSRange, usedRect corefoundation.CGRect) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setLineFragmentRect:forGlyphRange:usedRect:"), fragmentRect, glyphRange, usedRect)
+	objc.Send[struct{}](l.ID, objc.Sel("setLineFragmentRect:forGlyphRange:usedRect:"), fragmentRect, glyphRange, usedRect)
 }
 
 // Sets the location for the first glyph in the specified range.
@@ -1617,7 +1617,7 @@ func (l NSLayoutManager) SetLineFragmentRectForGlyphRangeUsedRect(fragmentRect c
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setLocation(_:forStartOfGlyphRange:)
 func (l NSLayoutManager) SetLocationForStartOfGlyphRange(location corefoundation.CGPoint, glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setLocation:forStartOfGlyphRange:"), location, glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("setLocation:forStartOfGlyphRange:"), location, glyphRange)
 }
 
 // Sets the visibility of the glyph at the specified index.
@@ -1641,7 +1641,7 @@ func (l NSLayoutManager) SetLocationForStartOfGlyphRange(location corefoundation
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setNotShownAttribute(_:forGlyphAt:)
 func (l NSLayoutManager) SetNotShownAttributeForGlyphAtIndex(flag bool, glyphIndex uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setNotShownAttribute:forGlyphAtIndex:"), flag, glyphIndex)
+	objc.Send[struct{}](l.ID, objc.Sel("setNotShownAttribute:forGlyphAtIndex:"), flag, glyphIndex)
 }
 
 // Returns the size of the attachment glyph at the specified index.
@@ -1732,7 +1732,7 @@ func (l NSLayoutManager) FirstUnlaidGlyphIndex() uint {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/getFirstUnlaidCharacterIndex(_:glyphIndex:)
 func (l NSLayoutManager) GetFirstUnlaidCharacterIndexGlyphIndex(charIndex *uint, glyphIndex *uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("getFirstUnlaidCharacterIndex:glyphIndex:"), charIndex, glyphIndex)
+	objc.Send[struct{}](l.ID, objc.Sel("getFirstUnlaidCharacterIndex:glyphIndex:"), unsafe.Pointer(charIndex), unsafe.Pointer(glyphIndex))
 }
 
 // Returns the rectangle for the line fragment where the glyph lies and
@@ -1932,9 +1932,9 @@ func (l NSLayoutManager) NotShownAttributeForGlyphAtIndex(glyphIndex uint) bool 
 // 0}`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/truncatedGlyphRange(inLineFragmentForGlyphAt:)
-func (l NSLayoutManager) TruncatedGlyphRangeInLineFragmentForGlyphAtIndex(glyphIndex uint) foundation.NSRange {
+func (l NSLayoutManager) TruncatedGlyphRangeInLineFragmentForGlyphAtIndex(glyphIndex uint) foundation.Range {
 	rv := objc.Send[foundation.NSRange](l.ID, objc.Sel("truncatedGlyphRangeInLineFragmentForGlyphAtIndex:"), glyphIndex)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the bounding rectangle for the specified glyphs in a container.
@@ -2039,9 +2039,9 @@ func (l NSLayoutManager) CharacterIndexForPointInTextContainerFractionOfDistance
 // range.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/characterRange(forGlyphRange:actualGlyphRange:)
-func (l NSLayoutManager) CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.NSRange {
+func (l NSLayoutManager) CharacterRangeForGlyphRangeActualGlyphRange(glyphRange foundation.NSRange, actualGlyphRange foundation.NSRangePointer) foundation.Range {
 	rv := objc.Send[foundation.NSRange](l.ID, objc.Sel("characterRangeForGlyphRange:actualGlyphRange:"), glyphRange, actualGlyphRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Enumerates enclosing rectangles for the specified glyph range in a text
@@ -2082,7 +2082,7 @@ func (l NSLayoutManager) CharacterRangeForGlyphRangeActualGlyphRange(glyphRange 
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/enumerateEnclosingRects(forGlyphRange:withinSelectedGlyphRange:in:using:)
 func (l NSLayoutManager) EnumerateEnclosingRectsForGlyphRangeWithinSelectedGlyphRangeInTextContainerUsingBlock(glyphRange foundation.NSRange, selectedRange foundation.NSRange, textContainer INSTextContainer, block CGRectBoolHandler) {
 	_block3, _ := NewCGRectBoolBlock(block)
-	objc.Send[objc.ID](l.ID, objc.Sel("enumerateEnclosingRectsForGlyphRange:withinSelectedGlyphRange:inTextContainer:usingBlock:"), glyphRange, selectedRange, textContainer, _block3)
+	objc.Send[struct{}](l.ID, objc.Sel("enumerateEnclosingRectsForGlyphRange:withinSelectedGlyphRange:inTextContainer:usingBlock:"), glyphRange, selectedRange, textContainer, _block3)
 }
 
 // Enumerates line fragments intersecting with the specified glyph range.
@@ -2111,7 +2111,7 @@ func (l NSLayoutManager) EnumerateEnclosingRectsForGlyphRangeWithinSelectedGlyph
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/enumerateLineFragments(forGlyphRange:using:)
 func (l NSLayoutManager) EnumerateLineFragmentsForGlyphRangeUsingBlock(glyphRange foundation.NSRange, block CGRectCGRectTextContainerNSRangeBoolHandler) {
 	_block1, _ := NewCGRectCGRectTextContainerNSRangeBoolBlock(block)
-	objc.Send[objc.ID](l.ID, objc.Sel("enumerateLineFragmentsForGlyphRange:usingBlock:"), glyphRange, _block1)
+	objc.Send[struct{}](l.ID, objc.Sel("enumerateLineFragmentsForGlyphRange:usingBlock:"), glyphRange, _block1)
 }
 
 // Returns the fraction of the distance between the glyph at the specified
@@ -2164,7 +2164,7 @@ func (l NSLayoutManager) FractionOfDistanceThroughGlyphForPointInTextContainer(p
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/getLineFragmentInsertionPoints(forCharacterAt:alternatePositions:inDisplayOrder:positions:characterIndexes:)
 func (l NSLayoutManager) GetLineFragmentInsertionPointsForCharacterAtIndexAlternatePositionsInDisplayOrderPositionsCharacterIndexes(charIndex uint, aFlag bool, dFlag bool, positions *float64, charIndexes *uint) uint {
-	rv := objc.Send[uint](l.ID, objc.Sel("getLineFragmentInsertionPointsForCharacterAtIndex:alternatePositions:inDisplayOrder:positions:characterIndexes:"), charIndex, aFlag, dFlag, positions, charIndexes)
+	rv := objc.Send[uint](l.ID, objc.Sel("getLineFragmentInsertionPointsForCharacterAtIndex:alternatePositions:inDisplayOrder:positions:characterIndexes:"), charIndex, aFlag, dFlag, positions, unsafe.Pointer(charIndexes))
 	return rv
 }
 
@@ -2265,9 +2265,9 @@ func (l NSLayoutManager) GlyphIndexForPointInTextContainerFractionOfDistanceThro
 // always in container coordinates.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/glyphRange(forBoundingRect:in:)
-func (l NSLayoutManager) GlyphRangeForBoundingRectInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.NSRange {
+func (l NSLayoutManager) GlyphRangeForBoundingRectInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.Range {
 	rv := objc.Send[foundation.NSRange](l.ID, objc.Sel("glyphRangeForBoundingRect:inTextContainer:"), bounds, container)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the smallest contiguous range for glyphs lying wholly or partially
@@ -2295,9 +2295,9 @@ func (l NSLayoutManager) GlyphRangeForBoundingRectInTextContainer(bounds corefou
 // Bounding rectangles are always in container coordinates.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/glyphRange(forBoundingRectWithoutAdditionalLayout:in:)
-func (l NSLayoutManager) GlyphRangeForBoundingRectWithoutAdditionalLayoutInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.NSRange {
+func (l NSLayoutManager) GlyphRangeForBoundingRectWithoutAdditionalLayoutInTextContainer(bounds corefoundation.CGRect, container INSTextContainer) foundation.Range {
 	rv := objc.Send[foundation.NSRange](l.ID, objc.Sel("glyphRangeForBoundingRectWithoutAdditionalLayout:inTextContainer:"), bounds, container)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of glyphs lying within the specified text container.
@@ -2310,9 +2310,9 @@ func (l NSLayoutManager) GlyphRangeForBoundingRectWithoutAdditionalLayoutInTextC
 // Performs glyph generation and layout if needed.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/glyphRange(for:)
-func (l NSLayoutManager) GlyphRangeForTextContainer(container INSTextContainer) foundation.NSRange {
+func (l NSLayoutManager) GlyphRangeForTextContainer(container INSTextContainer) foundation.Range {
 	rv := objc.Send[foundation.NSRange](l.ID, objc.Sel("glyphRangeForTextContainer:"), container)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of glyphs that the specified range of characters
@@ -2345,9 +2345,9 @@ func (l NSLayoutManager) GlyphRangeForTextContainer(container INSTextContainer) 
 // range.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/glyphRange(forCharacterRange:actualCharacterRange:)
-func (l NSLayoutManager) GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.NSRange {
+func (l NSLayoutManager) GlyphRangeForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) foundation.Range {
 	rv := objc.Send[foundation.NSRange](l.ID, objc.Sel("glyphRangeForCharacterRange:actualCharacterRange:"), charRange, actualCharRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of displayable glyphs that surround the glyph at the
@@ -2371,9 +2371,9 @@ func (l NSLayoutManager) GlyphRangeForCharacterRangeActualCharacterRange(charRan
 // Performs glyph generation and layout if needed.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/range(ofNominallySpacedGlyphsContaining:)
-func (l NSLayoutManager) RangeOfNominallySpacedGlyphsContainingIndex(glyphIndex uint) foundation.NSRange {
+func (l NSLayoutManager) RangeOfNominallySpacedGlyphsContainingIndex(glyphIndex uint) foundation.Range {
 	rv := objc.Send[foundation.NSRange](l.ID, objc.Sel("rangeOfNominallySpacedGlyphsContainingIndex:"), glyphIndex)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Draws background marks for the specified glyphs, which must lie completely
@@ -2399,7 +2399,7 @@ func (l NSLayoutManager) RangeOfNominallySpacedGlyphsContainingIndex(glyphIndex 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/drawBackground(forGlyphRange:at:)
 func (l NSLayoutManager) DrawBackgroundForGlyphRangeAtPoint(glyphsToShow foundation.NSRange, origin corefoundation.CGPoint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("drawBackgroundForGlyphRange:atPoint:"), glyphsToShow, origin)
+	objc.Send[struct{}](l.ID, objc.Sel("drawBackgroundForGlyphRange:atPoint:"), glyphsToShow, origin)
 }
 
 // Draws the specified glyphs, which must lie completely within a single text
@@ -2425,7 +2425,7 @@ func (l NSLayoutManager) DrawBackgroundForGlyphRangeAtPoint(glyphsToShow foundat
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/drawGlyphs(forGlyphRange:at:)
 func (l NSLayoutManager) DrawGlyphsForGlyphRangeAtPoint(glyphsToShow foundation.NSRange, origin corefoundation.CGPoint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("drawGlyphsForGlyphRange:atPoint:"), glyphsToShow, origin)
+	objc.Send[struct{}](l.ID, objc.Sel("drawGlyphsForGlyphRange:atPoint:"), glyphsToShow, origin)
 }
 
 // Draws a strikethrough for the specified glyphs.
@@ -2462,7 +2462,7 @@ func (l NSLayoutManager) DrawGlyphsForGlyphRangeAtPoint(glyphsToShow foundation.
 // [underlineStyle]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/underlineStyle
 // [NSUnderlineByWordMask]: https://developer.apple.com/documentation/AppKit/NSUnderlineByWordMask
 func (l NSLayoutManager) DrawStrikethroughForGlyphRangeStrikethroughTypeBaselineOffsetLineFragmentRectLineFragmentGlyphRangeContainerOrigin(glyphRange foundation.NSRange, strikethroughVal NSUnderlineStyle, baselineOffset float64, lineRect corefoundation.CGRect, lineGlyphRange foundation.NSRange, containerOrigin corefoundation.CGPoint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("drawStrikethroughForGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, strikethroughVal, baselineOffset, lineRect, lineGlyphRange, containerOrigin)
+	objc.Send[struct{}](l.ID, objc.Sel("drawStrikethroughForGlyphRange:strikethroughType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, strikethroughVal, baselineOffset, lineRect, lineGlyphRange, containerOrigin)
 }
 
 // Draws underlining for the glyphs in a specified range.
@@ -2498,7 +2498,7 @@ func (l NSLayoutManager) DrawStrikethroughForGlyphRangeStrikethroughTypeBaseline
 // [underlineStyle]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/underlineStyle
 // [NSUnderlineByWordMask]: https://developer.apple.com/documentation/AppKit/NSUnderlineByWordMask
 func (l NSLayoutManager) DrawUnderlineForGlyphRangeUnderlineTypeBaselineOffsetLineFragmentRectLineFragmentGlyphRangeContainerOrigin(glyphRange foundation.NSRange, underlineVal NSUnderlineStyle, baselineOffset float64, lineRect corefoundation.CGRect, lineGlyphRange foundation.NSRange, containerOrigin corefoundation.CGPoint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("drawUnderlineForGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, underlineVal, baselineOffset, lineRect, lineGlyphRange, containerOrigin)
+	objc.Send[struct{}](l.ID, objc.Sel("drawUnderlineForGlyphRange:underlineType:baselineOffset:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, underlineVal, baselineOffset, lineRect, lineGlyphRange, containerOrigin)
 }
 
 // Fills background rectangles with a color.
@@ -2544,7 +2544,7 @@ func (l NSLayoutManager) DrawUnderlineForGlyphRangeUnderlineTypeBaselineOffsetLi
 // [NSCompositeSourceOver]: https://developer.apple.com/documentation/AppKit/NSCompositeSourceOver
 // [showPackedGlyphs:length:glyphRange:atPoint:font:color:printingAdjustment:]: https://developer.apple.com/documentation/AppKit/NSLayoutManager/showPackedGlyphs:length:glyphRange:atPoint:font:color:printingAdjustment:
 func (l NSLayoutManager) FillBackgroundRectArrayCountForCharacterRangeColor(rectArray []corefoundation.CGRect, rectCount uint, charRange foundation.NSRange, color INSColor) {
-	objc.Send[objc.ID](l.ID, objc.Sel("fillBackgroundRectArray:count:forCharacterRange:color:"), objc.CArray(rectArray), rectCount, charRange, color)
+	objc.Send[struct{}](l.ID, objc.Sel("fillBackgroundRectArray:count:forCharacterRange:color:"), objc.CArray(rectArray), rectCount, charRange, color)
 }
 
 // Renders the glyphs at the specified positions, using the specified
@@ -2581,7 +2581,7 @@ func (l NSLayoutManager) FillBackgroundRectArrayCountForCharacterRangeColor(rect
 // [font]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/font
 // [Glyph Attributes]: https://developer.apple.com/documentation/AppKit/glyph-attributes
 func (l NSLayoutManager) ShowCGGlyphsPositionsCountFontTextMatrixAttributesInContext(glyphs *coregraphics.CGGlyph, positions []corefoundation.CGPoint, glyphCount int, font INSFont, textMatrix corefoundation.CGAffineTransform, attributes foundation.INSDictionary, CGContext coregraphics.CGContextRef) {
-	objc.Send[objc.ID](l.ID, objc.Sel("showCGGlyphs:positions:count:font:textMatrix:attributes:inContext:"), objc.CArray(glyphs), objc.CArray(positions), glyphCount, font, textMatrix, attributes, CGContext)
+	objc.Send[struct{}](l.ID, objc.Sel("showCGGlyphs:positions:count:font:textMatrix:attributes:inContext:"), objc.CArray(glyphs), objc.CArray(positions), glyphCount, font, textMatrix, attributes, CGContext)
 }
 
 // Calculates and draws strikethrough for the specified glyphs.
@@ -2615,7 +2615,7 @@ func (l NSLayoutManager) ShowCGGlyphsPositionsCountFontTextMatrixAttributesInCon
 //
 // [underlineStyle]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/underlineStyle
 func (l NSLayoutManager) StrikethroughGlyphRangeStrikethroughTypeLineFragmentRectLineFragmentGlyphRangeContainerOrigin(glyphRange foundation.NSRange, strikethroughVal NSUnderlineStyle, lineRect corefoundation.CGRect, lineGlyphRange foundation.NSRange, containerOrigin corefoundation.CGPoint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("strikethroughGlyphRange:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, strikethroughVal, lineRect, lineGlyphRange, containerOrigin)
+	objc.Send[struct{}](l.ID, objc.Sel("strikethroughGlyphRange:strikethroughType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, strikethroughVal, lineRect, lineGlyphRange, containerOrigin)
 }
 
 // Calculates subranges to underline for the specified glyphs and draws the
@@ -2652,7 +2652,7 @@ func (l NSLayoutManager) StrikethroughGlyphRangeStrikethroughTypeLineFragmentRec
 //
 // [underlineStyle]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key/underlineStyle
 func (l NSLayoutManager) UnderlineGlyphRangeUnderlineTypeLineFragmentRectLineFragmentGlyphRangeContainerOrigin(glyphRange foundation.NSRange, underlineVal NSUnderlineStyle, lineRect corefoundation.CGRect, lineGlyphRange foundation.NSRange, containerOrigin corefoundation.CGPoint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("underlineGlyphRange:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, underlineVal, lineRect, lineGlyphRange, containerOrigin)
+	objc.Send[struct{}](l.ID, objc.Sel("underlineGlyphRange:underlineType:lineFragmentRect:lineFragmentGlyphRange:containerOrigin:"), glyphRange, underlineVal, lineRect, lineGlyphRange, containerOrigin)
 }
 
 // Sets the layout rectangle that encloses the specified text block and glyph
@@ -2671,7 +2671,7 @@ func (l NSLayoutManager) UnderlineGlyphRangeUnderlineTypeLineFragmentRectLineFra
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setLayoutRect(_:for:glyphRange:)
 func (l NSLayoutManager) SetLayoutRectForTextBlockGlyphRange(rect corefoundation.CGRect, block INSTextBlock, glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setLayoutRect:forTextBlock:glyphRange:"), rect, block, glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("setLayoutRect:forTextBlock:glyphRange:"), rect, block, glyphRange)
 }
 
 // Returns the rectangle for the layout of the specified text block and glyph
@@ -2709,7 +2709,7 @@ func (l NSLayoutManager) LayoutRectForTextBlockGlyphRange(block INSTextBlock, gl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setBoundsRect(_:for:glyphRange:)
 func (l NSLayoutManager) SetBoundsRectForTextBlockGlyphRange(rect corefoundation.CGRect, block INSTextBlock, glyphRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setBoundsRect:forTextBlock:glyphRange:"), rect, block, glyphRange)
+	objc.Send[struct{}](l.ID, objc.Sel("setBoundsRect:forTextBlock:glyphRange:"), rect, block, glyphRange)
 }
 
 // Returns the bounding rectangle that encloses the specified text block and
@@ -2798,7 +2798,7 @@ func (l NSLayoutManager) BoundsRectForTextBlockAtIndexEffectiveRange(block INSTe
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/showAttachmentCell(_:in:characterIndex:)
 func (l NSLayoutManager) ShowAttachmentCellInRectCharacterIndex(cell INSCell, rect corefoundation.CGRect, attachmentIndex uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("showAttachmentCell:inRect:characterIndex:"), cell, rect, attachmentIndex)
+	objc.Send[struct{}](l.ID, objc.Sel("showAttachmentCell:inRect:characterIndex:"), cell, rect, attachmentIndex)
 }
 
 // Returns the accessory view that the text system uses for its ruler.
@@ -2947,7 +2947,7 @@ func (l NSLayoutManager) DefaultBaselineOffsetForFont(theFont INSFont) float64 {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/addTemporaryAttributes(_:forCharacterRange:)
 func (l NSLayoutManager) AddTemporaryAttributesForCharacterRange(attrs foundation.INSDictionary, charRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("addTemporaryAttributes:forCharacterRange:"), attrs, charRange)
+	objc.Send[struct{}](l.ID, objc.Sel("addTemporaryAttributes:forCharacterRange:"), attrs, charRange)
 }
 
 // Adds a temporary attribute to the characters in the specified range.
@@ -2967,7 +2967,7 @@ func (l NSLayoutManager) AddTemporaryAttributesForCharacterRange(attrs foundatio
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 func (l NSLayoutManager) AddTemporaryAttributeValueForCharacterRange(attrName foundation.NSAttributedStringKey, value objectivec.IObject, charRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("addTemporaryAttribute:value:forCharacterRange:"), objc.String(string(attrName)), value, charRange)
+	objc.Send[struct{}](l.ID, objc.Sel("addTemporaryAttribute:value:forCharacterRange:"), objc.String(string(attrName)), value, charRange)
 }
 
 // Sets one or more temporary attributes for the specified character range.
@@ -2986,7 +2986,7 @@ func (l NSLayoutManager) AddTemporaryAttributeValueForCharacterRange(attrName fo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/setTemporaryAttributes(_:forCharacterRange:)
 func (l NSLayoutManager) SetTemporaryAttributesForCharacterRange(attrs foundation.INSDictionary, charRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setTemporaryAttributes:forCharacterRange:"), attrs, charRange)
+	objc.Send[struct{}](l.ID, objc.Sel("setTemporaryAttributes:forCharacterRange:"), attrs, charRange)
 }
 
 // Removes a temporary attribute from the list of attributes for the specified
@@ -3007,7 +3007,7 @@ func (l NSLayoutManager) SetTemporaryAttributesForCharacterRange(attrs foundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/removeTemporaryAttribute(_:forCharacterRange:)
 func (l NSLayoutManager) RemoveTemporaryAttributeForCharacterRange(attrName foundation.NSAttributedStringKey, charRange foundation.NSRange) {
-	objc.Send[objc.ID](l.ID, objc.Sel("removeTemporaryAttribute:forCharacterRange:"), objc.String(string(attrName)), charRange)
+	objc.Send[struct{}](l.ID, objc.Sel("removeTemporaryAttribute:forCharacterRange:"), objc.String(string(attrName)), charRange)
 }
 
 // Returns the value for the temporary attribute of a character, and the range
@@ -3256,7 +3256,7 @@ func (l NSLayoutManager) LayoutOptions() uint {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/rectArray(forCharacterRange:withinSelectedCharacterRange:in:rectCount:)
 func (l NSLayoutManager) RectArrayForCharacterRangeWithinSelectedCharacterRangeInTextContainerRectCount(charRange foundation.NSRange, selCharRange foundation.NSRange, container INSTextContainer, rectCount *uint) foundation.NSRectArray {
-	rv := objc.Send[foundation.NSRectArray](l.ID, objc.Sel("rectArrayForCharacterRange:withinSelectedCharacterRange:inTextContainer:rectCount:"), charRange, selCharRange, container, rectCount)
+	rv := objc.Send[foundation.NSRectArray](l.ID, objc.Sel("rectArrayForCharacterRange:withinSelectedCharacterRange:inTextContainer:rectCount:"), charRange, selCharRange, container, unsafe.Pointer(rectCount))
 	return foundation.NSRectArray(rv)
 }
 
@@ -3312,11 +3312,11 @@ func (l NSLayoutManager) RectArrayForCharacterRangeWithinSelectedCharacterRangeI
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/rectArray(forGlyphRange:withinSelectedGlyphRange:in:rectCount:)
 func (l NSLayoutManager) RectArrayForGlyphRangeWithinSelectedGlyphRangeInTextContainerRectCount(glyphRange foundation.NSRange, selGlyphRange foundation.NSRange, container INSTextContainer, rectCount *uint) foundation.NSRectArray {
-	rv := objc.Send[foundation.NSRectArray](l.ID, objc.Sel("rectArrayForGlyphRange:withinSelectedGlyphRange:inTextContainer:rectCount:"), glyphRange, selGlyphRange, container, rectCount)
+	rv := objc.Send[foundation.NSRectArray](l.ID, objc.Sel("rectArrayForGlyphRange:withinSelectedGlyphRange:inTextContainer:rectCount:"), glyphRange, selGlyphRange, container, unsafe.Pointer(rectCount))
 	return foundation.NSRectArray(rv)
 }
 func (l NSLayoutManager) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Inserts the given glyphs into the glyph cache and maps them to the
@@ -3336,7 +3336,7 @@ func (l NSLayoutManager) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphStorage/insertGlyphs(_:length:forStartingGlyphAt:characterIndex:)
 func (l NSLayoutManager) InsertGlyphsLengthForStartingGlyphAtIndexCharacterIndex(glyphs NSGlyph, length uint, glyphIndex uint, charIndex uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("insertGlyphs:length:forStartingGlyphAtIndex:characterIndex:"), glyphs, length, glyphIndex, charIndex)
+	objc.Send[struct{}](l.ID, objc.Sel("insertGlyphs:length:forStartingGlyphAtIndex:characterIndex:"), glyphs, length, glyphIndex, charIndex)
 }
 
 // Sets a custom attribute value for a given glyph.
@@ -3357,7 +3357,7 @@ func (l NSLayoutManager) InsertGlyphsLengthForStartingGlyphAtIndexCharacterIndex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGlyphStorage/setIntAttribute(_:value:forGlyphAt:)
 func (l NSLayoutManager) SetIntAttributeValueForGlyphAtIndex(attributeTag int, val int, glyphIndex uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setIntAttribute:value:forGlyphAtIndex:"), attributeTag, val, glyphIndex)
+	objc.Send[struct{}](l.ID, objc.Sel("setIntAttribute:value:forGlyphAtIndex:"), attributeTag, val, glyphIndex)
 }
 
 // The layout manager’s delegate.

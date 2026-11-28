@@ -329,7 +329,7 @@ func (i NSImageSymbolConfiguration) ConfigurationByApplyingConfiguration(configu
 	return NSImageSymbolConfigurationFromID(rv)
 }
 func (i NSImageSymbolConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a configuration that specifies that the symbol should prefer its

@@ -146,26 +146,26 @@ func NewCaptureMTLDebugCommandEncoderWithBaseObjectCaptureCommandBuffer(object o
 }
 
 func (c CaptureMTLDebugCommandEncoder) DumpBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dumpBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dumpBuffer:"), buffer)
 }
 func (c CaptureMTLDebugCommandEncoder) DumpBufferName(buffer objectivec.IObject, name string) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dumpBuffer:name:"), buffer, unsafe.Pointer(unsafe.StringData(name+"\x00")))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dumpBuffer:name:"), buffer, unsafe.Pointer(unsafe.StringData(name+"\x00")))
 }
 func (c CaptureMTLDebugCommandEncoder) DumpTexture(texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dumpTexture:"), texture)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dumpTexture:"), texture)
 }
 func (c CaptureMTLDebugCommandEncoder) DumpTextureName(texture objectivec.IObject, name string) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dumpTexture:name:"), texture, unsafe.Pointer(unsafe.StringData(name+"\x00")))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dumpTexture:name:"), texture, unsafe.Pointer(unsafe.StringData(name+"\x00")))
 }
 func (c CaptureMTLDebugCommandEncoder) DumpTextureNameGlMode(texture objectivec.IObject, name string, mode bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dumpTexture:name:glMode:"), texture, unsafe.Pointer(unsafe.StringData(name+"\x00")), mode)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dumpTexture:name:glMode:"), texture, unsafe.Pointer(unsafe.StringData(name+"\x00")), mode)
 }
 func (c CaptureMTLDebugCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDebugCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLDebugCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLDebugCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTLDebugCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

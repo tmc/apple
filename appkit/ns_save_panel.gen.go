@@ -522,7 +522,7 @@ func NewSavePanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoun
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/beginSheetModal(for:completionHandler:)
 func (s NSSavePanel) BeginSheetModalForWindowCompletionHandler(window INSWindow, handler ModalResponseHandler) {
 	_block1, _ := NewModalResponseBlock(handler)
-	objc.Send[objc.ID](s.ID, objc.Sel("beginSheetModalForWindow:completionHandler:"), window, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("beginSheetModalForWindow:completionHandler:"), window, _block1)
 }
 
 // Presents the panel as a modeless window.
@@ -542,7 +542,7 @@ func (s NSSavePanel) BeginSheetModalForWindowCompletionHandler(window INSWindow,
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/begin(completionHandler:)
 func (s NSSavePanel) BeginWithCompletionHandler(handler ModalResponseHandler) {
 	_block0, _ := NewModalResponseBlock(handler)
-	objc.Send[objc.ID](s.ID, objc.Sel("beginWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("beginWithCompletionHandler:"), _block0)
 }
 
 // Displays the panel and begins its event loop with the current working (or
@@ -576,7 +576,7 @@ func (s NSSavePanel) RunModal() NSModalResponse {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/validateVisibleColumns()
 func (s NSSavePanel) ValidateVisibleColumns() {
-	objc.Send[objc.ID](s.ID, objc.Sel("validateVisibleColumns"))
+	objc.Send[struct{}](s.ID, objc.Sel("validateVisibleColumns"))
 }
 
 // The action method that the panel calls when the user clicks the OK button.
@@ -591,7 +591,7 @@ func (s NSSavePanel) ValidateVisibleColumns() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/ok(_:)
 func (s NSSavePanel) Ok(sender objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("ok:"), sender)
+	objc.Send[struct{}](s.ID, objc.Sel("ok:"), sender)
 }
 
 // The action method that the panel calls when the user clicks the Cancel
@@ -601,7 +601,7 @@ func (s NSSavePanel) Ok(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSavePanel/cancel(_:)
 func (s NSSavePanel) Cancel(sender objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("cancel:"), sender)
+	objc.Send[struct{}](s.ID, objc.Sel("cancel:"), sender)
 }
 
 // Creates a new Save panel and initializes it with default information.

@@ -202,7 +202,7 @@ func (i NEIPv6Settings) InitWithAddressesNetworkPrefixLengths(addresses []string
 	return rv
 }
 func (i NEIPv6Settings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // # Discussion

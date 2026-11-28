@@ -136,5 +136,5 @@ func (b MTLBufferLayoutDescriptorArray) ObjectAtIndexedSubscript(index uint) IMT
 //
 // See: https://developer.apple.com/documentation/Metal/MTLBufferLayoutDescriptorArray/setObject:atIndexedSubscript:
 func (b MTLBufferLayoutDescriptorArray) SetObjectAtIndexedSubscript(bufferDesc IMTLBufferLayoutDescriptor, index uint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setObject:atIndexedSubscript:"), bufferDesc, index)
+	objc.Send[struct{}](b.ID, objc.Sel("setObject:atIndexedSubscript:"), bufferDesc, index)
 }

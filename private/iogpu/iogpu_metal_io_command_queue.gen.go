@@ -134,22 +134,22 @@ func NewIOGPUMetalIOCommandQueueWithDeviceDescriptor(device objectivec.IObject, 
 }
 
 func (i IOGPUMetalIOCommandQueue) _submitAvailableCommands(commands unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_submitAvailableCommands:"), commands)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_submitAvailableCommands:"), commands)
 }
 func (i IOGPUMetalIOCommandQueue) Barrier() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("barrier"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("barrier"))
 }
 func (i IOGPUMetalIOCommandQueue) CommandBufferComplete() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commandBufferComplete"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("commandBufferComplete"))
 }
 func (i IOGPUMetalIOCommandQueue) CommitCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commitCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("commitCommandBuffer:"), buffer)
 }
 func (i IOGPUMetalIOCommandQueue) DidCompleteWithStatus(complete objectivec.IObject, status int64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("didComplete:withStatus:"), complete, status)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("didComplete:withStatus:"), complete, status)
 }
 func (i IOGPUMetalIOCommandQueue) EnqueueCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("enqueueCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("enqueueCommandBuffer:"), buffer)
 }
 func (i IOGPUMetalIOCommandQueue) GetDecompressionQueue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getDecompressionQueue"))
@@ -164,13 +164,13 @@ func (i IOGPUMetalIOCommandQueue) GlobalTraceObjectID() uint64 {
 	return rv
 }
 func (i IOGPUMetalIOCommandQueue) LaunchIOGPUIOThreads() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("launchIOGPUIOThreads"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("launchIOGPUIOThreads"))
 }
 func (i IOGPUMetalIOCommandQueue) LaunchIOWorkerThreads() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("launchIOWorkerThreads"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("launchIOWorkerThreads"))
 }
 func (i IOGPUMetalIOCommandQueue) SubmitAvailableCommands() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("submitAvailableCommands"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("submitAvailableCommands"))
 }
 func (i IOGPUMetalIOCommandQueue) InitWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) IOGPUMetalIOCommandQueue {
 	rv := objc.SendIfResponds[IOGPUMetalIOCommandQueue](i.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)

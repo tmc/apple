@@ -204,5 +204,5 @@ func (m MPSMatrixSolveLU) InitWithDeviceTransposeOrderNumberOfRightHandSides(dev
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveLU/encode(commandBuffer:sourceMatrix:rightHandSideMatrix:pivotIndices:solutionMatrix:)
 func (m MPSMatrixSolveLU) EncodeToCommandBufferSourceMatrixRightHandSideMatrixPivotIndicesSolutionMatrix(commandBuffer metal.MTLCommandBuffer, sourceMatrix IMPSMatrix, rightHandSideMatrix IMPSMatrix, pivotIndices IMPSMatrix, solutionMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:rightHandSideMatrix:pivotIndices:solutionMatrix:"), commandBuffer, sourceMatrix, rightHandSideMatrix, pivotIndices, solutionMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:rightHandSideMatrix:pivotIndices:solutionMatrix:"), commandBuffer, sourceMatrix, rightHandSideMatrix, pivotIndices, solutionMatrix)
 }

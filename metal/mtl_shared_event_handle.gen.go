@@ -137,7 +137,7 @@ func (s MTLSharedEventHandle) InitWithCoder(coder foundation.INSCoder) MTLShared
 	return rv
 }
 func (s MTLSharedEventHandle) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A string that identifies the shareable event.

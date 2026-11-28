@@ -368,7 +368,7 @@ func (s NSSliderCell) BarRectFlipped(flipped bool) corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSliderCell/drawTickMarks()
 func (s NSSliderCell) DrawTickMarks() {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawTickMarks"))
+	objc.Send[struct{}](s.ID, objc.Sel("drawTickMarks"))
 }
 
 // Returns the rectangle in which the slider knob is drawn.
@@ -412,7 +412,7 @@ func (s NSSliderCell) KnobRectFlipped(flipped bool) corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSliderCell/drawBar(inside:flipped:)
 func (s NSSliderCell) DrawBarInsideFlipped(rect corefoundation.CGRect, flipped bool) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawBarInside:flipped:"), rect, flipped)
+	objc.Send[struct{}](s.ID, objc.Sel("drawBarInside:flipped:"), rect, flipped)
 }
 
 // Calculates the rectangle in which the knob should be drawn, then calls
@@ -433,7 +433,7 @@ func (s NSSliderCell) DrawBarInsideFlipped(rect corefoundation.CGRect, flipped b
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSliderCell/drawKnob()
 func (s NSSliderCell) DrawKnob() {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawKnob"))
+	objc.Send[struct{}](s.ID, objc.Sel("drawKnob"))
 }
 
 // Draws the slider knob in the given rectangle.
@@ -452,7 +452,7 @@ func (s NSSliderCell) DrawKnob() {
 //
 // [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
 func (s NSSliderCell) DrawKnobWithKnobRect(knobRect corefoundation.CGRect) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawKnob:"), knobRect)
+	objc.Send[struct{}](s.ID, objc.Sel("drawKnob:"), knobRect)
 }
 
 // Returns the value of the tick mark closest to the specified value.

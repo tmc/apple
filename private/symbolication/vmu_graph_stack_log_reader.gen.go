@@ -174,7 +174,7 @@ func NewVMUGraphStackLogReaderWithTaskSymbolicatorGraphDebugTimerCollectDisklogs
 }
 
 func (v VMUGraphStackLogReader) _parseSourceInfoStringIntoComponents(string_ objectivec.IObject, components *uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_parseSourceInfoString:intoComponents:"), string_, components)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_parseSourceInfoString:intoComponents:"), string_, unsafe.Pointer(components))
 }
 
 // ParseSourceInfoStringIntoComponents is an exported wrapper for the private method _parseSourceInfoStringIntoComponents.
@@ -192,7 +192,7 @@ func (v VMUGraphStackLogReader) CanParseSourceInfoStringIntoComponents() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_parseSourceInfoString:intoComponents:"))
 }
 func (v VMUGraphStackLogReader) _setFunctionNameForPCAddressRange(name objectivec.IObject, range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFunctionName:forPCAddressRange:"), name, range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFunctionName:forPCAddressRange:"), name, range_)
 }
 
 // SetFunctionNameForPCAddressRange is an exported wrapper for the private method _setFunctionNameForPCAddressRange.
@@ -210,7 +210,7 @@ func (v VMUGraphStackLogReader) CanSetFunctionNameForPCAddressRange() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFunctionName:forPCAddressRange:"))
 }
 func (v VMUGraphStackLogReader) _setSourcePathLineNumberForPCAddressRange(path objectivec.IObject, number uint32, range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSourcePath:lineNumber:forPCAddressRange:"), path, number, range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSourcePath:lineNumber:forPCAddressRange:"), path, number, range_)
 }
 
 // SetSourcePathLineNumberForPCAddressRange is an exported wrapper for the private method _setSourcePathLineNumberForPCAddressRange.
@@ -237,14 +237,14 @@ func (v VMUGraphStackLogReader) CopyOriginalUniquingTable(table objectivec.IObje
 }
 func (v VMUGraphStackLogReader) EnumerateUniquingTable(table VoidHandler) {
 	_block0, _ := NewVoidBlock(table)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateUniquingTable:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateUniquingTable:"), _block0)
 }
 func (v VMUGraphStackLogReader) PopulateBacktraceUniquingTableWithCoreZonesZonesCount(core objectivec.IObject, zones *VMUZoneNode, count uint32) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("populateBacktraceUniquingTableWithCore:zones:zonesCount:"), core, unsafe.Pointer(zones), count)
 	return rv
 }
 func (v VMUGraphStackLogReader) PopulateBacktraceUniquingTableWithStackLogs(logs objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("populateBacktraceUniquingTableWithStackLogs:"), logs)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("populateBacktraceUniquingTableWithStackLogs:"), logs)
 }
 func (v VMUGraphStackLogReader) SourceLineRangeContainingPCaddress(pCaddress uint64) VMURange {
 	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("sourceLineRangeContainingPCaddress:"), pCaddress)
@@ -260,7 +260,7 @@ func (v VMUGraphStackLogReader) StreamFullStackLogsToBlock(block VoidHandler) in
 	return rv
 }
 func (v VMUGraphStackLogReader) SymbolicateBacktraceUniquingTable() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("symbolicateBacktraceUniquingTable"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("symbolicateBacktraceUniquingTable"))
 }
 func (v VMUGraphStackLogReader) TimestampForNode(node uint32) uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("timestampForNode:"), node)

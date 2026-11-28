@@ -648,10 +648,6 @@ type IndirectCommand struct {
 	Field4 *byte
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // OpaqueJSString
 type OpaqueJSString struct {
 }
@@ -793,12 +789,6 @@ type DyTransportMessageUnpackS struct {
 
 // Dy_transport_message_unpack_s is a type alias for DyTransportMessageUnpackS for use in objc.Send[T] calls.
 type Dy_transport_message_unpack_s = DyTransportMessageUnpackS
-
-// Iovec
-type Iovec struct {
-	Iov_base unsafe.Pointer
-	Iov_len  uint64
-}
 
 // MachTimebaseInfo
 type MachTimebaseInfo struct {

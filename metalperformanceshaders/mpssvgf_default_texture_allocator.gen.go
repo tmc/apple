@@ -151,12 +151,12 @@ func (s MPSSVGFDefaultTextureAllocator) InitWithDevice(device metal.MTLDevice) M
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDefaultTextureAllocator/reset()
 func (s MPSSVGFDefaultTextureAllocator) Reset() {
-	objc.Send[objc.ID](s.ID, objc.Sel("reset"))
+	objc.Send[struct{}](s.ID, objc.Sel("reset"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDefaultTextureAllocator/return(_:)
 func (s MPSSVGFDefaultTextureAllocator) ReturnTexture(texture metal.MTLTexture) {
-	objc.Send[objc.ID](s.ID, objc.Sel("returnTexture:"), texture)
+	objc.Send[struct{}](s.ID, objc.Sel("returnTexture:"), texture)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDefaultTextureAllocator/texture(with:width:height:)

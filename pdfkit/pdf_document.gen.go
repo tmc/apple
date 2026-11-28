@@ -330,7 +330,7 @@ func (p PDFDocument) SelectionFromPageAtPointToPageAtPointWithGranularity(startP
 //
 // [Searching, Comparing, and Sorting Strings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/SearchingStrings.html#//apple_ref/doc/uid/20000149
 func (p PDFDocument) BeginFindStringWithOptions(string_ string, options foundation.NSStringCompareOptions) {
-	objc.Send[objc.ID](p.ID, objc.Sel("beginFindString:withOptions:"), objc.String(string_), options)
+	objc.Send[struct{}](p.ID, objc.Sel("beginFindString:withOptions:"), objc.String(string_), options)
 }
 
 // Asynchronously finds all instances of the specified array of strings in the
@@ -347,14 +347,14 @@ func (p PDFDocument) BeginFindStringWithOptions(string_ string, options foundati
 //
 // [Searching, Comparing, and Sorting Strings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/SearchingStrings.html#//apple_ref/doc/uid/20000149
 func (p PDFDocument) BeginFindStringsWithOptions(strings []string, options foundation.NSStringCompareOptions) {
-	objc.Send[objc.ID](p.ID, objc.Sel("beginFindStrings:withOptions:"), objectivec.StringSliceToNSArray(strings), options)
+	objc.Send[struct{}](p.ID, objc.Sel("beginFindStrings:withOptions:"), objectivec.StringSliceToNSArray(strings), options)
 }
 
 // Cancels a search initiated with [PDFDocument.BeginFindStringWithOptions].
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDocument/cancelFindString()
 func (p PDFDocument) CancelFindString() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancelFindString"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancelFindString"))
 }
 
 // Returns a representation of the document as an [NSData] object.
@@ -382,7 +382,7 @@ func (p PDFDocument) DataRepresentationWithOptions(options foundation.INSDiction
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDocument/exchangePage(at:withPageAt:)
 func (p PDFDocument) ExchangePageAtIndexWithPageAtIndex(indexA uint, indexB uint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("exchangePageAtIndex:withPageAtIndex:"), indexA, indexB)
+	objc.Send[struct{}](p.ID, objc.Sel("exchangePageAtIndex:withPageAtIndex:"), indexA, indexB)
 }
 
 // Synchronously finds the next occurance of a string after the specified
@@ -460,7 +460,7 @@ func (p PDFDocument) IndexForPage(page IPDFPage) uint {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDocument/insert(_:at:)
 func (p PDFDocument) InsertPageAtIndex(page IPDFPage, index uint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("insertPage:atIndex:"), page, index)
+	objc.Send[struct{}](p.ID, objc.Sel("insertPage:atIndex:"), page, index)
 }
 
 // Returns the most likely parent PDF outline object for the selection.
@@ -515,7 +515,7 @@ func (p PDFDocument) PrintOperationForPrintInfoScalingModeAutoRotate(printInfo a
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFDocument/removePage(at:)
 func (p PDFDocument) RemovePageAtIndex(index uint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removePageAtIndex:"), index)
+	objc.Send[struct{}](p.ID, objc.Sel("removePageAtIndex:"), index)
 }
 
 // Returns the specified selection based on starting and ending character

@@ -159,7 +159,7 @@ func NewGTServiceConnectionWithConnectionDevicePort(connection objectivec.IObjec
 }
 
 func (g GTServiceConnection) _setRoutingPropertiesForMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setRoutingPropertiesForMessage:"), message)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setRoutingPropertiesForMessage:"), message)
 }
 
 // SetRoutingPropertiesForMessage is an exported wrapper for the private method _setRoutingPropertiesForMessage.
@@ -177,7 +177,7 @@ func (g GTServiceConnection) CanSetRoutingPropertiesForMessage() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setRoutingPropertiesForMessage:"))
 }
 func (g GTServiceConnection) _setRoutingPropertiesForMessageWithReplyStreamId(message objectivec.IObject, id uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setRoutingPropertiesForMessage:withReplyStreamId:"), message, id)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setRoutingPropertiesForMessage:withReplyStreamId:"), message, id)
 }
 
 // SetRoutingPropertiesForMessageWithReplyStreamId is an exported wrapper for the private method _setRoutingPropertiesForMessageWithReplyStreamId.
@@ -197,16 +197,16 @@ func (g GTServiceConnection) CanSetRoutingPropertiesForMessageWithReplyStreamId(
 func (g GTServiceConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
 	_block1, _ := NewVoidBlock(handler2)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
 }
 func (g GTServiceConnection) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cancel"))
 }
 func (g GTServiceConnection) DeregisterDispatcher(dispatcher uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
 }
 func (g GTServiceConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTServiceConnection) IsTrusted() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
@@ -217,24 +217,24 @@ func (g GTServiceConnection) RegisterDispatcher(dispatcher objectivec.IObject) u
 	return rv
 }
 func (g GTServiceConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
 }
 func (g GTServiceConnection) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:"), message)
 }
 func (g GTServiceConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
 }
 func (g GTServiceConnection) SendMessageWithReplyStreamId(message objectivec.IObject, id uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:withReplyStreamId:"), message, id)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:withReplyStreamId:"), message, id)
 }
 func (g GTServiceConnection) SendMessageWithReplyStreamIdReplyHandler(message objectivec.IObject, id uint64, handler VoidHandler) {
 	_block2, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:withReplyStreamId:replyHandler:"), message, id, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:withReplyStreamId:replyHandler:"), message, id, _block2)
 }
 func (g GTServiceConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
 }
 func (g GTServiceConnection) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID

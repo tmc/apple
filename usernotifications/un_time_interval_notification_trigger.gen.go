@@ -93,7 +93,7 @@ type IUNTimeIntervalNotificationTrigger interface {
 	// The next date at which the trigger conditions are met.
 	NextTriggerDate() foundation.NSDate
 	// The time interval to create the trigger.
-	TimeInterval() foundation.NSTimeInterval
+	TimeInterval() foundation.TimeInterval
 }
 
 // Init initializes the instance.
@@ -176,7 +176,7 @@ func (u UNTimeIntervalNotificationTrigger) NextTriggerDate() foundation.NSDate {
 // [UNTimeIntervalNotificationTrigger.NextTriggerDate] method.
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNTimeIntervalNotificationTrigger/timeInterval
-func (u UNTimeIntervalNotificationTrigger) TimeInterval() foundation.NSTimeInterval {
+func (u UNTimeIntervalNotificationTrigger) TimeInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](u.ID, objc.Sel("timeInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

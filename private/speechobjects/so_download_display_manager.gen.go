@@ -99,7 +99,7 @@ func NewSODownloadDisplayManager() SODownloadDisplayManager {
 }
 
 func (s SODownloadDisplayManager) _appendAveragingTimeInterval(interval float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_appendAveragingTimeInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_appendAveragingTimeInterval:"), interval)
 }
 
 // AppendAveragingTimeInterval is an exported wrapper for the private method _appendAveragingTimeInterval.
@@ -135,7 +135,7 @@ func (s SODownloadDisplayManager) CanAveragedTimeInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_averagedTimeInterval"))
 }
 func (s SODownloadDisplayManager) Reset() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("reset"))
 }
 func (s SODownloadDisplayManager) TimeRemainingForActiveInstallationsWithTagPrefix(installations objectivec.IObject, prefix objectivec.IObject) float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timeRemainingForActiveInstallations:withTagPrefix:"), installations, prefix)

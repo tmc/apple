@@ -174,7 +174,7 @@ func (p NSPDFInfo) InitWithCoder(coder foundation.INSCoder) NSPDFInfo {
 	return rv
 }
 func (p NSPDFInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The URL identifying the location at which the PDF file will be created.

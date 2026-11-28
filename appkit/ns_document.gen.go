@@ -1516,7 +1516,7 @@ func (d NSDocument) CanAsynchronouslyWriteToURLOfTypeForSaveOperation(url founda
 //
 // [FileWrapper]: https://developer.apple.com/documentation/Foundation/FileWrapper
 func (d NSDocument) UnblockUserInteraction() {
-	objc.Send[objc.ID](d.ID, objc.Sel("unblockUserInteraction"))
+	objc.Send[struct{}](d.ID, objc.Sel("unblockUserInteraction"))
 }
 
 // Writes the contents of the document to a file or file package located by a
@@ -1752,7 +1752,7 @@ func (d NSDocument) WriteToURLOfTypeForSaveOperationOriginalContentsURLError(url
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/save(to:ofType:for:delegate:didSave:contextInfo:)
 func (d NSDocument) SaveToURLOfTypeForSaveOperationDelegateDidSaveSelectorContextInfo(url foundation.NSURL, typeName string, saveOperation NSSaveOperationType, delegate objectivec.IObject, didSaveSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("saveToURL:ofType:forSaveOperation:delegate:didSaveSelector:contextInfo:"), url, objc.String(typeName), saveOperation, delegate, didSaveSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("saveToURL:ofType:forSaveOperation:delegate:didSaveSelector:contextInfo:"), url, objc.String(typeName), saveOperation, delegate, didSaveSelector, contextInfo)
 }
 
 // Saves the contents of the document to a file or file package located by a
@@ -1806,7 +1806,7 @@ func (d NSDocument) SaveToURLOfTypeForSaveOperationDelegateDidSaveSelectorContex
 // [saveToURL:ofType:forSaveOperation:error:]: https://developer.apple.com/documentation/AppKit/NSDocument/saveToURL:ofType:forSaveOperation:error:
 func (d NSDocument) SaveToURLOfTypeForSaveOperationCompletionHandler(url foundation.NSURL, typeName string, saveOperation NSSaveOperationType, completionHandler ErrorHandler) {
 	_block3, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("saveToURL:ofType:forSaveOperation:completionHandler:"), url, objc.String(typeName), saveOperation, _block3)
+	objc.Send[struct{}](d.ID, objc.Sel("saveToURL:ofType:forSaveOperation:completionHandler:"), url, objc.String(typeName), saveOperation, _block3)
 }
 
 // Returns the attributes to write to the file or file package at the
@@ -1973,7 +1973,7 @@ func (d NSDocument) FileNameExtensionForTypeSaveOperation(typeName string, saveO
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/makeWindowControllers()
 func (d NSDocument) MakeWindowControllers() {
-	objc.Send[objc.ID](d.ID, objc.Sel("makeWindowControllers"))
+	objc.Send[struct{}](d.ID, objc.Sel("makeWindowControllers"))
 }
 
 // Adds the specified window controller to the current document.
@@ -2001,7 +2001,7 @@ func (d NSDocument) MakeWindowControllers() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/addWindowController(_:)
 func (d NSDocument) AddWindowController(windowController INSWindowController) {
-	objc.Send[objc.ID](d.ID, objc.Sel("addWindowController:"), windowController)
+	objc.Send[struct{}](d.ID, objc.Sel("addWindowController:"), windowController)
 }
 
 // Removes the specified window controller from the receiver’s array of
@@ -2021,7 +2021,7 @@ func (d NSDocument) AddWindowController(windowController INSWindowController) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/removeWindowController(_:)
 func (d NSDocument) RemoveWindowController(windowController INSWindowController) {
-	objc.Send[objc.ID](d.ID, objc.Sel("removeWindowController:"), windowController)
+	objc.Send[struct{}](d.ID, objc.Sel("removeWindowController:"), windowController)
 }
 
 // Called after one of the document’s window controllers loads its nib file.
@@ -2045,7 +2045,7 @@ func (d NSDocument) RemoveWindowController(windowController INSWindowController)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/windowControllerDidLoadNib(_:)
 func (d NSDocument) WindowControllerDidLoadNib(windowController INSWindowController) {
-	objc.Send[objc.ID](d.ID, objc.Sel("windowControllerDidLoadNib:"), windowController)
+	objc.Send[struct{}](d.ID, objc.Sel("windowControllerDidLoadNib:"), windowController)
 }
 
 // Called before one of the document’s window controllers loads its nib
@@ -2069,7 +2069,7 @@ func (d NSDocument) WindowControllerDidLoadNib(windowController INSWindowControl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/windowControllerWillLoadNib(_:)
 func (d NSDocument) WindowControllerWillLoadNib(windowController INSWindowController) {
-	objc.Send[objc.ID](d.ID, objc.Sel("windowControllerWillLoadNib:"), windowController)
+	objc.Send[struct{}](d.ID, objc.Sel("windowControllerWillLoadNib:"), windowController)
 }
 
 // Determines whether the system should close the document and its associated
@@ -2101,7 +2101,7 @@ func (d NSDocument) WindowControllerWillLoadNib(windowController INSWindowContro
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/shouldCloseWindowController(_:delegate:shouldClose:contextInfo:)
 func (d NSDocument) ShouldCloseWindowControllerDelegateShouldCloseSelectorContextInfo(windowController INSWindowController, delegate objectivec.IObject, shouldCloseSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("shouldCloseWindowController:delegate:shouldCloseSelector:contextInfo:"), windowController, delegate, shouldCloseSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("shouldCloseWindowController:delegate:shouldCloseSelector:contextInfo:"), windowController, delegate, shouldCloseSelector, contextInfo)
 }
 
 // Displays all of the document’s windows, bringing them to the front and
@@ -2109,7 +2109,7 @@ func (d NSDocument) ShouldCloseWindowControllerDelegateShouldCloseSelectorContex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/showWindows()
 func (d NSDocument) ShowWindows() {
-	objc.Send[objc.ID](d.ID, objc.Sel("showWindows"))
+	objc.Send[struct{}](d.ID, objc.Sel("showWindows"))
 }
 
 // Sets the window outlet of this document to the specified value.
@@ -2125,7 +2125,7 @@ func (d NSDocument) ShowWindows() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/setWindow(_:)
 func (d NSDocument) SetWindow(window INSWindow) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setWindow:"), window)
+	objc.Send[struct{}](d.ID, objc.Sel("setWindow:"), window)
 }
 
 // Returns the default draft name for the document subclass.
@@ -2192,7 +2192,7 @@ func (d NSDocument) DefaultDraftName() string {
 //
 // [Archives and Serializations Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Archiving.html#//apple_ref/doc/uid/10000047i
 func (d NSDocument) EncodeRestorableStateWithCoderBackgroundQueue(coder foundation.INSCoder, queue foundation.NSOperationQueue) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeRestorableStateWithCoder:backgroundQueue:"), coder, queue)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeRestorableStateWithCoder:backgroundQueue:"), coder, queue)
 }
 
 // Returns a Boolean value that indicates whether it is safe to autosave
@@ -2272,7 +2272,7 @@ func (d NSDocument) CheckAutosavingSafetyAndReturnError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/scheduleAutosaving()
 func (d NSDocument) ScheduleAutosaving() {
-	objc.Send[objc.ID](d.ID, objc.Sel("scheduleAutosaving"))
+	objc.Send[struct{}](d.ID, objc.Sel("scheduleAutosaving"))
 }
 
 // Autosaves the document’s contents to an appropriate location in the file
@@ -2296,7 +2296,7 @@ func (d NSDocument) ScheduleAutosaving() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/autosave(withDelegate:didAutosave:contextInfo:)
 func (d NSDocument) AutosaveDocumentWithDelegateDidAutosaveSelectorContextInfo(delegate objectivec.IObject, didAutosaveSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("autosaveDocumentWithDelegate:didAutosaveSelector:contextInfo:"), delegate, didAutosaveSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("autosaveDocumentWithDelegate:didAutosaveSelector:contextInfo:"), delegate, didAutosaveSelector, contextInfo)
 }
 
 // Autosaves the document’s contents to an appropriate file-system location,
@@ -2350,7 +2350,7 @@ func (d NSDocument) AutosaveDocumentWithDelegateDidAutosaveSelectorContextInfo(d
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/autosave(withImplicitCancellability:completionHandler:)
 func (d NSDocument) AutosaveWithImplicitCancellabilityCompletionHandler(autosavingIsImplicitlyCancellable bool, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("autosaveWithImplicitCancellability:completionHandler:"), autosavingIsImplicitlyCancellable, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("autosaveWithImplicitCancellability:completionHandler:"), autosavingIsImplicitlyCancellable, _block1)
 }
 
 // Opens the Versions browser in the document’s main window.
@@ -2364,7 +2364,7 @@ func (d NSDocument) AutosaveWithImplicitCancellabilityCompletionHandler(autosavi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/browseVersions(_:)
 func (d NSDocument) BrowseDocumentVersions(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("browseDocumentVersions:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("browseDocumentVersions:"), sender)
 }
 
 // Dismiss the Versions browser for the current document.
@@ -2379,7 +2379,7 @@ func (d NSDocument) BrowseDocumentVersions(sender objectivec.IObject) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/stopBrowsingVersions(completionHandler:)
 func (d NSDocument) StopBrowsingVersionsWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("stopBrowsingVersionsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("stopBrowsingVersionsWithCompletionHandler:"), _block0)
 }
 
 // Moves the document to the user’s iCloud storage.
@@ -2399,7 +2399,7 @@ func (d NSDocument) StopBrowsingVersionsWithCompletionHandler(completionHandler 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/moveToUbiquityContainer(_:)
 func (d NSDocument) MoveDocumentToUbiquityContainer(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("moveDocumentToUbiquityContainer:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("moveDocumentToUbiquityContainer:"), sender)
 }
 
 // Updates the document’s change count settings after a successful save
@@ -2422,7 +2422,7 @@ func (d NSDocument) MoveDocumentToUbiquityContainer(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/updateChangeCount(withToken:for:)
 func (d NSDocument) UpdateChangeCountWithTokenForSaveOperation(changeCountToken objectivec.IObject, saveOperation NSSaveOperationType) {
-	objc.Send[objc.ID](d.ID, objc.Sel("updateChangeCountWithToken:forSaveOperation:"), changeCountToken, saveOperation)
+	objc.Send[struct{}](d.ID, objc.Sel("updateChangeCountWithToken:forSaveOperation:"), changeCountToken, saveOperation)
 }
 
 // Updates the receiver’s change count according to the given change type.
@@ -2448,7 +2448,7 @@ func (d NSDocument) UpdateChangeCountWithTokenForSaveOperation(changeCountToken 
 //
 // [NSDocument.ChangeType]: https://developer.apple.com/documentation/AppKit/NSDocument/ChangeType
 func (d NSDocument) UpdateChangeCount(change NSDocumentChangeType) {
-	objc.Send[objc.ID](d.ID, objc.Sel("updateChangeCount:"), change)
+	objc.Send[struct{}](d.ID, objc.Sel("updateChangeCount:"), change)
 }
 
 // Returns an object that encapsulates the current record of document changes
@@ -2504,7 +2504,7 @@ func (d NSDocument) ChangeCountTokenForSaveOperation(saveOperation NSSaveOperati
 //
 // [Archives and Serializations Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Archiving.html#//apple_ref/doc/uid/10000047i
 func (d NSDocument) EncodeRestorableStateWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeRestorableStateWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeRestorableStateWithCoder:"), coder)
 }
 
 // Restores the interface-related state of the document.
@@ -2533,7 +2533,7 @@ func (d NSDocument) EncodeRestorableStateWithCoder(coder foundation.INSCoder) {
 //
 // [Encoding and Decoding Custom Types]: https://developer.apple.com/documentation/Foundation/encoding-and-decoding-custom-types
 func (d NSDocument) RestoreStateWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("restoreStateWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("restoreStateWithCoder:"), coder)
 }
 
 // Marks the document’s interface-related state as dirty.
@@ -2547,7 +2547,7 @@ func (d NSDocument) RestoreStateWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/invalidateRestorableState()
 func (d NSDocument) InvalidateRestorableState() {
-	objc.Send[objc.ID](d.ID, objc.Sel("invalidateRestorableState"))
+	objc.Send[struct{}](d.ID, objc.Sel("invalidateRestorableState"))
 }
 
 // Restores a window that was associated with a document, after that document
@@ -2591,7 +2591,7 @@ func (d NSDocument) InvalidateRestorableState() {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/restoreWindow(withIdentifier:state:completionHandler:)
 func (d NSDocument) RestoreDocumentWindowWithIdentifierStateCompletionHandler(identifier NSUserInterfaceItemIdentifier, state foundation.INSCoder, completionHandler WindowErrorHandler) {
 	_block2, _ := NewWindowErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("restoreDocumentWindowWithIdentifier:state:completionHandler:"), identifier, state, _block2)
+	objc.Send[struct{}](d.ID, objc.Sel("restoreDocumentWindowWithIdentifier:state:completionHandler:"), identifier, state, _block2)
 }
 
 // Presents a modal Save panel to the user, then tries to save the document if
@@ -2636,7 +2636,7 @@ func (d NSDocument) RestoreDocumentWindowWithIdentifierStateCompletionHandler(id
 //
 // [saveToFile:saveOperation:delegate:didSaveSelector:contextInfo:]: https://developer.apple.com/documentation/AppKit/NSDocument/saveToFile:saveOperation:delegate:didSaveSelector:contextInfo:
 func (d NSDocument) RunModalSavePanelForSaveOperationDelegateDidSaveSelectorContextInfo(saveOperation NSSaveOperationType, delegate objectivec.IObject, didSaveSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("runModalSavePanelForSaveOperation:delegate:didSaveSelector:contextInfo:"), saveOperation, delegate, didSaveSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("runModalSavePanelForSaveOperation:delegate:didSaveSelector:contextInfo:"), saveOperation, delegate, didSaveSelector, contextInfo)
 }
 
 // Tells the document to customize the specified Save panel.
@@ -2676,7 +2676,7 @@ func (d NSDocument) PrepareSavePanel(savePanel INSSavePanel) bool {
 // [needsSave]: https://developer.apple.com/documentation/Foundation/NSUserActivity/needsSave
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSUserActivity/userInfo
 func (d NSDocument) UpdateUserActivityState(activity foundation.NSUserActivity) {
-	objc.Send[objc.ID](d.ID, objc.Sel("updateUserActivityState:"), activity)
+	objc.Send[struct{}](d.ID, objc.Sel("updateUserActivityState:"), activity)
 }
 
 // Validates the specified user interface item that the receiver manages.
@@ -2742,7 +2742,7 @@ func (d NSDocument) ValidateUserInterfaceItem(item NSValidatedUserInterfaceItem)
 func (d NSDocument) PerformSynchronousFileAccessUsingBlock(block VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](d.ID, objc.Sel("performSynchronousFileAccessUsingBlock:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("performSynchronousFileAccessUsingBlock:"), _block0)
 }
 
 // Waits for any scheduled file access to complete but without blocking the
@@ -2770,7 +2770,7 @@ func (d NSDocument) PerformSynchronousFileAccessUsingBlock(block VoidHandler) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/performAsynchronousFileAccess(_:)
 func (d NSDocument) PerformAsynchronousFileAccessUsingBlock(block ErrorHandler) {
 	_block0, _ := NewErrorBlock(block)
-	objc.Send[objc.ID](d.ID, objc.Sel("performAsynchronousFileAccessUsingBlock:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("performAsynchronousFileAccessUsingBlock:"), _block0)
 }
 
 // Waits for any work scheduled by previous invocations of this method to
@@ -2869,7 +2869,7 @@ func (d NSDocument) PerformAsynchronousFileAccessUsingBlock(block ErrorHandler) 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/performActivity(withSynchronousWaiting:using:)
 func (d NSDocument) PerformActivityWithSynchronousWaitingUsingBlock(waitSynchronously bool, block ErrorHandler) {
 	_block1, _ := NewErrorBlock(block)
-	objc.Send[objc.ID](d.ID, objc.Sel("performActivityWithSynchronousWaiting:usingBlock:"), waitSynchronously, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("performActivityWithSynchronousWaiting:usingBlock:"), waitSynchronously, _block1)
 }
 
 // Continues to perform the task for a user activity object using a different
@@ -2911,7 +2911,7 @@ func (d NSDocument) PerformActivityWithSynchronousWaitingUsingBlock(waitSynchron
 func (d NSDocument) ContinueActivityUsingBlock(block VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](d.ID, objc.Sel("continueActivityUsingBlock:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("continueActivityUsingBlock:"), _block0)
 }
 
 // Invokes the passed-in block on the main thread.
@@ -2940,7 +2940,7 @@ func (d NSDocument) ContinueActivityUsingBlock(block VoidHandler) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/continueAsynchronousWorkOnMainThread(_:)
 func (d NSDocument) ContinueAsynchronousWorkOnMainThreadUsingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](d.ID, objc.Sel("continueAsynchronousWorkOnMainThreadUsingBlock:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("continueAsynchronousWorkOnMainThreadUsingBlock:"), _block0)
 }
 
 // Prints the receiver in response to the user choosing the Print menu
@@ -2956,7 +2956,7 @@ func (d NSDocument) ContinueAsynchronousWorkOnMainThreadUsingBlock(block VoidHan
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/printDocument(_:)
 func (d NSDocument) PrintDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("printDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("printDocument:"), sender)
 }
 
 // The action method invoked in the receiver as first responder when the user
@@ -2976,7 +2976,7 @@ func (d NSDocument) PrintDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/runPageLayout(_:)
 func (d NSDocument) RunPageLayout(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("runPageLayout:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("runPageLayout:"), sender)
 }
 
 // The action of the File menu item Revert in a document-based app.
@@ -2995,7 +2995,7 @@ func (d NSDocument) RunPageLayout(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/revertToSaved(_:)
 func (d NSDocument) RevertDocumentToSaved(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("revertDocumentToSaved:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("revertDocumentToSaved:"), sender)
 }
 
 // The action method invoked in the receiver as first responder when the user
@@ -3017,7 +3017,7 @@ func (d NSDocument) RevertDocumentToSaved(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/save(_:)
 func (d NSDocument) SaveDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("saveDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("saveDocument:"), sender)
 }
 
 // The action method invoked in the receiver as first responder when the user
@@ -3034,7 +3034,7 @@ func (d NSDocument) SaveDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/saveAs(_:)
 func (d NSDocument) SaveDocumentAs(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("saveDocumentAs:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("saveDocumentAs:"), sender)
 }
 
 // The action method invoked in the receiver as first responder when the user
@@ -3051,7 +3051,7 @@ func (d NSDocument) SaveDocumentAs(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/saveTo(_:)
 func (d NSDocument) SaveDocumentTo(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("saveDocumentTo:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("saveDocumentTo:"), sender)
 }
 
 // Saves the document and delivers the results to the provided delegate
@@ -3087,7 +3087,7 @@ func (d NSDocument) SaveDocumentTo(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/save(withDelegate:didSave:contextInfo:)
 func (d NSDocument) SaveDocumentWithDelegateDidSaveSelectorContextInfo(delegate objectivec.IObject, didSaveSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("saveDocumentWithDelegate:didSaveSelector:contextInfo:"), delegate, didSaveSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("saveDocumentWithDelegate:didSaveSelector:contextInfo:"), delegate, didSaveSelector, contextInfo)
 }
 
 // Determines whether to close the document, prompting the user as needed to
@@ -3122,7 +3122,7 @@ func (d NSDocument) SaveDocumentWithDelegateDidSaveSelectorContextInfo(delegate 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/canClose(withDelegate:shouldClose:contextInfo:)
 func (d NSDocument) CanCloseDocumentWithDelegateShouldCloseSelectorContextInfo(delegate objectivec.IObject, shouldCloseSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("canCloseDocumentWithDelegate:shouldCloseSelector:contextInfo:"), delegate, shouldCloseSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("canCloseDocumentWithDelegate:shouldCloseSelector:contextInfo:"), delegate, shouldCloseSelector, contextInfo)
 }
 
 // Closes all of the document’s windows and removes the document from its
@@ -3135,7 +3135,7 @@ func (d NSDocument) CanCloseDocumentWithDelegateShouldCloseSelectorContextInfo(d
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/close()
 func (d NSDocument) Close() {
-	objc.Send[objc.ID](d.ID, objc.Sel("close"))
+	objc.Send[struct{}](d.ID, objc.Sel("close"))
 }
 
 // Discards all unsaved document modifications and replaces the document’s
@@ -3211,7 +3211,7 @@ func (d NSDocument) DuplicateAndReturnError() (INSDocument, error) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/duplicate(_:)
 func (d NSDocument) DuplicateDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("duplicateDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("duplicateDocument:"), sender)
 }
 
 // Creates a new document whose contents are the same as the current document.
@@ -3244,7 +3244,7 @@ func (d NSDocument) DuplicateDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/duplicate(withDelegate:didDuplicate:contextInfo:)
 func (d NSDocument) DuplicateDocumentWithDelegateDidDuplicateSelectorContextInfo(delegate objectivec.IObject, didDuplicateSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("duplicateDocumentWithDelegate:didDuplicateSelector:contextInfo:"), delegate, didDuplicateSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("duplicateDocumentWithDelegate:didDuplicateSelector:contextInfo:"), delegate, didDuplicateSelector, contextInfo)
 }
 
 // Renames the current document in response to the user choosing the Rename
@@ -3260,7 +3260,7 @@ func (d NSDocument) DuplicateDocumentWithDelegateDidDuplicateSelectorContextInfo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/rename(_:)
 func (d NSDocument) RenameDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("renameDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("renameDocument:"), sender)
 }
 
 // Moves the document to a new location in response to the user choosing the
@@ -3277,7 +3277,7 @@ func (d NSDocument) RenameDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/move(_:)
 func (d NSDocument) MoveDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("moveDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("moveDocument:"), sender)
 }
 
 // Moves the document to a user-selected location.
@@ -3300,7 +3300,7 @@ func (d NSDocument) MoveDocument(sender objectivec.IObject) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/move(completionHandler:)
 func (d NSDocument) MoveDocumentWithCompletionHandler(completionHandler BoolHandler) {
 	_block0, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("moveDocumentWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("moveDocumentWithCompletionHandler:"), _block0)
 }
 
 // Moves the document’s file to the given URL.
@@ -3324,7 +3324,7 @@ func (d NSDocument) MoveDocumentWithCompletionHandler(completionHandler BoolHand
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (d NSDocument) MoveToURLCompletionHandler(url foundation.NSURL, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("moveToURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("moveToURL:completionHandler:"), url, _block1)
 }
 
 // Locks the document in response to the user choosing the Lock menu item.
@@ -3339,7 +3339,7 @@ func (d NSDocument) MoveToURLCompletionHandler(url foundation.NSURL, completionH
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/lock(_:)
 func (d NSDocument) LockDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("lockDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("lockDocument:"), sender)
 }
 
 // Unlocks the document in response to the user choosing the Unlock menu item.
@@ -3354,7 +3354,7 @@ func (d NSDocument) LockDocument(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/unlock(_:)
 func (d NSDocument) UnlockDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("unlockDocument:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("unlockDocument:"), sender)
 }
 
 // Prevents the user from making further changes to the document.
@@ -3375,7 +3375,7 @@ func (d NSDocument) UnlockDocument(sender objectivec.IObject) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/lock(completionHandler:)-6zuhh
 func (d NSDocument) LockDocumentWithCompletionHandler(completionHandler BoolHandler) {
 	_block0, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("lockDocumentWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("lockDocumentWithCompletionHandler:"), _block0)
 }
 
 // Prevents the user from making changes to the document’s file.
@@ -3392,7 +3392,7 @@ func (d NSDocument) LockDocumentWithCompletionHandler(completionHandler BoolHand
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/lock(completionHandler:)-161qv
 func (d NSDocument) LockWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("lockWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("lockWithCompletionHandler:"), _block0)
 }
 
 // Allows the user to make modifications to the document.
@@ -3412,7 +3412,7 @@ func (d NSDocument) LockWithCompletionHandler(completionHandler ErrorHandler) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/unlock(completionHandler:)-8p8zd
 func (d NSDocument) UnlockDocumentWithCompletionHandler(completionHandler BoolHandler) {
 	_block0, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("unlockDocumentWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("unlockDocumentWithCompletionHandler:"), _block0)
 }
 
 // Allows the user to make modifications to the document’s file.
@@ -3428,7 +3428,7 @@ func (d NSDocument) UnlockDocumentWithCompletionHandler(completionHandler BoolHa
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/unlock(completionHandler:)-6m7rh
 func (d NSDocument) UnlockWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("unlockWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("unlockWithCompletionHandler:"), _block0)
 }
 
 // Adds document-specific content to the Page Layout panel.
@@ -3480,7 +3480,7 @@ func (d NSDocument) PreparePageLayout(pageLayout INSPageLayout) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/runModalPageLayout(with:delegate:didRun:contextInfo:)
 func (d NSDocument) RunModalPageLayoutWithPrintInfoDelegateDidRunSelectorContextInfo(printInfo INSPrintInfo, delegate objectivec.IObject, didRunSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("runModalPageLayoutWithPrintInfo:delegate:didRunSelector:contextInfo:"), printInfo, delegate, didRunSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("runModalPageLayoutWithPrintInfo:delegate:didRunSelector:contextInfo:"), printInfo, delegate, didRunSelector, contextInfo)
 }
 
 // Runs the specified print operation modally.
@@ -3506,7 +3506,7 @@ func (d NSDocument) RunModalPageLayoutWithPrintInfoDelegateDidRunSelectorContext
 //
 // [printShowingPrintPanel:]: https://developer.apple.com/documentation/AppKit/NSDocument/printShowingPrintPanel:
 func (d NSDocument) RunModalPrintOperationDelegateDidRunSelectorContextInfo(printOperation INSPrintOperation, delegate objectivec.IObject, didRunSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("runModalPrintOperation:delegate:didRunSelector:contextInfo:"), printOperation, delegate, didRunSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("runModalPrintOperation:delegate:didRunSelector:contextInfo:"), printOperation, delegate, didRunSelector, contextInfo)
 }
 
 // Returns a Boolean value that indicates whether the document allows changes
@@ -3575,7 +3575,7 @@ func (d NSDocument) ShouldChangePrintInfo(newPrintInfo INSPrintInfo) bool {
 //
 // [printShowingPrintPanel:]: https://developer.apple.com/documentation/AppKit/NSDocument/printShowingPrintPanel:
 func (d NSDocument) PrintDocumentWithSettingsShowPrintPanelDelegateDidPrintSelectorContextInfo(printSettings foundation.INSDictionary, showPrintPanel bool, delegate objectivec.IObject, didPrintSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("printDocumentWithSettings:showPrintPanel:delegate:didPrintSelector:contextInfo:"), printSettings, showPrintPanel, delegate, didPrintSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("printDocumentWithSettings:showPrintPanel:delegate:didPrintSelector:contextInfo:"), printSettings, showPrintPanel, delegate, didPrintSelector, contextInfo)
 }
 
 // Creates and returns a print operation for the document’s contents.
@@ -3627,7 +3627,7 @@ func (d NSDocument) PrintOperationWithSettingsError(printSettings foundation.INS
 //
 // [save]: https://developer.apple.com/documentation/AppKit/NSPrintInfo/JobDisposition-swift.struct/save
 func (d NSDocument) SaveDocumentToPDF(sender objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("saveDocumentToPDF:"), sender)
+	objc.Send[struct{}](d.ID, objc.Sel("saveDocumentToPDF:"), sender)
 }
 
 // Perform any custom setup associated with a sharing service picker.
@@ -3646,7 +3646,7 @@ func (d NSDocument) SaveDocumentToPDF(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/prepare(_:)
 func (d NSDocument) PrepareSharingServicePicker(sharingServicePicker INSSharingServicePicker) {
-	objc.Send[objc.ID](d.ID, objc.Sel("prepareSharingServicePicker:"), sharingServicePicker)
+	objc.Send[struct{}](d.ID, objc.Sel("prepareSharingServicePicker:"), sharingServicePicker)
 }
 
 // Share the document’s file using the specified sharing service.
@@ -3690,7 +3690,7 @@ func (d NSDocument) PrepareSharingServicePicker(sharingServicePicker INSSharingS
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/share(with:completionHandler:)
 func (d NSDocument) ShareDocumentWithSharingServiceCompletionHandler(sharingService INSSharingService, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("shareDocumentWithSharingService:completionHandler:"), sharingService, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("shareDocumentWithSharingService:completionHandler:"), sharingService, _block1)
 }
 
 // Handles the Close AppleScript command by attempting to close the document.
@@ -3779,7 +3779,7 @@ func (d NSDocument) HandleSaveScriptCommand(command foundation.NSScriptCommand) 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentError(_:modalFor:delegate:didPresent:contextInfo:)
 func (d NSDocument) PresentErrorModalForWindowDelegateDidPresentSelectorContextInfo(error_ foundation.NSError, window INSWindow, delegate objectivec.IObject, didPresentSelector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentError:modalForWindow:delegate:didPresentSelector:contextInfo:"), error_, window, delegate, didPresentSelector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("presentError:modalForWindow:delegate:didPresentSelector:contextInfo:"), error_, window, delegate, didPresentSelector, contextInfo)
 }
 
 // Presents an error alert to the user as a modal panel.
@@ -3864,55 +3864,55 @@ func (d NSDocument) WillPresentError(error_ foundation.NSError) foundation.NSErr
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 // [savePresentedItemChanges(completionHandler:)]: https://developer.apple.com/documentation/Foundation/NSFilePresenter/savePresentedItemChanges(completionHandler:)
 func (d NSDocument) WillNotPresentError(error_ foundation.NSError) {
-	objc.Send[objc.ID](d.ID, objc.Sel("willNotPresentError:"), error_)
+	objc.Send[struct{}](d.ID, objc.Sel("willNotPresentError:"), error_)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/accommodatePresentedItemDeletion(completionHandler:)
 func (d NSDocument) AccommodatePresentedItemDeletionWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("accommodatePresentedItemDeletionWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("accommodatePresentedItemDeletionWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentedItemDidChange()
 func (d NSDocument) PresentedItemDidChange() {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentedItemDidChange"))
+	objc.Send[struct{}](d.ID, objc.Sel("presentedItemDidChange"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentedItemDidChangeUbiquityAttributes(_:)
 func (d NSDocument) PresentedItemDidChangeUbiquityAttributes(attributes foundation.INSSet) {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentedItemDidChangeUbiquityAttributes:"), attributes)
+	objc.Send[struct{}](d.ID, objc.Sel("presentedItemDidChangeUbiquityAttributes:"), attributes)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentedItemDidGain(_:)
 func (d NSDocument) PresentedItemDidGainVersion(version foundation.NSFileVersion) {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentedItemDidGainVersion:"), version)
+	objc.Send[struct{}](d.ID, objc.Sel("presentedItemDidGainVersion:"), version)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentedItemDidLose(_:)
 func (d NSDocument) PresentedItemDidLoseVersion(version foundation.NSFileVersion) {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentedItemDidLoseVersion:"), version)
+	objc.Send[struct{}](d.ID, objc.Sel("presentedItemDidLoseVersion:"), version)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentedItemDidMove(to:)
 func (d NSDocument) PresentedItemDidMoveToURL(newURL foundation.NSURL) {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentedItemDidMoveToURL:"), newURL)
+	objc.Send[struct{}](d.ID, objc.Sel("presentedItemDidMoveToURL:"), newURL)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/presentedItemDidResolveConflict(_:)
 func (d NSDocument) PresentedItemDidResolveConflictVersion(version foundation.NSFileVersion) {
-	objc.Send[objc.ID](d.ID, objc.Sel("presentedItemDidResolveConflictVersion:"), version)
+	objc.Send[struct{}](d.ID, objc.Sel("presentedItemDidResolveConflictVersion:"), version)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/relinquishPresentedItem(toReader:)
 func (d NSDocument) RelinquishPresentedItemToReader(reader ErrorHandler) {
 	_block0, _ := NewErrorBlock(reader)
-	objc.Send[objc.ID](d.ID, objc.Sel("relinquishPresentedItemToReader:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("relinquishPresentedItemToReader:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/relinquishPresentedItem(toWriter:)
 func (d NSDocument) RelinquishPresentedItemToWriter(writer ErrorHandler) {
 	_block0, _ := NewErrorBlock(writer)
-	objc.Send[objc.ID](d.ID, objc.Sel("relinquishPresentedItemToWriter:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("relinquishPresentedItemToWriter:"), _block0)
 }
 
 // # Discussion
@@ -3920,17 +3920,17 @@ func (d NSDocument) RelinquishPresentedItemToWriter(writer ErrorHandler) {
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/savePresentedItemChanges(completionHandler:)
 func (d NSDocument) SavePresentedItemChangesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("savePresentedItemChangesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("savePresentedItemChangesWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSEditorRegistration/objectDidBeginEditing(_:)
 func (d NSDocument) ObjectDidBeginEditing(editor NSEditor) {
-	objc.Send[objc.ID](d.ID, objc.Sel("objectDidBeginEditing:"), editor)
+	objc.Send[struct{}](d.ID, objc.Sel("objectDidBeginEditing:"), editor)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSEditorRegistration/objectDidEndEditing(_:)
 func (d NSDocument) ObjectDidEndEditing(editor NSEditor) {
-	objc.Send[objc.ID](d.ID, objc.Sel("objectDidEndEditing:"), editor)
+	objc.Send[struct{}](d.ID, objc.Sel("objectDidEndEditing:"), editor)
 }
 
 // Restores the state necessary to continue the specified user activity.
@@ -3958,7 +3958,7 @@ func (d NSDocument) ObjectDidEndEditing(editor NSEditor) {
 //
 // [userInfo]: https://developer.apple.com/documentation/Foundation/NSUserActivity/userInfo
 func (d NSDocument) RestoreUserActivityState(userActivity foundation.NSUserActivity) {
-	objc.Send[objc.ID](d.ID, objc.Sel("restoreUserActivityState:"), userActivity)
+	objc.Send[struct{}](d.ID, objc.Sel("restoreUserActivityState:"), userActivity)
 }
 
 // Implemented to override the default action of enabling or disabling a

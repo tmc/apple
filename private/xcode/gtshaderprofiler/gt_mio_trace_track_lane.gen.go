@@ -112,7 +112,7 @@ func NewGTMioTraceTrackLaneWithId(id int32) GTMioTraceTrackLane {
 }
 
 func (g GTMioTraceTrackLane) Add(add uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("add:"), add)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("add:"), add)
 }
 func (g GTMioTraceTrackLane) IsEmpty() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isEmpty"))

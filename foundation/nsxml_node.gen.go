@@ -492,7 +492,7 @@ func (x XMLNode) InitWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOption
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/setStringValue(_:resolvingEntities:)
 func (x XMLNode) SetStringValueResolvingEntities(string_ string, resolve bool) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setStringValue:resolvingEntities:"), objc.String(string_), resolve)
+	objc.Send[struct{}](x.ID, objc.Sel("setStringValue:resolvingEntities:"), objc.String(string_), resolve)
 }
 
 // Returns the child node of the receiver at the specified location.
@@ -527,7 +527,7 @@ func (x XMLNode) ChildAtIndex(index uint) INSXMLNode {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLNode/detach()
 func (x XMLNode) Detach() {
-	objc.Send[objc.ID](x.ID, objc.Sel("detach"))
+	objc.Send[struct{}](x.ID, objc.Sel("detach"))
 }
 
 // Returns the string representation of the receiver as it would appear in an

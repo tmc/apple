@@ -178,7 +178,7 @@ func (a AXBrailleMap) InitWithCoder(coder foundation.INSCoder) AXBrailleMap {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXBrailleMap/setHeight(_:at:)
 func (a AXBrailleMap) SetHeightAtPoint(status float32, point corefoundation.CGPoint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setHeight:atPoint:"), status, point)
+	objc.Send[struct{}](a.ID, objc.Sel("setHeight:atPoint:"), status, point)
 }
 
 // Retrieves the height of an individual pin on the braille display.
@@ -211,10 +211,10 @@ func (a AXBrailleMap) HeightAtPoint(point corefoundation.CGPoint) float32 {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXBrailleMap/present(_:)
 func (a AXBrailleMap) PresentImage(image coregraphics.CGImageRef) {
-	objc.Send[objc.ID](a.ID, objc.Sel("presentImage:"), image)
+	objc.Send[struct{}](a.ID, objc.Sel("presentImage:"), image)
 }
 func (a AXBrailleMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The number of pins in each dimension of the braille display.

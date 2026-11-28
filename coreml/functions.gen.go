@@ -128,7 +128,9 @@ func BindFunc(fptr any, name string) (err error) {
 var _mLAllComputeDevices func() objc.ID
 var _mLAllComputeDevicesErr error
 
-func tryMLAllComputeDevices() ([]MLComputeDeviceProtocolObject, error) {
+// TryMLAllComputeDevices is like [MLAllComputeDevices] but returns an error
+// instead of panicking if MLAllComputeDevices is unavailable at run time.
+func TryMLAllComputeDevices() ([]MLComputeDeviceProtocolObject, error) {
 	if _mLAllComputeDevices == nil {
 		return nil, symbolCallError("MLAllComputeDevices", "14.0", _mLAllComputeDevicesErr)
 	}
@@ -147,9 +149,12 @@ func tryMLAllComputeDevices() ([]MLComputeDeviceProtocolObject, error) {
 
 // MLAllComputeDevices returns an array that contains all of the compute devices that are accessible.
 //
+// It panics if MLAllComputeDevices is unavailable at run time;
+// use [TryMLAllComputeDevices] to get an error instead.
+//
 // See: https://developer.apple.com/documentation/CoreML/MLAllComputeDevices
 func MLAllComputeDevices() []MLComputeDeviceProtocolObject {
-	result, callErr := tryMLAllComputeDevices()
+	result, callErr := TryMLAllComputeDevices()
 	if callErr != nil {
 		panic(callErr)
 	}

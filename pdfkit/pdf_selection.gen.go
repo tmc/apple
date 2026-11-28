@@ -177,7 +177,7 @@ type IPDFSelection interface {
 
 	ExtendSelectionForLineBoundaries()
 	NumberOfTextRangesOnPage(page IPDFPage) uint
-	RangeAtIndexOnPage(index uint, page IPDFPage) foundation.NSRange
+	RangeAtIndexOnPage(index uint, page IPDFPage) foundation.Range
 }
 
 // Init initializes the instance.
@@ -270,7 +270,7 @@ func (p PDFSelection) SelectionsByLine() []PDFSelection {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/add(_:)-8c2r
 func (p PDFSelection) AddSelection(selection IPDFSelection) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addSelection:"), selection)
+	objc.Send[struct{}](p.ID, objc.Sel("addSelection:"), selection)
 }
 
 // Adds the specified array of selections to the receiving selection.
@@ -285,7 +285,7 @@ func (p PDFSelection) AddSelection(selection IPDFSelection) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/add(_:)-3fyld
 func (p PDFSelection) AddSelections(selections []PDFSelection) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addSelections:"), objectivec.IObjectSliceToNSArray(selections))
+	objc.Send[struct{}](p.ID, objc.Sel("addSelections:"), objectivec.IObjectSliceToNSArray(selections))
 }
 
 // Extends the selection from its end toward the end of the document.
@@ -297,7 +297,7 @@ func (p PDFSelection) AddSelections(selections []PDFSelection) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/extend(atEnd:)
 func (p PDFSelection) ExtendSelectionAtEnd(succeed int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("extendSelectionAtEnd:"), succeed)
+	objc.Send[struct{}](p.ID, objc.Sel("extendSelectionAtEnd:"), succeed)
 }
 
 // Extends the selection from its start toward the beginning of the document.
@@ -309,7 +309,7 @@ func (p PDFSelection) ExtendSelectionAtEnd(succeed int) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/extend(atStart:)
 func (p PDFSelection) ExtendSelectionAtStart(precede int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("extendSelectionAtStart:"), precede)
+	objc.Send[struct{}](p.ID, objc.Sel("extendSelectionAtStart:"), precede)
 }
 
 // Calls [PDFSelection.DrawForPageWithBoxActive] with a default value for box
@@ -323,7 +323,7 @@ func (p PDFSelection) ExtendSelectionAtStart(precede int) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/draw(for:active:)
 func (p PDFSelection) DrawForPageActive(page IPDFPage, active bool) {
-	objc.Send[objc.ID](p.ID, objc.Sel("drawForPage:active:"), page, active)
+	objc.Send[struct{}](p.ID, objc.Sel("drawForPage:active:"), page, active)
 }
 
 // Draws the selection relative to the origin of the specified box in page
@@ -341,12 +341,12 @@ func (p PDFSelection) DrawForPageActive(page IPDFPage, active bool) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/draw(for:with:active:)
 func (p PDFSelection) DrawForPageWithBoxActive(page IPDFPage, box PDFDisplayBox, active bool) {
-	objc.Send[objc.ID](p.ID, objc.Sel("drawForPage:withBox:active:"), page, box, active)
+	objc.Send[struct{}](p.ID, objc.Sel("drawForPage:withBox:active:"), page, box, active)
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/extendForLineBoundaries()
 func (p PDFSelection) ExtendSelectionForLineBoundaries() {
-	objc.Send[objc.ID](p.ID, objc.Sel("extendSelectionForLineBoundaries"))
+	objc.Send[struct{}](p.ID, objc.Sel("extendSelectionForLineBoundaries"))
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/numberOfTextRanges(on:)
@@ -356,9 +356,9 @@ func (p PDFSelection) NumberOfTextRangesOnPage(page IPDFPage) uint {
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFSelection/range(at:on:)
-func (p PDFSelection) RangeAtIndexOnPage(index uint, page IPDFPage) foundation.NSRange {
+func (p PDFSelection) RangeAtIndexOnPage(index uint, page IPDFPage) foundation.Range {
 	rv := objc.Send[foundation.NSRange](p.ID, objc.Sel("rangeAtIndex:onPage:"), index, page)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the array of pages contained in the selection.

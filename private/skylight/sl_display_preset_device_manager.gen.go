@@ -102,7 +102,7 @@ func NewSLDisplayPresetDeviceManager() SLDisplayPresetDeviceManager {
 }
 
 func (s SLDisplayPresetDeviceManager) _serviceAdded(added uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_serviceAdded:"), added)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_serviceAdded:"), added)
 }
 
 // ServiceAdded is an exported wrapper for the private method _serviceAdded.
@@ -120,7 +120,7 @@ func (s SLDisplayPresetDeviceManager) CanServiceAdded() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_serviceAdded:"))
 }
 func (s SLDisplayPresetDeviceManager) _serviceRemoved(removed uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_serviceRemoved:"), removed)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_serviceRemoved:"), removed)
 }
 
 // ServiceRemoved is an exported wrapper for the private method _serviceRemoved.
@@ -143,10 +143,10 @@ func (s SLDisplayPresetDeviceManager) CopyDevices() objectivec.IObject {
 }
 func (s SLDisplayPresetDeviceManager) StartWithBlockOnQueue(block VoidHandler, queue objectivec.IObject) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startWithBlock:onQueue:"), _block0, queue)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("startWithBlock:onQueue:"), _block0, queue)
 }
 func (s SLDisplayPresetDeviceManager) Stop() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("stop"))
 }
 
 func (_SLDisplayPresetDeviceManagerClass SLDisplayPresetDeviceManagerClass) DebugDeferArrivalSeconds() float32 {
@@ -158,5 +158,5 @@ func (_SLDisplayPresetDeviceManagerClass SLDisplayPresetDeviceManagerClass) Inst
 	return objectivec.Object{ID: rv}
 }
 func (_SLDisplayPresetDeviceManagerClass SLDisplayPresetDeviceManagerClass) SetDebugDeferArrivalSeconds(seconds float32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SLDisplayPresetDeviceManagerClass.class), objc.Sel("setDebugDeferArrivalSeconds:"), seconds)
+	objc.SendIfResponds[struct{}](objc.ID(_SLDisplayPresetDeviceManagerClass.class), objc.Sel("setDebugDeferArrivalSeconds:"), seconds)
 }

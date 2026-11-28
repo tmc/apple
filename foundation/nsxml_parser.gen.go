@@ -380,7 +380,7 @@ func (x XMLParser) Parse() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLParser/abortParsing()
 func (x XMLParser) AbortParsing() {
-	objc.Send[objc.ID](x.ID, objc.Sel("abortParsing"))
+	objc.Send[struct{}](x.ID, objc.Sel("abortParsing"))
 }
 
 // A delegate object that receives messages about the parsing process.

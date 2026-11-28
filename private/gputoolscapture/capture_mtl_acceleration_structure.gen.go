@@ -292,7 +292,7 @@ func (c CaptureMTLAccelerationStructure) IsWriteComplete() bool {
 	return rv
 }
 func (c CaptureMTLAccelerationStructure) MakeAliasable() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("makeAliasable"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("makeAliasable"))
 }
 func (c CaptureMTLAccelerationStructure) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
@@ -303,10 +303,10 @@ func (c CaptureMTLAccelerationStructure) SetPurgeableState(state uint64) uint64 
 	return rv
 }
 func (c CaptureMTLAccelerationStructure) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLAccelerationStructure) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
 func (c CaptureMTLAccelerationStructure) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLAccelerationStructure {
 	rv := objc.SendIfResponds[CaptureMTLAccelerationStructure](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

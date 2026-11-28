@@ -142,7 +142,7 @@ func NewPPSSubmissionRecord() PPSSubmissionRecord {
 }
 
 func (p PPSSubmissionRecord) Cleanup() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanup"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cleanup"))
 }
 
 func (p PPSSubmissionRecord) ContextDictionary() foundation.INSDictionary {

@@ -131,10 +131,10 @@ func (g GTMTLReplayActivity) MessageSerial() uint32 {
 	return rv
 }
 func (g GTMTLReplayActivity) OutputToLog(log objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("outputToLog:"), log)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("outputToLog:"), log)
 }
 func (g GTMTLReplayActivity) SignpostIntervalBegin(begin uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("signpostIntervalBegin:"), begin)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("signpostIntervalBegin:"), begin)
 }
 func (g GTMTLReplayActivity) Summary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("summary"))

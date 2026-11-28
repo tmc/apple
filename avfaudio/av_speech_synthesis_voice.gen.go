@@ -227,7 +227,7 @@ func (s AVSpeechSynthesisVoice) InitWithCoder(coder foundation.INSCoder) AVSpeec
 	return rv
 }
 func (s AVSpeechSynthesisVoice) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Retrieves all available voices on the device.

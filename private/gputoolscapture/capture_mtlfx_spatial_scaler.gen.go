@@ -197,17 +197,17 @@ func NewCaptureMTLFXSpatialScalerWithBaseObjectCaptureDevice(object objectivec.I
 }
 
 func (c CaptureMTLFXSpatialScaler) EncodeToCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
 }
 func (c CaptureMTLFXSpatialScaler) EncodeToCommandQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeToCommandQueue:"), queue)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeToCommandQueue:"), queue)
 }
 func (c CaptureMTLFXSpatialScaler) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFXSpatialScaler) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLFXSpatialScaler) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFXSpatialScaler {
 	rv := objc.SendIfResponds[CaptureMTLFXSpatialScaler](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

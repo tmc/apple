@@ -182,7 +182,7 @@ func NewXRVMRegionWithCoder(coder objectivec.IObject) XRVMRegion {
 }
 
 func (x XRVMRegion) _setResidentDirtySwappedSpeculative(resident uint32, dirty uint32, swapped uint32, speculative uint32) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_setResident:dirty:swapped:speculative:"), resident, dirty, swapped, speculative)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_setResident:dirty:swapped:speculative:"), resident, dirty, swapped, speculative)
 }
 
 // SetResidentDirtySwappedSpeculative is an exported wrapper for the private method _setResidentDirtySwappedSpeculative.
@@ -216,7 +216,7 @@ func (x XRVMRegion) DisplayType() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (x XRVMRegion) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (x XRVMRegion) IsAdjacentTo(to objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("isAdjacentTo:"), to)
@@ -255,10 +255,10 @@ func (x XRVMRegion) ResidentSize() uint64 {
 	return rv
 }
 func (x XRVMRegion) SetAddressSize(address uint64, size uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("setAddress:size:"), address, size)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setAddress:size:"), address, size)
 }
 func (x XRVMRegion) SetPathType(path objectivec.IObject, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("setPath:type:"), path, type_)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setPath:type:"), path, type_)
 }
 func (x XRVMRegion) SwappedSize() uint64 {
 	rv := objc.SendIfResponds[uint64](x.ID, objc.Sel("swappedSize"))

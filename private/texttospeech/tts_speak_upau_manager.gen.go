@@ -84,5 +84,5 @@ func (_TTSSpeakUPAUManagerClass TTSSpeakUPAUManagerClass) Component() audiotoolb
 	return audiotoolbox.AudioComponentDescription(rv)
 }
 func (_TTSSpeakUPAUManagerClass TTSSpeakUPAUManagerClass) RegisterAU() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSpeakUPAUManagerClass.class), objc.Sel("registerAU"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSpeakUPAUManagerClass.class), objc.Sel("registerAU"))
 }

@@ -311,7 +311,7 @@ func (k MPSKernel) CopyWithZoneDevice(zone unsafe.Pointer, device metal.MTLDevic
 	return MPSKernelFromID(rv)
 }
 func (k MPSKernel) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](k.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](k.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The set of options used to run the kernel.

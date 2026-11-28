@@ -128,7 +128,7 @@ func (a AXBrailleTranslationResult) InitWithCoder(coder foundation.INSCoder) AXB
 	return rv
 }
 func (a AXBrailleTranslationResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The resulting string after translation or back-translation.

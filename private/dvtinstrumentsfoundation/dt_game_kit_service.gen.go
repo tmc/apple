@@ -100,7 +100,7 @@ func NewDTGameKitServiceWithChannel(channel objectivec.IObject) DTGameKitService
 }
 
 func (d DTGameKitService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTGameKitService) InitWithChannel(channel objectivec.IObject) DTGameKitService {
 	rv := objc.SendIfResponds[DTGameKitService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -108,5 +108,5 @@ func (d DTGameKitService) InitWithChannel(channel objectivec.IObject) DTGameKitS
 }
 
 func (_DTGameKitServiceClass DTGameKitServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTGameKitServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTGameKitServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }

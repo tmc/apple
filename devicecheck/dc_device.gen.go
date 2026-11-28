@@ -153,7 +153,7 @@ func NewDCDevice() DCDevice {
 // See: https://developer.apple.com/documentation/DeviceCheck/DCDevice/generateToken(completionHandler:)
 func (d DCDevice) GenerateTokenWithCompletionHandler(completion DataErrorHandler) {
 	_block0, _ := NewDataErrorBlock(completion)
-	objc.Send[objc.ID](d.ID, objc.Sel("generateTokenWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("generateTokenWithCompletionHandler:"), _block0)
 }
 
 // A Boolean value that indicates whether the device supports the DeviceCheck

@@ -113,7 +113,7 @@ func NewPlugIn() CIPlugIn {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIPlugIn/loadNonExecutablePlugIns()
 func (_CIPlugInClass CIPlugInClass) LoadNonExecutablePlugIns() {
-	objc.Send[objc.ID](objc.ID(_CIPlugInClass.class), objc.Sel("loadNonExecutablePlugIns"))
+	objc.Send[struct{}](objc.ID(_CIPlugInClass.class), objc.Sel("loadNonExecutablePlugIns"))
 }
 
 // Loads a non-executable plug-in specified by its URL.
@@ -126,5 +126,5 @@ func (_CIPlugInClass CIPlugInClass) LoadNonExecutablePlugIns() {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIPlugIn/loadNonExecutablePlugIn(_:)
 func (_CIPlugInClass CIPlugInClass) LoadNonExecutablePlugIn(url foundation.NSURL) {
-	objc.Send[objc.ID](objc.ID(_CIPlugInClass.class), objc.Sel("loadNonExecutablePlugIn:"), url)
+	objc.Send[struct{}](objc.ID(_CIPlugInClass.class), objc.Sel("loadNonExecutablePlugIn:"), url)
 }

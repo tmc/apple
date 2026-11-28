@@ -285,7 +285,7 @@ func NewGLKBaseEffect() GLKBaseEffect {
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKNamedEffect/prepareToDraw()
 func (g GLKBaseEffect) PrepareToDraw() {
-	objc.Send[objc.ID](g.ID, objc.Sel("prepareToDraw"))
+	objc.Send[struct{}](g.ID, objc.Sel("prepareToDraw"))
 }
 
 // A string used to name your effect.

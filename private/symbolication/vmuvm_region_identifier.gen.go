@@ -191,7 +191,7 @@ func NewVMUVMRegionIdentifierWithVMUTaskOptions(vMUTask objectivec.IObject, opti
 }
 
 func (v VMUVMRegionIdentifier) _computeStatistics(statistics unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_computeStatistics:"), statistics)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_computeStatistics:"), statistics)
 }
 
 // ComputeStatistics is an exported wrapper for the private method _computeStatistics.

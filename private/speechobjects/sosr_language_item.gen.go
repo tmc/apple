@@ -152,10 +152,10 @@ func (_SOSRLanguageItemClass SOSRLanguageItemClass) PreferredDictationLocaleIden
 	return objectivec.Object{ID: rv}
 }
 func (_SOSRLanguageItemClass SOSRLanguageItemClass) SetVisibilityValueForLocaleIdentifierUsingOffline(value uint64, identifier objectivec.IObject, offline bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOSRLanguageItemClass.class), objc.Sel("setVisibilityValue:forLocaleIdentifier:usingOffline:"), value, identifier, offline)
+	objc.SendIfResponds[struct{}](objc.ID(_SOSRLanguageItemClass.class), objc.Sel("setVisibilityValue:forLocaleIdentifier:usingOffline:"), value, identifier, offline)
 }
 func (_SOSRLanguageItemClass SOSRLanguageItemClass) SetVisibleSRLanguageItemsTableUsingOffline(table objectivec.IObject, offline bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOSRLanguageItemClass.class), objc.Sel("setVisibleSRLanguageItemsTable:usingOffline:"), table, offline)
+	objc.SendIfResponds[struct{}](objc.ID(_SOSRLanguageItemClass.class), objc.Sel("setVisibleSRLanguageItemsTable:usingOffline:"), table, offline)
 }
 func (_SOSRLanguageItemClass SOSRLanguageItemClass) TagNameFromLocaleIdentifier(identifier objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SOSRLanguageItemClass.class), objc.Sel("tagNameFromLocaleIdentifier:"), identifier)

@@ -206,7 +206,7 @@ func (w WebBackForwardList) PageCacheSize() uint {
 //
 // See: https://developer.apple.com/documentation/WebKit/WebBackForwardList/setPageCacheSize(_:)
 func (w WebBackForwardList) SetPageCacheSize(size uint) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setPageCacheSize:"), size)
+	objc.Send[struct{}](w.ID, objc.Sel("setPageCacheSize:"), size)
 }
 
 // The item that precedes the current item in the back-forward list.

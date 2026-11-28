@@ -176,7 +176,7 @@ func (d DTAssetProviderService) CanBestChannelForRequestWithIdentifier() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_bestChannelForRequestWithIdentifier:"))
 }
 func (d DTAssetProviderService) _completeResponseOnChannelWithIdentifier(channel objectivec.IObject, identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_completeResponseOnChannel:withIdentifier:"), channel, identifier)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_completeResponseOnChannel:withIdentifier:"), channel, identifier)
 }
 
 // CompleteResponseOnChannelWithIdentifier is an exported wrapper for the private method _completeResponseOnChannelWithIdentifier.
@@ -243,20 +243,20 @@ func (d DTAssetProviderService) HasCancelledRequestWithIdentifierOnChannel(ident
 	return rv
 }
 func (d DTAssetProviderService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTAssetProviderService) RegisterManifestForApplicationAtPathOnPort(path objectivec.IObject, port uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("registerManifestForApplicationAtPath:onPort:"), path, port)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("registerManifestForApplicationAtPath:onPort:"), path, port)
 }
 func (d DTAssetProviderService) ServeDataFromFileForRequestIdentifier(file objectivec.IObject, identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serveDataFromFile:forRequestIdentifier:"), file, identifier)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("serveDataFromFile:forRequestIdentifier:"), file, identifier)
 }
 func (d DTAssetProviderService) ServeDataFromFileHandleForRequestIdentifier(handle objectivec.IObject, identifier objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("serveDataFromFileHandle:forRequestIdentifier:"), handle, identifier)
 	return rv
 }
 func (d DTAssetProviderService) ServeDataFromZippedDirectoryForRequestIdentifier(directory objectivec.IObject, identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serveDataFromZippedDirectory:forRequestIdentifier:"), directory, identifier)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("serveDataFromZippedDirectory:forRequestIdentifier:"), directory, identifier)
 }
 func (d DTAssetProviderService) ServeDataWithResultFromZippedDirectoryForRequestIdentifier(directory objectivec.IObject, identifier objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("serveDataWithResultFromZippedDirectory:forRequestIdentifier:"), directory, identifier)
@@ -264,11 +264,11 @@ func (d DTAssetProviderService) ServeDataWithResultFromZippedDirectoryForRequest
 }
 func (d DTAssetProviderService) StartServerOnDeviceWithCompletion(completion VoidHandler) {
 	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startServerOnDeviceWithCompletion:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startServerOnDeviceWithCompletion:"), _block0)
 }
 func (d DTAssetProviderService) StartServingAssetsForAppWithPathWithCompletion(path objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startServingAssetsForAppWithPath:withCompletion:"), path, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startServingAssetsForAppWithPath:withCompletion:"), path, _block1)
 }
 func (d DTAssetProviderService) InitWithChannel(channel objectivec.IObject) DTAssetProviderService {
 	rv := objc.SendIfResponds[DTAssetProviderService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -281,19 +281,19 @@ func (_DTAssetProviderServiceClass DTAssetProviderServiceClass) AssetManifestPat
 }
 func (_DTAssetProviderServiceClass DTAssetProviderServiceClass) AssetProviderWithConnectionWorkingDirectoryCompletion(connection objectivec.IObject, directory objectivec.IObject, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("assetProviderWithConnection:workingDirectory:completion:"), connection, directory, _block2)
+	objc.SendIfResponds[struct{}](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("assetProviderWithConnection:workingDirectory:completion:"), connection, directory, _block2)
 }
 func (_DTAssetProviderServiceClass DTAssetProviderServiceClass) BeginProvidingAssetsForApplicationOnChannelCompletion(application objectivec.IObject, channel objectivec.IObject, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("beginProvidingAssetsForApplication:onChannel:completion:"), application, channel, _block2)
+	objc.SendIfResponds[struct{}](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("beginProvidingAssetsForApplication:onChannel:completion:"), application, channel, _block2)
 }
 func (_DTAssetProviderServiceClass DTAssetProviderServiceClass) BeginProvidingAssetsForLocalApplicationConnectionCompletion(application objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("beginProvidingAssetsForLocalApplication:connection:completion:"), application, connection, _block2)
+	objc.SendIfResponds[struct{}](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("beginProvidingAssetsForLocalApplication:connection:completion:"), application, connection, _block2)
 }
 func (_DTAssetProviderServiceClass DTAssetProviderServiceClass) BeginProvidingAssetsForRemoteApplicationWorkingDirectoryConnectionCompletion(application objectivec.IObject, directory objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
 	_block3, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("beginProvidingAssetsForRemoteApplication:workingDirectory:connection:completion:"), application, directory, connection, _block3)
+	objc.SendIfResponds[struct{}](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("beginProvidingAssetsForRemoteApplication:workingDirectory:connection:completion:"), application, directory, connection, _block3)
 }
 func (_DTAssetProviderServiceClass DTAssetProviderServiceClass) ShouldStartAssetServerForApplication(application objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_DTAssetProviderServiceClass.class), objc.Sel("shouldStartAssetServerForApplication:"), application)

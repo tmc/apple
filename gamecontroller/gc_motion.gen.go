@@ -93,6 +93,11 @@ func (gc GCMotionClass) Alloc() GCMotion {
 // # Setting Snapshot Values
 //
 //   - [GCMotion.SetStateFromMotion]: Copies the input values from a specified motion profile to a snapshot of a motion profile.
+//   - [GCMotion.SetAttitude]: Sets the controller’s attitude.
+//   - [GCMotion.SetRotationRate]: Sets the controller’s rotation rate.
+//   - [GCMotion.SetAcceleration]: Sets the total acceleration of the controller that includes gravity and the user’s acceleration.
+//   - [GCMotion.SetGravity]: Sets the controller’s gravity data.
+//   - [GCMotion.SetUserAcceleration]: Sets the acceleration the user applies to the controller.
 //
 // See: https://developer.apple.com/documentation/GameController/GCMotion
 type GCMotion struct {
@@ -147,6 +152,11 @@ func GCMotionFromID(id objc.ID) GCMotion {
 // # Setting Snapshot Values
 //
 //   - [IGCMotion.SetStateFromMotion]: Copies the input values from a specified motion profile to a snapshot of a motion profile.
+//   - [IGCMotion.SetAttitude]: Sets the controller’s attitude.
+//   - [IGCMotion.SetRotationRate]: Sets the controller’s rotation rate.
+//   - [IGCMotion.SetAcceleration]: Sets the total acceleration of the controller that includes gravity and the user’s acceleration.
+//   - [IGCMotion.SetGravity]: Sets the controller’s gravity data.
+//   - [IGCMotion.SetUserAcceleration]: Sets the acceleration the user applies to the controller.
 //
 // See: https://developer.apple.com/documentation/GameController/GCMotion
 type IGCMotion interface {
@@ -202,6 +212,16 @@ type IGCMotion interface {
 
 	// Copies the input values from a specified motion profile to a snapshot of a motion profile.
 	SetStateFromMotion(motion IGCMotion)
+	// Sets the controller’s attitude.
+	SetAttitude(attitude GCQuaternion)
+	// Sets the controller’s rotation rate.
+	SetRotationRate(rotationRate GCRotationRate)
+	// Sets the total acceleration of the controller that includes gravity and the user’s acceleration.
+	SetAcceleration(acceleration GCAcceleration)
+	// Sets the controller’s gravity data.
+	SetGravity(gravity GCAcceleration)
+	// Sets the acceleration the user applies to the controller.
+	SetUserAcceleration(userAcceleration GCAcceleration)
 }
 
 // Init initializes the instance.
@@ -230,7 +250,54 @@ func NewGCMotion() GCMotion {
 //
 // See: https://developer.apple.com/documentation/GameController/GCMotion/setStateFrom(_:)
 func (g GCMotion) SetStateFromMotion(motion IGCMotion) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setStateFromMotion:"), motion)
+	objc.Send[struct{}](g.ID, objc.Sel("setStateFromMotion:"), motion)
+}
+
+// Sets the controller’s attitude.
+//
+// attitude: The orientation of a body relative to the controller’s reference frame.
+//
+// See: https://developer.apple.com/documentation/GameController/GCMotion/setAttitude(_:)
+func (g GCMotion) SetAttitude(attitude GCQuaternion) {
+	objc.Send[struct{}](g.ID, objc.Sel("setAttitude:"), attitude)
+}
+
+// Sets the controller’s rotation rate.
+//
+// rotationRate: A gyroscopic measurement of the controller’s rotation around the x, y,
+// and z axes.
+//
+// See: https://developer.apple.com/documentation/GameController/GCMotion/setRotationRate(_:)
+func (g GCMotion) SetRotationRate(rotationRate GCRotationRate) {
+	objc.Send[struct{}](g.ID, objc.Sel("setRotationRate:"), rotationRate)
+}
+
+// Sets the total acceleration of the controller that includes gravity and the
+// user’s acceleration.
+//
+// acceleration: The total acceleration of the controller.
+//
+// See: https://developer.apple.com/documentation/GameController/GCMotion/setAcceleration(_:)
+func (g GCMotion) SetAcceleration(acceleration GCAcceleration) {
+	objc.Send[struct{}](g.ID, objc.Sel("setAcceleration:"), acceleration)
+}
+
+// Sets the controller’s gravity data.
+//
+// gravity: A gravity acceleration vector from the controller’s reference frame.
+//
+// See: https://developer.apple.com/documentation/GameController/GCMotion/setGravity(_:)
+func (g GCMotion) SetGravity(gravity GCAcceleration) {
+	objc.Send[struct{}](g.ID, objc.Sel("setGravity:"), gravity)
+}
+
+// Sets the acceleration the user applies to the controller.
+//
+// userAcceleration: The acceleration that the user applies.
+//
+// See: https://developer.apple.com/documentation/GameController/GCMotion/setUserAcceleration(_:)
+func (g GCMotion) SetUserAcceleration(userAcceleration GCAcceleration) {
+	objc.Send[struct{}](g.ID, objc.Sel("setUserAcceleration:"), userAcceleration)
 }
 
 // The controller for the profile.

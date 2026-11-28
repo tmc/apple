@@ -272,7 +272,7 @@ func NewGCExtendedGamepad() GCExtendedGamepad {
 //
 // See: https://developer.apple.com/documentation/GameController/GCExtendedGamepad/setStateFrom(_:)
 func (g GCExtendedGamepad) SetStateFromExtendedGamepad(extendedGamepad IGCExtendedGamepad) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setStateFromExtendedGamepad:"), extendedGamepad)
+	objc.Send[struct{}](g.ID, objc.Sel("setStateFromExtendedGamepad:"), extendedGamepad)
 }
 
 // The controller for the profile.

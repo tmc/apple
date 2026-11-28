@@ -112,8 +112,8 @@ type IAVFragmentedAssetMinder interface {
 	// Topic: Configuring the minding interval
 
 	// An interval that specifies when to perform a check for additional fragments.
-	MindingInterval() foundation.NSTimeInterval
-	SetMindingInterval(value foundation.NSTimeInterval)
+	MindingInterval() foundation.TimeInterval
+	SetMindingInterval(value foundation.TimeInterval)
 
 	// Topic: Inspecting a fragment asset
 
@@ -204,7 +204,7 @@ func (f AVFragmentedAssetMinder) InitWithAssetMindingInterval(asset IAVAsset, mi
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedAssetMinder/addFragmentedAsset(_:)
 func (f AVFragmentedAssetMinder) AddFragmentedAsset(asset IAVAsset) {
-	objc.Send[objc.ID](f.ID, objc.Sel("addFragmentedAsset:"), asset)
+	objc.Send[struct{}](f.ID, objc.Sel("addFragmentedAsset:"), asset)
 }
 
 // Removes a fragmented asset from the array of minded assets.
@@ -213,7 +213,7 @@ func (f AVFragmentedAssetMinder) AddFragmentedAsset(asset IAVAsset) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedAssetMinder/removeFragmentedAsset(_:)
 func (f AVFragmentedAssetMinder) RemoveFragmentedAsset(asset IAVAsset) {
-	objc.Send[objc.ID](f.ID, objc.Sel("removeFragmentedAsset:"), asset)
+	objc.Send[struct{}](f.ID, objc.Sel("removeFragmentedAsset:"), asset)
 }
 
 // Creates a fragmented asset minder containing the specified asset and
@@ -242,11 +242,11 @@ func (_AVFragmentedAssetMinderClass AVFragmentedAssetMinderClass) FragmentedAsse
 // The default interval in `10.0` seconds.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedAssetMinder/mindingInterval
-func (f AVFragmentedAssetMinder) MindingInterval() foundation.NSTimeInterval {
+func (f AVFragmentedAssetMinder) MindingInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](f.ID, objc.Sel("mindingInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (f AVFragmentedAssetMinder) SetMindingInterval(value foundation.NSTimeInterval) {
+func (f AVFragmentedAssetMinder) SetMindingInterval(value foundation.TimeInterval) {
 	objc.Send[struct{}](f.ID, objc.Sel("setMindingInterval:"), value)
 }
 

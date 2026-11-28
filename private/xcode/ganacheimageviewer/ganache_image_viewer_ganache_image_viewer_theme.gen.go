@@ -79,5 +79,5 @@ func NewGanacheImageViewerGanacheImageViewerTheme() GanacheImageViewerGanacheIma
 }
 
 func (_GanacheImageViewerGanacheImageViewerThemeClass GanacheImageViewerGanacheImageViewerThemeClass) SetShared(shared objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_GanacheImageViewerGanacheImageViewerThemeClass.class), objc.Sel("setShared:"), shared)
+	objc.SendIfResponds[struct{}](objc.ID(_GanacheImageViewerGanacheImageViewerThemeClass.class), objc.Sel("setShared:"), shared)
 }

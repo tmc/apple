@@ -242,7 +242,7 @@ func (p VNPoint) InitWithCoder(coder foundation.INSCoder) VNPoint {
 	return rv
 }
 func (p VNPoint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a point object that’s shifted by the X and Y offsets of the

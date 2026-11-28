@@ -466,7 +466,7 @@ func NewFontWithNameSize(fontName string, fontSize float64) NSFont {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/set()
 func (f NSFont) Set() {
-	objc.Send[objc.ID](f.ID, objc.Sel("set"))
+	objc.Send[struct{}](f.ID, objc.Sel("set"))
 }
 
 // Sets this font as the font for the specified graphics context.
@@ -481,7 +481,7 @@ func (f NSFont) Set() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/set(in:)
 func (f NSFont) SetInContext(graphicsContext INSGraphicsContext) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setInContext:"), graphicsContext)
+	objc.Send[struct{}](f.ID, objc.Sel("setInContext:"), graphicsContext)
 }
 
 // Returns the nominal spacing for the given glyph—the distance the current
@@ -531,7 +531,7 @@ func (f NSFont) BoundingRectForGlyph(glyph NSGlyph) corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/getAdvancements(_:forGlyphs:count:)
 func (f NSFont) GetAdvancementsForGlyphsCount(advancements foundation.NSSizeArray, glyphs []NSGlyph, glyphCount uint) {
-	objc.Send[objc.ID](f.ID, objc.Sel("getAdvancements:forGlyphs:count:"), advancements, objc.CArray(glyphs), glyphCount)
+	objc.Send[struct{}](f.ID, objc.Sel("getAdvancements:forGlyphs:count:"), advancements, objc.CArray(glyphs), glyphCount)
 }
 
 // Returns an array of the advancements for the specified packed glyphs and
@@ -545,7 +545,7 @@ func (f NSFont) GetAdvancementsForGlyphsCount(advancements foundation.NSSizeArra
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/getAdvancements(_:forPackedGlyphs:length:)
 func (f NSFont) GetAdvancementsForPackedGlyphsLength(advancements foundation.NSSizeArray, packedGlyphs unsafe.Pointer, length uint) {
-	objc.Send[objc.ID](f.ID, objc.Sel("getAdvancements:forPackedGlyphs:length:"), advancements, packedGlyphs, length)
+	objc.Send[struct{}](f.ID, objc.Sel("getAdvancements:forPackedGlyphs:length:"), advancements, packedGlyphs, length)
 }
 
 // Returns an array of the bounding rectangles for the specified glyphs
@@ -559,7 +559,7 @@ func (f NSFont) GetAdvancementsForPackedGlyphsLength(advancements foundation.NSS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/getBoundingRects(_:forGlyphs:count:)
 func (f NSFont) GetBoundingRectsForGlyphsCount(bounds foundation.NSRectArray, glyphs []NSGlyph, glyphCount uint) {
-	objc.Send[objc.ID](f.ID, objc.Sel("getBoundingRects:forGlyphs:count:"), bounds, objc.CArray(glyphs), glyphCount)
+	objc.Send[struct{}](f.ID, objc.Sel("getBoundingRects:forGlyphs:count:"), bounds, objc.CArray(glyphs), glyphCount)
 }
 
 // Returns the named encoded glyph, or –1 if the receiver contains no such
@@ -663,7 +663,7 @@ func (f NSFont) BoundingRectForCGGlyph(glyph coregraphics.CGGlyph) corefoundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/getAdvancements(_:forCGGlyphs:count:)
 func (f NSFont) GetAdvancementsForCGGlyphsCount(advancements foundation.NSSizeArray, glyphs []coregraphics.CGGlyph, glyphCount uint) {
-	objc.Send[objc.ID](f.ID, objc.Sel("getAdvancements:forCGGlyphs:count:"), advancements, objc.CArray(glyphs), glyphCount)
+	objc.Send[struct{}](f.ID, objc.Sel("getAdvancements:forCGGlyphs:count:"), advancements, objc.CArray(glyphs), glyphCount)
 }
 
 // Returns an array of the bounding rectangles for the specified glyphs
@@ -677,7 +677,7 @@ func (f NSFont) GetAdvancementsForCGGlyphsCount(advancements foundation.NSSizeAr
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/getBoundingRects(_:forCGGlyphs:count:)
 func (f NSFont) GetBoundingRectsForCGGlyphsCount(bounds foundation.NSRectArray, glyphs []coregraphics.CGGlyph, glyphCount uint) {
-	objc.Send[objc.ID](f.ID, objc.Sel("getBoundingRects:forCGGlyphs:count:"), bounds, objc.CArray(glyphs), glyphCount)
+	objc.Send[struct{}](f.ID, objc.Sel("getBoundingRects:forCGGlyphs:count:"), bounds, objc.CArray(glyphs), glyphCount)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(coder:)
@@ -686,7 +686,7 @@ func (f NSFont) InitWithCoder(coder foundation.INSCoder) NSFont {
 	return rv
 }
 func (f NSFont) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the font used by default for documents and other text under the
@@ -1071,7 +1071,7 @@ func (_NSFontClass NSFontClass) SystemFontSizeForControlSize(controlSize NSContr
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/setUser(_:)
 func (_NSFontClass NSFontClass) SetUserFont(font INSFont) {
-	objc.Send[objc.ID](objc.ID(_NSFontClass.class), objc.Sel("setUserFont:"), font)
+	objc.Send[struct{}](objc.ID(_NSFontClass.class), objc.Sel("setUserFont:"), font)
 }
 
 // Sets the font used by default for documents and other text under the
@@ -1085,7 +1085,7 @@ func (_NSFontClass NSFontClass) SetUserFont(font INSFont) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFont/setUserFixedPitch(_:)
 func (_NSFontClass NSFontClass) SetUserFixedPitchFont(font INSFont) {
-	objc.Send[objc.ID](objc.ID(_NSFontClass.class), objc.Sel("setUserFixedPitchFont:"), font)
+	objc.Send[struct{}](objc.ID(_NSFontClass.class), objc.Sel("setUserFixedPitchFont:"), font)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSFont/systemFont(ofSize:weight:width:)

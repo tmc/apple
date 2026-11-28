@@ -145,7 +145,7 @@ func (s MTLSharedTextureHandle) InitWithCoder(coder foundation.INSCoder) MTLShar
 	return rv
 }
 func (s MTLSharedTextureHandle) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The device object that created the texture.

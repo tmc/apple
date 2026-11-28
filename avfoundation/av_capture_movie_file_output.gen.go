@@ -256,7 +256,7 @@ func (c AVCaptureMovieFileOutput) OutputSettingsForConnection(connection IAVCapt
 // [Audio settings]: https://developer.apple.com/documentation/AVFoundation/audio-settings
 // [Video settings]: https://developer.apple.com/documentation/AVFoundation/video-settings
 func (c AVCaptureMovieFileOutput) SetOutputSettingsForConnection(outputSettings foundation.INSDictionary, connection IAVCaptureConnection) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setOutputSettings:forConnection:"), outputSettings, connection)
+	objc.Send[struct{}](c.ID, objc.Sel("setOutputSettings:forConnection:"), outputSettings, connection)
 }
 
 // Sets the camera switching behavior to use during recording.
@@ -287,7 +287,7 @@ func (c AVCaptureMovieFileOutput) SetOutputSettingsForConnection(outputSettings 
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureMovieFileOutput/setPrimaryConstituentDeviceSwitchingBehaviorForRecording(_:restrictedSwitchingBehaviorConditions:)
 func (c AVCaptureMovieFileOutput) SetPrimaryConstituentDeviceSwitchingBehaviorForRecordingRestrictedSwitchingBehaviorConditions(switchingBehavior AVCapturePrimaryConstituentDeviceSwitchingBehavior, restrictedSwitchingBehaviorConditions AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setPrimaryConstituentDeviceSwitchingBehaviorForRecording:restrictedSwitchingBehaviorConditions:"), switchingBehavior, restrictedSwitchingBehaviorConditions)
+	objc.Send[struct{}](c.ID, objc.Sel("setPrimaryConstituentDeviceSwitchingBehaviorForRecording:restrictedSwitchingBehaviorConditions:"), switchingBehavior, restrictedSwitchingBehaviorConditions)
 }
 
 // The number of seconds of output that are written per fragment.

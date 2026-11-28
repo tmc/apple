@@ -258,7 +258,7 @@ func (c NSCache) ObjectForKey(key objectivec.IObject) objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCache/setObject(_:forKey:)
 func (c NSCache) SetObjectForKey(obj objectivec.IObject, key objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setObject:forKey:"), obj, key)
+	objc.Send[struct{}](c.ID, objc.Sel("setObject:forKey:"), obj, key)
 }
 
 // Sets the value of the specified key in the cache, and associates the
@@ -290,7 +290,7 @@ func (c NSCache) SetObjectForKey(obj objectivec.IObject, key objectivec.IObject)
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCache/setObject(_:forKey:cost:)
 func (c NSCache) SetObjectForKeyCost(obj objectivec.IObject, key objectivec.IObject, g uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setObject:forKey:cost:"), obj, key, g)
+	objc.Send[struct{}](c.ID, objc.Sel("setObject:forKey:cost:"), obj, key, g)
 }
 
 // Removes the value of the specified key in the cache.
@@ -299,14 +299,14 @@ func (c NSCache) SetObjectForKeyCost(obj objectivec.IObject, key objectivec.IObj
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCache/removeObject(forKey:)
 func (c NSCache) RemoveObjectForKey(key objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeObjectForKey:"), key)
+	objc.Send[struct{}](c.ID, objc.Sel("removeObjectForKey:"), key)
 }
 
 // Empties the cache.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCache/removeAllObjects()
 func (c NSCache) RemoveAllObjects() {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeAllObjects"))
+	objc.Send[struct{}](c.ID, objc.Sel("removeAllObjects"))
 }
 
 // The name of the cache.

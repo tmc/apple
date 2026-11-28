@@ -109,7 +109,7 @@ func NewGTShaderProfilerRegisterPressureViewWithDictBinaryGpu(dict objectivec.IO
 }
 
 func (g GTShaderProfilerRegisterPressureView) LoadFromDict(dict objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("loadFromDict:"), dict)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("loadFromDict:"), dict)
 }
 func (g GTShaderProfilerRegisterPressureView) MaxTheoriticalOccupancy() float32 {
 	rv := objc.SendIfResponds[float32](g.ID, objc.Sel("maxTheoriticalOccupancy"))

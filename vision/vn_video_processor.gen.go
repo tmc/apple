@@ -242,5 +242,5 @@ func (v VNVideoProcessor) AnalyzeTimeRangeError(timeRange coremedia.CMTimeRange)
 //
 // See: https://developer.apple.com/documentation/Vision/VNVideoProcessor/cancel()
 func (v VNVideoProcessor) Cancel() {
-	objc.Send[objc.ID](v.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](v.ID, objc.Sel("cancel"))
 }

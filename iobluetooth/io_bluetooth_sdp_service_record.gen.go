@@ -451,7 +451,7 @@ func (b IOBluetoothSDPServiceRecord) RemoveServiceRecord() kernel.IOReturn {
 	return kernel.IOReturn(rv)
 }
 func (b IOBluetoothSDPServiceRecord) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Adds a service to the local SDP server.

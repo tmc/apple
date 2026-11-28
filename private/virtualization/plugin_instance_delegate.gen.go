@@ -106,10 +106,10 @@ func NewPluginInstanceDelegate() PluginInstanceDelegate {
 }
 
 func (p PluginInstanceDelegate) HandleConnectionError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleConnectionError:"), error_)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleConnectionError:"), error_)
 }
 func (p PluginInstanceDelegate) InvalidateConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("invalidateConnection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("invalidateConnection"))
 }
 
 func (p PluginInstanceDelegate) DebugDescription() string {

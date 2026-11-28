@@ -391,7 +391,7 @@ func (g MPSNNGraph) ReadCountForSourceStateAtIndex(index uint) uint {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/reloadFromDataSources()
 func (g MPSNNGraph) ReloadFromDataSources() {
-	objc.Send[objc.ID](g.ID, objc.Sel("reloadFromDataSources"))
+	objc.Send[struct{}](g.ID, objc.Sel("reloadFromDataSources"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNGraph/graphWithDevice:resultImage:resultImageIsNeeded:

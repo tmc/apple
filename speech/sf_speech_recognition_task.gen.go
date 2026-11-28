@@ -170,7 +170,7 @@ func NewSpeechRecognitionTask() SFSpeechRecognitionTask {
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognitionTask/cancel()
 func (s SFSpeechRecognitionTask) Cancel() {
-	objc.Send[objc.ID](s.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](s.ID, objc.Sel("cancel"))
 }
 
 // Stops accepting new audio and finishes processing on the audio input that
@@ -184,7 +184,7 @@ func (s SFSpeechRecognitionTask) Cancel() {
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognitionTask/finish()
 func (s SFSpeechRecognitionTask) Finish() {
-	objc.Send[objc.ID](s.ID, objc.Sel("finish"))
+	objc.Send[struct{}](s.ID, objc.Sel("finish"))
 }
 
 // A Boolean value that indicates whether the speech recognition task was

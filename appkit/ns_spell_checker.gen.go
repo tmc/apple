@@ -240,13 +240,13 @@ type INSSpellChecker interface {
 	// Returns the number of words in the specified string.
 	CountWordsInStringLanguage(stringToCount string, language string) int
 	// Starts the search for a misspelled word in `stringToCheck` starting at `startingOffset` within the string object.
-	CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.NSRange
+	CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.Range
 	// Starts the search for a misspelled word in a string starting at specified offset within the string.
-	CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.NSRange
+	CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.Range
 	// Initiates a grammatical analysis of a given string.
-	CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *foundation.NSArray) foundation.NSRange
+	CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *objc.ID) foundation.Range
 	// Requests unified text checking for the given range of the given string.
-	CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, orthography *foundation.NSOrthography, wordCount *int) []foundation.NSTextCheckingResult
+	CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, orthography *objc.ID, wordCount *int) []foundation.NSTextCheckingResult
 	// Requests that the string be checked in the background.
 	RequestCheckingOfStringRangeTypesOptionsInSpellDocumentWithTagCompletionHandler(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, completionHandler IntTextCheckingResultArrayOrthographyIntHandler) int
 	// Returns an array of possible substitutions for the specified string.
@@ -388,7 +388,7 @@ func (s NSSpellChecker) SetLanguage(language string) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/updateSpellingPanel(withGrammarString:detail:)
 func (s NSSpellChecker) UpdateSpellingPanelWithGrammarStringDetail(string_ string, detail foundation.INSDictionary) {
-	objc.Send[objc.ID](s.ID, objc.Sel("updateSpellingPanelWithGrammarString:detail:"), objc.String(string_), detail)
+	objc.Send[struct{}](s.ID, objc.Sel("updateSpellingPanelWithGrammarString:detail:"), objc.String(string_), detail)
 }
 
 // Updates the available panels to account for user changes.
@@ -400,7 +400,7 @@ func (s NSSpellChecker) UpdateSpellingPanelWithGrammarStringDetail(string_ strin
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/updatePanels()
 func (s NSSpellChecker) UpdatePanels() {
-	objc.Send[objc.ID](s.ID, objc.Sel("updatePanels"))
+	objc.Send[struct{}](s.ID, objc.Sel("updatePanels"))
 }
 
 // Returns the number of words in the specified string.
@@ -441,9 +441,9 @@ func (s NSSpellChecker) CountWordsInStringLanguage(stringToCount string, languag
 // Wrapping occurs, but no ignored-words dictionary is used.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/checkSpelling(of:startingAt:)
-func (s NSSpellChecker) CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.NSRange {
+func (s NSSpellChecker) CheckSpellingOfStringStartingAt(stringToCheck string, startingOffset int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("checkSpellingOfString:startingAt:"), objc.String(stringToCheck), startingOffset)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Starts the search for a misspelled word in a string starting at specified
@@ -478,9 +478,9 @@ func (s NSSpellChecker) CheckSpellingOfStringStartingAt(stringToCheck string, st
 // the count of words spellchecked in the string in `wordCount`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/checkSpelling(of:startingAt:language:wrap:inSpellDocumentWithTag:wordCount:)
-func (s NSSpellChecker) CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.NSRange {
+func (s NSSpellChecker) CheckSpellingOfStringStartingAtLanguageWrapInSpellDocumentWithTagWordCount(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, wordCount *int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("checkSpellingOfString:startingAt:language:wrap:inSpellDocumentWithTag:wordCount:"), objc.String(stringToCheck), startingOffset, objc.String(language), wrapFlag, tag, wordCount)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Initiates a grammatical analysis of a given string.
@@ -513,9 +513,9 @@ func (s NSSpellChecker) CheckSpellingOfStringStartingAtLanguageWrapInSpellDocume
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/checkGrammar(of:startingAt:language:wrap:inSpellDocumentWithTag:details:)
 //
 // [NSSpellServer]: https://developer.apple.com/documentation/Foundation/NSSpellServer
-func (s NSSpellChecker) CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *foundation.NSArray) foundation.NSRange {
+func (s NSSpellChecker) CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumentWithTagDetails(stringToCheck string, startingOffset int, language string, wrapFlag bool, tag int, details *objc.ID) foundation.Range {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("checkGrammarOfString:startingAt:language:wrap:inSpellDocumentWithTag:details:"), objc.String(stringToCheck), startingOffset, objc.String(language), wrapFlag, tag, unsafe.Pointer(details))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Requests unified text checking for the given range of the given string.
@@ -553,7 +553,7 @@ func (s NSSpellChecker) CheckGrammarOfStringStartingAtLanguageWrapInSpellDocumen
 // [NSTextCheckingResult.CheckingType]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult/CheckingType
 // [NSOrthography]: https://developer.apple.com/documentation/Foundation/NSOrthography
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
-func (s NSSpellChecker) CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, orthography *foundation.NSOrthography, wordCount *int) []foundation.NSTextCheckingResult {
+func (s NSSpellChecker) CheckStringRangeTypesOptionsInSpellDocumentWithTagOrthographyWordCount(stringToCheck string, range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary, tag int, orthography *objc.ID, wordCount *int) []foundation.NSTextCheckingResult {
 	rv := objc.Send[[]objc.ID](s.ID, objc.Sel("checkString:range:types:options:inSpellDocumentWithTag:orthography:wordCount:"), objc.String(stringToCheck), range_, checkingTypes, options, tag, unsafe.Pointer(orthography), wordCount)
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSTextCheckingResult {
 		return foundation.NSTextCheckingResultFromID(id)
@@ -636,7 +636,7 @@ func (s NSSpellChecker) GuessesForWordRangeInStringLanguageInSpellDocumentWithTa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/closeSpellDocument(withTag:)
 func (s NSSpellChecker) CloseSpellDocumentWithTag(tag int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("closeSpellDocumentWithTag:"), tag)
+	objc.Send[struct{}](s.ID, objc.Sel("closeSpellDocumentWithTag:"), tag)
 }
 
 // Instructs the spell checker to ignore all future occurrences of
@@ -649,7 +649,7 @@ func (s NSSpellChecker) CloseSpellDocumentWithTag(tag int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/ignoreWord(_:inSpellDocumentWithTag:)
 func (s NSSpellChecker) IgnoreWordInSpellDocumentWithTag(wordToIgnore string, tag int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("ignoreWord:inSpellDocumentWithTag:"), objc.String(wordToIgnore), tag)
+	objc.Send[struct{}](s.ID, objc.Sel("ignoreWord:inSpellDocumentWithTag:"), objc.String(wordToIgnore), tag)
 }
 
 // Returns the array of ignored words for a document identified by `tag`.
@@ -670,7 +670,7 @@ func (s NSSpellChecker) IgnoredWordsInSpellDocumentWithTag(tag int) []string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/setIgnoredWords(_:inSpellDocumentWithTag:)
 func (s NSSpellChecker) SetIgnoredWordsInSpellDocumentWithTag(words []string, tag int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setIgnoredWords:inSpellDocumentWithTag:"), objectivec.StringSliceToNSArray(words), tag)
+	objc.Send[struct{}](s.ID, objc.Sel("setIgnoredWords:inSpellDocumentWithTag:"), objectivec.StringSliceToNSArray(words), tag)
 }
 
 // Sets the string that appears in the misspelled word field, using the string
@@ -678,7 +678,7 @@ func (s NSSpellChecker) SetIgnoredWordsInSpellDocumentWithTag(words []string, ta
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/setWordFieldStringValue(_:)
 func (s NSSpellChecker) SetWordFieldStringValue(string_ string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setWordFieldStringValue:"), objc.String(string_))
+	objc.Send[struct{}](s.ID, objc.Sel("setWordFieldStringValue:"), objc.String(string_))
 }
 
 // Causes the spell checker to update the Spelling panel’s misspelled-word
@@ -693,7 +693,7 @@ func (s NSSpellChecker) SetWordFieldStringValue(string_ string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/updateSpellingPanel(withMisspelledWord:)
 func (s NSSpellChecker) UpdateSpellingPanelWithMisspelledWord(word string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("updateSpellingPanelWithMisspelledWord:"), objc.String(word))
+	objc.Send[struct{}](s.ID, objc.Sel("updateSpellingPanelWithMisspelledWord:"), objc.String(word))
 }
 
 // Provides a list of complete words that the user might be trying to type
@@ -739,7 +739,7 @@ func (s NSSpellChecker) HasLearnedWord(word string) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/unlearnWord(_:)
 func (s NSSpellChecker) UnlearnWord(word string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("unlearnWord:"), objc.String(word))
+	objc.Send[struct{}](s.ID, objc.Sel("unlearnWord:"), objc.String(word))
 }
 
 // Adds the word to the spell checker dictionary.
@@ -748,7 +748,7 @@ func (s NSSpellChecker) UnlearnWord(word string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/learnWord(_:)
 func (s NSSpellChecker) LearnWord(word string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("learnWord:"), objc.String(word))
+	objc.Send[struct{}](s.ID, objc.Sel("learnWord:"), objc.String(word))
 }
 
 // Returns the default values for quote replacement.
@@ -858,7 +858,7 @@ func (s NSSpellChecker) CorrectionForWordRangeInStringLanguageInSpellDocumentWit
 // [NSSpellChecker.CorrectionIndicatorType]: https://developer.apple.com/documentation/AppKit/NSSpellChecker/CorrectionIndicatorType
 func (s NSSpellChecker) ShowCorrectionIndicatorOfTypePrimaryStringAlternativeStringsForStringInRectViewCompletionHandler(type_ NSCorrectionIndicatorType, primaryString string, alternativeStrings []string, rectOfTypedString corefoundation.CGRect, view INSView, completionBlock StringHandler) {
 	_block5, _ := NewStringBlock(completionBlock)
-	objc.Send[objc.ID](s.ID, objc.Sel("showCorrectionIndicatorOfType:primaryString:alternativeStrings:forStringInRect:view:completionHandler:"), type_, objc.String(primaryString), alternativeStrings, rectOfTypedString, view, _block5)
+	objc.Send[struct{}](s.ID, objc.Sel("showCorrectionIndicatorOfType:primaryString:alternativeStrings:forStringInRect:view:completionHandler:"), type_, objc.String(primaryString), alternativeStrings, rectOfTypedString, view, _block5)
 }
 
 // Records the user response to the correction indicator being displayed.
@@ -888,7 +888,7 @@ func (s NSSpellChecker) ShowCorrectionIndicatorOfTypePrimaryStringAlternativeStr
 //
 // [NSSpellChecker.CorrectionResponse]: https://developer.apple.com/documentation/AppKit/NSSpellChecker/CorrectionResponse
 func (s NSSpellChecker) RecordResponseToCorrectionForWordLanguageInSpellDocumentWithTag(response NSCorrectionResponse, correction string, word string, language string, tag int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("recordResponse:toCorrection:forWord:language:inSpellDocumentWithTag:"), response, objc.String(correction), objc.String(word), objc.String(language), tag)
+	objc.Send[struct{}](s.ID, objc.Sel("recordResponse:toCorrection:forWord:language:inSpellDocumentWithTag:"), response, objc.String(correction), objc.String(word), objc.String(language), tag)
 }
 
 // Dismisses the correction indicator for the specified view.
@@ -897,7 +897,7 @@ func (s NSSpellChecker) RecordResponseToCorrectionForWordLanguageInSpellDocument
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/dismissCorrectionIndicator(for:)
 func (s NSSpellChecker) DismissCorrectionIndicatorForView(view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("dismissCorrectionIndicatorForView:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("dismissCorrectionIndicatorForView:"), view)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/deletesAutospaceBetweenString(_:andString:language:)
@@ -927,7 +927,7 @@ func (s NSSpellChecker) RequestCandidatesForSelectedRangeInStringTypesOptionsInS
 
 // See: https://developer.apple.com/documentation/AppKit/NSSpellChecker/showInlinePrediction(forCandidates:client:)
 func (s NSSpellChecker) ShowInlinePredictionForCandidatesClient(candidates []foundation.NSTextCheckingResult, client NSTextInputClient) {
-	objc.Send[objc.ID](s.ID, objc.Sel("showInlinePredictionForCandidates:client:"), objectivec.IObjectSliceToNSArray(candidates), client)
+	objc.Send[struct{}](s.ID, objc.Sel("showInlinePredictionForCandidates:client:"), objectivec.IObjectSliceToNSArray(candidates), client)
 }
 
 // Returns a guaranteed unique tag to use as the spell-document tag for a

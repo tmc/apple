@@ -164,34 +164,34 @@ func NewPLTimeReferenceDynamicWithTimeManagerEntryDefinitionKeyTimeReferenceType
 }
 
 func (p PLTimeReferenceDynamic) CheckForTimeChangeWithCurrentTime(time objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("checkForTimeChangeWithCurrentTime:"), time)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("checkForTimeChangeWithCurrentTime:"), time)
 }
 func (p PLTimeReferenceDynamic) InitializeOffsetHistoryWithEntries(entries objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeOffsetHistoryWithEntries:"), entries)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initializeOffsetHistoryWithEntries:"), entries)
 }
 func (p PLTimeReferenceDynamic) NewOffsetEntryWithCurrentTime() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("newOffsetEntryWithCurrentTime"))
 	return objectivec.Object{ID: rv}
 }
 func (p PLTimeReferenceDynamic) NotifyTimeChange(change float64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notifyTimeChange:"), change)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("notifyTimeChange:"), change)
 }
 func (p PLTimeReferenceDynamic) RegisterForClockSetNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForClockSetNotification"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForClockSetNotification"))
 }
 func (p PLTimeReferenceDynamic) RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:usingBlock:"), identifier, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:usingBlock:"), identifier, _block1)
 }
 func (p PLTimeReferenceDynamic) RegisterForTimeChangedNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForTimeChangedNotification"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForTimeChangedNotification"))
 }
 func (p PLTimeReferenceDynamic) ShouldQueryCurrentTime() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("shouldQueryCurrentTime"))
 	return rv
 }
 func (p PLTimeReferenceDynamic) UnregisterForTimeChangedCallbackWithIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("unregisterForTimeChangedCallbackWithIdentifier:"), identifier)
 }
 
 func (_PLTimeReferenceDynamicClass PLTimeReferenceDynamicClass) NearestDistanceFromDateToRegionWithStartDateAndEndDate(date objectivec.IObject, date2 objectivec.IObject, date3 objectivec.IObject) float64 {

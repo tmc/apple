@@ -545,7 +545,7 @@ func NewTextFinderWithCoder(coder foundation.INSCoder) NSTextFinder {
 //
 // [NSTextFinder.Action]: https://developer.apple.com/documentation/AppKit/NSTextFinder/Action
 func (t NSTextFinder) PerformAction(op NSTextFinderAction) {
-	objc.Send[objc.ID](t.ID, objc.Sel("performAction:"), op)
+	objc.Send[struct{}](t.ID, objc.Sel("performAction:"), op)
 }
 
 // Allows validation of the find action before performing.
@@ -591,7 +591,7 @@ func (t NSTextFinder) ValidateAction(op NSTextFinderAction) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFinder/cancelFindIndicator()
 func (t NSTextFinder) CancelFindIndicator() {
-	objc.Send[objc.ID](t.ID, objc.Sel("cancelFindIndicator"))
+	objc.Send[struct{}](t.ID, objc.Sel("cancelFindIndicator"))
 }
 
 // Invoke this method when the searched content will change.
@@ -604,7 +604,7 @@ func (t NSTextFinder) CancelFindIndicator() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFinder/noteClientStringWillChange()
 func (t NSTextFinder) NoteClientStringWillChange() {
-	objc.Send[objc.ID](t.ID, objc.Sel("noteClientStringWillChange"))
+	objc.Send[struct{}](t.ID, objc.Sel("noteClientStringWillChange"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextFinder/init(coder:)
@@ -613,7 +613,7 @@ func (t NSTextFinder) InitWithCoder(coder foundation.INSCoder) NSTextFinder {
 	return rv
 }
 func (t NSTextFinder) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Override this method to draw custom highlighting.
@@ -641,7 +641,7 @@ func (t NSTextFinder) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFinder/drawIncrementalMatchHighlight(in:)
 func (_NSTextFinderClass NSTextFinderClass) DrawIncrementalMatchHighlightInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](objc.ID(_NSTextFinderClass.class), objc.Sel("drawIncrementalMatchHighlightInRect:"), rect)
+	objc.Send[struct{}](objc.ID(_NSTextFinderClass.class), objc.Sel("drawIncrementalMatchHighlightInRect:"), rect)
 }
 
 // Specifies the find bar container.

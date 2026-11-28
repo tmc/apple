@@ -3,6 +3,8 @@
 package dvtinstrumentsfoundation
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -24,7 +26,7 @@ type DTKPKtraceAggregator interface {
 	Stop() objectivec.IObject
 
 	// SwapOutCurrentDatastream protocol.
-	SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject
+	SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject
 }
 
 // DTKPKtraceAggregatorObject wraps an existing Objective-C object that conforms to the DTKPKtraceAggregator protocol.
@@ -60,7 +62,7 @@ func (o DTKPKtraceAggregatorObject) Stop() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("stop"))
 	return objectivec.Object{ID: rv}
 }
-func (o DTKPKtraceAggregatorObject) SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("swapOutCurrentDatastream:"), objectivec.IObjectSliceToNSArray(datastream))
+func (o DTKPKtraceAggregatorObject) SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("swapOutCurrentDatastream:"), unsafe.Pointer(datastream))
 	return objectivec.Object{ID: rv}
 }

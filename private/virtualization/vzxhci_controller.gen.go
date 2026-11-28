@@ -95,11 +95,11 @@ func NewVZXHCIController() VZXHCIController {
 
 func (v VZXHCIController) AttachDeviceCompletionHandler(device objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("attachDevice:completionHandler:"), device, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("attachDevice:completionHandler:"), device, _block1)
 }
 func (v VZXHCIController) DetachDeviceCompletionHandler(device objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("detachDevice:completionHandler:"), device, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("detachDevice:completionHandler:"), device, _block1)
 }
 
 // AttachDevice is a synchronous wrapper around [VZXHCIController.AttachDeviceCompletionHandler].

@@ -74,6 +74,12 @@ func (gc GTShaderProfilerBinaryAnalysisResultClass) Alloc() GTShaderProfilerBina
 //   - [GTShaderProfilerBinaryAnalysisResult.RegisterInfoCount]
 //   - [GTShaderProfilerBinaryAnalysisResult.RegisterInfoData]
 //   - [GTShaderProfilerBinaryAnalysisResult.RegisterInfoOffsetForInstructionIndex]
+//   - [GTShaderProfilerBinaryAnalysisResult.SetBinaryLocationData]
+//   - [GTShaderProfilerBinaryAnalysisResult.SetBinaryRangeData]
+//   - [GTShaderProfilerBinaryAnalysisResult.SetBranchTargetData]
+//   - [GTShaderProfilerBinaryAnalysisResult.SetClauseData]
+//   - [GTShaderProfilerBinaryAnalysisResult.SetInstructionData]
+//   - [GTShaderProfilerBinaryAnalysisResult.SetRegisterInfoData]
 //   - [GTShaderProfilerBinaryAnalysisResult.SetStrings]
 //   - [GTShaderProfilerBinaryAnalysisResult.StringAtIndex]
 //   - [GTShaderProfilerBinaryAnalysisResult.InitWithCoder]
@@ -122,6 +128,12 @@ var _ IGTShaderProfilerBinaryAnalysisResult = GTShaderProfilerBinaryAnalysisResu
 //   - [IGTShaderProfilerBinaryAnalysisResult.RegisterInfoCount]
 //   - [IGTShaderProfilerBinaryAnalysisResult.RegisterInfoData]
 //   - [IGTShaderProfilerBinaryAnalysisResult.RegisterInfoOffsetForInstructionIndex]
+//   - [IGTShaderProfilerBinaryAnalysisResult.SetBinaryLocationData]
+//   - [IGTShaderProfilerBinaryAnalysisResult.SetBinaryRangeData]
+//   - [IGTShaderProfilerBinaryAnalysisResult.SetBranchTargetData]
+//   - [IGTShaderProfilerBinaryAnalysisResult.SetClauseData]
+//   - [IGTShaderProfilerBinaryAnalysisResult.SetInstructionData]
+//   - [IGTShaderProfilerBinaryAnalysisResult.SetRegisterInfoData]
 //   - [IGTShaderProfilerBinaryAnalysisResult.SetStrings]
 //   - [IGTShaderProfilerBinaryAnalysisResult.StringAtIndex]
 //   - [IGTShaderProfilerBinaryAnalysisResult.InitWithCoder]
@@ -159,6 +171,12 @@ type IGTShaderProfilerBinaryAnalysisResult interface {
 	RegisterInfoCount() uint64
 	RegisterInfoData() foundation.NSData
 	RegisterInfoOffsetForInstructionIndex(index uint64) uint64
+	SetBinaryLocationData(data objectivec.IObject)
+	SetBinaryRangeData(data objectivec.IObject)
+	SetBranchTargetData(data objectivec.IObject)
+	SetClauseData(data objectivec.IObject)
+	SetInstructionData(data objectivec.IObject)
+	SetRegisterInfoData(data objectivec.IObject)
 	SetStrings(strings objectivec.IObject)
 	StringAtIndex(index uint64) objectivec.IObject
 	InitWithCoder(coder foundation.INSCoder) GTShaderProfilerBinaryAnalysisResult
@@ -191,14 +209,32 @@ func NewGTShaderProfilerBinaryAnalysisResultWithCoder(coder objectivec.IObject) 
 }
 
 func (g GTShaderProfilerBinaryAnalysisResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTShaderProfilerBinaryAnalysisResult) RegisterInfoOffsetForInstructionIndex(index uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerInfoOffsetForInstructionIndex:"), index)
 	return rv
 }
+func (g GTShaderProfilerBinaryAnalysisResult) SetBinaryLocationData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBinaryLocationData:"), data)
+}
+func (g GTShaderProfilerBinaryAnalysisResult) SetBinaryRangeData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBinaryRangeData:"), data)
+}
+func (g GTShaderProfilerBinaryAnalysisResult) SetBranchTargetData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBranchTargetData:"), data)
+}
+func (g GTShaderProfilerBinaryAnalysisResult) SetClauseData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setClauseData:"), data)
+}
+func (g GTShaderProfilerBinaryAnalysisResult) SetInstructionData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setInstructionData:"), data)
+}
+func (g GTShaderProfilerBinaryAnalysisResult) SetRegisterInfoData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRegisterInfoData:"), data)
+}
 func (g GTShaderProfilerBinaryAnalysisResult) SetStrings(strings objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setStrings:"), strings)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setStrings:"), strings)
 }
 func (g GTShaderProfilerBinaryAnalysisResult) StringAtIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stringAtIndex:"), index)

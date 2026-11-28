@@ -96,7 +96,7 @@ func NewSymbolEffectOptionsRepeatBehavior() NSSymbolEffectOptionsRepeatBehavior 
 }
 
 func (s NSSymbolEffectOptionsRepeatBehavior) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns a repeat behavior that prefers to repeat indefinitely,

@@ -123,13 +123,13 @@ func (d DTAssetResponseBroker) CanContinueServingRequestWithIdentifier(identifie
 	return rv
 }
 func (d DTAssetResponseBroker) ForwardMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("forwardMessage:"), message)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("forwardMessage:"), message)
 }
 func (d DTAssetResponseBroker) RegisterHandler(handler objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("registerHandler:"), handler)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("registerHandler:"), handler)
 }
 func (d DTAssetResponseBroker) UnregisterHandler(handler objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unregisterHandler:"), handler)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unregisterHandler:"), handler)
 }
 
 func (_DTAssetResponseBrokerClass DTAssetResponseBrokerClass) SharedBroker() DTAssetResponseBroker {

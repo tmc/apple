@@ -313,7 +313,7 @@ func NewView() SKView {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKView/presentScene(_:)
 func (v SKView) PresentScene(scene ISKScene) {
-	objc.Send[objc.ID](v.ID, objc.Sel("presentScene:"), scene)
+	objc.Send[struct{}](v.ID, objc.Sel("presentScene:"), scene)
 }
 
 // Transitions from the current scene to a new scene.
@@ -331,7 +331,7 @@ func (v SKView) PresentScene(scene ISKScene) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKView/presentScene(_:transition:)
 func (v SKView) PresentSceneTransition(scene ISKScene, transition ISKTransition) {
-	objc.Send[objc.ID](v.ID, objc.Sel("presentScene:transition:"), scene, transition)
+	objc.Send[struct{}](v.ID, objc.Sel("presentScene:transition:"), scene, transition)
 }
 
 // Converts a point from scene coordinates to view coordinates.

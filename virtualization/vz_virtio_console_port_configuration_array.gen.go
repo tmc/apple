@@ -149,7 +149,7 @@ func (v VZVirtioConsolePortConfigurationArray) ObjectAtIndexedSubscript(portInde
 
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioConsolePortConfigurationArray/setObject:atIndexedSubscript:
 func (v VZVirtioConsolePortConfigurationArray) SetObjectAtIndexedSubscript(configuration IVZVirtioConsolePortConfiguration, portIndex uint) {
-	objc.Send[objc.ID](v.ID, objc.Sel("setObject:atIndexedSubscript:"), configuration, portIndex)
+	objc.Send[struct{}](v.ID, objc.Sel("setObject:atIndexedSubscript:"), configuration, portIndex)
 }
 
 // An unsigned integer that represents the maximum number of ports allocated

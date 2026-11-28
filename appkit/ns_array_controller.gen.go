@@ -75,11 +75,14 @@ func (nc NSArrayControllerClass) Alloc() NSArrayController {
 // # Managing selections
 //
 //   - [NSArrayController.SelectionIndex]: The index of the first object in the receiver’s selection
+//   - [NSArrayController.SetSelectionIndex]: Sets the receiver’s selection to the given index, and returns a Boolean value that indicates whether the selection was changed.
 //   - [NSArrayController.SelectsInsertedObjects]: A Boolean value that indicates whether the receiver automatically selects inserted objects
 //   - [NSArrayController.SetSelectsInsertedObjects]
+//   - [NSArrayController.SetSelectionIndexes]: Sets the receiver’s selection indexes and returns a Boolean value that indicates whether the selection changed.
 //   - [NSArrayController.SelectionIndexes]: An index set containing the indexes of the receiver’s currently selected objects in the content array
 //   - [NSArrayController.AddSelectionIndexes]: Adds the objects at the specified indexes in the receiver’s content array to the current selection.
 //   - [NSArrayController.RemoveSelectionIndexes]: Removes the object as the specified indexes from the receiver’s current selection.
+//   - [NSArrayController.SetSelectedObjects]: Sets the specified objects as the receiver’s current selection.
 //   - [NSArrayController.AddSelectedObjects]: Adds the specified objects from the receiver’s content array to the current selection.
 //   - [NSArrayController.RemoveSelectedObjects]: Removes the specified objects from the receiver’s current selection.
 //   - [NSArrayController.SelectNext]: Selects the next object, relative to the current selection, in the receiver’s arranged content.
@@ -157,11 +160,14 @@ func NSArrayControllerFromID(id objc.ID) NSArrayController {
 // # Managing selections
 //
 //   - [INSArrayController.SelectionIndex]: The index of the first object in the receiver’s selection
+//   - [INSArrayController.SetSelectionIndex]: Sets the receiver’s selection to the given index, and returns a Boolean value that indicates whether the selection was changed.
 //   - [INSArrayController.SelectsInsertedObjects]: A Boolean value that indicates whether the receiver automatically selects inserted objects
 //   - [INSArrayController.SetSelectsInsertedObjects]
+//   - [INSArrayController.SetSelectionIndexes]: Sets the receiver’s selection indexes and returns a Boolean value that indicates whether the selection changed.
 //   - [INSArrayController.SelectionIndexes]: An index set containing the indexes of the receiver’s currently selected objects in the content array
 //   - [INSArrayController.AddSelectionIndexes]: Adds the objects at the specified indexes in the receiver’s content array to the current selection.
 //   - [INSArrayController.RemoveSelectionIndexes]: Removes the object as the specified indexes from the receiver’s current selection.
+//   - [INSArrayController.SetSelectedObjects]: Sets the specified objects as the receiver’s current selection.
 //   - [INSArrayController.AddSelectedObjects]: Adds the specified objects from the receiver’s content array to the current selection.
 //   - [INSArrayController.RemoveSelectedObjects]: Removes the specified objects from the receiver’s current selection.
 //   - [INSArrayController.SelectNext]: Selects the next object, relative to the current selection, in the receiver’s arranged content.
@@ -232,15 +238,21 @@ type INSArrayController interface {
 
 	// The index of the first object in the receiver’s selection
 	SelectionIndex() uint
+	// Sets the receiver’s selection to the given index, and returns a Boolean value that indicates whether the selection was changed.
+	SetSelectionIndex(index uint) bool
 	// A Boolean value that indicates whether the receiver automatically selects inserted objects
 	SelectsInsertedObjects() bool
 	SetSelectsInsertedObjects(value bool)
+	// Sets the receiver’s selection indexes and returns a Boolean value that indicates whether the selection changed.
+	SetSelectionIndexes(indexes foundation.NSIndexSet) bool
 	// An index set containing the indexes of the receiver’s currently selected objects in the content array
 	SelectionIndexes() foundation.NSIndexSet
 	// Adds the objects at the specified indexes in the receiver’s content array to the current selection.
 	AddSelectionIndexes(indexes foundation.NSIndexSet) bool
 	// Removes the object as the specified indexes from the receiver’s current selection.
 	RemoveSelectionIndexes(indexes foundation.NSIndexSet) bool
+	// Sets the specified objects as the receiver’s current selection.
+	SetSelectedObjects(objects foundation.INSArray) bool
 	// Adds the specified objects from the receiver’s content array to the current selection.
 	AddSelectedObjects(objects foundation.INSArray) bool
 	// Removes the specified objects from the receiver’s current selection.
@@ -392,7 +404,51 @@ func (a NSArrayController) ArrangeObjects(objects foundation.INSArray) foundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/rearrangeObjects()
 func (a NSArrayController) RearrangeObjects() {
-	objc.Send[objc.ID](a.ID, objc.Sel("rearrangeObjects"))
+	objc.Send[struct{}](a.ID, objc.Sel("rearrangeObjects"))
+}
+
+// Sets the receiver’s selection to the given index, and returns a Boolean
+// value that indicates whether the selection was changed.
+//
+// index: The index for the selection.
+//
+// # Return Value
+//
+// true if the selection was changed, otherwise false.
+//
+// # Discussion
+//
+// Attempting to change the selection may cause a [NSController.CommitEditing]
+// message which fails, thus denying the selection change.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSArrayController/setSelectionIndex(_:)
+func (a NSArrayController) SetSelectionIndex(index uint) bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("setSelectionIndex:"), index)
+	return rv
+}
+
+// Sets the receiver’s selection indexes and returns a Boolean value that
+// indicates whether the selection changed.
+//
+// indexes: The set of selection indexes for the receiver.
+//
+// # Return Value
+//
+// true if the selection was changed, otherwise false.
+//
+// # Discussion
+//
+// Attempting to change the selection may cause a [NSController.CommitEditing]
+// message which fails, thus denying the selection change.
+//
+// To select all the receiver’s objects, indexes should be an index set with
+// indexes `[0..XCUIElementTypeCount -1]`. To deselect all indexes, pass an
+// empty index set.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSArrayController/setSelectionIndexes(_:)
+func (a NSArrayController) SetSelectionIndexes(indexes foundation.NSIndexSet) bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("setSelectionIndexes:"), indexes)
+	return rv
 }
 
 // Adds the objects at the specified indexes in the receiver’s content array
@@ -428,6 +484,23 @@ func (a NSArrayController) AddSelectionIndexes(indexes foundation.NSIndexSet) bo
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/removeSelectionIndexes(_:)
 func (a NSArrayController) RemoveSelectionIndexes(indexes foundation.NSIndexSet) bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("removeSelectionIndexes:"), indexes)
+	return rv
+}
+
+// Sets the specified objects as the receiver’s current selection.
+//
+// # Return Value
+//
+// true if the selection was changed.
+//
+// # Discussion
+//
+// Attempting to change the selection may cause a [NSController.CommitEditing]
+// message which fails, thus denying the selection change.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSArrayController/setSelectedObjects(_:)
+func (a NSArrayController) SetSelectedObjects(objects foundation.INSArray) bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("setSelectedObjects:"), objects)
 	return rv
 }
 
@@ -483,7 +556,7 @@ func (a NSArrayController) RemoveSelectedObjects(objects foundation.INSArray) bo
 //
 // [Error Responders and Error Recovery]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ErrorHandlingCocoa/ErrorRespondRecover/ErrorRespondRecover.html#//apple_ref/doc/uid/TP40001806-CH203
 func (a NSArrayController) SelectNext(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("selectNext:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("selectNext:"), sender)
 }
 
 // Selects the previous object, relative to the current selection, in the
@@ -503,7 +576,7 @@ func (a NSArrayController) SelectNext(sender objectivec.IObject) {
 //
 // [Error Responders and Error Recovery]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ErrorHandlingCocoa/ErrorRespondRecover/ErrorRespondRecover.html#//apple_ref/doc/uid/TP40001806-CH203
 func (a NSArrayController) SelectPrevious(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("selectPrevious:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("selectPrevious:"), sender)
 }
 
 // Creates a new object and inserts it into the receiver’s content array.
@@ -527,7 +600,7 @@ func (a NSArrayController) SelectPrevious(sender objectivec.IObject) {
 //
 // [Error Responders and Error Recovery]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ErrorHandlingCocoa/ErrorRespondRecover/ErrorRespondRecover.html#//apple_ref/doc/uid/TP40001806-CH203
 func (a NSArrayController) Insert(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("insert:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("insert:"), sender)
 }
 
 // Adds `objects` to the receiver’s content collection.
@@ -546,7 +619,7 @@ func (a NSArrayController) Insert(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/add(contentsOf:)
 func (a NSArrayController) AddObjects(objects foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addObjects:"), objects)
+	objc.Send[struct{}](a.ID, objc.Sel("addObjects:"), objects)
 }
 
 // Inserts `object` into the receiver’s arranged objects array at the
@@ -564,7 +637,7 @@ func (a NSArrayController) AddObjects(objects foundation.INSArray) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/insert(_:atArrangedObjectIndex:)
 func (a NSArrayController) InsertObjectAtArrangedObjectIndex(object objectivec.IObject, index uint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("insertObject:atArrangedObjectIndex:"), object, index)
+	objc.Send[struct{}](a.ID, objc.Sel("insertObject:atArrangedObjectIndex:"), object, index)
 }
 
 // Inserts `object`s into the receiver’s arranged objects array at the
@@ -573,7 +646,7 @@ func (a NSArrayController) InsertObjectAtArrangedObjectIndex(object objectivec.I
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/insert(contentsOf:atArrangedObjectIndexes:)
 func (a NSArrayController) InsertObjectsAtArrangedObjectIndexes(objects foundation.INSArray, indexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](a.ID, objc.Sel("insertObjects:atArrangedObjectIndexes:"), objects, indexes)
+	objc.Send[struct{}](a.ID, objc.Sel("insertObjects:atArrangedObjectIndexes:"), objects, indexes)
 }
 
 // Removes the object at the specified `index` in the receiver’s arranged
@@ -586,7 +659,7 @@ func (a NSArrayController) InsertObjectsAtArrangedObjectIndexes(objects foundati
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/remove(atArrangedObjectIndex:)
 func (a NSArrayController) RemoveObjectAtArrangedObjectIndex(index uint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObjectAtArrangedObjectIndex:"), index)
+	objc.Send[struct{}](a.ID, objc.Sel("removeObjectAtArrangedObjectIndex:"), index)
 }
 
 // Removes the objects at the specified `indexes` in the receiver’s arranged
@@ -599,7 +672,7 @@ func (a NSArrayController) RemoveObjectAtArrangedObjectIndex(index uint) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/remove(atArrangedObjectIndexes:)
 func (a NSArrayController) RemoveObjectsAtArrangedObjectIndexes(indexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObjectsAtArrangedObjectIndexes:"), indexes)
+	objc.Send[struct{}](a.ID, objc.Sel("removeObjectsAtArrangedObjectIndexes:"), indexes)
 }
 
 // Removes `objects` from the receiver’s content collection.
@@ -611,7 +684,7 @@ func (a NSArrayController) RemoveObjectsAtArrangedObjectIndexes(indexes foundati
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/remove(contentsOf:)
 func (a NSArrayController) RemoveObjects(objects foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeObjects:"), objects)
+	objc.Send[struct{}](a.ID, objc.Sel("removeObjects:"), objects)
 }
 
 // Invoked when any criteria for arranging objects change.
@@ -630,7 +703,7 @@ func (a NSArrayController) RemoveObjects(objects foundation.INSArray) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/didChangeArrangementCriteria()
 func (a NSArrayController) DidChangeArrangementCriteria() {
-	objc.Send[objc.ID](a.ID, objc.Sel("didChangeArrangementCriteria"))
+	objc.Send[struct{}](a.ID, objc.Sel("didChangeArrangementCriteria"))
 }
 
 // An array of sort descriptor objects, used by the receiver to arrange its

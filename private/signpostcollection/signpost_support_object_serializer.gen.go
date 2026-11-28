@@ -5,6 +5,7 @@ package signpostcollection
 import (
 	"context"
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -110,7 +111,7 @@ type ISignpostSupportObjectSerializer interface {
 
 	// Topic: Methods
 
-	_dataArrayForSignpostSupportObjectArrayErrorOut(array objectivec.IObject, out []objectivec.IObject) objectivec.IObject
+	_dataArrayForSignpostSupportObjectArrayErrorOut(array objectivec.IObject, out *objc.ID) objectivec.IObject
 	_hasProcessingBlocks() bool
 	_sanityCheckParameters() objectivec.IObject
 	Extractor() signpostsupport.SignpostSupportObjectExtractor
@@ -127,8 +128,8 @@ type ISignpostSupportObjectSerializer interface {
 	SetOutstandingSignpostObjects(value foundation.INSArray)
 	RedactPrivacySensitiveData() bool
 	SetRedactPrivacySensitiveData(value bool)
-	SerializeLogArchiveWithPathStartDateEndDateErrorOut(path objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) bool
-	SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut(seconds uint64, out []objectivec.IObject) bool
+	SerializeLogArchiveWithPathStartDateEndDateErrorOut(path objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, out *objc.ID) bool
+	SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut(seconds uint64, out *objc.ID) bool
 	SetSerializedLogMessageBlock(block VoidHandler)
 	SetSerializedSignpostEventBlock(block VoidHandler)
 }
@@ -152,13 +153,13 @@ func NewSignpostSupportObjectSerializer() SignpostSupportObjectSerializer {
 	return rv
 }
 
-func (s SignpostSupportObjectSerializer) _dataArrayForSignpostSupportObjectArrayErrorOut(array objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dataArrayForSignpostSupportObjectArray:errorOut:"), array, objectivec.IObjectSliceToNSArray(out))
+func (s SignpostSupportObjectSerializer) _dataArrayForSignpostSupportObjectArrayErrorOut(array objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_dataArrayForSignpostSupportObjectArray:errorOut:"), array, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 
 // DataArrayForSignpostSupportObjectArrayErrorOut is an exported wrapper for the private method _dataArrayForSignpostSupportObjectArrayErrorOut.
-func (s SignpostSupportObjectSerializer) DataArrayForSignpostSupportObjectArrayErrorOut(array objectivec.IObject, out []objectivec.IObject) (objectivec.IObject, error) {
+func (s SignpostSupportObjectSerializer) DataArrayForSignpostSupportObjectArrayErrorOut(array objectivec.IObject, out *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_dataArrayForSignpostSupportObjectArray:errorOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_dataArrayForSignpostSupportObjectArray:errorOut:"}
 		return nil, err
@@ -206,12 +207,12 @@ func (s SignpostSupportObjectSerializer) SanityCheckParameters() (objectivec.IOb
 func (s SignpostSupportObjectSerializer) CanSanityCheckParameters() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_sanityCheckParameters"))
 }
-func (s SignpostSupportObjectSerializer) SerializeLogArchiveWithPathStartDateEndDateErrorOut(path objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("serializeLogArchiveWithPath:startDate:endDate:errorOut:"), path, date, date2, objectivec.IObjectSliceToNSArray(out))
+func (s SignpostSupportObjectSerializer) SerializeLogArchiveWithPathStartDateEndDateErrorOut(path objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, out *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("serializeLogArchiveWithPath:startDate:endDate:errorOut:"), path, date, date2, unsafe.Pointer(out))
 	return rv
 }
-func (s SignpostSupportObjectSerializer) SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut(seconds uint64, out []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("serializeNotificationsWithIntervalTimeoutInSeconds:errorOut:"), seconds, objectivec.IObjectSliceToNSArray(out))
+func (s SignpostSupportObjectSerializer) SerializeNotificationsWithIntervalTimeoutInSecondsErrorOut(seconds uint64, out *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("serializeNotificationsWithIntervalTimeoutInSeconds:errorOut:"), seconds, unsafe.Pointer(out))
 	return rv
 }
 
@@ -219,14 +220,14 @@ var _signpostsupportobjectserializer_setserializedlogmessageblock_p0_key byte
 
 func (s SignpostSupportObjectSerializer) SetSerializedLogMessageBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSerializedLogMessageBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerializedLogMessageBlock:"), _block0)
 }
 
 var _signpostsupportobjectserializer_setserializedsignposteventblock_p0_key byte
 
 func (s SignpostSupportObjectSerializer) SetSerializedSignpostEventBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSerializedSignpostEventBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerializedSignpostEventBlock:"), _block0)
 }
 
 func (s SignpostSupportObjectSerializer) Extractor() signpostsupport.SignpostSupportObjectExtractor {

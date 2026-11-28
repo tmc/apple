@@ -176,7 +176,7 @@ func (s NSStatusBar) StatusItemWithLength(length float64) INSStatusItem {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStatusBar/removeStatusItem(_:)
 func (s NSStatusBar) RemoveStatusItem(item INSStatusItem) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeStatusItem:"), item)
+	objc.Send[struct{}](s.ID, objc.Sel("removeStatusItem:"), item)
 }
 
 // A Boolean value indicating whether the status bar has a vertical

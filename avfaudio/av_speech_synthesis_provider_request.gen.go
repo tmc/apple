@@ -178,7 +178,7 @@ func (s AVSpeechSynthesisProviderRequest) InitWithCoder(coder foundation.INSCode
 	return rv
 }
 func (s AVSpeechSynthesisProviderRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The description of the text to synthesize.

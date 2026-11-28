@@ -149,32 +149,32 @@ func NewCaptureMTLIndirectComputeCommandWithBaseObjectCaptureContext(object obje
 }
 
 func (c CaptureMTLIndirectComputeCommand) ClearBarrier() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clearBarrier"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clearBarrier"))
 }
 func (c CaptureMTLIndirectComputeCommand) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIndirectComputeCommand) Reset() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reset"))
 }
 func (c CaptureMTLIndirectComputeCommand) SetBarrier() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBarrier"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBarrier"))
 }
 func (c CaptureMTLIndirectComputeCommand) SetComputePipelineState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setComputePipelineState:"), state)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setComputePipelineState:"), state)
 }
 func (c CaptureMTLIndirectComputeCommand) SetKernelBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setKernelBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setKernelBuffer:offset:atIndex:"), buffer, offset, index)
 }
 func (c CaptureMTLIndirectComputeCommand) SetKernelBufferOffsetAttributeStrideAtIndex(buffer objectivec.IObject, offset uint64, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setKernelBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setKernelBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
 }
 func (c CaptureMTLIndirectComputeCommand) SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
 }
 func (c CaptureMTLIndirectComputeCommand) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIndirectComputeCommand) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLIndirectComputeCommand {
 	rv := objc.SendIfResponds[CaptureMTLIndirectComputeCommand](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

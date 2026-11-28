@@ -100,7 +100,7 @@ func NewCLPCReportingReadResult() CLPCReportingReadResult {
 
 func (c CLPCReportingReadResult) Enumerate(enumerate VoidHandler) {
 	_block0, _ := NewVoidBlock(enumerate)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enumerate:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enumerate:"), _block0)
 }
 func (c CLPCReportingReadResult) HasRowsForSchemaIDError(id uint64) (uint64, error) {
 	var errorPtr objc.ID

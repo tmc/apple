@@ -163,30 +163,30 @@ func NewAVVoiceTriggerClientPortManager() AVVoiceTriggerClientPortManager {
 }
 
 func (a AVVoiceTriggerClientPortManager) CallMuteStateChangeNotificationBlock(block bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callMuteStateChangeNotificationBlock:"), block)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callMuteStateChangeNotificationBlock:"), block)
 }
 func (a AVVoiceTriggerClientPortManager) CallRunningStateChangeNotificationBlock(block bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callRunningStateChangeNotificationBlock:"), block)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callRunningStateChangeNotificationBlock:"), block)
 }
 func (a AVVoiceTriggerClientPortManager) NotifyMuteStateChanged() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("notifyMuteStateChanged"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyMuteStateChanged"))
 }
 func (a AVVoiceTriggerClientPortManager) NotifyRunningStateChangedWithHysteresis() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("notifyRunningStateChangedWithHysteresis"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("notifyRunningStateChangedWithHysteresis"))
 }
 
 var _avvoicetriggerclientportmanager_setmutestatechangenotificationblock_p0_key byte
 
 func (a AVVoiceTriggerClientPortManager) SetMuteStateChangeNotificationBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setMuteStateChangeNotificationBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMuteStateChangeNotificationBlock:"), _block0)
 }
 
 var _avvoicetriggerclientportmanager_setrunningstatechangenotificationblock_p0_key byte
 
 func (a AVVoiceTriggerClientPortManager) SetRunningStateChangeNotificationBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setRunningStateChangeNotificationBlock:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRunningStateChangeNotificationBlock:"), _block0)
 }
 func (a AVVoiceTriggerClientPortManager) InitWithSerialQueuePortTypeHysteresisDurationSecondsRunningStateChangeNotificationBlockMuteStateChangeNotificationBlock(queue objectivec.IObject, type_ uint64, seconds float32, block VoidHandler, block2 VoidHandler) AVVoiceTriggerClientPortManager {
 	_block3, _ := NewVoidBlock(block)

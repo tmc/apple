@@ -101,6 +101,8 @@ func (gc GTShaderProfilerStreamDataClass) Alloc() GTShaderProfilerStreamData {
 //   - [GTShaderProfilerStreamData.SetProfiledPerformanceState]
 //   - [GTShaderProfilerStreamData.ProfiledProfilerMode]
 //   - [GTShaderProfilerStreamData.SetProfiledProfilerMode]
+//   - [GTShaderProfilerStreamData.SetMetalDeviceName]
+//   - [GTShaderProfilerStreamData.SetMetalPluginName]
 //   - [GTShaderProfilerStreamData.ShortDescription]
 //   - [GTShaderProfilerStreamData.Strings]
 //   - [GTShaderProfilerStreamData.SupportsFileFormatV2]
@@ -188,6 +190,8 @@ var _ IGTShaderProfilerStreamData = GTShaderProfilerStreamData{}
 //   - [IGTShaderProfilerStreamData.SetProfiledPerformanceState]
 //   - [IGTShaderProfilerStreamData.ProfiledProfilerMode]
 //   - [IGTShaderProfilerStreamData.SetProfiledProfilerMode]
+//   - [IGTShaderProfilerStreamData.SetMetalDeviceName]
+//   - [IGTShaderProfilerStreamData.SetMetalPluginName]
 //   - [IGTShaderProfilerStreamData.ShortDescription]
 //   - [IGTShaderProfilerStreamData.Strings]
 //   - [IGTShaderProfilerStreamData.SupportsFileFormatV2]
@@ -232,7 +236,7 @@ type IGTShaderProfilerStreamData interface {
 	CommandBuffers() objectivec.IObject
 	DataFileURL() foundation.NSURL
 	DataFromUnarchvedMetadata(metadata objectivec.IObject) objectivec.IObject
-	DataSourceCaptureRange() foundation.NSRange
+	DataSourceCaptureRange() foundation.Range
 	DataSourceHasUnusedResources() bool
 	DebugDump(dump objectivec.IObject)
 	EncodeError(encode objectivec.IObject) (objectivec.IObject, error)
@@ -264,6 +268,8 @@ type IGTShaderProfilerStreamData interface {
 	SetProfiledPerformanceState(value uint32)
 	ProfiledProfilerMode() uint32
 	SetProfiledProfilerMode(value uint32)
+	SetMetalDeviceName(name objectivec.IObject)
+	SetMetalPluginName(name objectivec.IObject)
 	ShortDescription() string
 	Strings() foundation.INSArray
 	SupportsFileFormatV2() bool
@@ -321,7 +327,7 @@ func NewGTShaderProfilerStreamDataWithPreSiBundle(bundle objectivec.IObject) GTS
 }
 
 func (g GTShaderProfilerStreamData) CleanupLocalFiles() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cleanupLocalFiles"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cleanupLocalFiles"))
 }
 func (g GTShaderProfilerStreamData) GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("GPUCommandInfoFromFunctionIndex:subCommandIndex:"), index, index2)
@@ -346,7 +352,7 @@ func (g GTShaderProfilerStreamData) CanSetupDataPath() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setupDataPath"))
 }
 func (g GTShaderProfilerStreamData) _writeLocalDataDataPathTo(data objectivec.IObject, path objectivec.IObject, to objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_writeLocalData:dataPath:to:"), data, path, to)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_writeLocalData:dataPath:to:"), data, path, to)
 }
 
 // WriteLocalDataDataPathTo is an exported wrapper for the private method _writeLocalDataDataPathTo.
@@ -368,7 +374,7 @@ func (g GTShaderProfilerStreamData) DataFromUnarchvedMetadata(metadata objective
 	return objectivec.Object{ID: rv}
 }
 func (g GTShaderProfilerStreamData) DebugDump(dump objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugDump:"), dump)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("debugDump:"), dump)
 }
 func (g GTShaderProfilerStreamData) EncodeError(encode objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -381,10 +387,10 @@ func (g GTShaderProfilerStreamData) EncodeError(encode objectivec.IObject) (obje
 
 }
 func (g GTShaderProfilerStreamData) EncodeAPSArrayForOldHostArray(host objectivec.IObject, array objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeAPSArrayForOldHost:array:"), host, array)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeAPSArrayForOldHost:array:"), host, array)
 }
 func (g GTShaderProfilerStreamData) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTShaderProfilerStreamData) EncoderInfoFromFunctionIndex(index uint32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("encoderInfoFromFunctionIndex:"), index)
@@ -392,18 +398,24 @@ func (g GTShaderProfilerStreamData) EncoderInfoFromFunctionIndex(index uint32) u
 }
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedBatchIdFilteredCounterData(data VoidHandler) {
 	_block0, _ := NewVoidBlock(data)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedBatchIdFilteredCounterData:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUnarchivedBatchIdFilteredCounterData:"), _block0)
 }
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedGPUTimelineData(data VoidHandler) {
 	_block0, _ := NewVoidBlock(data)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedGPUTimelineData:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUnarchivedGPUTimelineData:"), _block0)
 }
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedShaderProfilerData(data VoidHandler) {
 	_block0, _ := NewVoidBlock(data)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUnarchivedShaderProfilerData:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUnarchivedShaderProfilerData:"), _block0)
 }
 func (g GTShaderProfilerStreamData) PatchObjectIds(ids objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("patchObjectIds:"), ids)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("patchObjectIds:"), ids)
+}
+func (g GTShaderProfilerStreamData) SetMetalDeviceName(name objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalDeviceName:"), name)
+}
+func (g GTShaderProfilerStreamData) SetMetalPluginName(name objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalPluginName:"), name)
 }
 func (g GTShaderProfilerStreamData) InitWithCoder(coder foundation.INSCoder) GTShaderProfilerStreamData {
 	rv := objc.SendIfResponds[GTShaderProfilerStreamData](g.ID, objc.Sel("initWithCoder:"), coder)
@@ -510,9 +522,9 @@ func (g GTShaderProfilerStreamData) DataFileURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataFileURL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
-func (g GTShaderProfilerStreamData) DataSourceCaptureRange() foundation.NSRange {
+func (g GTShaderProfilerStreamData) DataSourceCaptureRange() foundation.Range {
 	rv := objc.SendIfResponds[foundation.NSRange](g.ID, objc.Sel("dataSourceCaptureRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 func (g GTShaderProfilerStreamData) DataSourceHasUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("dataSourceHasUnusedResources"))

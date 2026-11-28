@@ -273,12 +273,12 @@ func (r MPSRNNImageInferenceLayer) InitWithDeviceRnnDescriptors(device metal.MTL
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNImageInferenceLayer/encodeBidirectionalSequence(commandBuffer:sourceSequence:destinationForwardImages:destinationBackwardImages:)
 func (r MPSRNNImageInferenceLayer) EncodeBidirectionalSequenceToCommandBufferSourceSequenceDestinationForwardImagesDestinationBackwardImages(commandBuffer metal.MTLCommandBuffer, sourceSequence []MPSImage, destinationForwardImages []MPSImage, destinationBackwardImages []MPSImage) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeBidirectionalSequenceToCommandBuffer:sourceSequence:destinationForwardImages:destinationBackwardImages:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceSequence), objectivec.IObjectSliceToNSArray(destinationForwardImages), objectivec.IObjectSliceToNSArray(destinationBackwardImages))
+	objc.Send[struct{}](r.ID, objc.Sel("encodeBidirectionalSequenceToCommandBuffer:sourceSequence:destinationForwardImages:destinationBackwardImages:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceSequence), objectivec.IObjectSliceToNSArray(destinationForwardImages), objectivec.IObjectSliceToNSArray(destinationBackwardImages))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNImageInferenceLayer/encodeSequence(commandBuffer:sourceImages:destinationImages:recurrentInputState:recurrentOutputStates:)
 func (r MPSRNNImageInferenceLayer) EncodeSequenceToCommandBufferSourceImagesDestinationImagesRecurrentInputStateRecurrentOutputStates(commandBuffer metal.MTLCommandBuffer, sourceImages []MPSImage, destinationImages []MPSImage, recurrentInputState IMPSRNNRecurrentImageState, recurrentOutputStates foundation.INSArray) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceImages:destinationImages:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), objectivec.IObjectSliceToNSArray(destinationImages), recurrentInputState, recurrentOutputStates)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeSequenceToCommandBuffer:sourceImages:destinationImages:recurrentInputState:recurrentOutputStates:"), commandBuffer, objectivec.IObjectSliceToNSArray(sourceImages), objectivec.IObjectSliceToNSArray(destinationImages), recurrentInputState, recurrentOutputStates)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSRNNImageInferenceLayer/bidirectionalCombineMode

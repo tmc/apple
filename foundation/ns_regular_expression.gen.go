@@ -600,7 +600,7 @@ func (r NSRegularExpression) NumberOfMatchesInStringOptionsRange(string_ string,
 func (r NSRegularExpression) EnumerateMatchesInStringOptionsRangeUsingBlock(string_ string, options NSMatchingOptions, range_ NSRange, block TextCheckingResultNSMatchingFlagsBoolHandler) {
 	_block3, _cleanup3 := NewTextCheckingResultNSMatchingFlagsBoolBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](r.ID, objc.Sel("enumerateMatchesInString:options:range:usingBlock:"), objc.String(string_), options, range_, _block3)
+	objc.Send[struct{}](r.ID, objc.Sel("enumerateMatchesInString:options:range:usingBlock:"), objc.String(string_), options, range_, _block3)
 }
 
 // Returns an array containing all the matches of the regular expression in
@@ -793,7 +793,7 @@ func (r NSRegularExpression) ReplacementStringForResultInStringOffsetTemplate(re
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (r NSRegularExpression) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(coder:)

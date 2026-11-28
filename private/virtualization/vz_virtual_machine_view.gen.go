@@ -189,7 +189,7 @@ func (v VZVirtualMachineView) CanReleaseMouseInput() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_releaseMouseInput"))
 }
 func (v VZVirtualMachineView) _setDelegate(delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDelegate:"), delegate)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegate:"), delegate)
 }
 
 // SetDelegate is an exported wrapper for the private method _setDelegate.
@@ -207,7 +207,7 @@ func (v VZVirtualMachineView) CanSetDelegate() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDelegate:"))
 }
 func (v VZVirtualMachineView) _setGraphicsDisplay(display objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setGraphicsDisplay:"), display)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGraphicsDisplay:"), display)
 }
 
 // SetGraphicsDisplay is an exported wrapper for the private method _setGraphicsDisplay.
@@ -225,7 +225,7 @@ func (v VZVirtualMachineView) CanSetGraphicsDisplay() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setGraphicsDisplay:"))
 }
 func (v VZVirtualMachineView) _setScaleMode(mode int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setScaleMode:"), mode)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setScaleMode:"), mode)
 }
 
 // SetScaleMode is an exported wrapper for the private method _setScaleMode.
@@ -243,10 +243,10 @@ func (v VZVirtualMachineView) CanSetScaleMode() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setScaleMode:"))
 }
 func (v VZVirtualMachineView) DisplayDidBeginReconfiguration(reconfiguration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("displayDidBeginReconfiguration:"), reconfiguration)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("displayDidBeginReconfiguration:"), reconfiguration)
 }
 func (v VZVirtualMachineView) DisplayDidEndReconfiguration(reconfiguration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("displayDidEndReconfiguration:"), reconfiguration)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("displayDidEndReconfiguration:"), reconfiguration)
 }
 
 func (v VZVirtualMachineView) _canGrabMouseInput() bool {

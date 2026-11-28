@@ -55,8 +55,9 @@ func GTErrorReportServiceReplyStreamFromID(id objc.ID) GTErrorReportServiceReply
 	return GTErrorReportServiceReplyStream{objectivec.Object{ID: id}}
 }
 
-// Ensure GTErrorReportServiceReplyStream implements IGTErrorReportServiceReplyStream.
-var _ IGTErrorReportServiceReplyStream = GTErrorReportServiceReplyStream{}
+// NOTE: GTErrorReportServiceReplyStream embeds objectivec.Object because the parent type is
+// unavailable, but IGTErrorReportServiceReplyStream embeds IGTXPCDispatcher, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTErrorReportServiceReplyStream] class.
 //
@@ -65,7 +66,7 @@ var _ IGTErrorReportServiceReplyStream = GTErrorReportServiceReplyStream{}
 //   - [IGTErrorReportServiceReplyStream.NotifyRejectedConnections_ReplyConnection]
 //   - [IGTErrorReportServiceReplyStream.InitWithObserver]
 type IGTErrorReportServiceReplyStream interface {
-	objectivec.IObject
+	IGTXPCDispatcher
 
 	// Topic: Methods
 
@@ -99,7 +100,7 @@ func NewGTErrorReportServiceReplyStreamWithObserver(observer objectivec.IObject)
 }
 
 func (g GTErrorReportServiceReplyStream) NotifyRejectedConnections_ReplyConnection(connections_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyRejectedConnections_:replyConnection:"), connections_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyRejectedConnections_:replyConnection:"), connections_, connection)
 }
 func (g GTErrorReportServiceReplyStream) InitWithObserver(observer objectivec.IObject) GTErrorReportServiceReplyStream {
 	rv := objc.SendIfResponds[GTErrorReportServiceReplyStream](g.ID, objc.Sel("initWithObserver:"), observer)

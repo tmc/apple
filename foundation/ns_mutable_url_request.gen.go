@@ -361,7 +361,7 @@ func NewMutableURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePoli
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableURLRequest/addValue(_:forHTTPHeaderField:)
 func (m NSMutableURLRequest) AddValueForHTTPHeaderField(value string, field string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
+	objc.Send[struct{}](m.ID, objc.Sel("addValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
 }
 
 // Sets a value for the header field.
@@ -380,7 +380,7 @@ func (m NSMutableURLRequest) AddValueForHTTPHeaderField(value string, field stri
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableURLRequest/setValue(_:forHTTPHeaderField:)
 func (m NSMutableURLRequest) SetValueForHTTPHeaderField(value string, field string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
+	objc.Send[struct{}](m.ID, objc.Sel("setValue:forHTTPHeaderField:"), objc.String(value), objc.String(field))
 }
 
 // SetCachePolicy sets the cachePolicy property. The superclass provides its getter.

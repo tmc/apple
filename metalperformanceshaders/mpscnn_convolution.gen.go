@@ -303,12 +303,12 @@ func (c MPSCNNConvolution) ExportWeightsAndBiasesWithCommandBufferResultStateCan
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/reloadWeightsAndBiases(with:state:)
 func (c MPSCNNConvolution) ReloadWeightsAndBiasesWithCommandBufferState(commandBuffer metal.MTLCommandBuffer, state IMPSCNNConvolutionWeightsAndBiasesState) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:state:"), commandBuffer, state)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesWithCommandBuffer:state:"), commandBuffer, state)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolution/reloadWeightsAndBiasesFromDataSource()
 func (c MPSCNNConvolution) ReloadWeightsAndBiasesFromDataSource() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadWeightsAndBiasesFromDataSource"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadWeightsAndBiasesFromDataSource"))
 }
 
 // The number of feature channels per pixel in the input image.

@@ -155,7 +155,7 @@ func NewWebExtensionControllerConfigurationWithIdentifier(identifier foundation.
 }
 
 func (w WKWebExtensionControllerConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](w.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](w.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a new default configuration that is persistent and not unique.

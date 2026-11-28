@@ -193,7 +193,7 @@ func (a AVVCMetricsManager) AudioIssueDetectorAnalyzeBufferNumFramesTimeStampSho
 	return rv
 }
 func (a AVVCMetricsManager) CheckAndUpdateReporterID(id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("checkAndUpdateReporterID:"), id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("checkAndUpdateReporterID:"), id)
 }
 func (a AVVCMetricsManager) DisposeADAM() int32 {
 	rv := objc.SendIfResponds[int32](a.ID, objc.Sel("disposeADAM"))
@@ -204,25 +204,25 @@ func (a AVVCMetricsManager) GetStringDate(date objectivec.IObject) objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 func (a AVVCMetricsManager) LogABCMetricCategoryTypeReporterID(aBCMetric objectivec.IObject, category uint32, type_ uint16, id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("logABCMetric:category:type:reporterID:"), aBCMetric, category, type_, id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("logABCMetric:category:type:reporterID:"), aBCMetric, category, type_, id)
 }
 func (a AVVCMetricsManager) LogProfileMetrics(metrics objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("logProfileMetrics:"), metrics)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("logProfileMetrics:"), metrics)
 }
 func (a AVVCMetricsManager) LogRecordAudioFormatReporterID(format CAStreamBasicDescription, id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("logRecordAudioFormat:reporterID:"), format, id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("logRecordAudioFormat:reporterID:"), format, id)
 }
 func (a AVVCMetricsManager) LogRecordRouteAndPlaybackRouteReporterID(route objectivec.IObject, route2 objectivec.IObject, id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("logRecordRoute:andPlaybackRoute:reporterID:"), route, route2, id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("logRecordRoute:andPlaybackRoute:reporterID:"), route, route2, id)
 }
 func (a AVVCMetricsManager) LogSessionMetricValueCategoryTypeContextReporterID(metric objectivec.IObject, value objectivec.IObject, category uint32, type_ uint16, context objectivec.IObject, id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("logSessionMetric:value:category:type:context:reporterID:"), metric, value, category, type_, context, id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("logSessionMetric:value:category:type:context:reporterID:"), metric, value, category, type_, context, id)
 }
 func (a AVVCMetricsManager) LogSessionMetricValueCategoryTypeReporterID(metric objectivec.IObject, value objectivec.IObject, category uint32, type_ uint16, id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("logSessionMetric:value:category:type:reporterID:"), metric, value, category, type_, id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("logSessionMetric:value:category:type:reporterID:"), metric, value, category, type_, id)
 }
 func (a AVVCMetricsManager) LogSingleMetricValueCategoryTypeReporterID(metric objectivec.IObject, value objectivec.IObject, category uint32, type_ uint16, id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("logSingleMetric:value:category:type:reporterID:"), metric, value, category, type_, id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("logSingleMetric:value:category:type:reporterID:"), metric, value, category, type_, id)
 }
 func (a AVVCMetricsManager) MeasureElapseTimeForMetricBlock(metric objectivec.IObject, block VoidHandler) bool {
 	_block1, _ := NewVoidBlock(block)
@@ -238,7 +238,7 @@ func (a AVVCMetricsManager) ResetAudioIssueDetector() int32 {
 	return rv
 }
 func (a AVVCMetricsManager) ResetProfileMetrics() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("resetProfileMetrics"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("resetProfileMetrics"))
 }
 func (a AVVCMetricsManager) RetrieveMetrics() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("retrieveMetrics"))
@@ -257,14 +257,14 @@ func (a AVVCMetricsManager) SetAudioIssueDetectorFormatNumFrames(format CAStream
 	return rv
 }
 func (a AVVCMetricsManager) UpdateWithReporterID(id int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("updateWithReporterID:"), id)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("updateWithReporterID:"), id)
 }
 
 func (_AVVCMetricsManagerClass AVVCMetricsManagerClass) CreateSharedManager() {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCMetricsManagerClass.class), objc.Sel("createSharedManager"))
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCMetricsManagerClass.class), objc.Sel("createSharedManager"))
 }
 func (_AVVCMetricsManagerClass AVVCMetricsManagerClass) DestroySharedManager() {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCMetricsManagerClass.class), objc.Sel("destroySharedManager"))
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCMetricsManagerClass.class), objc.Sel("destroySharedManager"))
 }
 func (_AVVCMetricsManagerClass AVVCMetricsManagerClass) GetLock() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](objc.ID(_AVVCMetricsManagerClass.class), objc.Sel("getLock"))

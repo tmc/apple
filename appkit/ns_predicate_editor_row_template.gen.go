@@ -539,7 +539,7 @@ func (p NSPredicateEditorRowTemplate) MatchForPredicate(predicate foundation.NSP
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPredicateEditorRowTemplate/setPredicate(_:)
 func (p NSPredicateEditorRowTemplate) SetPredicate(predicate foundation.NSPredicate) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setPredicate:"), predicate)
+	objc.Send[struct{}](p.ID, objc.Sel("setPredicate:"), predicate)
 }
 
 // Returns the subpredicates that should be made sub-rows of a given
@@ -602,7 +602,7 @@ func (p NSPredicateEditorRowTemplate) InitWithCoder(coder foundation.INSCoder) N
 	return rv
 }
 func (p NSPredicateEditorRowTemplate) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns an array of predicate templates for the given attribute key paths

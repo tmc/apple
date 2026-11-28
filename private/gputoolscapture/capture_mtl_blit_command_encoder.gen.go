@@ -221,95 +221,95 @@ func NewCaptureMTLBlitCommandEncoderWithBaseObjectCaptureCommandBuffer(object ob
 }
 
 func (c CaptureMTLBlitCommandEncoder) BarrierAfterQueueStagesBeforeStages(stages uint64, stages2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
 }
 func (c CaptureMTLBlitCommandEncoder) CopyFromBufferSourceOffsetToBufferDestinationOffsetSize(buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, size uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
 }
 func (c CaptureMTLBlitCommandEncoder) CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:toTensor:destinationOrigin:destinationDimensions:"), tensor, origin, dimensions, tensor2, origin2, dimensions2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:toTensor:destinationOrigin:destinationDimensions:"), tensor, origin, dimensions, tensor2, origin2, dimensions2)
 }
 func (c CaptureMTLBlitCommandEncoder) CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount(texture objectivec.IObject, slice uint64, level uint64, texture2 objectivec.IObject, slice2 uint64, level2 uint64, count uint64, count2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
 }
 func (c CaptureMTLBlitCommandEncoder) CopyFromTextureToTexture(texture objectivec.IObject, texture2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
 }
 func (c CaptureMTLBlitCommandEncoder) CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex(buffer objectivec.IObject, range_ foundation.NSRange, destination objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
 }
 func (c CaptureMTLBlitCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTLBlitCommandEncoder) FillBufferRangePattern4(buffer objectivec.IObject, range_ foundation.NSRange, pattern4 uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
 }
 func (c CaptureMTLBlitCommandEncoder) FillBufferRangeValue(buffer objectivec.IObject, range_ foundation.NSRange, value byte) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("fillBuffer:range:value:"), buffer, range_, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("fillBuffer:range:value:"), buffer, range_, value)
 }
 func (c CaptureMTLBlitCommandEncoder) GenerateMipmapsForTexture(texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("generateMipmapsForTexture:"), texture)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("generateMipmapsForTexture:"), texture)
 }
 func (c CaptureMTLBlitCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTLBlitCommandEncoder) InsertSplit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertSplit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertSplit"))
 }
 func (c CaptureMTLBlitCommandEncoder) InvalidateCompressedTexture(texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("invalidateCompressedTexture:"), texture)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("invalidateCompressedTexture:"), texture)
 }
 func (c CaptureMTLBlitCommandEncoder) InvalidateCompressedTextureSliceLevel(texture objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("invalidateCompressedTexture:slice:level:"), texture, slice, level)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("invalidateCompressedTexture:slice:level:"), texture, slice, level)
 }
 func (c CaptureMTLBlitCommandEncoder) OptimizeContentsForCPUAccess(cPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
 }
 func (c CaptureMTLBlitCommandEncoder) OptimizeContentsForCPUAccessSliceLevel(cPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
 }
 func (c CaptureMTLBlitCommandEncoder) OptimizeContentsForGPUAccess(gPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
 }
 func (c CaptureMTLBlitCommandEncoder) OptimizeContentsForGPUAccessSliceLevel(gPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
 }
 func (c CaptureMTLBlitCommandEncoder) OptimizeIndirectCommandBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
 }
 func (c CaptureMTLBlitCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLBlitCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLBlitCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLBlitCommandEncoder) ResetCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (c CaptureMTLBlitCommandEncoder) ResolveCountersInRangeDestinationBufferDestinationOffset(counters objectivec.IObject, range_ foundation.NSRange, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("resolveCounters:inRange:destinationBuffer:destinationOffset:"), counters, range_, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("resolveCounters:inRange:destinationBuffer:destinationOffset:"), counters, range_, buffer, offset)
 }
 func (c CaptureMTLBlitCommandEncoder) SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
 }
 func (c CaptureMTLBlitCommandEncoder) SynchronizeResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("synchronizeResource:"), resource)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("synchronizeResource:"), resource)
 }
 func (c CaptureMTLBlitCommandEncoder) SynchronizeTextureSliceLevel(texture objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("synchronizeTexture:slice:level:"), texture, slice, level)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("synchronizeTexture:slice:level:"), texture, slice, level)
 }
 func (c CaptureMTLBlitCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLBlitCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateFence:"), fence)
 }
 func (c CaptureMTLBlitCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForFence:"), fence)
 }
 func (c CaptureMTLBlitCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLBlitCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTLBlitCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

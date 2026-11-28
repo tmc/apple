@@ -105,7 +105,7 @@ func (v VZHIDEventFilter) GetHIDReportsFromNSEvent(nSEvent objectivec.IObject) o
 	return objectivec.Object{ID: rv}
 }
 func (v VZHIDEventFilter) UpdateCoordinateTransformIsFlipped(transform corefoundation.CGRect, flipped bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("updateCoordinateTransform:isFlipped:"), transform, flipped)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("updateCoordinateTransform:isFlipped:"), transform, flipped)
 }
 
 func (_VZHIDEventFilterClass VZHIDEventFilterClass) HasEventTranslators() bool {

@@ -166,7 +166,7 @@ func NewFunctionConstantValues() MTLFunctionConstantValues {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionConstantValues/setConstantValue(_:type:index:)
 func (f MTLFunctionConstantValues) SetConstantValueTypeAtIndex(value unsafe.Pointer, type_ MTLDataType, index uint) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setConstantValue:type:atIndex:"), value, type_, index)
+	objc.Send[struct{}](f.ID, objc.Sel("setConstantValue:type:atIndex:"), value, type_, index)
 }
 
 // Sets a value for a function constant with a specific name.
@@ -186,7 +186,7 @@ func (f MTLFunctionConstantValues) SetConstantValueTypeAtIndex(value unsafe.Poin
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionConstantValues/setConstantValue(_:type:withName:)
 func (f MTLFunctionConstantValues) SetConstantValueTypeWithName(value unsafe.Pointer, type_ MTLDataType, name string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setConstantValue:type:withName:"), value, type_, objc.String(name))
+	objc.Send[struct{}](f.ID, objc.Sel("setConstantValue:type:withName:"), value, type_, objc.String(name))
 }
 
 // Deletes all previously set constant values.
@@ -198,7 +198,7 @@ func (f MTLFunctionConstantValues) SetConstantValueTypeWithName(value unsafe.Poi
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionConstantValues/reset()
 func (f MTLFunctionConstantValues) Reset() {
-	objc.Send[objc.ID](f.ID, objc.Sel("reset"))
+	objc.Send[struct{}](f.ID, objc.Sel("reset"))
 }
 
 // Sets values for a group of function constants within a specific index
@@ -218,5 +218,5 @@ func (f MTLFunctionConstantValues) Reset() {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLFunctionConstantValues/setConstantValues:type:withRange:
 func (f MTLFunctionConstantValues) SetConstantValuesTypeWithRange(values unsafe.Pointer, type_ MTLDataType, range_ foundation.NSRange) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setConstantValues:type:withRange:"), values, type_, range_)
+	objc.Send[struct{}](f.ID, objc.Sel("setConstantValues:type:withRange:"), values, type_, range_)
 }

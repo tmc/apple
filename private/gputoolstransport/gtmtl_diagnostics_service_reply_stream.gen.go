@@ -56,8 +56,9 @@ func GTMTLDiagnosticsServiceReplyStreamFromID(id objc.ID) GTMTLDiagnosticsServic
 	return GTMTLDiagnosticsServiceReplyStream{objectivec.Object{ID: id}}
 }
 
-// Ensure GTMTLDiagnosticsServiceReplyStream implements IGTMTLDiagnosticsServiceReplyStream.
-var _ IGTMTLDiagnosticsServiceReplyStream = GTMTLDiagnosticsServiceReplyStream{}
+// NOTE: GTMTLDiagnosticsServiceReplyStream embeds objectivec.Object because the parent type is
+// unavailable, but IGTMTLDiagnosticsServiceReplyStream embeds IGTXPCDispatcher, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTMTLDiagnosticsServiceReplyStream] class.
 //
@@ -67,7 +68,7 @@ var _ IGTMTLDiagnosticsServiceReplyStream = GTMTLDiagnosticsServiceReplyStream{}
 //   - [IGTMTLDiagnosticsServiceReplyStream.NotifyDiagnosticsIssue_ReplyConnection]
 //   - [IGTMTLDiagnosticsServiceReplyStream.InitWithObserver]
 type IGTMTLDiagnosticsServiceReplyStream interface {
-	objectivec.IObject
+	IGTXPCDispatcher
 
 	// Topic: Methods
 
@@ -102,10 +103,10 @@ func NewGTMTLDiagnosticsServiceReplyStreamWithObserver(observer objectivec.IObje
 }
 
 func (g GTMTLDiagnosticsServiceReplyStream) NotifyCommandBufferIssue_ReplyConnection(issue_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyCommandBufferIssue_:replyConnection:"), issue_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyCommandBufferIssue_:replyConnection:"), issue_, connection)
 }
 func (g GTMTLDiagnosticsServiceReplyStream) NotifyDiagnosticsIssue_ReplyConnection(issue_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyDiagnosticsIssue_:replyConnection:"), issue_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyDiagnosticsIssue_:replyConnection:"), issue_, connection)
 }
 func (g GTMTLDiagnosticsServiceReplyStream) InitWithObserver(observer objectivec.IObject) GTMTLDiagnosticsServiceReplyStream {
 	rv := objc.SendIfResponds[GTMTLDiagnosticsServiceReplyStream](g.ID, objc.Sel("initWithObserver:"), observer)

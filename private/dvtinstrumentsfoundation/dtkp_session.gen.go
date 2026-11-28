@@ -4,6 +4,7 @@ package dvtinstrumentsfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -95,14 +96,14 @@ type IDTKPSession interface {
 	_unlockKperf() int32
 	IsActive() bool
 	IsPaused() bool
-	Pause(pause []objectivec.IObject) bool
+	Pause(pause *objc.ID) bool
 	RecordingPriority() byte
 	SetRecordingPriority(value byte)
-	Resume(resume []objectivec.IObject) bool
+	Resume(resume *objc.ID) bool
 	SessionID() uint32
-	Start(start []objectivec.IObject) bool
-	Stop(stop []objectivec.IObject) bool
-	SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject
+	Start(start *objc.ID) bool
+	Stop(stop *objc.ID) bool
+	SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject
 	InitWithConfigAndAggregator(config objectivec.IObject, aggregator objectivec.IObject) DTKPSession
 }
 
@@ -175,24 +176,24 @@ func (d DTKPSession) IsPaused() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isPaused"))
 	return rv
 }
-func (d DTKPSession) Pause(pause []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("pause:"), objectivec.IObjectSliceToNSArray(pause))
+func (d DTKPSession) Pause(pause *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("pause:"), unsafe.Pointer(pause))
 	return rv
 }
-func (d DTKPSession) Resume(resume []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resume:"), objectivec.IObjectSliceToNSArray(resume))
+func (d DTKPSession) Resume(resume *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resume:"), unsafe.Pointer(resume))
 	return rv
 }
-func (d DTKPSession) Start(start []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("start:"), objectivec.IObjectSliceToNSArray(start))
+func (d DTKPSession) Start(start *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("start:"), unsafe.Pointer(start))
 	return rv
 }
-func (d DTKPSession) Stop(stop []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("stop:"), objectivec.IObjectSliceToNSArray(stop))
+func (d DTKPSession) Stop(stop *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("stop:"), unsafe.Pointer(stop))
 	return rv
 }
-func (d DTKPSession) SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swapOutCurrentDatastream:"), objectivec.IObjectSliceToNSArray(datastream))
+func (d DTKPSession) SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swapOutCurrentDatastream:"), unsafe.Pointer(datastream))
 	return objectivec.Object{ID: rv}
 }
 func (d DTKPSession) InitWithConfigAndAggregator(config objectivec.IObject, aggregator objectivec.IObject) DTKPSession {

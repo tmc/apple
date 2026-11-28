@@ -124,7 +124,7 @@ func NewGanacheBufferViewerDataSourceFilterWithDataSourceVisibleColumnsVisibleTy
 }
 
 func (g GanacheBufferViewerDataSourceFilter) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cancel"))
 }
 func (g GanacheBufferViewerDataSourceFilter) Count() int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("count"))

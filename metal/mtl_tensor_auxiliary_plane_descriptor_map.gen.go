@@ -166,7 +166,7 @@ func (t MTLTensorAuxiliaryPlaneDescriptorMap) DescriptorForPlaneChecked(plane MT
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorAuxiliaryPlaneDescriptorMap/reset()
 func (t MTLTensorAuxiliaryPlaneDescriptorMap) Reset() {
-	objc.Send[objc.ID](t.ID, objc.Sel("reset"))
+	objc.Send[struct{}](t.ID, objc.Sel("reset"))
 }
 
 // ResetChecked calls Reset if the receiver responds to reset.
@@ -197,7 +197,7 @@ func (t MTLTensorAuxiliaryPlaneDescriptorMap) ResetChecked() error {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTensorAuxiliaryPlaneDescriptorMap/setDescriptor(_:for:)
 func (t MTLTensorAuxiliaryPlaneDescriptorMap) SetDescriptorForPlane(descriptor IMTLTensorAuxiliaryPlaneDescriptor, plane MTLTensorPlaneType) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setDescriptor:forPlane:"), descriptor, plane)
+	objc.Send[struct{}](t.ID, objc.Sel("setDescriptor:forPlane:"), descriptor, plane)
 }
 
 // SetDescriptorForPlaneChecked calls SetDescriptorForPlane if the receiver responds to setDescriptor:forPlane:.

@@ -83,11 +83,11 @@ func (k KtraceReporter) Autorelease() KtraceReporter {
 }
 
 func (k KtraceReporter) FailWithReason(reason objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("failWithReason:"), reason)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("failWithReason:"), reason)
 }
 func (k KtraceReporter) InformWithMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("informWithMessage:"), message)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("informWithMessage:"), message)
 }
 func (k KtraceReporter) WarnWithMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](k.ID, objc.Sel("warnWithMessage:"), message)
+	objc.SendIfResponds[struct{}](k.ID, objc.Sel("warnWithMessage:"), message)
 }

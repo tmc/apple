@@ -176,7 +176,7 @@ func (r CARemoteLayerClient) InitWithServerPort(port uint32) CARemoteLayerClient
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CARemoteLayerClient/invalidate()
 func (r CARemoteLayerClient) Invalidate() {
-	objc.Send[objc.ID](r.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](r.ID, objc.Sel("invalidate"))
 }
 
 // The ID of the remote layer client.

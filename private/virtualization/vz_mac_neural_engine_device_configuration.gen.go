@@ -95,7 +95,7 @@ func NewVZMacNeuralEngineDeviceConfiguration() VZMacNeuralEngineDeviceConfigurat
 }
 
 func (v VZMacNeuralEngineDeviceConfiguration) _setSignatureMismatchAllowed(allowed bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSignatureMismatchAllowed:"), allowed)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSignatureMismatchAllowed:"), allowed)
 }
 
 // SetSignatureMismatchAllowed is an exported wrapper for the private method _setSignatureMismatchAllowed.

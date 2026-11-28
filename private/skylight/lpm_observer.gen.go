@@ -93,7 +93,7 @@ func NewLPMObserver() LPMObserver {
 }
 
 func (l LPMObserver) HandlePowerStateChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](l.ID, objc.Sel("handlePowerStateChange:"), change)
+	objc.SendIfResponds[struct{}](l.ID, objc.Sel("handlePowerStateChange:"), change)
 }
 
 func (_LPMObserverClass LPMObserverClass) SharedLPMObserver() LPMObserver {

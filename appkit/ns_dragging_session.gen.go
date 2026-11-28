@@ -260,7 +260,7 @@ func NewDraggingSession() NSDraggingSession {
 func (d NSDraggingSession) EnumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(enumOpts NSDraggingItemEnumerationOptions, view INSView, classArray []objc.Class, searchOptions foundation.INSDictionary, block DraggingItemIntBoolHandler) {
 	_block4, _cleanup4 := NewDraggingItemIntBoolBlock(block)
 	defer _cleanup4()
-	objc.Send[objc.ID](d.ID, objc.Sel("enumerateDraggingItemsWithOptions:forView:classes:searchOptions:usingBlock:"), enumOpts, view, classArray, searchOptions, _block4)
+	objc.Send[struct{}](d.ID, objc.Sel("enumerateDraggingItemsWithOptions:forView:classes:searchOptions:usingBlock:"), enumOpts, view, classArray, searchOptions, _block4)
 }
 
 // Returns the pasteboard object that contains the data being dragged.

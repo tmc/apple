@@ -337,7 +337,7 @@ func NewCollectionViewItemWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrN
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewElement/apply(_:)
 func (c NSCollectionViewItem) ApplyLayoutAttributes(layoutAttributes INSCollectionViewLayoutAttributes) {
-	objc.Send[objc.ID](c.ID, objc.Sel("applyLayoutAttributes:"), layoutAttributes)
+	objc.Send[struct{}](c.ID, objc.Sel("applyLayoutAttributes:"), layoutAttributes)
 }
 
 // Tells the element that the layout object of the collection view changed.
@@ -358,7 +358,7 @@ func (c NSCollectionViewItem) ApplyLayoutAttributes(layoutAttributes INSCollecti
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewElement/didTransition(from:to:)
 func (c NSCollectionViewItem) DidTransitionFromLayoutToLayout(oldLayout INSCollectionViewLayout, newLayout INSCollectionViewLayout) {
-	objc.Send[objc.ID](c.ID, objc.Sel("didTransitionFromLayout:toLayout:"), oldLayout, newLayout)
+	objc.Send[struct{}](c.ID, objc.Sel("didTransitionFromLayout:toLayout:"), oldLayout, newLayout)
 }
 
 // Asks your element if it wants to modify any layout attributes before they
@@ -415,7 +415,7 @@ func (c NSCollectionViewItem) PreferredLayoutAttributesFittingAttributes(layoutA
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewElement/prepareForReuse()
 func (c NSCollectionViewItem) PrepareForReuse() {
-	objc.Send[objc.ID](c.ID, objc.Sel("prepareForReuse"))
+	objc.Send[struct{}](c.ID, objc.Sel("prepareForReuse"))
 }
 
 // Tells the element that the layout object of the collection view is about to
@@ -436,7 +436,7 @@ func (c NSCollectionViewItem) PrepareForReuse() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewElement/willTransition(from:to:)
 func (c NSCollectionViewItem) WillTransitionFromLayoutToLayout(oldLayout INSCollectionViewLayout, newLayout INSCollectionViewLayout) {
-	objc.Send[objc.ID](c.ID, objc.Sel("willTransitionFromLayout:toLayout:"), oldLayout, newLayout)
+	objc.Send[struct{}](c.ID, objc.Sel("willTransitionFromLayout:toLayout:"), oldLayout, newLayout)
 }
 
 // An image view outlet that you can use to display images.

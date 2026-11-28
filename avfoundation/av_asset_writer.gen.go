@@ -525,7 +525,7 @@ func (a AVAssetWriter) CanAddInputGroup(inputGroup IAVAssetWriterInputGroup) boo
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/add(_:)-3san4
 func (a AVAssetWriter) AddInputGroup(inputGroup IAVAssetWriterInputGroup) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addInputGroup:"), inputGroup)
+	objc.Send[struct{}](a.ID, objc.Sel("addInputGroup:"), inputGroup)
 }
 
 // Starts an asset-writing session.
@@ -556,7 +556,7 @@ func (a AVAssetWriter) AddInputGroup(inputGroup IAVAssetWriterInputGroup) {
 //
 // [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (a AVAssetWriter) StartSessionAtSourceTime(startTime coremedia.CMTime) {
-	objc.Send[objc.ID](a.ID, objc.Sel("startSessionAtSourceTime:"), startTime)
+	objc.Send[struct{}](a.ID, objc.Sel("startSessionAtSourceTime:"), startTime)
 }
 
 // Finishes an asset-writing session.
@@ -589,7 +589,7 @@ func (a AVAssetWriter) StartSessionAtSourceTime(startTime coremedia.CMTime) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/endSession(atSourceTime:)
 func (a AVAssetWriter) EndSessionAtSourceTime(endTime coremedia.CMTime) {
-	objc.Send[objc.ID](a.ID, objc.Sel("endSessionAtSourceTime:"), endTime)
+	objc.Send[struct{}](a.ID, objc.Sel("endSessionAtSourceTime:"), endTime)
 }
 
 // Marks all unfinished inputs as finished and completes the writing of the
@@ -611,7 +611,7 @@ func (a AVAssetWriter) EndSessionAtSourceTime(endTime coremedia.CMTime) {
 // [append(_:withPresentationTime:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPixelBufferAdaptor/append(_:withPresentationTime:)
 func (a AVAssetWriter) FinishWritingWithCompletionHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.Send[objc.ID](a.ID, objc.Sel("finishWritingWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("finishWritingWithCompletionHandler:"), _block0)
 }
 
 // Cancels the creation of the output file.
@@ -628,7 +628,7 @@ func (a AVAssetWriter) FinishWritingWithCompletionHandler(handler VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/cancelWriting()
 func (a AVAssetWriter) CancelWriting() {
-	objc.Send[objc.ID](a.ID, objc.Sel("cancelWriting"))
+	objc.Send[struct{}](a.ID, objc.Sel("cancelWriting"))
 }
 
 // Closes the current segment and outputs it to a delegate method.
@@ -643,7 +643,7 @@ func (a AVAssetWriter) CancelWriting() {
 //
 // [indefinite]: https://developer.apple.com/documentation/CoreMedia/CMTime/indefinite
 func (a AVAssetWriter) FlushSegment() {
-	objc.Send[objc.ID](a.ID, objc.Sel("flushSegment"))
+	objc.Send[struct{}](a.ID, objc.Sel("flushSegment"))
 }
 
 // Returns a new object that writes media data to a container file at the

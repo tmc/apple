@@ -188,7 +188,7 @@ func (v VMUClassPatternMatcher) CanRegexMatchesName() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_regex:matchesName:"))
 }
 func (v VMUClassPatternMatcher) ResetCachedMatches() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resetCachedMatches"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("resetCachedMatches"))
 }
 func (v VMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (VMUClassPatternMatcher, error) {
 	var errorPtr objc.ID

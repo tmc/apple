@@ -531,7 +531,7 @@ func (u NSUserActivity) InitWithActivityType(activityType string) NSUserActivity
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/addUserInfoEntries(from:)
 func (u NSUserActivity) AddUserInfoEntriesFromDictionary(otherDictionary INSDictionary) {
-	objc.Send[objc.ID](u.ID, objc.Sel("addUserInfoEntriesFromDictionary:"), otherDictionary)
+	objc.Send[struct{}](u.ID, objc.Sel("addUserInfoEntriesFromDictionary:"), otherDictionary)
 }
 
 // Marks the activity as currently in use by the user.
@@ -553,7 +553,7 @@ func (u NSUserActivity) AddUserInfoEntriesFromDictionary(otherDictionary INSDict
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/becomeCurrent()
 func (u NSUserActivity) BecomeCurrent() {
-	objc.Send[objc.ID](u.ID, objc.Sel("becomeCurrent"))
+	objc.Send[struct{}](u.ID, objc.Sel("becomeCurrent"))
 }
 
 // Marks this activity object as inactive without invalidating it.
@@ -568,7 +568,7 @@ func (u NSUserActivity) BecomeCurrent() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/resignCurrent()
 func (u NSUserActivity) ResignCurrent() {
-	objc.Send[objc.ID](u.ID, objc.Sel("resignCurrent"))
+	objc.Send[struct{}](u.ID, objc.Sel("resignCurrent"))
 }
 
 // Invalidates an activity and marks it as no longer eligible for
@@ -584,7 +584,7 @@ func (u NSUserActivity) ResignCurrent() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/invalidate()
 func (u NSUserActivity) Invalidate() {
-	objc.Send[objc.ID](u.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](u.ID, objc.Sel("invalidate"))
 }
 
 // Requests streams back to the originating app.
@@ -619,7 +619,7 @@ func (u NSUserActivity) Invalidate() {
 // [UIApplication]: https://developer.apple.com/documentation/UIKit/UIApplication
 func (u NSUserActivity) GetContinuationStreamsWithCompletionHandler(completionHandler InputStreamOutputStreamErrorHandler) {
 	_block0, _ := NewInputStreamOutputStreamErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getContinuationStreamsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("getContinuationStreamsWithCompletionHandler:"), _block0)
 }
 
 // Asks the item provider for the representation visibility specification for
@@ -682,7 +682,7 @@ func (u NSUserActivity) WritableTypeIdentifiersForItemProvider() []string {
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/deleteAllSavedUserActivities(completionHandler:)
 func (_NSUserActivityClass NSUserActivityClass) DeleteAllSavedUserActivitiesWithCompletionHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.Send[objc.ID](objc.ID(_NSUserActivityClass.class), objc.Sel("deleteAllSavedUserActivitiesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_NSUserActivityClass.class), objc.Sel("deleteAllSavedUserActivitiesWithCompletionHandler:"), _block0)
 }
 
 // Deletes user activities created by your app that have the specified
@@ -703,7 +703,7 @@ func (_NSUserActivityClass NSUserActivityClass) DeleteAllSavedUserActivitiesWith
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/deleteSavedUserActivities(withPersistentIdentifiers:completionHandler:)
 func (_NSUserActivityClass NSUserActivityClass) DeleteSavedUserActivitiesWithPersistentIdentifiersCompletionHandler(persistentIdentifiers []string, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.Send[objc.ID](objc.ID(_NSUserActivityClass.class), objc.Sel("deleteSavedUserActivitiesWithPersistentIdentifiers:completionHandler:"), persistentIdentifiers, _block1)
+	objc.Send[struct{}](objc.ID(_NSUserActivityClass.class), objc.Sel("deleteSavedUserActivitiesWithPersistentIdentifiers:completionHandler:"), persistentIdentifiers, _block1)
 }
 
 // Creates a new instance of a class using the given data and UTI string.

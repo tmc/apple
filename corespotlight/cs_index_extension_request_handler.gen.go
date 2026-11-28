@@ -156,7 +156,7 @@ func (c CSIndexExtensionRequestHandler) FileURLForSearchableIndexItemIdentifierT
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndexDidFinishThrottle(_:)
 func (c CSIndexExtensionRequestHandler) SearchableIndexDidFinishThrottle(searchableIndex ICSSearchableIndex) {
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableIndexDidFinishThrottle:"), searchableIndex)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableIndexDidFinishThrottle:"), searchableIndex)
 }
 
 // Tells the delegate that indexing is being throttled.
@@ -172,7 +172,7 @@ func (c CSIndexExtensionRequestHandler) SearchableIndexDidFinishThrottle(searcha
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndexDidThrottle(_:)
 func (c CSIndexExtensionRequestHandler) SearchableIndexDidThrottle(searchableIndex ICSSearchableIndex) {
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableIndexDidThrottle:"), searchableIndex)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableIndexDidThrottle:"), searchableIndex)
 }
 
 // Tells the delegate to reindex all searchable data and clear all local state
@@ -201,7 +201,7 @@ func (c CSIndexExtensionRequestHandler) SearchableIndexDidThrottle(searchableInd
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexAllSearchableItemsWithAcknowledgementHandler:)
 func (c CSIndexExtensionRequestHandler) SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(searchableIndex ICSSearchableIndex, acknowledgementHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(acknowledgementHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableIndex:reindexAllSearchableItemsWithAcknowledgementHandler:"), searchableIndex, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexAllSearchableItemsWithAcknowledgementHandler:"), searchableIndex, _block1)
 }
 
 // Tells the delegate to reindex the searchable items associated with the
@@ -231,7 +231,7 @@ func (c CSIndexExtensionRequestHandler) SearchableIndexReindexAllSearchableItems
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:)
 func (c CSIndexExtensionRequestHandler) SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(searchableIndex ICSSearchableIndex, identifiers []string, acknowledgementHandler VoidHandler) {
 	_block2, _ := NewVoidBlock(acknowledgementHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"), searchableIndex, identifiers, _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"), searchableIndex, identifiers, _block2)
 }
 
 // Tells the delegate that the framework updated the list of searchable items.
@@ -248,13 +248,13 @@ func (c CSIndexExtensionRequestHandler) SearchableIndexReindexSearchableItemsWit
 //
 // [CSSearchableItem.UpdateListenerOptions]: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableItem/UpdateListenerOptions-swift.struct
 func (c CSIndexExtensionRequestHandler) SearchableItemsDidUpdate(items []CSSearchableItem) {
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableItemsDidUpdate:"), objectivec.IObjectSliceToNSArray(items))
+	objc.Send[struct{}](c.ID, objc.Sel("searchableItemsDidUpdate:"), objectivec.IObjectSliceToNSArray(items))
 }
 
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:protectionClass:searchableItemsHandler:)
 func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler) {
 	_block2, _ := NewCSSearchableItemArrayBlock(searchableItemsHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"), identifiers, protectionClass, _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"), identifiers, protectionClass, _block2)
 }
 
 // SearchableItemsForIdentifiersProtectionClassSearchableItemsHandlerChecked calls SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler if the receiver responds to searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:.
@@ -284,7 +284,7 @@ func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersProtectionC
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:searchableItemsHandler:)
 func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersSearchableItemsHandler(identifiers []string, searchableItemsHandler CSSearchableItemArrayHandler) {
 	_block1, _ := NewCSSearchableItemArrayBlock(searchableItemsHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("searchableItemsForIdentifiers:searchableItemsHandler:"), identifiers, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("searchableItemsForIdentifiers:searchableItemsHandler:"), identifiers, _block1)
 }
 
 // Protocol methods for CSSearchableIndexDelegate

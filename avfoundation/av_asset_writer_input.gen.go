@@ -4,7 +4,6 @@ package avfoundation
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
@@ -303,7 +302,7 @@ type IAVAssetWriterInput interface {
 	PerformsMultiPassEncodingIfSupported() bool
 	SetPerformsMultiPassEncodingIfSupported(value bool)
 	// Tells the input to invoke a callback whenever it begins a new pass.
-	RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block unsafe.Pointer)
+	RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block dispatch.DispatchBlock)
 
 	// Topic: Inspecting an input
 
@@ -589,7 +588,7 @@ func (a AVAssetWriterInput) CanAddTrackAssociationWithTrackOfInputType(input IAV
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/addTrackAssociation(withTrackOf:type:)
 func (a AVAssetWriterInput) AddTrackAssociationWithTrackOfInputType(input IAVAssetWriterInput, trackAssociationType string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addTrackAssociationWithTrackOfInput:type:"), input, objc.String(trackAssociationType))
+	objc.Send[struct{}](a.ID, objc.Sel("addTrackAssociationWithTrackOfInput:type:"), input, objc.String(trackAssociationType))
 }
 
 // Marks the input as finished to indicate that you’re done appending
@@ -610,7 +609,7 @@ func (a AVAssetWriterInput) AddTrackAssociationWithTrackOfInputType(input IAVAss
 //
 // [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
 func (a AVAssetWriterInput) MarkAsFinished() {
-	objc.Send[objc.ID](a.ID, objc.Sel("markAsFinished"))
+	objc.Send[struct{}](a.ID, objc.Sel("markAsFinished"))
 }
 
 // Tells the input to analyze the appended media to determine whether it can
@@ -652,7 +651,7 @@ func (a AVAssetWriterInput) MarkAsFinished() {
 //
 // [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
 func (a AVAssetWriterInput) MarkCurrentPassAsFinished() {
-	objc.Send[objc.ID](a.ID, objc.Sel("markCurrentPassAsFinished"))
+	objc.Send[struct{}](a.ID, objc.Sel("markCurrentPassAsFinished"))
 }
 
 // Tells the input to invoke a callback whenever it begins a new pass.
@@ -683,8 +682,8 @@ func (a AVAssetWriterInput) MarkCurrentPassAsFinished() {
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/respondToEachPassDescription(on:using:)
 //
 // [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
-func (a AVAssetWriterInput) RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block unsafe.Pointer) {
-	objc.Send[objc.ID](a.ID, objc.Sel("respondToEachPassDescriptionOnQueue:usingBlock:"), uintptr(queue.Handle()), block)
+func (a AVAssetWriterInput) RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block dispatch.DispatchBlock) {
+	objc.Send[struct{}](a.ID, objc.Sel("respondToEachPassDescriptionOnQueue:usingBlock:"), uintptr(queue.Handle()), block)
 }
 
 // Returns a new input to append sample buffers of the specified type to the

@@ -141,7 +141,7 @@ func NewSignpostCAStallAggregationBuilder() SignpostCAStallAggregationBuilder {
 }
 
 func (s SignpostCAStallAggregationBuilder) _handleLongCommit(commit objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleLongCommit:"), commit)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleLongCommit:"), commit)
 }
 
 // HandleLongCommit is an exported wrapper for the private method _handleLongCommit.
@@ -159,7 +159,7 @@ func (s SignpostCAStallAggregationBuilder) CanHandleLongCommit() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleLongCommit:"))
 }
 func (s SignpostCAStallAggregationBuilder) _handleLongFrameLifetime(lifetime objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleLongFrameLifetime:"), lifetime)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleLongFrameLifetime:"), lifetime)
 }
 
 // HandleLongFrameLifetime is an exported wrapper for the private method _handleLongFrameLifetime.
@@ -177,7 +177,7 @@ func (s SignpostCAStallAggregationBuilder) CanHandleLongFrameLifetime() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleLongFrameLifetime:"))
 }
 func (s SignpostCAStallAggregationBuilder) _initializeCAInstrumentationProcessor() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initializeCAInstrumentationProcessor"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_initializeCAInstrumentationProcessor"))
 }
 
 // InitializeCAInstrumentationProcessor is an exported wrapper for the private method _initializeCAInstrumentationProcessor.
@@ -213,7 +213,7 @@ func (s SignpostCAStallAggregationBuilder) CanIsOverThreshold() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_isOverThreshold:"))
 }
 func (s SignpostCAStallAggregationBuilder) _processDurationNsTypeProcessExecutablePathPidAggregateForSystem(ns uint64, type_ byte, path objectivec.IObject, pid int32, system bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processDurationNs:type:processExecutablePath:pid:aggregateForSystem:"), ns, type_, path, pid, system)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processDurationNs:type:processExecutablePath:pid:aggregateForSystem:"), ns, type_, path, pid, system)
 }
 
 // ProcessDurationNsTypeProcessExecutablePathPidAggregateForSystem is an exported wrapper for the private method _processDurationNsTypeProcessExecutablePathPidAggregateForSystem.
@@ -231,22 +231,22 @@ func (s SignpostCAStallAggregationBuilder) CanProcessDurationNsTypeProcessExecut
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processDurationNs:type:processExecutablePath:pid:aggregateForSystem:"))
 }
 func (s SignpostCAStallAggregationBuilder) AddSubsystemCategoriesOfInterestToAllowlist(allowlist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addSubsystemCategoriesOfInterestToAllowlist:"), allowlist)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addSubsystemCategoriesOfInterestToAllowlist:"), allowlist)
 }
 func (s SignpostCAStallAggregationBuilder) AddSubsystemCategoriesOfInterestToWhitelist(whitelist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addSubsystemCategoriesOfInterestToWhitelist:"), whitelist)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addSubsystemCategoriesOfInterestToWhitelist:"), whitelist)
 }
 func (s SignpostCAStallAggregationBuilder) HandleDeviceReboot() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleDeviceReboot"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleDeviceReboot"))
 }
 func (s SignpostCAStallAggregationBuilder) HandleSignpostEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleSignpostEvent:"), event)
 }
 func (s SignpostCAStallAggregationBuilder) HandleSignpostInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleSignpostInterval:"), interval)
 }
 func (s SignpostCAStallAggregationBuilder) HandleSignpostIntervalBegin(begin objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleSignpostIntervalBegin:"), begin)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleSignpostIntervalBegin:"), begin)
 }
 func (s SignpostCAStallAggregationBuilder) NewConfiguredExtractor() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("newConfiguredExtractor"))

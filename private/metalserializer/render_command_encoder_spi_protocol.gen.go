@@ -3,6 +3,8 @@
 package metalserializer
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -67,7 +69,7 @@ type MTLRenderCommandEncoderSPI interface {
 	SetMeshBufferOffsetAtIndex(offset uint64, index uint64)
 
 	// SetMeshBuffersOffsetsWithRange protocol.
-	SetMeshBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetMeshBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 
 	// SetMeshBytesLengthAtIndex protocol.
 	SetMeshBytesLengthAtIndex(bytes []byte, index uint64)
@@ -76,7 +78,7 @@ type MTLRenderCommandEncoderSPI interface {
 	SetMeshIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetMeshIntersectionFunctionTablesWithBufferRange protocol.
-	SetMeshIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetMeshIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 
 	// SetMeshSamplerStateAtIndex protocol.
 	SetMeshSamplerStateAtIndex(state objectivec.IObject, index uint64)
@@ -85,22 +87,22 @@ type MTLRenderCommandEncoderSPI interface {
 	SetMeshSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64)
 
 	// SetMeshSamplerStatesLodMinClampsLodMaxClampsWithRange protocol.
-	SetMeshSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
+	SetMeshSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
 
 	// SetMeshSamplerStatesWithRange protocol.
-	SetMeshSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetMeshSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 
 	// SetMeshTextureAtIndex protocol.
 	SetMeshTextureAtIndex(texture objectivec.IObject, index uint64)
 
 	// SetMeshTexturesWithRange protocol.
-	SetMeshTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange)
+	SetMeshTexturesWithRange(textures *objc.ID, range_ foundation.NSRange)
 
 	// SetMeshVisibleFunctionTableAtBufferIndex protocol.
 	SetMeshVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetMeshVisibleFunctionTablesWithBufferRange protocol.
-	SetMeshVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetMeshVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 
 	// SetObjectAccelerationStructureAtBufferIndex protocol.
 	SetObjectAccelerationStructureAtBufferIndex(structure objectivec.IObject, index uint64)
@@ -112,7 +114,7 @@ type MTLRenderCommandEncoderSPI interface {
 	SetObjectBufferOffsetAtIndex(offset uint64, index uint64)
 
 	// SetObjectBuffersOffsetsWithRange protocol.
-	SetObjectBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetObjectBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 
 	// SetObjectBytesLengthAtIndex protocol.
 	SetObjectBytesLengthAtIndex(bytes []byte, index uint64)
@@ -121,7 +123,7 @@ type MTLRenderCommandEncoderSPI interface {
 	SetObjectIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetObjectIntersectionFunctionTablesWithBufferRange protocol.
-	SetObjectIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetObjectIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 
 	// SetObjectSamplerStateAtIndex protocol.
 	SetObjectSamplerStateAtIndex(state objectivec.IObject, index uint64)
@@ -130,16 +132,16 @@ type MTLRenderCommandEncoderSPI interface {
 	SetObjectSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64)
 
 	// SetObjectSamplerStatesLodMinClampsLodMaxClampsWithRange protocol.
-	SetObjectSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
+	SetObjectSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
 
 	// SetObjectSamplerStatesWithRange protocol.
-	SetObjectSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetObjectSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 
 	// SetObjectTextureAtIndex protocol.
 	SetObjectTextureAtIndex(texture objectivec.IObject, index uint64)
 
 	// SetObjectTexturesWithRange protocol.
-	SetObjectTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange)
+	SetObjectTexturesWithRange(textures *objc.ID, range_ foundation.NSRange)
 
 	// SetObjectThreadgroupMemoryLengthAtIndex protocol.
 	SetObjectThreadgroupMemoryLengthAtIndex(length uint64, index uint64)
@@ -148,7 +150,7 @@ type MTLRenderCommandEncoderSPI interface {
 	SetObjectVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetObjectVisibleFunctionTablesWithBufferRange protocol.
-	SetObjectVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetObjectVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 
 	// SetPointSize protocol.
 	SetPointSize(size float32)
@@ -271,8 +273,8 @@ func (o MTLRenderCommandEncoderSPIObject) SetMeshBufferWithOffsetAtIndex(buffer 
 func (o MTLRenderCommandEncoderSPIObject) SetMeshBufferOffsetAtIndex(offset uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshBufferOffset:atIndex:"), offset, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetMeshBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (o MTLRenderCommandEncoderSPIObject) SetMeshBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetMeshBytesLengthAtIndex(bytes []byte, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshBytes:length:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), index)
@@ -280,8 +282,8 @@ func (o MTLRenderCommandEncoderSPIObject) SetMeshBytesLengthAtIndex(bytes []byte
 func (o MTLRenderCommandEncoderSPIObject) SetMeshIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshIntersectionFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetMeshIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshIntersectionFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetMeshIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshIntersectionFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetMeshSamplerStateAtIndex(state objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshSamplerState:atIndex:"), state, index)
@@ -289,23 +291,23 @@ func (o MTLRenderCommandEncoderSPIObject) SetMeshSamplerStateAtIndex(state objec
 func (o MTLRenderCommandEncoderSPIObject) SetMeshSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshSamplerState:lodMinClamp:lodMaxClamp:atIndex:"), state, clamp, clamp2, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetMeshSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), objectivec.IObjectSliceToNSArray(states), clamps, clamps2, range_)
+func (o MTLRenderCommandEncoderSPIObject) SetMeshSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), unsafe.Pointer(states), clamps, clamps2, range_)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetMeshSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetMeshSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshSamplerStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetMeshTextureAtIndex(texture objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshTexture:atIndex:"), texture, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetMeshTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshTextures:withRange:"), objectivec.IObjectSliceToNSArray(textures), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetMeshTexturesWithRange(textures *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshTextures:withRange:"), unsafe.Pointer(textures), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetMeshVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetMeshVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetMeshVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetObjectAccelerationStructureAtBufferIndex(structure objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectAccelerationStructure:atBufferIndex:"), structure, index)
@@ -316,8 +318,8 @@ func (o MTLRenderCommandEncoderSPIObject) SetObjectBufferWithOffsetAtIndex(buffe
 func (o MTLRenderCommandEncoderSPIObject) SetObjectBufferOffsetAtIndex(offset uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectBufferOffset:atIndex:"), offset, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetObjectBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (o MTLRenderCommandEncoderSPIObject) SetObjectBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetObjectBytesLengthAtIndex(bytes []byte, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectBytes:length:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), index)
@@ -325,8 +327,8 @@ func (o MTLRenderCommandEncoderSPIObject) SetObjectBytesLengthAtIndex(bytes []by
 func (o MTLRenderCommandEncoderSPIObject) SetObjectIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectIntersectionFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetObjectIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectIntersectionFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetObjectIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectIntersectionFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetObjectSamplerStateAtIndex(state objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectSamplerState:atIndex:"), state, index)
@@ -334,17 +336,17 @@ func (o MTLRenderCommandEncoderSPIObject) SetObjectSamplerStateAtIndex(state obj
 func (o MTLRenderCommandEncoderSPIObject) SetObjectSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectSamplerState:lodMinClamp:lodMaxClamp:atIndex:"), state, clamp, clamp2, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetObjectSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), objectivec.IObjectSliceToNSArray(states), clamps, clamps2, range_)
+func (o MTLRenderCommandEncoderSPIObject) SetObjectSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), unsafe.Pointer(states), clamps, clamps2, range_)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetObjectSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetObjectSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectSamplerStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetObjectTextureAtIndex(texture objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectTexture:atIndex:"), texture, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetObjectTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectTextures:withRange:"), objectivec.IObjectSliceToNSArray(textures), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetObjectTexturesWithRange(textures *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectTextures:withRange:"), unsafe.Pointer(textures), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetObjectThreadgroupMemoryLengthAtIndex(length uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectThreadgroupMemoryLength:atIndex:"), length, index)
@@ -352,8 +354,8 @@ func (o MTLRenderCommandEncoderSPIObject) SetObjectThreadgroupMemoryLengthAtInde
 func (o MTLRenderCommandEncoderSPIObject) SetObjectVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLRenderCommandEncoderSPIObject) SetObjectVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLRenderCommandEncoderSPIObject) SetObjectVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (o MTLRenderCommandEncoderSPIObject) SetPointSize(size float32) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setPointSize:"), size)

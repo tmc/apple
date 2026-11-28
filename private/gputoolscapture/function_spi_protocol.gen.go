@@ -47,10 +47,10 @@ type MTLFunctionSPI interface {
 	NewArgumentEncoderWithBufferIndexPipelineLibrary(index uint64, library objectivec.IObject) objectivec.IObject
 
 	// NewArgumentEncoderWithBufferIndexReflectionBinaryArchives protocol.
-	NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection []objectivec.IObject, archives objectivec.IObject) objectivec.IObject
+	NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection *objc.ID, archives objectivec.IObject) objectivec.IObject
 
 	// NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary protocol.
-	NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection []objectivec.IObject, library objectivec.IObject) objectivec.IObject
+	NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection *objc.ID, library objectivec.IObject) objectivec.IObject
 
 	// NewFunctionWithPluginDataBitcodeType protocol.
 	NewFunctionWithPluginDataBitcodeType(data objectivec.IObject, type_ byte) objectivec.IObject
@@ -144,12 +144,12 @@ func (o MTLFunctionSPIObject) NewArgumentEncoderWithBufferIndexPipelineLibrary(i
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newArgumentEncoderWithBufferIndex:pipelineLibrary:"), index, library)
 	return objectivec.Object{ID: rv}
 }
-func (o MTLFunctionSPIObject) NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection []objectivec.IObject, archives objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:binaryArchives:"), index, objectivec.IObjectSliceToNSArray(reflection), archives)
+func (o MTLFunctionSPIObject) NewArgumentEncoderWithBufferIndexReflectionBinaryArchives(index uint64, reflection *objc.ID, archives objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:binaryArchives:"), index, unsafe.Pointer(reflection), archives)
 	return objectivec.Object{ID: rv}
 }
-func (o MTLFunctionSPIObject) NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection []objectivec.IObject, library objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:pipelineLibrary:"), index, objectivec.IObjectSliceToNSArray(reflection), library)
+func (o MTLFunctionSPIObject) NewArgumentEncoderWithBufferIndexReflectionPipelineLibrary(index uint64, reflection *objc.ID, library objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newArgumentEncoderWithBufferIndex:reflection:pipelineLibrary:"), index, unsafe.Pointer(reflection), library)
 	return objectivec.Object{ID: rv}
 }
 func (o MTLFunctionSPIObject) NewFunctionWithPluginDataBitcodeType(data objectivec.IObject, type_ byte) objectivec.IObject {

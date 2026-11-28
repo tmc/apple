@@ -137,18 +137,18 @@ func NewDTSysmonTapConfigWithPlist(plist objectivec.IObject) DTSysmonTapConfig {
 }
 
 func (d DTSysmonTapConfig) AddPid(pid int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addPid:"), pid)
 }
 func (d DTSysmonTapConfig) Pids() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pids"))
 	return objectivec.Object{ID: rv}
 }
 func (d DTSysmonTapConfig) SetPids(pids objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setPids:"), pids)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPids:"), pids)
 }
 func (d DTSysmonTapConfig) SetSessionHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSessionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSessionHandler:"), _block0)
 }
 
 func (d DTSysmonTapConfig) CoalitionAttributes() foundation.INSArray {

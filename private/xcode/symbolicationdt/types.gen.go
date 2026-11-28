@@ -35,10 +35,6 @@ type IntrospectedObjectField struct {
 	Field5 uint64
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // VMUAutoreleasePoolPageLayout
 type VMUAutoreleasePoolPageLayout struct {
 	Field1 uint32
@@ -333,12 +329,6 @@ type SwiftTypeinfo struct {
 
 // Swift_typeinfo is a type alias for SwiftTypeinfo for use in objc.Send[T] calls.
 type Swift_typeinfo = SwiftTypeinfo
-
-// Timeval
-type Timeval struct {
-	Field1 int64
-	Field2 int32
-}
 
 // VmRegionSubmapInfo64
 type VmRegionSubmapInfo64 struct {

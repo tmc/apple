@@ -269,7 +269,7 @@ func (g GTMioEncoderQuadData) CanBuildFragmentEncoderFunctionIndexProgramTypeCli
 	return objc.RespondsToSelector(g.ID, objc.Sel("_buildFragment:encoderFunctionIndex:programType:cliqueFilter:"))
 }
 func (g GTMioEncoderQuadData) _handleClique(clique *GTMioUSCCliqueMetadata) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_handleClique:"), unsafe.Pointer(clique))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_handleClique:"), unsafe.Pointer(clique))
 }
 
 // HandleClique is an exported wrapper for the private method _handleClique.
@@ -292,11 +292,11 @@ func (g GTMioEncoderQuadData) BuildEncoderFunctionIndexCliqueFilter(build object
 	return rv
 }
 func (g GTMioEncoderQuadData) CliqueIndexesForQuadCount(quad []GTMioQuadLocation, count *uint32) *GTMioUSCCliqueIndex {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuad:count:"), objc.CArray(quad), count)
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuad:count:"), objc.CArray(quad), unsafe.Pointer(count))
 	return (*GTMioUSCCliqueIndex)(rv)
 }
 func (g GTMioEncoderQuadData) CliqueIndexesForQuadLocationCount(location uint64, count *uint32) *GTMioUSCCliqueIndex {
-	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuadLocation:count:"), location, count)
+	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("cliqueIndexesForQuadLocation:count:"), location, unsafe.Pointer(count))
 	return (*GTMioUSCCliqueIndex)(rv)
 }
 func (g GTMioEncoderQuadData) ContainsDraw(draw uint32) bool {
@@ -313,18 +313,18 @@ func (g GTMioEncoderQuadData) DrawIndexesForQuadLocation(location uint64) object
 }
 func (g GTMioEncoderQuadData) EnumerateCliquesForQuadEnumerator(quad *GTMioQuadLocation, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateCliquesForQuad:enumerator:"), quad, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateCliquesForQuad:enumerator:"), quad, _block1)
 }
 func (g GTMioEncoderQuadData) EnumerateCliquesForQuadLocationEnumerator(location uint64, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateCliquesForQuadLocation:enumerator:"), location, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateCliquesForQuadLocation:enumerator:"), location, _block1)
 }
 func (g GTMioEncoderQuadData) EnumerateOrderedQuads(quads VoidHandler) {
 	_block0, _ := NewVoidBlock(quads)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateOrderedQuads:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateOrderedQuads:"), _block0)
 }
 func (g GTMioEncoderQuadData) InstructionsExecutedForQuadLocationThreadInstructionsExectuedActiveThreadInstructionsExecutedTotalInstructionsExectuedNumActiveThreads(location uint64, exectued *uint64, executed *uint64, exectued2 *uint64, threads *uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("instructionsExecutedForQuadLocation:threadInstructionsExectued:activeThreadInstructionsExecuted:totalInstructionsExectued:numActiveThreads:"), location, exectued, executed, exectued2, threads)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("instructionsExecutedForQuadLocation:threadInstructionsExectued:activeThreadInstructionsExecuted:totalInstructionsExectued:numActiveThreads:"), location, unsafe.Pointer(exectued), unsafe.Pointer(executed), unsafe.Pointer(exectued2), unsafe.Pointer(threads))
 }
 func (g GTMioEncoderQuadData) QuadIndexForQuad(quad *GTMioQuadLocation) uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("quadIndexForQuad:"), unsafe.Pointer(quad))

@@ -173,23 +173,23 @@ func NewPLTimer() PLTimer {
 }
 
 func (p PLTimer) Arm() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("arm"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("arm"))
 }
 func (p PLTimer) Fire() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fire"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("fire"))
 }
 func (p PLTimer) HandleTimerFire() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleTimerFire"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleTimerFire"))
 }
 func (p PLTimer) Invalidate() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("invalidate"))
 }
 
 var _pltimer_setblock_p0_key byte
 
 func (p PLTimer) SetBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBlock:"), _block0)
 }
 func (p PLTimer) InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLTimer {
 	_block6, _ := NewVoidBlock(block)

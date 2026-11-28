@@ -3,6 +3,8 @@
 package skylight
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -15,7 +17,7 @@ type SLSDisplayPowerControlClientProtocol interface {
 	RequestStateChangeError(change objectivec.IObject) (uint64, error)
 
 	// TerminateConnection protocol.
-	TerminateConnection(connection []objectivec.IObject)
+	TerminateConnection(connection *objc.ID)
 }
 
 // SLSDisplayPowerControlClientProtocolObject wraps an existing Objective-C object that conforms to the SLSDisplayPowerControlClientProtocol protocol.
@@ -42,6 +44,6 @@ func (o SLSDisplayPowerControlClientProtocolObject) RequestStateChangeError(chan
 	}
 	return rv, nil
 }
-func (o SLSDisplayPowerControlClientProtocolObject) TerminateConnection(connection []objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("terminateConnection:"), objectivec.IObjectSliceToNSArray(connection))
+func (o SLSDisplayPowerControlClientProtocolObject) TerminateConnection(connection *objc.ID) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("terminateConnection:"), unsafe.Pointer(connection))
 }

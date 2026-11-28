@@ -203,7 +203,7 @@ func NewUNNotificationServiceExtension() UNNotificationServiceExtension {
 // See: https://developer.apple.com/documentation/UserNotifications/UNNotificationServiceExtension/didReceive(_:withContentHandler:)
 func (u UNNotificationServiceExtension) DidReceiveNotificationRequestWithContentHandler(request IUNNotificationRequest, contentHandler UNNotificationContentHandler) {
 	_block1, _ := NewUNNotificationContentBlock(contentHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("didReceiveNotificationRequest:withContentHandler:"), request, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("didReceiveNotificationRequest:withContentHandler:"), request, _block1)
 }
 
 // Tells you that the system is terminating your extension.
@@ -225,7 +225,7 @@ func (u UNNotificationServiceExtension) DidReceiveNotificationRequestWithContent
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNNotificationServiceExtension/serviceExtensionTimeWillExpire()
 func (u UNNotificationServiceExtension) ServiceExtensionTimeWillExpire() {
-	objc.Send[objc.ID](u.ID, objc.Sel("serviceExtensionTimeWillExpire"))
+	objc.Send[struct{}](u.ID, objc.Sel("serviceExtensionTimeWillExpire"))
 }
 
 // DidReceiveNotificationRequestWithContentHandlerSync is a synchronous wrapper around [UNNotificationServiceExtension.DidReceiveNotificationRequestWithContentHandler].

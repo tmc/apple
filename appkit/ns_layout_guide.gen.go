@@ -266,7 +266,7 @@ func (l NSLayoutGuide) InitWithCoder(coder foundation.INSCoder) NSLayoutGuide {
 	return rv
 }
 func (l NSLayoutGuide) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A string used to identify the layout guide.

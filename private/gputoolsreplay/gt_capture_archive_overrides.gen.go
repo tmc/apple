@@ -136,7 +136,7 @@ func NewGTCaptureArchiveOverridesWithCoder(coder objectivec.IObject) GTCaptureAr
 }
 
 func (g GTCaptureArchiveOverrides) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureArchiveOverrides) JsonDictionary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("jsonDictionary"))

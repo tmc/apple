@@ -202,7 +202,7 @@ func NewAMWorkflowController() AMWorkflowController {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflowController/pause(_:)
 func (a AMWorkflowController) Pause(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("pause:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("pause:"), sender)
 }
 
 // Stops a workflow, clears any action results, and resets the workflow back
@@ -212,7 +212,7 @@ func (a AMWorkflowController) Pause(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflowController/reset(_:)
 func (a AMWorkflowController) Reset(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("reset:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("reset:"), sender)
 }
 
 // Runs the associated workflow, after first clearing any results stored by
@@ -222,7 +222,7 @@ func (a AMWorkflowController) Reset(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflowController/run(_:)
 func (a AMWorkflowController) Run(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("run:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("run:"), sender)
 }
 
 // In a paused workflow, runs the next action in the workflow and then pauses
@@ -239,7 +239,7 @@ func (a AMWorkflowController) Run(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflowController/step(_:)
 func (a AMWorkflowController) Step(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("step:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("step:"), sender)
 }
 
 // Stops the associated workflow.
@@ -248,7 +248,7 @@ func (a AMWorkflowController) Step(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflowController/stop(_:)
 func (a AMWorkflowController) Stop(sender objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("stop:"), sender)
+	objc.Send[struct{}](a.ID, objc.Sel("stop:"), sender)
 }
 
 // The controller’s workflow.

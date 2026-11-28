@@ -120,7 +120,7 @@ func NewGTShaderProfilerDiassemblyRegisterPressureWithDict(dict objectivec.IObje
 }
 
 func (g GTShaderProfilerDiassemblyRegisterPressure) Combine(combine objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("combine:"), combine)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("combine:"), combine)
 }
 func (g GTShaderProfilerDiassemblyRegisterPressure) InitWithDict(dict objectivec.IObject) GTShaderProfilerDiassemblyRegisterPressure {
 	rv := objc.SendIfResponds[GTShaderProfilerDiassemblyRegisterPressure](g.ID, objc.Sel("initWithDict:"), dict)

@@ -276,7 +276,7 @@ func NewURLDownloadWithResumeDataDelegatePath(resumeData INSData, delegate NSURL
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLDownload/setDestination(_:allowOverwrite:)
 func (u NSURLDownload) SetDestinationAllowOverwrite(path string, allowOverwrite bool) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDestination:allowOverwrite:"), objc.String(path), allowOverwrite)
+	objc.Send[struct{}](u.ID, objc.Sel("setDestination:allowOverwrite:"), objc.String(path), allowOverwrite)
 }
 
 // Cancels the receiver’s download and deletes the downloaded file.
@@ -288,7 +288,7 @@ func (u NSURLDownload) SetDestinationAllowOverwrite(path string, allowOverwrite 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLDownload/cancel()
 func (u NSURLDownload) Cancel() {
-	objc.Send[objc.ID](u.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](u.ID, objc.Sel("cancel"))
 }
 
 // Returns whether a URL download object can resume a download that was

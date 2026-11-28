@@ -139,5 +139,5 @@ func (r MTLRasterizationRateLayerArray) ObjectAtIndexedSubscript(layerIndex uint
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateLayerArray/setObject:atIndexedSubscript:
 func (r MTLRasterizationRateLayerArray) SetObjectAtIndexedSubscript(layer IMTLRasterizationRateLayerDescriptor, layerIndex uint) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setObject:atIndexedSubscript:"), layer, layerIndex)
+	objc.Send[struct{}](r.ID, objc.Sel("setObject:atIndexedSubscript:"), layer, layerIndex)
 }

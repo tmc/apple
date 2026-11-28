@@ -128,7 +128,7 @@ func NewMLOpGraphMLOpGraphTokenizedFilterFieldWithFrame(frame corefoundation.CGR
 }
 
 func (m MLOpGraphMLOpGraphTokenizedFilterField) ControlTextDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("controlTextDidChange:"), change)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("controlTextDidChange:"), change)
 }
 func (m MLOpGraphMLOpGraphTokenizedFilterField) TokenFieldCompletionsForSubstringIndexOfTokenIndexOfSelectedItem(field objectivec.IObject, substring objectivec.IObject, token int64, item *int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("tokenField:completionsForSubstring:indexOfToken:indexOfSelectedItem:"), field, substring, token, item)

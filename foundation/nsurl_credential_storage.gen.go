@@ -237,7 +237,7 @@ func (u URLCredentialStorage) DefaultCredentialForProtectionSpace(space INSURLPr
 // See: https://developer.apple.com/documentation/Foundation/URLCredentialStorage/getDefaultCredential(for:task:completionHandler:)
 func (u URLCredentialStorage) GetDefaultCredentialForProtectionSpaceTaskCompletionHandler(space INSURLProtectionSpace, task INSURLSessionTask, completionHandler URLCredentialHandler) {
 	_block2, _ := NewURLCredentialBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getDefaultCredentialForProtectionSpace:task:completionHandler:"), space, task, _block2)
+	objc.Send[struct{}](u.ID, objc.Sel("getDefaultCredentialForProtectionSpace:task:completionHandler:"), space, task, _block2)
 }
 
 // Sets the default credential for a specified protection space.
@@ -255,7 +255,7 @@ func (u URLCredentialStorage) GetDefaultCredentialForProtectionSpaceTaskCompleti
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCredentialStorage/setDefaultCredential(_:for:)
 func (u URLCredentialStorage) SetDefaultCredentialForProtectionSpace(credential INSURLCredential, space INSURLProtectionSpace) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDefaultCredential:forProtectionSpace:"), credential, space)
+	objc.Send[struct{}](u.ID, objc.Sel("setDefaultCredential:forProtectionSpace:"), credential, space)
 }
 
 // Sets the default credential for a given protection space, which is being
@@ -273,7 +273,7 @@ func (u URLCredentialStorage) SetDefaultCredentialForProtectionSpace(credential 
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCredentialStorage/setDefaultCredential(_:for:task:)
 func (u URLCredentialStorage) SetDefaultCredentialForProtectionSpaceTask(credential INSURLCredential, protectionSpace INSURLProtectionSpace, task INSURLSessionTask) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDefaultCredential:forProtectionSpace:task:"), credential, protectionSpace, task)
+	objc.Send[struct{}](u.ID, objc.Sel("setDefaultCredential:forProtectionSpace:task:"), credential, protectionSpace, task)
 }
 
 // Removes the specified credential from the credential storage for the
@@ -290,7 +290,7 @@ func (u URLCredentialStorage) SetDefaultCredentialForProtectionSpaceTask(credent
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCredentialStorage/remove(_:for:)
 func (u URLCredentialStorage) RemoveCredentialForProtectionSpace(credential INSURLCredential, space INSURLProtectionSpace) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCredential:forProtectionSpace:"), credential, space)
+	objc.Send[struct{}](u.ID, objc.Sel("removeCredential:forProtectionSpace:"), credential, space)
 }
 
 // Removes the specified credential from the credential storage for the
@@ -317,7 +317,7 @@ func (u URLCredentialStorage) RemoveCredentialForProtectionSpace(credential INSU
 //
 // [Dictionary key for credential removal options]: https://developer.apple.com/documentation/Foundation/dictionary-key-for-credential-removal-options
 func (u URLCredentialStorage) RemoveCredentialForProtectionSpaceOptions(credential INSURLCredential, space INSURLProtectionSpace, options INSDictionary) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCredential:forProtectionSpace:options:"), credential, space, options)
+	objc.Send[struct{}](u.ID, objc.Sel("removeCredential:forProtectionSpace:options:"), credential, space, options)
 }
 
 // Removes the specified credential from the credential storage for the
@@ -345,7 +345,7 @@ func (u URLCredentialStorage) RemoveCredentialForProtectionSpaceOptions(credenti
 //
 // [Dictionary key for credential removal options]: https://developer.apple.com/documentation/Foundation/dictionary-key-for-credential-removal-options
 func (u URLCredentialStorage) RemoveCredentialForProtectionSpaceOptionsTask(credential INSURLCredential, protectionSpace INSURLProtectionSpace, options INSDictionary, task INSURLSessionTask) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCredential:forProtectionSpace:options:task:"), credential, protectionSpace, options, task)
+	objc.Send[struct{}](u.ID, objc.Sel("removeCredential:forProtectionSpace:options:task:"), credential, protectionSpace, options, task)
 }
 
 // Adds a credential to the credential storage for the specified protection
@@ -366,7 +366,7 @@ func (u URLCredentialStorage) RemoveCredentialForProtectionSpaceOptionsTask(cred
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCredentialStorage/set(_:for:)
 func (u URLCredentialStorage) SetCredentialForProtectionSpace(credential INSURLCredential, space INSURLProtectionSpace) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setCredential:forProtectionSpace:"), credential, space)
+	objc.Send[struct{}](u.ID, objc.Sel("setCredential:forProtectionSpace:"), credential, space)
 }
 
 // Adds a credential to the credential storage for the specified protection
@@ -383,7 +383,7 @@ func (u URLCredentialStorage) SetCredentialForProtectionSpace(credential INSURLC
 //
 // See: https://developer.apple.com/documentation/Foundation/URLCredentialStorage/set(_:for:task:)
 func (u URLCredentialStorage) SetCredentialForProtectionSpaceTask(credential INSURLCredential, protectionSpace INSURLProtectionSpace, task INSURLSessionTask) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setCredential:forProtectionSpace:task:"), credential, protectionSpace, task)
+	objc.Send[struct{}](u.ID, objc.Sel("setCredential:forProtectionSpace:task:"), credential, protectionSpace, task)
 }
 
 // Returns a dictionary containing the credentials for the specified

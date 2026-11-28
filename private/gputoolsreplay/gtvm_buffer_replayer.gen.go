@@ -161,7 +161,7 @@ func (g GTVMBufferReplayer) MutableBytes() unsafe.Pointer {
 	return rv
 }
 func (g GTVMBufferReplayer) SetLength(length uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setLength:"), length)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLength:"), length)
 }
 func (g GTVMBufferReplayer) SubdataWithRange(range_ foundation.NSRange) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subdataWithRange:"), range_)

@@ -135,5 +135,5 @@ func (a MTLAttributeDescriptorArray) ObjectAtIndexedSubscript(index uint) IMTLAt
 //
 // See: https://developer.apple.com/documentation/Metal/MTLAttributeDescriptorArray/setObject:atIndexedSubscript:
 func (a MTLAttributeDescriptorArray) SetObjectAtIndexedSubscript(attributeDesc IMTLAttributeDescriptor, index uint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setObject:atIndexedSubscript:"), attributeDesc, index)
+	objc.Send[struct{}](a.ID, objc.Sel("setObject:atIndexedSubscript:"), attributeDesc, index)
 }

@@ -191,7 +191,7 @@ func (t NSTintConfiguration) InitWithCoder(coder foundation.INSCoder) NSTintConf
 	return rv
 }
 func (t NSTintConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether the tint configuration alters its

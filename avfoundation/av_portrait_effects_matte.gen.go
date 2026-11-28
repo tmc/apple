@@ -151,7 +151,7 @@ type IAVPortraitEffectsMatte interface {
 	// The pixel format type of this portrait effects matte’s internal image.
 	PixelFormatType() uint32
 	// A dictionary of primitive map information used for writing an image file with a portrait effects matte.
-	DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *foundation.NSString) foundation.INSDictionary
+	DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *objc.ID) foundation.INSDictionary
 }
 
 // Init initializes the instance.
@@ -269,7 +269,7 @@ func (p AVPortraitEffectsMatte) PortraitEffectsMatteByReplacingPortraitEffectsMa
 //
 // [kCGImageAuxiliaryDataTypePortraitEffectsMatte]: https://developer.apple.com/documentation/ImageIO/kCGImageAuxiliaryDataTypePortraitEffectsMatte
 // [CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)]: https://developer.apple.com/documentation/ImageIO/CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)
-func (p AVPortraitEffectsMatte) DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *foundation.NSString) foundation.INSDictionary {
+func (p AVPortraitEffectsMatte) DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *objc.ID) foundation.INSDictionary {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("dictionaryRepresentationForAuxiliaryDataType:"), unsafe.Pointer(outAuxDataType))
 	return foundation.NSDictionaryFromID(rv)
 }

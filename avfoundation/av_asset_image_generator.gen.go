@@ -248,7 +248,7 @@ func (a AVAssetImageGenerator) InitWithAsset(asset IAVAsset) AVAssetImageGenerat
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetImageGenerator/cancelAllCGImageGeneration()
 func (a AVAssetImageGenerator) CancelAllCGImageGeneration() {
-	objc.Send[objc.ID](a.ID, objc.Sel("cancelAllCGImageGeneration"))
+	objc.Send[struct{}](a.ID, objc.Sel("cancelAllCGImageGeneration"))
 }
 
 // Returns a new object that generates images for times within a video asset.

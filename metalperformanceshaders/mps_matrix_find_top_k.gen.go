@@ -230,7 +230,7 @@ func (m MPSMatrixFindTopK) InitWithDeviceNumberOfTopKValues(device metal.MTLDevi
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFindTopK/encode(commandBuffer:inputMatrix:resultIndexMatrix:resultValueMatrix:)
 func (m MPSMatrixFindTopK) EncodeToCommandBufferInputMatrixResultIndexMatrixResultValueMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, resultIndexMatrix IMPSMatrix, resultValueMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:resultIndexMatrix:resultValueMatrix:"), commandBuffer, inputMatrix, resultIndexMatrix, resultValueMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:resultIndexMatrix:resultValueMatrix:"), commandBuffer, inputMatrix, resultIndexMatrix, resultValueMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFindTopK/indexOffset

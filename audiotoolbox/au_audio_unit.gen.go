@@ -95,6 +95,7 @@ func (ac AUAudioUnitClass) Alloc() AUAudioUnit {
 // # Customizing the Audio Unit Behavior
 //
 //   - [AUAudioUnit.ShouldChangeToFormatForBus]: This is called when you set the format on a bus.
+//   - [AUAudioUnit.SetRenderResourcesAllocated]: Sets the Boolean value of the [renderResourcesAllocated](<https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderResourcesAllocated>) property.
 //   - [AUAudioUnit.InternalRenderBlock]: The block which you must provide, via a getter, in order to implement rendering.
 //   - [AUAudioUnit.MIDIOutputBufferSizeHint]
 //   - [AUAudioUnit.SetMIDIOutputBufferSizeHint]
@@ -260,6 +261,7 @@ func AUAudioUnitFromID(id objc.ID) AUAudioUnit {
 // # Customizing the Audio Unit Behavior
 //
 //   - [IAUAudioUnit.ShouldChangeToFormatForBus]: This is called when you set the format on a bus.
+//   - [IAUAudioUnit.SetRenderResourcesAllocated]: Sets the Boolean value of the [renderResourcesAllocated](<https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderResourcesAllocated>) property.
 //   - [IAUAudioUnit.InternalRenderBlock]: The block which you must provide, via a getter, in order to implement rendering.
 //   - [IAUAudioUnit.MIDIOutputBufferSizeHint]
 //   - [IAUAudioUnit.SetMIDIOutputBufferSizeHint]
@@ -417,6 +419,8 @@ type IAUAudioUnit interface {
 
 	// This is called when you set the format on a bus.
 	ShouldChangeToFormatForBus(format objectivec.IObject, bus IAUAudioUnitBus) bool
+	// Sets the Boolean value of the [renderResourcesAllocated](<https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/renderResourcesAllocated>) property.
+	SetRenderResourcesAllocated(flag bool)
 	// The block which you must provide, via a getter, in order to implement rendering.
 	InternalRenderBlock() IntAudioUnitRenderActionFlagsHandler
 	MIDIOutputBufferSizeHint() int
@@ -508,9 +512,9 @@ type IAUAudioUnit interface {
 	// Topic: Optimizing Performance
 
 	// The audio unit’s processing latency, in seconds.
-	Latency() foundation.NSTimeInterval
+	Latency() foundation.TimeInterval
 	// The audio unit’s tail time, in seconds.
-	TailTime() foundation.NSTimeInterval
+	TailTime() foundation.TimeInterval
 	// Provides a trade-off between rendering quality and CPU load.
 	RenderQuality() int
 	SetRenderQuality(value int)
@@ -574,9 +578,9 @@ type IAUAudioUnit interface {
 	OutputProvider() IntAudioUnitRenderActionFlagsHandler
 	SetOutputProvider(value IntAudioUnitRenderActionFlagsHandler)
 	// The audio device’s input latency, in seconds.
-	DeviceInputLatency() foundation.NSTimeInterval
+	DeviceInputLatency() foundation.TimeInterval
 	// The audio devic’s output latency, in seconds.
-	DeviceOutputLatency() foundation.NSTimeInterval
+	DeviceOutputLatency() foundation.TimeInterval
 	// Starts the audio hardware.
 	StartHardwareAndReturnError() (bool, error)
 	// Stops the audio hardware.
@@ -803,6 +807,26 @@ func (a AUAudioUnit) ShouldChangeToFormatForBus(format objectivec.IObject, bus I
 	return rv
 }
 
+// Sets the Boolean value of the [AUAudioUnit.RenderResourcesAllocated]
+// property.
+//
+// flag: A Boolean value that determines whether the audio unit has allocated its
+// required rendering resources..
+//
+// # Discussion
+//
+// In the base class implementation of the
+// [AUAudioUnit.AllocateRenderResourcesAndReturnError] method, the value of
+// the [AUAudioUnit.RenderResourcesAllocated] property is set to true. If the
+// [AUAudioUnit.AllocateRenderResourcesAndReturnError] method fails in a
+// subclass, you must use this method to set the value of the
+// [AUAudioUnit.RenderResourcesAllocated] property to false.
+//
+// See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/setRenderResourcesAllocated(_:)
+func (a AUAudioUnit) SetRenderResourcesAllocated(flag bool) {
+	objc.Send[struct{}](a.ID, objc.Sel("setRenderResourcesAllocated:"), flag)
+}
+
 // Returns the audio unit’s most important parameters.
 //
 // count: The number of parameters to return.
@@ -911,7 +935,7 @@ func (a AUAudioUnit) AllocateRenderResourcesAndReturnError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deallocateRenderResources()
 func (a AUAudioUnit) DeallocateRenderResources() {
-	objc.Send[objc.ID](a.ID, objc.Sel("deallocateRenderResources"))
+	objc.Send[struct{}](a.ID, objc.Sel("deallocateRenderResources"))
 }
 
 // Resets transitory rendering state to its initial state.
@@ -928,7 +952,7 @@ func (a AUAudioUnit) DeallocateRenderResources() {
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/reset()
 func (a AUAudioUnit) Reset() {
-	objc.Send[objc.ID](a.ID, objc.Sel("reset"))
+	objc.Send[struct{}](a.ID, objc.Sel("reset"))
 }
 
 // Adds a block to be called on each render cycle.
@@ -968,7 +992,7 @@ func (a AUAudioUnit) TokenByAddingRenderObserver(observer IntAudioTimeStampUint3
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/removeRenderObserver(_:)
 func (a AUAudioUnit) RemoveRenderObserver(token int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeRenderObserver:"), token)
+	objc.Send[struct{}](a.ID, objc.Sel("removeRenderObserver:"), token)
 }
 
 // Returns an object for bidirectional communication between an audio unit and
@@ -1082,7 +1106,7 @@ func (a AUAudioUnit) StartHardwareAndReturnError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/stopHardware()
 func (a AUAudioUnit) StopHardware() {
-	objc.Send[objc.ID](a.ID, objc.Sel("stopHardware"))
+	objc.Send[struct{}](a.ID, objc.Sel("stopHardware"))
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/supportedViewConfigurations(_:)
@@ -1095,7 +1119,7 @@ func (a AUAudioUnit) SupportedViewConfigurations(availableViewConfigurations []o
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/select(_:)
 func (a AUAudioUnit) SelectViewConfiguration(viewConfiguration objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("selectViewConfiguration:"), viewConfiguration)
+	objc.Send[struct{}](a.ID, objc.Sel("selectViewConfiguration:"), viewConfiguration)
 }
 
 // Asynchronously creates an audio unit instance.
@@ -1119,7 +1143,7 @@ func (a AUAudioUnit) SelectViewConfiguration(viewConfiguration objectivec.IObjec
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/instantiate(with:options:completionHandler:)
 func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription AudioComponentDescription, options AudioComponentInstantiationOptions, completionHandler AUAudioUnitErrorHandler) {
 	_block2, _ := NewAUAudioUnitErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_AUAudioUnitClass.class), objc.Sel("instantiateWithComponentDescription:options:completionHandler:"), componentDescription, options, _block2)
+	objc.Send[struct{}](objc.ID(_AUAudioUnitClass.class), objc.Sel("instantiateWithComponentDescription:options:completionHandler:"), componentDescription, options, _block2)
 }
 
 // Registers an audio unit subclass.
@@ -1149,7 +1173,7 @@ func (_AUAudioUnitClass AUAudioUnitClass) InstantiateWithComponentDescriptionOpt
 // [AVAudioUnit]: https://developer.apple.com/documentation/AVFAudio/AVAudioUnit
 // [instantiate(with:options:completionHandler:)]: https://developer.apple.com/documentation/AVFAudio/AVAudioUnit/instantiate(with:options:completionHandler:)
 func (_AUAudioUnitClass AUAudioUnitClass) RegisterSubclassAsComponentDescriptionNameVersion(cls objc.Class, componentDescription AudioComponentDescription, name string, version uint32) {
-	objc.Send[objc.ID](objc.ID(_AUAudioUnitClass.class), objc.Sel("registerSubclass:asComponentDescription:name:version:"), cls, componentDescription, objc.String(name), version)
+	objc.Send[struct{}](objc.ID(_AUAudioUnitClass.class), objc.Sel("registerSubclass:asComponentDescription:name:version:"), cls, componentDescription, objc.String(name), version)
 }
 
 // An array containing the audio unit’s input connection points.
@@ -1573,9 +1597,9 @@ func (a AUAudioUnit) SetMaximumFramesToRender(value AUAudioFrameCount) {
 // `kAudioUnitProperty_Latency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/latency
-func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
+func (a AUAudioUnit) Latency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("latency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The audio unit’s tail time, in seconds.
@@ -1591,9 +1615,9 @@ func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
 // `kAudioUnitProperty_TailTime` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/tailTime
-func (a AUAudioUnit) TailTime() foundation.NSTimeInterval {
+func (a AUAudioUnit) TailTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("tailTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // Provides a trade-off between rendering quality and CPU load.
@@ -1896,17 +1920,17 @@ func (a AUAudioUnit) SetOutputProvider(value IntAudioUnitRenderActionFlagsHandle
 // The audio device’s input latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceInputLatency
-func (a AUAudioUnit) DeviceInputLatency() foundation.NSTimeInterval {
+func (a AUAudioUnit) DeviceInputLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceInputLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The audio devic’s output latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceOutputLatency
-func (a AUAudioUnit) DeviceOutputLatency() foundation.NSTimeInterval {
+func (a AUAudioUnit) DeviceOutputLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceOutputLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean that indicates whether the audio unit provides a user interface,

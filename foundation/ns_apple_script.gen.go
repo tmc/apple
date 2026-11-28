@@ -133,7 +133,7 @@ type INSAppleScript interface {
 	// Topic: Initializing a Script
 
 	// Initializes a newly allocated script instance from the source identified by the passed URL.
-	InitWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) NSAppleScript
+	InitWithContentsOfURLError(url INSURL, errorInfo *objc.ID) NSAppleScript
 	// Initializes a newly allocated script instance from the passed source.
 	InitWithSource(source string) NSAppleScript
 
@@ -147,11 +147,11 @@ type INSAppleScript interface {
 	// Topic: Compiling and Executing a Script
 
 	// Compiles the receiver, if it is not already compiled.
-	CompileAndReturnError(errorInfo *NSDictionary) bool
+	CompileAndReturnError(errorInfo *objc.ID) bool
 	// Executes the receiver, compiling it first if it is not already compiled.
-	ExecuteAndReturnError(errorInfo *NSDictionary) INSAppleEventDescriptor
+	ExecuteAndReturnError(errorInfo *objc.ID) INSAppleEventDescriptor
 	// Executes an Apple event in the context of the receiver, as a means of allowing the application to invoke a handler in the script.
-	ExecuteAppleEventError(event INSAppleEventDescriptor, errorInfo *NSDictionary) INSAppleEventDescriptor
+	ExecuteAppleEventError(event INSAppleEventDescriptor, errorInfo *objc.ID) INSAppleEventDescriptor
 
 	// Topic: Instance Properties
 
@@ -202,7 +202,7 @@ func NewAppleScript() NSAppleScript {
 // This method is a designated initializer for [NSAppleScript].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleScript/init(contentsOf:error:)
-func NewNSAppleScriptWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) NSAppleScript {
+func NewNSAppleScriptWithContentsOfURLError(url INSURL, errorInfo *objc.ID) NSAppleScript {
 	instance := getNSAppleScriptClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(errorInfo))
 	return NSAppleScriptFromID(rv)
@@ -211,7 +211,7 @@ func NewNSAppleScriptWithContentsOfURLError(url INSURL, errorInfo *NSDictionary)
 // Deprecated: Use [NewNSAppleScriptWithContentsOfURLError] instead.
 //
 //go:fix inline
-func NewAppleScriptWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) NSAppleScript {
+func NewAppleScriptWithContentsOfURLError(url INSURL, errorInfo *objc.ID) NSAppleScript {
 	return NewNSAppleScriptWithContentsOfURLError(url, errorInfo)
 }
 
@@ -258,7 +258,7 @@ func NewAppleScriptWithSource(source string) NSAppleScript {
 // This method is a designated initializer for [NSAppleScript].
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleScript/init(contentsOf:error:)
-func (a NSAppleScript) InitWithContentsOfURLError(url INSURL, errorInfo *NSDictionary) NSAppleScript {
+func (a NSAppleScript) InitWithContentsOfURLError(url INSURL, errorInfo *objc.ID) NSAppleScript {
 	rv := objc.Send[NSAppleScript](a.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(errorInfo))
 	return rv
 }
@@ -291,7 +291,7 @@ func (a NSAppleScript) InitWithSource(source string) NSAppleScript {
 // true for success or if the script was already compiled, false otherwise.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleScript/compileAndReturnError(_:)
-func (a NSAppleScript) CompileAndReturnError(errorInfo *NSDictionary) bool {
+func (a NSAppleScript) CompileAndReturnError(errorInfo *objc.ID) bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("compileAndReturnError:"), unsafe.Pointer(errorInfo))
 	return rv
 }
@@ -311,7 +311,7 @@ func (a NSAppleScript) CompileAndReturnError(errorInfo *NSDictionary) bool {
 // persist.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleScript/executeAndReturnError(_:)
-func (a NSAppleScript) ExecuteAndReturnError(errorInfo *NSDictionary) INSAppleEventDescriptor {
+func (a NSAppleScript) ExecuteAndReturnError(errorInfo *objc.ID) INSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("executeAndReturnError:"), unsafe.Pointer(errorInfo))
 	return NSAppleEventDescriptorFromID(rv)
 }
@@ -333,7 +333,7 @@ func (a NSAppleScript) ExecuteAndReturnError(errorInfo *NSDictionary) INSAppleEv
 // Compiles the receiver before executing it if it is not already compiled.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleScript/executeAppleEvent(_:error:)
-func (a NSAppleScript) ExecuteAppleEventError(event INSAppleEventDescriptor, errorInfo *NSDictionary) INSAppleEventDescriptor {
+func (a NSAppleScript) ExecuteAppleEventError(event INSAppleEventDescriptor, errorInfo *objc.ID) INSAppleEventDescriptor {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("executeAppleEvent:error:"), event, unsafe.Pointer(errorInfo))
 	return NSAppleEventDescriptorFromID(rv)
 }

@@ -101,5 +101,5 @@ func NewDvtVMUCallTreeLeafNodeWithNameAddressCountNumBytes(name objectivec.IObje
 }
 
 func (d DvtVMUCallTreeLeafNode) AddAddress(address uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addAddress:"), address)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addAddress:"), address)
 }

@@ -130,7 +130,7 @@ func NewGTShaderProfilerDeviceInfoWithCoder(coder objectivec.IObject) GTShaderPr
 }
 
 func (g GTShaderProfilerDeviceInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTShaderProfilerDeviceInfo) InitWithCoder(coder foundation.INSCoder) GTShaderProfilerDeviceInfo {
 	rv := objc.SendIfResponds[GTShaderProfilerDeviceInfo](g.ID, objc.Sel("initWithCoder:"), coder)

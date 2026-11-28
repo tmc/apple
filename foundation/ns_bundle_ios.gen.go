@@ -23,7 +23,7 @@ import (
 //
 // See: https://developer.apple.com/documentation/Foundation/Bundle/setPreservationPriority(_:forTags:)
 func (b Bundle) SetPreservationPriorityForTags(priority float64, tags INSSet) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setPreservationPriority:forTags:"), priority, tags)
+	objc.Send[struct{}](b.ID, objc.Sel("setPreservationPriority:forTags:"), priority, tags)
 }
 
 // Returns the current preservation priority for the specified tag.

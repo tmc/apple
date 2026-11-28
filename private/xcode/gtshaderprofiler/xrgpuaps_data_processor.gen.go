@@ -50,6 +50,7 @@ func (xc XRGPUAPSDataProcessorClass) Alloc() XRGPUAPSDataProcessor {
 //   - [XRGPUAPSDataProcessor.DeriveAPSCountersNumCoresCounterSet]
 //   - [XRGPUAPSDataProcessor.CounterConfigForGRCCounterSet]
 //   - [XRGPUAPSDataProcessor.LoadCounterGraphConfig]
+//   - [XRGPUAPSDataProcessor.SetConfig]
 //   - [XRGPUAPSDataProcessor._loadCSVShaderMap]
 //   - [XRGPUAPSDataProcessor._loadJSONShaderMap]
 //   - [XRGPUAPSDataProcessor._loadOSLogShaderMap]
@@ -144,6 +145,7 @@ var _ IXRGPUAPSDataProcessor = XRGPUAPSDataProcessor{}
 //   - [IXRGPUAPSDataProcessor.DeriveAPSCountersNumCoresCounterSet]
 //   - [IXRGPUAPSDataProcessor.CounterConfigForGRCCounterSet]
 //   - [IXRGPUAPSDataProcessor.LoadCounterGraphConfig]
+//   - [IXRGPUAPSDataProcessor.SetConfig]
 //   - [IXRGPUAPSDataProcessor._loadCSVShaderMap]
 //   - [IXRGPUAPSDataProcessor._loadJSONShaderMap]
 //   - [IXRGPUAPSDataProcessor._loadOSLogShaderMap]
@@ -227,6 +229,7 @@ type IXRGPUAPSDataProcessor interface {
 	DeriveAPSCountersNumCoresCounterSet(apsCounters unsafe.Pointer, numCores uint32, counterSet uint64) bool
 	CounterConfigForGRCCounterSet(grc bool, counterSet uint64) objectivec.IObject
 	LoadCounterGraphConfig() objectivec.IObject
+	SetConfig(config foundation.INSDictionary)
 	_loadCSVShaderMap(map_ objectivec.IObject)
 	_loadJSONShaderMap(map_ objectivec.IObject)
 	_loadOSLogShaderMap(map_ objectivec.IObject)
@@ -341,8 +344,11 @@ func (x XRGPUAPSDataProcessor) LoadCounterGraphConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("loadCounterGraphConfig"))
 	return objectivec.Object{ID: rv}
 }
+func (x XRGPUAPSDataProcessor) SetConfig(config foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setConfig:"), config)
+}
 func (x XRGPUAPSDataProcessor) _loadCSVShaderMap(map_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_loadCSVShaderMap:"), map_)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_loadCSVShaderMap:"), map_)
 }
 
 // LoadCSVShaderMap is an exported wrapper for the private method _loadCSVShaderMap.
@@ -360,7 +366,7 @@ func (x XRGPUAPSDataProcessor) CanLoadCSVShaderMap() bool {
 	return objc.RespondsToSelector(x.ID, objc.Sel("_loadCSVShaderMap:"))
 }
 func (x XRGPUAPSDataProcessor) _loadJSONShaderMap(map_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_loadJSONShaderMap:"), map_)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_loadJSONShaderMap:"), map_)
 }
 
 // LoadJSONShaderMap is an exported wrapper for the private method _loadJSONShaderMap.
@@ -378,7 +384,7 @@ func (x XRGPUAPSDataProcessor) CanLoadJSONShaderMap() bool {
 	return objc.RespondsToSelector(x.ID, objc.Sel("_loadJSONShaderMap:"))
 }
 func (x XRGPUAPSDataProcessor) _loadOSLogShaderMap(map_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_loadOSLogShaderMap:"), map_)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_loadOSLogShaderMap:"), map_)
 }
 
 // LoadOSLogShaderMap is an exported wrapper for the private method _loadOSLogShaderMap.
@@ -414,16 +420,16 @@ func (x XRGPUAPSDataProcessor) CanSupportsDPBRMANCounter() bool {
 	return objc.RespondsToSelector(x.ID, objc.Sel("_supportsDPBRMANCounter"))
 }
 func (x XRGPUAPSDataProcessor) AddBufferAtRDESourceIndexRdeBufferIndexBufferLength(index uint32, index2 uint32, buffer string, length uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addBufferAtRDESourceIndex:rdeBufferIndex:buffer:length:"), index, index2, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), length)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addBufferAtRDESourceIndex:rdeBufferIndex:buffer:length:"), index, index2, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), length)
 }
 func (x XRGPUAPSDataProcessor) AddBufferAtUSCIndexBuffer(uSCIndex uint32, buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addBufferAtUSCIndex:buffer:"), uSCIndex, buffer)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addBufferAtUSCIndex:buffer:"), uSCIndex, buffer)
 }
 func (x XRGPUAPSDataProcessor) AddBufferAtUSCIndexBufferLength(uSCIndex uint32, buffer string, length uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addBufferAtUSCIndex:buffer:length:"), uSCIndex, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), length)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addBufferAtUSCIndex:buffer:length:"), uSCIndex, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), length)
 }
 func (x XRGPUAPSDataProcessor) AddShaderMapDataVariant(data objectivec.IObject, variant int32) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addShaderMapData:variant:"), data, variant)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addShaderMapData:variant:"), data, variant)
 }
 func (x XRGPUAPSDataProcessor) AggregateAPSCounters(aPSCounters uint64) bool {
 	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("aggregateAPSCounters:"), aPSCounters)
@@ -434,10 +440,10 @@ func (x XRGPUAPSDataProcessor) AggregateRDESourceBuffer(buffer unsafe.Pointer) b
 	return rv
 }
 func (x XRGPUAPSDataProcessor) AggregateShaders() {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("aggregateShaders"))
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("aggregateShaders"))
 }
 func (x XRGPUAPSDataProcessor) ConvertTimestampToTraceBeginMachAbsoluteBegin(begin uint64, begin2 uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("convertTimestampToTraceBegin:machAbsoluteBegin:"), begin, begin2)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("convertTimestampToTraceBegin:machAbsoluteBegin:"), begin, begin2)
 }
 func (x XRGPUAPSDataProcessor) CounterTypeFromGroupNameCounterName(name string, name2 string) uint32 {
 	rv := objc.SendIfResponds[uint32](x.ID, objc.Sel("counterTypeFromGroupName:counterName:"), unsafe.Pointer(unsafe.StringData(name+"\x00")), unsafe.Pointer(unsafe.StringData(name2+"\x00")))
@@ -452,7 +458,7 @@ func (x XRGPUAPSDataProcessor) DeriveRDESourceBuffer(buffer unsafe.Pointer) bool
 	return rv
 }
 func (x XRGPUAPSDataProcessor) EnableUSCEnable(usc uint32, enable bool) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("enableUSC:enable:"), usc, enable)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enableUSC:enable:"), usc, enable)
 }
 func (x XRGPUAPSDataProcessor) EncodeRawData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encodeRawData"))
@@ -460,7 +466,7 @@ func (x XRGPUAPSDataProcessor) EncodeRawData() objectivec.IObject {
 }
 func (x XRGPUAPSDataProcessor) EnumerateShaders(shaders VoidHandler) {
 	_block0, _ := NewVoidBlock(shaders)
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("enumerateShaders:"), _block0)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enumerateShaders:"), _block0)
 }
 func (x XRGPUAPSDataProcessor) GetAPSDerivedCounterDataTimestampsSampleCountCounterIndexCount(data **float64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool) {
 	var count uint64
@@ -621,7 +627,7 @@ func (x XRGPUAPSDataProcessor) TimestampRefToNsUscTimeIndexUscIndex(ns uint64, i
 	return rv
 }
 func (x XRGPUAPSDataProcessor) TimestampRefsToNsCountResultUscIndex(ns unsafe.Pointer, count uint64, result *uint64, index uint32) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("timestampRefsToNs:count:result:uscIndex:"), objc.CArray(ns), count, result, index)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("timestampRefsToNs:count:result:uscIndex:"), objc.CArray(ns), count, unsafe.Pointer(result), index)
 }
 func (x XRGPUAPSDataProcessor) InitWithGPUGenerationVariantRevConfigOptions(gPUGeneration uint32, variant uint32, rev uint32, config foundation.INSDictionary, options uint32) XRGPUAPSDataProcessor {
 	rv := objc.SendIfResponds[XRGPUAPSDataProcessor](x.ID, objc.Sel("initWithGPUGeneration:variant:rev:config:options:"), gPUGeneration, variant, rev, config, options)

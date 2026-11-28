@@ -187,7 +187,7 @@ func NewSignpostAnimationAccumulatedStateWithAnimationBeginEventShouldTrackCompo
 }
 
 func (s SignpostAnimationAccumulatedState) _handleClientDrawableIntervalIsLongIsConcise(interval objectivec.IObject, long bool, concise bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleClientDrawableInterval:isLong:isConcise:"), interval, long, concise)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleClientDrawableInterval:isLong:isConcise:"), interval, long, concise)
 }
 
 // HandleClientDrawableIntervalIsLongIsConcise is an exported wrapper for the private method _handleClientDrawableIntervalIsLongIsConcise.
@@ -205,7 +205,7 @@ func (s SignpostAnimationAccumulatedState) CanHandleClientDrawableIntervalIsLong
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleClientDrawableInterval:isLong:isConcise:"))
 }
 func (s SignpostAnimationAccumulatedState) _handleCommitIntervalIsLongIsConcise(interval objectivec.IObject, long bool, concise bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleCommitInterval:isLong:isConcise:"), interval, long, concise)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleCommitInterval:isLong:isConcise:"), interval, long, concise)
 }
 
 // HandleCommitIntervalIsLongIsConcise is an exported wrapper for the private method _handleCommitIntervalIsLongIsConcise.
@@ -223,7 +223,7 @@ func (s SignpostAnimationAccumulatedState) CanHandleCommitIntervalIsLongIsConcis
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleCommitInterval:isLong:isConcise:"))
 }
 func (s SignpostAnimationAccumulatedState) _handleFrameLatencyIsLongIsConcise(latency objectivec.IObject, long bool, concise bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLatency:isLong:isConcise:"), latency, long, concise)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleFrameLatency:isLong:isConcise:"), latency, long, concise)
 }
 
 // HandleFrameLatencyIsLongIsConcise is an exported wrapper for the private method _handleFrameLatencyIsLongIsConcise.
@@ -241,7 +241,7 @@ func (s SignpostAnimationAccumulatedState) CanHandleFrameLatencyIsLongIsConcise(
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLatency:isLong:isConcise:"))
 }
 func (s SignpostAnimationAccumulatedState) _handleFrameLifetimeIsLongIsConcisePidToNameDict(lifetime objectivec.IObject, long bool, concise bool, dict objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleFrameLifetime:isLong:isConcise:pidToNameDict:"), lifetime, long, concise, dict)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleFrameLifetime:isLong:isConcise:pidToNameDict:"), lifetime, long, concise, dict)
 }
 
 // HandleFrameLifetimeIsLongIsConcisePidToNameDict is an exported wrapper for the private method _handleFrameLifetimeIsLongIsConcisePidToNameDict.
@@ -259,7 +259,7 @@ func (s SignpostAnimationAccumulatedState) CanHandleFrameLifetimeIsLongIsConcise
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleFrameLifetime:isLong:isConcise:pidToNameDict:"))
 }
 func (s SignpostAnimationAccumulatedState) _handleRenderServerRenderIsLongIsConcise(render objectivec.IObject, long bool, concise bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleRenderServerRender:isLong:isConcise:"), render, long, concise)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleRenderServerRender:isLong:isConcise:"), render, long, concise)
 }
 
 // HandleRenderServerRenderIsLongIsConcise is an exported wrapper for the private method _handleRenderServerRenderIsLongIsConcise.
@@ -277,7 +277,7 @@ func (s SignpostAnimationAccumulatedState) CanHandleRenderServerRenderIsLongIsCo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleRenderServerRender:isLong:isConcise:"))
 }
 func (s SignpostAnimationAccumulatedState) _handleUpdateInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleUpdateInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleUpdateInterval:"), interval)
 }
 
 // HandleUpdateInterval is an exported wrapper for the private method _handleUpdateInterval.
@@ -295,7 +295,7 @@ func (s SignpostAnimationAccumulatedState) CanHandleUpdateInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleUpdateInterval:"))
 }
 func (s SignpostAnimationAccumulatedState) AddCompositorInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addCompositorInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addCompositorInterval:"), interval)
 }
 func (s SignpostAnimationAccumulatedState) InitWithAnimationBeginEventShouldTrackComposites(event objectivec.IObject, composites bool) SignpostAnimationAccumulatedState {
 	rv := objc.SendIfResponds[SignpostAnimationAccumulatedState](s.ID, objc.Sel("initWithAnimationBeginEvent:shouldTrackComposites:"), event, composites)

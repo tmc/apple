@@ -469,7 +469,7 @@ func (_NSFileVersionClass NSFileVersionClass) RemoveOtherVersionsOfItemAtURLErro
 // See: https://developer.apple.com/documentation/Foundation/NSFileVersion/getNonlocalVersionsOfItem(at:completionHandler:)
 func (_NSFileVersionClass NSFileVersionClass) GetNonlocalVersionsOfItemAtURLCompletionHandler(url INSURL, completionHandler NSFileVersionArrayErrorHandler) {
 	_block1, _ := NewNSFileVersionArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileVersionClass.class), objc.Sel("getNonlocalVersionsOfItemAtURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](objc.ID(_NSFileVersionClass.class), objc.Sel("getNonlocalVersionsOfItemAtURL:completionHandler:"), url, _block1)
 }
 
 // The URL identifying the location of the file associated with the file

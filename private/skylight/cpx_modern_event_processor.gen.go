@@ -107,7 +107,7 @@ func NewCPXModernEventProcessor() CPXModernEventProcessor {
 }
 
 func (c CPXModernEventProcessor) ClearEventState() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clearEventState"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clearEventState"))
 }
 func (c CPXModernEventProcessor) ProcessEventContextDispatcher(event SLSEventRecordRef, context *CPXEventProcessorContext, dispatcher objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](c.ID, objc.Sel("processEvent:context:dispatcher:"), event, unsafe.Pointer(context), dispatcher)

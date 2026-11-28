@@ -251,7 +251,7 @@ func NewTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName,
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationDelegate/animationDidEnd(_:)
 func (t NSTitlebarAccessoryViewController) AnimationDidEnd(animation INSAnimation) {
-	objc.Send[objc.ID](t.ID, objc.Sel("animationDidEnd:"), animation)
+	objc.Send[struct{}](t.ID, objc.Sel("animationDidEnd:"), animation)
 }
 
 // Sent to the delegate when an animation reaches a specific progress mark.
@@ -273,7 +273,7 @@ func (t NSTitlebarAccessoryViewController) AnimationDidEnd(animation INSAnimatio
 //
 // [progressMarkNotification]: https://developer.apple.com/documentation/AppKit/NSAnimation/progressMarkNotification
 func (t NSTitlebarAccessoryViewController) AnimationDidReachProgressMark(animation INSAnimation, progress NSAnimationProgress) {
-	objc.Send[objc.ID](t.ID, objc.Sel("animation:didReachProgressMark:"), animation, progress)
+	objc.Send[struct{}](t.ID, objc.Sel("animation:didReachProgressMark:"), animation, progress)
 }
 
 // Sent to the delegate when the specified animation is stopped before it
@@ -288,7 +288,7 @@ func (t NSTitlebarAccessoryViewController) AnimationDidReachProgressMark(animati
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationDelegate/animationDidStop(_:)
 func (t NSTitlebarAccessoryViewController) AnimationDidStop(animation INSAnimation) {
-	objc.Send[objc.ID](t.ID, objc.Sel("animationDidStop:"), animation)
+	objc.Send[struct{}](t.ID, objc.Sel("animationDidStop:"), animation)
 }
 
 // Returns the animation that should be performed for the specified key.

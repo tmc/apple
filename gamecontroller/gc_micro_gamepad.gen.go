@@ -195,7 +195,7 @@ func NewGCMicroGamepad() GCMicroGamepad {
 //
 // See: https://developer.apple.com/documentation/GameController/GCMicroGamepad/setStateFrom(_:)
 func (g GCMicroGamepad) SetStateFromMicroGamepad(microGamepad IGCMicroGamepad) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setStateFromMicroGamepad:"), microGamepad)
+	objc.Send[struct{}](g.ID, objc.Sel("setStateFromMicroGamepad:"), microGamepad)
 }
 
 // The controller associated with this profile.

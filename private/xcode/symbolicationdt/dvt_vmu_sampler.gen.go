@@ -4,6 +4,7 @@ package symbolicationdt
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -273,7 +274,7 @@ func NewDvtVMUSamplerWithTaskOptions(task uint32, options uint64) DvtVMUSampler 
 }
 
 func (d DvtVMUSampler) _checkDispatchThreadLimits() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_checkDispatchThreadLimits"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_checkDispatchThreadLimits"))
 }
 
 // CheckDispatchThreadLimits is an exported wrapper for the private method _checkDispatchThreadLimits.
@@ -291,7 +292,7 @@ func (d DvtVMUSampler) CanCheckDispatchThreadLimits() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_checkDispatchThreadLimits"))
 }
 func (d DvtVMUSampler) _fixupStacks(stacks objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_fixupStacks:"), stacks)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_fixupStacks:"), stacks)
 }
 
 // FixupStacks is an exported wrapper for the private method _fixupStacks.
@@ -309,7 +310,7 @@ func (d DvtVMUSampler) CanFixupStacks() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_fixupStacks:"))
 }
 func (d DvtVMUSampler) _runSamplingThread() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_runSamplingThread"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_runSamplingThread"))
 }
 
 // RunSamplingThread is an exported wrapper for the private method _runSamplingThread.
@@ -335,21 +336,21 @@ func (d DvtVMUSampler) DispatchQueueNameForSerialNumber(number uint64) objective
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) DispatchQueueNameForSerialNumberReturnedConcurrentFlagReturnedThreadId(number uint64, flag *bool, id *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dispatchQueueNameForSerialNumber:returnedConcurrentFlag:returnedThreadId:"), number, flag, id)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("dispatchQueueNameForSerialNumber:returnedConcurrentFlag:returnedThreadId:"), number, flag, unsafe.Pointer(id))
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) FlushData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("flushData"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("flushData"))
 }
 func (d DvtVMUSampler) ForceStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("forceStop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("forceStop"))
 }
 func (d DvtVMUSampler) FormatFrameShowBinaryImage(frame uint64, image bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("formatFrame:showBinaryImage:"), frame, image)
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) InitializeSamplingContextWithOptions(options int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initializeSamplingContextWithOptions:"), options)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("initializeSamplingContextWithOptions:"), options)
 }
 func (d DvtVMUSampler) MainThread() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("mainThread"))
@@ -364,10 +365,10 @@ func (d DvtVMUSampler) Pid() int32 {
 	return rv
 }
 func (d DvtVMUSampler) PreloadSymbols() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("preloadSymbols"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("preloadSymbols"))
 }
 func (d DvtVMUSampler) PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printRecursiveBacktrace:threadIndex:"), backtrace, index)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printRecursiveBacktrace:threadIndex:"), backtrace, index)
 }
 func (d DvtVMUSampler) RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("recordSampleTo:timestamp:thread:clearMemoryCache:"), to, timestamp, thread, cache)
@@ -382,7 +383,7 @@ func (d DvtVMUSampler) SampleCount() uint32 {
 	return rv
 }
 func (d DvtVMUSampler) SampleForDurationInterval(duration uint32, interval uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleForDuration:interval:"), duration, interval)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleForDuration:interval:"), duration, interval)
 }
 func (d DvtVMUSampler) SampleLimit() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("sampleLimit"))
@@ -405,22 +406,22 @@ func (d DvtVMUSampler) SamplingInterval() float64 {
 	return rv
 }
 func (d DvtVMUSampler) SetDelegate(delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setDelegate:"), delegate)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setDelegate:"), delegate)
 }
 func (d DvtVMUSampler) SetRecordThreadStates(states bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRecordThreadStates:"), states)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRecordThreadStates:"), states)
 }
 func (d DvtVMUSampler) SetSampleLimit(limit uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSampleLimit:"), limit)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSampleLimit:"), limit)
 }
 func (d DvtVMUSampler) SetSamplingInterval(interval float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSamplingInterval:"), interval)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSamplingInterval:"), interval)
 }
 func (d DvtVMUSampler) SetSymbolicator(symbolicator CSTypeRef) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSymbolicator:"), symbolicator)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSymbolicator:"), symbolicator)
 }
 func (d DvtVMUSampler) SetTimeLimit(limit float64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTimeLimit:"), limit)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimeLimit:"), limit)
 }
 func (d DvtVMUSampler) SetUpForFormatFrame(frame uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setUpForFormatFrame:"), frame)
@@ -435,7 +436,7 @@ func (d DvtVMUSampler) Stop() bool {
 	return rv
 }
 func (d DvtVMUSampler) StopSampling() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSampling"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopSampling"))
 }
 func (d DvtVMUSampler) StopSamplingAndReturnCallNode() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSamplingAndReturnCallNode"))
@@ -446,7 +447,7 @@ func (d DvtVMUSampler) Symbolicator() CSTypeRef {
 	return CSTypeRef(rv)
 }
 func (d DvtVMUSampler) ThreadDescriptionStringForBacktraceReturnedAddress(backtrace objectivec.IObject, address *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadDescriptionStringForBacktrace:returnedAddress:"), backtrace, address)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadDescriptionStringForBacktrace:returnedAddress:"), backtrace, unsafe.Pointer(address))
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) ThreadNameForThread(thread uint32) objectivec.IObject {
@@ -454,7 +455,7 @@ func (d DvtVMUSampler) ThreadNameForThread(thread uint32) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) ThreadNameForThreadReturnedThreadIdReturnedDispatchQueueSerialNum(thread uint32, id *uint64, num *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadNameForThread:returnedThreadId:returnedDispatchQueueSerialNum:"), thread, id, num)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("threadNameForThread:returnedThreadId:returnedDispatchQueueSerialNum:"), thread, unsafe.Pointer(id), unsafe.Pointer(num))
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSampler) TimeLimit() float64 {
@@ -470,7 +471,7 @@ func (d DvtVMUSampler) WasAllRecursionPreviouslyPrinted(printed objectivec.IObje
 	return rv
 }
 func (d DvtVMUSampler) WriteOutputAppend(output objectivec.IObject, append_ bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("writeOutput:append:"), output, append_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("writeOutput:append:"), output, append_)
 }
 func (d DvtVMUSampler) InitWithPID(pid int32) DvtVMUSampler {
 	rv := objc.SendIfResponds[DvtVMUSampler](d.ID, objc.Sel("initWithPID:"), pid)

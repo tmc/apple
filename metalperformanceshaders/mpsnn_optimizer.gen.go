@@ -56,6 +56,10 @@ func (mc MPSNNOptimizerClass) Alloc() MPSNNOptimizer {
 //   - [MPSNNOptimizer.RegularizationScale]
 //   - [MPSNNOptimizer.RegularizationType]
 //
+// # Instance Methods
+//
+//   - [MPSNNOptimizer.SetLearningRate]
+//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizer
 type MPSNNOptimizer struct {
 	MPSKernel
@@ -84,6 +88,10 @@ func MPSNNOptimizerFromID(id objc.ID) MPSNNOptimizer {
 //   - [IMPSNNOptimizer.RegularizationScale]
 //   - [IMPSNNOptimizer.RegularizationType]
 //
+// # Instance Methods
+//
+//   - [IMPSNNOptimizer.SetLearningRate]
+//
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizer
 type IMPSNNOptimizer interface {
 	IMPSKernel
@@ -98,6 +106,10 @@ type IMPSNNOptimizer interface {
 	LearningRate() float32
 	RegularizationScale() float32
 	RegularizationType() MPSNNRegularizationType
+
+	// Topic: Instance Methods
+
+	SetLearningRate(newLearningRate float32)
 }
 
 // Init initializes the instance.
@@ -180,6 +192,11 @@ func NewMPSNNOptimizerWithDevice(device metal.MTLDevice) MPSNNOptimizer {
 //go:fix inline
 func NewOptimizerWithDevice(device metal.MTLDevice) MPSNNOptimizer {
 	return NewMPSNNOptimizerWithDevice(device)
+}
+
+// See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizer/setLearningRate(_:)
+func (o MPSNNOptimizer) SetLearningRate(newLearningRate float32) {
+	objc.Send[struct{}](o.ID, objc.Sel("setLearningRate:"), newLearningRate)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNOptimizer/applyGradientClipping

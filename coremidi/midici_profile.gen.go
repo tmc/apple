@@ -170,7 +170,7 @@ func (m MIDICIProfile) InitWithDataName(data foundation.NSData, inName string) M
 	return rv
 }
 func (m MIDICIProfile) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A string that describes the profile.

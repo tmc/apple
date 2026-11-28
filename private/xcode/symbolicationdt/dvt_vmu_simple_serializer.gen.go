@@ -111,7 +111,7 @@ func NewDvtVMUSimpleSerializer() DvtVMUSimpleSerializer {
 }
 
 func (d DvtVMUSimpleSerializer) _serializeValuesCount(values []uint32, count uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_serializeValues:count:"), objc.CArray(values), count)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_serializeValues:count:"), objc.CArray(values), count)
 }
 
 // SerializeValuesCount is an exported wrapper for the private method _serializeValuesCount.
@@ -133,10 +133,10 @@ func (d DvtVMUSimpleSerializer) CopyContiguousData() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUSimpleSerializer) Serialize32(serialize32 uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serialize32:"), serialize32)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("serialize32:"), serialize32)
 }
 func (d DvtVMUSimpleSerializer) Serialize64(serialize64 uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("serialize64:"), serialize64)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("serialize64:"), serialize64)
 }
 func (d DvtVMUSimpleSerializer) SerializeNullTerminatedBytes(bytes string) uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("serializeNullTerminatedBytes:"), unsafe.Pointer(unsafe.StringData(bytes+"\x00")))

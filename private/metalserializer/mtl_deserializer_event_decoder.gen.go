@@ -131,22 +131,22 @@ func NewMTLDeserializerEventDecoderWithDeserializerCommandBuffer(deserializer ob
 }
 
 func (m MTLDeserializerEventDecoder) DecodeSignalEventWithIterator(event unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSignalEvent:withIterator:"), event, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSignalEvent:withIterator:"), event, iterator)
 }
 func (m MTLDeserializerEventDecoder) DecodeWaitForEventWithIterator(event unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWaitForEvent:withIterator:"), event, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeWaitForEvent:withIterator:"), event, iterator)
 }
 func (m MTLDeserializerEventDecoder) DecodeWaitForEventTimeoutWithIterator(timeout unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWaitForEventTimeout:withIterator:"), timeout, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeWaitForEventTimeout:withIterator:"), timeout, iterator)
 }
 func (m MTLDeserializerEventDecoder) DecodeWithHeaderWithIterator(header unsafe.Pointer, iterator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeWithHeader:withIterator:"), header, iterator)
 }
 func (m MTLDeserializerEventDecoder) Fault() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fault"))
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fault"))
 }
 func (m MTLDeserializerEventDecoder) ReadCommandWithIteratorExpectedSizeInto(command unsafe.Pointer, iterator objectivec.IObject, size uint64, into unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("readCommand:withIterator:expectedSize:into:"), command, iterator, size, into)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("readCommand:withIterator:expectedSize:into:"), command, iterator, size, into)
 }
 func (m MTLDeserializerEventDecoder) InitWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerEventDecoder {
 	rv := objc.SendIfResponds[MTLDeserializerEventDecoder](m.ID, objc.Sel("initWithDeserializer:commandBuffer:"), deserializer, buffer)

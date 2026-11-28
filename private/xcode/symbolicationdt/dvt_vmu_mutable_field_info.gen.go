@@ -146,13 +146,13 @@ func NewDvtVMUMutableFieldInfoStorageInfoFieldWithNameTypeKindScanOffsetSizeStri
 
 func NewDvtVMUMutableFieldInfoSwiftEnumPayloadFieldWithNameTypeKindScanOffsetSizeStridePossibleEnumSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUMutableFieldInfo {
 	instance := getDvtVMUMutableFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftEnumPayloadFieldWithName:type:kind:scan:offset:size:stride:possibleEnumSubFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
 	return DvtVMUMutableFieldInfoFromID(rv)
 }
 
 func NewDvtVMUMutableFieldInfoWithNameTypeKindScanOffsetSizeStrideSubFieldArraySwiftTyperef(name objectivec.IObject, type_ objectivec.IObject, kind uint32, scan uint32, offset uint32, size uint32, stride uint32, array objectivec.IObject, typeref *uint64) DvtVMUMutableFieldInfo {
 	instance := getDvtVMUMutableFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, typeref)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:kind:scan:offset:size:stride:subFieldArray:swiftTyperef:"), name, type_, kind, scan, offset, size, stride, array, unsafe.Pointer(typeref))
 	return DvtVMUMutableFieldInfoFromID(rv)
 }
 
@@ -185,7 +185,7 @@ func NewDvtVMUMutableFieldInfoWithSerializerClassMapVersionError(serializer obje
 func NewDvtVMUMutableFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutClassInfoIndexError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32, index *uint32) (DvtVMUMutableFieldInfo, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUMutableFieldInfoClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, index, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUMutableFieldInfo{}, foundation.NSErrorFrom(errorPtr)
@@ -197,24 +197,24 @@ func NewDvtVMUMutableFieldInfoWithSerializerClassMapVersionReturnedDestinationLa
 }
 
 func (d DvtVMUMutableFieldInfo) AddSubField(field objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addSubField:"), field)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addSubField:"), field)
 }
 func (d DvtVMUMutableFieldInfo) MutateTypeFieldsRecursivelyWithBlockParentOffset(block VoidHandler, offset uint32) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:parentOffset:"), _block0, offset)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:parentOffset:"), _block0, offset)
 }
 func (d DvtVMUMutableFieldInfo) ReplaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("replaceFieldRecursively:atOffset:withField:"), recursively, offset, field)
 	return rv
 }
 func (d DvtVMUMutableFieldInfo) SetKind(kind uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setKind:"), kind)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setKind:"), kind)
 }
 func (d DvtVMUMutableFieldInfo) SetOffset(offset uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setOffset:"), offset)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOffset:"), offset)
 }
 func (d DvtVMUMutableFieldInfo) SetSize(size uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSize:"), size)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSize:"), size)
 }
 
 // SetFlags sets the flags property. The superclass provides its getter.

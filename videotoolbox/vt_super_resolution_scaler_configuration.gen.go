@@ -273,7 +273,7 @@ func (v VTSuperResolutionScalerConfiguration) InitWithFrameWidthFrameHeightScale
 // See: https://developer.apple.com/documentation/VideoToolbox/VTSuperResolutionScalerConfiguration/downloadConfigurationModel(completionHandler:)
 func (v VTSuperResolutionScalerConfiguration) DownloadConfigurationModelWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](v.ID, objc.Sel("downloadConfigurationModelWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](v.ID, objc.Sel("downloadConfigurationModelWithCompletionHandler:"), _block0)
 }
 
 // Width of source frame in pixels.

@@ -160,10 +160,10 @@ func NewDvtVMURangeArrayWithRangesCount(ranges []VMURange, count uint32) DvtVMUR
 }
 
 func (d DvtVMURangeArray) AddRange(range_ VMURange) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addRange:"), range_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addRange:"), range_)
 }
 func (d DvtVMURangeArray) AddRanges(ranges objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addRanges:"), ranges)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addRanges:"), ranges)
 }
 func (d DvtVMURangeArray) ContainsLocation(location uint64) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("containsLocation:"), location)
@@ -182,7 +182,7 @@ func (d DvtVMURangeArray) IndexForLocation(location uint64) uint64 {
 	return rv
 }
 func (d DvtVMURangeArray) InsertRangeAtIndex(range_ VMURange, index uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("insertRange:atIndex:"), range_, index)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("insertRange:atIndex:"), range_, index)
 }
 func (d DvtVMURangeArray) IntersectsLocation(location uint64) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("intersectsLocation:"), location)
@@ -213,16 +213,16 @@ func (d DvtVMURangeArray) Ranges() *VMURange {
 	return (*VMURange)(rv)
 }
 func (d DvtVMURangeArray) RemoveAllRanges() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeAllRanges"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("removeAllRanges"))
 }
 func (d DvtVMURangeArray) RemoveRangeAtIndex(index uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeRangeAtIndex:"), index)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("removeRangeAtIndex:"), index)
 }
 func (d DvtVMURangeArray) SetCapacity(capacity uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setCapacity:"), capacity)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCapacity:"), capacity)
 }
 func (d DvtVMURangeArray) Sort() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sort"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sort"))
 }
 func (d DvtVMURangeArray) SubrangeNotExcludedBySelfForRange(range_ VMURange) VMURange {
 	rv := objc.SendIfResponds[VMURange](d.ID, objc.Sel("subrangeNotExcludedBySelfForRange:"), range_)

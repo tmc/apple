@@ -114,10 +114,10 @@ func (s SOSystemBehaviorManager) CanNumberObjectFromTimer() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_numberObjectFromTimer:"))
 }
 func (s SOSystemBehaviorManager) AddTimer(timer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addTimer:"), timer)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addTimer:"), timer)
 }
 func (s SOSystemBehaviorManager) RemoveTimer(timer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("removeTimer:"), timer)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("removeTimer:"), timer)
 }
 
 func (_SOSystemBehaviorManagerClass SOSystemBehaviorManagerClass) SharedSOSystemBehaviorManager() SOSystemBehaviorManager {

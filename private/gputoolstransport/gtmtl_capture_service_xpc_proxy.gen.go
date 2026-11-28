@@ -130,14 +130,14 @@ func NewGTMTLCaptureServiceXPCProxyWithConnectionRemoteProperties(connection obj
 }
 
 func (g GTMTLCaptureServiceXPCProxy) Abort() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("abort"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("abort"))
 }
 func (g GTMTLCaptureServiceXPCProxy) CreateCaptureDescriptor() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("createCaptureDescriptor"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLCaptureServiceXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTMTLCaptureServiceXPCProxy) NextRequestID() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("nextRequestID"))
@@ -152,7 +152,7 @@ func (g GTMTLCaptureServiceXPCProxy) RegisterObserver(observer objectivec.IObjec
 	return rv
 }
 func (g GTMTLCaptureServiceXPCProxy) Resume() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resume"))
 }
 func (g GTMTLCaptureServiceXPCProxy) StartWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) objectivec.IObject {
 	_block1, _ := NewErrorBlock(handler)
@@ -160,7 +160,7 @@ func (g GTMTLCaptureServiceXPCProxy) StartWithDescriptorCompletionHandler(descri
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLCaptureServiceXPCProxy) Stop() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stop"))
 }
 func (g GTMTLCaptureServiceXPCProxy) Update(update objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:"), update)

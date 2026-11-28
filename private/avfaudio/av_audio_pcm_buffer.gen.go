@@ -118,7 +118,7 @@ func NewAVAudioPCMBufferWithFormatByteCapacity(format objectivec.IObject, capaci
 }
 
 func (a AVAudioPCMBuffer) _initChannelPtrs() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("_initChannelPtrs"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_initChannelPtrs"))
 }
 
 // InitChannelPtrs is an exported wrapper for the private method _initChannelPtrs.

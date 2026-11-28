@@ -116,7 +116,7 @@ func NewDTApplicationListingService() DTApplicationListingService {
 }
 
 func (d DTApplicationListingService) _sendNotificationInstall(notification objectivec.IObject, install bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_sendNotification:install:"), notification, install)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_sendNotification:install:"), notification, install)
 }
 
 // SendNotificationInstall is an exported wrapper for the private method _sendNotificationInstall.
@@ -134,21 +134,21 @@ func (d DTApplicationListingService) CanSendNotificationInstall() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_sendNotification:install:"))
 }
 func (d DTApplicationListingService) ApplicationInstalled(installed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("applicationInstalled:"), installed)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("applicationInstalled:"), installed)
 }
 func (d DTApplicationListingService) ApplicationUninstalled(uninstalled objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("applicationUninstalled:"), uninstalled)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("applicationUninstalled:"), uninstalled)
 }
 func (d DTApplicationListingService) InstalledApplicationsMatchingRegisterUpdateToken(matching objectivec.IObject, token objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("installedApplicationsMatching:registerUpdateToken:"), matching, token)
 	return objectivec.Object{ID: rv}
 }
 func (d DTApplicationListingService) UnregisterUpdateToken(token objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unregisterUpdateToken:"), token)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unregisterUpdateToken:"), token)
 }
 
 func (_DTApplicationListingServiceClass DTApplicationListingServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTApplicationListingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTApplicationListingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTApplicationListingService) DebugDescription() string {

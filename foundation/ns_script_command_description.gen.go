@@ -400,7 +400,7 @@ func (s NSScriptCommandDescription) InitWithCoder(inCoder INSCoder) NSScriptComm
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSScriptCommandDescription) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the four-character code for the Apple event class of the

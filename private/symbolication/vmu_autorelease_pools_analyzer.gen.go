@@ -103,14 +103,14 @@ type IVMUAutoreleasePoolsAnalyzer interface {
 	// Topic: Methods
 
 	AutoreleasePoolChain() unsafe.Pointer
-	SetAutoreleasePoolChain(value unsafe.Pointer)
+	SetAutoreleasePoolChain(value *uint32)
 	AutoreleasePoolNodesByThreadIndex() unsafe.Pointer
-	SetAutoreleasePoolNodesByThreadIndex(value unsafe.Pointer)
+	SetAutoreleasePoolNodesByThreadIndex(value *uint32)
 	Detector() IVMULeakDetector
 	FindHottestEmptyAutoreleasePoolPage(page uint32) uint32
 	IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock(type_ bool, size bool, count *uint32, block VoidHandler)
 	IterateThroughPoolsPerThreadWithBlock(thread uint32, block VoidHandler)
-	MemoryTreeHeldByAutoreleasedNodeNode(node []objectivec.IObject, node2 uint32) objectivec.IObject
+	MemoryTreeHeldByAutoreleasedNodeNode(node *objc.ID, node2 uint32) objectivec.IObject
 	PopulateAutoreleasePoolsDetails()
 	ReachableOutsideOfAutoreleasePoolsMap() unsafe.Pointer
 	SetReachableOutsideOfAutoreleasePoolsMap(value unsafe.Pointer)
@@ -152,18 +152,18 @@ func (v VMUAutoreleasePoolsAnalyzer) FindHottestEmptyAutoreleasePoolPage(page ui
 }
 func (v VMUAutoreleasePoolsAnalyzer) IterateAutoreleasePoolsInThreadsGroupingByTypeShowVirtualSizeExtraReleasesCountWithBlock(type_ bool, size bool, count *uint32, block VoidHandler) {
 	_block3, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("iterateAutoreleasePoolsInThreadsGroupingByType:showVirtualSize:extraReleasesCount:withBlock:"), type_, size, count, _block3)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("iterateAutoreleasePoolsInThreadsGroupingByType:showVirtualSize:extraReleasesCount:withBlock:"), type_, size, count, _block3)
 }
 func (v VMUAutoreleasePoolsAnalyzer) IterateThroughPoolsPerThreadWithBlock(thread uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("iterateThroughPoolsPerThread:withBlock:"), thread, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("iterateThroughPoolsPerThread:withBlock:"), thread, _block1)
 }
-func (v VMUAutoreleasePoolsAnalyzer) MemoryTreeHeldByAutoreleasedNodeNode(node []objectivec.IObject, node2 uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("memoryTreeHeldByAutoreleasedNode:node:"), objectivec.IObjectSliceToNSArray(node), node2)
+func (v VMUAutoreleasePoolsAnalyzer) MemoryTreeHeldByAutoreleasedNodeNode(node *objc.ID, node2 uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("memoryTreeHeldByAutoreleasedNode:node:"), unsafe.Pointer(node), node2)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUAutoreleasePoolsAnalyzer) PopulateAutoreleasePoolsDetails() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("populateAutoreleasePoolsDetails"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("populateAutoreleasePoolsDetails"))
 }
 func (v VMUAutoreleasePoolsAnalyzer) ReattachAutoreleasePoolsChainFromHottestToColdest(coldest uint32) uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("reattachAutoreleasePoolsChainFromHottestToColdest:"), coldest)
@@ -174,14 +174,14 @@ func (v VMUAutoreleasePoolsAnalyzer) AutoreleasePoolChain() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("autoreleasePoolChain"))
 	return rv
 }
-func (v VMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolChain(value unsafe.Pointer) {
+func (v VMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolChain(value *uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAutoreleasePoolChain:"), value)
 }
 func (v VMUAutoreleasePoolsAnalyzer) AutoreleasePoolNodesByThreadIndex() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](v.ID, objc.Sel("autoreleasePoolNodesByThreadIndex"))
 	return rv
 }
-func (v VMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolNodesByThreadIndex(value unsafe.Pointer) {
+func (v VMUAutoreleasePoolsAnalyzer) SetAutoreleasePoolNodesByThreadIndex(value *uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setAutoreleasePoolNodesByThreadIndex:"), value)
 }
 func (v VMUAutoreleasePoolsAnalyzer) Detector() IVMULeakDetector {

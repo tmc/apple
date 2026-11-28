@@ -122,7 +122,7 @@ func (x XRVMRegionAnnotation) DispositionForPage(page uint64) int32 {
 	return rv
 }
 func (x XRVMRegionAnnotation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (x XRVMRegionAnnotation) InitSamplingRegionInTask(region objectivec.IObject, task uint32) XRVMRegionAnnotation {
 	rv := objc.SendIfResponds[XRVMRegionAnnotation](x.ID, objc.Sel("initSamplingRegion:inTask:"), region, task)

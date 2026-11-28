@@ -111,7 +111,7 @@ func NewEPDeveloperTool() EPDeveloperTool {
 // See: https://developer.apple.com/documentation/ExecutionPolicy/EPDeveloperTool/requestAccess(completionHandler:)
 func (e EPDeveloperTool) RequestDeveloperToolAccessWithCompletionHandler(handler BoolHandler) {
 	_block0, _ := NewBoolBlock(handler)
-	objc.Send[objc.ID](e.ID, objc.Sel("requestDeveloperToolAccessWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](e.ID, objc.Sel("requestDeveloperToolAccessWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/ExecutionPolicy/EPDeveloperTool/authorizationStatus

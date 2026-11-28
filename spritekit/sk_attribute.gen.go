@@ -201,7 +201,7 @@ func (a SKAttribute) InitWithNameType(name string, type_ SKAttributeType) SKAttr
 	return rv
 }
 func (a SKAttribute) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The receiver’s name

@@ -181,7 +181,7 @@ func NewHelpManager() NSHelpManager {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSHelpManager/find(_:inBook:)
 func (h NSHelpManager) FindStringInBook(query string, book NSHelpBookName) {
-	objc.Send[objc.ID](h.ID, objc.Sel("findString:inBook:"), objc.String(query), objc.String(string(book)))
+	objc.Send[struct{}](h.ID, objc.Sel("findString:inBook:"), objc.String(query), objc.String(string(book)))
 }
 
 // Finds and displays the text at the given anchor location in the given book.
@@ -202,7 +202,7 @@ func (h NSHelpManager) FindStringInBook(query string, book NSHelpBookName) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSHelpManager/openHelpAnchor(_:inBook:)
 func (h NSHelpManager) OpenHelpAnchorInBook(anchor NSHelpAnchorName, book NSHelpBookName) {
-	objc.Send[objc.ID](h.ID, objc.Sel("openHelpAnchor:inBook:"), objc.String(string(anchor)), objc.String(string(book)))
+	objc.Send[struct{}](h.ID, objc.Sel("openHelpAnchor:inBook:"), objc.String(string(anchor)), objc.String(string(book)))
 }
 
 // Registers one or more help books in the given bundle.
@@ -243,7 +243,7 @@ func (h NSHelpManager) RegisterBooksInBundle(bundle foundation.NSBundle) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSHelpManager/setContextHelp(_:for:)
 func (h NSHelpManager) SetContextHelpForObject(attrString foundation.NSAttributedString, object objectivec.IObject) {
-	objc.Send[objc.ID](h.ID, objc.Sel("setContextHelp:forObject:"), attrString, object)
+	objc.Send[struct{}](h.ID, objc.Sel("setContextHelp:forObject:"), attrString, object)
 }
 
 // Removes the association between an object and its context-sensitive help.
@@ -257,7 +257,7 @@ func (h NSHelpManager) SetContextHelpForObject(attrString foundation.NSAttribute
 //
 // See: https://developer.apple.com/documentation/AppKit/NSHelpManager/removeContextHelp(for:)
 func (h NSHelpManager) RemoveContextHelpForObject(object objectivec.IObject) {
-	objc.Send[objc.ID](h.ID, objc.Sel("removeContextHelpForObject:"), object)
+	objc.Send[struct{}](h.ID, objc.Sel("removeContextHelpForObject:"), object)
 }
 
 // Returns context-sensitive help for an object.

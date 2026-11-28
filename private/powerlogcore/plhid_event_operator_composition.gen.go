@@ -110,14 +110,14 @@ func NewPLHIDEventOperatorComposition() PLHIDEventOperatorComposition {
 }
 
 func (p PLHIDEventOperatorComposition) HandleEvent(event uintptr) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleEvent:"), event)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleEvent:"), event)
 }
 
 var _plhideventoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLHIDEventOperatorComposition) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLHIDEventOperatorComposition) InitWithOperatorForUsagePageAndUsageWithBlock(operator objectivec.IObject, page uint64, usage uint64, block VoidHandler) PLHIDEventOperatorComposition {
 	_block3, _ := NewVoidBlock(block)

@@ -117,7 +117,7 @@ func NewDTTapRemoteWithConfigMemoHandlerMessageHandlerConnection(config objectiv
 }
 
 func (d DTTapRemote) _processAllPendingMessagesIncludingMemoHandler(handler bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_processAllPendingMessagesIncludingMemoHandler:"), handler)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_processAllPendingMessagesIncludingMemoHandler:"), handler)
 }
 
 // ProcessAllPendingMessagesIncludingMemoHandler is an exported wrapper for the private method _processAllPendingMessagesIncludingMemoHandler.
@@ -135,7 +135,7 @@ func (d DTTapRemote) CanProcessAllPendingMessagesIncludingMemoHandler() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_processAllPendingMessagesIncludingMemoHandler:"))
 }
 func (d DTTapRemote) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTTapRemote) InitWithConfigMemoHandlerMessageHandlerConnection(config objectivec.IObject, handler objectivec.IObject, handler2 objectivec.IObject, connection objectivec.IObject) DTTapRemote {
 	rv := objc.SendIfResponds[DTTapRemote](d.ID, objc.Sel("initWithConfig:memoHandler:messageHandler:connection:"), config, handler, handler2, connection)

@@ -136,7 +136,7 @@ func NewGTLaunchRequestWithCoder(coder objectivec.IObject) GTLaunchRequest {
 }
 
 func (g GTLaunchRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTLaunchRequest) InitWithCoder(coder foundation.INSCoder) GTLaunchRequest {
 	rv := objc.SendIfResponds[GTLaunchRequest](g.ID, objc.Sel("initWithCoder:"), coder)

@@ -131,7 +131,7 @@ type IIOUSBHostPipe interface {
 	// Topic: Sending Bulk and Interrupt I/O
 
 	// Enqueues an input/output request on the pipe.
-	EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ foundation.NSError, completionHandler Int32Uint64Handler) bool
+	EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ *objc.ID, completionHandler Int32Uint64Handler) bool
 	// Clears the halt condition of the pipe.
 	ClearStallWithError() (bool, error)
 
@@ -149,7 +149,7 @@ type IIOUSBHostPipe interface {
 	// Sets the desired idle suspend timeout for the interface.
 	SetIdleTimeoutError(idleTimeout foundation.NSTimeInterval) (bool, error)
 	// A property that retrieves the current idle suspend timeout.
-	IdleTimeout() foundation.NSTimeInterval
+	IdleTimeout() foundation.TimeInterval
 
 	// Topic: Managing Streams
 
@@ -162,7 +162,7 @@ type IIOUSBHostPipe interface {
 
 	// Topic: Instance Methods
 
-	EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler(data foundation.NSMutableData, transactionList *IOUSBHostIsochronousTransaction, transactionListCount uint, firstFrameNumber uint64, options IOUSBHostIsochronousTransferOptions, error_ foundation.NSError, completionHandler Int32IOUSBHostIsochronousTransactionHandler) bool
+	EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler(data foundation.NSMutableData, transactionList *IOUSBHostIsochronousTransaction, transactionListCount uint, firstFrameNumber uint64, options IOUSBHostIsochronousTransferOptions, error_ *objc.ID, completionHandler Int32IOUSBHostIsochronousTransactionHandler) bool
 	SendIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsError(data foundation.NSMutableData, transactionList *IOUSBHostIsochronousTransaction, transactionListCount uint, firstFrameNumber uint64, options IOUSBHostIsochronousTransferOptions) (bool, error)
 }
 
@@ -215,7 +215,7 @@ func NewUSBHostPipe() IOUSBHostPipe {
 // [NSMutableData]: https://developer.apple.com/documentation/Foundation/NSMutableData
 // [IOUSBHostDefaultControlCompletionTimeout]: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostDefaultControlCompletionTimeout
 // [TimeInterval]: https://developer.apple.com/documentation/Foundation/TimeInterval
-func (u IOUSBHostPipe) EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ foundation.NSError, completionHandler Int32Uint64Handler) bool {
+func (u IOUSBHostPipe) EnqueueIORequestWithDataCompletionTimeoutErrorCompletionHandler(data foundation.NSMutableData, completionTimeout foundation.NSTimeInterval, error_ *objc.ID, completionHandler Int32Uint64Handler) bool {
 	_block3, _ := NewInt32Uint64Block(completionHandler)
 	rv := objc.Send[bool](u.ID, objc.Sel("enqueueIORequestWithData:completionTimeout:error:completionHandler:"), data, completionTimeout, error_, _block3)
 	return rv
@@ -393,7 +393,7 @@ func (u IOUSBHostPipe) DisableStreamsWithError() (bool, error) {
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostPipe/enqueueIORequest(with:transactionList:transactionListCount:firstFrameNumber:options:completionHandler:)
-func (u IOUSBHostPipe) EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler(data foundation.NSMutableData, transactionList *IOUSBHostIsochronousTransaction, transactionListCount uint, firstFrameNumber uint64, options IOUSBHostIsochronousTransferOptions, error_ foundation.NSError, completionHandler Int32IOUSBHostIsochronousTransactionHandler) bool {
+func (u IOUSBHostPipe) EnqueueIORequestWithDataTransactionListTransactionListCountFirstFrameNumberOptionsErrorCompletionHandler(data foundation.NSMutableData, transactionList *IOUSBHostIsochronousTransaction, transactionListCount uint, firstFrameNumber uint64, options IOUSBHostIsochronousTransferOptions, error_ *objc.ID, completionHandler Int32IOUSBHostIsochronousTransactionHandler) bool {
 	_block6, _ := NewInt32IOUSBHostIsochronousTransactionBlock(completionHandler)
 	rv := objc.Send[bool](u.ID, objc.Sel("enqueueIORequestWithData:transactionList:transactionListCount:firstFrameNumber:options:error:completionHandler:"), data, transactionList, transactionListCount, firstFrameNumber, options, error_, _block6)
 	return rv
@@ -452,7 +452,7 @@ func (u IOUSBHostPipe) OriginalDescriptors() *IOUSBHostIOSourceDescriptors {
 // device.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostPipe/idleTimeout
-func (u IOUSBHostPipe) IdleTimeout() foundation.NSTimeInterval {
+func (u IOUSBHostPipe) IdleTimeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](u.ID, objc.Sel("idleTimeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

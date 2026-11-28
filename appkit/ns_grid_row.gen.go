@@ -211,7 +211,7 @@ func (g NSGridRow) CellAtIndex(index int) INSGridCell {
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridRow/mergeCells(in:)
 func (g NSGridRow) MergeCellsInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](g.ID, objc.Sel("mergeCellsInRange:"), range_)
+	objc.Send[struct{}](g.ID, objc.Sel("mergeCellsInRange:"), range_)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridRow/init(coder:)
@@ -220,7 +220,7 @@ func (g NSGridRow) InitWithCoder(coder foundation.INSCoder) NSGridRow {
 	return rv
 }
 func (g NSGridRow) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridRow/numberOfCells

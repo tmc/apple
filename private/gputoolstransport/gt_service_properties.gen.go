@@ -139,7 +139,7 @@ func NewGTServicePropertiesWithProtocol(protocol_ objectivec.IObject) GTServiceP
 }
 
 func (g GTServiceProperties) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTServiceProperties) InitWithCoder(coder foundation.INSCoder) GTServiceProperties {
 	rv := objc.SendIfResponds[GTServiceProperties](g.ID, objc.Sel("initWithCoder:"), coder)

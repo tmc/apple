@@ -170,48 +170,48 @@ func (g GTShaderProfilerStreamDataProcessor) ProcessAPSTimelineData() bool {
 	return rv
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessShaderProfilerStreamData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processShaderProfilerStreamData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processShaderProfilerStreamData"))
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessStreamData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processStreamData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processStreamData"))
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessTimelineStreamData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processTimelineStreamData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processTimelineStreamData"))
 }
 func (g GTShaderProfilerStreamDataProcessor) WaitUntilFinished() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilFinished"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilFinished"))
 }
 func (g GTShaderProfilerStreamDataProcessor) WaitUntilShaderProfilerFinished() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilShaderProfilerFinished"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilShaderProfilerFinished"))
 }
 func (g GTShaderProfilerStreamDataProcessor) WaitUntilTimelineFinished() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilTimelineFinished"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilTimelineFinished"))
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessAPSCostData() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("processAPSCostData"))
 	return rv
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessBatchIDFilteringData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processBatchIDFilteringData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processBatchIDFilteringData:"), data)
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessBatchIdFilteredCounterStreamData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processBatchIdFilteredCounterStreamData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processBatchIdFilteredCounterStreamData"))
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessGPUTimelineData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processGPUTimelineData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processGPUTimelineData:"), data)
 }
 func (g GTShaderProfilerStreamDataProcessor) ProcessShaderProfilerData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processShaderProfilerData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processShaderProfilerData:"), data)
 }
 func (g GTShaderProfilerStreamDataProcessor) SetupForBatchIDFilteringCounters(counters objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("setupForBatchIDFilteringCounters:"), counters)
 	return rv
 }
 func (g GTShaderProfilerStreamDataProcessor) StreamDataProcessorBatchIdFilteredCountersUpdatedObserverInfo(updated objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("streamDataProcessorBatchIdFilteredCountersUpdated:observerInfo:"), updated, info)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("streamDataProcessorBatchIdFilteredCountersUpdated:observerInfo:"), updated, info)
 }
 func (g GTShaderProfilerStreamDataProcessor) WaitUntilBatchIDCounterFinished() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilBatchIDCounterFinished"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilBatchIDCounterFinished"))
 }
 func (g GTShaderProfilerStreamDataProcessor) InitWithStreamDataLlvmHelperPath(data IGTShaderProfilerStreamData, path string) GTShaderProfilerStreamDataProcessor {
 	rv := objc.SendIfResponds[GTShaderProfilerStreamDataProcessor](g.ID, objc.Sel("initWithStreamData:llvmHelperPath:"), data, objc.String(path))

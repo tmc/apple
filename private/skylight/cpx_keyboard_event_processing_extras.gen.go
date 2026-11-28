@@ -125,10 +125,10 @@ func NewCPXKeyboardEventProcessingExtrasWithWindowWindowHeightMainDisplayHeight(
 }
 
 func (c CPXKeyboardEventProcessingExtras) AppendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
 }
 func (c CPXKeyboardEventProcessingExtras) ApplyToEvent(event *SLSEventRecord) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("applyToEvent:"), unsafe.Pointer(event))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("applyToEvent:"), unsafe.Pointer(event))
 }
 func (c CPXKeyboardEventProcessingExtras) InitWithWindowWindowHeightMainDisplayHeight(window uint32, height uint16, height2 uint16) CPXKeyboardEventProcessingExtras {
 	rv := objc.SendIfResponds[CPXKeyboardEventProcessingExtras](c.ID, objc.Sel("initWithWindow:windowHeight:mainDisplayHeight:"), window, height, height2)

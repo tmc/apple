@@ -171,7 +171,7 @@ type IAVDepthData interface {
 	// Topic: Creating depth data
 
 	// Returns a dictionary representation of the depth data suitable for writing into an image file.
-	DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *foundation.NSString) foundation.INSDictionary
+	DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *objc.ID) foundation.INSDictionary
 
 	// Topic: Reading pixel depth information
 
@@ -290,7 +290,7 @@ func NewDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDiction
 // [kCGImageAuxiliaryDataTypeDepth]: https://developer.apple.com/documentation/ImageIO/kCGImageAuxiliaryDataTypeDepth
 // [kCGImageAuxiliaryDataTypeDisparity]: https://developer.apple.com/documentation/ImageIO/kCGImageAuxiliaryDataTypeDisparity
 // [CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)]: https://developer.apple.com/documentation/ImageIO/CGImageDestinationAddAuxiliaryDataInfo(_:_:_:)
-func (d AVDepthData) DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *foundation.NSString) foundation.INSDictionary {
+func (d AVDepthData) DictionaryRepresentationForAuxiliaryDataType(outAuxDataType *objc.ID) foundation.INSDictionary {
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("dictionaryRepresentationForAuxiliaryDataType:"), unsafe.Pointer(outAuxDataType))
 	return foundation.NSDictionaryFromID(rv)
 }

@@ -162,11 +162,11 @@ func (g GTIntKeyedDictionaryCapture) Count() uint64 {
 	return rv
 }
 func (g GTIntKeyedDictionaryCapture) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTIntKeyedDictionaryCapture) EnumerateKeysAndObjectsUsingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateKeysAndObjectsUsingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKeysAndObjectsUsingBlock:"), _block0)
 }
 func (g GTIntKeyedDictionaryCapture) ObjectForIntKey(key int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("objectForIntKey:"), key)
@@ -177,19 +177,19 @@ func (g GTIntKeyedDictionaryCapture) ObjectForKey(key objectivec.IObject) object
 	return objectivec.Object{ID: rv}
 }
 func (g GTIntKeyedDictionaryCapture) RemoveAllObjects() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeAllObjects"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeAllObjects"))
 }
 func (g GTIntKeyedDictionaryCapture) RemoveObjectForIntKey(key int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeObjectForIntKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeObjectForIntKey:"), key)
 }
 func (g GTIntKeyedDictionaryCapture) RemoveObjectForKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("removeObjectForKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("removeObjectForKey:"), key)
 }
 func (g GTIntKeyedDictionaryCapture) SetObjectForIntKey(object objectivec.IObject, key int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setObject:forIntKey:"), object, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObject:forIntKey:"), object, key)
 }
 func (g GTIntKeyedDictionaryCapture) SetObjectForKey(object objectivec.IObject, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setObject:forKey:"), object, key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setObject:forKey:"), object, key)
 }
 func (g GTIntKeyedDictionaryCapture) InitWithCapacity(capacity uint64) GTIntKeyedDictionaryCapture {
 	rv := objc.SendIfResponds[GTIntKeyedDictionaryCapture](g.ID, objc.Sel("initWithCapacity:"), capacity)

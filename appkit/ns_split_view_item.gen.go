@@ -433,36 +433,36 @@ func NewSplitViewItemWithViewController(viewController INSViewController) NSSpli
 
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/addTopAlignedAccessoryViewController(_:)
 func (s NSSplitViewItem) AddTopAlignedAccessoryViewController(childViewController INSSplitViewItemAccessoryViewController) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addTopAlignedAccessoryViewController:"), childViewController)
+	objc.Send[struct{}](s.ID, objc.Sel("addTopAlignedAccessoryViewController:"), childViewController)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/insertTopAlignedAccessoryViewController(_:at:)
 func (s NSSplitViewItem) InsertTopAlignedAccessoryViewControllerAtIndex(childViewController INSSplitViewItemAccessoryViewController, index int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("insertTopAlignedAccessoryViewController:atIndex:"), childViewController, index)
+	objc.Send[struct{}](s.ID, objc.Sel("insertTopAlignedAccessoryViewController:atIndex:"), childViewController, index)
 }
 
 // NOTE: you can use this method, or `-`, whichever is easier.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/removeTopAlignedAccessoryViewController(at:)
 func (s NSSplitViewItem) RemoveTopAlignedAccessoryViewControllerAtIndex(index int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeTopAlignedAccessoryViewControllerAtIndex:"), index)
+	objc.Send[struct{}](s.ID, objc.Sel("removeTopAlignedAccessoryViewControllerAtIndex:"), index)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/addBottomAlignedAccessoryViewController(_:)
 func (s NSSplitViewItem) AddBottomAlignedAccessoryViewController(childViewController INSSplitViewItemAccessoryViewController) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addBottomAlignedAccessoryViewController:"), childViewController)
+	objc.Send[struct{}](s.ID, objc.Sel("addBottomAlignedAccessoryViewController:"), childViewController)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/insertBottomAlignedAccessoryViewController(_:at:)
 func (s NSSplitViewItem) InsertBottomAlignedAccessoryViewControllerAtIndex(childViewController INSSplitViewItemAccessoryViewController, index int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("insertBottomAlignedAccessoryViewController:atIndex:"), childViewController, index)
+	objc.Send[struct{}](s.ID, objc.Sel("insertBottomAlignedAccessoryViewController:atIndex:"), childViewController, index)
 }
 
 // NOTE: you can use this method, or `-`, whichever is easier.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/removeBottomAlignedAccessoryViewController(at:)
 func (s NSSplitViewItem) RemoveBottomAlignedAccessoryViewControllerAtIndex(index int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeBottomAlignedAccessoryViewControllerAtIndex:"), index)
+	objc.Send[struct{}](s.ID, objc.Sel("removeBottomAlignedAccessoryViewControllerAtIndex:"), index)
 }
 
 // Returns the animation that should be performed for the specified key.
@@ -538,7 +538,7 @@ func (s NSSplitViewItem) InitWithCoder(coder foundation.INSCoder) NSSplitViewIte
 	return rv
 }
 func (s NSSplitViewItem) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the default animation that should be performed for the specified

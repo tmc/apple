@@ -126,7 +126,7 @@ func (g GTShaderProfilerCounterSpec) CounterFromName(name objectivec.IObject) ob
 	return objectivec.Object{ID: rv}
 }
 func (g GTShaderProfilerCounterSpec) UpdateMioNonOverlappingCounters(counters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateMioNonOverlappingCounters:"), counters)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateMioNonOverlappingCounters:"), counters)
 }
 func (g GTShaderProfilerCounterSpec) InitWithSpecFile(file objectivec.IObject) GTShaderProfilerCounterSpec {
 	rv := objc.SendIfResponds[GTShaderProfilerCounterSpec](g.ID, objc.Sel("initWithSpecFile:"), file)

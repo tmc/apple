@@ -226,7 +226,7 @@ func (t SKTileGroup) InitWithRules(rules []SKTileGroupRule) SKTileGroup {
 	return rv
 }
 func (t SKTileGroup) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates an empty tile that erases the existing tile at that location on a

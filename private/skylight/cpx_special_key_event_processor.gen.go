@@ -143,16 +143,16 @@ func NewCPXSpecialKeyEventProcessorWithSession(session *CGXSession) CPXSpecialKe
 }
 
 func (c CPXSpecialKeyEventProcessor) CleanupForProcessDeath(death *CPSProcessRec) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("cleanupForProcessDeath:"), unsafe.Pointer(death))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("cleanupForProcessDeath:"), unsafe.Pointer(death))
 }
 func (c CPXSpecialKeyEventProcessor) ClearEventState() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clearEventState"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clearEventState"))
 }
 func (c CPXSpecialKeyEventProcessor) ExitSpecialKeyModeForProcess(mode uint32, process *CPSProcessRec) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("exitSpecialKeyMode:forProcess:"), mode, unsafe.Pointer(process))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("exitSpecialKeyMode:forProcess:"), mode, unsafe.Pointer(process))
 }
 func (c CPXSpecialKeyEventProcessor) HotKeyChanged(changed unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("hotKeyChanged:"), changed)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("hotKeyChanged:"), changed)
 }
 func (c CPXSpecialKeyEventProcessor) ProcessEventContextDispatcher(event *SLSEventRecord, context *CPXEventProcessorContext, dispatcher objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](c.ID, objc.Sel("processEvent:context:dispatcher:"), unsafe.Pointer(event), unsafe.Pointer(context), dispatcher)

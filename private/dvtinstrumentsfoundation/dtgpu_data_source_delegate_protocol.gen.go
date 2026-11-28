@@ -3,6 +3,8 @@
 package dvtinstrumentsfoundation
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -33,5 +35,5 @@ func DTGPUDataSourceDelegateObjectFromID(id objc.ID) DTGPUDataSourceDelegateObje
 }
 
 func (o DTGPUDataSourceDelegateObject) ReadyToSendDataSampleCountLengthDataSourceSampleTypeRingBufferIndexSourceIndex(data *uint64, count uint64, length uint64, source objectivec.IObject, type_ uint64, index uint32, index2 uint32) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("readyToSendData:sampleCount:length:dataSource:sampleType:ringBufferIndex:sourceIndex:"), data, count, length, source, type_, index, index2)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("readyToSendData:sampleCount:length:dataSource:sampleType:ringBufferIndex:sourceIndex:"), unsafe.Pointer(data), count, length, source, type_, index, index2)
 }

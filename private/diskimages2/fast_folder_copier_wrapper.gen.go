@@ -52,7 +52,6 @@ func (fc FastFolderCopierWrapperClass) Alloc() FastFolderCopierWrapper {
 //   - [FastFolderCopierWrapper.NumFiles]
 //   - [FastFolderCopierWrapper.Progress]
 //   - [FastFolderCopierWrapper.SetProgress]
-//   - [FastFolderCopierWrapper.SetCopier]
 //   - [FastFolderCopierWrapper.TraverseSrcFolderWithProgressError]
 //   - [FastFolderCopierWrapper.InitWithSrcFolderParallelModeAuditToken]
 type FastFolderCopierWrapper struct {
@@ -76,7 +75,6 @@ var _ IFastFolderCopierWrapper = FastFolderCopierWrapper{}
 //   - [IFastFolderCopierWrapper.NumFiles]
 //   - [IFastFolderCopierWrapper.Progress]
 //   - [IFastFolderCopierWrapper.SetProgress]
-//   - [IFastFolderCopierWrapper.SetCopier]
 //   - [IFastFolderCopierWrapper.TraverseSrcFolderWithProgressError]
 //   - [IFastFolderCopierWrapper.InitWithSrcFolderParallelModeAuditToken]
 type IFastFolderCopierWrapper interface {
@@ -89,7 +87,6 @@ type IFastFolderCopierWrapper interface {
 	NumFiles() uint64
 	Progress() foundation.Progress
 	SetProgress(value foundation.Progress)
-	SetCopier(copier unsafe.Pointer)
 	TraverseSrcFolderWithProgressError(progress objectivec.IObject) (bool, error)
 	InitWithSrcFolderParallelModeAuditToken(folder objectivec.IObject, mode bool, token unsafe.Pointer) FastFolderCopierWrapper
 }
@@ -132,9 +129,6 @@ func (f FastFolderCopierWrapper) CopyWithDstFolderProgressError(folder objective
 	return rv, nil
 
 }
-func (f FastFolderCopierWrapper) SetCopier(copier unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](f.ID, objc.Sel("setCopier:"), copier)
-}
 func (f FastFolderCopierWrapper) TraverseSrcFolderWithProgressError(progress objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](f.ID, objc.Sel("traverseSrcFolderWithProgress:error:"), progress, unsafe.Pointer(&errorPtr))
@@ -162,8 +156,8 @@ func (f FastFolderCopierWrapper) NumFiles() uint64 {
 	return rv
 }
 func (f FastFolderCopierWrapper) Progress() foundation.Progress {
-	rv := objc.SendIfResponds[foundation.NSProgress](f.ID, objc.Sel("progress"))
-	return foundation.Progress(rv)
+	rv := objc.SendIfResponds[objc.ID](f.ID, objc.Sel("progress"))
+	return foundation.ProgressFromID(objc.ID(rv))
 }
 func (f FastFolderCopierWrapper) SetProgress(value foundation.Progress) {
 	objc.SendIfResponds[struct{}](f.ID, objc.Sel("setProgress:"), value)

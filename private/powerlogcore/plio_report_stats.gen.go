@@ -296,7 +296,7 @@ func (p PLIOReportStats) CalculateDeltaFromPreviousSamplesConvertingUnitToUnityS
 	return objectivec.Object{ID: rv}
 }
 func (p PLIOReportStats) ClearSubscription() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("clearSubscription"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("clearSubscription"))
 }
 func (p PLIOReportStats) CurrentValueForSimpleChannel(channel objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("currentValueForSimpleChannel:"), channel)

@@ -158,7 +158,7 @@ func NewCKRecordZoneID() CKRecordZoneID {
 }
 
 func (c CKRecordZoneID) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (c CKRecordZoneID) InitWithZoneNameOwnerName(zoneName string, ownerName string) CKRecordZoneID {
 	rv := objc.Send[CKRecordZoneID](c.ID, objc.Sel("initWithZoneName:ownerName:"), objc.String(zoneName), objc.String(ownerName))

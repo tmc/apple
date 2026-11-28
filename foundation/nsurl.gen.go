@@ -1477,7 +1477,7 @@ func (u NSURL) SetResourceValuesError(keyedValues INSDictionary) (bool, error) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/removeAllCachedResourceValues()
 func (u NSURL) RemoveAllCachedResourceValues() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllCachedResourceValues"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllCachedResourceValues"))
 }
 
 // Removes the cached resource value identified by a given key from the URL
@@ -1496,7 +1496,7 @@ func (u NSURL) RemoveAllCachedResourceValues() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/removeCachedResourceValue(forKey:)
 func (u NSURL) RemoveCachedResourceValueForKey(key NSURLResourceKey) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeCachedResourceValueForKey:"), objc.String(string(key)))
+	objc.Send[struct{}](u.ID, objc.Sel("removeCachedResourceValueForKey:"), objc.String(string(key)))
 }
 
 // Sets a temporary resource value on the URL object.
@@ -1524,7 +1524,7 @@ func (u NSURL) RemoveCachedResourceValueForKey(key NSURLResourceKey) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/setTemporaryResourceValue(_:forKey:)
 func (u NSURL) SetTemporaryResourceValueForKey(value objectivec.IObject, key NSURLResourceKey) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setTemporaryResourceValue:forKey:"), value, objc.String(string(key)))
+	objc.Send[struct{}](u.ID, objc.Sel("setTemporaryResourceValue:forKey:"), value, objc.String(string(key)))
 }
 
 // Returns a new file reference URL that points to the same resource as the
@@ -1845,7 +1845,7 @@ func (u NSURL) StartAccessingSecurityScopedResource() bool {
 //
 // [CFURLStopAccessingSecurityScopedResource(_:)]: https://developer.apple.com/documentation/CoreFoundation/CFURLStopAccessingSecurityScopedResource(_:)
 func (u NSURL) StopAccessingSecurityScopedResource() {
-	objc.Send[objc.ID](u.ID, objc.Sel("stopAccessingSecurityScopedResource"))
+	objc.Send[struct{}](u.ID, objc.Sel("stopAccessingSecurityScopedResource"))
 }
 
 // Returns whether the promised item can be reached.
@@ -1961,7 +1961,7 @@ func (u NSURL) PromisedItemResourceValuesForKeysError(keys []string) (INSDiction
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/write(to:)
 func (u NSURL) WriteToPasteboard(pasteBoard objectivec.IObject) {
-	objc.Send[objc.ID](u.ID, objc.Sel("writeToPasteboard:"), pasteBoard)
+	objc.Send[struct{}](u.ID, objc.Sel("writeToPasteboard:"), pasteBoard)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(pasteboardPropertyList:ofType:)
@@ -1976,7 +1976,7 @@ func (u NSURL) InitWithPasteboardPropertyListOfType(propertyList objectivec.IObj
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u NSURL) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(coder:)

@@ -305,7 +305,7 @@ func (s NSSplitViewController) SplitViewItemForViewController(viewController INS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewController/addSplitViewItem(_:)
 func (s NSSplitViewController) AddSplitViewItem(splitViewItem INSSplitViewItem) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addSplitViewItem:"), splitViewItem)
+	objc.Send[struct{}](s.ID, objc.Sel("addSplitViewItem:"), splitViewItem)
 }
 
 // Adds a split view item to the array of split view items at the specified
@@ -324,7 +324,7 @@ func (s NSSplitViewController) AddSplitViewItem(splitViewItem INSSplitViewItem) 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewController/insertSplitViewItem(_:at:)
 func (s NSSplitViewController) InsertSplitViewItemAtIndex(splitViewItem INSSplitViewItem, index int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("insertSplitViewItem:atIndex:"), splitViewItem, index)
+	objc.Send[struct{}](s.ID, objc.Sel("insertSplitViewItem:atIndex:"), splitViewItem, index)
 }
 
 // Removes a specified split view item from the split view controller.
@@ -338,7 +338,7 @@ func (s NSSplitViewController) InsertSplitViewItemAtIndex(splitViewItem INSSplit
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewController/removeSplitViewItem(_:)
 func (s NSSplitViewController) RemoveSplitViewItem(splitViewItem INSSplitViewItem) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeSplitViewItem:"), splitViewItem)
+	objc.Send[struct{}](s.ID, objc.Sel("removeSplitViewItem:"), splitViewItem)
 }
 
 // Collapses or expands the first sidebar in the split view controller using
@@ -351,7 +351,7 @@ func (s NSSplitViewController) RemoveSplitViewItem(splitViewItem INSSplitViewIte
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewController/toggleSidebar(_:)
 func (s NSSplitViewController) ToggleSidebar(sender objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("toggleSidebar:"), sender)
+	objc.Send[struct{}](s.ID, objc.Sel("toggleSidebar:"), sender)
 }
 
 // Collapses or expands the first inspector in the split view controller using
@@ -364,7 +364,7 @@ func (s NSSplitViewController) ToggleSidebar(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewController/toggleInspector(_:)
 func (s NSSplitViewController) ToggleInspector(sender objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("toggleInspector:"), sender)
+	objc.Send[struct{}](s.ID, objc.Sel("toggleInspector:"), sender)
 }
 
 // Allows the split view controller to return an additional rectangle where
@@ -494,7 +494,7 @@ func (s NSSplitViewController) SplitViewConstrainSplitPositionOfSubviewAt(splitV
 //
 // [didResizeSubviewsNotification]: https://developer.apple.com/documentation/AppKit/NSSplitView/didResizeSubviewsNotification
 func (s NSSplitViewController) SplitViewDidResizeSubviews(notification foundation.NSNotification) {
-	objc.Send[objc.ID](s.ID, objc.Sel("splitViewDidResizeSubviews:"), notification)
+	objc.Send[struct{}](s.ID, objc.Sel("splitViewDidResizeSubviews:"), notification)
 }
 
 // Allows the split view controller to modify the rectangle where mouse clicks
@@ -530,7 +530,7 @@ func (s NSSplitViewController) SplitViewEffectiveRectForDrawnRectOfDividerAtInde
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewDelegate/splitView(_:resizeSubviewsWithOldSize:)
 func (s NSSplitViewController) SplitViewResizeSubviewsWithOldSize(splitView INSSplitView, oldSize corefoundation.CGSize) {
-	objc.Send[objc.ID](s.ID, objc.Sel("splitView:resizeSubviewsWithOldSize:"), splitView, oldSize)
+	objc.Send[struct{}](s.ID, objc.Sel("splitView:resizeSubviewsWithOldSize:"), splitView, oldSize)
 }
 
 // Allows the delegate to specify whether to resize the subview.
@@ -591,7 +591,7 @@ func (s NSSplitViewController) SplitViewShouldHideDividerAtIndex(splitView INSSp
 //
 // [willResizeSubviewsNotification]: https://developer.apple.com/documentation/AppKit/NSSplitView/willResizeSubviewsNotification
 func (s NSSplitViewController) SplitViewWillResizeSubviews(notification foundation.NSNotification) {
-	objc.Send[objc.ID](s.ID, objc.Sel("splitViewWillResizeSubviews:"), notification)
+	objc.Send[struct{}](s.ID, objc.Sel("splitViewWillResizeSubviews:"), notification)
 }
 
 // Returns a Boolean value that indicates whether to enable the specified

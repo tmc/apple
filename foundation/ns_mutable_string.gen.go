@@ -542,7 +542,7 @@ func NewMutableStringWithContentsOfFileEncodingError(path string, enc NSStringEn
 func NewNSMutableStringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSMutableString, error) {
 	var errorPtr objc.ID
 	instance := getNSMutableStringClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableString{}, NSErrorFrom(errorPtr)
@@ -612,7 +612,7 @@ func NewMutableStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEnco
 func NewNSMutableStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSMutableString, error) {
 	var errorPtr objc.ID
 	instance := getNSMutableStringClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableString{}, NSErrorFrom(errorPtr)
@@ -991,7 +991,7 @@ func (m NSMutableString) InitWithCapacity(capacity uint) NSMutableString {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableString/append(_:)
 func (m NSMutableString) AppendString(aString string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("appendString:"), objc.String(aString))
+	objc.Send[struct{}](m.ID, objc.Sel("appendString:"), objc.String(aString))
 }
 
 // Transliterates the receiver by applying a specified ICU string transform.
@@ -1041,7 +1041,7 @@ func (m NSMutableString) ApplyTransformReverseRangeUpdatedRange(transform NSStri
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableString/deleteCharacters(in:)
 func (m NSMutableString) DeleteCharactersInRange(range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("deleteCharactersInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("deleteCharactersInRange:"), range_)
 }
 
 // Inserts into the receiver the characters of a given string at a given
@@ -1062,7 +1062,7 @@ func (m NSMutableString) DeleteCharactersInRange(range_ NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableString/insert(_:at:)
 func (m NSMutableString) InsertStringAtIndex(aString string, loc uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertString:atIndex:"), objc.String(aString), loc)
+	objc.Send[struct{}](m.ID, objc.Sel("insertString:atIndex:"), objc.String(aString), loc)
 }
 
 // Replaces the characters from `range` with those in `aString`.
@@ -1080,7 +1080,7 @@ func (m NSMutableString) InsertStringAtIndex(aString string, loc uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableString/replaceCharacters(in:with:)
 func (m NSMutableString) ReplaceCharactersInRangeWithString(range_ NSRange, aString string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceCharactersInRange:withString:"), range_, objc.String(aString))
+	objc.Send[struct{}](m.ID, objc.Sel("replaceCharactersInRange:withString:"), range_, objc.String(aString))
 }
 
 // Replaces all occurrences of a given string in a given range with another
@@ -1133,7 +1133,7 @@ func (m NSMutableString) ReplaceOccurrencesOfStringWithStringOptionsRange(target
 //
 // [Formatting String Objects]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/FormatStrings.html#//apple_ref/doc/uid/20000943
 func (m NSMutableString) AppendFormat(format string) {
-	objc.Send[objc.ID](m.ID, objc.Sel("appendFormat:"), objc.String(format))
+	objc.Send[struct{}](m.ID, objc.Sel("appendFormat:"), objc.String(format))
 }
 
 // Returns an empty [NSMutableString] object with initial storage for a given

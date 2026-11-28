@@ -262,7 +262,7 @@ func (e NLEmbedding) DistanceBetweenStringAndStringDistanceType(firstString stri
 func (e NLEmbedding) EnumerateNeighborsForStringMaximumCountDistanceTypeUsingBlock(string_ string, maxCount uint, distanceType NLDistanceType, block StringNLDistanceBoolHandler) {
 	_block3, _cleanup3 := NewStringNLDistanceBoolBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](e.ID, objc.Sel("enumerateNeighborsForString:maximumCount:distanceType:usingBlock:"), objc.String(string_), maxCount, distanceType, _block3)
+	objc.Send[struct{}](e.ID, objc.Sel("enumerateNeighborsForString:maximumCount:distanceType:usingBlock:"), objc.String(string_), maxCount, distanceType, _block3)
 }
 
 // Passes the nearest strings, within a radius of a string in the vocabulary,
@@ -285,7 +285,7 @@ func (e NLEmbedding) EnumerateNeighborsForStringMaximumCountDistanceTypeUsingBlo
 func (e NLEmbedding) EnumerateNeighborsForStringMaximumCountMaximumDistanceDistanceTypeUsingBlock(string_ string, maxCount uint, maxDistance NLDistance, distanceType NLDistanceType, block StringNLDistanceBoolHandler) {
 	_block4, _cleanup4 := NewStringNLDistanceBoolBlock(block)
 	defer _cleanup4()
-	objc.Send[objc.ID](e.ID, objc.Sel("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:"), objc.String(string_), maxCount, maxDistance, distanceType, _block4)
+	objc.Send[struct{}](e.ID, objc.Sel("enumerateNeighborsForString:maximumCount:maximumDistance:distanceType:usingBlock:"), objc.String(string_), maxCount, maxDistance, distanceType, _block4)
 }
 
 // Passes the nearest strings of a location in the vocabulary space to a
@@ -308,7 +308,7 @@ func (e NLEmbedding) EnumerateNeighborsForStringMaximumCountMaximumDistanceDista
 func (e NLEmbedding) EnumerateNeighborsForVectorMaximumCountDistanceTypeUsingBlock(vector []foundation.NSNumber, maxCount uint, distanceType NLDistanceType, block StringNLDistanceBoolHandler) {
 	_block3, _cleanup3 := NewStringNLDistanceBoolBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](e.ID, objc.Sel("enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:"), vector, maxCount, distanceType, _block3)
+	objc.Send[struct{}](e.ID, objc.Sel("enumerateNeighborsForVector:maximumCount:distanceType:usingBlock:"), vector, maxCount, distanceType, _block3)
 }
 
 // Passes the nearest strings, within a radius of a location in the vocabulary
@@ -331,7 +331,7 @@ func (e NLEmbedding) EnumerateNeighborsForVectorMaximumCountDistanceTypeUsingBlo
 func (e NLEmbedding) EnumerateNeighborsForVectorMaximumCountMaximumDistanceDistanceTypeUsingBlock(vector []foundation.NSNumber, maxCount uint, maxDistance NLDistance, distanceType NLDistanceType, block StringNLDistanceBoolHandler) {
 	_block4, _cleanup4 := NewStringNLDistanceBoolBlock(block)
 	defer _cleanup4()
-	objc.Send[objc.ID](e.ID, objc.Sel("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:"), vector, maxCount, maxDistance, distanceType, _block4)
+	objc.Send[struct{}](e.ID, objc.Sel("enumerateNeighborsForVector:maximumCount:maximumDistance:distanceType:usingBlock:"), vector, maxCount, maxDistance, distanceType, _block4)
 }
 
 // Copies a vector into the given a pointer to a float array.

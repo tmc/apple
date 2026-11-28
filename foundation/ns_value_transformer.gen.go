@@ -225,7 +225,7 @@ func (v ValueTransformer) ReverseTransformedValue(value objectivec.IObject) obje
 //
 // See: https://developer.apple.com/documentation/Foundation/ValueTransformer/setValueTransformer(_:forName:)
 func (_ValueTransformerClass ValueTransformerClass) SetValueTransformerForName(transformer INSValueTransformer, name NSValueTransformerName) {
-	objc.Send[objc.ID](objc.ID(_ValueTransformerClass.class), objc.Sel("setValueTransformer:forName:"), transformer, objc.String(string(name)))
+	objc.Send[struct{}](objc.ID(_ValueTransformerClass.class), objc.Sel("setValueTransformer:forName:"), transformer, objc.String(string(name)))
 }
 
 // Returns an array of all the registered value transformers.

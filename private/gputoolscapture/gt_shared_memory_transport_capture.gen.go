@@ -123,12 +123,12 @@ type IGTSharedMemoryTransportCapture interface {
 
 	_accumulateMessageBytes()
 	_calculateVMRegionMapSize(size uint64) uint64
-	_clientConnect(connect []objectivec.IObject) bool
+	_clientConnect(connect *objc.ID) bool
 	_computeBytesAvailableToRead() uint64
 	_computeBytesAvailableToWrite() uint64
 	_copyFromSMSize(sm unsafe.Pointer, size uint64)
 	_copyToSMSize(sm unsafe.Pointer, size int64)
-	_createAndRunSources(sources []objectivec.IObject) bool
+	_createAndRunSources(sources *objc.ID) bool
 	_dequeueIncomingMessages()
 	_dequeuePacket()
 	_getSharedMemoryNameWithSuffix(suffix objectivec.IObject) objectivec.IObject
@@ -136,7 +136,7 @@ type IGTSharedMemoryTransportCapture interface {
 	_mapSharedMemoryFileSizeError(file int32, size uint64) (unsafe.Pointer, error)
 	_openSMRegionSizeNameError(sMRegion SmRegionHeaderRef, size uint64, name string) (bool, error)
 	_relayPacket()
-	_serverConnect(connect []objectivec.IObject) bool
+	_serverConnect(connect *objc.ID) bool
 	_setupIOBuffers()
 	_tearDownSharedMemory()
 	_updateReaderOffset(offset uint64)
@@ -179,7 +179,7 @@ func NewGTSharedMemoryTransportCaptureWithModeInitialMessageSerial(mode int32, s
 }
 
 func (g GTSharedMemoryTransportCapture) _accumulateMessageBytes() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_accumulateMessageBytes"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_accumulateMessageBytes"))
 }
 
 // AccumulateMessageBytes is an exported wrapper for the private method _accumulateMessageBytes.
@@ -214,13 +214,13 @@ func (g GTSharedMemoryTransportCapture) CalculateVMRegionMapSize(size uint64) (u
 func (g GTSharedMemoryTransportCapture) CanCalculateVMRegionMapSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculateVMRegionMapSize:"))
 }
-func (g GTSharedMemoryTransportCapture) _clientConnect(connect []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_clientConnect:"), objectivec.IObjectSliceToNSArray(connect))
+func (g GTSharedMemoryTransportCapture) _clientConnect(connect *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_clientConnect:"), unsafe.Pointer(connect))
 	return rv
 }
 
 // ClientConnect is an exported wrapper for the private method _clientConnect.
-func (g GTSharedMemoryTransportCapture) ClientConnect(connect []objectivec.IObject) (bool, error) {
+func (g GTSharedMemoryTransportCapture) ClientConnect(connect *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_clientConnect:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_clientConnect:"}
 		return false, err
@@ -269,7 +269,7 @@ func (g GTSharedMemoryTransportCapture) CanComputeBytesAvailableToWrite() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_computeBytesAvailableToWrite"))
 }
 func (g GTSharedMemoryTransportCapture) _copyFromSMSize(sm unsafe.Pointer, size uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_copyFromSM:size:"), sm, size)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_copyFromSM:size:"), sm, size)
 }
 
 // CopyFromSMSize is an exported wrapper for the private method _copyFromSMSize.
@@ -287,7 +287,7 @@ func (g GTSharedMemoryTransportCapture) CanCopyFromSMSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_copyFromSM:size:"))
 }
 func (g GTSharedMemoryTransportCapture) _copyToSMSize(sm unsafe.Pointer, size int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_copyToSM:size:"), sm, size)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_copyToSM:size:"), sm, size)
 }
 
 // CopyToSMSize is an exported wrapper for the private method _copyToSMSize.
@@ -304,13 +304,13 @@ func (g GTSharedMemoryTransportCapture) CopyToSMSize(sm unsafe.Pointer, size int
 func (g GTSharedMemoryTransportCapture) CanCopyToSMSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_copyToSM:size:"))
 }
-func (g GTSharedMemoryTransportCapture) _createAndRunSources(sources []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_createAndRunSources:"), objectivec.IObjectSliceToNSArray(sources))
+func (g GTSharedMemoryTransportCapture) _createAndRunSources(sources *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_createAndRunSources:"), unsafe.Pointer(sources))
 	return rv
 }
 
 // CreateAndRunSources is an exported wrapper for the private method _createAndRunSources.
-func (g GTSharedMemoryTransportCapture) CreateAndRunSources(sources []objectivec.IObject) (bool, error) {
+func (g GTSharedMemoryTransportCapture) CreateAndRunSources(sources *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_createAndRunSources:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_createAndRunSources:"}
 		return false, err
@@ -323,7 +323,7 @@ func (g GTSharedMemoryTransportCapture) CanCreateAndRunSources() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_createAndRunSources:"))
 }
 func (g GTSharedMemoryTransportCapture) _dequeueIncomingMessages() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dequeueIncomingMessages"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dequeueIncomingMessages"))
 }
 
 // DequeueIncomingMessages is an exported wrapper for the private method _dequeueIncomingMessages.
@@ -341,7 +341,7 @@ func (g GTSharedMemoryTransportCapture) CanDequeueIncomingMessages() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dequeueIncomingMessages"))
 }
 func (g GTSharedMemoryTransportCapture) _dequeuePacket() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dequeuePacket"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dequeuePacket"))
 }
 
 // DequeuePacket is an exported wrapper for the private method _dequeuePacket.
@@ -455,7 +455,7 @@ func (g GTSharedMemoryTransportCapture) CanOpenSMRegionSizeNameError() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_openSMRegion:size:name:error:"))
 }
 func (g GTSharedMemoryTransportCapture) _relayPacket() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_relayPacket"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_relayPacket"))
 }
 
 // RelayPacket is an exported wrapper for the private method _relayPacket.
@@ -472,13 +472,13 @@ func (g GTSharedMemoryTransportCapture) RelayPacket() error {
 func (g GTSharedMemoryTransportCapture) CanRelayPacket() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_relayPacket"))
 }
-func (g GTSharedMemoryTransportCapture) _serverConnect(connect []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_serverConnect:"), objectivec.IObjectSliceToNSArray(connect))
+func (g GTSharedMemoryTransportCapture) _serverConnect(connect *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_serverConnect:"), unsafe.Pointer(connect))
 	return rv
 }
 
 // ServerConnect is an exported wrapper for the private method _serverConnect.
-func (g GTSharedMemoryTransportCapture) ServerConnect(connect []objectivec.IObject) (bool, error) {
+func (g GTSharedMemoryTransportCapture) ServerConnect(connect *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_serverConnect:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_serverConnect:"}
 		return false, err
@@ -491,7 +491,7 @@ func (g GTSharedMemoryTransportCapture) CanServerConnect() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_serverConnect:"))
 }
 func (g GTSharedMemoryTransportCapture) _setupIOBuffers() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setupIOBuffers"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setupIOBuffers"))
 }
 
 // SetupIOBuffers is an exported wrapper for the private method _setupIOBuffers.
@@ -509,7 +509,7 @@ func (g GTSharedMemoryTransportCapture) CanSetupIOBuffers() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setupIOBuffers"))
 }
 func (g GTSharedMemoryTransportCapture) _tearDownSharedMemory() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_tearDownSharedMemory"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_tearDownSharedMemory"))
 }
 
 // TearDownSharedMemory is an exported wrapper for the private method _tearDownSharedMemory.
@@ -527,7 +527,7 @@ func (g GTSharedMemoryTransportCapture) CanTearDownSharedMemory() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_tearDownSharedMemory"))
 }
 func (g GTSharedMemoryTransportCapture) _updateReaderOffset(offset uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_updateReaderOffset:"), offset)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_updateReaderOffset:"), offset)
 }
 
 // UpdateReaderOffset is an exported wrapper for the private method _updateReaderOffset.
@@ -545,7 +545,7 @@ func (g GTSharedMemoryTransportCapture) CanUpdateReaderOffset() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_updateReaderOffset:"))
 }
 func (g GTSharedMemoryTransportCapture) SetRelayTransport(transport objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRelayTransport:"), transport)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRelayTransport:"), transport)
 }
 func (g GTSharedMemoryTransportCapture) InitWithMode(mode int32) GTSharedMemoryTransportCapture {
 	rv := objc.SendIfResponds[GTSharedMemoryTransportCapture](g.ID, objc.Sel("initWithMode:"), mode)

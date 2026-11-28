@@ -166,7 +166,7 @@ func (p FSProbeResult) InitWithCoder(coder foundation.INSCoder) FSProbeResult {
 	return rv
 }
 func (p FSProbeResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a probe result for a recognized file system.

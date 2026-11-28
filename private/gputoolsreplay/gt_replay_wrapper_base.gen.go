@@ -107,7 +107,7 @@ func (g GTReplayWrapperBase) ExecutionMode() uint64 {
 	return rv
 }
 func (g GTReplayWrapperBase) SetExecutionMode(mode byte) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setExecutionMode:"), mode)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExecutionMode:"), mode)
 }
 
 func (g GTReplayWrapperBase) EffectID() uint64 {

@@ -814,7 +814,7 @@ func (n NumberFormatter) StringFromNumber(number INSNumber) string {
 //
 // See: https://developer.apple.com/documentation/Foundation/NumberFormatter/setDefaultFormatterBehavior(_:)
 func (_NumberFormatterClass NumberFormatterClass) SetDefaultFormatterBehavior(behavior NSNumberFormatterBehavior) {
-	objc.Send[objc.ID](objc.ID(_NumberFormatterClass.class), objc.Sel("setDefaultFormatterBehavior:"), behavior)
+	objc.Send[struct{}](objc.ID(_NumberFormatterClass.class), objc.Sel("setDefaultFormatterBehavior:"), behavior)
 }
 
 // Returns an [NSNumberFormatterBehavior] constant that indicates default

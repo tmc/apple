@@ -3,6 +3,8 @@
 package appleneuralengine
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -46,10 +48,10 @@ type MTLComputeCommandEncoder interface {
 	SetBufferOffsetAttributeStrideAtIndex(offset uint64, stride uint64, index uint64)
 
 	// SetBuffersOffsetsAttributeStridesWithRange protocol.
-	SetBuffersOffsetsAttributeStridesWithRange(buffers []objectivec.IObject, offsets *uint64, strides *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsAttributeStridesWithRange(buffers *objc.ID, offsets *uint64, strides *uint64, range_ foundation.NSRange)
 
 	// SetBuffersOffsetsWithRange protocol.
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 
 	// SetBytesLengthAtIndex protocol.
 	SetBytesLengthAtIndex(bytes []byte, index uint64)
@@ -67,7 +69,7 @@ type MTLComputeCommandEncoder interface {
 	SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetIntersectionFunctionTablesWithBufferRange protocol.
-	SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 
 	// SetSamplerStateAtIndex protocol.
 	SetSamplerStateAtIndex(state objectivec.IObject, index uint64)
@@ -76,10 +78,10 @@ type MTLComputeCommandEncoder interface {
 	SetSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64)
 
 	// SetSamplerStatesLodMinClampsLodMaxClampsWithRange protocol.
-	SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
+	SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
 
 	// SetSamplerStatesWithRange protocol.
-	SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 
 	// SetStageInRegionWithIndirectBufferIndirectBufferOffset protocol.
 	SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64)
@@ -88,7 +90,7 @@ type MTLComputeCommandEncoder interface {
 	SetTextureAtIndex(texture objectivec.IObject, index uint64)
 
 	// SetTexturesWithRange protocol.
-	SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange)
+	SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange)
 
 	// SetThreadgroupMemoryLengthAtIndex protocol.
 	SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64)
@@ -97,7 +99,7 @@ type MTLComputeCommandEncoder interface {
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetVisibleFunctionTablesWithBufferRange protocol.
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 
 	// UpdateFence protocol.
 	UpdateFence(fence objectivec.IObject)
@@ -169,11 +171,11 @@ func (o MTLComputeCommandEncoderObject) SetBufferOffsetAtIndex(offset uint64, in
 func (o MTLComputeCommandEncoderObject) SetBufferOffsetAttributeStrideAtIndex(offset uint64, stride uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBufferOffset:attributeStride:atIndex:"), offset, stride, index)
 }
-func (o MTLComputeCommandEncoderObject) SetBuffersOffsetsAttributeStridesWithRange(buffers []objectivec.IObject, offsets *uint64, strides *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:attributeStrides:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, strides, range_)
+func (o MTLComputeCommandEncoderObject) SetBuffersOffsetsAttributeStridesWithRange(buffers *objc.ID, offsets *uint64, strides *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:attributeStrides:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), unsafe.Pointer(strides), range_)
 }
-func (o MTLComputeCommandEncoderObject) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (o MTLComputeCommandEncoderObject) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (o MTLComputeCommandEncoderObject) SetBytesLengthAtIndex(bytes []byte, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBytes:length:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), index)
@@ -190,8 +192,8 @@ func (o MTLComputeCommandEncoderObject) SetImageblockWidthHeight(width uint64, h
 func (o MTLComputeCommandEncoderObject) SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLComputeCommandEncoderObject) SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLComputeCommandEncoderObject) SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (o MTLComputeCommandEncoderObject) SetSamplerStateAtIndex(state objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
@@ -199,11 +201,11 @@ func (o MTLComputeCommandEncoderObject) SetSamplerStateAtIndex(state objectivec.
 func (o MTLComputeCommandEncoderObject) SetSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSamplerState:lodMinClamp:lodMaxClamp:atIndex:"), state, clamp, clamp2, index)
 }
-func (o MTLComputeCommandEncoderObject) SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), objectivec.IObjectSliceToNSArray(states), clamps, clamps2, range_)
+func (o MTLComputeCommandEncoderObject) SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), unsafe.Pointer(states), clamps, clamps2, range_)
 }
-func (o MTLComputeCommandEncoderObject) SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (o MTLComputeCommandEncoderObject) SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSamplerStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (o MTLComputeCommandEncoderObject) SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setStageInRegionWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)
@@ -211,8 +213,8 @@ func (o MTLComputeCommandEncoderObject) SetStageInRegionWithIndirectBufferIndire
 func (o MTLComputeCommandEncoderObject) SetTextureAtIndex(texture objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setTexture:atIndex:"), texture, index)
 }
-func (o MTLComputeCommandEncoderObject) SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setTextures:withRange:"), objectivec.IObjectSliceToNSArray(textures), range_)
+func (o MTLComputeCommandEncoderObject) SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setTextures:withRange:"), unsafe.Pointer(textures), range_)
 }
 func (o MTLComputeCommandEncoderObject) SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
@@ -220,8 +222,8 @@ func (o MTLComputeCommandEncoderObject) SetThreadgroupMemoryLengthAtIndex(length
 func (o MTLComputeCommandEncoderObject) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLComputeCommandEncoderObject) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLComputeCommandEncoderObject) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (o MTLComputeCommandEncoderObject) UpdateFence(fence objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("updateFence:"), fence)

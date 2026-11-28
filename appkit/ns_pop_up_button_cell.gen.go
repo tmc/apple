@@ -462,7 +462,7 @@ func (p NSPopUpButtonCell) InitTextCellPullsDown(stringValue string, pullDown bo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/addItem(withTitle:)
 func (p NSPopUpButtonCell) AddItemWithTitle(title string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addItemWithTitle:"), objc.String(title))
+	objc.Send[struct{}](p.ID, objc.Sel("addItemWithTitle:"), objc.String(title))
 }
 
 // Adds multiple items to the end of the menu.
@@ -493,7 +493,7 @@ func (p NSPopUpButtonCell) AddItemWithTitle(title string) {
 //
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (p NSPopUpButtonCell) AddItemsWithTitles(itemTitles []string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addItemsWithTitles:"), objectivec.StringSliceToNSArray(itemTitles))
+	objc.Send[struct{}](p.ID, objc.Sel("addItemsWithTitles:"), objectivec.StringSliceToNSArray(itemTitles))
 }
 
 // Inserts an item at the specified position in the menu.
@@ -521,7 +521,7 @@ func (p NSPopUpButtonCell) AddItemsWithTitles(itemTitles []string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/insertItem(withTitle:at:)
 func (p NSPopUpButtonCell) InsertItemWithTitleAtIndex(title string, index int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("insertItemWithTitle:atIndex:"), objc.String(title), index)
+	objc.Send[struct{}](p.ID, objc.Sel("insertItemWithTitle:atIndex:"), objc.String(title), index)
 }
 
 // Removes the item with the specified title from the menu.
@@ -531,7 +531,7 @@ func (p NSPopUpButtonCell) InsertItemWithTitleAtIndex(title string, index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/removeItem(withTitle:)
 func (p NSPopUpButtonCell) RemoveItemWithTitle(title string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeItemWithTitle:"), objc.String(title))
+	objc.Send[struct{}](p.ID, objc.Sel("removeItemWithTitle:"), objc.String(title))
 }
 
 // Removes the item at the specified index.
@@ -542,14 +542,14 @@ func (p NSPopUpButtonCell) RemoveItemWithTitle(title string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/removeItem(at:)
 func (p NSPopUpButtonCell) RemoveItemAtIndex(index int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeItemAtIndex:"), index)
+	objc.Send[struct{}](p.ID, objc.Sel("removeItemAtIndex:"), index)
 }
 
 // Removes all items in the receiver’s item menu.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/removeAllItems()
 func (p NSPopUpButtonCell) RemoveAllItems() {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeAllItems"))
+	objc.Send[struct{}](p.ID, objc.Sel("removeAllItems"))
 }
 
 // Returns the index of the specified menu item.
@@ -686,7 +686,7 @@ func (p NSPopUpButtonCell) ItemWithTitle(title string) INSMenuItem {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/select(_:)
 func (p NSPopUpButtonCell) SelectItem(item INSMenuItem) {
-	objc.Send[objc.ID](p.ID, objc.Sel("selectItem:"), item)
+	objc.Send[struct{}](p.ID, objc.Sel("selectItem:"), item)
 }
 
 // Selects the item in the menu at the specified index.
@@ -706,7 +706,7 @@ func (p NSPopUpButtonCell) SelectItem(item INSMenuItem) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/selectItem(at:)
 func (p NSPopUpButtonCell) SelectItemAtIndex(index int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("selectItemAtIndex:"), index)
+	objc.Send[struct{}](p.ID, objc.Sel("selectItemAtIndex:"), index)
 }
 
 // Selects the menu item with the specified tag.
@@ -745,7 +745,7 @@ func (p NSPopUpButtonCell) SelectItemWithTag(tag int) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/selectItem(withTitle:)
 func (p NSPopUpButtonCell) SelectItemWithTitle(title string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("selectItemWithTitle:"), objc.String(title))
+	objc.Send[struct{}](p.ID, objc.Sel("selectItemWithTitle:"), objc.String(title))
 }
 
 // Synchronizes the pop-up button’s displayed item with the currently
@@ -766,7 +766,7 @@ func (p NSPopUpButtonCell) SelectItemWithTitle(title string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/synchronizeTitleAndSelectedItem()
 func (p NSPopUpButtonCell) SynchronizeTitleAndSelectedItem() {
-	objc.Send[objc.ID](p.ID, objc.Sel("synchronizeTitleAndSelectedItem"))
+	objc.Send[struct{}](p.ID, objc.Sel("synchronizeTitleAndSelectedItem"))
 }
 
 // Returns the title of the item at the specified index.
@@ -810,7 +810,7 @@ func (p NSPopUpButtonCell) ItemTitleAtIndex(index int) string {
 //
 // [willPopUpNotification]: https://developer.apple.com/documentation/AppKit/NSPopUpButton/willPopUpNotification
 func (p NSPopUpButtonCell) AttachPopUpWithFrameInView(cellFrame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](p.ID, objc.Sel("attachPopUpWithFrame:inView:"), cellFrame, controlView)
+	objc.Send[struct{}](p.ID, objc.Sel("attachPopUpWithFrame:inView:"), cellFrame, controlView)
 }
 
 // Dismisses the pop-up button’s menu by ordering its window out.
@@ -824,7 +824,7 @@ func (p NSPopUpButtonCell) AttachPopUpWithFrameInView(cellFrame corefoundation.C
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/dismissPopUp()
 func (p NSPopUpButtonCell) DismissPopUp() {
-	objc.Send[objc.ID](p.ID, objc.Sel("dismissPopUp"))
+	objc.Send[struct{}](p.ID, objc.Sel("dismissPopUp"))
 }
 
 // Displays the receiver’s menu and track mouse events in it.
@@ -841,7 +841,7 @@ func (p NSPopUpButtonCell) DismissPopUp() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopUpButtonCell/performClick(withFrame:in:)
 func (p NSPopUpButtonCell) PerformClickWithFrameInView(frame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](p.ID, objc.Sel("performClickWithFrame:inView:"), frame, controlView)
+	objc.Send[struct{}](p.ID, objc.Sel("performClickWithFrame:inView:"), frame, controlView)
 }
 
 // Implemented to override the default action of enabling or disabling a

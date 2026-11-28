@@ -118,14 +118,14 @@ var _ttsaumessagingau_setcallhostblock_p0_key byte
 
 func (t TTSAUMessagingAU) SetCallHostBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setCallHostBlock:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setCallHostBlock:"), _block0)
 }
 
 var _ttsaumessagingau_sethostblock_p0_key byte
 
 func (t TTSAUMessagingAU) SetHostBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setHostBlock:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setHostBlock:"), _block0)
 }
 
 func (t TTSAUMessagingAU) OwningAudioUnit() ITTSFirstPartyAudioUnit {

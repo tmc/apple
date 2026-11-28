@@ -253,7 +253,7 @@ type INSTextStorage interface {
 	// A mask that describes the kinds of edits pending for the text storage object.
 	EditedMask() NSTextStorageEditActions
 	// The range of text that contains changes.
-	EditedRange() foundation.NSRange
+	EditedRange() foundation.Range
 	// The difference between the current length of the edited range and its length before editing.
 	ChangeInLength() int
 
@@ -366,7 +366,7 @@ func NewTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IObj
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorage/addLayoutManager(_:)
 func (t NSTextStorage) AddLayoutManager(aLayoutManager INSLayoutManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("addLayoutManager:"), aLayoutManager)
+	objc.Send[struct{}](t.ID, objc.Sel("addLayoutManager:"), aLayoutManager)
 }
 
 // Removes a layout manager from the text storage object’s set of layout
@@ -376,7 +376,7 @@ func (t NSTextStorage) AddLayoutManager(aLayoutManager INSLayoutManager) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorage/removeLayoutManager(_:)
 func (t NSTextStorage) RemoveLayoutManager(aLayoutManager INSLayoutManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeLayoutManager:"), aLayoutManager)
+	objc.Send[struct{}](t.ID, objc.Sel("removeLayoutManager:"), aLayoutManager)
 }
 
 // Tracks changes made to the text storage object, allowing the text storage
@@ -417,7 +417,7 @@ func (t NSTextStorage) RemoveLayoutManager(aLayoutManager INSLayoutManager) {
 // [beginEditing()]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString/beginEditing()
 // [replaceCharacters(in:with:)]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString/replaceCharacters(in:with:)-6oq9r
 func (t NSTextStorage) EditedRangeChangeInLength(editedMask NSTextStorageEditActions, editedRange foundation.NSRange, delta int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("edited:range:changeInLength:"), editedMask, editedRange, delta)
+	objc.Send[struct{}](t.ID, objc.Sel("edited:range:changeInLength:"), editedMask, editedRange, delta)
 }
 
 // Cleans up changes to the text storage object and notifies its delegate and
@@ -448,7 +448,7 @@ func (t NSTextStorage) EditedRangeChangeInLength(editedMask NSTextStorageEditAct
 // [textStorage(_:edited:range:changeInLength:invalidatedRange:)]: https://developer.apple.com/documentation/AppKit/NSLayoutManager/textStorage(_:edited:range:changeInLength:invalidatedRange:)
 // [willProcessEditingNotification]: https://developer.apple.com/documentation/AppKit/NSTextStorage/willProcessEditingNotification
 func (t NSTextStorage) ProcessEditing() {
-	objc.Send[objc.ID](t.ID, objc.Sel("processEditing"))
+	objc.Send[struct{}](t.ID, objc.Sel("processEditing"))
 }
 
 // Invalidates attributes in the specified range.
@@ -466,7 +466,7 @@ func (t NSTextStorage) ProcessEditing() {
 //
 // [fixAttributes(in:)]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString/fixAttributes(in:)
 func (t NSTextStorage) InvalidateAttributesInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidateAttributesInRange:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("invalidateAttributesInRange:"), range_)
 }
 
 // Ensures that attribute fixing occurs in the specified range.
@@ -483,7 +483,7 @@ func (t NSTextStorage) InvalidateAttributesInRange(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorage/ensureAttributesAreFixed(in:)
 func (t NSTextStorage) EnsureAttributesAreFixedInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("ensureAttributesAreFixedInRange:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("ensureAttributesAreFixedInRange:"), range_)
 }
 
 // Initializes an instance with a property list object and a type string.
@@ -726,9 +726,9 @@ func (t NSTextStorage) EditedMask() NSTextStorageEditActions {
 // notification methods.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextStorage/editedRange
-func (t NSTextStorage) EditedRange() foundation.NSRange {
+func (t NSTextStorage) EditedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("editedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // The difference between the current length of the edited range and its

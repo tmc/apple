@@ -133,7 +133,7 @@ func NewSLWindowMirroringContextWithDisplay(display objectivec.IObject) SLWindow
 }
 
 func (s SLWindowMirroringContext) CurrentSession() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("currentSession"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("currentSession"))
 }
 func (s SLWindowMirroringContext) CurrentShieldWindowID() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("currentShieldWindowID"))
@@ -156,10 +156,10 @@ func (s SLWindowMirroringContext) MirrorToWithFilterShowCursor(to objectivec.IOb
 	return rv
 }
 func (s SLWindowMirroringContext) ResetSession() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("resetSession"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("resetSession"))
 }
 func (s SLWindowMirroringContext) SetupSession() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setupSession"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setupSession"))
 }
 func (s SLWindowMirroringContext) InitWithDisplay(display objectivec.IObject) SLWindowMirroringContext {
 	rv := objc.SendIfResponds[SLWindowMirroringContext](s.ID, objc.Sel("initWithDisplay:"), display)

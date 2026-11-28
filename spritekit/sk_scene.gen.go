@@ -431,7 +431,7 @@ func (s SKScene) InitWithSize(size corefoundation.CGSize) SKScene {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/sceneDidLoad()
 func (s SKScene) SceneDidLoad() {
-	objc.Send[objc.ID](s.ID, objc.Sel("sceneDidLoad"))
+	objc.Send[struct{}](s.ID, objc.Sel("sceneDidLoad"))
 }
 
 // Tells you when the scene’s size has changed.
@@ -445,7 +445,7 @@ func (s SKScene) SceneDidLoad() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/didChangeSize(_:)
 func (s SKScene) DidChangeSize(oldSize corefoundation.CGSize) {
-	objc.Send[objc.ID](s.ID, objc.Sel("didChangeSize:"), oldSize)
+	objc.Send[struct{}](s.ID, objc.Sel("didChangeSize:"), oldSize)
 }
 
 // Tells you when the scene is about to be removed from a view.
@@ -460,7 +460,7 @@ func (s SKScene) DidChangeSize(oldSize corefoundation.CGSize) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/willMove(from:)
 func (s SKScene) WillMoveFromView(view ISKView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("willMoveFromView:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("willMoveFromView:"), view)
 }
 
 // Tells you when the scene is presented by a view.
@@ -476,7 +476,7 @@ func (s SKScene) WillMoveFromView(view ISKView) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/didMove(to:)
 func (s SKScene) DidMoveToView(view ISKView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("didMoveToView:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("didMoveToView:"), view)
 }
 
 // Tells your app to perform any app-specific logic to update your scene.
@@ -492,7 +492,7 @@ func (s SKScene) DidMoveToView(view ISKView) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/update(_:)
 func (s SKScene) Update(currentTime foundation.NSTimeInterval) {
-	objc.Send[objc.ID](s.ID, objc.Sel("update:"), currentTime)
+	objc.Send[struct{}](s.ID, objc.Sel("update:"), currentTime)
 }
 
 // Tells your app to peform any necessary logic after scene actions are
@@ -509,7 +509,7 @@ func (s SKScene) Update(currentTime foundation.NSTimeInterval) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/didEvaluateActions()
 func (s SKScene) DidEvaluateActions() {
-	objc.Send[objc.ID](s.ID, objc.Sel("didEvaluateActions"))
+	objc.Send[struct{}](s.ID, objc.Sel("didEvaluateActions"))
 }
 
 // Tells your app to peform any necessary logic after physics simulations are
@@ -527,7 +527,7 @@ func (s SKScene) DidEvaluateActions() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/didSimulatePhysics()
 func (s SKScene) DidSimulatePhysics() {
-	objc.Send[objc.ID](s.ID, objc.Sel("didSimulatePhysics"))
+	objc.Send[struct{}](s.ID, objc.Sel("didSimulatePhysics"))
 }
 
 // Tells your app to peform any necessary logic after constraints are applied.
@@ -541,7 +541,7 @@ func (s SKScene) DidSimulatePhysics() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/didApplyConstraints()
 func (s SKScene) DidApplyConstraints() {
-	objc.Send[objc.ID](s.ID, objc.Sel("didApplyConstraints"))
+	objc.Send[struct{}](s.ID, objc.Sel("didApplyConstraints"))
 }
 
 // Tells your app to peform any necessary logic after the scene has finished
@@ -566,7 +566,7 @@ func (s SKScene) DidApplyConstraints() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKScene/didFinishUpdate()
 func (s SKScene) DidFinishUpdate() {
-	objc.Send[objc.ID](s.ID, objc.Sel("didFinishUpdate"))
+	objc.Send[struct{}](s.ID, objc.Sel("didFinishUpdate"))
 }
 
 // Converts a point from view coordinates to scene coordinates.

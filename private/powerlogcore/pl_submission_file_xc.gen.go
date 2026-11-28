@@ -126,7 +126,7 @@ func (p PLSubmissionFileXC) GetXCSQLFile() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionFileXC) ObfuscateTimestampsForTableConnectionWithOffset(table objectivec.IObject, connection objectivec.IObject, offset float64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("obfuscateTimestampsForTable:connection:withOffset:"), table, connection, offset)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("obfuscateTimestampsForTable:connection:withOffset:"), table, connection, offset)
 }
 func (p PLSubmissionFileXC) RandomizedBaseOffset() float64 {
 	rv := objc.SendIfResponds[float64](p.ID, objc.Sel("randomizedBaseOffset"))

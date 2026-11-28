@@ -198,57 +198,57 @@ func (t NSTextCheckingController) InitWithClient(client NSTextCheckingClient) NS
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/changeSpelling(_:)
 func (t NSTextCheckingController) ChangeSpelling(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("changeSpelling:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("changeSpelling:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/checkSpelling(_:)
 func (t NSTextCheckingController) CheckSpelling(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkSpelling:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("checkSpelling:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/checkText(in:types:options:)
 func (t NSTextCheckingController) CheckTextInRangeTypesOptions(range_ foundation.NSRange, checkingTypes foundation.NSTextCheckingTypes, options foundation.INSDictionary) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkTextInRange:types:options:"), range_, checkingTypes, options)
+	objc.Send[struct{}](t.ID, objc.Sel("checkTextInRange:types:options:"), range_, checkingTypes, options)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/checkTextInDocument(_:)
 func (t NSTextCheckingController) CheckTextInDocument(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkTextInDocument:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("checkTextInDocument:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/checkTextInSelection(_:)
 func (t NSTextCheckingController) CheckTextInSelection(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkTextInSelection:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("checkTextInSelection:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/considerTextChecking(for:)
 func (t NSTextCheckingController) ConsiderTextCheckingForRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("considerTextCheckingForRange:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("considerTextCheckingForRange:"), range_)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/didChangeSelectedRange()
 func (t NSTextCheckingController) DidChangeSelectedRange() {
-	objc.Send[objc.ID](t.ID, objc.Sel("didChangeSelectedRange"))
+	objc.Send[struct{}](t.ID, objc.Sel("didChangeSelectedRange"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/didChangeText(in:)
 func (t NSTextCheckingController) DidChangeTextInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("didChangeTextInRange:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("didChangeTextInRange:"), range_)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/ignoreSpelling(_:)
 func (t NSTextCheckingController) IgnoreSpelling(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("ignoreSpelling:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("ignoreSpelling:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/insertedText(in:)
 func (t NSTextCheckingController) InsertedTextInRange(range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertedTextInRange:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("insertedTextInRange:"), range_)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/invalidate()
 func (t NSTextCheckingController) Invalidate() {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](t.ID, objc.Sel("invalidate"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/menu(at:clickedOnSelection:effectiveRange:)
@@ -259,17 +259,17 @@ func (t NSTextCheckingController) MenuAtIndexClickedOnSelectionEffectiveRange(lo
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/orderFrontSubstitutionsPanel(_:)
 func (t NSTextCheckingController) OrderFrontSubstitutionsPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("orderFrontSubstitutionsPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("orderFrontSubstitutionsPanel:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/showGuessPanel(_:)
 func (t NSTextCheckingController) ShowGuessPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("showGuessPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("showGuessPanel:"), sender)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/updateCandidates()
 func (t NSTextCheckingController) UpdateCandidates() {
-	objc.Send[objc.ID](t.ID, objc.Sel("updateCandidates"))
+	objc.Send[struct{}](t.ID, objc.Sel("updateCandidates"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/validAnnotations()

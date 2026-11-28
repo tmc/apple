@@ -153,7 +153,7 @@ func NewMacOSRestoreImage() VZMacOSRestoreImage {
 // [URLSession]: https://developer.apple.com/documentation/Foundation/URLSession
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchLatestSupportedWithCompletionHandler(completionHandler MacOSRestoreImageErrorHandler) {
 	_block0, _ := NewMacOSRestoreImageErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("fetchLatestSupportedWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("fetchLatestSupportedWithCompletionHandler:"), _block0)
 }
 
 // Load a restore image from a file on the local file system.
@@ -169,7 +169,7 @@ func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchLatestSupportedWi
 // See: https://developer.apple.com/documentation/Virtualization/VZMacOSRestoreImage/image(from:)
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) LoadFileURLCompletionHandler(fileURL foundation.NSURL, completionHandler MacOSRestoreImageErrorHandler) {
 	_block1, _ := NewMacOSRestoreImageErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("loadFileURL:completionHandler:"), fileURL, _block1)
+	objc.Send[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("loadFileURL:completionHandler:"), fileURL, _block1)
 }
 
 // The build version this restore image contains.

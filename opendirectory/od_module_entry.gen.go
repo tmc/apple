@@ -147,7 +147,7 @@ func (o ODModuleEntry) Option(optionName string) objectivec.IObject {
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODModuleEntry/setOption(_:value:)
 func (o ODModuleEntry) SetOptionValue(optionName string, value objectivec.IObject) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setOption:value:"), objc.String(optionName), value)
+	objc.Send[struct{}](o.ID, objc.Sel("setOption:value:"), objc.String(optionName), value)
 }
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODModuleEntry/mappings-swift.property

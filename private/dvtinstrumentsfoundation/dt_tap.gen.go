@@ -202,16 +202,16 @@ func (d DTTap) CanFetchDataForReason() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_fetchDataForReason:"))
 }
 func (d DTTap) _pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_pause"))
 }
 func (d DTTap) _start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_start"))
 }
 func (d DTTap) _stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_stop"))
 }
 func (d DTTap) _unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_unpause"))
 }
 func (d DTTap) FetchDataNow() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fetchDataNow"))
@@ -222,7 +222,7 @@ func (d DTTap) Pause() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTTap) ResumeDataProcessing() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resumeDataProcessing"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resumeDataProcessing"))
 }
 func (d DTTap) Start() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
@@ -233,7 +233,7 @@ func (d DTTap) Stop() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTTap) SuspendDataProcessing() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("suspendDataProcessing"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("suspendDataProcessing"))
 }
 func (d DTTap) Unpause() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))

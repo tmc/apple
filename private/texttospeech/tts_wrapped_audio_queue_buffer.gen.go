@@ -110,7 +110,7 @@ func NewTTSWrappedAudioQueueBuffer() TTSWrappedAudioQueueBuffer {
 
 func (t TTSWrappedAudioQueueBuffer) SetCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 
 func (t TTSWrappedAudioQueueBuffer) AqBuffer() *audiotoolbox.AudioQueueBuffer {

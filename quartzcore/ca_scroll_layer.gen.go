@@ -179,7 +179,7 @@ func NewScrollLayerWithLayer(layer objectivec.IObject) CAScrollLayer {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAScrollLayer/scroll(to:)-37q0p
 func (s CAScrollLayer) ScrollToPoint(p corefoundation.CGPoint) {
-	objc.Send[objc.ID](s.ID, objc.Sel("scrollToPoint:"), p)
+	objc.Send[struct{}](s.ID, objc.Sel("scrollToPoint:"), p)
 }
 
 // Scroll the contents of the receiver to ensure that the rectangle is
@@ -189,7 +189,7 @@ func (s CAScrollLayer) ScrollToPoint(p corefoundation.CGPoint) {
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAScrollLayer/scroll(to:)-782vd
 func (s CAScrollLayer) ScrollToRect(r corefoundation.CGRect) {
-	objc.Send[objc.ID](s.ID, objc.Sel("scrollToRect:"), r)
+	objc.Send[struct{}](s.ID, objc.Sel("scrollToRect:"), r)
 }
 
 // Defines the axes in which the layer may be scrolled.

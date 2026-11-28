@@ -155,7 +155,7 @@ func NewWebExtensionMessagePort() WKWebExtensionMessagePort {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MessagePort/disconnect()
 func (w WKWebExtensionMessagePort) Disconnect() {
-	objc.Send[objc.ID](w.ID, objc.Sel("disconnect"))
+	objc.Send[struct{}](w.ID, objc.Sel("disconnect"))
 }
 
 // Disconnects the port, terminating all further messages with an optional
@@ -165,7 +165,7 @@ func (w WKWebExtensionMessagePort) Disconnect() {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MessagePort/disconnect(throwing:)
 func (w WKWebExtensionMessagePort) DisconnectWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](w.ID, objc.Sel("disconnectWithError:"), error_)
+	objc.Send[struct{}](w.ID, objc.Sel("disconnectWithError:"), error_)
 }
 
 // Sends a message to the connected web extension.
@@ -180,7 +180,7 @@ func (w WKWebExtensionMessagePort) DisconnectWithError(error_ foundation.NSError
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MessagePort/sendMessage(_:completionHandler:)
 func (w WKWebExtensionMessagePort) SendMessageCompletionHandler(message objectivec.IObject, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("sendMessage:completionHandler:"), message, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("sendMessage:completionHandler:"), message, _block1)
 }
 
 // The unique identifier for the app to which this port should be connected.

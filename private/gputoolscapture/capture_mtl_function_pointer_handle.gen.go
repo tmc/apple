@@ -138,7 +138,7 @@ func (c CaptureMTLFunctionPointerHandle) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFunctionPointerHandle) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLFunctionPointerHandle) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLFunctionPointerHandle {
 	rv := objc.SendIfResponds[CaptureMTLFunctionPointerHandle](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

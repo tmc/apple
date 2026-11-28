@@ -237,7 +237,7 @@ func NewRelayManager() NERelayManager {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NERelayManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](r.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](r.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Save your relay configuration to the system networking preferences.
@@ -258,7 +258,7 @@ func (r NERelayManager) LoadFromPreferencesWithCompletionHandler(completionHandl
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NERelayManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](r.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](r.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Remove your relay configuration from the system networking preferences.
@@ -280,13 +280,13 @@ func (r NERelayManager) SaveToPreferencesWithCompletionHandler(completionHandler
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NERelayManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](r.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](r.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NERelayManager/getLastClientErrors(_:completionHandler:)
 func (r NERelayManager) GetLastClientErrorsCompletionHandler(seconds foundation.NSTimeInterval, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](r.ID, objc.Sel("getLastClientErrors:completionHandler:"), seconds, _block1)
+	objc.Send[struct{}](r.ID, objc.Sel("getLastClientErrors:completionHandler:"), seconds, _block1)
 }
 
 // Access the single instance of a network relay manager.
@@ -314,7 +314,7 @@ func (_NERelayManagerClass NERelayManagerClass) SharedManager() NERelayManager {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (_NERelayManagerClass NERelayManagerClass) LoadAllManagersFromPreferencesWithCompletionHandler(completionHandler NERelayManagerArrayErrorHandler) {
 	_block0, _ := NewNERelayManagerArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NERelayManagerClass.class), objc.Sel("loadAllManagersFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_NERelayManagerClass.class), objc.Sel("loadAllManagersFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // A Boolean used to toggle the enabled state of the relay configuration.

@@ -208,7 +208,7 @@ func (g GTMioShaderExecutionHistoryNode) CanCostForScopeScopeIdentifierCacheCost
 }
 func (g GTMioShaderExecutionHistoryNode) _dfsEnumerator(_dfs uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_dfs:enumerator:"), _dfs, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dfs:enumerator:"), _dfs, _block1)
 }
 
 // DfsEnumerator is an exported wrapper for the private method _dfsEnumerator.
@@ -226,13 +226,13 @@ func (g GTMioShaderExecutionHistoryNode) CanDfsEnumerator() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dfs:enumerator:"))
 }
 func (g GTMioShaderExecutionHistoryNode) AddChild(child objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addChild:"), child)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addChild:"), child)
 }
 func (g GTMioShaderExecutionHistoryNode) AddInstructionHitNumHits(hit uint32, hits uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addInstructionHit:numHits:"), hit, hits)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addInstructionHit:numHits:"), hit, hits)
 }
 func (g GTMioShaderExecutionHistoryNode) BeginTimestamp(timestamp uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("beginTimestamp:"), timestamp)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("beginTimestamp:"), timestamp)
 }
 func (g GTMioShaderExecutionHistoryNode) CliqueRoot() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cliqueRoot"))
@@ -248,14 +248,14 @@ func (g GTMioShaderExecutionHistoryNode) CostForScopeScopeIdentifierCost(scope u
 }
 func (g GTMioShaderExecutionHistoryNode) Dfs(dfs VoidHandler) {
 	_block0, _ := NewVoidBlock(dfs)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dfs:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dfs:"), _block0)
 }
 func (g GTMioShaderExecutionHistoryNode) EndTimestamp(timestamp uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("endTimestamp:"), timestamp)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("endTimestamp:"), timestamp)
 }
 func (g GTMioShaderExecutionHistoryNode) EnumerateInstructions(instructions VoidHandler) {
 	_block0, _ := NewVoidBlock(instructions)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateInstructions:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructions:"), _block0)
 }
 func (g GTMioShaderExecutionHistoryNode) FunctionForIdentifier(identifier uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionForIdentifier:"), identifier)

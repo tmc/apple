@@ -193,7 +193,7 @@ func NewParameterWithCoder(coder foundation.INSCoder) AUParameter {
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameter/setValue(_:originator:)
 func (p AUParameter) SetValueOriginator(value AUValue, originator AUParameterObserverToken) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setValue:originator:"), value, originator)
+	objc.Send[struct{}](p.ID, objc.Sel("setValue:originator:"), value, originator)
 }
 
 // Sets the parameter’s value, preserving the host time of the gesture that
@@ -209,12 +209,12 @@ func (p AUParameter) SetValueOriginator(value AUValue, originator AUParameterObs
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameter/setValue(_:originator:atHostTime:)
 func (p AUParameter) SetValueOriginatorAtHostTime(value AUValue, originator AUParameterObserverToken, hostTime uint64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setValue:originator:atHostTime:"), value, originator, hostTime)
+	objc.Send[struct{}](p.ID, objc.Sel("setValue:originator:atHostTime:"), value, originator, hostTime)
 }
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUParameter/setValue(_:originator:atHostTime:eventType:)
 func (p AUParameter) SetValueOriginatorAtHostTimeEventType(value AUValue, originator AUParameterObserverToken, hostTime uint64, eventType AUParameterAutomationEventType) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setValue:originator:atHostTime:eventType:"), value, originator, hostTime, eventType)
+	objc.Send[struct{}](p.ID, objc.Sel("setValue:originator:atHostTime:eventType:"), value, originator, hostTime, eventType)
 }
 
 // Gets the string representation of a parameter value.

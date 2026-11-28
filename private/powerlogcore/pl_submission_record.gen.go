@@ -166,19 +166,19 @@ func NewPLSubmissionRecordWithCoder(coder objectivec.IObject) PLSubmissionRecord
 }
 
 func (p PLSubmissionRecord) Cleanup() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanup"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cleanup"))
 }
 func (p PLSubmissionRecord) EmitAttemptEvent() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitAttemptEvent"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitAttemptEvent"))
 }
 func (p PLSubmissionRecord) EmitSuccessEvent() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitSuccessEvent"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitSuccessEvent"))
 }
 func (p PLSubmissionRecord) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (p PLSubmissionRecord) RemoveFileAtPath(path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeFileAtPath:"), path)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeFileAtPath:"), path)
 }
 func (p PLSubmissionRecord) InitWithCKFilePathTagUUIDTagConfigConfigUUIDConfigDateReceivedConfigDateApplied(path objectivec.IObject, uuid objectivec.IObject, config objectivec.IObject, uuid2 objectivec.IObject, received objectivec.IObject, applied objectivec.IObject) PLSubmissionRecord {
 	rv := objc.SendIfResponds[PLSubmissionRecord](p.ID, objc.Sel("initWithCKFilePath:tagUUID:tagConfig:configUUID:configDateReceived:configDateApplied:"), path, uuid, config, uuid2, received, applied)

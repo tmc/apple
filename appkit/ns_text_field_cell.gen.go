@@ -306,7 +306,7 @@ func NewTextFieldCellWithCoder(coder foundation.INSCoder) NSTextFieldCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/setWantsNotificationForMarkedText(_:)
 func (t NSTextFieldCell) SetWantsNotificationForMarkedText(flag bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setWantsNotificationForMarkedText:"), flag)
+	objc.Send[struct{}](t.ID, objc.Sel("setWantsNotificationForMarkedText:"), flag)
 }
 
 // The color to use to draw the cell’s text.

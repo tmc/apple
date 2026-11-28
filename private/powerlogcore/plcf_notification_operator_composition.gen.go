@@ -145,7 +145,7 @@ var _plcfnotificationoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLCFNotificationOperatorComposition) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLCFNotificationOperatorComposition) InitWithOperatorForNotificationRequireStateWithBlock(operator objectivec.IObject, notification objectivec.IObject, state bool, block VoidHandler) PLCFNotificationOperatorComposition {
 	_block3, _ := NewVoidBlock(block)

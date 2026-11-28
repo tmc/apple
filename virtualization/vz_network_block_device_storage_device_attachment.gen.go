@@ -156,7 +156,7 @@ type IVZNetworkBlockDeviceStorageDeviceAttachment interface {
 	// The mode in which the NBD client synchronizes data with the NBD server.
 	SynchronizationMode() VZDiskSynchronizationMode
 	// The timeout value in seconds for the connection between the client and server.
-	Timeout() foundation.NSTimeInterval
+	Timeout() foundation.TimeInterval
 	// The URL that refers to the NBD server to which the NBD client will connect.
 	URL() foundation.NSURL
 
@@ -397,9 +397,9 @@ func (n VZNetworkBlockDeviceStorageDeviceAttachment) SynchronizationMode() VZDis
 // delegate method.
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZNetworkBlockDeviceStorageDeviceAttachment/timeout
-func (n VZNetworkBlockDeviceStorageDeviceAttachment) Timeout() foundation.NSTimeInterval {
+func (n VZNetworkBlockDeviceStorageDeviceAttachment) Timeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](n.ID, objc.Sel("timeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The URL that refers to the NBD server to which the NBD client will connect.

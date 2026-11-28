@@ -258,7 +258,7 @@ func (c VNCircle) InitWithCoder(coder foundation.INSCoder) VNCircle {
 	return rv
 }
 func (c VNCircle) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The circle’s center point.

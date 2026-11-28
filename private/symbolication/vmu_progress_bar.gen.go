@@ -102,7 +102,7 @@ func NewVMUProgressBar() VMUProgressBar {
 }
 
 func (v VMUProgressBar) _printProgressBar() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_printProgressBar"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_printProgressBar"))
 }
 
 // PrintProgressBar is an exported wrapper for the private method _printProgressBar.
@@ -120,14 +120,14 @@ func (v VMUProgressBar) CanPrintProgressBar() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_printProgressBar"))
 }
 func (v VMUProgressBar) Colorize(colorize uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("colorize:"), colorize)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("colorize:"), colorize)
 }
 func (v VMUProgressBar) ItemCompleteWithStatus(status bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("itemCompleteWithStatus:"), status)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("itemCompleteWithStatus:"), status)
 }
 func (v VMUProgressBar) SetTitleWithTotalItems(title objectivec.IObject, items uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setTitle:withTotalItems:"), title, items)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setTitle:withTotalItems:"), title, items)
 }
 func (v VMUProgressBar) UpdateItemName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("updateItemName:"), name)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("updateItemName:"), name)
 }

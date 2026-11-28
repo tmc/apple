@@ -7,7 +7,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/kernel"
-	"github.com/tmc/apple/objc"
 )
 
 // C struct types
@@ -136,18 +135,13 @@ func (s *IOServiceInterestContent) SetMessageType(v uint32) {
 }
 
 // MessageArgument returns the MessageArgument field from the record's packed storage.
-func (s *IOServiceInterestContent) MessageArgument() *objc.ID {
-	return *(**objc.ID)(unsafe.Pointer(&s.storage[4]))
+func (s *IOServiceInterestContent) MessageArgument() [1]unsafe.Pointer {
+	return *(*[1]unsafe.Pointer)(unsafe.Pointer(&s.storage[4]))
 }
 
 // SetMessageArgument updates the MessageArgument field in the record's packed storage.
-//
-// v is stored as a raw address. The storage is a byte array, so the garbage
-// collector scans it as integers and an address written here keeps nothing
-// alive. v must name C-owned memory, or Go memory the caller pins with
-// runtime.Pinner for as long as C reads the record.
-func (s *IOServiceInterestContent) SetMessageArgument(v *objc.ID) {
-	*(**objc.ID)(unsafe.Pointer(&s.storage[4])) = v
+func (s *IOServiceInterestContent) SetMessageArgument(v [1]unsafe.Pointer) {
+	*(*[1]unsafe.Pointer)(unsafe.Pointer(&s.storage[4])) = v
 }
 
 // IOStreamBufferQueue
@@ -193,21 +187,6 @@ type OSNotificationHeader struct {
 	Size      uint32
 	Type      uint32
 	Reference [8]uint32
-}
-
-// Applelabel
-//
-// [Full Topic]
-// [Full Topic]: https://developer.apple.com/documentation/iokit/applelabel
-type Applelabel struct {
-	Al_boot0    [416]uint8
-	Al_magic    uint16
-	Al_type     uint16
-	Al_flags    uint32
-	Al_offset   uint64
-	Al_size     uint32
-	Al_checksum uint32
-	Al_boot1    [72]uint8
 }
 
 // Bm12Cursor - Cursor image for 1-bit cursor.

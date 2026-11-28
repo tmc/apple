@@ -221,7 +221,7 @@ func NewDockTile() NSDockTile {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDockTile/display()
 func (d NSDockTile) Display() {
-	objc.Send[objc.ID](d.ID, objc.Sel("display"))
+	objc.Send[struct{}](d.ID, objc.Sel("display"))
 }
 
 // The view to use for drawing the dock tile contents.

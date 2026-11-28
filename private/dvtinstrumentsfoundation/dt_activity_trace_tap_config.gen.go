@@ -247,14 +247,14 @@ func (d DTActivityTraceTapConfig) IsTargetAllProcesses() bool {
 }
 func (d DTActivityTraceTapConfig) SetMemoHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setMemoHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMemoHandler:"), _block0)
 }
 
 var _dtactivitytracetapconfig_setprocessdetectioncallback_p0_key byte
 
 func (d DTActivityTraceTapConfig) SetProcessDetectionCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setProcessDetectionCallback:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProcessDetectionCallback:"), _block0)
 }
 
 func (d DTActivityTraceTapConfig) DynamicTracingEnabledSubsystems() foundation.INSArray {

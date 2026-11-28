@@ -332,7 +332,7 @@ func (v AVVideoComposition) IsValidForTracksAssetDurationTimeRangeValidationDele
 // [nominalFrameRate]: https://developer.apple.com/documentation/AVFoundation/AVPartialAsyncProperty/nominalFrameRate
 func (_AVVideoCompositionClass AVVideoCompositionClass) VideoCompositionWithPropertiesOfAssetCompletionHandler(asset IAVAsset, completionHandler AVVideoCompositionErrorHandler) {
 	_block1, _ := NewAVVideoCompositionErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_AVVideoCompositionClass.class), objc.Sel("videoCompositionWithPropertiesOfAsset:completionHandler:"), asset, _block1)
+	objc.Send[struct{}](objc.ID(_AVVideoCompositionClass.class), objc.Sel("videoCompositionWithPropertiesOfAsset:completionHandler:"), asset, _block1)
 }
 
 // Pass-through initializer, for internal use in AVFoundation only

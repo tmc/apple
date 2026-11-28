@@ -780,7 +780,7 @@ func (s NSSet) ObjectEnumerator() INSEnumerator {
 func (s NSSet) EnumerateObjectsUsingBlock(block IObjectBoolHandler) {
 	_block0, _cleanup0 := NewIObjectBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateObjectsUsingBlock:"), _block0)
 }
 
 // Executes a given block using each object in the set, using the specified
@@ -801,7 +801,7 @@ func (s NSSet) EnumerateObjectsUsingBlock(block IObjectBoolHandler) {
 func (s NSSet) EnumerateObjectsWithOptionsUsingBlock(opts NSEnumerationOptions, block IObjectBoolHandler) {
 	_block1, _cleanup1 := NewIObjectBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateObjectsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Returns a set of objects that pass a test in a given block.
@@ -981,7 +981,7 @@ func (s NSSet) InitWithCoder(coder INSCoder) NSSet {
 func (s NSSet) EnumerateIndexPathsWithOptionsUsingBlock(opts NSEnumerationOptions, block IndexPathBoolHandler) {
 	_block1, _cleanup1 := NewIndexPathBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateIndexPathsWithOptions:usingBlock:"), opts, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateIndexPathsWithOptions:usingBlock:"), opts, _block1)
 }
 
 // Encodes the receiver using a given archiver.
@@ -990,7 +990,7 @@ func (s NSSet) EnumerateIndexPathsWithOptionsUsingBlock(opts NSEnumerationOption
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSSet) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Initializes a newly allocated set with members taken from the specified
@@ -1033,7 +1033,7 @@ func (s NSSet) InitWithObjects(firstObj objectivec.IObject) NSSet {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSet/makeObjectsPerformSelector:
 func (s NSSet) MakeObjectsPerformSelector(aSelector objc.SEL) {
-	objc.Send[objc.ID](s.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
+	objc.Send[struct{}](s.ID, objc.Sel("makeObjectsPerformSelector:"), aSelector)
 }
 
 // Sends a message specified by a given selector to each object in the set.
@@ -1052,7 +1052,7 @@ func (s NSSet) MakeObjectsPerformSelector(aSelector objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSet/makeObjectsPerformSelector:withObject:
 func (s NSSet) MakeObjectsPerformSelectorWithObject(aSelector objc.SEL, argument objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
+	objc.Send[struct{}](s.ID, objc.Sel("makeObjectsPerformSelector:withObject:"), aSelector, argument)
 }
 
 // Creates and returns an empty set.

@@ -140,7 +140,7 @@ func (s SOSRSimpleLanguagePopUpButton) CanRowsFromSRLanguageItems() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_rowsFromSRLanguageItems:"))
 }
 func (s SOSRSimpleLanguagePopUpButton) _startDelayedPopUpUpdate() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_startDelayedPopUpUpdate"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_startDelayedPopUpUpdate"))
 }
 
 // StartDelayedPopUpUpdate is an exported wrapper for the private method _startDelayedPopUpUpdate.
@@ -158,7 +158,7 @@ func (s SOSRSimpleLanguagePopUpButton) CanStartDelayedPopUpUpdate() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_startDelayedPopUpUpdate"))
 }
 func (s SOSRSimpleLanguagePopUpButton) _updateSRLanguageMenu() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateSRLanguageMenu"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateSRLanguageMenu"))
 }
 
 // UpdateSRLanguageMenu is an exported wrapper for the private method _updateSRLanguageMenu.
@@ -176,7 +176,7 @@ func (s SOSRSimpleLanguagePopUpButton) CanUpdateSRLanguageMenu() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateSRLanguageMenu"))
 }
 func (s SOSRSimpleLanguagePopUpButton) BuildPopUpButtonAndSelectLocaleIdentifierSupportedLocaleIdentifiers(identifier objectivec.IObject, identifiers objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("buildPopUpButtonAndSelectLocaleIdentifier:supportedLocaleIdentifiers:"), identifier, identifiers)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("buildPopUpButtonAndSelectLocaleIdentifier:supportedLocaleIdentifiers:"), identifier, identifiers)
 }
 func (s SOSRSimpleLanguagePopUpButton) SelectedLanguageItem() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("selectedLanguageItem"))

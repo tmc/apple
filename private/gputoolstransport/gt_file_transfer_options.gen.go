@@ -112,7 +112,7 @@ func NewGTFileTransferOptionsWithCoder(coder objectivec.IObject) GTFileTransferO
 }
 
 func (g GTFileTransferOptions) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTFileTransferOptions) InitWithCoder(coder foundation.INSCoder) GTFileTransferOptions {
 	rv := objc.SendIfResponds[GTFileTransferOptions](g.ID, objc.Sel("initWithCoder:"), coder)

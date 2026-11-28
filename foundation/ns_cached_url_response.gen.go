@@ -269,7 +269,7 @@ func (c CachedURLResponse) InitWithResponseDataUserInfoStoragePolicy(response IN
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (c CachedURLResponse) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
