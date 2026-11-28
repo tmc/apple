@@ -2837,6 +2837,68 @@ func LocaleCommonISOCurrencyCodes() []string {
 	return Default().Locale().CommonISOCurrencyCodes()
 }
 
+// Locale._conditionallyBridgeFromObjectiveC(_:result:)
+var planLocaleTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation6LocaleV34_conditionallyBridgeFromObjectiveC_6resultSbSo8NSLocaleC_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method Locale._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t LocaleType) ConditionallyBridgeFromObjectiveC(source *NSLocale, seed *Locale) (*Locale, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planLocaleTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation6LocaleVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &Locale{lib: t.lib, val: value}, nil
+}
+
+// LocaleConditionallyBridgeFromObjectiveC calls Swift method Locale._conditionallyBridgeFromObjectiveC(_:result:).
+func LocaleConditionallyBridgeFromObjectiveC(input *NSLocale, result *Locale) (*Locale, error) {
+	return Default().Locale().ConditionallyBridgeFromObjectiveC(input, result)
+}
+
 // Locale._unconditionallyBridgeFromObjectiveC(_:)
 var planLocaleTypeUnconditionallyBridgeFromObjectiveC = swiftcall.Plan{
 	Symbol: "$s10Foundation6LocaleV36_unconditionallyBridgeFromObjectiveCyACSo8NSLocaleCSgFZ", IndirectResult: true,
@@ -3079,40 +3141,24 @@ var planLocaleTypeCharacterDirection = swiftcall.Plan{
 // Deprecated: Use `Locale.Language(identifier:).characterDirection`
 //
 // See https://developer.apple.com/documentation/foundation/locale/characterdirection%28forlanguage:%29 for the Swift documentation.
-func (t LocaleType) CharacterDirection(isoLangCode string) (*NSLocaleLanguageDirection, error) {
+func (t LocaleType) CharacterDirection(isoLangCode string) (uint64, error) {
 	bp, err := t.lib.bind(planLocaleTypeCharacterDirection)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	sarg0, err := swiftstring.FromUTF8(isoLangCode)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	defer sarg0.Release()
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	retType, err := t.lib.lib.TypeByAccessor("$sSo25NSLocaleLanguageDirectionVMa")
-	if err != nil {
-		return nil, err
-	}
 	res, err := bp.Execute(0, 0, args)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
-	retSize := retType.Layout().Size
-	if retSize > 8 {
-		return nil, fmt.Errorf("direct value size %d exceeds 8 register bytes", retSize)
-	}
-	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
-		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	return &NSLocaleLanguageDirection{lib: t.lib, val: retVal}, nil
+	return uint64(res.R1), nil
 }
 
 // LocaleCharacterDirection calls Swift method Locale.characterDirection(forLanguage:).
@@ -3124,7 +3170,7 @@ func (t LocaleType) CharacterDirection(isoLangCode string) (*NSLocaleLanguageDir
 // Deprecated: Use `Locale.Language(identifier:).characterDirection`
 //
 // See https://developer.apple.com/documentation/foundation/locale/characterdirection%28forlanguage:%29 for the Swift documentation.
-func LocaleCharacterDirection(isoLangCode string) (*NSLocaleLanguageDirection, error) {
+func LocaleCharacterDirection(isoLangCode string) (uint64, error) {
 	return Default().Locale().CharacterDirection(isoLangCode)
 }
 
@@ -3144,40 +3190,24 @@ var planLocaleTypeLineDirection = swiftcall.Plan{
 // Deprecated: Use `Locale.Language(identifier:).lineLayoutDirection`
 //
 // See https://developer.apple.com/documentation/foundation/locale/linedirection%28forlanguage:%29 for the Swift documentation.
-func (t LocaleType) LineDirection(isoLangCode string) (*NSLocaleLanguageDirection, error) {
+func (t LocaleType) LineDirection(isoLangCode string) (uint64, error) {
 	bp, err := t.lib.bind(planLocaleTypeLineDirection)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	sarg0, err := swiftstring.FromUTF8(isoLangCode)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	defer sarg0.Release()
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 	}
-	retType, err := t.lib.lib.TypeByAccessor("$sSo25NSLocaleLanguageDirectionVMa")
-	if err != nil {
-		return nil, err
-	}
 	res, err := bp.Execute(0, 0, args)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
-	retSize := retType.Layout().Size
-	if retSize > 8 {
-		return nil, fmt.Errorf("direct value size %d exceeds 8 register bytes", retSize)
-	}
-	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
-		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	return &NSLocaleLanguageDirection{lib: t.lib, val: retVal}, nil
+	return uint64(res.R1), nil
 }
 
 // LocaleLineDirection calls Swift method Locale.lineDirection(forLanguage:).
@@ -3189,6 +3219,6 @@ func (t LocaleType) LineDirection(isoLangCode string) (*NSLocaleLanguageDirectio
 // Deprecated: Use `Locale.Language(identifier:).lineLayoutDirection`
 //
 // See https://developer.apple.com/documentation/foundation/locale/linedirection%28forlanguage:%29 for the Swift documentation.
-func LocaleLineDirection(isoLangCode string) (*NSLocaleLanguageDirection, error) {
+func LocaleLineDirection(isoLangCode string) (uint64, error) {
 	return Default().Locale().LineDirection(isoLangCode)
 }

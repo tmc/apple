@@ -158,6 +158,37 @@ func (v *TimerTimerPublisher) Tolerance() (float64, bool) {
 	return math.Float64frombits(uint64(res.R1)), true
 }
 
+// Timer.TimerPublisher.mode
+var planTimerTimerPublisherMode = swiftcall.Plan{Symbol: "$sSo7NSTimerC10FoundationE14TimerPublisherC4modeSo13NSRunLoopModeavg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Mode reads Swift property Timer.TimerPublisher.mode.
+//
+// Introduced in macOS 10.15.
+//
+// See https://developer.apple.com/documentation/foundation/timer/timerpublisher/mode for the Swift documentation.
+func (v *TimerTimerPublisher) Mode() *ImportedObjectValue {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	bp, err := v.lib.bind(planTimerTimerPublisherMode)
+	if err != nil {
+		return nil
+	}
+	selfPtr, err := v.val.PointerFor(v.lib.lib)
+	if err != nil {
+		return nil
+	}
+	res, err := bp.Execute(*(*uintptr)(selfPtr), 0, nil)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return nil
+	}
+	if res.R1 == 0 {
+		return nil
+	}
+	return newImportedObjectValue(res.R1, "Foundation.RunLoop.Mode")
+}
+
 // Timer.TimerPublisher.options
 var planTimerTimerPublisherOptions = swiftcall.Plan{Symbol: "$sSo7NSTimerC10FoundationE14TimerPublisherC7optionsSo9NSRunLoopCACE16SchedulerOptionsVSgvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
 

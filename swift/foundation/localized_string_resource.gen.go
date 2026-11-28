@@ -301,6 +301,60 @@ func NewLocalizedStringResourceStringLiteral(value string) *LocalizedStringResou
 	return Default().LocalizedStringResource().NewStringLiteral(value)
 }
 
+// LocalizedStringResource.init(stringInterpolation:)
+var planLocalizedStringResourceTypeNewStringInterpolation = swiftcall.Plan{
+	Symbol: "$s10Foundation23LocalizedStringResourceV19stringInterpolationACSSAAE17LocalizationValueV0cF0V_tcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewStringInterpolation calls Swift LocalizedStringResource.init(stringInterpolation:).
+func (t LocalizedStringResourceType) NewStringInterpolation(stringInterpolation *SwiftStringLocalizationValueStringInterpolation) *LocalizedStringResource {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNewStringInterpolation(stringInterpolation)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t LocalizedStringResourceType) swiftgenCallNewStringInterpolation(stringInterpolation *SwiftStringLocalizationValueStringInterpolation) (*LocalizedStringResource, error) {
+	bp, err := t.lib.bind(planLocalizedStringResourceTypeNewStringInterpolation)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	vcopy0, vptr0, err := t.lib.valClone(stringInterpolation.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$s10Foundation23LocalizedStringResourceVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		called = callErr == nil
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &LocalizedStringResource{lib: t.lib, val: retVal}, nil
+}
+
+// NewLocalizedStringResourceStringInterpolation calls Swift LocalizedStringResource.init(stringInterpolation:).
+func NewLocalizedStringResourceStringInterpolation(stringInterpolation *SwiftStringLocalizationValueStringInterpolation) *LocalizedStringResource {
+	return Default().LocalizedStringResource().NewStringInterpolation(stringInterpolation)
+}
+
 // LocalizedStringResource.localizedStringResource
 var planLocalizedStringResourceLocalizedStringResource = swiftcall.Plan{Symbol: "$s10Foundation23LocalizedStringResourceV09localizedcD0ACvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
 

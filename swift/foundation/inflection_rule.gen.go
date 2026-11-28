@@ -609,6 +609,68 @@ func InflectionRuleCanInflectPreferredLocalization() bool {
 	return Default().InflectionRule().CanInflectPreferredLocalization()
 }
 
+// InflectionRule._conditionallyBridgeFromObjectiveC(_:result:)
+var planInflectionRuleTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation14InflectionRuleO34_conditionallyBridgeFromObjectiveC_6resultSbSo012NSInflectionC0C_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method InflectionRule._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t InflectionRuleType) ConditionallyBridgeFromObjectiveC(source *NSInflectionRule, seed *InflectionRule) (*InflectionRule, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planInflectionRuleTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation14InflectionRuleOMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &InflectionRule{lib: t.lib, val: value}, nil
+}
+
+// InflectionRuleConditionallyBridgeFromObjectiveC calls Swift method InflectionRule._conditionallyBridgeFromObjectiveC(_:result:).
+func InflectionRuleConditionallyBridgeFromObjectiveC(rule *NSInflectionRule, result *InflectionRule) (*InflectionRule, error) {
+	return Default().InflectionRule().ConditionallyBridgeFromObjectiveC(rule, result)
+}
+
 // InflectionRule._unconditionallyBridgeFromObjectiveC(_:)
 var planInflectionRuleTypeUnconditionallyBridgeFromObjectiveC = swiftcall.Plan{
 	Symbol: "$s10Foundation14InflectionRuleO36_unconditionallyBridgeFromObjectiveCyACSo012NSInflectionC0CSgFZ", IndirectResult: true,

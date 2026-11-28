@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -89,6 +90,35 @@ func (v *ProcessInfoPowerStateDidChangeMessage) SwiftType() (swiftruntime.Type, 
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// ProcessInfo.PowerStateDidChangeMessage.name
+var planProcessInfoPowerStateDidChangeMessageTypeName = swiftcall.Plan{Symbol: "$sSo13NSProcessInfoC10FoundationE26PowerStateDidChangeMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property ProcessInfo.PowerStateDidChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t ProcessInfoPowerStateDidChangeMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planProcessInfoPowerStateDidChangeMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// ProcessInfoPowerStateDidChangeMessageName reads Swift property ProcessInfo.PowerStateDidChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func ProcessInfoPowerStateDidChangeMessageName() (*ImportedObjectValue, error) {
+	return Default().ProcessInfoPowerStateDidChangeMessage().Name()
 }
 
 // ProcessInfo.PowerStateDidChangeMessage.init()

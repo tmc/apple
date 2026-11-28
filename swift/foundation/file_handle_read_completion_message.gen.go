@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -93,6 +94,35 @@ func (v *FileHandleReadCompletionMessage) SwiftType() (swiftruntime.Type, error)
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// FileHandle.ReadCompletionMessage.name
+var planFileHandleReadCompletionMessageTypeName = swiftcall.Plan{Symbol: "$sSo12NSFileHandleC10FoundationE21ReadCompletionMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property FileHandle.ReadCompletionMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t FileHandleReadCompletionMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planFileHandleReadCompletionMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// FileHandleReadCompletionMessageName reads Swift property FileHandle.ReadCompletionMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func FileHandleReadCompletionMessageName() (*ImportedObjectValue, error) {
+	return Default().FileHandleReadCompletionMessage().Name()
 }
 
 // FileHandle.ReadCompletionMessage.makeMessage(_:)

@@ -177,6 +177,32 @@ func (v *IndexSetRangeView) EndIndex() int {
 	return int(res.R1)
 }
 
+// IndexSet.RangeView.(_:) get
+var planIndexSetRangeViewGetAt = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV9RangeViewVySnySiGSicig", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2},
+}
+
+// GetAt reads Swift IndexSet.RangeView.(_:).
+func (v *IndexSetRangeView) GetAt(index int) [2]int {
+	if v == nil || v.val == nil {
+		return [2]int{}
+	}
+	bp, err := v.lib.bind(planIndexSetRangeViewGetAt)
+	if err != nil {
+		return [2]int{}
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(index)),
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return [2]int{}
+	}
+	return [2]int{int(res.R1), int(res.R2)}
+}
+
 // IndexSet.RangeView.index(after:)
 var planIndexSetRangeViewIndexAfter = swiftcall.Plan{
 	Symbol: "$s10Foundation8IndexSetV9RangeViewV5index5afterS2i_tF", Self: swiftcall.SelfPointer,

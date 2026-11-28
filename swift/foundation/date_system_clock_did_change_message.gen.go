@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -97,6 +98,35 @@ func (v *DateSystemClockDidChangeMessage) SwiftType() (swiftruntime.Type, error)
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// Date.SystemClockDidChangeMessage.name
+var planDateSystemClockDidChangeMessageTypeName = swiftcall.Plan{Symbol: "$s10Foundation4DateV27SystemClockDidChangeMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property Date.SystemClockDidChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t DateSystemClockDidChangeMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planDateSystemClockDidChangeMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// DateSystemClockDidChangeMessageName reads Swift property Date.SystemClockDidChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func DateSystemClockDidChangeMessageName() (*ImportedObjectValue, error) {
+	return Default().DateSystemClockDidChangeMessage().Name()
 }
 
 // Date.SystemClockDidChangeMessage.init()

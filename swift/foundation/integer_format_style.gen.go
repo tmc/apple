@@ -450,3 +450,39 @@ func (v *IntegerFormatStyle[Value]) LocaleLocale(locale *Locale) (*IntegerFormat
 	}
 	return &IntegerFormatStyle[Value]{lib: v.lib, val: retVal, typeArgs: [1]swiftruntime.Type{v.typeArgs[0]}}, nil
 }
+
+// IntegerFormatStyle.parseStrategy
+var planIntegerFormatStyleParseStrategy = swiftcall.Plan{
+	Symbol: "$s10Foundation18IntegerFormatStyleV13parseStrategyAA0b5ParseF0VyACyxGGvg", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// ParseStrategy reads Swift property IntegerFormatStyle.parseStrategy.
+func (v *IntegerFormatStyle[Value]) ParseStrategy() (*IntegerParseStrategy[*IntegerFormatStyle[Value]], error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIntegerFormatStyleParseStrategy)
+	if err != nil {
+		return nil, err
+	}
+	if !v.typeArgs[0].Valid() {
+		return nil, swiftgo.ErrClosed
+	}
+	hidden := make([]uintptr, 0, 1)
+	hidden = append(hidden, v.val.Type().Pointer())
+	fixedResultType0, err := v.lib.IntegerFormatStyle().SwiftType(v.typeArgs[0])
+	if err != nil {
+		return nil, err
+	}
+	retType, err := v.lib.IntegerParseStrategy().SwiftType(fixedResultType0)
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, nil, hidden...)
+	if err != nil {
+		return nil, err
+	}
+	return &IntegerParseStrategy[*IntegerFormatStyle[Value]]{lib: v.lib, val: retVal, typeArgs: [1]swiftruntime.Type{fixedResultType0}}, nil
+}

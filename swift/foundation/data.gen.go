@@ -501,7 +501,7 @@ var planDataTypeNewContentsOf = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/init%28contentsof:options:%29 for the Swift documentation.
-func (t DataType) NewContentsOf(url *URL, options *NSDataReadingOptions) (*Data, error) {
+func (t DataType) NewContentsOf(url *URL, options uint64) (*Data, error) {
 	bp, err := t.lib.bind(planDataTypeNewContentsOf)
 	if err != nil {
 		return nil, err
@@ -510,13 +510,9 @@ func (t DataType) NewContentsOf(url *URL, options *NSDataReadingOptions) (*Data,
 	if err != nil {
 		return nil, err
 	}
-	varg1, err := t.lib.valArgDirect(options.SwiftValue(), planDataTypeNewContentsOf.Args[1])
-	if err != nil {
-		return nil, err
-	}
 	args := []swiftcall.Arg{
 		varg0,
-		varg1,
+		swiftcall.Int(uintptr(options)),
 	}
 	retType, err := t.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
 	if err != nil {
@@ -524,7 +520,6 @@ func (t DataType) NewContentsOf(url *URL, options *NSDataReadingOptions) (*Data,
 	}
 	res, err := bp.Execute(0, 0, args)
 	runtime.KeepAlive(url.val)
-	runtime.KeepAlive(options.val)
 	if err != nil {
 		return nil, err
 	}
@@ -561,7 +556,7 @@ func (t DataType) NewContentsOf(url *URL, options *NSDataReadingOptions) (*Data,
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/init%28contentsof:options:%29 for the Swift documentation.
-func NewDataContentsOf(url *URL, options *NSDataReadingOptions) (*Data, error) {
+func NewDataContentsOf(url *URL, options uint64) (*Data, error) {
 	return Default().Data().NewContentsOf(url, options)
 }
 
@@ -699,6 +694,197 @@ func (v *Data) AppendContentsOf(bytes []uint8) {
 	}
 }
 
+// Data.resetBytes(in:)
+var planDataResetBytes = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataV10resetBytes2inySnySiG_tF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+}
+
+// ResetBytes calls Swift method Data.resetBytes(in:).
+//
+// Sets a region of the data buffer to 0.
+//
+// If range exceeds the bounds of the data, then the data is resized to fit.
+//
+// # Swift parameters
+//
+//   - range: The range in the data to set to 0.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/data/resetbytes%28in:%29 for the Swift documentation.
+func (v *Data) ResetBytes(rangeArg [2]int) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planDataResetBytes)
+	if err != nil {
+		return err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// Data.replaceSubrange(_:with:)
+var planDataReplaceSubrangeWith = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataV15replaceSubrange_4withySnySiG_ACtF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+}
+
+// ReplaceSubrangeWith calls Swift method Data.replaceSubrange(_:with:).
+//
+// Replaces a region of bytes in the data with new data.
+//
+// This will resize the data if required, to fit the entire contents of data.
+//
+// Precondition: The bounds of subrange must be valid indices of the collection.
+//
+// # Swift parameters
+//
+//   - subrange: The range in the data to replace. If subrange.lowerBound == data.count && subrange.count == 0 then this operation is an append.
+//   - data: The replacement data.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/data/replacesubrange%28_:with:%29-3jcfi for the Swift documentation.
+func (v *Data) ReplaceSubrangeWith(subrange [2]int, data *Data) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planDataReplaceSubrangeWith)
+	if err != nil {
+		return err
+	}
+	if subrange[0] > subrange[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	varg1, err := v.lib.valArgDirect(data.SwiftValue(), planDataReplaceSubrangeWith.Args[1])
+	if err != nil {
+		return err
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(subrange[0]), Hi: uintptr(subrange[1])},
+		varg1,
+	}
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	runtime.KeepAlive(data.val)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// Data.replaceSubrange(_:with:count:)
+var planDataReplaceSubrangeWithCount = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataV15replaceSubrange_4with5countySnySiG_SVSitF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1}},
+}
+
+// ReplaceSubrangeWithCount calls Swift method Data.replaceSubrange(_:with:count:).
+//
+// Replaces a region of bytes in the data with bytes from memory.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/data/replacesubrange%28_:with:count:%29 for the Swift documentation.
+func (v *Data) ReplaceSubrangeWithCount(subrange [2]int, bytes *UnsafeRawPointer, cnt int) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planDataReplaceSubrangeWithCount)
+	if err != nil {
+		return err
+	}
+	if subrange[0] > subrange[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	varg1, err := v.lib.valArgDirect(bytes.SwiftValue(), planDataReplaceSubrangeWithCount.Args[1])
+	if err != nil {
+		return err
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(subrange[0]), Hi: uintptr(subrange[1])},
+		varg1,
+		swiftcall.Int(uintptr(cnt)),
+	}
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	runtime.KeepAlive(bytes.val)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// Data.subdata(in:)
+var planDataSubdata = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataV7subdata2inACSnySiG_tF",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// Subdata calls Swift method Data.subdata(in:).
+//
+// Returns a new copy of the data in a specified range.
+//
+// # Swift parameters
+//
+//   - range: The range to copy.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/data/subdata%28in:%29 for the Swift documentation.
+func (v *Data) Subdata(rangeArg [2]int) (*Data, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planDataSubdata)
+	if err != nil {
+		return nil, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return nil, fmt.Errorf("invalid Swift range bounds")
+	}
+	varg1, err := v.lib.valArgDirect(v.val, planDataSubdata.Args[1])
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+		varg1,
+	}
+	retType, err := v.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return nil, err
+	}
+	retSize := retType.Layout().Size
+	if retSize > 16 {
+		return nil, fmt.Errorf("direct value size %d exceeds 16 register bytes", retSize)
+	}
+	retVal, err := v.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
+		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &Data{lib: v.lib, val: retVal}, nil
+}
+
 // Data.advanced(by:)
 var planDataAdvanced = swiftcall.Plan{
 	Symbol: "$s10Foundation4DataV8advanced2byACSi_tF",
@@ -751,17 +937,110 @@ func (v *Data) GetAt(index int) uint8 {
 }
 
 // Data.(_:) set
-var planDataSetAt = swiftcall.Plan{
+var planDataSetAtNewValue = swiftcall.Plan{
 	Symbol: "$s10Foundation4DataVys5UInt8VSicis", Self: swiftcall.SelfPointer,
 	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 0, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}},
 }
 
-// SetAt writes Swift Data.(_:).
-func (v *Data) SetAt(newValue uint8, index int) {
+// SetAtNewValue writes Swift Data.(_:).
+func (v *Data) SetAtNewValue(newValue uint8, index int) {
 	if v == nil || v.val == nil {
 		return
 	}
-	_, _ = v.lib.lib.CallScalar(planDataSetAt, v.val, false, swiftgo.RawArg(swiftcall.Uint8(newValue)), swiftgo.RawArg(swiftcall.Int(uintptr(index))))
+	_, _ = v.lib.lib.CallScalar(planDataSetAtNewValue, v.val, false, swiftgo.RawArg(swiftcall.Uint8(newValue)), swiftgo.RawArg(swiftcall.Int(uintptr(index))))
+}
+
+// Data.(_:) get
+var planDataGetAtIntRange = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataVyACSnySiGcig",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// GetAtIntRange reads Swift Data.(_:).
+func (v *Data) GetAtIntRange(bounds [2]int) (*Data, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planDataGetAtIntRange)
+	if err != nil {
+		return nil, err
+	}
+	if bounds[0] > bounds[1] {
+		return nil, fmt.Errorf("invalid Swift range bounds")
+	}
+	varg1, err := v.lib.valArgDirect(v.val, planDataGetAtIntRange.Args[1])
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(bounds[0]), Hi: uintptr(bounds[1])},
+		varg1,
+	}
+	retType, err := v.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return nil, err
+	}
+	retSize := retType.Layout().Size
+	if retSize > 16 {
+		return nil, fmt.Errorf("direct value size %d exceeds 16 register bytes", retSize)
+	}
+	retVal, err := v.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
+		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &Data{lib: v.lib, val: retVal}, nil
+}
+
+// Data.(_:) set
+var planDataSetAtNewValueDataIntRange = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataVyACSnySiGcis", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1, Count: 2}},
+}
+
+// SetAtNewValueDataIntRange writes Swift Data.(_:).
+func (v *Data) SetAtNewValueDataIntRange(newValue *Data, bounds [2]int) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planDataSetAtNewValueDataIntRange)
+	if err != nil {
+		return err
+	}
+	called := false
+	vcopy0, vptr0, err := v.lib.valClone(newValue.SwiftValue())
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	if bounds[0] > bounds[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		readDirectArg(vptr0, vcopy0.Type().Layout().Size, planDataSetAtNewValueDataIntRange.Args[0]),
+		{Kind: swiftcall.KindInt, Lo: uintptr(bounds[0]), Hi: uintptr(bounds[1])},
+	}
+	called = true
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 // Data.startIndex
@@ -866,6 +1145,37 @@ func (v *Data) IndexAfter(i int) int {
 	return int(res.R1)
 }
 
+// Data.indices
+var planDataIndices = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataV7indicesSnySiGvg",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2},
+}
+
+// Indices reads Swift property Data.indices.
+func (v *Data) Indices() [2]int {
+	if v == nil || v.val == nil {
+		return [2]int{}
+	}
+	bp, err := v.lib.bind(planDataIndices)
+	if err != nil {
+		return [2]int{}
+	}
+	varg0, err := v.lib.valArgDirect(v.val, planDataIndices.Args[0])
+	if err != nil {
+		return [2]int{}
+	}
+	args := []swiftcall.Arg{
+		varg0,
+	}
+	res, err := bp.Execute(0, 0, args)
+	runtime.KeepAlive(v.val)
+	if err != nil {
+		return [2]int{}
+	}
+	return [2]int{int(res.R1), int(res.R2)}
+}
+
 // Data.makeIterator()
 var planDataMakeIterator = swiftcall.Plan{
 	Symbol: "$s10Foundation4DataV12makeIteratorAC0D0VyF", IndirectResult: true,
@@ -890,6 +1200,73 @@ func (v *Data) MakeIterator() *DataIterator {
 		return &DataIterator{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// Data.range(of:options:in:)
+var planDataRange = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataV5range2of7options2inSnySiGSgAC_So19NSDataSearchOptionsVAItF",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 3, Stack: -1, Count: 3}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 6, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 3},
+}
+
+// Range calls Swift method Data.range(of:options:in:).
+//
+// Finds the range of the specified data as a subsequence of this data, if it exists.
+//
+// Precondition: range must be in the bounds of the Data.
+//
+// # Swift parameters
+//
+//   - dataToFind: The data to be searched for.
+//   - options: Options for the search. Default value is [].
+//   - range: The range of this data in which to perform the search. Default value is nil, which means the entire content of this data.
+//
+// # Return value
+//
+// A Range specifying the location of the found data, or nil if a match could not be found.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/data/range%28of:options:in:%29 for the Swift documentation.
+func (v *Data) Range(dataToFind *Data, options uint64, rangeArg *[2]int) ([2]int, bool, error) {
+	if v == nil || v.val == nil {
+		return [2]int{}, false, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planDataRange)
+	if err != nil {
+		return [2]int{}, false, err
+	}
+	varg0, err := v.lib.valArgDirect(dataToFind.SwiftValue(), planDataRange.Args[0])
+	if err != nil {
+		return [2]int{}, false, err
+	}
+	if rangeArg != nil && rangeArg[0] > rangeArg[1] {
+		return [2]int{}, false, fmt.Errorf("invalid Swift range bounds")
+	}
+	rangeArg2 := swiftcall.Arg{Kind: swiftcall.KindInt, W3: 1}
+	if rangeArg != nil {
+		rangeArg2 = swiftcall.Arg{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])}
+	}
+	varg3, err := v.lib.valArgDirect(v.val, planDataRange.Args[3])
+	if err != nil {
+		return [2]int{}, false, err
+	}
+	args := []swiftcall.Arg{
+		varg0,
+		swiftcall.Int(uintptr(options)),
+		rangeArg2,
+		varg3,
+	}
+	res, err := bp.Execute(0, 0, args)
+	runtime.KeepAlive(v.val)
+	runtime.KeepAlive(dataToFind.val)
+	if err != nil {
+		return [2]int{}, false, err
+	}
+	if res.R3&0xff != 0 {
+		return [2]int{}, false, nil
+	}
+	return [2]int{int(res.R1), int(res.R2)}, true, nil
 }
 
 // Equal calls the corresponding Swift operator.
@@ -1065,7 +1442,7 @@ var planDataTypeNewBase64EncodedOptions = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/init%28base64encoded:options:%29-654f for the Swift documentation.
-func (t DataType) NewBase64EncodedOptions(base64String string, options *NSDataBase64DecodingOptions) (*Data, error) {
+func (t DataType) NewBase64EncodedOptions(base64String string, options uint64) (*Data, error) {
 	bp, err := t.lib.bind(planDataTypeNewBase64EncodedOptions)
 	if err != nil {
 		return nil, err
@@ -1075,13 +1452,9 @@ func (t DataType) NewBase64EncodedOptions(base64String string, options *NSDataBa
 		return nil, err
 	}
 	defer sarg0.Release()
-	varg1, err := t.lib.valArgDirect(options.SwiftValue(), planDataTypeNewBase64EncodedOptions.Args[1])
-	if err != nil {
-		return nil, err
-	}
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
-		varg1,
+		swiftcall.Int(uintptr(options)),
 	}
 	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
 	if err != nil {
@@ -1105,7 +1478,6 @@ func (t DataType) NewBase64EncodedOptions(base64String string, options *NSDataBa
 		}
 		return callErr
 	})
-	runtime.KeepAlive(options.val)
 	if err != nil {
 		return nil, err
 	}
@@ -1129,18 +1501,18 @@ func (t DataType) NewBase64EncodedOptions(base64String string, options *NSDataBa
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/init%28base64encoded:options:%29-654f for the Swift documentation.
-func NewDataBase64EncodedOptions(base64String string, options *NSDataBase64DecodingOptions) (*Data, error) {
+func NewDataBase64EncodedOptions(base64String string, options uint64) (*Data, error) {
 	return Default().Data().NewBase64EncodedOptions(base64String, options)
 }
 
 // Data.init?(base64Encoded:options:)
-var planDataTypeNewBase64EncodedOptionsDataNSDataBase64DecodingOptions = swiftcall.Plan{
+var planDataTypeNewBase64EncodedOptionsDataUint64 = swiftcall.Plan{
 	Symbol: "$s10Foundation4DataV13base64Encoded7optionsACSgACh_So27NSDataBase64DecodingOptionsVtcfC",
 	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
 	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
 }
 
-// NewBase64EncodedOptionsDataNSDataBase64DecodingOptions calls Swift Data.init?(base64Encoded:options:).
+// NewBase64EncodedOptionsDataUint64 calls Swift Data.init?(base64Encoded:options:).
 //
 // Initialize a Data from a Base-64, UTF-8 encoded Data.
 //
@@ -1154,22 +1526,18 @@ var planDataTypeNewBase64EncodedOptionsDataNSDataBase64DecodingOptions = swiftca
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/init%28base64encoded:options:%29-1g88z for the Swift documentation.
-func (t DataType) NewBase64EncodedOptionsDataNSDataBase64DecodingOptions(base64Data *Data, options *NSDataBase64DecodingOptions) (*Data, error) {
-	bp, err := t.lib.bind(planDataTypeNewBase64EncodedOptionsDataNSDataBase64DecodingOptions)
+func (t DataType) NewBase64EncodedOptionsDataUint64(base64Data *Data, options uint64) (*Data, error) {
+	bp, err := t.lib.bind(planDataTypeNewBase64EncodedOptionsDataUint64)
 	if err != nil {
 		return nil, err
 	}
-	varg0, err := t.lib.valArgDirect(base64Data.SwiftValue(), planDataTypeNewBase64EncodedOptionsDataNSDataBase64DecodingOptions.Args[0])
-	if err != nil {
-		return nil, err
-	}
-	varg1, err := t.lib.valArgDirect(options.SwiftValue(), planDataTypeNewBase64EncodedOptionsDataNSDataBase64DecodingOptions.Args[1])
+	varg0, err := t.lib.valArgDirect(base64Data.SwiftValue(), planDataTypeNewBase64EncodedOptionsDataUint64.Args[0])
 	if err != nil {
 		return nil, err
 	}
 	args := []swiftcall.Arg{
 		varg0,
-		varg1,
+		swiftcall.Int(uintptr(options)),
 	}
 	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
 	if err != nil {
@@ -1194,7 +1562,6 @@ func (t DataType) NewBase64EncodedOptionsDataNSDataBase64DecodingOptions(base64D
 		return callErr
 	})
 	runtime.KeepAlive(base64Data.val)
-	runtime.KeepAlive(options.val)
 	if err != nil {
 		return nil, err
 	}
@@ -1204,7 +1571,7 @@ func (t DataType) NewBase64EncodedOptionsDataNSDataBase64DecodingOptions(base64D
 	return &Data{lib: t.lib, val: retVal}, nil
 }
 
-// NewDataBase64EncodedOptionsDataNSDataBase64DecodingOptions calls Swift Data.init?(base64Encoded:options:).
+// NewDataBase64EncodedOptionsDataUint64 calls Swift Data.init?(base64Encoded:options:).
 //
 // Initialize a Data from a Base-64, UTF-8 encoded Data.
 //
@@ -1218,8 +1585,8 @@ func (t DataType) NewBase64EncodedOptionsDataNSDataBase64DecodingOptions(base64D
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/init%28base64encoded:options:%29-1g88z for the Swift documentation.
-func NewDataBase64EncodedOptionsDataNSDataBase64DecodingOptions(base64Data *Data, options *NSDataBase64DecodingOptions) (*Data, error) {
-	return Default().Data().NewBase64EncodedOptionsDataNSDataBase64DecodingOptions(base64Data, options)
+func NewDataBase64EncodedOptionsDataUint64(base64Data *Data, options uint64) (*Data, error) {
+	return Default().Data().NewBase64EncodedOptionsDataUint64(base64Data, options)
 }
 
 // Data.base64EncodedString(options:)
@@ -1244,11 +1611,11 @@ var planDataBase64EncodedString = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/base64encodedstring%28options:%29 for the Swift documentation.
-func (v *Data) Base64EncodedString(options *NSDataBase64EncodingOptions) string {
+func (v *Data) Base64EncodedString(options uint64) string {
 	if v == nil || v.val == nil {
 		return ""
 	}
-	res, err := v.lib.lib.CallScalar(planDataBase64EncodedString, nil, false, swiftgo.ValDirect(options.SwiftValue()), swiftgo.ValDirect(v.val))
+	res, err := v.lib.lib.CallScalar(planDataBase64EncodedString, nil, false, swiftgo.RawArg(swiftcall.Int(uintptr(options))), swiftgo.ValDirect(v.val))
 	if err != nil {
 		return ""
 	}
@@ -1279,14 +1646,76 @@ var planDataBase64EncodedData = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/data/base64encodeddata%28options:%29 for the Swift documentation.
-func (v *Data) Base64EncodedData(options *NSDataBase64EncodingOptions) *Data {
+func (v *Data) Base64EncodedData(options uint64) *Data {
 	if v == nil || v.val == nil {
 		return nil
 	}
-	if res, err := v.lib.lib.CallDirectValue(planDataBase64EncodedData, "$s10Foundation4DataVMa", 16, swiftgo.ValDirect(options.SwiftValue()), swiftgo.ValDirect(v.val)); err == nil {
+	if res, err := v.lib.lib.CallDirectValue(planDataBase64EncodedData, "$s10Foundation4DataVMa", 16, swiftgo.RawArg(swiftcall.Int(uintptr(options))), swiftgo.ValDirect(v.val)); err == nil {
 		return &Data{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// Data._conditionallyBridgeFromObjectiveC(_:result:)
+var planDataTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation4DataV34_conditionallyBridgeFromObjectiveC_6resultSbSo6NSDataC_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method Data._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t DataType) ConditionallyBridgeFromObjectiveC(source *NSData, seed *Data) (*Data, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planDataTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation4DataVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &Data{lib: t.lib, val: value}, nil
+}
+
+// DataConditionallyBridgeFromObjectiveC calls Swift method Data._conditionallyBridgeFromObjectiveC(_:result:).
+func DataConditionallyBridgeFromObjectiveC(input *NSData, result *Data) (*Data, error) {
+	return Default().Data().ConditionallyBridgeFromObjectiveC(input, result)
 }
 
 // Data._unconditionallyBridgeFromObjectiveC(_:)

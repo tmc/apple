@@ -359,6 +359,68 @@ func (v *AttributedStringMarkdownSourcePosition) HashValue() (int, error) {
 	return int(res.R1), nil
 }
 
+// AttributedString.MarkdownSourcePosition._conditionallyBridgeFromObjectiveC(_:result:)
+var planAttributedStringMarkdownSourcePositionTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation16AttributedStringV22MarkdownSourcePositionV34_conditionallyBridgeFromObjectiveC_6resultSbSo012NSAttributedcdeF0C_AESgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method AttributedString.MarkdownSourcePosition._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t AttributedStringMarkdownSourcePositionType) ConditionallyBridgeFromObjectiveC(source *NSAttributedStringMarkdownSourcePosition, seed *AttributedStringMarkdownSourcePosition) (*AttributedStringMarkdownSourcePosition, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planAttributedStringMarkdownSourcePositionTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation16AttributedStringV22MarkdownSourcePositionVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &AttributedStringMarkdownSourcePosition{lib: t.lib, val: value}, nil
+}
+
+// AttributedStringMarkdownSourcePositionConditionallyBridgeFromObjectiveC calls Swift method AttributedString.MarkdownSourcePosition._conditionallyBridgeFromObjectiveC(_:result:).
+func AttributedStringMarkdownSourcePositionConditionallyBridgeFromObjectiveC(x *NSAttributedStringMarkdownSourcePosition, result *AttributedStringMarkdownSourcePosition) (*AttributedStringMarkdownSourcePosition, error) {
+	return Default().AttributedStringMarkdownSourcePosition().ConditionallyBridgeFromObjectiveC(x, result)
+}
+
 // AttributedString.MarkdownSourcePosition._unconditionallyBridgeFromObjectiveC(_:)
 var planAttributedStringMarkdownSourcePositionTypeUnconditionallyBridgeFromObjectiveC = swiftcall.Plan{
 	Symbol: "$s10Foundation16AttributedStringV22MarkdownSourcePositionV36_unconditionallyBridgeFromObjectiveCyAESo012NSAttributedcdeF0CSgFZ", IndirectResult: true,

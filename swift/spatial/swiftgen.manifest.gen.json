@@ -11,5 +11,6 @@
   "mirror.gen.go",
   "never.gen.go",
   "protocols.gen.go",
+  "structs.gen.go",
   "world_reference_coordinate_space.gen.go"
 ]

@@ -529,6 +529,68 @@ func NewAttributedStringMarkdownParsingOptionsAllowsExtendedAttributesInterprete
 	return Default().AttributedStringMarkdownParsingOptions().NewAllowsExtendedAttributesInterpretedSyntaxFailurePolicyLanguageCodeAppliesSourcePositionAttributes(allowsExtendedAttributes, interpretedSyntax, failurePolicy, languageCode, appliesSourcePositionAttributes)
 }
 
+// AttributedString.MarkdownParsingOptions._conditionallyBridgeFromObjectiveC(_:result:)
+var planAttributedStringMarkdownParsingOptionsTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation16AttributedStringV22MarkdownParsingOptionsV34_conditionallyBridgeFromObjectiveC_6resultSbSo012NSAttributedcdeF0C_AESgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method AttributedString.MarkdownParsingOptions._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t AttributedStringMarkdownParsingOptionsType) ConditionallyBridgeFromObjectiveC(source *NSAttributedStringMarkdownParsingOptions, seed *AttributedStringMarkdownParsingOptions) (*AttributedStringMarkdownParsingOptions, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planAttributedStringMarkdownParsingOptionsTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation16AttributedStringV22MarkdownParsingOptionsVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &AttributedStringMarkdownParsingOptions{lib: t.lib, val: value}, nil
+}
+
+// AttributedStringMarkdownParsingOptionsConditionallyBridgeFromObjectiveC calls Swift method AttributedString.MarkdownParsingOptions._conditionallyBridgeFromObjectiveC(_:result:).
+func AttributedStringMarkdownParsingOptionsConditionallyBridgeFromObjectiveC(x *NSAttributedStringMarkdownParsingOptions, result *AttributedStringMarkdownParsingOptions) (*AttributedStringMarkdownParsingOptions, error) {
+	return Default().AttributedStringMarkdownParsingOptions().ConditionallyBridgeFromObjectiveC(x, result)
+}
+
 // AttributedString.MarkdownParsingOptions._unconditionallyBridgeFromObjectiveC(_:)
 var planAttributedStringMarkdownParsingOptionsTypeUnconditionallyBridgeFromObjectiveC = swiftcall.Plan{
 	Symbol: "$s10Foundation16AttributedStringV22MarkdownParsingOptionsV36_unconditionallyBridgeFromObjectiveCyAESo012NSAttributedcdeF0CSgFZ", IndirectResult: true,

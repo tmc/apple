@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -89,6 +90,35 @@ func (v *UserDefaultsSizeLimitExceededMessage) SwiftType() (swiftruntime.Type, e
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// UserDefaults.SizeLimitExceededMessage.name
+var planUserDefaultsSizeLimitExceededMessageTypeName = swiftcall.Plan{Symbol: "$sSo14NSUserDefaultsC10FoundationE24SizeLimitExceededMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property UserDefaults.SizeLimitExceededMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t UserDefaultsSizeLimitExceededMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planUserDefaultsSizeLimitExceededMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// UserDefaultsSizeLimitExceededMessageName reads Swift property UserDefaults.SizeLimitExceededMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func UserDefaultsSizeLimitExceededMessageName() (*ImportedObjectValue, error) {
+	return Default().UserDefaultsSizeLimitExceededMessage().Name()
 }
 
 // UserDefaults.SizeLimitExceededMessage.init()

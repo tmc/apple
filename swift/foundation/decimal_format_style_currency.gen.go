@@ -571,6 +571,33 @@ func (v *DecimalFormatStyleCurrency) Presentation(p *DecimalFormatStyleCurrencyC
 	return nil
 }
 
+// Decimal.FormatStyle.Currency.format(_:)
+var planDecimalFormatStyleCurrencyFormat = swiftcall.Plan{
+	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV6formatySSABF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 3}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// Format calls Swift method Decimal.FormatStyle.Currency.format(_:).
+func (v *DecimalFormatStyleCurrency) Format(value Decimal) string {
+	if v == nil || v.val == nil {
+		return ""
+	}
+	bp, err := v.lib.bind(planDecimalFormatStyleCurrencyFormat)
+	if err != nil {
+		return ""
+	}
+	args := []swiftcall.Arg{
+		{Lo: uintptr(value.Lane0), Hi: uintptr(value.Lane1), W3: uintptr(value.Lane2), Kind: swiftcall.KindInt},
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return ""
+	}
+	strOut, _ := swiftgo.DecodeStringResult(res.R1, res.R2, true)
+	return strOut
+}
+
 // Decimal.FormatStyle.Currency.locale(_:)
 var planDecimalFormatStyleCurrencyLocaleLocale = swiftcall.Plan{
 	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV6localeyAgC6LocaleVF", Self: swiftcall.SelfPointer, IndirectResult: true,
@@ -705,6 +732,29 @@ func (v *DecimalFormatStyleCurrency) HashValue() (int, error) {
 		return 0, err
 	}
 	return int(res.R1), nil
+}
+
+// Decimal.FormatStyle.Currency.parseStrategy
+var planDecimalFormatStyleCurrencyParseStrategy = swiftcall.Plan{Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV13parseStrategyAbCE05ParseG0Vy_AGGvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// ParseStrategy reads Swift property Decimal.FormatStyle.Currency.parseStrategy.
+func (v *DecimalFormatStyleCurrency) ParseStrategy() *DecimalParseStrategyDecimalFormatStyleCurrency {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	bp, err := v.lib.bind(planDecimalFormatStyleCurrencyParseStrategy)
+	if err != nil {
+		return nil
+	}
+	retType, err := v.lib.lib.TypeByMangledName("So9NSDecimala10FoundationE13ParseStrategyVy_AbCE11FormatStyleV8CurrencyVG")
+	if err != nil {
+		return nil
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, nil)
+	if err != nil {
+		return nil
+	}
+	return &DecimalParseStrategyDecimalFormatStyleCurrency{lib: v.lib, val: retVal}
 }
 
 // Foundation.FormatStyle.currency(code:)

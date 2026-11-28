@@ -94,6 +94,31 @@ func (v *SwiftStringEncoding) RawValue() uint64 {
 	return uint64(res.R1)
 }
 
+// Swift.String.Encoding.init(rawValue:)
+var planSwiftStringEncodingTypeNewRawValue = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE8EncodingV8rawValueACSu_tcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewRawValue calls Swift Swift.String.Encoding.init(rawValue:).
+func (t SwiftStringEncodingType) NewRawValue(rawValue uint64) *SwiftStringEncoding {
+	if err := t.lib.ready(); err != nil {
+		return nil
+	}
+	res, err := t.lib.lib.CallIndirectValue(planSwiftStringEncodingTypeNewRawValue, "$sSS10FoundationE8EncodingVMa", swiftgo.RawArg(swiftcall.Int(uintptr(rawValue))))
+	if err != nil {
+		t.lib.recordError(err)
+		return nil
+	}
+	return &SwiftStringEncoding{lib: t.lib, val: res}
+}
+
+// NewSwiftStringEncodingRawValue calls Swift Swift.String.Encoding.init(rawValue:).
+func NewSwiftStringEncodingRawValue(rawValue uint64) *SwiftStringEncoding {
+	return Default().SwiftStringEncoding().NewRawValue(rawValue)
+}
+
 // Swift.String.Encoding.ascii
 var planSwiftStringEncodingTypeASCII = swiftcall.Plan{Symbol: "$sSS10FoundationE8EncodingV5asciiACvgZ", IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
 

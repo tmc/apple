@@ -174,6 +174,65 @@ func (v *SwiftStringStandardComparator) Order() SortOrder {
 	return 0
 }
 
+// Swift.String.StandardComparator.init(_:order:)
+var planSwiftStringStandardComparatorTypeNewOrder = swiftcall.Plan{
+	Symbol: "$sSS10FoundationE18StandardComparatorV_5orderA2C_AA9SortOrderOtcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}, {Kind: swiftcall.KindInt, Width: 1, Align: 1, Reg: 1, Stack: -1}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewOrder calls Swift Swift.String.StandardComparator.init(_:order:).
+func (t SwiftStringStandardComparatorType) NewOrder(base *SwiftStringStandardComparator, order SortOrder) *SwiftStringStandardComparator {
+	swiftgenResult0, swiftgenErr := t.swiftgenCallNewOrder(base, order)
+	t.lib.recordError(swiftgenErr)
+	return swiftgenResult0
+}
+
+func (t SwiftStringStandardComparatorType) swiftgenCallNewOrder(base *SwiftStringStandardComparator, order SortOrder) (*SwiftStringStandardComparator, error) {
+	bp, err := t.lib.bind(planSwiftStringStandardComparatorTypeNewOrder)
+	if err != nil {
+		return nil, err
+	}
+	called := false
+	vcopy0, vptr0, err := t.lib.valClone(base.SwiftValue())
+	if err != nil {
+		return nil, err
+	}
+	defer func() {
+		if !called {
+			_ = vcopy0.Close()
+		} else {
+			vcopy0.Discard()
+		}
+	}()
+	enumArg1, err := t.lib.enumTagSortOrder(order)
+	if err != nil {
+		return nil, err
+	}
+	args := []swiftcall.Arg{
+		swiftcall.Int(uintptr(vptr0)),
+		swiftcall.Uint8(uint8(enumArg1)),
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$sSS10FoundationE18StandardComparatorVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
+		called = true
+		_, callErr := bp.Execute(0, uintptr(dst), args)
+		return callErr
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &SwiftStringStandardComparator{lib: t.lib, val: retVal}, nil
+}
+
+// NewSwiftStringStandardComparatorOrder calls Swift Swift.String.StandardComparator.init(_:order:).
+func NewSwiftStringStandardComparatorOrder(base *SwiftStringStandardComparator, order SortOrder) *SwiftStringStandardComparator {
+	return Default().SwiftStringStandardComparator().NewOrder(base, order)
+}
+
 // Swift.String.StandardComparator.compare(_:_:)
 var planSwiftStringStandardComparatorCompare = swiftcall.Plan{
 	Symbol: "$sSS10FoundationE18StandardComparatorV7compareySo18NSComparisonResultVSS_SStF", Self: swiftcall.SelfPointer,
@@ -182,49 +241,33 @@ var planSwiftStringStandardComparatorCompare = swiftcall.Plan{
 }
 
 // Compare calls Swift method Swift.String.StandardComparator.compare(_:_:).
-func (v *SwiftStringStandardComparator) Compare(lhs string, rhs string) *ComparisonResult {
+func (v *SwiftStringStandardComparator) Compare(lhs string, rhs string) int {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
 	bp, err := v.lib.bind(planSwiftStringStandardComparatorCompare)
 	if err != nil {
-		return nil
+		return 0
 	}
 	sarg0, err := swiftstring.FromUTF8(lhs)
 	if err != nil {
-		return nil
+		return 0
 	}
 	defer sarg0.Release()
 	sarg1, err := swiftstring.FromUTF8(rhs)
 	if err != nil {
-		return nil
+		return 0
 	}
 	defer sarg1.Release()
 	args := []swiftcall.Arg{
 		{Lo: uintptr(sarg0.CountAndFlags), Hi: sarg0.Object, Kind: swiftcall.KindInt},
 		{Lo: uintptr(sarg1.CountAndFlags), Hi: sarg1.Object, Kind: swiftcall.KindInt},
 	}
-	retType, err := v.lib.lib.TypeByAccessor("$sSo18NSComparisonResultVMa")
-	if err != nil {
-		return nil
-	}
 	res, err := bp.ExecuteOn(v.val, 0, args)
 	if err != nil {
-		return nil
+		return 0
 	}
-	retSize := retType.Layout().Size
-	if retSize > 8 {
-		return nil
-	}
-	retVal, err := v.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
-		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
-		return nil
-	})
-	if err != nil {
-		return nil
-	}
-	return &ComparisonResult{lib: v.lib, val: retVal}
+	return int(res.R1)
 }
 
 // Swift.String.StandardComparator.hash(into:)

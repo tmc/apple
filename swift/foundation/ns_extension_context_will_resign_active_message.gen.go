@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -97,6 +98,35 @@ func (v *NSExtensionContextWillResignActiveMessage) SwiftType() (swiftruntime.Ty
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// NSExtensionContext.WillResignActiveMessage.name
+var planNSExtensionContextWillResignActiveMessageTypeName = swiftcall.Plan{Symbol: "$sSo18NSExtensionContextC10FoundationE23WillResignActiveMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property NSExtensionContext.WillResignActiveMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t NSExtensionContextWillResignActiveMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planNSExtensionContextWillResignActiveMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// NSExtensionContextWillResignActiveMessageName reads Swift property NSExtensionContext.WillResignActiveMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func NSExtensionContextWillResignActiveMessageName() (*ImportedObjectValue, error) {
+	return Default().NSExtensionContextWillResignActiveMessage().Name()
 }
 
 // NSExtensionContext.WillResignActiveMessage.init()

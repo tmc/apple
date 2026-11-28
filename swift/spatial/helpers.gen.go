@@ -30,6 +30,17 @@ func (l *Library) checkAdopt(owned *swiftgo.Value, resolve func() (swiftruntime.
 	return nil
 }
 
+func (l *Library) valArgPtr(v *swiftgo.Value) (swiftcall.Arg, error) {
+	if v == nil {
+		return swiftcall.Arg{}, swiftgo.ErrClosed
+	}
+	p, err := v.PointerFor(l.lib)
+	if err != nil {
+		return swiftcall.Arg{}, err
+	}
+	return swiftcall.Int(uintptr(p)), nil
+}
+
 func validSwiftType(v SwiftValue) (swiftruntime.Type, error) {
 	t, err := v.SwiftType()
 	if err != nil {

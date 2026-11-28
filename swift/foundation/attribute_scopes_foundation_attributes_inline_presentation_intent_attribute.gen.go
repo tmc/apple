@@ -5,9 +5,7 @@
 package foundation
 
 import (
-	"fmt"
 	"runtime"
-	"unsafe"
 
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
@@ -122,43 +120,27 @@ var planAttributeScopesFoundationAttributesInlinePresentationIntentAttributeType
 }
 
 // Value calls Swift method AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute.value(for:).
-func (t AttributeScopesFoundationAttributesInlinePresentationIntentAttributeType) Value(object *NSNumber) (*InlinePresentationIntent, error) {
+func (t AttributeScopesFoundationAttributesInlinePresentationIntentAttributeType) Value(object *NSNumber) (uint64, error) {
 	bp, err := t.lib.bind(planAttributeScopesFoundationAttributesInlinePresentationIntentAttributeTypeValue)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	varg0, err := t.lib.valArgDirect(object.SwiftValue(), planAttributeScopesFoundationAttributesInlinePresentationIntentAttributeTypeValue.Args[0])
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	args := []swiftcall.Arg{
 		varg0,
 	}
-	retType, err := t.lib.lib.TypeByAccessor("$sSo26NSInlinePresentationIntentVMa")
-	if err != nil {
-		return nil, err
-	}
 	res, err := bp.Execute(0, 0, args)
 	runtime.KeepAlive(object.val)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
-	retSize := retType.Layout().Size
-	if retSize > 8 {
-		return nil, fmt.Errorf("direct value size %d exceeds 8 register bytes", retSize)
-	}
-	retVal, err := t.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
-		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	return &InlinePresentationIntent{lib: t.lib, val: retVal}, nil
+	return uint64(res.R1), nil
 }
 
 // AttributeScopesFoundationAttributesInlinePresentationIntentAttributeValue calls Swift method AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute.value(for:).
-func AttributeScopesFoundationAttributesInlinePresentationIntentAttributeValue(object *NSNumber) (*InlinePresentationIntent, error) {
+func AttributeScopesFoundationAttributesInlinePresentationIntentAttributeValue(object *NSNumber) (uint64, error) {
 	return Default().AttributeScopesFoundationAttributesInlinePresentationIntentAttribute().Value(object)
 }

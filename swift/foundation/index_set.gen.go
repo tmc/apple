@@ -205,21 +205,68 @@ func (v *IndexSet) SwiftType() (swiftruntime.Type, error) {
 
 // IndexSet.init(integersIn:)
 var planIndexSetTypeNewIntegersIn = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV10integersInACSnySiG_tcfC", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// NewIntegersIn calls Swift IndexSet.init(integersIn:).
+//
+// Initializes an index set with a range of integers.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/init%28integersin:%29-40cz3 for the Swift documentation.
+func (t IndexSetType) NewIntegersIn(rangeArg [2]int) (*IndexSet, error) {
+	bp, err := t.lib.bind(planIndexSetTypeNewIntegersIn)
+	if err != nil {
+		return nil, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return nil, fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	retType, err := t.lib.lib.TypeByAccessor("$s10Foundation8IndexSetVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.callBoundIndirectValue(bp, nil, retType, args)
+	if err != nil {
+		return nil, err
+	}
+	return &IndexSet{lib: t.lib, val: retVal}, nil
+}
+
+// NewIndexSetIntegersIn calls Swift IndexSet.init(integersIn:).
+//
+// Initializes an index set with a range of integers.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/init%28integersin:%29-40cz3 for the Swift documentation.
+func NewIndexSetIntegersIn(rangeArg [2]int) (*IndexSet, error) {
+	return Default().IndexSet().NewIntegersIn(rangeArg)
+}
+
+// IndexSet.init(integersIn:)
+var planIndexSetTypeNewIntegersInGenericParam = swiftcall.Plan{
 	Symbol: "$s10Foundation8IndexSetV10integersInACx_tcSXRzSi5BoundRtzlufC", IndirectResult: true,
 	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipTake}},
 	Hidden: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 2, Stack: -1}},
 	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
 }
 
-// NewIntegersIn calls Swift IndexSet.init(integersIn:).
+// NewIntegersInGenericParam calls Swift IndexSet.init(integersIn:).
 //
 // Initialize an IndexSet with a range of integers.
 //
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/indexset/init%28integersin:%29-2zs95 for the Swift documentation.
-func (t IndexSetType) NewIntegersIn[R RangeExpression](rangeArg R) (*IndexSet, error) {
-	bp, err := t.lib.bind(planIndexSetTypeNewIntegersIn)
+func (t IndexSetType) NewIntegersInGenericParam[R RangeExpression](rangeArg R) (*IndexSet, error) {
+	bp, err := t.lib.bind(planIndexSetTypeNewIntegersInGenericParam)
 	if err != nil {
 		return nil, err
 	}
@@ -288,15 +335,15 @@ func (t IndexSetType) NewIntegersIn[R RangeExpression](rangeArg R) (*IndexSet, e
 	return &IndexSet{lib: t.lib, val: retVal}, nil
 }
 
-// NewIndexSetIntegersIn calls Swift IndexSet.init(integersIn:).
+// NewIndexSetIntegersInGenericParam calls Swift IndexSet.init(integersIn:).
 //
 // Initialize an IndexSet with a range of integers.
 //
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/indexset/init%28integersin:%29-2zs95 for the Swift documentation.
-func NewIndexSetIntegersIn[R RangeExpression](rangeArg R) (*IndexSet, error) {
-	return Default().IndexSet().NewIntegersIn[R](rangeArg)
+func NewIndexSetIntegersInGenericParam[R RangeExpression](rangeArg R) (*IndexSet, error) {
+	return Default().IndexSet().NewIntegersInGenericParam[R](rangeArg)
 }
 
 // IndexSet.init(integer:)
@@ -464,6 +511,49 @@ func (v *IndexSet) RangeView() *IndexSetRangeView {
 	return nil
 }
 
+// IndexSet.rangeView(of:)
+var planIndexSetRangeViewOf = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV9rangeView2ofAC05RangeE0VSnySiG_tF", Self: swiftcall.SelfPointer, IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// RangeViewOf calls Swift method IndexSet.rangeView(of:).
+//
+// Returns a Range-based view of self.
+//
+// # Swift parameters
+//
+//   - range: A subrange of self to view.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/rangeview%28of:%29-5xqe8 for the Swift documentation.
+func (v *IndexSet) RangeViewOf(rangeArg [2]int) (*IndexSetRangeView, error) {
+	if v == nil || v.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexSetRangeViewOf)
+	if err != nil {
+		return nil, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return nil, fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	retType, err := v.lib.lib.TypeByAccessor("$s10Foundation8IndexSetV9RangeViewVMa")
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, args)
+	if err != nil {
+		return nil, err
+	}
+	return &IndexSetRangeView{lib: v.lib, val: retVal}, nil
+}
+
 // IndexSet.startIndex
 var planIndexSetStartIndex = swiftcall.Plan{Symbol: "$s10Foundation8IndexSetV05startB0AC0B0Vvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
 
@@ -523,6 +613,41 @@ func (v *IndexSet) GetAt(index *IndexSetIndex) int {
 	return int(res.R1)
 }
 
+// IndexSet.count(in:)
+var planIndexSetCountIn = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV5count2inSiSnySiG_tF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// CountIn calls Swift method IndexSet.count(in:).
+//
+// Returns the count of integers in self that intersect range.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/count%28in:%29-v622 for the Swift documentation.
+func (v *IndexSet) CountIn(rangeArg [2]int) (int, error) {
+	if v == nil || v.val == nil {
+		return 0, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexSetCountIn)
+	if err != nil {
+		return 0, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return 0, fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return 0, err
+	}
+	return int(res.R1), nil
+}
+
 // IndexSet.contains(_:)
 var planIndexSetContains = swiftcall.Plan{
 	Symbol: "$s10Foundation8IndexSetV8containsySbSiF", Self: swiftcall.SelfPointer,
@@ -550,27 +675,97 @@ func (v *IndexSet) Contains(integer int) bool {
 
 // IndexSet.contains(integersIn:)
 var planIndexSetContainsIntegersIn = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV8contains10integersInSbSnySiG_tF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ContainsIntegersIn calls Swift method IndexSet.contains(integersIn:).
+//
+// Returns true if self contains all of the integers in range.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/contains%28integersin:%29-sma8 for the Swift documentation.
+func (v *IndexSet) ContainsIntegersIn(rangeArg [2]int) (bool, error) {
+	if v == nil || v.val == nil {
+		return false, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexSetContainsIntegersIn)
+	if err != nil {
+		return false, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return false, fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return false, err
+	}
+	return res.R1&1 != 0, nil
+}
+
+// IndexSet.contains(integersIn:)
+var planIndexSetContainsIntegersInIndexSet = swiftcall.Plan{
 	Symbol: "$s10Foundation8IndexSetV8contains10integersInSbAC_tF", Self: swiftcall.SelfPointer,
 	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}},
 	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
 }
 
-// ContainsIntegersIn calls Swift method IndexSet.contains(integersIn:).
+// ContainsIntegersInIndexSet calls Swift method IndexSet.contains(integersIn:).
 //
 // Returns true if self contains all of the integers in indexSet.
 //
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/indexset/contains%28integersin:%29-9frtv for the Swift documentation.
-func (v *IndexSet) ContainsIntegersIn(indexSet *IndexSet) bool {
+func (v *IndexSet) ContainsIntegersInIndexSet(indexSet *IndexSet) bool {
 	if v == nil || v.val == nil {
 		return false
 	}
-	res, err := v.lib.lib.CallScalar(planIndexSetContainsIntegersIn, v.val, false, swiftgo.ValPtr(indexSet.SwiftValue()))
+	res, err := v.lib.lib.CallScalar(planIndexSetContainsIntegersInIndexSet, v.val, false, swiftgo.ValPtr(indexSet.SwiftValue()))
 	if err != nil {
 		return false
 	}
 	return res.R1&1 != 0
+}
+
+// IndexSet.intersects(integersIn:)
+var planIndexSetIntersects = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV10intersects10integersInSbSnySiG_tF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// Intersects calls Swift method IndexSet.intersects(integersIn:).
+//
+// Returns true if self intersects any of the integers in range.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/intersects%28integersin:%29-3sdmv for the Swift documentation.
+func (v *IndexSet) Intersects(rangeArg [2]int) (bool, error) {
+	if v == nil || v.val == nil {
+		return false, swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexSetIntersects)
+	if err != nil {
+		return false, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return false, fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return false, err
+	}
+	return res.R1&1 != 0, nil
 }
 
 // IndexSet.index(after:)
@@ -802,6 +997,108 @@ func (v *IndexSet) RemoveAll() {
 	_, _ = v.lib.lib.CallScalar(planIndexSetRemoveAll, v.val, false)
 }
 
+// IndexSet.insert(integersIn:)
+var planIndexSetInsertIntegersIn = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV6insert10integersInySnySiG_tF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+}
+
+// InsertIntegersIn calls Swift method IndexSet.insert(integersIn:).
+//
+// Insert a range of integers into the IndexSet.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/insert%28integersin:%29-28eld for the Swift documentation.
+func (v *IndexSet) InsertIntegersIn(rangeArg [2]int) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexSetInsertIntegersIn)
+	if err != nil {
+		return err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// IndexSet.remove(integersIn:)
+var planIndexSetRemoveIntegersIn = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV6remove10integersInySnySiG_tF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+}
+
+// RemoveIntegersIn calls Swift method IndexSet.remove(integersIn:).
+//
+// Remove a range of integers from the IndexSet.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/remove%28integersin:%29-7dhfw for the Swift documentation.
+func (v *IndexSet) RemoveIntegersIn(rangeArg [2]int) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexSetRemoveIntegersIn)
+	if err != nil {
+		return err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// IndexSet.remove(integersIn:)
+var planIndexSetRemoveIntegersInIntRange = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV6remove10integersInySNySiG_tF", Self: swiftcall.SelfPointer,
+	Args: []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+}
+
+// RemoveIntegersInIntRange calls Swift method IndexSet.remove(integersIn:).
+//
+// Remove a range of integers from the IndexSet.
+//
+// Introduced in macOS 10.10.
+//
+// See https://developer.apple.com/documentation/foundation/indexset/remove%28integersin:%29-54370 for the Swift documentation.
+func (v *IndexSet) RemoveIntegersInIntRange(rangeArg [2]int) error {
+	if v == nil || v.val == nil {
+		return swiftgo.ErrClosed
+	}
+	bp, err := v.lib.bind(planIndexSetRemoveIntegersInIntRange)
+	if err != nil {
+		return err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	_, err = bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
 // IndexSet.isEmpty
 var planIndexSetIsEmpty = swiftcall.Plan{Symbol: "$s10Foundation8IndexSetV7isEmptySbvg", Self: swiftcall.SelfPointer, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt}}
 
@@ -953,6 +1250,68 @@ func (t IndexSetType) Equal(lhs *IndexSet, rhs *IndexSet) (bool, error) {
 // Prefer [IndexSet.Equal] when comparing an existing value.
 func IndexSetEqual(lhs *IndexSet, rhs *IndexSet) (bool, error) {
 	return Default().IndexSet().Equal(lhs, rhs)
+}
+
+// IndexSet._conditionallyBridgeFromObjectiveC(_:result:)
+var planIndexSetTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation8IndexSetV34_conditionallyBridgeFromObjectiveC_6resultSbSo07NSIndexC0C_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method IndexSet._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t IndexSetType) ConditionallyBridgeFromObjectiveC(source *NSIndexSet, seed *IndexSet) (*IndexSet, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planIndexSetTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation8IndexSetVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &IndexSet{lib: t.lib, val: value}, nil
+}
+
+// IndexSetConditionallyBridgeFromObjectiveC calls Swift method IndexSet._conditionallyBridgeFromObjectiveC(_:result:).
+func IndexSetConditionallyBridgeFromObjectiveC(x *NSIndexSet, result *IndexSet) (*IndexSet, error) {
+	return Default().IndexSet().ConditionallyBridgeFromObjectiveC(x, result)
 }
 
 // IndexSet._unconditionallyBridgeFromObjectiveC(_:)

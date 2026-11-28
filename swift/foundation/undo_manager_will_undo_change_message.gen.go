@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -97,6 +98,35 @@ func (v *UndoManagerWillUndoChangeMessage) SwiftType() (swiftruntime.Type, error
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// UndoManager.WillUndoChangeMessage.name
+var planUndoManagerWillUndoChangeMessageTypeName = swiftcall.Plan{Symbol: "$sSo13NSUndoManagerC10FoundationE21WillUndoChangeMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property UndoManager.WillUndoChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t UndoManagerWillUndoChangeMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planUndoManagerWillUndoChangeMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// UndoManagerWillUndoChangeMessageName reads Swift property UndoManager.WillUndoChangeMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func UndoManagerWillUndoChangeMessageName() (*ImportedObjectValue, error) {
+	return Default().UndoManagerWillUndoChangeMessage().Name()
 }
 
 // UndoManager.WillUndoChangeMessage.init()

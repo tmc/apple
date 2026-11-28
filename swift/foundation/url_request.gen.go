@@ -179,11 +179,11 @@ var planURLRequestTypeNewURLCachePolicyTimeoutInterval = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/init%28url:cachepolicy:timeoutinterval:%29 for the Swift documentation.
-func (t URLRequestType) NewURLCachePolicyTimeoutInterval(url *URL, cachePolicy *NSURLRequestCachePolicy, timeoutInterval float64) *URLRequest {
+func (t URLRequestType) NewURLCachePolicyTimeoutInterval(url *URL, cachePolicy uint64, timeoutInterval float64) *URLRequest {
 	if err := t.lib.ready(); err != nil {
 		return nil
 	}
-	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURLCachePolicyTimeoutInterval, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.ValDirect(cachePolicy.SwiftValue()), swiftgo.RawArg(swiftcall.Float64(timeoutInterval)))
+	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURLCachePolicyTimeoutInterval, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.RawArg(swiftcall.Int(uintptr(cachePolicy))), swiftgo.RawArg(swiftcall.Float64(timeoutInterval)))
 	if err != nil {
 		t.lib.recordError(err)
 		return nil
@@ -204,7 +204,7 @@ func (t URLRequestType) NewURLCachePolicyTimeoutInterval(url *URL, cachePolicy *
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/init%28url:cachepolicy:timeoutinterval:%29 for the Swift documentation.
-func NewURLRequestURLCachePolicyTimeoutInterval(url *URL, cachePolicy *NSURLRequestCachePolicy, timeoutInterval float64) *URLRequest {
+func NewURLRequestURLCachePolicyTimeoutInterval(url *URL, cachePolicy uint64, timeoutInterval float64) *URLRequest {
 	return Default().URLRequest().NewURLCachePolicyTimeoutInterval(url, cachePolicy, timeoutInterval)
 }
 
@@ -265,12 +265,12 @@ func NewURLRequestURL(url *URL) *URLRequest {
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/init%28url:cachepolicy:timeoutinterval:%29 for the Swift documentation.
-func (t URLRequestType) NewURLCachePolicy(url *URL, cachePolicy *NSURLRequestCachePolicy) *URLRequest {
+func (t URLRequestType) NewURLCachePolicy(url *URL, cachePolicy uint64) *URLRequest {
 	var _swiftDefault2 float64 = 6.000000e+01
 	if err := t.lib.ready(); err != nil {
 		return nil
 	}
-	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURLCachePolicyTimeoutInterval, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.ValDirect(cachePolicy.SwiftValue()), swiftgo.RawArg(swiftcall.Float64(_swiftDefault2)))
+	res, err := t.lib.lib.CallIndirectValue(planURLRequestTypeNewURLCachePolicyTimeoutInterval, "$s10Foundation10URLRequestVMa", swiftgo.ValTakePtr(url.SwiftValue()), swiftgo.RawArg(swiftcall.Int(uintptr(cachePolicy))), swiftgo.RawArg(swiftcall.Float64(_swiftDefault2)))
 	if err != nil {
 		t.lib.recordError(err)
 		return nil
@@ -291,7 +291,7 @@ func (t URLRequestType) NewURLCachePolicy(url *URL, cachePolicy *NSURLRequestCac
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/init%28url:cachepolicy:timeoutinterval:%29 for the Swift documentation.
-func NewURLRequestURLCachePolicy(url *URL, cachePolicy *NSURLRequestCachePolicy) *URLRequest {
+func NewURLRequestURLCachePolicy(url *URL, cachePolicy uint64) *URLRequest {
 	return Default().URLRequest().NewURLCachePolicy(url, cachePolicy)
 }
 
@@ -398,11 +398,11 @@ var planURLRequestSetCachePolicy = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/cachepolicy-swift.property for the Swift documentation.
-func (v *URLRequest) SetCachePolicy(newValue *NSURLRequestCachePolicy) {
+func (v *URLRequest) SetCachePolicy(newValue uint64) {
 	if v == nil || v.val == nil {
 		return
 	}
-	_, _ = v.lib.lib.CallScalar(planURLRequestSetCachePolicy, v.val, false, swiftgo.ValDirect(newValue.SwiftValue()))
+	_, _ = v.lib.lib.CallScalar(planURLRequestSetCachePolicy, v.val, false, swiftgo.RawArg(swiftcall.Int(uintptr(newValue))))
 }
 
 // URLRequest.cachePolicy
@@ -415,14 +415,15 @@ var planURLRequestCachePolicy = swiftcall.Plan{Symbol: "$s10Foundation10URLReque
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/cachepolicy-swift.property for the Swift documentation.
-func (v *URLRequest) CachePolicy() *NSURLRequestCachePolicy {
+func (v *URLRequest) CachePolicy() uint64 {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planURLRequestCachePolicy, "$sSo23NSURLRequestCachePolicyVMa", 8); err == nil {
-		return &NSURLRequestCachePolicy{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planURLRequestCachePolicy, v.val, false)
+	if err != nil {
+		return 0
 	}
-	return nil
+	return uint64(res.R1)
 }
 
 // URLRequest.timeoutInterval set
@@ -587,11 +588,11 @@ var planURLRequestSetNetworkServiceType = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/networkservicetype-swift.property for the Swift documentation.
-func (v *URLRequest) SetNetworkServiceType(newValue *NSURLRequestNetworkServiceType) {
+func (v *URLRequest) SetNetworkServiceType(newValue uint64) {
 	if v == nil || v.val == nil {
 		return
 	}
-	_, _ = v.lib.lib.CallScalar(planURLRequestSetNetworkServiceType, v.val, false, swiftgo.ValDirect(newValue.SwiftValue()))
+	_, _ = v.lib.lib.CallScalar(planURLRequestSetNetworkServiceType, v.val, false, swiftgo.RawArg(swiftcall.Int(uintptr(newValue))))
 }
 
 // URLRequest.networkServiceType
@@ -610,14 +611,15 @@ var planURLRequestNetworkServiceType = swiftcall.Plan{Symbol: "$s10Foundation10U
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/networkservicetype-swift.property for the Swift documentation.
-func (v *URLRequest) NetworkServiceType() *NSURLRequestNetworkServiceType {
+func (v *URLRequest) NetworkServiceType() uint64 {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planURLRequestNetworkServiceType, "$sSo30NSURLRequestNetworkServiceTypeVMa", 8); err == nil {
-		return &NSURLRequestNetworkServiceType{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planURLRequestNetworkServiceType, v.val, false)
+	if err != nil {
+		return 0
 	}
-	return nil
+	return uint64(res.R1)
 }
 
 // URLRequest.allowsCellularAccess set
@@ -829,11 +831,11 @@ var planURLRequestSetAttribution = swiftcall.Plan{
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/attribution-swift.property for the Swift documentation.
-func (v *URLRequest) SetAttribution(newValue *NSURLRequestAttribution) {
+func (v *URLRequest) SetAttribution(newValue uint64) {
 	if v == nil || v.val == nil {
 		return
 	}
-	_, _ = v.lib.lib.CallScalar(planURLRequestSetAttribution, v.val, false, swiftgo.ValDirect(newValue.SwiftValue()))
+	_, _ = v.lib.lib.CallScalar(planURLRequestSetAttribution, v.val, false, swiftgo.RawArg(swiftcall.Int(uintptr(newValue))))
 }
 
 // URLRequest.attribution
@@ -850,14 +852,15 @@ var planURLRequestAttribution = swiftcall.Plan{Symbol: "$s10Foundation10URLReque
 // Introduced in macOS 12.0.
 //
 // See https://developer.apple.com/documentation/foundation/urlrequest/attribution-swift.property for the Swift documentation.
-func (v *URLRequest) Attribution() *NSURLRequestAttribution {
+func (v *URLRequest) Attribution() uint64 {
 	if v == nil || v.val == nil {
-		return nil
+		return 0
 	}
-	if res, err := v.lib.lib.CallValueOn(v.val, false, planURLRequestAttribution, "$sSo23NSURLRequestAttributionVMa", 8); err == nil {
-		return &NSURLRequestAttribution{lib: v.lib, val: res}
+	res, err := v.lib.lib.CallScalar(planURLRequestAttribution, v.val, false)
+	if err != nil {
+		return 0
 	}
-	return nil
+	return uint64(res.R1)
 }
 
 // URLRequest.requiresDNSSECValidation set
@@ -1630,6 +1633,68 @@ func (v *URLRequest) CustomMirror() *Mirror {
 		return &Mirror{lib: v.lib, val: res}
 	}
 	return nil
+}
+
+// URLRequest._conditionallyBridgeFromObjectiveC(_:result:)
+var planURLRequestTypeConditionallyBridgeFromObjectiveC = swiftcall.Plan{
+	Symbol: "$s10Foundation10URLRequestV34_conditionallyBridgeFromObjectiveC_6resultSbSo12NSURLRequestC_ACSgztFZ",
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Ownership: swiftcall.OwnershipBorrow}, {Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 1, Stack: -1, InOut: true}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt},
+}
+
+// ConditionallyBridgeFromObjectiveC calls Swift method URLRequest._conditionallyBridgeFromObjectiveC(_:result:). The seed stays owned by the caller. A false Swift result returns nil.
+func (t URLRequestType) ConditionallyBridgeFromObjectiveC(source *NSURLRequest, seed *URLRequest) (*URLRequest, error) {
+	if source == nil || source.val == nil {
+		return nil, swiftgo.ErrClosed
+	}
+	bp, err := t.lib.bind(planURLRequestTypeConditionallyBridgeFromObjectiveC)
+	if err != nil {
+		return nil, err
+	}
+	elemType, err := t.lib.lib.TypeByAccessor("$s10Foundation10URLRequestVMa")
+	if err != nil {
+		return nil, err
+	}
+	var initial *swiftgo.Value
+	if seed != nil {
+		if seed.val == nil {
+			return nil, swiftgo.ErrClosed
+		}
+		initial = seed.val
+	}
+	storage, err := t.lib.lib.WrapOptionalValue(elemType, initial)
+	if err != nil {
+		return nil, err
+	}
+	defer storage.Destroy()
+	var ok bool
+	err = source.val.BorrowFor(t.lib.lib, func(ptr unsafe.Pointer) error {
+		handle := *(*uintptr)(ptr)
+		if handle == 0 {
+			return swiftgo.ErrClosed
+		}
+		res, err := bp.Execute(0, 0, []swiftcall.Arg{swiftcall.Int(handle), swiftcall.Int(uintptr(storage.Pointer()))})
+		ok = res.R1&1 != 0
+		return err
+	})
+	if err != nil || !ok {
+		return nil, err
+	}
+	payload, present, err := storage.OptionalTake(elemType)
+	if err != nil || !present {
+		return nil, err
+	}
+	value, err := t.lib.lib.Adopt(payload)
+	if err != nil {
+		_ = payload.Destroy()
+		return nil, err
+	}
+	return &URLRequest{lib: t.lib, val: value}, nil
+}
+
+// URLRequestConditionallyBridgeFromObjectiveC calls Swift method URLRequest._conditionallyBridgeFromObjectiveC(_:result:).
+func URLRequestConditionallyBridgeFromObjectiveC(input *NSURLRequest, result *URLRequest) (*URLRequest, error) {
+	return Default().URLRequest().ConditionallyBridgeFromObjectiveC(input, result)
 }
 
 // URLRequest._unconditionallyBridgeFromObjectiveC(_:)

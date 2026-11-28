@@ -593,6 +593,33 @@ func (v *DecimalFormatStyle) Notation(notation *DecimalFormatStyleConfigurationN
 	return nil
 }
 
+// Decimal.FormatStyle.format(_:)
+var planDecimalFormatStyleFormat = swiftcall.Plan{
+	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV6formatySSABF", Self: swiftcall.SelfPointer,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 3}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Count: 2, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease},
+}
+
+// Format calls Swift method Decimal.FormatStyle.format(_:).
+func (v *DecimalFormatStyle) Format(value Decimal) string {
+	if v == nil || v.val == nil {
+		return ""
+	}
+	bp, err := v.lib.bind(planDecimalFormatStyleFormat)
+	if err != nil {
+		return ""
+	}
+	args := []swiftcall.Arg{
+		{Lo: uintptr(value.Lane0), Hi: uintptr(value.Lane1), W3: uintptr(value.Lane2), Kind: swiftcall.KindInt},
+	}
+	res, err := bp.ExecuteOn(v.val, 0, args)
+	if err != nil {
+		return ""
+	}
+	strOut, _ := swiftgo.DecodeStringResult(res.R1, res.R2, true)
+	return strOut
+}
+
 // Decimal.FormatStyle.locale(_:)
 var planDecimalFormatStyleLocaleLocale = swiftcall.Plan{
 	Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV6localeyAeC6LocaleVF", Self: swiftcall.SelfPointer, IndirectResult: true,
@@ -727,6 +754,29 @@ func (v *DecimalFormatStyle) HashValue() (int, error) {
 		return 0, err
 	}
 	return int(res.R1), nil
+}
+
+// Decimal.FormatStyle.parseStrategy
+var planDecimalFormatStyleParseStrategy = swiftcall.Plan{Symbol: "$sSo9NSDecimala10FoundationE11FormatStyleV13parseStrategyAbCE05ParseF0Vy_AEGvg", Self: swiftcall.SelfPointer, IndirectResult: true, Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy}}
+
+// ParseStrategy reads Swift property Decimal.FormatStyle.parseStrategy.
+func (v *DecimalFormatStyle) ParseStrategy() *DecimalParseStrategyDecimalFormatStyle {
+	if v == nil || v.val == nil {
+		return nil
+	}
+	bp, err := v.lib.bind(planDecimalFormatStyleParseStrategy)
+	if err != nil {
+		return nil
+	}
+	retType, err := v.lib.lib.TypeByMangledName("So9NSDecimala10FoundationE13ParseStrategyVy_AbCE11FormatStyleVG")
+	if err != nil {
+		return nil
+	}
+	retVal, err := v.lib.callBoundIndirectValue(bp, v.val, retType, nil)
+	if err != nil {
+		return nil
+	}
+	return &DecimalParseStrategyDecimalFormatStyle{lib: v.lib, val: retVal}
 }
 
 // Foundation.ParseableFormatStyle.number

@@ -5,6 +5,8 @@
 package foundationmodels
 
 import (
+	"fmt"
+
 	"github.com/tmc/swiftgo"
 	"github.com/tmc/swiftgo/swiftcall"
 	"github.com/tmc/swiftgo/swiftruntime"
@@ -254,4 +256,69 @@ func (t GenerationGuideIntType) Maximum(value int) (*GenerationGuideInt, error) 
 // See https://developer.apple.com/documentation/foundationmodels/generationguide/maximum%28_:%29-39jvl for the Swift documentation.
 func GenerationGuideIntMaximum(value int) (*GenerationGuideInt, error) {
 	return Default().GenerationGuideInt().Maximum(value)
+}
+
+// FoundationModels.GenerationGuide<Swift.Int>.range(_:)
+var planGenerationGuideIntTypeRange = swiftcall.Plan{
+	Symbol: "$s16FoundationModels15GenerationGuideVAASiRszlE5rangeyACySiGSNySiGFZ", IndirectResult: true,
+	Args:   []swiftcall.ArgSpec{{Kind: swiftcall.KindInt, Width: 8, Align: 8, Reg: 0, Stack: -1, Count: 2}},
+	Result: swiftcall.ResultSpec{Kind: swiftcall.ResultNone, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupDestroy},
+}
+
+// Range calls Swift method FoundationModels.GenerationGuide<Swift.Int>.range(_:).
+//
+// Enforces values fall within a range.
+//
+// Use a range generation guide — whose bounds are inclusive — to ensure the model produces a value that falls within a range. For example, you can specify that the level of characters in your game are between 1 and 100:
+//
+// Introduced in macOS 26.0.
+//
+// See https://developer.apple.com/documentation/foundationmodels/generationguide/range%28_:%29-1es6b for the Swift documentation.
+func (t GenerationGuideIntType) Range(rangeArg [2]int) (*GenerationGuideInt, error) {
+	bp, err := t.lib.bind(planGenerationGuideIntTypeRange)
+	if err != nil {
+		return nil, err
+	}
+	if rangeArg[0] > rangeArg[1] {
+		return nil, fmt.Errorf("invalid Swift range bounds")
+	}
+	args := []swiftcall.Arg{
+		{Kind: swiftcall.KindInt, Lo: uintptr(rangeArg[0]), Hi: uintptr(rangeArg[1])},
+	}
+	retTypeAcc, err := t.lib.lib.Resolve("$s16FoundationModels15GenerationGuideVMa")
+	if err != nil {
+		return nil, err
+	}
+	retTypeRT, err := t.lib.lib.Runtime()
+	if err != nil {
+		return nil, err
+	}
+	retTypeGenArgs := make([]uintptr, 0, 1)
+	retTypeArg0, err := retTypeRT.TypeByMangledName("Si")
+	if err != nil {
+		return nil, err
+	}
+	retTypeGenArgs = append(retTypeGenArgs, retTypeArg0.Pointer())
+	retType, err := retTypeRT.InstantiateGeneric(retTypeAcc, retTypeGenArgs...)
+	if err != nil {
+		return nil, err
+	}
+	retVal, err := t.lib.callBoundIndirectValue(bp, nil, retType, args)
+	if err != nil {
+		return nil, err
+	}
+	return &GenerationGuideInt{lib: t.lib, val: retVal}, nil
+}
+
+// GenerationGuideIntRange calls Swift method FoundationModels.GenerationGuide<Swift.Int>.range(_:).
+//
+// Enforces values fall within a range.
+//
+// Use a range generation guide — whose bounds are inclusive — to ensure the model produces a value that falls within a range. For example, you can specify that the level of characters in your game are between 1 and 100:
+//
+// Introduced in macOS 26.0.
+//
+// See https://developer.apple.com/documentation/foundationmodels/generationguide/range%28_:%29-1es6b for the Swift documentation.
+func GenerationGuideIntRange(rangeArg [2]int) (*GenerationGuideInt, error) {
+	return Default().GenerationGuideInt().Range(rangeArg)
 }

@@ -120,40 +120,24 @@ var planNSKeyValueObservedChangeKind = swiftcall.Plan{
 // Introduced in macOS 10.10.
 //
 // See https://developer.apple.com/documentation/foundation/nskeyvalueobservedchange/kind-swift.property for the Swift documentation.
-func (v *NSKeyValueObservedChange[Value]) Kind() (*NSKeyValueChange, error) {
+func (v *NSKeyValueObservedChange[Value]) Kind() (uint64, error) {
 	if v == nil || v.val == nil {
-		return nil, swiftgo.ErrClosed
+		return 0, swiftgo.ErrClosed
 	}
 	bp, err := v.lib.bind(planNSKeyValueObservedChangeKind)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
 	if !v.typeArgs[0].Valid() {
-		return nil, swiftgo.ErrClosed
+		return 0, swiftgo.ErrClosed
 	}
 	hidden := make([]uintptr, 0, 1)
 	hidden = append(hidden, v.val.Type().Pointer())
-	retType, err := v.lib.lib.TypeByAccessor("$sSo16NSKeyValueChangeVMa")
-	if err != nil {
-		return nil, err
-	}
 	res, err := bp.ExecuteOn(v.val, 0, nil, hidden...)
 	if err != nil {
-		return nil, err
+		return 0, err
 	}
-	retSize := retType.Layout().Size
-	if retSize > 8 {
-		return nil, fmt.Errorf("direct value size %d exceeds 8 register bytes", retSize)
-	}
-	retVal, err := v.lib.lib.NewValue(retType, func(dst unsafe.Pointer) error {
-		words := [4]uintptr{res.R1, res.R2, res.R3, res.R4}
-		copy(unsafe.Slice((*byte)(dst), retSize), unsafe.Slice((*byte)(unsafe.Pointer(&words[0])), retSize))
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	return &NSKeyValueChange{lib: v.lib, val: retVal}, nil
+	return uint64(res.R1), nil
 }
 
 // NSKeyValueObservedChange.indexes

@@ -5,6 +5,7 @@
 package foundation
 
 import (
+	"fmt"
 	"runtime"
 	"unsafe"
 
@@ -89,6 +90,35 @@ func (v *HTTPCookieStorageCookiesChangedMessage) SwiftType() (swiftruntime.Type,
 		return swiftruntime.Type{}, swiftgo.ErrClosed
 	}
 	return v.val.Type(), nil
+}
+
+// HTTPCookieStorage.CookiesChangedMessage.name
+var planHTTPCookieStorageCookiesChangedMessageTypeName = swiftcall.Plan{Symbol: "$sSo19NSHTTPCookieStorageC10FoundationE21CookiesChangedMessageV4nameSo18NSNotificationNameavgZ", Result: swiftcall.ResultSpec{Kind: swiftcall.ResultInt, Ownership: swiftcall.OwnershipTake, Cleanup: swiftcall.CleanupRelease}}
+
+// Name reads Swift property HTTPCookieStorage.CookiesChangedMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func (t HTTPCookieStorageCookiesChangedMessageType) Name() (*ImportedObjectValue, error) {
+	if !swiftgo.MacOSAtLeast(26, 0) {
+		return nil, swiftgo.ErrUnavailable
+	}
+	bp, err := t.lib.bind(planHTTPCookieStorageCookiesChangedMessageTypeName)
+	if err != nil {
+		return nil, err
+	}
+	res, err := bp.Execute(0, 0, nil)
+	if err != nil {
+		return nil, err
+	}
+	if res.R1 == 0 {
+		return nil, fmt.Errorf("nonoptional imported object value returned nil")
+	}
+	return newImportedObjectValue(res.R1, "Foundation.NSNotification.Name"), nil
+}
+
+// HTTPCookieStorageCookiesChangedMessageName reads Swift property HTTPCookieStorage.CookiesChangedMessage.name.
+// Requires macOS 26 or later; returns [swiftgo.ErrUnavailable] on older releases.
+func HTTPCookieStorageCookiesChangedMessageName() (*ImportedObjectValue, error) {
+	return Default().HTTPCookieStorageCookiesChangedMessage().Name()
 }
 
 // HTTPCookieStorage.CookiesChangedMessage.init()

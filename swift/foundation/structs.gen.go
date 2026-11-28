@@ -4,6 +4,158 @@
 
 package foundation
 
+// Decimal passes the Swift Foundation.Decimal record as ordered ABI lanes.
+//
+// A structure representing a base-10 number.
+//
+// # Creating an empty decimal
+//
+//   - init()
+//
+// # Creating a decimal from components
+//
+//   - init(sign:exponent:significand:)
+//
+// # Creating a decimal from a floating point number
+//
+//   - init(_:)
+//
+// # Creating a decimal from an integer
+//
+//   - init(_:)
+//   - init(_:)
+//   - init(_:)
+//   - init(_:)
+//   - init(_:)
+//
+// # Creating a decimal from an unsigned integer
+//
+//   - init(_:)
+//   - init(_:)
+//   - init(_:)
+//   - init(_:)
+//   - init(_:)
+//
+// # Creating a decimal from another decimal
+//
+//   - init(signOf:magnitudeOf:)
+//   - NSDecimalCopy(_:_:)
+//
+// # Creating a decimal by parsing a string
+//
+//   - init(_:format:lenient:)
+//   - init(_:format:lenient:)
+//   - init(_:format:lenient:)
+//   - init(string:locale:)
+//   - init(_:strategy:)
+//   - Decimal.ParseStrategy
+//
+// # Performing arithmetic
+//
+//   - pow(_:_:)
+//
+// # Performing arithmetic using references
+//
+//   - NSDecimalCompact(_:)
+//   - NSDecimalAdd(_:_:_:_:)
+//   - NSDecimalSubtract(_:_:_:_:)
+//   - NSDecimalDivide(_:_:_:_:)
+//   - NSDecimalMultiply(_:_:_:_:)
+//   - NSDecimalMultiplyByPowerOf10(_:_:_:_:)
+//   - NSDecimalRound(_:_:_:_:)
+//   - NSDecimalPower(_:_:_:_:)
+//   - NSDecimalNormalize(_:_:_:)
+//   - Decimal.RoundingMode
+//   - NSDecimalNumber.RoundingMode
+//   - Decimal.CalculationError
+//   - NSDecimalNumber.CalculationError
+//
+// # Getting a decimal’s characteristics
+//
+//   - sign
+//   - exponent
+//   - significand
+//   - floatingPointClass
+//   - isCanonical
+//   - isFinite
+//   - isInfinite
+//   - isNaN
+//   - isNormal
+//   - isSignMinus
+//   - isSignaling
+//   - isSignalingNaN
+//   - isSubnormal
+//   - isZero
+//   - nextDown
+//   - nextUp
+//   - ulp
+//
+// # Getting particular decimals
+//
+//   - greatestFiniteMagnitude
+//   - leastFiniteMagnitude
+//   - leastNonzeroMagnitude
+//   - leastNormalMagnitude
+//   - pi
+//   - nan
+//   - quietNaN
+//   - radix
+//   - NSDecimalMaxSize
+//   - NSDecimalNoScale
+//
+// # Formatting decimals
+//
+//   - formatted()
+//   - formatted(_:)
+//   - Decimal.FormatStyle
+//
+// # Converting between decimals and strings
+//
+//   - NSDecimalString(_:_:)
+//
+// # Comparing decimals
+//
+//   - isEqual(to:)
+//   - isLess(than:)
+//   - isLessThanOrEqualTo(_:)
+//   - isTotallyOrdered(belowOrEqualTo:)
+//   - NSDecimalCompare(_:_:)
+//
+// # Using reference types
+//
+//   - NSDecimalNumber
+//
+// # Supporting Types
+//
+//   - Decimal.FormatStyle
+//
+// # Operators
+//
+//   - /(_:_:)
+//   - /=(_:_:)
+//
+// # Instance Methods
+//
+//   - add(_:)
+//   - divide(by:)
+//   - multiply(by:)
+//   - subtract(_:)
+//
+// Introduced in macOS 10.0.
+//
+// See https://developer.apple.com/documentation/foundation/decimal for the Swift documentation.
+type Decimal struct {
+	Lane0 uint64
+	Lane1 uint64
+	Lane2 uint32
+}
+
+// NSRange2 passes the Swift Foundation._NSRange record as ordered ABI lanes.
+type NSRange2 struct {
+	Lane0 int
+	Lane1 int
+}
+
 // CGPoint represents the @frozen Swift CoreFoundation.CGPoint value struct.
 type CGPoint struct {
 	X float64
@@ -102,3 +254,9 @@ type NSSize struct {
 
 // CGAffineTransform represents the Swift CoreFoundation.CGAffineTransform record in memory order.
 type CGAffineTransform [6]float64
+
+// NSRange passes the Swift Foundation.NSRange record as ordered ABI lanes.
+type NSRange struct {
+	Lane0 int
+	Lane1 int
+}

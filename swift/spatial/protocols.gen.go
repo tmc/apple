@@ -624,3 +624,14 @@ type ProjectiveTransformable3DFloat interface {
 func (l *Library) ProjectiveTransformable3DFloatProtocol() (swiftruntime.Protocol, error) {
 	return l.Protocol("$s7Spatial30ProjectiveTransformable3DFloatMp")
 }
+
+// BinaryFloatingPoint is the Go constraint interface for Swift Swift.BinaryFloatingPoint conformers.
+type BinaryFloatingPoint interface {
+	SwiftValue() *swiftgo.Value
+	SwiftType() (swiftruntime.Type, error)
+}
+
+// BinaryFloatingPointProtocol returns the Swift protocol descriptor for Swift.BinaryFloatingPoint.
+func (l *Library) BinaryFloatingPointProtocol() (swiftruntime.Protocol, error) {
+	return l.Protocol("$sSBMp")
+}
