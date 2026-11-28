@@ -177,6 +177,7 @@ func LoadPlan(path string, opts PlanOptions) (*Plan, error) {
 	}
 
 	cfg := coreml.NewMLModelConfiguration()
+	defer cfg.Release()
 	cfg.SetComputeUnits(units)
 
 	timeout := opts.Timeout
@@ -436,7 +437,9 @@ func SupportStateForValidationMessage(message string) SupportState {
 	if matcher.GetID() == 0 {
 		return 0
 	}
-	return SupportState(matcher.MatchingSupportStateForValidationMessage(foundation.NewStringWithString(message)))
+	nsMsg := foundation.NewStringWithString(message)
+	defer nsMsg.Release()
+	return SupportState(matcher.MatchingSupportStateForValidationMessage(nsMsg))
 }
 
 // SupportStatePatterns returns the framework's current support-state regex patterns.

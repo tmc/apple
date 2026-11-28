@@ -42,9 +42,11 @@ type SurfaceSlab struct {
 	surface iosurface.IOSurfaceRef
 	buffer  metal.MTLBufferObject
 	size    int
+	poolKey int
 	owned   bool
 
 	mu     sync.Mutex
+	inPool bool
 	closed bool
 }
 
@@ -135,6 +137,9 @@ func (p *SurfacePool) Acquire(size int) (*SurfaceSlab, error) {
 		slab := list[len(list)-1]
 		p.free[allocSize] = list[:len(list)-1]
 		p.mu.Unlock()
+		slab.mu.Lock()
+		slab.inPool = false
+		slab.mu.Unlock()
 		return slab, nil
 	}
 	p.mu.Unlock()
@@ -153,6 +158,7 @@ func (p *SurfacePool) Acquire(size int) (*SurfaceSlab, error) {
 		surface: surf,
 		buffer:  buf,
 		size:    actualSize,
+		poolKey: allocSize,
 		owned:   true,
 	}, nil
 }
@@ -288,7 +294,8 @@ func (s *SurfaceSlab) Verify() error {
 
 // Release returns an owned slab to its SurfacePool for reuse. If the slab is
 // not owned (created via [SurfacePool.Wrap]) or the pool is already closed,
-// Release closes the slab.
+// Release closes the slab. Calling Release multiple times is safe and
+// idempotent.
 func (s *SurfaceSlab) Release() {
 	if s == nil {
 		return
@@ -298,10 +305,11 @@ func (s *SurfaceSlab) Release() {
 		return
 	}
 	s.mu.Lock()
-	if s.closed {
+	if s.closed || s.inPool {
 		s.mu.Unlock()
 		return
 	}
+	s.inPool = true
 	s.mu.Unlock()
 
 	p := s.pool
@@ -311,7 +319,7 @@ func (s *SurfaceSlab) Release() {
 		s.Close()
 		return
 	}
-	p.free[s.size] = append(p.free[s.size], s)
+	p.free[s.poolKey] = append(p.free[s.poolKey], s)
 	p.mu.Unlock()
 }
 

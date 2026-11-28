@@ -6,13 +6,14 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"strings"
 	"time"
 )
 
 // SystemReplayerAppPath is the standard macOS system path for the headless Metal replayer.
 const SystemReplayerAppPath = "/System/Library/CoreServices/MTLReplayer.app/Contents/MacOS/MTLReplayer"
+
+var replayerPath = SystemReplayerAppPath
 
 var (
 	// ErrReplayerUnavailable indicates MTLReplayer is not present on this system.
@@ -33,9 +34,9 @@ type Options struct {
 
 // Available checks if the system MTLReplayer binary exists and is executable.
 func Available() error {
-	info, err := os.Stat(SystemReplayerAppPath)
+	info, err := os.Stat(replayerPath)
 	if err != nil || info.IsDir() {
-		return fmt.Errorf("%w at %s", ErrReplayerUnavailable, SystemReplayerAppPath)
+		return fmt.Errorf("%w at %s", ErrReplayerUnavailable, replayerPath)
 	}
 	return nil
 }
@@ -52,13 +53,17 @@ func Replay(ctx context.Context, capturePath string, opts Options) (*ReplayRepor
 	}
 
 	outDir := opts.OutputDirectory
+	createdTempDir := false
 	if outDir == "" {
-		outDir = filepath.Join(os.TempDir(), fmt.Sprintf("gpureplay_%d", time.Now().UnixNano()))
-	}
-	if err := os.MkdirAll(outDir, 0755); err != nil {
+		outDir, err = os.MkdirTemp("", "gpureplay_*")
+		if err != nil {
+			return nil, fmt.Errorf("gpureplay: create temp output dir: %w", err)
+		}
+		createdTempDir = true
+	} else if err := os.MkdirAll(outDir, 0o755); err != nil {
 		return nil, fmt.Errorf("gpureplay: create output dir: %w", err)
 	}
-	if !opts.KeepRawPayload {
+	if createdTempDir && !opts.KeepRawPayload {
 		defer os.RemoveAll(outDir)
 	}
 
@@ -70,7 +75,7 @@ func Replay(ctx context.Context, capturePath string, opts Options) (*ReplayRepor
 	ctxTimeout, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctxTimeout, SystemReplayerAppPath,
+	cmd := exec.CommandContext(ctxTimeout, replayerPath,
 		"-include-profiling-data",
 		"-capture-path", capturePath,
 		"-output", outDir,
@@ -81,22 +86,51 @@ func Replay(ctx context.Context, capturePath string, opts Options) (*ReplayRepor
 		return nil, fmt.Errorf("gpureplay: replay command failed (%w): %s", err, string(outBytes))
 	}
 
-	report := &ReplayReport{
-		RawOutputPath: outDir,
+	rawPath := outDir
+	if createdTempDir && !opts.KeepRawPayload {
+		rawPath = ""
 	}
-
-	// Parse stream output text if available
-	outputStr := string(outBytes)
-	for _, line := range strings.Split(outputStr, "\n") {
-		trimmed := strings.TrimSpace(line)
-		if strings.Contains(trimmed, "kernel:") || strings.Contains(trimmed, "dispatch:") {
-			report.KernelTimings = append(report.KernelTimings, KernelTiming{
-				Name:          trimmed,
-				Duration:      time.Millisecond,
-				DispatchCount: 1,
-			})
-		}
+	report := &ReplayReport{
+		RawOutputPath: rawPath,
+		KernelTimings: parseReplayOutput(string(outBytes)),
+	}
+	for _, kt := range report.KernelTimings {
+		report.TotalGPUActiveTime += kt.Duration
 	}
 
 	return report, nil
+}
+
+// parseReplayOutput extracts kernel/dispatch entries from MTLReplayer text output.
+// If a line contains a parseable duration token (such as "1.25ms" or "420us"),
+// that duration is recorded; otherwise Duration is left zero (unmeasured).
+func parseReplayOutput(output string) []KernelTiming {
+	var timings []KernelTiming
+	for _, line := range strings.Split(output, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if !strings.Contains(trimmed, "kernel:") && !strings.Contains(trimmed, "dispatch:") {
+			continue
+		}
+		dur := parseDurationFromLine(trimmed)
+		timings = append(timings, KernelTiming{
+			Name:            trimmed,
+			Duration:        dur,
+			DispatchCount:   1,
+			AverageDuration: dur,
+		})
+	}
+	return timings
+}
+
+func parseDurationFromLine(line string) time.Duration {
+	for _, field := range strings.Fields(line) {
+		tok := strings.Trim(field, ",;()[]")
+		if _, after, ok := strings.Cut(tok, "="); ok {
+			tok = after
+		}
+		if d, err := time.ParseDuration(tok); err == nil && d > 0 {
+			return d
+		}
+	}
+	return 0
 }

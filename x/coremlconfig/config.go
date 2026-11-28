@@ -31,6 +31,17 @@ func NewConfig() *Config {
 	return &Config{raw: cfg}
 }
 
+// Close releases the underlying MLModelConfiguration.
+// Calling Close multiple times is safe.
+func (c *Config) Close() error {
+	if c == nil || c.raw.ID == 0 {
+		return nil
+	}
+	c.raw.Release()
+	c.raw = coreml.MLModelConfiguration{}
+	return nil
+}
+
 // SetComputeUnits sets which processing units the model may use.
 func (c *Config) SetComputeUnits(units coreml.MLComputeUnits) {
 	if c == nil || c.raw.ID == 0 {

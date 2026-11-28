@@ -168,4 +168,13 @@ func TestConfigNilAndZeroSafety(t *testing.T) {
 	// Ensure SetRootModelURL(nil) does not panic on a live Config.
 	live := NewConfig()
 	live.SetRootModelURL(nil)
+	if err := live.Close(); err != nil {
+		t.Fatalf("first Close: %v", err)
+	}
+	if err := live.Close(); err != nil {
+		t.Fatalf("second Close: %v", err)
+	}
+	if live.Raw().ID != 0 {
+		t.Errorf("Raw().ID after Close = %v, want 0", live.Raw().ID)
+	}
 }

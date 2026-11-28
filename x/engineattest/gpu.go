@@ -16,6 +16,7 @@ type Queue struct {
 	q metal.MTLCommandQueue
 
 	mu     sync.Mutex
+	active int
 	vended []metal.MTLCommandBuffer
 }
 
@@ -28,7 +29,9 @@ func NewQueue(q metal.MTLCommandQueue) *Queue {
 func (q *Queue) CommandBuffer() metal.MTLCommandBuffer {
 	cb := q.q.CommandBuffer()
 	q.mu.Lock()
-	q.vended = append(q.vended, cb)
+	if q.active > 0 {
+		q.vended = append(q.vended, cb)
+	}
 	q.mu.Unlock()
 	return cb
 }
@@ -46,16 +49,42 @@ func (q *Queue) Underlying() metal.MTLCommandQueue { return q.q }
 // claim.
 func (q *Queue) GPU(fn func() error) error {
 	q.mu.Lock()
+	q.active++
 	start := len(q.vended)
 	q.mu.Unlock()
 
-	if err := fn(); err != nil {
-		return err
-	}
+	var during []metal.MTLCommandBuffer
+	done := false
+	defer func() {
+		if done {
+			return
+		}
+		q.mu.Lock()
+		q.active--
+		if q.active == 0 {
+			clear(q.vended)
+			q.vended = q.vended[:0]
+		}
+		q.mu.Unlock()
+	}()
+
+	err := fn()
 
 	q.mu.Lock()
-	during := q.vended[start:len(q.vended):len(q.vended)]
+	if err == nil {
+		during = append([]metal.MTLCommandBuffer(nil), q.vended[start:]...)
+	}
+	q.active--
+	if q.active == 0 {
+		clear(q.vended)
+		q.vended = q.vended[:0]
+	}
+	done = true
 	q.mu.Unlock()
+
+	if err != nil {
+		return err
+	}
 
 	if len(during) == 0 {
 		return fmt.Errorf("engineattest: no command buffer was created during the attested region: %w", ErrDidNotRun)

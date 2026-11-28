@@ -14,7 +14,8 @@ import (
 
 // Model wraps a loaded CoreML model with private runtime helpers.
 type Model struct {
-	raw coreml.MLModel
+	raw   coreml.MLModel
+	owned bool
 }
 
 // Prediction retains a CoreML prediction result so callers can inspect outputs
@@ -45,7 +46,7 @@ func Load(path string, cfg *coremlconfig.Config) (*Model, error) {
 	if raw.ID == 0 {
 		return nil, fmt.Errorf("coremlruntime: load model returned nil for %q", path)
 	}
-	return &Model{raw: raw}, nil
+	return &Model{raw: raw, owned: true}, nil
 }
 
 // Wrap exposes an existing CoreML model through the runtime helper surface.
@@ -54,6 +55,21 @@ func Wrap(raw coreml.MLModel) *Model {
 		return nil
 	}
 	return &Model{raw: raw}
+}
+
+// Close releases the underlying MLModel if it was loaded by [Load].
+// For models created with [Wrap], Close clears the wrapper without releasing
+// the caller-owned MLModel. Calling Close multiple times is safe.
+func (m *Model) Close() error {
+	if m == nil || m.raw.ID == 0 {
+		return nil
+	}
+	if m.owned {
+		m.raw.Release()
+	}
+	m.raw = coreml.MLModel{}
+	m.owned = false
+	return nil
 }
 
 // Raw returns the underlying MLModel.
@@ -179,6 +195,11 @@ func (m *Model) PredictProviderWithStateOptions(provider coreml.MLFeatureProvide
 func NewFeatureProvider(values map[string]coreml.MLFeatureValue) (coreml.MLDictionaryFeatureProvider, error) {
 	keys := make([]objectivec.IObject, 0, len(values))
 	vals := make([]objectivec.IObject, 0, len(values))
+	defer func() {
+		for _, k := range keys {
+			objectivec.ObjectFromID(k.GetID()).Release()
+		}
+	}()
 	for name, value := range values {
 		if value.ID == 0 {
 			return coreml.MLDictionaryFeatureProvider{}, fmt.Errorf("coremlruntime: nil feature value for %q", name)

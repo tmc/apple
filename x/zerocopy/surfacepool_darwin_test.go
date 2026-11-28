@@ -65,6 +65,44 @@ func TestSurfacePoolAcquireReuseAndVerify(t *testing.T) {
 	slab2.Release()
 }
 
+func TestSurfacePoolReuseUnalignedAndDoubleRelease(t *testing.T) {
+	pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
+	if err != nil {
+		t.Skipf("Metal unavailable: %v", err)
+	}
+	defer pool.Close()
+
+	// Request a small size that rounds differently for align64 (128) vs page-rounded IOSurface alloc size.
+	slab1, err := pool.Acquire(100)
+	if err != nil {
+		t.Fatalf("Acquire(100): %v", err)
+	}
+	firstSurface := slab1.Surface()
+
+	// Double Release must be idempotent and never push duplicate entries into the pool.
+	slab1.Release()
+	slab1.Release()
+
+	slab2, err := pool.Acquire(100)
+	if err != nil {
+		t.Fatalf("second Acquire(100): %v", err)
+	}
+	defer slab2.Release()
+	if slab2.Surface() != firstSurface {
+		t.Fatalf("expected pooled reuse of IOSurface %v (slab.Size=%d), got %v", firstSurface, slab2.Size(), slab2.Surface())
+	}
+
+	// A concurrent third Acquire must allocate a distinct slab, not hand out slab2 again.
+	slab3, err := pool.Acquire(100)
+	if err != nil {
+		t.Fatalf("third Acquire(100): %v", err)
+	}
+	defer slab3.Release()
+	if slab3.Surface() == firstSurface {
+		t.Fatalf("double Release leaked duplicate slab %v into pool", firstSurface)
+	}
+}
+
 func TestSurfacePoolWrapExternal(t *testing.T) {
 	pool, err := zerocopy.NewSurfacePool(metal.MTLDeviceObject{})
 	if err != nil {

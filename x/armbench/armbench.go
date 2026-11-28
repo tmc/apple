@@ -126,6 +126,14 @@ func Run(ctx context.Context, x Experiment) (experiment.Receipt, error) {
 		}
 	}
 
+	if fatal(&rcpt) || x.Rounds < 1 {
+		rcpt = finish(rcpt)
+		if err := rcpt.Seal(); err != nil {
+			return rcpt, err
+		}
+		return rcpt, nil
+	}
+
 	order := 0
 	for _, arm := range x.Arms {
 		for w := 0; w < x.Warmup; w++ {
@@ -135,10 +143,7 @@ func Run(ctx context.Context, x Experiment) (experiment.Receipt, error) {
 			}
 		}
 	}
-	if fatal(&rcpt) || x.Rounds < 1 {
-		if len(rcpt.Samples) > 0 {
-			analyze(&rcpt)
-		}
+	if fatal(&rcpt) {
 		rcpt = finish(rcpt)
 		if err := rcpt.Seal(); err != nil {
 			return rcpt, err
@@ -254,7 +259,7 @@ func analyze(rcpt *experiment.Receipt) {
 
 	delta := base - cand // positive means the candidate is faster
 	disp := Dispersions(rcpt)
-	noise := absDuration(base-ctrl) + disp[baselineName] + disp[duplicateName]
+	noise := absDuration(base-ctrl) + disp[baselineName] + disp[candidateName] + disp[duplicateName]
 
 	switch {
 	case delta > noise:
