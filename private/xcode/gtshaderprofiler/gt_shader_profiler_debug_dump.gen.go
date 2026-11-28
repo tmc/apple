@@ -106,7 +106,7 @@ func (g GTShaderProfilerDebugDump) FilePathFromFileName(name objectivec.IObject)
 	return objectivec.Object{ID: rv}
 }
 func (g GTShaderProfilerDebugDump) SetDirectory(directory objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDirectory:"), directory)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDirectory:"), directory)
 }
 func (g GTShaderProfilerDebugDump) InitWithDirectory(directory objectivec.IObject) GTShaderProfilerDebugDump {
 	rv := objc.SendIfResponds[GTShaderProfilerDebugDump](g.ID, objc.Sel("initWithDirectory:"), directory)

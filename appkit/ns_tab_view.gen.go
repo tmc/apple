@@ -409,7 +409,7 @@ func NewTabViewWithFrame(frameRect corefoundation.CGRect) NSTabView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/addTabViewItem(_:)
 func (t NSTabView) AddTabViewItem(tabViewItem INSTabViewItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("addTabViewItem:"), tabViewItem)
+	objc.Send[struct{}](t.ID, objc.Sel("addTabViewItem:"), tabViewItem)
 }
 
 // Inserts the specified item into the tab view’s array of tab view items at
@@ -427,7 +427,7 @@ func (t NSTabView) AddTabViewItem(tabViewItem INSTabViewItem) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/insertTabViewItem(_:at:)
 func (t NSTabView) InsertTabViewItemAtIndex(tabViewItem INSTabViewItem, index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertTabViewItem:atIndex:"), tabViewItem, index)
+	objc.Send[struct{}](t.ID, objc.Sel("insertTabViewItem:atIndex:"), tabViewItem, index)
 }
 
 // Removes the specified item from the tab view’s array of tab view items.
@@ -441,7 +441,7 @@ func (t NSTabView) InsertTabViewItemAtIndex(tabViewItem INSTabViewItem, index in
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/removeTabViewItem(_:)
 func (t NSTabView) RemoveTabViewItem(tabViewItem INSTabViewItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeTabViewItem:"), tabViewItem)
+	objc.Send[struct{}](t.ID, objc.Sel("removeTabViewItem:"), tabViewItem)
 }
 
 // Returns the index of the specified item in the tab view.
@@ -504,7 +504,7 @@ func (t NSTabView) TabViewItemAtIndex(index int) INSTabViewItem {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/selectFirstTabViewItem(_:)
 func (t NSTabView) SelectFirstTabViewItem(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectFirstTabViewItem:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("selectFirstTabViewItem:"), sender)
 }
 
 // This action method selects the last tab view item.
@@ -513,7 +513,7 @@ func (t NSTabView) SelectFirstTabViewItem(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/selectLastTabViewItem(_:)
 func (t NSTabView) SelectLastTabViewItem(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectLastTabViewItem:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("selectLastTabViewItem:"), sender)
 }
 
 // This action method selects the next tab view item in the sequence.
@@ -527,7 +527,7 @@ func (t NSTabView) SelectLastTabViewItem(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/selectNextTabViewItem(_:)
 func (t NSTabView) SelectNextTabViewItem(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectNextTabViewItem:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("selectNextTabViewItem:"), sender)
 }
 
 // This action method selects the previous tab view item in the sequence.
@@ -541,7 +541,7 @@ func (t NSTabView) SelectNextTabViewItem(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/selectPreviousTabViewItem(_:)
 func (t NSTabView) SelectPreviousTabViewItem(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectPreviousTabViewItem:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("selectPreviousTabViewItem:"), sender)
 }
 
 // Selects the specified tab view item.
@@ -555,7 +555,7 @@ func (t NSTabView) SelectPreviousTabViewItem(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/selectTabViewItem(_:)
 func (t NSTabView) SelectTabViewItem(tabViewItem INSTabViewItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectTabViewItem:"), tabViewItem)
+	objc.Send[struct{}](t.ID, objc.Sel("selectTabViewItem:"), tabViewItem)
 }
 
 // Selects the tab view item specified by `index`.
@@ -570,7 +570,7 @@ func (t NSTabView) SelectTabViewItem(tabViewItem INSTabViewItem) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/selectTabViewItem(at:)
 func (t NSTabView) SelectTabViewItemAtIndex(index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectTabViewItemAtIndex:"), index)
+	objc.Send[struct{}](t.ID, objc.Sel("selectTabViewItemAtIndex:"), index)
 }
 
 // Selects the tab view item specified by `identifier`.
@@ -579,7 +579,7 @@ func (t NSTabView) SelectTabViewItemAtIndex(index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/selectTabViewItem(withIdentifier:)
 func (t NSTabView) SelectTabViewItemWithIdentifier(identifier objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectTabViewItemWithIdentifier:"), identifier)
+	objc.Send[struct{}](t.ID, objc.Sel("selectTabViewItemWithIdentifier:"), identifier)
 }
 
 // Sets the selected tab view item to the selected item obtained from the
@@ -594,7 +594,7 @@ func (t NSTabView) SelectTabViewItemWithIdentifier(identifier objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabView/takeSelectedTabViewItemFromSender(_:)
 func (t NSTabView) TakeSelectedTabViewItemFromSender(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("takeSelectedTabViewItemFromSender:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("takeSelectedTabViewItemFromSender:"), sender)
 }
 
 // Returns the tab view item at the specified point.

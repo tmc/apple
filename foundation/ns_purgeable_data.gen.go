@@ -571,7 +571,7 @@ func (p NSPurgeableData) BeginContentAccess() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDiscardableContent/discardContentIfPossible()
 func (p NSPurgeableData) DiscardContentIfPossible() {
-	objc.Send[objc.ID](p.ID, objc.Sel("discardContentIfPossible"))
+	objc.Send[struct{}](p.ID, objc.Sel("discardContentIfPossible"))
 }
 
 // Called if the discardable contents are no longer being accessed.
@@ -585,7 +585,7 @@ func (p NSPurgeableData) DiscardContentIfPossible() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDiscardableContent/endContentAccess()
 func (p NSPurgeableData) EndContentAccess() {
-	objc.Send[objc.ID](p.ID, objc.Sel("endContentAccess"))
+	objc.Send[struct{}](p.ID, objc.Sel("endContentAccess"))
 }
 
 // Returns a Boolean value indicating whether the content has been discarded.

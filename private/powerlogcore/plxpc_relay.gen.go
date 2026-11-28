@@ -138,26 +138,26 @@ func NewPLXPCRelay() PLXPCRelay {
 }
 
 func (p PLXPCRelay) HandleCrashMoverConnection(connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleCrashMoverConnection:"), connection)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleCrashMoverConnection:"), connection)
 }
 func (p PLXPCRelay) HandlePeerForEvent(peer objectivec.IObject, event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handlePeer:forEvent:"), peer, event)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handlePeer:forEvent:"), peer, event)
 }
 func (p PLXPCRelay) IsDebugEnabled() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isDebugEnabled"))
 	return rv
 }
 func (p PLXPCRelay) MovePowerlogs() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("movePowerlogs"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("movePowerlogs"))
 }
 func (p PLXPCRelay) ResetRelayConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("resetRelayConnection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("resetRelayConnection"))
 }
 func (p PLXPCRelay) StartRelay() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startRelay"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startRelay"))
 }
 func (p PLXPCRelay) StopRelay() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopRelay"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopRelay"))
 }
 
 func (_PLXPCRelayClass PLXPCRelayClass) SharedInstance() PLXPCRelay {

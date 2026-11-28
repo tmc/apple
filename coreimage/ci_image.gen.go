@@ -2234,7 +2234,7 @@ func (i CIImage) ImageTransformForOrientation(orientation int32) corefoundation.
 //
 // [NSCompositingOperation]: https://developer.apple.com/documentation/AppKit/NSCompositingOperation
 func (i CIImage) DrawAtPointFromRectOperationFraction(point corefoundation.CGPoint, fromRect corefoundation.CGRect, op uint, delta float64) {
-	objc.Send[objc.ID](i.ID, objc.Sel("drawAtPoint:fromRect:operation:fraction:"), point, fromRect, op, delta)
+	objc.Send[struct{}](i.ID, objc.Sel("drawAtPoint:fromRect:operation:fraction:"), point, fromRect, op, delta)
 }
 
 // Draws all or part of the image in the specified rectangle in the current
@@ -2265,7 +2265,7 @@ func (i CIImage) DrawAtPointFromRectOperationFraction(point corefoundation.CGPoi
 //
 // [NSCompositingOperation]: https://developer.apple.com/documentation/AppKit/NSCompositingOperation
 func (i CIImage) DrawInRectFromRectOperationFraction(rect corefoundation.CGRect, fromRect corefoundation.CGRect, op uint, delta float64) {
-	objc.Send[objc.ID](i.ID, objc.Sel("drawInRect:fromRect:operation:fraction:"), rect, fromRect, op, delta)
+	objc.Send[struct{}](i.ID, objc.Sel("drawInRect:fromRect:operation:fraction:"), rect, fromRect, op, delta)
 }
 
 // Returns all possible automatically selected and configured filters for
@@ -2516,7 +2516,7 @@ func (i CIImage) InitWithCoder(coder foundation.INSCoder) CIImage {
 	return rv
 }
 func (i CIImage) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns an empty image object.

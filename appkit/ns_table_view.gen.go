@@ -761,7 +761,7 @@ type INSTableView interface {
 	// Returns the rectangle containing the row at the specified index.
 	RectOfRow(row int) corefoundation.CGRect
 	// Returns a range of indexes for the rows that lie wholly or partially within the vertical boundaries of the specified rectangle.
-	RowsInRect(rect corefoundation.CGRect) foundation.NSRange
+	RowsInRect(rect corefoundation.CGRect) foundation.Range
 	// Returns the indexes of the table view’s columns that intersect the specified rectangle.
 	ColumnIndexesInRect(rect corefoundation.CGRect) foundation.NSIndexSet
 	// Returns the index of the column the specified point lies in.
@@ -908,7 +908,7 @@ type INSTableView interface {
 	// Returns a URL representing the document contents for a text attachment.
 	TextViewURLForContentsOfTextAttachmentAtIndex(textView INSTextView, textAttachment INSTextAttachment, charIndex uint) foundation.NSURL
 	// Returns the actual range to select.
-	TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange
+	TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range
 	// Returns the actual character ranges to select.
 	TextViewWillChangeSelectionFromCharacterRangesToCharacterRanges(textView INSTextView, oldSelectedCharRanges []foundation.NSValue, newSelectedCharRanges []foundation.NSValue) []foundation.NSValue
 	// Invoked to allow the delegate to modify the text checking process before it occurs.
@@ -1000,7 +1000,7 @@ func NewTableViewWithFrame(frameRect corefoundation.CGRect) NSTableView {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/reloadData()
 func (t NSTableView) ReloadData() {
-	objc.Send[objc.ID](t.ID, objc.Sel("reloadData"))
+	objc.Send[struct{}](t.ID, objc.Sel("reloadData"))
 }
 
 // Reloads the data for only the specified rows and columns.
@@ -1021,7 +1021,7 @@ func (t NSTableView) ReloadData() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/reloadData(forRowIndexes:columnIndexes:)
 func (t NSTableView) ReloadDataForRowIndexesColumnIndexes(rowIndexes foundation.NSIndexSet, columnIndexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](t.ID, objc.Sel("reloadDataForRowIndexes:columnIndexes:"), rowIndexes, columnIndexes)
+	objc.Send[struct{}](t.ID, objc.Sel("reloadDataForRowIndexes:columnIndexes:"), rowIndexes, columnIndexes)
 }
 
 // Returns a new or existing view with the specified identifier.
@@ -1165,7 +1165,7 @@ func (t NSTableView) ViewAtColumnRowMakeIfNecessary(column int, row int, makeIfN
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/beginUpdates()
 func (t NSTableView) BeginUpdates() {
-	objc.Send[objc.ID](t.ID, objc.Sel("beginUpdates"))
+	objc.Send[struct{}](t.ID, objc.Sel("beginUpdates"))
 }
 
 // Ends the group of updates for the table view.
@@ -1178,7 +1178,7 @@ func (t NSTableView) BeginUpdates() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/endUpdates()
 func (t NSTableView) EndUpdates() {
-	objc.Send[objc.ID](t.ID, objc.Sel("endUpdates"))
+	objc.Send[struct{}](t.ID, objc.Sel("endUpdates"))
 }
 
 // Moves the specified row to the new row location using animation.
@@ -1203,7 +1203,7 @@ func (t NSTableView) EndUpdates() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/moveRow(at:to:)
 func (t NSTableView) MoveRowAtIndexToIndex(oldIndex int, newIndex int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("moveRowAtIndex:toIndex:"), oldIndex, newIndex)
+	objc.Send[struct{}](t.ID, objc.Sel("moveRowAtIndex:toIndex:"), oldIndex, newIndex)
 }
 
 // Inserts the rows using the specified animation.
@@ -1227,7 +1227,7 @@ func (t NSTableView) MoveRowAtIndexToIndex(oldIndex int, newIndex int) {
 //
 // [NSTableView.AnimationOptions]: https://developer.apple.com/documentation/AppKit/NSTableView/AnimationOptions
 func (t NSTableView) InsertRowsAtIndexesWithAnimation(indexes foundation.NSIndexSet, animationOptions NSTableViewAnimationOptions) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertRowsAtIndexes:withAnimation:"), indexes, animationOptions)
+	objc.Send[struct{}](t.ID, objc.Sel("insertRowsAtIndexes:withAnimation:"), indexes, animationOptions)
 }
 
 // Removes the rows using the specified animation.
@@ -1262,7 +1262,7 @@ func (t NSTableView) InsertRowsAtIndexesWithAnimation(indexes foundation.NSIndex
 //
 // [NSTableView.AnimationOptions]: https://developer.apple.com/documentation/AppKit/NSTableView/AnimationOptions
 func (t NSTableView) RemoveRowsAtIndexesWithAnimation(indexes foundation.NSIndexSet, animationOptions NSTableViewAnimationOptions) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeRowsAtIndexes:withAnimation:"), indexes, animationOptions)
+	objc.Send[struct{}](t.ID, objc.Sel("removeRowsAtIndexes:withAnimation:"), indexes, animationOptions)
 }
 
 // Returns the index of the row for the specified view.
@@ -1338,7 +1338,7 @@ func (t NSTableView) ColumnForView(view INSView) int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/register(_:forIdentifier:)
 func (t NSTableView) RegisterNibForIdentifier(nib INSNib, identifier NSUserInterfaceItemIdentifier) {
-	objc.Send[objc.ID](t.ID, objc.Sel("registerNib:forIdentifier:"), nib, objc.String(string(identifier)))
+	objc.Send[struct{}](t.ID, objc.Sel("registerNib:forIdentifier:"), nib, objc.String(string(identifier)))
 }
 
 // Returns the indicator image of the specified table column.
@@ -1372,7 +1372,7 @@ func (t NSTableView) IndicatorImageInTableColumn(tableColumn INSTableColumn) INS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/setIndicatorImage(_:in:)
 func (t NSTableView) SetIndicatorImageInTableColumn(image INSImage, tableColumn INSTableColumn) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setIndicatorImage:inTableColumn:"), image, tableColumn)
+	objc.Send[struct{}](t.ID, objc.Sel("setIndicatorImage:inTableColumn:"), image, tableColumn)
 }
 
 // Adds the specified column as the last column of the table view.
@@ -1381,7 +1381,7 @@ func (t NSTableView) SetIndicatorImageInTableColumn(image INSImage, tableColumn 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/addTableColumn(_:)
 func (t NSTableView) AddTableColumn(tableColumn INSTableColumn) {
-	objc.Send[objc.ID](t.ID, objc.Sel("addTableColumn:"), tableColumn)
+	objc.Send[struct{}](t.ID, objc.Sel("addTableColumn:"), tableColumn)
 }
 
 // Removes the specified column from the table view.
@@ -1390,7 +1390,7 @@ func (t NSTableView) AddTableColumn(tableColumn INSTableColumn) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/removeTableColumn(_:)
 func (t NSTableView) RemoveTableColumn(tableColumn INSTableColumn) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeTableColumn:"), tableColumn)
+	objc.Send[struct{}](t.ID, objc.Sel("removeTableColumn:"), tableColumn)
 }
 
 // Moves the column and heading at the specified index to the new specified
@@ -1410,7 +1410,7 @@ func (t NSTableView) RemoveTableColumn(tableColumn INSTableColumn) {
 //
 // [columnDidMoveNotification]: https://developer.apple.com/documentation/AppKit/NSTableView/columnDidMoveNotification
 func (t NSTableView) MoveColumnToColumn(oldIndex int, newIndex int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("moveColumn:toColumn:"), oldIndex, newIndex)
+	objc.Send[struct{}](t.ID, objc.Sel("moveColumn:toColumn:"), oldIndex, newIndex)
 }
 
 // Returns the index of the first column in the table view whose identifier is
@@ -1462,7 +1462,7 @@ func (t NSTableView) TableColumnWithIdentifier(identifier NSUserInterfaceItemIde
 //
 // [selectColumn:byExtendingSelection:]: https://developer.apple.com/documentation/AppKit/NSTableView/selectColumn:byExtendingSelection:
 func (t NSTableView) SelectColumnIndexesByExtendingSelection(indexes foundation.NSIndexSet, extend bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectColumnIndexes:byExtendingSelection:"), indexes, extend)
+	objc.Send[struct{}](t.ID, objc.Sel("selectColumnIndexes:byExtendingSelection:"), indexes, extend)
 }
 
 // Deselects the column at the specified index if it’s selected.
@@ -1489,7 +1489,7 @@ func (t NSTableView) SelectColumnIndexesByExtendingSelection(indexes foundation.
 //
 // [selectionDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSTableView/selectionDidChangeNotification
 func (t NSTableView) DeselectColumn(column int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("deselectColumn:"), column)
+	objc.Send[struct{}](t.ID, objc.Sel("deselectColumn:"), column)
 }
 
 // Returns a Boolean value that indicates whether the column at the specified
@@ -1524,7 +1524,7 @@ func (t NSTableView) IsColumnSelected(column int) bool {
 //
 // [selectRow:byExtendingSelection:]: https://developer.apple.com/documentation/AppKit/NSTableView/selectRow:byExtendingSelection:
 func (t NSTableView) SelectRowIndexesByExtendingSelection(indexes foundation.NSIndexSet, extend bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectRowIndexes:byExtendingSelection:"), indexes, extend)
+	objc.Send[struct{}](t.ID, objc.Sel("selectRowIndexes:byExtendingSelection:"), indexes, extend)
 }
 
 // Deselects the row at the specified index if it’s selected.
@@ -1550,7 +1550,7 @@ func (t NSTableView) SelectRowIndexesByExtendingSelection(indexes foundation.NSI
 //
 // [selectionDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSTableView/selectionDidChangeNotification
 func (t NSTableView) DeselectRow(row int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("deselectRow:"), row)
+	objc.Send[struct{}](t.ID, objc.Sel("deselectRow:"), row)
 }
 
 // Returns a Boolean value that indicates whether the row at the specified
@@ -1586,7 +1586,7 @@ func (t NSTableView) IsRowSelected(row int) bool {
 //
 // [selectionDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSTableView/selectionDidChangeNotification
 func (t NSTableView) DeselectAll(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("deselectAll:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("deselectAll:"), sender)
 }
 
 // Allows the enumeration of all the table rows that are known to the table
@@ -1612,7 +1612,7 @@ func (t NSTableView) DeselectAll(sender objectivec.IObject) {
 func (t NSTableView) EnumerateAvailableRowViewsUsingBlock(handler TableRowViewIntHandler) {
 	_block0, _cleanup0 := NewTableRowViewIntBlock(handler)
 	defer _cleanup0()
-	objc.Send[objc.ID](t.ID, objc.Sel("enumerateAvailableRowViewsUsingBlock:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("enumerateAvailableRowViewsUsingBlock:"), _block0)
 }
 
 // Edits the cell at the specified column and row using the specified event
@@ -1645,7 +1645,7 @@ func (t NSTableView) EnumerateAvailableRowViewsUsingBlock(handler TableRowViewIn
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/editColumn(_:row:with:select:)
 func (t NSTableView) EditColumnRowWithEventSelect(column int, row int, event INSEvent, select_ bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("editColumn:row:withEvent:select:"), column, row, event, select_)
+	objc.Send[struct{}](t.ID, objc.Sel("editColumn:row:withEvent:select:"), column, row, event, select_)
 }
 
 // Invoked when a row view is added to the table.
@@ -1663,7 +1663,7 @@ func (t NSTableView) EditColumnRowWithEventSelect(column int, row int, event INS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/didAdd(_:forRow:)
 func (t NSTableView) DidAddRowViewForRow(rowView INSTableRowView, row int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("didAddRowView:forRow:"), rowView, row)
+	objc.Send[struct{}](t.ID, objc.Sel("didAddRowView:forRow:"), rowView, row)
 }
 
 // Invoked when a row view is removed from the table.
@@ -1683,7 +1683,7 @@ func (t NSTableView) DidAddRowViewForRow(rowView INSTableRowView, row int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/didRemove(_:forRow:)
 func (t NSTableView) DidRemoveRowViewForRow(rowView INSTableRowView, row int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("didRemoveRowView:forRow:"), rowView, row)
+	objc.Send[struct{}](t.ID, objc.Sel("didRemoveRowView:forRow:"), rowView, row)
 }
 
 // Returns the rectangle containing the column at the specified index.
@@ -1743,9 +1743,9 @@ func (t NSTableView) RectOfRow(row int) corefoundation.CGRect {
 // and the length is the number of rows that lie in the rectangle.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/rows(in:)
-func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.NSRange {
+func (t NSTableView) RowsInRect(rect corefoundation.CGRect) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("rowsInRect:"), rect)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the indexes of the table view’s columns that intersect the
@@ -1845,7 +1845,7 @@ func (t NSTableView) FrameOfCellAtColumnRow(column int, row int) corefoundation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/sizeLastColumnToFit()
 func (t NSTableView) SizeLastColumnToFit() {
-	objc.Send[objc.ID](t.ID, objc.Sel("sizeLastColumnToFit"))
+	objc.Send[struct{}](t.ID, objc.Sel("sizeLastColumnToFit"))
 }
 
 // Informs the table view that the number of records in its data source has
@@ -1864,7 +1864,7 @@ func (t NSTableView) SizeLastColumnToFit() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/noteNumberOfRowsChanged()
 func (t NSTableView) NoteNumberOfRowsChanged() {
-	objc.Send[objc.ID](t.ID, objc.Sel("noteNumberOfRowsChanged"))
+	objc.Send[struct{}](t.ID, objc.Sel("noteNumberOfRowsChanged"))
 }
 
 // Properly sizes the table view and its header view and marks it as needing
@@ -1880,7 +1880,7 @@ func (t NSTableView) NoteNumberOfRowsChanged() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/tile()
 func (t NSTableView) Tile() {
-	objc.Send[objc.ID](t.ID, objc.Sel("tile"))
+	objc.Send[struct{}](t.ID, objc.Sel("tile"))
 }
 
 // Informs the table view that the rows specified in `indexSet` have changed
@@ -1904,7 +1904,7 @@ func (t NSTableView) Tile() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/noteHeightOfRows(withIndexesChanged:)
 func (t NSTableView) NoteHeightOfRowsWithIndexesChanged(indexSet foundation.NSIndexSet) {
-	objc.Send[objc.ID](t.ID, objc.Sel("noteHeightOfRowsWithIndexesChanged:"), indexSet)
+	objc.Send[struct{}](t.ID, objc.Sel("noteHeightOfRowsWithIndexesChanged:"), indexSet)
 }
 
 // Draws the cells for the row at `rowIndex` in the columns that intersect
@@ -1921,7 +1921,7 @@ func (t NSTableView) NoteHeightOfRowsWithIndexesChanged(indexSet foundation.NSIn
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/drawRow(_:clipRect:)
 func (t NSTableView) DrawRowClipRect(row int, clipRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawRow:clipRect:"), row, clipRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawRow:clipRect:"), row, clipRect)
 }
 
 // Draws the grid lines within the supplied rectangle.
@@ -1939,7 +1939,7 @@ func (t NSTableView) DrawRowClipRect(row int, clipRect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/drawGrid(inClipRect:)
 func (t NSTableView) DrawGridInClipRect(clipRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawGridInClipRect:"), clipRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawGridInClipRect:"), clipRect)
 }
 
 // Highlights the region of the table view in the specified rectangle.
@@ -1955,7 +1955,7 @@ func (t NSTableView) DrawGridInClipRect(clipRect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/highlightSelection(inClipRect:)
 func (t NSTableView) HighlightSelectionInClipRect(clipRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("highlightSelectionInClipRect:"), clipRect)
+	objc.Send[struct{}](t.ID, objc.Sel("highlightSelectionInClipRect:"), clipRect)
 }
 
 // Draws the background of the table view in the clip rect specified by the
@@ -1965,7 +1965,7 @@ func (t NSTableView) HighlightSelectionInClipRect(clipRect corefoundation.CGRect
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/drawBackground(inClipRect:)
 func (t NSTableView) DrawBackgroundInClipRect(clipRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawBackgroundInClipRect:"), clipRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawBackgroundInClipRect:"), clipRect)
 }
 
 // Scrolls the view so the specified row is visible.
@@ -1974,7 +1974,7 @@ func (t NSTableView) DrawBackgroundInClipRect(clipRect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/scrollRowToVisible(_:)
 func (t NSTableView) ScrollRowToVisible(row int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("scrollRowToVisible:"), row)
+	objc.Send[struct{}](t.ID, objc.Sel("scrollRowToVisible:"), row)
 }
 
 // Scrolls the view so the specified column is visible.
@@ -1983,7 +1983,7 @@ func (t NSTableView) ScrollRowToVisible(row int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/scrollColumnToVisible(_:)
 func (t NSTableView) ScrollColumnToVisible(column int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("scrollColumnToVisible:"), column)
+	objc.Send[struct{}](t.ID, objc.Sel("scrollColumnToVisible:"), column)
 }
 
 // Computes and returns an image to use for dragging.
@@ -2039,7 +2039,7 @@ func (t NSTableView) CanDragRowsWithIndexesAtPoint(rowIndexes foundation.NSIndex
 //
 // [NSDragOperation]: https://developer.apple.com/documentation/AppKit/NSDragOperation
 func (t NSTableView) SetDraggingSourceOperationMaskForLocal(mask NSDragOperation, isLocal bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), mask, isLocal)
+	objc.Send[struct{}](t.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), mask, isLocal)
 }
 
 // Retargets the proposed drop operation.
@@ -2065,7 +2065,7 @@ func (t NSTableView) SetDraggingSourceOperationMaskForLocal(mask NSDragOperation
 //
 // [NSTableView.DropOperation]: https://developer.apple.com/documentation/AppKit/NSTableView/DropOperation
 func (t NSTableView) SetDropRowDropOperation(row int, dropOperation NSTableViewDropOperation) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setDropRow:dropOperation:"), row, dropOperation)
+	objc.Send[struct{}](t.ID, objc.Sel("setDropRow:dropOperation:"), row, dropOperation)
 }
 
 // Hides the specified table rows.
@@ -2086,7 +2086,7 @@ func (t NSTableView) SetDropRowDropOperation(row int, dropOperation NSTableViewD
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/hideRows(at:withAnimation:)
 func (t NSTableView) HideRowsAtIndexesWithAnimation(indexes foundation.NSIndexSet, rowAnimation NSTableViewAnimationOptions) {
-	objc.Send[objc.ID](t.ID, objc.Sel("hideRowsAtIndexes:withAnimation:"), indexes, rowAnimation)
+	objc.Send[struct{}](t.ID, objc.Sel("hideRowsAtIndexes:withAnimation:"), indexes, rowAnimation)
 }
 
 // Unhides the specified table rows.
@@ -2102,7 +2102,7 @@ func (t NSTableView) HideRowsAtIndexesWithAnimation(indexes foundation.NSIndexSe
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/unhideRows(at:withAnimation:)
 func (t NSTableView) UnhideRowsAtIndexesWithAnimation(indexes foundation.NSIndexSet, rowAnimation NSTableViewAnimationOptions) {
-	objc.Send[objc.ID](t.ID, objc.Sel("unhideRowsAtIndexes:withAnimation:"), indexes, rowAnimation)
+	objc.Send[struct{}](t.ID, objc.Sel("unhideRowsAtIndexes:withAnimation:"), indexes, rowAnimation)
 }
 
 // Invoked when the dragging session has completed.
@@ -2117,7 +2117,7 @@ func (t NSTableView) UnhideRowsAtIndexesWithAnimation(indexes foundation.NSIndex
 //
 // [NSDragOperation]: https://developer.apple.com/documentation/AppKit/NSDragOperation
 func (t NSTableView) DraggingSessionEndedAtPointOperation(session INSDraggingSession, screenPoint corefoundation.CGPoint, operation NSDragOperation) {
-	objc.Send[objc.ID](t.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, screenPoint, operation)
+	objc.Send[struct{}](t.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, screenPoint, operation)
 }
 
 // Invoked when the drag moves on the screen.
@@ -2128,7 +2128,7 @@ func (t NSTableView) DraggingSessionEndedAtPointOperation(session INSDraggingSes
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingSource/draggingSession(_:movedTo:)
 func (t NSTableView) DraggingSessionMovedToPoint(session INSDraggingSession, screenPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("draggingSession:movedToPoint:"), session, screenPoint)
+	objc.Send[struct{}](t.ID, objc.Sel("draggingSession:movedToPoint:"), session, screenPoint)
 }
 
 // Declares the types of operations the source allows to be performed.
@@ -2163,7 +2163,7 @@ func (t NSTableView) DraggingSessionSourceOperationMaskForDraggingContext(sessio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingSource/draggingSession(_:willBeginAt:)
 func (t NSTableView) DraggingSessionWillBeginAtPoint(session INSDraggingSession, screenPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, screenPoint)
+	objc.Send[struct{}](t.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, screenPoint)
 }
 
 // Returns whether the modifier keys will be ignored for this dragging
@@ -2232,7 +2232,7 @@ func (t NSTableView) TextViewCandidatesForSelectedRange(textView INSTextView, se
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:clickedOn:in:at:)
 func (t NSTableView) TextViewClickedOnCellInRectAtIndex(textView INSTextView, cell INSTextAttachmentCell, cellFrame corefoundation.CGRect, charIndex uint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textView:clickedOnCell:inRect:atIndex:"), textView, cell, cellFrame, charIndex)
+	objc.Send[struct{}](t.ID, objc.Sel("textView:clickedOnCell:inRect:atIndex:"), textView, cell, cellFrame, charIndex)
 }
 
 // Sent after the user clicks a link.
@@ -2299,7 +2299,7 @@ func (t NSTableView) TextViewCompletionsForPartialWordRangeIndexOfSelectedItem(t
 //
 // [didChangeSelectionNotification]: https://developer.apple.com/documentation/AppKit/NSTextView/didChangeSelectionNotification
 func (t NSTableView) TextViewDidChangeSelection(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textViewDidChangeSelection:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textViewDidChangeSelection:"), notification)
 }
 
 // Sent when a text view’s typing attributes change.
@@ -2310,7 +2310,7 @@ func (t NSTableView) TextViewDidChangeSelection(notification foundation.NSNotifi
 //
 // [didChangeTypingAttributesNotification]: https://developer.apple.com/documentation/AppKit/NSTextView/didChangeTypingAttributesNotification
 func (t NSTableView) TextViewDidChangeTypingAttributes(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textViewDidChangeTypingAttributes:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textViewDidChangeTypingAttributes:"), notification)
 }
 
 // Invoked to allow the delegate to modify the text checking results after
@@ -2400,7 +2400,7 @@ func (t NSTableView) TextViewDoCommandBySelector(textView INSTextView, commandSe
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:doubleClickedOn:in:at:)
 func (t NSTableView) TextViewDoubleClickedOnCellInRectAtIndex(textView INSTextView, cell INSTextAttachmentCell, cellFrame corefoundation.CGRect, charIndex uint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textView:doubleClickedOnCell:inRect:atIndex:"), textView, cell, cellFrame, charIndex)
+	objc.Send[struct{}](t.ID, objc.Sel("textView:doubleClickedOnCell:inRect:atIndex:"), textView, cell, cellFrame, charIndex)
 }
 
 // Sent when the user attempts to drag a cell.
@@ -2422,7 +2422,7 @@ func (t NSTableView) TextViewDoubleClickedOnCellInRectAtIndex(textView INSTextVi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:draggedCell:in:event:at:)
 func (t NSTableView) TextViewDraggedCellInRectEventAtIndex(view INSTextView, cell INSTextAttachmentCell, rect corefoundation.CGRect, event INSEvent, charIndex uint) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textView:draggedCell:inRect:event:atIndex:"), view, cell, rect, event, charIndex)
+	objc.Send[struct{}](t.ID, objc.Sel("textView:draggedCell:inRect:event:atIndex:"), view, cell, rect, event, charIndex)
 }
 
 // Allows delegate to control the context menu returned by the text view.
@@ -2652,9 +2652,9 @@ func (t NSTableView) TextViewURLForContentsOfTextAttachmentAtIndex(textView INST
 // only a single selected range is set.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:willChangeSelectionFromCharacterRange:toCharacterRange:)
-func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.NSRange {
+func (t NSTableView) TextViewWillChangeSelectionFromCharacterRangeToCharacterRange(textView INSTextView, oldSelectedCharRange foundation.NSRange, newSelectedCharRange foundation.NSRange) foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("textView:willChangeSelectionFromCharacterRange:toCharacterRange:"), textView, oldSelectedCharRange, newSelectedCharRange)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the actual character ranges to select.
@@ -2849,7 +2849,7 @@ func (t NSTableView) TextViewWriteCellAtIndexToPasteboardType(view INSTextView, 
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textViewWritingToolsDidEnd(_:)
 func (t NSTableView) TextViewWritingToolsDidEnd(textView INSTextView) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textViewWritingToolsDidEnd:"), textView)
+	objc.Send[struct{}](t.ID, objc.Sel("textViewWritingToolsDidEnd:"), textView)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textView(_:writingToolsIgnoredRangesInEnclosingRange:)
@@ -2862,7 +2862,7 @@ func (t NSTableView) TextViewWritingToolsIgnoredRangesInEnclosingRange(textView 
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewDelegate/textViewWritingToolsWillBegin(_:)
 func (t NSTableView) TextViewWritingToolsWillBegin(textView INSTextView) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textViewWritingToolsWillBegin:"), textView)
+	objc.Send[struct{}](t.ID, objc.Sel("textViewWritingToolsWillBegin:"), textView)
 }
 
 // Returns the undo manager for the specified text view.
@@ -2913,7 +2913,7 @@ func (t NSTableView) ValidateUserInterfaceItem(item NSValidatedUserInterfaceItem
 //
 // [didChangeNotification]: https://developer.apple.com/documentation/AppKit/NSText/didChangeNotification
 func (t NSTableView) TextDidChange(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textDidChange:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textDidChange:"), notification)
 }
 
 // Invoked when a text object begins to change its text, this method requests
@@ -2943,7 +2943,7 @@ func (t NSTableView) TextShouldBeginEditing(textObject INSText) bool {
 //
 // [didBeginEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didBeginEditingNotification
 func (t NSTableView) TextDidBeginEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textDidBeginEditing:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textDidBeginEditing:"), notification)
 }
 
 // Invoked from a text object’s implementation of
@@ -2973,7 +2973,7 @@ func (t NSTableView) TextShouldEndEditing(textObject INSText) bool {
 //
 // [didEndEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didEndEditingNotification
 func (t NSTableView) TextDidEndEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textDidEndEditing:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textDidEndEditing:"), notification)
 }
 
 // The object that provides the data displayed by the table view.

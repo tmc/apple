@@ -328,7 +328,7 @@ func (m NSMeasurement) MeasurementBySubtractingMeasurement(measurement INSMeasur
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMeasurement) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMeasurement/init(coder:)

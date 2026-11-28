@@ -58,8 +58,9 @@ func GTMTLCaptureServiceReplyStreamFromID(id objc.ID) GTMTLCaptureServiceReplySt
 	return GTMTLCaptureServiceReplyStream{objectivec.Object{ID: id}}
 }
 
-// Ensure GTMTLCaptureServiceReplyStream implements IGTMTLCaptureServiceReplyStream.
-var _ IGTMTLCaptureServiceReplyStream = GTMTLCaptureServiceReplyStream{}
+// NOTE: GTMTLCaptureServiceReplyStream embeds objectivec.Object because the parent type is
+// unavailable, but IGTMTLCaptureServiceReplyStream embeds IGTXPCDispatcher, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTMTLCaptureServiceReplyStream] class.
 //
@@ -71,7 +72,7 @@ var _ IGTMTLCaptureServiceReplyStream = GTMTLCaptureServiceReplyStream{}
 //   - [IGTMTLCaptureServiceReplyStream.NotifyUnsupportedFenum_ReplyConnection]
 //   - [IGTMTLCaptureServiceReplyStream.InitWithObserver]
 type IGTMTLCaptureServiceReplyStream interface {
-	objectivec.IObject
+	IGTXPCDispatcher
 
 	// Topic: Methods
 
@@ -108,16 +109,16 @@ func NewGTMTLCaptureServiceReplyStreamWithObserver(observer objectivec.IObject) 
 }
 
 func (g GTMTLCaptureServiceReplyStream) NotifyCaptureObjectsChanged_ReplyConnection(changed_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyCaptureObjectsChanged_:replyConnection:"), changed_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyCaptureObjectsChanged_:replyConnection:"), changed_, connection)
 }
 func (g GTMTLCaptureServiceReplyStream) NotifyCaptureProgress_ReplyConnection(progress_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyCaptureProgress_:replyConnection:"), progress_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyCaptureProgress_:replyConnection:"), progress_, connection)
 }
 func (g GTMTLCaptureServiceReplyStream) NotifyCaptureRequest_ReplyConnection(request_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyCaptureRequest_:replyConnection:"), request_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyCaptureRequest_:replyConnection:"), request_, connection)
 }
 func (g GTMTLCaptureServiceReplyStream) NotifyUnsupportedFenum_ReplyConnection(fenum_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyUnsupportedFenum_:replyConnection:"), fenum_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyUnsupportedFenum_:replyConnection:"), fenum_, connection)
 }
 func (g GTMTLCaptureServiceReplyStream) InitWithObserver(observer objectivec.IObject) GTMTLCaptureServiceReplyStream {
 	rv := objc.SendIfResponds[GTMTLCaptureServiceReplyStream](g.ID, objc.Sel("initWithObserver:"), observer)

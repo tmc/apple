@@ -119,7 +119,7 @@ func NewDTAssetRequestWithIdentifierPath(identifier objectivec.IObject, path obj
 }
 
 func (d DTAssetRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DTAssetRequest) InitWithCoder(coder foundation.INSCoder) DTAssetRequest {
 	rv := objc.SendIfResponds[DTAssetRequest](d.ID, objc.Sel("initWithCoder:"), coder)

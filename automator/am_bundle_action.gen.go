@@ -229,7 +229,7 @@ func NewAMBundleActionWithDefinitionFromArchive(dict foundation.INSDictionary, a
 //
 // See: https://developer.apple.com/documentation/Automator/AMBundleAction/awakeFromBundle()
 func (a AMBundleAction) AwakeFromBundle() {
-	objc.Send[objc.ID](a.ID, objc.Sel("awakeFromBundle"))
+	objc.Send[struct{}](a.ID, objc.Sel("awakeFromBundle"))
 }
 
 // The action’s bundle object.

@@ -102,11 +102,11 @@ func NewPLTimeReferenceSystemWithTimeManagerEntryDefinitionKeyTimeReferenceType(
 }
 
 func (p PLTimeReferenceSystem) DayChangedNotificationReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dayChangedNotificationReceived:"), received)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dayChangedNotificationReceived:"), received)
 }
 func (p PLTimeReferenceSystem) TimeChangedToMidnightLocalTime() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timeChangedToMidnightLocalTime"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("timeChangedToMidnightLocalTime"))
 }
 func (p PLTimeReferenceSystem) TimeZoneChangedNotificationReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timeZoneChangedNotificationReceived:"), received)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("timeZoneChangedNotificationReceived:"), received)
 }

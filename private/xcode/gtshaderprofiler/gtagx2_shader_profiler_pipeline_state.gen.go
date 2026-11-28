@@ -160,13 +160,13 @@ func NewGTAGX2ShaderProfilerPipelineStateWithCoder(coder objectivec.IObject) GTA
 }
 
 func (g GTAGX2ShaderProfilerPipelineState) AddBinaryKeyForType(key objectivec.IObject, type_ uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
 }
 func (g GTAGX2ShaderProfilerPipelineState) AddFunctionForType(function objectivec.IObject, type_ uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addFunction:forType:"), function, type_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addFunction:forType:"), function, type_)
 }
 func (g GTAGX2ShaderProfilerPipelineState) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTAGX2ShaderProfilerPipelineState) InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderProfilerPipelineState {
 	rv := objc.SendIfResponds[GTAGX2ShaderProfilerPipelineState](g.ID, objc.Sel("initWithCoder:"), coder)

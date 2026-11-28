@@ -110,7 +110,7 @@ func NewSLSWindowManagementFallbackBridge() SLSWindowManagementFallbackBridge {
 }
 
 func (s SLSWindowManagementFallbackBridge) PerformAsynchronousBridgedWindowManagementOperation(operation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("performAsynchronousBridgedWindowManagementOperation:"), operation)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("performAsynchronousBridgedWindowManagementOperation:"), operation)
 }
 func (s SLSWindowManagementFallbackBridge) PerformSynchronousBridgedWindowManagementOperation(operation objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("performSynchronousBridgedWindowManagementOperation:"), operation)
@@ -118,7 +118,7 @@ func (s SLSWindowManagementFallbackBridge) PerformSynchronousBridgedWindowManage
 }
 func (s SLSWindowManagementFallbackBridge) PerformWindowManagementBridgeTransactionUsingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("performWindowManagementBridgeTransactionUsingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("performWindowManagementBridgeTransactionUsingBlock:"), _block0)
 }
 
 func (s SLSWindowManagementFallbackBridge) DebugDescription() string {

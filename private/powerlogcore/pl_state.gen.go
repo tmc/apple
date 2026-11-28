@@ -134,7 +134,7 @@ func (p PLState) UpdateWithEntry(entry objectivec.IObject) bool {
 	return rv
 }
 func (p PLState) UpdateWithLastEntry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateWithLastEntry"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateWithLastEntry"))
 }
 func (p PLState) UpdateWithValue(value objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("updateWithValue:"), value)

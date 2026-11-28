@@ -112,11 +112,11 @@ type IMTLSerializerCommandEncoder interface {
 	GetCommandBytesForCommand(bytes uint64, command uint32) unsafe.Pointer
 	GetCommandBytesRetryForCommand(retry uint64, command uint32) unsafe.Pointer
 	Serializer() IMTLSerializer
-	SetBuffersOffsetsWithRangeWithCommandArrayRangeMax(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32)
-	SetBytesLengthAtIndexWithCommandArrayRangeMax(bytes []byte, index uint64, command uint32, array []objectivec.IObject, max uint32)
-	SetSamplerStatesLodMinClampsLodMaxClampsWithRangeWithCommandArrayRangeMax(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32)
-	SetSamplerStatesWithRangeWithCommandArrayRangeMax(states []objectivec.IObject, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32)
-	SetTexturesWithRangeWithCommandArrayRangeMax(textures []objectivec.IObject, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32)
+	SetBuffersOffsetsWithRangeWithCommandArrayRangeMax(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32)
+	SetBytesLengthAtIndexWithCommandArrayRangeMax(bytes []byte, index uint64, command uint32, array *objc.ID, max uint32)
+	SetSamplerStatesLodMinClampsLodMaxClampsWithRangeWithCommandArrayRangeMax(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32)
+	SetSamplerStatesWithRangeWithCommandArrayRangeMax(states *objc.ID, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32)
+	SetTexturesWithRangeWithCommandArrayRangeMax(textures *objc.ID, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32)
 	UseHeap(heap objectivec.IObject)
 	UseHeapsCount(heaps []objectivec.IObject, count uint64)
 	UseResourceUsage(resource objectivec.IObject, usage uint64)
@@ -162,7 +162,7 @@ func NewMTLSerializerCommandEncoderWithCommandBufferSerializer(buffer objectivec
 }
 
 func (m MTLSerializerCommandEncoder) BeginSegment(segment bool) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("beginSegment:"), segment)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("beginSegment:"), segment)
 }
 func (m MTLSerializerCommandEncoder) GetCommandBytesForCommand(bytes uint64, command uint32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("getCommandBytes:forCommand:"), bytes, command)
@@ -172,35 +172,35 @@ func (m MTLSerializerCommandEncoder) GetCommandBytesRetryForCommand(retry uint64
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("getCommandBytesRetry:forCommand:"), retry, command)
 	return rv
 }
-func (m MTLSerializerCommandEncoder) SetBuffersOffsetsWithRangeWithCommandArrayRangeMax(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBuffers:offsets:withRange:withCommand:array:rangeMax:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_, command, objectivec.IObjectSliceToNSArray(array), max)
+func (m MTLSerializerCommandEncoder) SetBuffersOffsetsWithRangeWithCommandArrayRangeMax(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBuffers:offsets:withRange:withCommand:array:rangeMax:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_, command, unsafe.Pointer(array), max)
 }
-func (m MTLSerializerCommandEncoder) SetBytesLengthAtIndexWithCommandArrayRangeMax(bytes []byte, index uint64, command uint32, array []objectivec.IObject, max uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setBytes:length:atIndex:withCommand:array:rangeMax:"), objc.BytesPointer(bytes), uint(len(bytes)), index, command, objectivec.IObjectSliceToNSArray(array), max)
+func (m MTLSerializerCommandEncoder) SetBytesLengthAtIndexWithCommandArrayRangeMax(bytes []byte, index uint64, command uint32, array *objc.ID, max uint32) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setBytes:length:atIndex:withCommand:array:rangeMax:"), objc.BytesPointer(bytes), uint(len(bytes)), index, command, unsafe.Pointer(array), max)
 }
-func (m MTLSerializerCommandEncoder) SetSamplerStatesLodMinClampsLodMaxClampsWithRangeWithCommandArrayRangeMax(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:withCommand:array:rangeMax:"), objectivec.IObjectSliceToNSArray(states), clamps, clamps2, range_, command, objectivec.IObjectSliceToNSArray(array), max)
+func (m MTLSerializerCommandEncoder) SetSamplerStatesLodMinClampsLodMaxClampsWithRangeWithCommandArrayRangeMax(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:withCommand:array:rangeMax:"), unsafe.Pointer(states), clamps, clamps2, range_, command, unsafe.Pointer(array), max)
 }
-func (m MTLSerializerCommandEncoder) SetSamplerStatesWithRangeWithCommandArrayRangeMax(states []objectivec.IObject, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setSamplerStates:withRange:withCommand:array:rangeMax:"), objectivec.IObjectSliceToNSArray(states), range_, command, objectivec.IObjectSliceToNSArray(array), max)
+func (m MTLSerializerCommandEncoder) SetSamplerStatesWithRangeWithCommandArrayRangeMax(states *objc.ID, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSamplerStates:withRange:withCommand:array:rangeMax:"), unsafe.Pointer(states), range_, command, unsafe.Pointer(array), max)
 }
-func (m MTLSerializerCommandEncoder) SetTexturesWithRangeWithCommandArrayRangeMax(textures []objectivec.IObject, range_ foundation.NSRange, command uint32, array []objectivec.IObject, max uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setTextures:withRange:withCommand:array:rangeMax:"), objectivec.IObjectSliceToNSArray(textures), range_, command, objectivec.IObjectSliceToNSArray(array), max)
+func (m MTLSerializerCommandEncoder) SetTexturesWithRangeWithCommandArrayRangeMax(textures *objc.ID, range_ foundation.NSRange, command uint32, array *objc.ID, max uint32) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTextures:withRange:withCommand:array:rangeMax:"), unsafe.Pointer(textures), range_, command, unsafe.Pointer(array), max)
 }
 func (m MTLSerializerCommandEncoder) UseHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("useHeap:"), heap)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("useHeap:"), heap)
 }
 func (m MTLSerializerCommandEncoder) UseHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
 }
 func (m MTLSerializerCommandEncoder) UseResourceUsage(resource objectivec.IObject, usage uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("useResource:usage:"), resource, usage)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("useResource:usage:"), resource, usage)
 }
 func (m MTLSerializerCommandEncoder) UseResourcesCountUsage(resources []objectivec.IObject, count uint64, usage uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
 }
 func (m MTLSerializerCommandEncoder) WriteSegmentHeaderContinuation(header byte, continuation bool) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("writeSegmentHeader:continuation:"), header, continuation)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("writeSegmentHeader:continuation:"), header, continuation)
 }
 func (m MTLSerializerCommandEncoder) InitWithCommandBuffer(buffer objectivec.IObject) MTLSerializerCommandEncoder {
 	rv := objc.SendIfResponds[MTLSerializerCommandEncoder](m.ID, objc.Sel("initWithCommandBuffer:"), buffer)

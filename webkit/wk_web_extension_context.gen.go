@@ -503,7 +503,7 @@ func (w WKWebExtensionContext) ActionForTab(tab WKWebExtensionTab) IWKWebExtensi
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/clearUserGesture(in:)
 func (w WKWebExtensionContext) ClearUserGestureInTab(tab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("clearUserGestureInTab:"), tab)
+	objc.Send[struct{}](w.ID, objc.Sel("clearUserGestureInTab:"), tab)
 }
 
 // Retrieves the command associated with the given event without performing
@@ -544,7 +544,7 @@ func (w WKWebExtensionContext) CommandForEvent(event appkit.NSEvent) IWKWebExten
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didChangeTabProperties(_:for:)
 func (w WKWebExtensionContext) DidChangeTabPropertiesForTab(properties WKWebExtensionTabChangedProperties, changedTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didChangeTabProperties:forTab:"), properties, changedTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didChangeTabProperties:forTab:"), properties, changedTab)
 }
 
 // Called by the app when a window is closed to fire appropriate events with
@@ -560,7 +560,7 @@ func (w WKWebExtensionContext) DidChangeTabPropertiesForTab(properties WKWebExte
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didCloseWindow(_:)
 func (w WKWebExtensionContext) DidCloseWindow(closedWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didCloseWindow:"), closedWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didCloseWindow:"), closedWindow)
 }
 
 // Called by the app when tabs are deselected to fire appropriate events with
@@ -577,7 +577,7 @@ func (w WKWebExtensionContext) DidCloseWindow(closedWindow WKWebExtensionWindow)
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didDeselectTabs(_:)
 func (w WKWebExtensionContext) DidDeselectTabs(deselectedTabs []objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didDeselectTabs:"), objectivec.IObjectSliceToNSArray(deselectedTabs))
+	objc.Send[struct{}](w.ID, objc.Sel("didDeselectTabs:"), objectivec.IObjectSliceToNSArray(deselectedTabs))
 }
 
 // Called by the app when a window gains focus to fire appropriate events with
@@ -594,7 +594,7 @@ func (w WKWebExtensionContext) DidDeselectTabs(deselectedTabs []objectivec.IObje
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didFocusWindow(_:)
 func (w WKWebExtensionContext) DidFocusWindow(focusedWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didFocusWindow:"), focusedWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didFocusWindow:"), focusedWindow)
 }
 
 // Called by the app when a new tab is opened to fire appropriate events with
@@ -610,7 +610,7 @@ func (w WKWebExtensionContext) DidFocusWindow(focusedWindow WKWebExtensionWindow
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didOpenTab(_:)
 func (w WKWebExtensionContext) DidOpenTab(newTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didOpenTab:"), newTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didOpenTab:"), newTab)
 }
 
 // Called by the app when a new window is opened to fire appropriate events
@@ -626,7 +626,7 @@ func (w WKWebExtensionContext) DidOpenTab(newTab WKWebExtensionTab) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didOpenWindow(_:)
 func (w WKWebExtensionContext) DidOpenWindow(newWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didOpenWindow:"), newWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didOpenWindow:"), newWindow)
 }
 
 // Called by the app when a tab is replaced by another tab to fire appropriate
@@ -644,7 +644,7 @@ func (w WKWebExtensionContext) DidOpenWindow(newWindow WKWebExtensionWindow) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didReplaceTab(_:with:)
 func (w WKWebExtensionContext) DidReplaceTabWithTab(oldTab WKWebExtensionTab, newTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didReplaceTab:withTab:"), oldTab, newTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didReplaceTab:withTab:"), oldTab, newTab)
 }
 
 // Called by the app when tabs are selected to fire appropriate events with
@@ -660,7 +660,7 @@ func (w WKWebExtensionContext) DidReplaceTabWithTab(oldTab WKWebExtensionTab, ne
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didSelectTabs(_:)
 func (w WKWebExtensionContext) DidSelectTabs(selectedTabs []objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didSelectTabs:"), objectivec.IObjectSliceToNSArray(selectedTabs))
+	objc.Send[struct{}](w.ID, objc.Sel("didSelectTabs:"), objectivec.IObjectSliceToNSArray(selectedTabs))
 }
 
 // Checks the specified URL against the currently granted permission match
@@ -780,7 +780,7 @@ func (w WKWebExtensionContext) HasPermissionInTab(permission WKWebExtensionPermi
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/loadBackgroundContent(completionHandler:)
 func (w WKWebExtensionContext) LoadBackgroundContentWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("loadBackgroundContentWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](w.ID, objc.Sel("loadBackgroundContentWithCompletionHandler:"), _block0)
 }
 
 // Retrieves the menu items for a given tab.
@@ -822,7 +822,7 @@ func (w WKWebExtensionContext) MenuItemsForTab(tab WKWebExtensionTab) []appkit.N
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/performAction(for:)
 func (w WKWebExtensionContext) PerformActionForTab(tab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("performActionForTab:"), tab)
+	objc.Send[struct{}](w.ID, objc.Sel("performActionForTab:"), tab)
 }
 
 // Performs the specified command, triggering events specific to this
@@ -837,7 +837,7 @@ func (w WKWebExtensionContext) PerformActionForTab(tab WKWebExtensionTab) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/performCommand(_:)
 func (w WKWebExtensionContext) PerformCommand(command IWKWebExtensionCommand) {
-	objc.Send[objc.ID](w.ID, objc.Sel("performCommand:"), command)
+	objc.Send[struct{}](w.ID, objc.Sel("performCommand:"), command)
 }
 
 // Performs the command associated with the given event.
@@ -991,7 +991,7 @@ func (w WKWebExtensionContext) PermissionStatusForMatchPatternInTab(pattern IWKW
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/setPermissionStatus(_:for:)-4u95f
 func (w WKWebExtensionContext) SetPermissionStatusForPermission(status WKWebExtensionContextPermissionStatus, permission WKWebExtensionPermission) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setPermissionStatus:forPermission:"), status, objc.String(string(permission)))
+	objc.Send[struct{}](w.ID, objc.Sel("setPermissionStatus:forPermission:"), status, objc.String(string(permission)))
 }
 
 // Sets the permission status of a URL with a distant future expiration date.
@@ -1013,7 +1013,7 @@ func (w WKWebExtensionContext) SetPermissionStatusForPermission(status WKWebExte
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/setPermissionStatus(_:for:)-5xahd
 func (w WKWebExtensionContext) SetPermissionStatusForURL(status WKWebExtensionContextPermissionStatus, url foundation.NSURL) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setPermissionStatus:forURL:"), status, url)
+	objc.Send[struct{}](w.ID, objc.Sel("setPermissionStatus:forURL:"), status, url)
 }
 
 // Sets the status of a match pattern with a distant future expiration date.
@@ -1035,7 +1035,7 @@ func (w WKWebExtensionContext) SetPermissionStatusForURL(status WKWebExtensionCo
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/setPermissionStatus(_:for:)-6auqv
 func (w WKWebExtensionContext) SetPermissionStatusForMatchPattern(status WKWebExtensionContextPermissionStatus, pattern IWKWebExtensionMatchPattern) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setPermissionStatus:forMatchPattern:"), status, pattern)
+	objc.Send[struct{}](w.ID, objc.Sel("setPermissionStatus:forMatchPattern:"), status, pattern)
 }
 
 // Sets the permission status of a URL with a distant future expiration date.
@@ -1061,7 +1061,7 @@ func (w WKWebExtensionContext) SetPermissionStatusForMatchPattern(status WKWebEx
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/setPermissionStatus(_:for:expirationDate:)-5q9id
 func (w WKWebExtensionContext) SetPermissionStatusForURLExpirationDate(status WKWebExtensionContextPermissionStatus, url foundation.NSURL, expirationDate foundation.NSDate) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setPermissionStatus:forURL:expirationDate:"), status, url, expirationDate)
+	objc.Send[struct{}](w.ID, objc.Sel("setPermissionStatus:forURL:expirationDate:"), status, url, expirationDate)
 }
 
 // Sets the status of a permission with a specific expiration date.
@@ -1087,7 +1087,7 @@ func (w WKWebExtensionContext) SetPermissionStatusForURLExpirationDate(status WK
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/setPermissionStatus(_:for:expirationDate:)-692ui
 func (w WKWebExtensionContext) SetPermissionStatusForPermissionExpirationDate(status WKWebExtensionContextPermissionStatus, permission WKWebExtensionPermission, expirationDate foundation.NSDate) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setPermissionStatus:forPermission:expirationDate:"), status, objc.String(string(permission)), expirationDate)
+	objc.Send[struct{}](w.ID, objc.Sel("setPermissionStatus:forPermission:expirationDate:"), status, objc.String(string(permission)), expirationDate)
 }
 
 // Sets the status of a match pattern with a specific expiration date.
@@ -1114,7 +1114,7 @@ func (w WKWebExtensionContext) SetPermissionStatusForPermissionExpirationDate(st
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/setPermissionStatus(_:for:expirationDate:)-7038f
 func (w WKWebExtensionContext) SetPermissionStatusForMatchPatternExpirationDate(status WKWebExtensionContextPermissionStatus, pattern IWKWebExtensionMatchPattern, expirationDate foundation.NSDate) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setPermissionStatus:forMatchPattern:expirationDate:"), status, pattern, expirationDate)
+	objc.Send[struct{}](w.ID, objc.Sel("setPermissionStatus:forMatchPattern:expirationDate:"), status, pattern, expirationDate)
 }
 
 // Should be called by the app when a user gesture is performed in a specific
@@ -1134,7 +1134,7 @@ func (w WKWebExtensionContext) SetPermissionStatusForMatchPatternExpirationDate(
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/userGesturePerformed(in:)
 func (w WKWebExtensionContext) UserGesturePerformedInTab(tab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("userGesturePerformedInTab:"), tab)
+	objc.Send[struct{}](w.ID, objc.Sel("userGesturePerformedInTab:"), tab)
 }
 
 // Called by the app when a tab is activated to notify only this specific
@@ -1153,7 +1153,7 @@ func (w WKWebExtensionContext) UserGesturePerformedInTab(tab WKWebExtensionTab) 
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didActivateTab:previousActiveTab:
 func (w WKWebExtensionContext) DidActivateTabPreviousActiveTab(activatedTab WKWebExtensionTab, previousTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didActivateTab:previousActiveTab:"), activatedTab, previousTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didActivateTab:previousActiveTab:"), activatedTab, previousTab)
 }
 
 // Called by the app when a tab is closed to fire appropriate events with only
@@ -1172,7 +1172,7 @@ func (w WKWebExtensionContext) DidActivateTabPreviousActiveTab(activatedTab WKWe
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didCloseTab:windowIsClosing:
 func (w WKWebExtensionContext) DidCloseTabWindowIsClosing(closedTab WKWebExtensionTab, windowIsClosing bool) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didCloseTab:windowIsClosing:"), closedTab, windowIsClosing)
+	objc.Send[struct{}](w.ID, objc.Sel("didCloseTab:windowIsClosing:"), closedTab, windowIsClosing)
 }
 
 // Called by the app when a tab is moved to fire appropriate events with only
@@ -1194,7 +1194,7 @@ func (w WKWebExtensionContext) DidCloseTabWindowIsClosing(closedTab WKWebExtensi
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/didMoveTab:fromIndex:inWindow:
 func (w WKWebExtensionContext) DidMoveTabFromIndexInWindow(movedTab WKWebExtensionTab, index uint, oldWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didMoveTab:fromIndex:inWindow:"), movedTab, index, oldWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didMoveTab:fromIndex:inWindow:"), movedTab, index, oldWindow)
 }
 
 // Returns a web extension context initialized with the specified extension.

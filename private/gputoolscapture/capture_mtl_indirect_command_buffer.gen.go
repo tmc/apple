@@ -243,7 +243,7 @@ func (c CaptureMTLIndirectCommandBuffer) DoesAliasResource(resource objectivec.I
 	return rv
 }
 func (c CaptureMTLIndirectCommandBuffer) GetHeaderHeaderSize(header unsafe.Pointer, size *uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("getHeader:headerSize:"), header, size)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("getHeader:headerSize:"), header, unsafe.Pointer(size))
 }
 func (c CaptureMTLIndirectCommandBuffer) GpuAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("gpuAddress"))
@@ -278,14 +278,14 @@ func (c CaptureMTLIndirectCommandBuffer) IsWriteComplete() bool {
 	return rv
 }
 func (c CaptureMTLIndirectCommandBuffer) MakeAliasable() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("makeAliasable"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("makeAliasable"))
 }
 func (c CaptureMTLIndirectCommandBuffer) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIndirectCommandBuffer) ResetWithRange(range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("resetWithRange:"), range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("resetWithRange:"), range_)
 }
 func (c CaptureMTLIndirectCommandBuffer) ResourceIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("resourceIndex"))
@@ -296,14 +296,14 @@ func (c CaptureMTLIndirectCommandBuffer) SetPurgeableState(state uint64) uint64 
 	return rv
 }
 func (c CaptureMTLIndirectCommandBuffer) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIndirectCommandBuffer) UniqueIdentifier() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("uniqueIdentifier"))
 	return rv
 }
 func (c CaptureMTLIndirectCommandBuffer) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
 func (c CaptureMTLIndirectCommandBuffer) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLIndirectCommandBuffer {
 	rv := objc.SendIfResponds[CaptureMTLIndirectCommandBuffer](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

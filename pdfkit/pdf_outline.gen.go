@@ -223,7 +223,7 @@ func (p PDFOutline) ChildAtIndex(index uint) IPDFOutline {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFOutline/insertChild(_:at:)
 func (p PDFOutline) InsertChildAtIndex(child IPDFOutline, index uint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("insertChild:atIndex:"), child, index)
+	objc.Send[struct{}](p.ID, objc.Sel("insertChild:atIndex:"), child, index)
 }
 
 // Removes the outline object from its parent (does nothing if outline object
@@ -231,7 +231,7 @@ func (p PDFOutline) InsertChildAtIndex(child IPDFOutline, index uint) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFOutline/removeFromParent()
 func (p PDFOutline) RemoveFromParent() {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeFromParent"))
+	objc.Send[struct{}](p.ID, objc.Sel("removeFromParent"))
 }
 
 // Returns the document with which the outline is associated.

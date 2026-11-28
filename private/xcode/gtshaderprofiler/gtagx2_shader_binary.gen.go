@@ -73,6 +73,7 @@ func (gc GTAGX2ShaderBinaryClass) Alloc() GTAGX2ShaderBinary {
 //   - [GTAGX2ShaderBinary.LineMin]
 //   - [GTAGX2ShaderBinary.SetLineMin]
 //   - [GTAGX2ShaderBinary.NumSamples]
+//   - [GTAGX2ShaderBinary.SetDiassemblies]
 //   - [GTAGX2ShaderBinary.StringFromIndex]
 //   - [GTAGX2ShaderBinary.TotalCost]
 //   - [GTAGX2ShaderBinary.Type]
@@ -128,6 +129,7 @@ var _ IGTAGX2ShaderBinary = GTAGX2ShaderBinary{}
 //   - [IGTAGX2ShaderBinary.LineMin]
 //   - [IGTAGX2ShaderBinary.SetLineMin]
 //   - [IGTAGX2ShaderBinary.NumSamples]
+//   - [IGTAGX2ShaderBinary.SetDiassemblies]
 //   - [IGTAGX2ShaderBinary.StringFromIndex]
 //   - [IGTAGX2ShaderBinary.TotalCost]
 //   - [IGTAGX2ShaderBinary.Type]
@@ -172,6 +174,7 @@ type IGTAGX2ShaderBinary interface {
 	LineMin() int32
 	SetLineMin(value int32)
 	NumSamples() uint64
+	SetDiassemblies(diassemblies objectivec.IObject)
 	StringFromIndex(index uint64) objectivec.IObject
 	TotalCost() float64
 	Type() uint32
@@ -222,14 +225,14 @@ func (g GTAGX2ShaderBinary) AddBinaryRangeColumnAddrStartAddrEndFunctionNameFull
 	return objectivec.Object{ID: rv}
 }
 func (g GTAGX2ShaderBinary) AddCostForAddrCostDrawIdxIsALU(addr uint32, cost float64, idx uint32, alu bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addCostForAddr:cost:drawIdx:isALU:"), addr, cost, idx, alu)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addCostForAddr:cost:drawIdx:isALU:"), addr, cost, idx, alu)
 }
 func (g GTAGX2ShaderBinary) AddString(string_ objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("addString:"), string_)
 	return rv
 }
 func (g GTAGX2ShaderBinary) AdjustLatencyForALUBlocksCount(aLUBlocks unsafe.Pointer, count uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("adjustLatencyForALUBlocks:count:"), objc.CArray(aLUBlocks), count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("adjustLatencyForALUBlocks:count:"), objc.CArray(aLUBlocks), count)
 }
 func (g GTAGX2ShaderBinary) CostForAddress(address uint32) float64 {
 	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("costForAddress:"), address)
@@ -248,10 +251,13 @@ func (g GTAGX2ShaderBinary) DiassemblyAtAddress(address uint32) objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (g GTAGX2ShaderBinary) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTAGX2ShaderBinary) FinalizeLineEntriesAndFixOffsetsAddrMin(offsets uint32, min uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeLineEntriesAndFixOffsets:addrMin:"), offsets, min)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finalizeLineEntriesAndFixOffsets:addrMin:"), offsets, min)
+}
+func (g GTAGX2ShaderBinary) SetDiassemblies(diassemblies objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDiassemblies:"), diassemblies)
 }
 func (g GTAGX2ShaderBinary) StringFromIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stringFromIndex:"), index)

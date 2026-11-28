@@ -229,7 +229,7 @@ func NewDistributedNotificationCenter() DistributedNotificationCenter {
 //
 // See: https://developer.apple.com/documentation/Foundation/DistributedNotificationCenter/addObserver(_:selector:name:object:suspensionBehavior:)
 func (d DistributedNotificationCenter) AddObserverSelectorNameObjectSuspensionBehavior(observer objectivec.IObject, selector objc.SEL, name NSNotificationName, object string, suspensionBehavior NSNotificationSuspensionBehavior) {
-	objc.Send[objc.ID](d.ID, objc.Sel("addObserver:selector:name:object:suspensionBehavior:"), observer, selector, objc.String(string(name)), objc.String(object), suspensionBehavior)
+	objc.Send[struct{}](d.ID, objc.Sel("addObserver:selector:name:object:suspensionBehavior:"), observer, selector, objc.String(string(name)), objc.String(object), suspensionBehavior)
 }
 
 // Creates a notification with information and an immediate-delivery
@@ -259,7 +259,7 @@ func (d DistributedNotificationCenter) AddObserverSelectorNameObjectSuspensionBe
 //
 // See: https://developer.apple.com/documentation/Foundation/DistributedNotificationCenter/postNotificationName(_:object:userInfo:deliverImmediately:)
 func (d DistributedNotificationCenter) PostNotificationNameObjectUserInfoDeliverImmediately(name NSNotificationName, object string, userInfo INSDictionary, deliverImmediately bool) {
-	objc.Send[objc.ID](d.ID, objc.Sel("postNotificationName:object:userInfo:deliverImmediately:"), objc.String(string(name)), objc.String(object), userInfo, deliverImmediately)
+	objc.Send[struct{}](d.ID, objc.Sel("postNotificationName:object:userInfo:deliverImmediately:"), objc.String(string(name)), objc.String(object), userInfo, deliverImmediately)
 }
 
 // Creates a notification with information, and posts it to the receiver.
@@ -283,7 +283,7 @@ func (d DistributedNotificationCenter) PostNotificationNameObjectUserInfoDeliver
 //
 // See: https://developer.apple.com/documentation/Foundation/DistributedNotificationCenter/postNotificationName(_:object:userInfo:options:)
 func (d DistributedNotificationCenter) PostNotificationNameObjectUserInfoOptions(name NSNotificationName, object string, userInfo INSDictionary, options NSDistributedNotificationOptions) {
-	objc.Send[objc.ID](d.ID, objc.Sel("postNotificationName:object:userInfo:options:"), objc.String(string(name)), objc.String(object), userInfo, options)
+	objc.Send[struct{}](d.ID, objc.Sel("postNotificationName:object:userInfo:options:"), objc.String(string(name)), objc.String(object), userInfo, options)
 }
 
 // Returns the distributed notification center for a particular notification

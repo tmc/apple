@@ -124,7 +124,7 @@ func NewGTCommandBufferIssueWithCoder(coder objectivec.IObject) GTCommandBufferI
 }
 
 func (g GTCommandBufferIssue) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCommandBufferIssue) InitWithCoder(coder foundation.INSCoder) GTCommandBufferIssue {
 	rv := objc.SendIfResponds[GTCommandBufferIssue](g.ID, objc.Sel("initWithCoder:"), coder)

@@ -138,5 +138,5 @@ func (r MTLRasterizationRateSampleArray) ObjectAtIndexedSubscript(index uint) fo
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateSampleArray/setObject:atIndexedSubscript:
 func (r MTLRasterizationRateSampleArray) SetObjectAtIndexedSubscript(value foundation.NSNumber, index uint) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setObject:atIndexedSubscript:"), value, index)
+	objc.Send[struct{}](r.ID, objc.Sel("setObject:atIndexedSubscript:"), value, index)
 }

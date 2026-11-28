@@ -70,7 +70,7 @@ type ICPXKeyboardEventDestinationGenerator interface {
 
 	// Topic: Methods
 
-	DestinationForEventContextTargetExtras(event *SLSEventRecord, target *CPSProcessRec, extras []objectivec.IObject) objectivec.IObject
+	DestinationForEventContextTargetExtras(event *SLSEventRecord, target *CPSProcessRec, extras *objc.ID) objectivec.IObject
 	InitWithDeliveryManagerFocusManagerSequenceTracker(manager objectivec.IObject, manager2 objectivec.IObject, tracker objectivec.IObject) CPXKeyboardEventDestinationGenerator
 }
 
@@ -99,8 +99,8 @@ func NewCPXKeyboardEventDestinationGeneratorWithDeliveryManagerFocusManagerSeque
 	return CPXKeyboardEventDestinationGeneratorFromID(rv)
 }
 
-func (c CPXKeyboardEventDestinationGenerator) DestinationForEventContextTargetExtras(event *SLSEventRecord, target *CPSProcessRec, extras []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("destinationForEvent:contextTarget:extras:"), unsafe.Pointer(event), unsafe.Pointer(target), objectivec.IObjectSliceToNSArray(extras))
+func (c CPXKeyboardEventDestinationGenerator) DestinationForEventContextTargetExtras(event *SLSEventRecord, target *CPSProcessRec, extras *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("destinationForEvent:contextTarget:extras:"), unsafe.Pointer(event), unsafe.Pointer(target), unsafe.Pointer(extras))
 	return objectivec.Object{ID: rv}
 }
 func (c CPXKeyboardEventDestinationGenerator) InitWithDeliveryManagerFocusManagerSequenceTracker(manager objectivec.IObject, manager2 objectivec.IObject, tracker objectivec.IObject) CPXKeyboardEventDestinationGenerator {

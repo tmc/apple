@@ -56,9 +56,8 @@ func DYMTLShaderProfilerShaderInfoFromID(id objc.ID) DYMTLShaderProfilerShaderIn
 	return DYMTLShaderProfilerShaderInfo{objectivec.Object{ID: id}}
 }
 
-// NOTE: DYMTLShaderProfilerShaderInfo embeds objectivec.Object because the parent type is
-// unavailable, but IDYMTLShaderProfilerShaderInfo embeds IDYShaderProfilerShaderInfo, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DYMTLShaderProfilerShaderInfo implements IDYMTLShaderProfilerShaderInfo.
+var _ IDYMTLShaderProfilerShaderInfo = DYMTLShaderProfilerShaderInfo{}
 
 // An interface definition for the [DYMTLShaderProfilerShaderInfo] class.
 //
@@ -68,7 +67,7 @@ func DYMTLShaderProfilerShaderInfoFromID(id objc.ID) DYMTLShaderProfilerShaderIn
 //   - [IDYMTLShaderProfilerShaderInfo.SetLibraryId]
 //   - [IDYMTLShaderProfilerShaderInfo.InitWithLibraryId]
 type IDYMTLShaderProfilerShaderInfo interface {
-	IDYShaderProfilerShaderInfo
+	objectivec.IObject
 
 	// Topic: Methods
 
@@ -110,11 +109,6 @@ func NewDYMTLShaderProfilerShaderInfoWithLibraryId(id uint64) DYMTLShaderProfile
 
 func (d DYMTLShaderProfilerShaderInfo) InitWithLibraryId(id uint64) DYMTLShaderProfilerShaderInfo {
 	rv := objc.SendIfResponds[DYMTLShaderProfilerShaderInfo](d.ID, objc.Sel("initWithLibraryId:"), id)
-	return rv
-}
-
-func (_DYMTLShaderProfilerShaderInfoClass DYMTLShaderProfilerShaderInfoClass) SupportsSecureCoding() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_DYMTLShaderProfilerShaderInfoClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 

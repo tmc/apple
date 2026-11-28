@@ -109,7 +109,7 @@ func (d DTTapMessageHandler) MessageReceived(received objectivec.IObject) object
 	return objectivec.Object{ID: rv}
 }
 func (d DTTapMessageHandler) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTTapMessageHandler) InitWithConfig(config objectivec.IObject) DTTapMessageHandler {
 	rv := objc.SendIfResponds[DTTapMessageHandler](d.ID, objc.Sel("initWithConfig:"), config)

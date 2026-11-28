@@ -269,10 +269,10 @@ func (t SKTexture) CGImage() coregraphics.CGImageRef {
 // See: https://developer.apple.com/documentation/SpriteKit/SKTexture/preload(completionHandler:)
 func (t SKTexture) PreloadWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("preloadWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("preloadWithCompletionHandler:"), _block0)
 }
 func (t SKTexture) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Load the data of multiple textures into memory.
@@ -290,7 +290,7 @@ func (t SKTexture) EncodeWithCoder(coder foundation.INSCoder) {
 // See: https://developer.apple.com/documentation/SpriteKit/SKTexture/preload(_:withCompletionHandler:)
 func (_SKTextureClass SKTextureClass) PreloadTexturesWithCompletionHandler(textures []SKTexture, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_SKTextureClass.class), objc.Sel("preloadTextures:withCompletionHandler:"), textures, _block1)
+	objc.Send[struct{}](objc.ID(_SKTextureClass.class), objc.Sel("preloadTextures:withCompletionHandler:"), textures, _block1)
 }
 
 // The filtering mode used when the size of a sprite drawn with the texture is

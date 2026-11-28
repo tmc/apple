@@ -110,7 +110,7 @@ func NewPLActivityScheduler() PLActivityScheduler {
 }
 
 func (p PLActivityScheduler) CancelActivityWithIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cancelActivityWithIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cancelActivityWithIdentifier:"), identifier)
 }
 func (p PLActivityScheduler) LastCompletedDateWithIdentifier(identifier objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastCompletedDateWithIdentifier:"), identifier)
@@ -119,7 +119,7 @@ func (p PLActivityScheduler) LastCompletedDateWithIdentifier(identifier objectiv
 func (p PLActivityScheduler) ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler, block2 VoidHandler) {
 	_block4, _ := NewVoidBlock(block)
 	_block5, _ := NewVoidBlock(block2)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleActivityWithIdentifier:withCriteria:withMustRunCriterion:withQueue:withInterruptBlock:withActivityBlock:"), identifier, criteria, criterion, queue, _block4, _block5)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("scheduleActivityWithIdentifier:withCriteria:withMustRunCriterion:withQueue:withInterruptBlock:withActivityBlock:"), identifier, criteria, criterion, queue, _block4, _block5)
 }
 
 func (_PLActivitySchedulerClass PLActivitySchedulerClass) SharedInstance() PLActivityScheduler {

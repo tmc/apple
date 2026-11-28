@@ -172,7 +172,7 @@ func (s SSDeviceBootSession) CanClientSessionForPIDTimebaseRatio() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_clientSessionForPID:timebaseRatio:"))
 }
 func (s SSDeviceBootSession) _updateDates(dates objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateDates:"), dates)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateDates:"), dates)
 }
 
 // UpdateDates is an exported wrapper for the private method _updateDates.

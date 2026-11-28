@@ -174,7 +174,7 @@ func (s NSScrubberSelectionStyle) MakeSelectionView() INSScrubberSelectionView {
 	return NSScrubberSelectionViewFromID(rv)
 }
 func (s NSScrubberSelectionStyle) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A built-in selection style that draws the outline of the scrubber item.

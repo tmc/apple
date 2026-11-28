@@ -197,7 +197,7 @@ func (s SOUtteranceResultsFile) CanDictionary() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_dictionary"))
 }
 func (s SOUtteranceResultsFile) AppendUtteranceResult(result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("appendUtteranceResult:"), result)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("appendUtteranceResult:"), result)
 }
 func (s SOUtteranceResultsFile) ExportAudioDataToFile(file objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("exportAudioDataToFile:"), file)

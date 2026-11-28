@@ -200,7 +200,7 @@ func (c CKSubscription) InitWithCoder(coder foundation.INSCoder) CKSubscription 
 	return rv
 }
 func (c CKSubscription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The configuration for a subscription’s push notifications.

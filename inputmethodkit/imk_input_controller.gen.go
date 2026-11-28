@@ -189,9 +189,9 @@ type IIMKInputController interface {
 	// Returns a dictionary of text attributes.
 	CompositionAttributesAtRange(range_ foundation.NSRange) foundation.INSDictionary
 	// Returns where the range of the selection that should be placed inside marked text.
-	SelectionRange() foundation.NSRange
+	SelectionRange() foundation.Range
 	// Returns the range in the client document that the text should replace.
-	ReplacementRange() foundation.NSRange
+	ReplacementRange() foundation.Range
 	// Returns a dictionary of text attributes that can mark a range of an attributed string to send to a client.
 	MarkForStyleAtRange(style int, range_ foundation.NSRange) foundation.INSDictionary
 
@@ -369,9 +369,9 @@ func (i IMKInputController) CompositionAttributesAtRange(range_ foundation.NSRan
 // method if your input method provides font or glyph information.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/selectionRange()
-func (i IMKInputController) SelectionRange() foundation.NSRange {
+func (i IMKInputController) SelectionRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](i.ID, objc.Sel("selectionRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range in the client document that the text should replace.
@@ -396,9 +396,9 @@ func (i IMKInputController) SelectionRange() foundation.NSRange {
 // text that was a synonym of the word.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/replacementRange()
-func (i IMKInputController) ReplacementRange() foundation.NSRange {
+func (i IMKInputController) ReplacementRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](i.ID, objc.Sel("replacementRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns a dictionary of text attributes that can mark a range of an
@@ -457,7 +457,7 @@ func (i IMKInputController) Delegate() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/setDelegate(_:)
 func (i IMKInputController) SetDelegate(newDelegate objectivec.IObject) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setDelegate:"), newDelegate)
+	objc.Send[struct{}](i.ID, objc.Sel("setDelegate:"), newDelegate)
 }
 
 // Returns the server object that manages the input controller.
@@ -501,7 +501,7 @@ func (i IMKInputController) Client() objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/annotationSelected(_:forCandidate:)
 func (i IMKInputController) AnnotationSelectedForCandidate(annotationString foundation.NSAttributedString, candidateString foundation.NSAttributedString) {
-	objc.Send[objc.ID](i.ID, objc.Sel("annotationSelected:forCandidate:"), annotationString, candidateString)
+	objc.Send[struct{}](i.ID, objc.Sel("annotationSelected:forCandidate:"), annotationString, candidateString)
 }
 
 // Informs an input controller that the current candidate selection in the
@@ -516,7 +516,7 @@ func (i IMKInputController) AnnotationSelectedForCandidate(annotationString foun
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/candidateSelectionChanged(_:)
 func (i IMKInputController) CandidateSelectionChanged(candidateString foundation.NSAttributedString) {
-	objc.Send[objc.ID](i.ID, objc.Sel("candidateSelectionChanged:"), candidateString)
+	objc.Send[struct{}](i.ID, objc.Sel("candidateSelectionChanged:"), candidateString)
 }
 
 // Informs an input controller that a new candidate is selected.
@@ -530,7 +530,7 @@ func (i IMKInputController) CandidateSelectionChanged(candidateString foundation
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/candidateSelected(_:)
 func (i IMKInputController) CandidateSelected(candidateString foundation.NSAttributedString) {
-	objc.Send[objc.ID](i.ID, objc.Sel("candidateSelected:"), candidateString)
+	objc.Send[struct{}](i.ID, objc.Sel("candidateSelected:"), candidateString)
 }
 
 // Informs the input controller that the composition has changed.
@@ -543,7 +543,7 @@ func (i IMKInputController) CandidateSelected(candidateString foundation.NSAttri
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/updateComposition()
 func (i IMKInputController) UpdateComposition() {
-	objc.Send[objc.ID](i.ID, objc.Sel("updateComposition"))
+	objc.Send[struct{}](i.ID, objc.Sel("updateComposition"))
 }
 
 // Stops the current composition and replaces marked text with the original
@@ -557,14 +557,14 @@ func (i IMKInputController) UpdateComposition() {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/cancelComposition()
 func (i IMKInputController) CancelComposition() {
-	objc.Send[objc.ID](i.ID, objc.Sel("cancelComposition"))
+	objc.Send[struct{}](i.ID, objc.Sel("cancelComposition"))
 }
 
 // Informs an input method that it should close any visible user interface.
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/hidePalettes()
 func (i IMKInputController) HidePalettes() {
-	objc.Send[objc.ID](i.ID, objc.Sel("hidePalettes"))
+	objc.Send[struct{}](i.ID, objc.Sel("hidePalettes"))
 }
 
 // Passes commands that are not generated as part of the text input process.
@@ -595,7 +595,7 @@ func (i IMKInputController) HidePalettes() {
 // [kIMKCommandMenuItemName]: https://developer.apple.com/documentation/InputMethodKit/kIMKCommandMenuItemName
 // [perform(_:with:)]: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/perform(_:with:)
 func (i IMKInputController) DoCommandBySelectorCommandDictionary(aSelector objc.SEL, infoDictionary foundation.INSDictionary) {
-	objc.Send[objc.ID](i.ID, objc.Sel("doCommandBySelector:commandDictionary:"), aSelector, infoDictionary)
+	objc.Send[struct{}](i.ID, objc.Sel("doCommandBySelector:commandDictionary:"), aSelector, infoDictionary)
 }
 
 // Returns a menu of commands that are specific to an input method.
@@ -617,7 +617,7 @@ func (i IMKInputController) Menu() appkit.NSMenu {
 
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKInputController/inputControllerWillClose()
 func (i IMKInputController) InputControllerWillClose() {
-	objc.Send[objc.ID](i.ID, objc.Sel("inputControllerWillClose"))
+	objc.Send[struct{}](i.ID, objc.Sel("inputControllerWillClose"))
 }
 
 // Activates the input method server.
@@ -626,7 +626,7 @@ func (i IMKInputController) InputControllerWillClose() {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKStateSetting/activateServer(_:)
 func (i IMKInputController) ActivateServer(sender objectivec.IObject) {
-	objc.Send[objc.ID](i.ID, objc.Sel("activateServer:"), sender)
+	objc.Send[struct{}](i.ID, objc.Sel("activateServer:"), sender)
 }
 
 // Deactivates the input method server.
@@ -635,7 +635,7 @@ func (i IMKInputController) ActivateServer(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKStateSetting/deactivateServer(_:)
 func (i IMKInputController) DeactivateServer(sender objectivec.IObject) {
-	objc.Send[objc.ID](i.ID, objc.Sel("deactivateServer:"), sender)
+	objc.Send[struct{}](i.ID, objc.Sel("deactivateServer:"), sender)
 }
 
 // Returns the modes dictionary associated with the input method.
@@ -775,7 +775,7 @@ func (i IMKInputController) RecognizedEvents(sender objectivec.IObject) uint {
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKStateSetting/setValue(_:forTag:client:)
 func (i IMKInputController) SetValueForTagClient(value objectivec.IObject, tag int, sender objectivec.IObject) {
-	objc.Send[objc.ID](i.ID, objc.Sel("setValue:forTag:client:"), value, tag, sender)
+	objc.Send[struct{}](i.ID, objc.Sel("setValue:forTag:client:"), value, tag, sender)
 }
 
 // Displays a preferences window.
@@ -797,7 +797,7 @@ func (i IMKInputController) SetValueForTagClient(value objectivec.IObject, tag i
 //
 // See: https://developer.apple.com/documentation/InputMethodKit/IMKStateSetting/showPreferences(_:)
 func (i IMKInputController) ShowPreferences(sender objectivec.IObject) {
-	objc.Send[objc.ID](i.ID, objc.Sel("showPreferences:"), sender)
+	objc.Send[struct{}](i.ID, objc.Sel("showPreferences:"), sender)
 }
 
 // Returns a value object whose key is the provided tag.

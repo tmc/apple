@@ -144,7 +144,7 @@ func (w WSEventProcessor) AnnotateAnnotationParams(annotate *SLSEventRecord, par
 	return rv
 }
 func (w WSEventProcessor) Annotate_internalAnnotationParamsWindowConnEventRegionIDIsCapturedDefaultWindowOverrideCaptureCid(annotate_internal *SLSEventRecord, params objectivec.IObject, conn uint32, id *uint64, captured bool, window bool, cid *bool) int32 {
-	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("annotate_internal:annotationParams:windowConn:eventRegionID:isCaptured:defaultWindow:overrideCaptureCid:"), unsafe.Pointer(annotate_internal), params, conn, id, captured, window, cid)
+	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("annotate_internal:annotationParams:windowConn:eventRegionID:isCaptured:defaultWindow:overrideCaptureCid:"), unsafe.Pointer(annotate_internal), params, conn, unsafe.Pointer(id), captured, window, cid)
 	return rv
 }
 func (w WSEventProcessor) Can_handle(can_handle *SLSEventRecord) bool {
@@ -152,17 +152,17 @@ func (w WSEventProcessor) Can_handle(can_handle *SLSEventRecord) bool {
 	return rv
 }
 func (w WSEventProcessor) ClearEventState() {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("clearEventState"))
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("clearEventState"))
 }
 func (w WSEventProcessor) CreateAnnotationParams(params *SLSEventRecord) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](w.ID, objc.Sel("createAnnotationParams:"), unsafe.Pointer(params))
 	return objectivec.Object{ID: rv}
 }
 func (w WSEventProcessor) Event_dispatchAnnotationParamsDispatcher(event_dispatch *SLSEventRecord, params objectivec.IObject, dispatcher objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("event_dispatch:annotationParams:dispatcher:"), unsafe.Pointer(event_dispatch), params, dispatcher)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("event_dispatch:annotationParams:dispatcher:"), unsafe.Pointer(event_dispatch), params, dispatcher)
 }
 func (w WSEventProcessor) Event_find_window(event_find_window *SLSEventRecord) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("event_find_window:"), unsafe.Pointer(event_find_window))
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("event_find_window:"), unsafe.Pointer(event_find_window))
 }
 func (w WSEventProcessor) Post_event_annotateAnnotationParamsIsCapturedIsInkingEventAnnotateWindowAnnotateConnectionEventRegion(post_event_annotate *SLSEventRecord, params objectivec.IObject, captured bool, event bool, window unsafe.Pointer, connection *CGXConnection, region WSStructuralRegionRef) bool {
 	rv := objc.SendIfResponds[bool](w.ID, objc.Sel("post_event_annotate:annotationParams:isCaptured:isInkingEvent:annotateWindow:annotateConnection:eventRegion:"), unsafe.Pointer(post_event_annotate), params, captured, event, window, unsafe.Pointer(connection), region)
@@ -173,7 +173,7 @@ func (w WSEventProcessor) ProcessEventContextDispatcher(event *SLSEventRecord, c
 	return rv
 }
 func (w WSEventProcessor) Route_annotate_eventAnnotationParamsDispatcher(route_annotate_event *SLSEventRecord, params objectivec.IObject, dispatcher objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("route_annotate_event:annotationParams:dispatcher:"), unsafe.Pointer(route_annotate_event), params, dispatcher)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("route_annotate_event:annotationParams:dispatcher:"), unsafe.Pointer(route_annotate_event), params, dispatcher)
 }
 func (w WSEventProcessor) InitWithSession(session *CGXSession) WSEventProcessor {
 	rv := objc.SendIfResponds[WSEventProcessor](w.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))

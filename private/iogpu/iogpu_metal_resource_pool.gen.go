@@ -129,13 +129,13 @@ func (i IOGPUMetalResourcePool) AvailableCount() int32 {
 	return rv
 }
 func (i IOGPUMetalResourcePool) Purge() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("purge"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("purge"))
 }
 func (i IOGPUMetalResourcePool) PurgeWithLock() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("purgeWithLock"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("purgeWithLock"))
 }
 func (i IOGPUMetalResourcePool) SetResourceArgsResourceArgsSize(args *IOGPUNewResourceArgs, size uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setResourceArgs:resourceArgsSize:"), unsafe.Pointer(args), size)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setResourceArgs:resourceArgsSize:"), unsafe.Pointer(args), size)
 }
 func (i IOGPUMetalResourcePool) UpdateResourcePurgeability() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("updateResourcePurgeability"))

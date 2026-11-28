@@ -105,10 +105,10 @@ func NewGTMTLDiagnosticsServiceXPCProxyWithConnectionRemoteProperties(connection
 }
 
 func (g GTMTLDiagnosticsServiceXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTMTLDiagnosticsServiceXPCProxy) RaiseRuntimeIssue(issue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("raiseRuntimeIssue:"), issue)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("raiseRuntimeIssue:"), issue)
 }
 func (g GTMTLDiagnosticsServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("registerObserver:"), observer)

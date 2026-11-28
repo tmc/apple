@@ -190,17 +190,17 @@ func (_PLEntryKeyClass PLEntryKeyClass) PLEntryKeyStringsForTasking() objectivec
 	return objectivec.Object{ID: rv}
 }
 func (_PLEntryKeyClass PLEntryKeyClass) PLEntryKeyStringsForTaskingReset() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLEntryKeyClass.class), objc.Sel("PLEntryKeyStringsForTaskingReset"))
+	objc.SendIfResponds[struct{}](objc.ID(_PLEntryKeyClass.class), objc.Sel("PLEntryKeyStringsForTaskingReset"))
 }
 func (_PLEntryKeyClass PLEntryKeyClass) PLEntryKeysForEntryType(type_ objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEntryKeyClass.class), objc.Sel("PLEntryKeysForEntryType:"), type_)
 	return objectivec.Object{ID: rv}
 }
 func (_PLEntryKeyClass PLEntryKeyClass) AddPLEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLEntryKeyClass.class), objc.Sel("addPLEntryKey:"), key)
+	objc.SendIfResponds[struct{}](objc.ID(_PLEntryKeyClass.class), objc.Sel("addPLEntryKey:"), key)
 }
 func (_PLEntryKeyClass PLEntryKeyClass) AddPLEntryKeyStringToTasking(tasking objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLEntryKeyClass.class), objc.Sel("addPLEntryKeyStringToTasking:"), tasking)
+	objc.SendIfResponds[struct{}](objc.ID(_PLEntryKeyClass.class), objc.Sel("addPLEntryKeyStringToTasking:"), tasking)
 }
 func (_PLEntryKeyClass PLEntryKeyClass) BaseEntryKeyForEntryKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLEntryKeyClass.class), objc.Sel("baseEntryKeyForEntryKey:"), key)
@@ -259,7 +259,7 @@ func (_PLEntryKeyClass PLEntryKeyClass) OperatorNameForEntryKey(key objectivec.I
 	return objectivec.Object{ID: rv}
 }
 func (_PLEntryKeyClass PLEntryKeyClass) SetupEntryObjectsForOperatorClass(class objc.Class) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLEntryKeyClass.class), objc.Sel("setupEntryObjectsForOperatorClass:"), class)
+	objc.SendIfResponds[struct{}](objc.ID(_PLEntryKeyClass.class), objc.Sel("setupEntryObjectsForOperatorClass:"), class)
 }
 func (_PLEntryKeyClass PLEntryKeyClass) ShouldConfigureAdditionalTableWithTypeWithName(table objectivec.IObject, type_ objectivec.IObject, name objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLEntryKeyClass.class), objc.Sel("shouldConfigureAdditionalTable:withType:withName:"), table, type_, name)

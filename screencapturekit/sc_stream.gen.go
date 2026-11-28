@@ -244,7 +244,7 @@ func (s SCStream) InitWithFilterConfigurationDelegate(contentFilter ISCContentFi
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/updateConfiguration(_:completionHandler:)
 func (s SCStream) UpdateConfigurationCompletionHandler(streamConfig ISCStreamConfiguration, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](s.ID, objc.Sel("updateConfiguration:completionHandler:"), streamConfig, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("updateConfiguration:completionHandler:"), streamConfig, _block1)
 }
 
 // Updates the stream by applying a new content filter.
@@ -257,7 +257,7 @@ func (s SCStream) UpdateConfigurationCompletionHandler(streamConfig ISCStreamCon
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/updateContentFilter(_:completionHandler:)
 func (s SCStream) UpdateContentFilterCompletionHandler(contentFilter ISCContentFilter, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](s.ID, objc.Sel("updateContentFilter:completionHandler:"), contentFilter, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("updateContentFilter:completionHandler:"), contentFilter, _block1)
 }
 
 // Adds a destination that receives the stream output.
@@ -350,7 +350,7 @@ func (s SCStream) RemoveRecordingOutputError(recordingOutput ISCRecordingOutput)
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/startCapture(completionHandler:)
 func (s SCStream) StartCaptureWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](s.ID, objc.Sel("startCaptureWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("startCaptureWithCompletionHandler:"), _block0)
 }
 
 // Stops the stream.
@@ -360,7 +360,7 @@ func (s SCStream) StartCaptureWithCompletionHandler(completionHandler ErrorHandl
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/stopCapture(completionHandler:)
 func (s SCStream) StopCaptureWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](s.ID, objc.Sel("stopCaptureWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("stopCaptureWithCompletionHandler:"), _block0)
 }
 
 // A clock to use for output synchronization.

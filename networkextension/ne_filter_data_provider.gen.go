@@ -380,7 +380,7 @@ func (f NEFilterDataProvider) HandleOutboundDataCompleteForFlow(flow INEFilterFl
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterDataProvider) ApplySettingsCompletionHandler(settings INEFilterSettings, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("applySettings:completionHandler:"), settings, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("applySettings:completionHandler:"), settings, _block1)
 }
 
 // Resumes a previously-paused flow.
@@ -392,7 +392,7 @@ func (f NEFilterDataProvider) ApplySettingsCompletionHandler(settings INEFilterS
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterDataProvider/resumeFlow(_:with:)
 func (f NEFilterDataProvider) ResumeFlowWithVerdict(flow INEFilterFlow, verdict INEFilterVerdict) {
-	objc.Send[objc.ID](f.ID, objc.Sel("resumeFlow:withVerdict:"), flow, verdict)
+	objc.Send[struct{}](f.ID, objc.Sel("resumeFlow:withVerdict:"), flow, verdict)
 }
 
 // Updates the verdict for a flow outside the context of any filter data
@@ -413,7 +413,7 @@ func (f NEFilterDataProvider) ResumeFlowWithVerdict(flow INEFilterFlow, verdict 
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterDataProvider/update(_:using:for:)
 func (f NEFilterDataProvider) UpdateFlowUsingVerdictForDirection(flow INEFilterSocketFlow, verdict INEFilterDataVerdict, direction NETrafficDirection) {
-	objc.Send[objc.ID](f.ID, objc.Sel("updateFlow:usingVerdict:forDirection:"), flow, verdict, direction)
+	objc.Send[struct{}](f.ID, objc.Sel("updateFlow:usingVerdict:forDirection:"), flow, verdict, direction)
 }
 
 // ApplySettings is a synchronous wrapper around [NEFilterDataProvider.ApplySettingsCompletionHandler].

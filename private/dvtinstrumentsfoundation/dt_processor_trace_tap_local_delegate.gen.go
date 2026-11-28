@@ -126,22 +126,22 @@ func (d DTProcessorTraceTapLocalDelegate) CanFetchWhileArchiving() bool {
 }
 func (d DTProcessorTraceTapLocalDelegate) FetchDataForReasonBlock(reason uint64, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
 }
 func (d DTProcessorTraceTapLocalDelegate) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTProcessorTraceTapLocalDelegate) SetTap(tap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTap:"), tap)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTap:"), tap)
 }
 func (d DTProcessorTraceTapLocalDelegate) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTProcessorTraceTapLocalDelegate) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTProcessorTraceTapLocalDelegate) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 func (d DTProcessorTraceTapLocalDelegate) ValidateConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("validateConfig"))

@@ -342,7 +342,7 @@ func (n NENetworkRule) InitWithRemoteNetworkEndpointRemotePrefixLocalNetworkEndp
 	return rv
 }
 func (n NENetworkRule) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The remote endpoint that the rule matches.

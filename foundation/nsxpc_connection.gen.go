@@ -374,7 +374,7 @@ func (x NSXPCConnection) InitWithServiceName(serviceName string) NSXPCConnection
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/activate()
 func (x NSXPCConnection) Activate() {
-	objc.Send[objc.ID](x.ID, objc.Sel("activate"))
+	objc.Send[struct{}](x.ID, objc.Sel("activate"))
 }
 
 // Starts or resumes handling of messages on a connection.
@@ -387,7 +387,7 @@ func (x NSXPCConnection) Activate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/resume()
 func (x NSXPCConnection) Resume() {
-	objc.Send[objc.ID](x.ID, objc.Sel("resume"))
+	objc.Send[struct{}](x.ID, objc.Sel("resume"))
 }
 
 // Invalidates the connection.
@@ -401,7 +401,7 @@ func (x NSXPCConnection) Resume() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/invalidate()
 func (x NSXPCConnection) Invalidate() {
-	objc.Send[objc.ID](x.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](x.ID, objc.Sel("invalidate"))
 }
 
 // Suspends the connection.
@@ -414,7 +414,7 @@ func (x NSXPCConnection) Invalidate() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/suspend()
 func (x NSXPCConnection) Suspend() {
-	objc.Send[objc.ID](x.ID, objc.Sel("suspend"))
+	objc.Send[struct{}](x.ID, objc.Sel("suspend"))
 }
 
 // Add a barrier block to execute on the connection.
@@ -432,7 +432,7 @@ func (x NSXPCConnection) Suspend() {
 // See: https://developer.apple.com/documentation/Foundation/NSXPCConnection/scheduleSendBarrierBlock(_:)
 func (x NSXPCConnection) ScheduleSendBarrierBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](x.ID, objc.Sel("scheduleSendBarrierBlock:"), _block0)
+	objc.Send[struct{}](x.ID, objc.Sel("scheduleSendBarrierBlock:"), _block0)
 }
 
 // Returns a proxy for the remote object (that is, the object exported from
@@ -480,7 +480,7 @@ func (x NSXPCConnection) SynchronousRemoteObjectProxyWithErrorHandler(handler Er
 //
 // [Code Signing Guide]: https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/
 func (x NSXPCConnection) SetCodeSigningRequirement(requirement string) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setCodeSigningRequirement:"), objc.String(requirement))
+	objc.Send[struct{}](x.ID, objc.Sel("setCodeSigningRequirement:"), objc.String(requirement))
 }
 
 // Returns the current connection, in the context of a call to a method on

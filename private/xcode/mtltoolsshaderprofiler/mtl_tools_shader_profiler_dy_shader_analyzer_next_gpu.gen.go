@@ -56,12 +56,7 @@ func (mc MTLToolsShaderProfilerDYShaderAnalyzerNextGPUClass) Alloc() MTLToolsSha
 //   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU._latencyAdjustmentFactorWithLimiterDataForDrawForDataMasterForLimiterType]
 //   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU._processPerLineCostDataForLineTableWithFileCostWithDebugInfoAndAllDrawCostWithKeyWithShaderSourcePathWithDrawCost]
 //   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU._waitLatencyAdjustmentFactorWithLimiterDataForDrawForDataMaster]
-//   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU.AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData]
-//   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU.AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath]
 //   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU.AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePathWithALUBlocks]
-//   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU.PlatformShaderAnalyzer]
-//   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU.SetupForAnalysis]
-//   - [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU.InitWithDelegate]
 type MTLToolsShaderProfilerDYShaderAnalyzerNextGPU struct {
 	objectivec.Object
 }
@@ -71,9 +66,8 @@ func MTLToolsShaderProfilerDYShaderAnalyzerNextGPUFromID(id objc.ID) MTLToolsSha
 	return MTLToolsShaderProfilerDYShaderAnalyzerNextGPU{objectivec.Object{ID: id}}
 }
 
-// NOTE: MTLToolsShaderProfilerDYShaderAnalyzerNextGPU embeds objectivec.Object because the parent type is
-// unavailable, but IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU embeds IDYShaderAnalyzer, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure MTLToolsShaderProfilerDYShaderAnalyzerNextGPU implements IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU.
+var _ IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU = MTLToolsShaderProfilerDYShaderAnalyzerNextGPU{}
 
 // An interface definition for the [MTLToolsShaderProfilerDYShaderAnalyzerNextGPU] class.
 //
@@ -90,14 +84,9 @@ func MTLToolsShaderProfilerDYShaderAnalyzerNextGPUFromID(id objc.ID) MTLToolsSha
 //   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU._latencyAdjustmentFactorWithLimiterDataForDrawForDataMasterForLimiterType]
 //   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU._processPerLineCostDataForLineTableWithFileCostWithDebugInfoAndAllDrawCostWithKeyWithShaderSourcePathWithDrawCost]
 //   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU._waitLatencyAdjustmentFactorWithLimiterDataForDrawForDataMaster]
-//   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU.AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData]
-//   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU.AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath]
 //   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU.AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePathWithALUBlocks]
-//   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU.PlatformShaderAnalyzer]
-//   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU.SetupForAnalysis]
-//   - [IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU.InitWithDelegate]
 type IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU interface {
-	IDYShaderAnalyzer
+	objectivec.IObject
 
 	// Topic: Methods
 
@@ -112,12 +101,7 @@ type IMTLToolsShaderProfilerDYShaderAnalyzerNextGPU interface {
 	_latencyAdjustmentFactorWithLimiterDataForDrawForDataMasterForLimiterType(draw objectivec.IObject, master uint32, type_ objectivec.IObject) float64
 	_processPerLineCostDataForLineTableWithFileCostWithDebugInfoAndAllDrawCostWithKeyWithShaderSourcePathWithDrawCost(table unsafe.Pointer, cost unsafe.Pointer, info unsafe.Pointer, cost2 float64, key objectivec.IObject, path objectivec.IObject, cost3 unsafe.Pointer) objectivec.IObject
 	_waitLatencyAdjustmentFactorWithLimiterDataForDrawForDataMaster(draw objectivec.IObject, master uint32) float64
-	AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData(binary objectivec.IObject, samples objectivec.IObject, index int32, segment objectivec.IObject, key objectivec.IObject, path objectivec.IObject, master uint32, data objectivec.IObject) objectivec.IObject
-	AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath(binary objectivec.IObject, samples objectivec.IObject, index int32, key objectivec.IObject, path objectivec.IObject) objectivec.IObject
 	AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePathWithALUBlocks(binary objectivec.IObject, samples objectivec.IObject, index int32, key objectivec.IObject, path objectivec.IObject, aLUBlocks unsafe.Pointer) objectivec.IObject
-	PlatformShaderAnalyzer() objectivec.IObject
-	SetupForAnalysis()
-	InitWithDelegate(delegate objectivec.IObject) MTLToolsShaderProfilerDYShaderAnalyzerNextGPU
 }
 
 // Init initializes the instance.
@@ -146,7 +130,7 @@ func NewMTLToolsShaderProfilerDYShaderAnalyzerNextGPUWithDelegate(delegate objec
 }
 
 func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) _ProcessLineListForFileCostMapForDebugInfoAndCostForAddrAndDrawIndexAndTargetIndexWithDefaultDisassemblyInfoWithALUInstructionType(list unsafe.Pointer, map_ unsafe.Pointer, info unsafe.Pointer, cost float64, addr uint32, index uint32, index2 int32, info2 *LineDisassemblyInfo, type_ bool) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("_ProcessLineList:forFileCostMap:forDebugInfo:andCost:forAddr:andDrawIndex:andTargetIndex:withDefaultDisassemblyInfo:withALUInstructionType:"), list, map_, info, cost, addr, index, index2, unsafe.Pointer(info2), type_)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("_ProcessLineList:forFileCostMap:forDebugInfo:andCost:forAddr:andDrawIndex:andTargetIndex:withDefaultDisassemblyInfo:withALUInstructionType:"), list, map_, info, cost, addr, index, index2, unsafe.Pointer(info2), type_)
 }
 
 // ProcessLineListForFileCostMapForDebugInfoAndCostForAddrAndDrawIndexAndTargetIndexWithDefaultDisassemblyInfoWithALUInstructionType is an exported wrapper for the private method _ProcessLineListForFileCostMapForDebugInfoAndCostForAddrAndDrawIndexAndTargetIndexWithDefaultDisassemblyInfoWithALUInstructionType.
@@ -343,35 +327,7 @@ func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) WaitLatencyAdjustmentFact
 func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) CanWaitLatencyAdjustmentFactorWithLimiterDataForDrawForDataMaster() bool {
 	return objc.RespondsToSelector(m.ID, objc.Sel("_waitLatencyAdjustmentFactorWithLimiterDataForDraw:forDataMaster:"))
 }
-func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) AnalyzeBinaryUscSamplesTargetIndexWithTextSegmentWithKeyWithShaderSourcePathForDataMasterWithPerDrawLimiterData(binary objectivec.IObject, samples objectivec.IObject, index int32, segment objectivec.IObject, key objectivec.IObject, path objectivec.IObject, master uint32, data objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("analyzeBinary:uscSamples:targetIndex:withTextSegment:withKey:withShaderSourcePath:forDataMaster:withPerDrawLimiterData:"), binary, samples, index, segment, key, path, master, data)
-	return objectivec.Object{ID: rv}
-}
-func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePath(binary objectivec.IObject, samples objectivec.IObject, index int32, key objectivec.IObject, path objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("analyzedBinary:processedUscSamples:targetIndex:withKey:withShaderSourcePath:"), binary, samples, index, key, path)
-	return objectivec.Object{ID: rv}
-}
 func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) AnalyzedBinaryProcessedUscSamplesTargetIndexWithKeyWithShaderSourcePathWithALUBlocks(binary objectivec.IObject, samples objectivec.IObject, index int32, key objectivec.IObject, path objectivec.IObject, aLUBlocks unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("analyzedBinary:processedUscSamples:targetIndex:withKey:withShaderSourcePath:withALUBlocks:"), binary, samples, index, key, path, aLUBlocks)
 	return objectivec.Object{ID: rv}
-}
-func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) PlatformShaderAnalyzer() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("platformShaderAnalyzer"))
-	return objectivec.Object{ID: rv}
-}
-func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) SetupForAnalysis() {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("setupForAnalysis"))
-}
-func (m MTLToolsShaderProfilerDYShaderAnalyzerNextGPU) InitWithDelegate(delegate objectivec.IObject) MTLToolsShaderProfilerDYShaderAnalyzerNextGPU {
-	rv := objc.SendIfResponds[MTLToolsShaderProfilerDYShaderAnalyzerNextGPU](m.ID, objc.Sel("initWithDelegate:"), delegate)
-	return rv
-}
-
-func (_MTLToolsShaderProfilerDYShaderAnalyzerNextGPUClass MTLToolsShaderProfilerDYShaderAnalyzerNextGPUClass) IsDisassemblerAvailable() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_MTLToolsShaderProfilerDYShaderAnalyzerNextGPUClass.class), objc.Sel("isDisassemblerAvailable"))
-	return rv
-}
-func (_MTLToolsShaderProfilerDYShaderAnalyzerNextGPUClass MTLToolsShaderProfilerDYShaderAnalyzerNextGPUClass) SupportRendererType(type_ int32) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_MTLToolsShaderProfilerDYShaderAnalyzerNextGPUClass.class), objc.Sel("supportRendererType:"), type_)
-	return rv
 }

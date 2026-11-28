@@ -113,7 +113,7 @@ func NewGTDownloadGPUBuffer() GTDownloadGPUBuffer {
 
 func NewGTDownloadGPUBufferWithTracking(tracking *uint64) GTDownloadGPUBuffer {
 	instance := getGTDownloadGPUBufferClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTracking:"), tracking)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTracking:"), unsafe.Pointer(tracking))
 	return GTDownloadGPUBufferFromID(rv)
 }
 
@@ -122,7 +122,7 @@ func (g GTDownloadGPUBuffer) GetTensorAlias(alias objectivec.IObject) objectivec
 	return objectivec.Object{ID: rv}
 }
 func (g GTDownloadGPUBuffer) InitWithTracking(tracking *uint64) GTDownloadGPUBuffer {
-	rv := objc.SendIfResponds[GTDownloadGPUBuffer](g.ID, objc.Sel("initWithTracking:"), tracking)
+	rv := objc.SendIfResponds[GTDownloadGPUBuffer](g.ID, objc.Sel("initWithTracking:"), unsafe.Pointer(tracking))
 	return rv
 }
 

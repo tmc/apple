@@ -179,7 +179,7 @@ func NewPlayerInterstitialEventControllerWithPrimaryPlayer(primaryPlayer IAVPlay
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEventController/cancelCurrentEvent(withResumptionOffset:)
 func (p AVPlayerInterstitialEventController) CancelCurrentEventWithResumptionOffset(resumptionOffset coremedia.CMTime) {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancelCurrentEventWithResumptionOffset:"), resumptionOffset)
+	objc.Send[struct{}](p.ID, objc.Sel("cancelCurrentEventWithResumptionOffset:"), resumptionOffset)
 }
 
 // Causes the playback of the currently playing interstital event to be
@@ -193,7 +193,7 @@ func (p AVPlayerInterstitialEventController) CancelCurrentEventWithResumptionOff
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerInterstitialEventController/skipCurrentEvent()
 func (p AVPlayerInterstitialEventController) SkipCurrentEvent() {
-	objc.Send[objc.ID](p.ID, objc.Sel("skipCurrentEvent"))
+	objc.Send[struct{}](p.ID, objc.Sel("skipCurrentEvent"))
 }
 
 // A convenience initializer that creates an event controller with a player

@@ -170,7 +170,7 @@ func NewIOGPUMetalAccelerationStructureWithResource(resource objectivec.IObject)
 }
 
 func (i IOGPUMetalAccelerationStructure) CopyPropertiesFromBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyPropertiesFromBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("copyPropertiesFromBuffer:"), buffer)
 }
 func (i IOGPUMetalAccelerationStructure) InitWithBufferOffset(buffer objectivec.IObject, offset uint64) IOGPUMetalAccelerationStructure {
 	rv := objc.SendIfResponds[IOGPUMetalAccelerationStructure](i.ID, objc.Sel("initWithBuffer:offset:"), buffer, offset)

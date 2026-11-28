@@ -197,7 +197,7 @@ func NewMatrixBatchNormalizationWithDevice(device metal.MTLDevice) MPSMatrixBatc
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalization/encode(commandBuffer:inputMatrix:meanVector:varianceVector:gammaVector:betaVector:resultMatrix:)
 func (m MPSMatrixBatchNormalization) EncodeToCommandBufferInputMatrixMeanVectorVarianceVectorGammaVectorBetaVectorResultMatrix(commandBuffer metal.MTLCommandBuffer, inputMatrix IMPSMatrix, meanVector IMPSVector, varianceVector IMPSVector, gammaVector IMPSVector, betaVector IMPSVector, resultMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:meanVector:varianceVector:gammaVector:betaVector:resultMatrix:"), commandBuffer, inputMatrix, meanVector, varianceVector, gammaVector, betaVector, resultMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:inputMatrix:meanVector:varianceVector:gammaVector:betaVector:resultMatrix:"), commandBuffer, inputMatrix, meanVector, varianceVector, gammaVector, betaVector, resultMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalization/neuronParameterA()
@@ -226,7 +226,7 @@ func (m MPSMatrixBatchNormalization) NeuronType() MPSCNNNeuronType {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalization/setNeuronType(_:parameterA:parameterB:parameterC:)
 func (m MPSMatrixBatchNormalization) SetNeuronTypeParameterAParameterBParameterC(neuronType MPSCNNNeuronType, parameterA float32, parameterB float32, parameterC float32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixBatchNormalization/computeStatistics

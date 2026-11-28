@@ -537,7 +537,7 @@ func (t NSTimeZone) LocalizedNameLocale(style NSTimeZoneNameStyle, locale INSLoc
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (t NSTimeZone) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/init(coder:)
@@ -559,7 +559,7 @@ func (t NSTimeZone) InitWithCoder(coder INSCoder) NSTimeZone {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/resetSystemTimeZone()
 func (_NSTimeZoneClass NSTimeZoneClass) ResetSystemTimeZone() {
-	objc.Send[objc.ID](objc.ID(_NSTimeZoneClass.class), objc.Sel("resetSystemTimeZone"))
+	objc.Send[struct{}](objc.ID(_NSTimeZoneClass.class), objc.Sel("resetSystemTimeZone"))
 }
 
 // Returns the time zone object identified by a given identifier.

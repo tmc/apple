@@ -134,19 +134,19 @@ func (p PPSCoreStorage) MergePreUnlockDBFiles() bool {
 	return rv
 }
 func (p PPSCoreStorage) SetupEntryObjects() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupEntryObjects"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupEntryObjects"))
 }
 func (p PPSCoreStorage) SetupMetadataStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupMetadataStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupMetadataStorage"))
 }
 func (p PPSCoreStorage) SetupStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupStorage"))
 }
 func (p PPSCoreStorage) StartAllStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startAllStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startAllStorage"))
 }
 func (p PPSCoreStorage) StartStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startStorage"))
 }
 func (p PPSCoreStorage) StorageClassForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("storageClassForKey:"), key)

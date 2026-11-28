@@ -239,7 +239,7 @@ func (p AVPlayerItemVideoOutput) InitWithOutputSettings(outputSettings foundatio
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemVideoOutput/setDelegate(_:queue:)
 func (p AVPlayerItemVideoOutput) SetDelegateQueue(delegate AVPlayerItemOutputPullDelegate, delegateQueue dispatch.Queue) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
+	objc.Send[struct{}](p.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
 }
 
 // Tells the receiver that the video out put client is entering a quiescent
@@ -264,7 +264,7 @@ func (p AVPlayerItemVideoOutput) SetDelegateQueue(delegate AVPlayerItemOutputPul
 // [CADisplayLink]: https://developer.apple.com/documentation/QuartzCore/CADisplayLink
 // [CVDisplayLink]: https://developer.apple.com/documentation/CoreVideo/CVDisplayLink
 func (p AVPlayerItemVideoOutput) RequestNotificationOfMediaDataChangeWithAdvanceInterval(interval foundation.NSTimeInterval) {
-	objc.Send[objc.ID](p.ID, objc.Sel("requestNotificationOfMediaDataChangeWithAdvanceInterval:"), interval)
+	objc.Send[struct{}](p.ID, objc.Sel("requestNotificationOfMediaDataChangeWithAdvanceInterval:"), interval)
 }
 
 // Returns a Boolean value that indicates whether video output is available

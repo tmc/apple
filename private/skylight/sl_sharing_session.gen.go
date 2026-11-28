@@ -169,13 +169,13 @@ func (s SLSharingSession) IsEqualToSharingSession(session objectivec.IObject) bo
 	return rv
 }
 func (s SLSharingSession) SetContent(content objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setContent:"), content)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContent:"), content)
 }
 func (s SLSharingSession) SetPresentationDisplayPrimaryEnableShowCursor(display objectivec.IObject, primary objectivec.IObject, enable bool, cursor bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setPresentationDisplay:primary:enable:showCursor:"), display, primary, enable, cursor)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPresentationDisplay:primary:enable:showCursor:"), display, primary, enable, cursor)
 }
 func (s SLSharingSession) ShowPicker() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("showPicker"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("showPicker"))
 }
 func (s SLSharingSession) InitFromUUID(uuid objectivec.IObject) SLSharingSession {
 	rv := objc.SendIfResponds[SLSharingSession](s.ID, objc.Sel("initFromUUID:"), uuid)

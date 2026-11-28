@@ -110,7 +110,7 @@ func (d DefaultObjectRefAllocator) AllocateObjectRef() uint32 {
 	return rv
 }
 func (d DefaultObjectRefAllocator) ReleaseObjectRef(ref uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("releaseObjectRef:"), ref)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("releaseObjectRef:"), ref)
 }
 
 func (d DefaultObjectRefAllocator) DebugDescription() string {

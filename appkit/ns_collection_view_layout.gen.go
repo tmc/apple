@@ -544,7 +544,7 @@ func NewCollectionViewLayoutWithCoder(coder foundation.INSCoder) NSCollectionVie
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/prepare()
 func (c NSCollectionViewLayout) PrepareLayout() {
-	objc.Send[objc.ID](c.ID, objc.Sel("prepareLayout"))
+	objc.Send[struct{}](c.ID, objc.Sel("prepareLayout"))
 }
 
 // Returns the layout attribute objects for all items and views in the
@@ -815,7 +815,7 @@ func (c NSCollectionViewLayout) TargetContentOffsetForProposedContentOffsetWithS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/prepare(forCollectionViewUpdates:)
 func (c NSCollectionViewLayout) PrepareForCollectionViewUpdates(updateItems []NSCollectionViewUpdateItem) {
-	objc.Send[objc.ID](c.ID, objc.Sel("prepareForCollectionViewUpdates:"), objectivec.IObjectSliceToNSArray(updateItems))
+	objc.Send[struct{}](c.ID, objc.Sel("prepareForCollectionViewUpdates:"), objectivec.IObjectSliceToNSArray(updateItems))
 }
 
 // Performs needed steps after items are inserted, deleted, or moved within a
@@ -833,7 +833,7 @@ func (c NSCollectionViewLayout) PrepareForCollectionViewUpdates(updateItems []NS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/finalizeCollectionViewUpdates()
 func (c NSCollectionViewLayout) FinalizeCollectionViewUpdates() {
-	objc.Send[objc.ID](c.ID, objc.Sel("finalizeCollectionViewUpdates"))
+	objc.Send[struct{}](c.ID, objc.Sel("finalizeCollectionViewUpdates"))
 }
 
 // Returns the index paths for any supplementary views that the layout object
@@ -1220,7 +1220,7 @@ func (c NSCollectionViewLayout) FinalLayoutAttributesForDisappearingDecorationEl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/invalidateLayout()
 func (c NSCollectionViewLayout) InvalidateLayout() {
-	objc.Send[objc.ID](c.ID, objc.Sel("invalidateLayout"))
+	objc.Send[struct{}](c.ID, objc.Sel("invalidateLayout"))
 }
 
 // Invalidates specific parts of the layout using the specified context
@@ -1246,7 +1246,7 @@ func (c NSCollectionViewLayout) InvalidateLayout() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/invalidateLayout(with:)
 func (c NSCollectionViewLayout) InvalidateLayoutWithContext(context INSCollectionViewLayoutInvalidationContext) {
-	objc.Send[objc.ID](c.ID, objc.Sel("invalidateLayoutWithContext:"), context)
+	objc.Send[struct{}](c.ID, objc.Sel("invalidateLayoutWithContext:"), context)
 }
 
 // Returns a Boolean indicating whether a bounds change triggers a layout
@@ -1387,7 +1387,7 @@ func (c NSCollectionViewLayout) InvalidationContextForPreferredLayoutAttributesW
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/prepare(forAnimatedBoundsChange:)
 func (c NSCollectionViewLayout) PrepareForAnimatedBoundsChange(oldBounds corefoundation.CGRect) {
-	objc.Send[objc.ID](c.ID, objc.Sel("prepareForAnimatedBoundsChange:"), oldBounds)
+	objc.Send[struct{}](c.ID, objc.Sel("prepareForAnimatedBoundsChange:"), oldBounds)
 }
 
 // Cleans up after any animated changes to the collection view’s bounds or
@@ -1405,7 +1405,7 @@ func (c NSCollectionViewLayout) PrepareForAnimatedBoundsChange(oldBounds corefou
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/finalizeAnimatedBoundsChange()
 func (c NSCollectionViewLayout) FinalizeAnimatedBoundsChange() {
-	objc.Send[objc.ID](c.ID, objc.Sel("finalizeAnimatedBoundsChange"))
+	objc.Send[struct{}](c.ID, objc.Sel("finalizeAnimatedBoundsChange"))
 }
 
 // Registers a class to use when creating the layout’s decoration views.
@@ -1437,7 +1437,7 @@ func (c NSCollectionViewLayout) FinalizeAnimatedBoundsChange() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/register(_:forDecorationViewOfKind:)-44qmc
 func (c NSCollectionViewLayout) RegisterClassForDecorationViewOfKind(viewClass objc.Class, elementKind NSCollectionViewDecorationElementKind) {
-	objc.Send[objc.ID](c.ID, objc.Sel("registerClass:forDecorationViewOfKind:"), viewClass, objc.String(string(elementKind)))
+	objc.Send[struct{}](c.ID, objc.Sel("registerClass:forDecorationViewOfKind:"), viewClass, objc.String(string(elementKind)))
 }
 
 // Registers a nib file to use when creating the layout’s decoration views.
@@ -1470,7 +1470,7 @@ func (c NSCollectionViewLayout) RegisterClassForDecorationViewOfKind(viewClass o
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/register(_:forDecorationViewOfKind:)-7z7uf
 func (c NSCollectionViewLayout) RegisterNibForDecorationViewOfKind(nib INSNib, elementKind NSCollectionViewDecorationElementKind) {
-	objc.Send[objc.ID](c.ID, objc.Sel("registerNib:forDecorationViewOfKind:"), nib, objc.String(string(elementKind)))
+	objc.Send[struct{}](c.ID, objc.Sel("registerNib:forDecorationViewOfKind:"), nib, objc.String(string(elementKind)))
 }
 
 // Prepares the layout object to be installed in the collection view.
@@ -1487,7 +1487,7 @@ func (c NSCollectionViewLayout) RegisterNibForDecorationViewOfKind(nib INSNib, e
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/prepareForTransition(from:)
 func (c NSCollectionViewLayout) PrepareForTransitionFromLayout(oldLayout INSCollectionViewLayout) {
-	objc.Send[objc.ID](c.ID, objc.Sel("prepareForTransitionFromLayout:"), oldLayout)
+	objc.Send[struct{}](c.ID, objc.Sel("prepareForTransitionFromLayout:"), oldLayout)
 }
 
 // Prepares the layout object to be uninstalled from the collection view.
@@ -1503,7 +1503,7 @@ func (c NSCollectionViewLayout) PrepareForTransitionFromLayout(oldLayout INSColl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/prepareForTransition(to:)
 func (c NSCollectionViewLayout) PrepareForTransitionToLayout(newLayout INSCollectionViewLayout) {
-	objc.Send[objc.ID](c.ID, objc.Sel("prepareForTransitionToLayout:"), newLayout)
+	objc.Send[struct{}](c.ID, objc.Sel("prepareForTransitionToLayout:"), newLayout)
 }
 
 // Performs any final steps related to a layout transition before the
@@ -1519,7 +1519,7 @@ func (c NSCollectionViewLayout) PrepareForTransitionToLayout(newLayout INSCollec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/finalizeLayoutTransition()
 func (c NSCollectionViewLayout) FinalizeLayoutTransition() {
-	objc.Send[objc.ID](c.ID, objc.Sel("finalizeLayoutTransition"))
+	objc.Send[struct{}](c.ID, objc.Sel("finalizeLayoutTransition"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
@@ -1528,7 +1528,7 @@ func (c NSCollectionViewLayout) InitWithCoder(coder foundation.INSCoder) NSColle
 	return rv
 }
 func (c NSCollectionViewLayout) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The collection view object currently using this layout.

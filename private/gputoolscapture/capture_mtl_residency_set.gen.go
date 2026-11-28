@@ -245,19 +245,19 @@ func NewCaptureMTLResidencySetWithBaseObjectCaptureDevice(object objectivec.IObj
 }
 
 func (c CaptureMTLResidencySet) AddAllocation(allocation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addAllocation:"), allocation)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addAllocation:"), allocation)
 }
 func (c CaptureMTLResidencySet) AddAllocationsCount(allocations []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addAllocations:count:"), objc.CArray(allocations), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addAllocations:count:"), objc.CArray(allocations), count)
 }
 func (c CaptureMTLResidencySet) AddHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addHeaps:count:"), objc.CArray(heaps), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addHeaps:count:"), objc.CArray(heaps), count)
 }
 func (c CaptureMTLResidencySet) AddResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addResource:"), resource)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResource:"), resource)
 }
 func (c CaptureMTLResidencySet) AddResourcesCount(resources []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addResources:count:"), objc.CArray(resources), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResources:count:"), objc.CArray(resources), count)
 }
 func (c CaptureMTLResidencySet) AllCommittedHeaps() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("allCommittedHeaps"))
@@ -276,7 +276,7 @@ func (c CaptureMTLResidencySet) AllResources() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLResidencySet) Commit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commit"))
 }
 func (c CaptureMTLResidencySet) ContainsAllocation(allocation objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("containsAllocation:"), allocation)
@@ -299,7 +299,7 @@ func (c CaptureMTLResidencySet) CountForResource(resource objectivec.IObject) ui
 	return rv
 }
 func (c CaptureMTLResidencySet) EndResidency() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endResidency"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endResidency"))
 }
 func (c CaptureMTLResidencySet) GenerationForAllocation(allocation objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("generationForAllocation:"), allocation)
@@ -318,37 +318,37 @@ func (c CaptureMTLResidencySet) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLResidencySet) RemoveAllAllocations() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeAllAllocations"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllAllocations"))
 }
 func (c CaptureMTLResidencySet) RemoveAllHeaps() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeAllHeaps"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllHeaps"))
 }
 func (c CaptureMTLResidencySet) RemoveAllResources() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeAllResources"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllResources"))
 }
 func (c CaptureMTLResidencySet) RemoveAllocation(allocation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeAllocation:"), allocation)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllocation:"), allocation)
 }
 func (c CaptureMTLResidencySet) RemoveAllocationsCount(allocations []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeAllocations:count:"), objc.CArray(allocations), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllocations:count:"), objc.CArray(allocations), count)
 }
 func (c CaptureMTLResidencySet) RemoveHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeHeap:"), heap)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeHeap:"), heap)
 }
 func (c CaptureMTLResidencySet) RemoveHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeHeaps:count:"), objc.CArray(heaps), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeHeaps:count:"), objc.CArray(heaps), count)
 }
 func (c CaptureMTLResidencySet) RemoveResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeResource:"), resource)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResource:"), resource)
 }
 func (c CaptureMTLResidencySet) RemoveResourcesCount(resources []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeResources:count:"), objc.CArray(resources), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResources:count:"), objc.CArray(resources), count)
 }
 func (c CaptureMTLResidencySet) RequestResidency() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("requestResidency"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("requestResidency"))
 }
 func (c CaptureMTLResidencySet) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLResidencySet) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLResidencySet {
 	rv := objc.SendIfResponds[CaptureMTLResidencySet](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

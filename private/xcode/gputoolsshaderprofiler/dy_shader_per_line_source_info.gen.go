@@ -121,7 +121,7 @@ func NewDYShaderPerLineSourceInfoWithCoder(coder objectivec.IObject) DYShaderPer
 }
 
 func (d DYShaderPerLineSourceInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderPerLineSourceInfo) InitWithCoder(coder foundation.INSCoder) DYShaderPerLineSourceInfo {
 	rv := objc.SendIfResponds[DYShaderPerLineSourceInfo](d.ID, objc.Sel("initWithCoder:"), coder)

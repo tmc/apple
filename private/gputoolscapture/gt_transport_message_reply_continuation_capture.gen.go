@@ -95,5 +95,5 @@ func NewGTTransportMessageReplyContinuationCapture() GTTransportMessageReplyCont
 }
 
 func (g GTTransportMessageReplyContinuationCapture) DispatchError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchError:"), error_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchError:"), error_)
 }

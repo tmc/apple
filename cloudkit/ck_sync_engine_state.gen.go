@@ -191,7 +191,7 @@ func NewCKSyncEngineState() CKSyncEngineState {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngineState/addPendingDatabaseChanges:
 func (c CKSyncEngineState) AddPendingDatabaseChanges(changes []CKSyncEnginePendingDatabaseChange) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addPendingDatabaseChanges:"), objectivec.IObjectSliceToNSArray(changes))
+	objc.Send[struct{}](c.ID, objc.Sel("addPendingDatabaseChanges:"), objectivec.IObjectSliceToNSArray(changes))
 }
 
 // Removes the specified database changes from the state.
@@ -200,7 +200,7 @@ func (c CKSyncEngineState) AddPendingDatabaseChanges(changes []CKSyncEnginePendi
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngineState/removePendingDatabaseChanges:
 func (c CKSyncEngineState) RemovePendingDatabaseChanges(changes []CKSyncEnginePendingDatabaseChange) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removePendingDatabaseChanges:"), objectivec.IObjectSliceToNSArray(changes))
+	objc.Send[struct{}](c.ID, objc.Sel("removePendingDatabaseChanges:"), objectivec.IObjectSliceToNSArray(changes))
 }
 
 // Adds the specified record zone changes to the state.
@@ -227,7 +227,7 @@ func (c CKSyncEngineState) RemovePendingDatabaseChanges(changes []CKSyncEnginePe
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngineState/addPendingRecordZoneChanges:
 func (c CKSyncEngineState) AddPendingRecordZoneChanges(changes []CKSyncEnginePendingRecordZoneChange) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addPendingRecordZoneChanges:"), objectivec.IObjectSliceToNSArray(changes))
+	objc.Send[struct{}](c.ID, objc.Sel("addPendingRecordZoneChanges:"), objectivec.IObjectSliceToNSArray(changes))
 }
 
 // Removes the specified record zone changes from the state.
@@ -236,7 +236,7 @@ func (c CKSyncEngineState) AddPendingRecordZoneChanges(changes []CKSyncEnginePen
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKSyncEngineState/removePendingRecordZoneChanges:
 func (c CKSyncEngineState) RemovePendingRecordZoneChanges(changes []CKSyncEnginePendingRecordZoneChange) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removePendingRecordZoneChanges:"), objectivec.IObjectSliceToNSArray(changes))
+	objc.Send[struct{}](c.ID, objc.Sel("removePendingRecordZoneChanges:"), objectivec.IObjectSliceToNSArray(changes))
 }
 
 // A Boolean value that indicates whether there are pending changes that the

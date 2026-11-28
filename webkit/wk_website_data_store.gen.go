@@ -277,7 +277,7 @@ func NewWebsiteDataStoreWithCoder(coder foundation.INSCoder) WKWebsiteDataStore 
 // [Data Store Record Types]: https://developer.apple.com/documentation/WebKit/data-store-record-types
 func (w WKWebsiteDataStore) FetchDataRecordsOfTypesCompletionHandler(dataTypes foundation.INSSet, completionHandler WKWebsiteDataRecordArrayHandler) {
 	_block1, _ := NewWKWebsiteDataRecordArrayBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("fetchDataRecordsOfTypes:completionHandler:"), dataTypes, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("fetchDataRecordsOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
 // Removes the specified types of website data from one or more data records.
@@ -293,7 +293,7 @@ func (w WKWebsiteDataStore) FetchDataRecordsOfTypesCompletionHandler(dataTypes f
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/removeData(ofTypes:for:completionHandler:)
 func (w WKWebsiteDataStore) RemoveDataOfTypesForDataRecordsCompletionHandler(dataTypes foundation.INSSet, dataRecords []WKWebsiteDataRecord, completionHandler VoidHandler) {
 	_block2, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("removeDataOfTypes:forDataRecords:completionHandler:"), dataTypes, dataRecords, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("removeDataOfTypes:forDataRecords:completionHandler:"), dataTypes, dataRecords, _block2)
 }
 
 // Removes website data that changed after the specified date.
@@ -315,19 +315,19 @@ func (w WKWebsiteDataStore) RemoveDataOfTypesForDataRecordsCompletionHandler(dat
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/removeData(ofTypes:modifiedSince:completionHandler:)
 func (w WKWebsiteDataStore) RemoveDataOfTypesModifiedSinceCompletionHandler(dataTypes foundation.INSSet, date foundation.NSDate, completionHandler VoidHandler) {
 	_block2, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("removeDataOfTypes:modifiedSince:completionHandler:"), dataTypes, date, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("removeDataOfTypes:modifiedSince:completionHandler:"), dataTypes, date, _block2)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/fetchData(of:completionHandler:)
 func (w WKWebsiteDataStore) FetchDataOfTypesCompletionHandler(dataTypes foundation.INSSet, completionHandler DataErrorHandler) {
 	_block1, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("fetchDataOfTypes:completionHandler:"), dataTypes, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("fetchDataOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/restoreData(_:completionHandler:)
 func (w WKWebsiteDataStore) RestoreDataCompletionHandler(data foundation.NSData, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("restoreData:completionHandler:"), data, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("restoreData:completionHandler:"), data, _block1)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/init(coder:)
@@ -336,7 +336,7 @@ func (w WKWebsiteDataStore) InitWithCoder(coder foundation.INSCoder) WKWebsiteDa
 	return rv
 }
 func (w WKWebsiteDataStore) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](w.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](w.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the default data store, which stores data persistently to disk.
@@ -384,7 +384,7 @@ func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) NonPersistentDataStore()
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/fetchAllDataStoreIdentifiers(_:)
 func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) FetchAllDataStoreIdentifiers(completionHandler NSUUIDArrayHandler) {
 	_block0, _ := NewNSUUIDArrayBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_WKWebsiteDataStoreClass.class), objc.Sel("fetchAllDataStoreIdentifiers:"), _block0)
+	objc.Send[struct{}](objc.ID(_WKWebsiteDataStoreClass.class), objc.Sel("fetchAllDataStoreIdentifiers:"), _block0)
 }
 
 // Returns the set of all the available data types.
@@ -418,7 +418,7 @@ func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) AllWebsiteDataTypes() fo
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/remove(forIdentifier:completionHandler:)
 func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) RemoveDataStoreForIdentifierCompletionHandler(identifier foundation.NSUUID, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_WKWebsiteDataStoreClass.class), objc.Sel("removeDataStoreForIdentifier:completionHandler:"), identifier, _block1)
+	objc.Send[struct{}](objc.ID(_WKWebsiteDataStoreClass.class), objc.Sel("removeDataStoreForIdentifier:completionHandler:"), identifier, _block1)
 }
 
 // An identifier that uniquely identifies a data store.

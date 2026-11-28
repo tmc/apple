@@ -114,7 +114,7 @@ func NewDtGCDAsyncReadPacketWithDataStartOffsetMaxLengthTimeoutReadLengthTermina
 }
 
 func (d DtGCDAsyncReadPacket) EnsureCapacityForAdditionalDataOfLength(length uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ensureCapacityForAdditionalDataOfLength:"), length)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("ensureCapacityForAdditionalDataOfLength:"), length)
 }
 func (d DtGCDAsyncReadPacket) OptimalReadLengthWithDefaultShouldPreBuffer(default_ uint64, buffer *bool) uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("optimalReadLengthWithDefault:shouldPreBuffer:"), default_, buffer)

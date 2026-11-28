@@ -173,30 +173,30 @@ func (s SLSharingSessionManager) CopyAllSessions() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SLSharingSessionManager) DispatchToClientDelegate(delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dispatchToClientDelegate:"), delegate)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("dispatchToClientDelegate:"), delegate)
 }
 func (s SLSharingSessionManager) EndSharingSession(session objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endSharingSession:"), session)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("endSharingSession:"), session)
 }
 func (s SLSharingSessionManager) NotificationDictionary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("notificationDictionary"))
 	return objectivec.Object{ID: rv}
 }
 func (s SLSharingSessionManager) PickerCanceledSession(session objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pickerCanceledSession:"), session)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("pickerCanceledSession:"), session)
 }
 func (s SLSharingSessionManager) RegisterNotification() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("registerNotification"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("registerNotification"))
 }
 
 var _slsharingsessionmanager_setdelegateblock_p0_key byte
 
 func (s SLSharingSessionManager) SetDelegateBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setDelegateBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDelegateBlock:"), _block0)
 }
 func (s SLSharingSessionManager) UnregisterNotification() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("unregisterNotification"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("unregisterNotification"))
 }
 func (s SLSharingSessionManager) InitPrivate() SLSharingSessionManager {
 	rv := objc.SendIfResponds[SLSharingSessionManager](s.ID, objc.Sel("initPrivate"))

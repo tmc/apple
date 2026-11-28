@@ -127,7 +127,7 @@ func NewGTFileEntryWithPathFileSize(path objectivec.IObject, size uint64) GTFile
 }
 
 func (g GTFileEntry) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTFileEntry) InitWithCoder(coder foundation.INSCoder) GTFileEntry {
 	rv := objc.SendIfResponds[GTFileEntry](g.ID, objc.Sel("initWithCoder:"), coder)

@@ -178,7 +178,7 @@ func NewDTGPUAPSConfig() DTGPUAPSConfig {
 }
 
 func (d DTGPUAPSConfig) ReadConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readConfig:"), config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readConfig:"), config)
 }
 func (d DTGPUAPSConfig) ToDictionary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("toDictionary"))

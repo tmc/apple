@@ -55,7 +55,6 @@ func (sc SLSScreenTelemetryResultsSnapshotDataWrapperClass) Alloc() SLSScreenTel
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.RawData]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.RowCount]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.Timestamp]
-//   - [SLSScreenTelemetryResultsSnapshotDataWrapper.InitWithObject]
 //   - [SLSScreenTelemetryResultsSnapshotDataWrapper.InitWithXPCObject]
 type SLSScreenTelemetryResultsSnapshotDataWrapper struct {
 	objectivec.Object
@@ -83,7 +82,6 @@ var _ ISLSScreenTelemetryResultsSnapshotDataWrapper = SLSScreenTelemetryResultsS
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.RawData]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.RowCount]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.Timestamp]
-//   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.InitWithObject]
 //   - [ISLSScreenTelemetryResultsSnapshotDataWrapper.InitWithXPCObject]
 type ISLSScreenTelemetryResultsSnapshotDataWrapper interface {
 	objectivec.IObject
@@ -100,7 +98,6 @@ type ISLSScreenTelemetryResultsSnapshotDataWrapper interface {
 	RawData() unsafe.Pointer
 	RowCount() uint64
 	Timestamp() float64
-	InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotDataWrapper
 	InitWithXPCObject(xPCObject objectivec.IObject) SLSScreenTelemetryResultsSnapshotDataWrapper
 }
 
@@ -121,12 +118,6 @@ func NewSLSScreenTelemetryResultsSnapshotDataWrapper() SLSScreenTelemetryResults
 	class := getSLSScreenTelemetryResultsSnapshotDataWrapperClass()
 	rv := objc.SendIfResponds[SLSScreenTelemetryResultsSnapshotDataWrapper](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewSLSScreenTelemetryResultsSnapshotDataWrapperWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotDataWrapper {
-	instance := getSLSScreenTelemetryResultsSnapshotDataWrapperClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
-	return SLSScreenTelemetryResultsSnapshotDataWrapperFromID(rv)
 }
 
 func NewSLSScreenTelemetryResultsSnapshotDataWrapperWithXPCObject(xPCObject objectivec.IObject) SLSScreenTelemetryResultsSnapshotDataWrapper {
@@ -175,19 +166,11 @@ func (s SLSScreenTelemetryResultsSnapshotDataWrapper) Timestamp() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timestamp"))
 	return rv
 }
-func (s SLSScreenTelemetryResultsSnapshotDataWrapper) InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotDataWrapper {
-	rv := objc.SendIfResponds[SLSScreenTelemetryResultsSnapshotDataWrapper](s.ID, objc.Sel("initWithObject:"), object)
-	return rv
-}
 func (s SLSScreenTelemetryResultsSnapshotDataWrapper) InitWithXPCObject(xPCObject objectivec.IObject) SLSScreenTelemetryResultsSnapshotDataWrapper {
 	rv := objc.SendIfResponds[SLSScreenTelemetryResultsSnapshotDataWrapper](s.ID, objc.Sel("initWithXPCObject:"), xPCObject)
 	return rv
 }
 
-func (_SLSScreenTelemetryResultsSnapshotDataWrapperClass SLSScreenTelemetryResultsSnapshotDataWrapperClass) WrapperWithObject(object unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotDataWrapperClass.class), objc.Sel("wrapperWithObject:"), object)
-	return objectivec.Object{ID: rv}
-}
 func (_SLSScreenTelemetryResultsSnapshotDataWrapperClass SLSScreenTelemetryResultsSnapshotDataWrapperClass) WrapperWithXPCObject(xPCObject objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotDataWrapperClass.class), objc.Sel("wrapperWithXPCObject:"), xPCObject)
 	return objectivec.Object{ID: rv}

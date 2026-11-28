@@ -140,7 +140,7 @@ func NewSLSRemoteViewEventClientWithConfig(config objectivec.IObject) SLSRemoteV
 func (s SLSRemoteViewEventClient) ActivateWithHandlerInvalidationHandler(handler VoidHandler, handler2 VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
 	_block1, _ := NewVoidBlock(handler2)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("activateWithHandler:invalidationHandler:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("activateWithHandler:invalidationHandler:"), _block0, _block1)
 }
 func (s SLSRemoteViewEventClient) DeferringEnvironmentFromEvent(event *CGEvent) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("deferringEnvironmentFromEvent:"), event)
@@ -151,18 +151,18 @@ func (s SLSRemoteViewEventClient) DeferringTokenFromEvent(event *CGEvent) object
 	return objectivec.Object{ID: rv}
 }
 func (s SLSRemoteViewEventClient) Invalidate() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invalidate"))
 }
 func (s SLSRemoteViewEventClient) SendEventToHostFullDispatchReply(host objectivec.IObject, dispatch objectivec.IObject, reply VoidHandler) {
 	_block2, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sendEventToHost:fullDispatch:reply:"), host, dispatch, _block2)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("sendEventToHost:fullDispatch:reply:"), host, dispatch, _block2)
 }
 func (s SLSRemoteViewEventClient) ServicePassEventUpstreamToHostFullDispatchReply(host *CGEvent, dispatch bool, reply VoidHandler) {
 	_block2, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("servicePassEventUpstreamToHost:fullDispatch:reply:"), host, dispatch, _block2)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("servicePassEventUpstreamToHost:fullDispatch:reply:"), host, dispatch, _block2)
 }
 func (s SLSRemoteViewEventClient) SetDeferringTokenAndEnvironmentInEvent(token objectivec.IObject, environment objectivec.IObject, event *CGEvent) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setDeferringToken:andEnvironment:inEvent:"), token, environment, event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDeferringToken:andEnvironment:inEvent:"), token, environment, event)
 }
 func (s SLSRemoteViewEventClient) InitWithConfig(config objectivec.IObject) SLSRemoteViewEventClient {
 	rv := objc.SendIfResponds[SLSRemoteViewEventClient](s.ID, objc.Sel("initWithConfig:"), config)

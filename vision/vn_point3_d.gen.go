@@ -134,5 +134,5 @@ func (p VNPoint3D) InitWithCoder(coder foundation.INSCoder) VNPoint3D {
 	return rv
 }
 func (p VNPoint3D) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }

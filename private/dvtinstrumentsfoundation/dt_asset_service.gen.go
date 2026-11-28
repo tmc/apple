@@ -131,13 +131,13 @@ func NewDTAssetService() DTAssetService {
 }
 
 func (d DTAssetService) AppendAllowedResources(resources objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("appendAllowedResources:"), resources)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("appendAllowedResources:"), resources)
 }
 func (d DTAssetService) ConnectToOnDemandDaemon() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("connectToOnDemandDaemon"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("connectToOnDemandDaemon"))
 }
 func (d DTAssetService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTAssetService) RegisterApplicationIdentifierManifest(identifier objectivec.IObject, manifest objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("registerApplicationIdentifier:manifest:"), identifier, manifest)
@@ -153,7 +153,7 @@ func (d DTAssetService) StartServerForApplicationWithDevicePath(path objectivec.
 }
 
 func (_DTAssetServiceClass DTAssetServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTAssetServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTAssetServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 func (_DTAssetServiceClass DTAssetServiceClass) TranslatedManifestWithAssetServicePort(manifest objectivec.IObject, port uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTAssetServiceClass.class), objc.Sel("translatedManifest:withAssetServicePort:"), manifest, port)

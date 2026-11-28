@@ -116,6 +116,7 @@ func (pc PLSubmissionConfigClass) Alloc() PLSubmissionConfig {
 //   - [PLSubmissionConfig.SetRequest]
 //   - [PLSubmissionConfig.Seed]
 //   - [PLSubmissionConfig.SetSeed]
+//   - [PLSubmissionConfig.SetSubmittedFilesMask]
 //   - [PLSubmissionConfig.ShouldStartTaskingToday]
 //   - [PLSubmissionConfig.ShouldSubmitToday]
 //   - [PLSubmissionConfig.SignpostAllowlist]
@@ -246,6 +247,7 @@ var _ IPLSubmissionConfig = PLSubmissionConfig{}
 //   - [IPLSubmissionConfig.SetRequest]
 //   - [IPLSubmissionConfig.Seed]
 //   - [IPLSubmissionConfig.SetSeed]
+//   - [IPLSubmissionConfig.SetSubmittedFilesMask]
 //   - [IPLSubmissionConfig.ShouldStartTaskingToday]
 //   - [IPLSubmissionConfig.ShouldSubmitToday]
 //   - [IPLSubmissionConfig.SignpostAllowlist]
@@ -365,6 +367,7 @@ type IPLSubmissionConfig interface {
 	SetRequest(value string)
 	Seed() bool
 	SetSeed(value bool)
+	SetSubmittedFilesMask(mask uint64)
 	ShouldStartTaskingToday() bool
 	ShouldSubmitToday() bool
 	SignpostAllowlist() foundation.INSDictionary
@@ -464,13 +467,13 @@ func (p PLSubmissionConfig) ContextDictionary() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionConfig) EmitQueryEvent(event bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitQueryEvent:"), event)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitQueryEvent:"), event)
 }
 func (p PLSubmissionConfig) EmitSubmitEvent() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitSubmitEvent"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitSubmitEvent"))
 }
 func (p PLSubmissionConfig) EmitTaskingTypeSpecifiedEvent() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitTaskingTypeSpecifiedEvent"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitTaskingTypeSpecifiedEvent"))
 }
 func (p PLSubmissionConfig) GetDateMarker() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getDateMarker"))
@@ -497,7 +500,7 @@ func (p PLSubmissionConfig) GetSubmitReasonTypeToStorageEventOTAType() objective
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionConfig) InitializeFilesToBeSubmitted() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initializeFilesToBeSubmitted"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initializeFilesToBeSubmitted"))
 }
 func (p PLSubmissionConfig) IsValidSubmissionFilesMask() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isValidSubmissionFilesMask"))
@@ -508,10 +511,13 @@ func (p PLSubmissionConfig) IsValidTaskingBlob() bool {
 	return rv
 }
 func (p PLSubmissionConfig) ReadTaskingDefaults() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("readTaskingDefaults"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("readTaskingDefaults"))
 }
 func (p PLSubmissionConfig) ReadTaskingPayloadOverride(override objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("readTaskingPayloadOverride:"), override)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("readTaskingPayloadOverride:"), override)
+}
+func (p PLSubmissionConfig) SetSubmittedFilesMask(mask uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSubmittedFilesMask:"), mask)
 }
 func (p PLSubmissionConfig) ShouldStartTaskingToday() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("shouldStartTaskingToday"))
@@ -534,10 +540,10 @@ func (p PLSubmissionConfig) SubmissionMaskToString() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionConfig) SubmitFileStatsToAnalytics() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("submitFileStatsToAnalytics"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("submitFileStatsToAnalytics"))
 }
 func (p PLSubmissionConfig) InitTagInfoForReasonTypeWithStartDateWithEndDate(type_ int16, date objectivec.IObject, date2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initTagInfoForReasonType:withStartDate:withEndDate:"), type_, date, date2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initTagInfoForReasonType:withStartDate:withEndDate:"), type_, date, date2)
 }
 func (p PLSubmissionConfig) InitWithPayload(payload objectivec.IObject) PLSubmissionConfig {
 	rv := objc.SendIfResponds[PLSubmissionConfig](p.ID, objc.Sel("initWithPayload:"), payload)
@@ -553,7 +559,7 @@ func (p PLSubmissionConfig) InitWithReasonTypeDRConfig(type_ int16, rConfig obje
 }
 
 func (_PLSubmissionConfigClass PLSubmissionConfigClass) ClearTaskingDefaults() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLSubmissionConfigClass.class), objc.Sel("clearTaskingDefaults"))
+	objc.SendIfResponds[struct{}](objc.ID(_PLSubmissionConfigClass.class), objc.Sel("clearTaskingDefaults"))
 }
 func (_PLSubmissionConfigClass PLSubmissionConfigClass) GetDateMarkerFromSystemDate(date objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLSubmissionConfigClass.class), objc.Sel("getDateMarkerFromSystemDate:"), date)
@@ -564,7 +570,7 @@ func (_PLSubmissionConfigClass PLSubmissionConfigClass) InternalSubmissionBehavi
 	return rv
 }
 func (_PLSubmissionConfigClass PLSubmissionConfigClass) SubmitTaskingDefaultsCheckStateToCA(ca objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLSubmissionConfigClass.class), objc.Sel("submitTaskingDefaultsCheckStateToCA:"), ca)
+	objc.SendIfResponds[struct{}](objc.ID(_PLSubmissionConfigClass.class), objc.Sel("submitTaskingDefaultsCheckStateToCA:"), ca)
 }
 
 func (p PLSubmissionConfig) BlobFailureReason() string {

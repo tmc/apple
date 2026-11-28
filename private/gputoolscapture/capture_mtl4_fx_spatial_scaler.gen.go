@@ -203,14 +203,14 @@ func NewCaptureMTL4FXSpatialScalerWithBaseObjectCaptureDeviceCaptureCompiler(obj
 }
 
 func (c CaptureMTL4FXSpatialScaler) EncodeToCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
 }
 func (c CaptureMTL4FXSpatialScaler) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4FXSpatialScaler) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4FXSpatialScaler) InitWithBaseObjectCaptureDeviceCaptureCompiler(object objectivec.IObject, device objectivec.IObject, compiler objectivec.IObject) CaptureMTL4FXSpatialScaler {
 	rv := objc.SendIfResponds[CaptureMTL4FXSpatialScaler](c.ID, objc.Sel("initWithBaseObject:captureDevice:captureCompiler:"), object, device, compiler)

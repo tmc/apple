@@ -102,7 +102,7 @@ func NewDTKTraceTapLocalVFSTracePathsProducer() DTKTraceTapLocalVFSTracePathsPro
 }
 
 func (d DTKTraceTapLocalVFSTracePathsProducer) _emitVFSDump() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_emitVFSDump"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_emitVFSDump"))
 }
 
 // EmitVFSDump is an exported wrapper for the private method _emitVFSDump.
@@ -120,16 +120,16 @@ func (d DTKTraceTapLocalVFSTracePathsProducer) CanEmitVFSDump() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_emitVFSDump"))
 }
 func (d DTKTraceTapLocalVFSTracePathsProducer) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTKTraceTapLocalVFSTracePathsProducer) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTKTraceTapLocalVFSTracePathsProducer) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTKTraceTapLocalVFSTracePathsProducer) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 
 func (_DTKTraceTapLocalVFSTracePathsProducerClass DTKTraceTapLocalVFSTracePathsProducerClass) SupportsConfig(config objectivec.IObject) bool {

@@ -395,7 +395,7 @@ func (p NSPredicate) EvaluateWithObjectSubstitutionVariables(object objectivec.I
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/allowEvaluation()
 func (p NSPredicate) AllowEvaluation() {
-	objc.Send[objc.ID](p.ID, objc.Sel("allowEvaluation"))
+	objc.Send[struct{}](p.ID, objc.Sel("allowEvaluation"))
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/allowEvaluation(validator:)
@@ -429,7 +429,7 @@ func (p NSPredicate) AllowEvaluationWithValidatorErrorChecked(validator NSPredic
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (p NSPredicate) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(coder:)

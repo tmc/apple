@@ -42,5 +42,5 @@ import (
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/performExpiringActivity(withReason:using:)
 func (p ProcessInfo) PerformExpiringActivityWithReasonUsingBlock(reason string, block BoolHandler) {
 	_block1, _ := NewBoolBlock(block)
-	objc.Send[objc.ID](p.ID, objc.Sel("performExpiringActivityWithReason:usingBlock:"), objc.String(reason), _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("performExpiringActivityWithReason:usingBlock:"), objc.String(reason), _block1)
 }

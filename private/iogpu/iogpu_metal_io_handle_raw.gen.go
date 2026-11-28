@@ -78,7 +78,7 @@ type IIOGPUMetalIOHandleRaw interface {
 	GlobalTraceObjectID() uint64
 	SetLabel(label objectivec.IObject)
 	VnioID() uint32
-	InitWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleRaw
+	InitWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleRaw
 }
 
 // Init initializes the instance.
@@ -100,9 +100,9 @@ func NewIOGPUMetalIOHandleRaw() IOGPUMetalIOHandleRaw {
 	return rv
 }
 
-func NewIOGPUMetalIOHandleRawWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleRaw {
+func NewIOGPUMetalIOHandleRawWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleRaw {
 	instance := getIOGPUMetalIOHandleRawClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:path:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), objectivec.IObjectSliceToNSArray(error_), uncached)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:path:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), unsafe.Pointer(error_), uncached)
 	return IOGPUMetalIOHandleRawFromID(rv)
 }
 
@@ -111,10 +111,10 @@ func (i IOGPUMetalIOHandleRaw) GlobalTraceObjectID() uint64 {
 	return rv
 }
 func (i IOGPUMetalIOHandleRaw) SetLabel(label objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setLabel:"), label)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setLabel:"), label)
 }
-func (i IOGPUMetalIOHandleRaw) InitWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleRaw {
-	rv := objc.SendIfResponds[IOGPUMetalIOHandleRaw](i.ID, objc.Sel("initWithDevice:path:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), objectivec.IObjectSliceToNSArray(error_), uncached)
+func (i IOGPUMetalIOHandleRaw) InitWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleRaw {
+	rv := objc.SendIfResponds[IOGPUMetalIOHandleRaw](i.ID, objc.Sel("initWithDevice:path:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), unsafe.Pointer(error_), uncached)
 	return rv
 }
 

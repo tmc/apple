@@ -144,7 +144,7 @@ func NewPhysicsJoint() SKPhysicsJoint {
 }
 
 func (p SKPhysicsJoint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The first body connected by the joint.

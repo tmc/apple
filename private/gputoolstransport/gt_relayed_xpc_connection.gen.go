@@ -147,7 +147,7 @@ func NewGTRelayedXPCConnectionWithConnectionRoutingInfo(connection objectivec.IO
 }
 
 func (g GTRelayedXPCConnection) _setRoutingPropertiesForMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setRoutingPropertiesForMessage:"), message)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setRoutingPropertiesForMessage:"), message)
 }
 
 // SetRoutingPropertiesForMessage is an exported wrapper for the private method _setRoutingPropertiesForMessage.
@@ -167,16 +167,16 @@ func (g GTRelayedXPCConnection) CanSetRoutingPropertiesForMessage() bool {
 func (g GTRelayedXPCConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
 	_block1, _ := NewVoidBlock(handler2)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
 }
 func (g GTRelayedXPCConnection) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cancel"))
 }
 func (g GTRelayedXPCConnection) DeregisterDispatcher(dispatcher uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
 }
 func (g GTRelayedXPCConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTRelayedXPCConnection) IsTrusted() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
@@ -187,17 +187,17 @@ func (g GTRelayedXPCConnection) RegisterDispatcher(dispatcher objectivec.IObject
 	return rv
 }
 func (g GTRelayedXPCConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
 }
 func (g GTRelayedXPCConnection) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:"), message)
 }
 func (g GTRelayedXPCConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
 }
 func (g GTRelayedXPCConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
 }
 func (g GTRelayedXPCConnection) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -210,7 +210,7 @@ func (g GTRelayedXPCConnection) SendMessageWithReplySyncError(sync objectivec.IO
 
 }
 func (g GTRelayedXPCConnection) SetHandleDeviceLocally() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setHandleDeviceLocally"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setHandleDeviceLocally"))
 }
 func (g GTRelayedXPCConnection) InitWithConnectionRoutingInfo(connection objectivec.IObject, info MessageRemoteRoutingInfo) GTRelayedXPCConnection {
 	rv := objc.SendIfResponds[GTRelayedXPCConnection](g.ID, objc.Sel("initWithConnection:routingInfo:"), connection, info)

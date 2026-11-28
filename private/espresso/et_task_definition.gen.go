@@ -139,13 +139,13 @@ type IETTaskDefinition interface {
 	SetPlatform(value uint64)
 	PlatformForLayerNamedError(named objectivec.IObject) (uint64, error)
 	PrivateDoTrainingOnDataForNumberOfEpochsWithCallbackError(data objectivec.IObject, epochs uint64, callback objectivec.IObject) (bool, error)
-	ReloadOnRuntimePlatform(platform []objectivec.IObject)
+	ReloadOnRuntimePlatform(platform *objc.ID)
 	SaveNetworkInplaceError(network objectivec.IObject, inplace bool) (bool, error)
 	SaveTrainingNetworkCheckpointError(network objectivec.IObject, checkpoint objectivec.IObject) (bool, error)
 	SetParameterOfTypeForLayerNamedWithValueError(type_ uint64, named objectivec.IObject, value objectivec.IObject) (bool, error)
 	SetTensorNamedWithValueError(named objectivec.IObject, value objectivec.IObject) (bool, error)
 	SetWeightsOfInferenceNetworkLoadedFromAndSaveToError(from objectivec.IObject, to objectivec.IObject) (bool, error)
-	SetupInputOutputShapes(shapes []objectivec.IObject)
+	SetupInputOutputShapes(shapes *objc.ID)
 	SetupShapesForBlobsWithError(shapes unsafe.Pointer, blobs objectivec.IObject) error
 	ShareWeights()
 	TaskState() IETTaskState
@@ -279,8 +279,8 @@ func (e ETTaskDefinition) PrivateDoTrainingOnDataForNumberOfEpochsWithCallbackEr
 	return rv, nil
 
 }
-func (e ETTaskDefinition) ReloadOnRuntimePlatform(platform []objectivec.IObject) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("reloadOnRuntimePlatform:"), objectivec.IObjectSliceToNSArray(platform))
+func (e ETTaskDefinition) ReloadOnRuntimePlatform(platform *objc.ID) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("reloadOnRuntimePlatform:"), unsafe.Pointer(platform))
 }
 func (e ETTaskDefinition) SaveNetworkInplaceError(network objectivec.IObject, inplace bool) (bool, error) {
 	var errorPtr objc.ID
@@ -347,8 +347,8 @@ func (e ETTaskDefinition) SetWeightsOfInferenceNetworkLoadedFromAndSaveToError(f
 	return rv, nil
 
 }
-func (e ETTaskDefinition) SetupInputOutputShapes(shapes []objectivec.IObject) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupInputOutputShapes:"), objectivec.IObjectSliceToNSArray(shapes))
+func (e ETTaskDefinition) SetupInputOutputShapes(shapes *objc.ID) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setupInputOutputShapes:"), unsafe.Pointer(shapes))
 }
 func (e ETTaskDefinition) SetupShapesForBlobsWithError(shapes unsafe.Pointer, blobs objectivec.IObject) error {
 	var errorPtr objc.ID

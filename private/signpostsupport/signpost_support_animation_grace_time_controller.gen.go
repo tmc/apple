@@ -118,10 +118,10 @@ func (s SignpostSupportAnimationGraceTimeController) GracetimeMsForSubsystemCate
 	return rv
 }
 func (s SignpostSupportAnimationGraceTimeController) SetAnimationTypeForSubsystemCategoryName(type_ uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setAnimationType:forSubsystem:category:name:"), type_, subsystem, category, name)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnimationType:forSubsystem:category:name:"), type_, subsystem, category, name)
 }
 func (s SignpostSupportAnimationGraceTimeController) SetFirstFrameGraceTimeMsForSubsystemCategoryName(ms uint64, subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFirstFrameGraceTimeMs:forSubsystem:category:name:"), ms, subsystem, category, name)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFirstFrameGraceTimeMs:forSubsystem:category:name:"), ms, subsystem, category, name)
 }
 
 func (s SignpostSupportAnimationGraceTimeController) DefaultGraceTimeMs() uint64 {

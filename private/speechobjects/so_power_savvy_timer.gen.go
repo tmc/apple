@@ -115,11 +115,11 @@ func NewSOPowerSavvyTimer() SOPowerSavvyTimer {
 }
 
 func (s SOPowerSavvyTimer) _target(_target objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_target:"), _target)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_target:"), _target)
 }
 
 func (_SOPowerSavvyTimerClass SOPowerSavvyTimerClass) RequestTargetPerformSelectorWithObjectAfterDelay(target objectivec.IObject, selector objc.SEL, object objectivec.IObject, delay float64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOPowerSavvyTimerClass.class), objc.Sel("requestTarget:performSelector:withObject:afterDelay:"), target, selector, object, delay)
+	objc.SendIfResponds[struct{}](objc.ID(_SOPowerSavvyTimerClass.class), objc.Sel("requestTarget:performSelector:withObject:afterDelay:"), target, selector, object, delay)
 }
 func (_SOPowerSavvyTimerClass SOPowerSavvyTimerClass) ScheduledTimerWithTimeIntervalTargetSelectorUserInfoRepeats(interval float64, target objectivec.IObject, selector objc.SEL, info objectivec.IObject, repeats bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SOPowerSavvyTimerClass.class), objc.Sel("scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:"), interval, target, selector, info, repeats)
@@ -148,8 +148,8 @@ func (s SOPowerSavvyTimer) SetTarget(value objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTarget:"), value)
 }
 func (s SOPowerSavvyTimer) GetTimer() foundation.Timer {
-	rv := objc.SendIfResponds[foundation.NSTimer](s.ID, objc.Sel("timer"))
-	return foundation.Timer(rv)
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("timer"))
+	return foundation.TimerFromID(objc.ID(rv))
 }
 func (s SOPowerSavvyTimer) SetGetTimer(value foundation.Timer) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTimer:"), value)

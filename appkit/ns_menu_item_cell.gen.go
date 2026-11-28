@@ -254,7 +254,7 @@ func NewMenuItemCellWithCoder(coder foundation.INSCoder) NSMenuItemCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/calcSize()
 func (m NSMenuItemCell) CalcSize() {
-	objc.Send[objc.ID](m.ID, objc.Sel("calcSize"))
+	objc.Send[struct{}](m.ID, objc.Sel("calcSize"))
 }
 
 // Returns the rectangle into which the menu item’s key equivalent should be
@@ -305,7 +305,7 @@ func (m NSMenuItemCell) StateImageRectForBounds(cellFrame corefoundation.CGRect)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/drawBorderAndBackground(withFrame:in:)
 func (m NSMenuItemCell) DrawBorderAndBackgroundWithFrameInView(cellFrame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](m.ID, objc.Sel("drawBorderAndBackgroundWithFrame:inView:"), cellFrame, controlView)
+	objc.Send[struct{}](m.ID, objc.Sel("drawBorderAndBackgroundWithFrame:inView:"), cellFrame, controlView)
 }
 
 // Draws the key equivalent associated with the menu item.
@@ -324,7 +324,7 @@ func (m NSMenuItemCell) DrawBorderAndBackgroundWithFrameInView(cellFrame corefou
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/drawKeyEquivalent(withFrame:in:)
 func (m NSMenuItemCell) DrawKeyEquivalentWithFrameInView(cellFrame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](m.ID, objc.Sel("drawKeyEquivalentWithFrame:inView:"), cellFrame, controlView)
+	objc.Send[struct{}](m.ID, objc.Sel("drawKeyEquivalentWithFrame:inView:"), cellFrame, controlView)
 }
 
 // Draws a menu item separator.
@@ -345,7 +345,7 @@ func (m NSMenuItemCell) DrawKeyEquivalentWithFrameInView(cellFrame corefoundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/drawSeparatorItem(withFrame:in:)
 func (m NSMenuItemCell) DrawSeparatorItemWithFrameInView(cellFrame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](m.ID, objc.Sel("drawSeparatorItemWithFrame:inView:"), cellFrame, controlView)
+	objc.Send[struct{}](m.ID, objc.Sel("drawSeparatorItemWithFrame:inView:"), cellFrame, controlView)
 }
 
 // Draws the state image associated with the menu item.
@@ -364,7 +364,7 @@ func (m NSMenuItemCell) DrawSeparatorItemWithFrameInView(cellFrame corefoundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItemCell/drawStateImage(withFrame:in:)
 func (m NSMenuItemCell) DrawStateImageWithFrameInView(cellFrame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](m.ID, objc.Sel("drawStateImageWithFrame:inView:"), cellFrame, controlView)
+	objc.Send[struct{}](m.ID, objc.Sel("drawStateImageWithFrame:inView:"), cellFrame, controlView)
 }
 
 // The menu item object associated with the cell.

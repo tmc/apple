@@ -207,7 +207,7 @@ func NewSpeechSynthesizer() AVSpeechSynthesizer {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesizer/speak(_:)
 func (s AVSpeechSynthesizer) SpeakUtterance(utterance IAVSpeechUtterance) {
-	objc.Send[objc.ID](s.ID, objc.Sel("speakUtterance:"), utterance)
+	objc.Send[struct{}](s.ID, objc.Sel("speakUtterance:"), utterance)
 }
 
 // Resumes speech from its paused point.
@@ -288,7 +288,7 @@ func (s AVSpeechSynthesizer) StopSpeakingAtBoundary(boundary AVSpeechBoundary) b
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesizer/write(_:toBufferCallback:)
 func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallback(utterance IAVSpeechUtterance, bufferCallback AVAudioBufferHandler) {
 	_block1, _ := NewAVAudioBufferBlock(bufferCallback)
-	objc.Send[objc.ID](s.ID, objc.Sel("writeUtterance:toBufferCallback:"), utterance, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("writeUtterance:toBufferCallback:"), utterance, _block1)
 }
 
 // Generates audio buffers and associated metadata for storage or further
@@ -304,7 +304,7 @@ func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallback(utterance IAVSpeechU
 func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallbackToMarkerCallback(utterance IAVSpeechUtterance, bufferCallback AVAudioBufferHandler, markerCallback AVSpeechSynthesisMarkerArrayHandler) {
 	_block1, _ := NewAVAudioBufferBlock(bufferCallback)
 	_block2, _ := NewAVSpeechSynthesisMarkerArrayBlock(markerCallback)
-	objc.Send[objc.ID](s.ID, objc.Sel("writeUtterance:toBufferCallback:toMarkerCallback:"), utterance, _block1, _block2)
+	objc.Send[struct{}](s.ID, objc.Sel("writeUtterance:toBufferCallback:toMarkerCallback:"), utterance, _block1, _block2)
 }
 
 // Prompts the user to authorize your app to use personal voices.
@@ -318,7 +318,7 @@ func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallbackToMarkerCallback(utte
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesizer/requestPersonalVoiceAuthorization(completionHandler:)
 func (_AVSpeechSynthesizerClass AVSpeechSynthesizerClass) RequestPersonalVoiceAuthorizationWithCompletionHandler(handler AVSpeechSynthesisPersonalVoiceAuthorizationStatusHandler) {
 	_block0, _ := NewAVSpeechSynthesisPersonalVoiceAuthorizationStatusBlock(handler)
-	objc.Send[objc.ID](objc.ID(_AVSpeechSynthesizerClass.class), objc.Sel("requestPersonalVoiceAuthorizationWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_AVSpeechSynthesizerClass.class), objc.Sel("requestPersonalVoiceAuthorizationWithCompletionHandler:"), _block0)
 }
 
 // A Boolean value that indicates whether the speech synthesizer is speaking

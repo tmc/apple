@@ -101,7 +101,7 @@ func NewPPSSignpostServiceConnection() PPSSignpostServiceConnection {
 }
 
 func (p PPSSignpostServiceConnection) Invalidate() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("invalidate"))
 }
 
 func (p PPSSignpostServiceConnection) ConnectionToServer() foundation.NSXPCConnection {

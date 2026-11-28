@@ -93,7 +93,7 @@ func NewDVTKtraceSymbolsInformation() DVTKtraceSymbolsInformation {
 }
 
 func (d DVTKtraceSymbolsInformation) AddSymbolInfoForRangeLengthSymbolInfo(range_ uint64, length uint64, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addSymbolInfoForRange:length:symbolInfo:"), range_, length, info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addSymbolInfoForRange:length:symbolInfo:"), range_, length, info)
 }
 func (d DVTKtraceSymbolsInformation) GetSymbolInfoForAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getSymbolInfoForAddress:"), address)

@@ -109,10 +109,10 @@ func NewSignpostSupportExactProcessNameFilter() SignpostSupportExactProcessNameF
 }
 
 func (s SignpostSupportExactProcessNameFilter) AddProcessName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addProcessName:"), name)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addProcessName:"), name)
 }
 func (s SignpostSupportExactProcessNameFilter) AddProcessNameSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addProcessNameSet:"), set)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addProcessNameSet:"), set)
 }
 func (s SignpostSupportExactProcessNameFilter) PassesProcessName(name objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesProcessName:"), name)

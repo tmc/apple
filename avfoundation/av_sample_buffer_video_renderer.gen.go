@@ -200,7 +200,7 @@ func NewSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/flush(removingDisplayedImage:completionHandler:)
 func (s AVSampleBufferVideoRenderer) FlushWithRemovalOfDisplayedImageCompletionHandler(removeDisplayedImage bool, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.Send[objc.ID](s.ID, objc.Sel("flushWithRemovalOfDisplayedImage:completionHandler:"), removeDisplayedImage, _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("flushWithRemovalOfDisplayedImage:completionHandler:"), removeDisplayedImage, _block1)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/displayedPixelBuffer()
@@ -212,7 +212,7 @@ func (s AVSampleBufferVideoRenderer) CopyDisplayedPixelBuffer() corevideo.CVImag
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/loadVideoPerformanceMetrics(completionHandler:)
 func (s AVSampleBufferVideoRenderer) LoadVideoPerformanceMetricsWithCompletionHandler(completionHandler AVVideoPerformanceMetricsHandler) {
 	_block0, _ := NewAVVideoPerformanceMetricsBlock(completionHandler)
-	objc.Send[objc.ID](s.ID, objc.Sel("loadVideoPerformanceMetricsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("loadVideoPerformanceMetricsWithCompletionHandler:"), _block0)
 }
 
 // Sends a sample buffer to the queue for rendering.
@@ -242,17 +242,17 @@ func (s AVSampleBufferVideoRenderer) LoadVideoPerformanceMetricsWithCompletionHa
 // [kCMSampleAttachmentKey_DoNotDisplay]: https://developer.apple.com/documentation/CoreMedia/kCMSampleAttachmentKey_DoNotDisplay
 // [kCMSampleBufferAttachmentKey_EmptyMedia]: https://developer.apple.com/documentation/CoreMedia/kCMSampleBufferAttachmentKey_EmptyMedia
 func (s AVSampleBufferVideoRenderer) EnqueueSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) {
-	objc.Send[objc.ID](s.ID, objc.Sel("enqueueSampleBuffer:"), sampleBuffer)
+	objc.Send[struct{}](s.ID, objc.Sel("enqueueSampleBuffer:"), sampleBuffer)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/expectMinimumUpcomingSampleBufferPresentationTime:
 func (s AVSampleBufferVideoRenderer) ExpectMinimumUpcomingSampleBufferPresentationTime(minimumUpcomingPresentationTime coremedia.CMTime) {
-	objc.Send[objc.ID](s.ID, objc.Sel("expectMinimumUpcomingSampleBufferPresentationTime:"), minimumUpcomingPresentationTime)
+	objc.Send[struct{}](s.ID, objc.Sel("expectMinimumUpcomingSampleBufferPresentationTime:"), minimumUpcomingPresentationTime)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/expectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes
 func (s AVSampleBufferVideoRenderer) ExpectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes() {
-	objc.Send[objc.ID](s.ID, objc.Sel("expectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes"))
+	objc.Send[struct{}](s.ID, objc.Sel("expectMonotonicallyIncreasingUpcomingSampleBufferPresentationTimes"))
 }
 
 // Discards all pending enqueued sample buffers.
@@ -265,7 +265,7 @@ func (s AVSampleBufferVideoRenderer) ExpectMonotonicallyIncreasingUpcomingSample
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/flush()
 func (s AVSampleBufferVideoRenderer) Flush() {
-	objc.Send[objc.ID](s.ID, objc.Sel("flush"))
+	objc.Send[struct{}](s.ID, objc.Sel("flush"))
 }
 
 // A Boolean value that indicates whether the enqued media meets the required
@@ -305,12 +305,12 @@ func (s AVSampleBufferVideoRenderer) IsReadyForMoreMediaData() bool {
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/requestMediaDataWhenReady(on:using:)
 func (s AVSampleBufferVideoRenderer) RequestMediaDataWhenReadyOnQueueUsingBlock(queue dispatch.Queue, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](s.ID, objc.Sel("requestMediaDataWhenReadyOnQueue:usingBlock:"), uintptr(queue.Handle()), _block1)
+	objc.Send[struct{}](s.ID, objc.Sel("requestMediaDataWhenReadyOnQueue:usingBlock:"), uintptr(queue.Handle()), _block1)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferVideoRenderer/resetUpcomingSampleBufferPresentationTimeExpectations
 func (s AVSampleBufferVideoRenderer) ResetUpcomingSampleBufferPresentationTimeExpectations() {
-	objc.Send[objc.ID](s.ID, objc.Sel("resetUpcomingSampleBufferPresentationTimeExpectations"))
+	objc.Send[struct{}](s.ID, objc.Sel("resetUpcomingSampleBufferPresentationTimeExpectations"))
 }
 
 // Cancels any current [RequestMediaDataWhenReadyOnQueueUsingBlock] call.
@@ -323,7 +323,7 @@ func (s AVSampleBufferVideoRenderer) ResetUpcomingSampleBufferPresentationTimeEx
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVQueuedSampleBufferRendering/stopRequestingMediaData()
 func (s AVSampleBufferVideoRenderer) StopRequestingMediaData() {
-	objc.Send[objc.ID](s.ID, objc.Sel("stopRequestingMediaData"))
+	objc.Send[struct{}](s.ID, objc.Sel("stopRequestingMediaData"))
 }
 
 // The timebase for a renderer.

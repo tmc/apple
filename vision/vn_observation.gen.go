@@ -163,7 +163,7 @@ func (o VNObservation) RequestRevision() uint {
 	return rv
 }
 func (o VNObservation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A unique identifier assigned to the Vision observation.

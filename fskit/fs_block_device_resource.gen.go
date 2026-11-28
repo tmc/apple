@@ -480,7 +480,7 @@ func (b FSBlockDeviceResource) MetadataWriteFromStartingAtLengthError(buffer uns
 // See: https://developer.apple.com/documentation/FSKit/FSBlockDeviceResource/readInto:startingAt:length:completionHandler:
 func (b FSBlockDeviceResource) ReadIntoStartingAtLengthCompletionHandler(buffer unsafe.Pointer, offset int64, length uintptr, completionHandler size_tErrorHandler) {
 	_block3, _ := Newsize_tErrorBlock(completionHandler)
-	objc.Send[objc.ID](b.ID, objc.Sel("readInto:startingAt:length:completionHandler:"), buffer, offset, length, _block3)
+	objc.Send[struct{}](b.ID, objc.Sel("readInto:startingAt:length:completionHandler:"), buffer, offset, length, _block3)
 }
 
 // Synchronously reads data from the resource into a buffer.
@@ -542,7 +542,7 @@ func (b FSBlockDeviceResource) ReadIntoStartingAtLengthError(buffer unsafe.Point
 // See: https://developer.apple.com/documentation/FSKit/FSBlockDeviceResource/writeFrom:startingAt:length:completionHandler:
 func (b FSBlockDeviceResource) WriteFromStartingAtLengthCompletionHandler(buffer unsafe.Pointer, offset int64, length uintptr, completionHandler size_tErrorHandler) {
 	_block3, _ := Newsize_tErrorBlock(completionHandler)
-	objc.Send[objc.ID](b.ID, objc.Sel("writeFrom:startingAt:length:completionHandler:"), buffer, offset, length, _block3)
+	objc.Send[struct{}](b.ID, objc.Sel("writeFrom:startingAt:length:completionHandler:"), buffer, offset, length, _block3)
 }
 
 // Synchronously writes data from from a buffer to the resource and executes a

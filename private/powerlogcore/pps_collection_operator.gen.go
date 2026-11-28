@@ -142,10 +142,10 @@ func NewPPSCollectionOperatorForTest() PPSCollectionOperator {
 }
 
 func (p PPSCollectionOperator) MonitorMetricsForSubsystemCategoryPayload(subsystem objectivec.IObject, category objectivec.IObject, payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("monitorMetricsForSubsystem:category:payload:"), subsystem, category, payload)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("monitorMetricsForSubsystem:category:payload:"), subsystem, category, payload)
 }
 func (p PPSCollectionOperator) StartCollection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startCollection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startCollection"))
 }
 
 func (p PPSCollectionOperator) AllowlistResponder() IPLXPCResponderOperatorComposition {

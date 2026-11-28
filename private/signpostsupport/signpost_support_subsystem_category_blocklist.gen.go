@@ -99,7 +99,7 @@ func NewSignpostSupportSubsystemCategoryBlocklistWithEntries(entries objectivec.
 }
 
 func (s SignpostSupportSubsystemCategoryBlocklist) AddBlocklist(blocklist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addBlocklist:"), blocklist)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addBlocklist:"), blocklist)
 }
 func (s SignpostSupportSubsystemCategoryBlocklist) InitWithEntries(entries objectivec.IObject) SignpostSupportSubsystemCategoryBlocklist {
 	rv := objc.SendIfResponds[SignpostSupportSubsystemCategoryBlocklist](s.ID, objc.Sel("initWithEntries:"), entries)

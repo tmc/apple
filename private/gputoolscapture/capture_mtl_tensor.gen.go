@@ -285,7 +285,7 @@ func (c CaptureMTLTensor) DoesAliasResource(resource objectivec.IObject) bool {
 	return rv
 }
 func (c CaptureMTLTensor) GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:"), bytes, strides, origin, dimensions)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:"), bytes, strides, origin, dimensions)
 }
 func (c CaptureMTLTensor) InternalMTLBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("internalMTLBuffer"))
@@ -312,7 +312,7 @@ func (c CaptureMTLTensor) IsWriteComplete() bool {
 	return rv
 }
 func (c CaptureMTLTensor) MakeAliasable() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("makeAliasable"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("makeAliasable"))
 }
 func (c CaptureMTLTensor) NewTensorViewWithReshapedDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -347,7 +347,7 @@ func (c CaptureMTLTensor) ParentTensor() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLTensor) ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:withBytes:strides:"), origin, dimensions, bytes, strides)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:withBytes:strides:"), origin, dimensions, bytes, strides)
 }
 func (c CaptureMTLTensor) ResourceIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("resourceIndex"))
@@ -362,10 +362,10 @@ func (c CaptureMTLTensor) SetPurgeableState(state uint64) uint64 {
 	return rv
 }
 func (c CaptureMTLTensor) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLTensor) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
 func (c CaptureMTLTensor) InitWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLTensor {
 	rv := objc.SendIfResponds[CaptureMTLTensor](c.ID, objc.Sel("initWithBaseObject:captureBuffer:"), object, buffer)

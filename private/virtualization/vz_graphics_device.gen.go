@@ -107,7 +107,7 @@ func NewVZGraphicsDevice() VZGraphicsDevice {
 
 func (v VZGraphicsDevice) _attachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_attachDisplay:completionHandler:"), display, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_attachDisplay:completionHandler:"), display, _block1)
 }
 
 // AttachDisplayCompletionHandler is an exported wrapper for the private method _attachDisplayCompletionHandler.
@@ -126,7 +126,7 @@ func (v VZGraphicsDevice) CanAttachDisplayCompletionHandler() bool {
 }
 func (v VZGraphicsDevice) _detachDisplayCompletionHandler(display objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_detachDisplay:completionHandler:"), display, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_detachDisplay:completionHandler:"), display, _block1)
 }
 
 // DetachDisplayCompletionHandler is an exported wrapper for the private method _detachDisplayCompletionHandler.

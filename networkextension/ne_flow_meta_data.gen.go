@@ -137,7 +137,7 @@ func NewFlowMetaData() NEFlowMetaData {
 }
 
 func (f NEFlowMetaData) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A data instance that contains a unique hash value for the source

@@ -105,10 +105,10 @@ func NewGTTelemetryRequestTokenWithServiceAndTokenId(service objectivec.IObject,
 }
 
 func (g GTTelemetryRequestToken) Completed() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("completed"))
 }
 func (g GTTelemetryRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTTelemetryRequestToken) InitWithServiceAndTokenId(service objectivec.IObject, id uint64) GTTelemetryRequestToken {
 	rv := objc.SendIfResponds[GTTelemetryRequestToken](g.ID, objc.Sel("initWithService:andTokenId:"), service, id)

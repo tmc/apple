@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -151,8 +152,8 @@ func (s SignpostAggregationValueStats) CanFinalizeState() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_finalizeState"))
 }
 
-func (_SignpostAggregationValueStatsClass SignpostAggregationValueStatsClass) SumOfStats0Stats1ErrorOut(stats0 objectivec.IObject, stats1 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationValueStatsClass.class), objc.Sel("sumOfStats0:stats1:errorOut:"), stats0, stats1, objectivec.IObjectSliceToNSArray(out))
+func (_SignpostAggregationValueStatsClass SignpostAggregationValueStatsClass) SumOfStats0Stats1ErrorOut(stats0 objectivec.IObject, stats1 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationValueStatsClass.class), objc.Sel("sumOfStats0:stats1:errorOut:"), stats0, stats1, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 func (_SignpostAggregationValueStatsClass SignpostAggregationValueStatsClass) ZeroedValue() objectivec.IObject {

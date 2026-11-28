@@ -232,10 +232,10 @@ func NewIOGPUMetalResourceWithResource(resource objectivec.IObject) IOGPUMetalRe
 }
 
 func (i IOGPUMetalResource) _setLabel(label objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_setLabel:"), label)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_setLabel:"), label)
 }
 func (i IOGPUMetalResource) AnnotateResource(resource corefoundation.CFDictionaryRef) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("annotateResource:"), resource)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("annotateResource:"), resource)
 }
 func (i IOGPUMetalResource) CopyAnnotationDictionaryObj_key_nameObj_dict(dictionary uint64, obj_key_name corefoundation.CFStringRef, obj_dict corefoundation.CFDictionaryRef) corefoundation.CFDictionaryRef {
 	rv := objc.SendIfResponds[corefoundation.CFDictionaryRef](i.ID, objc.Sel("copyAnnotationDictionary:obj_key_name:obj_dict:"), dictionary, obj_key_name, obj_dict)
@@ -258,7 +258,7 @@ func (i IOGPUMetalResource) DoesAliasResource(resource objectivec.IObject) bool 
 	return rv
 }
 func (i IOGPUMetalResource) EmitResourceInfoTraceEvent() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("emitResourceInfoTraceEvent"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("emitResourceInfoTraceEvent"))
 }
 func (i IOGPUMetalResource) IsComplete() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("isComplete"))
@@ -273,14 +273,14 @@ func (i IOGPUMetalResource) IsWriteComplete() bool {
 	return rv
 }
 func (i IOGPUMetalResource) ReleaseStrongDevice() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("releaseStrongDevice"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("releaseStrongDevice"))
 }
 func (i IOGPUMetalResource) RetainedLabel() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("retainedLabel"))
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalResource) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("waitUntilComplete"))
 }
 func (i IOGPUMetalResource) InitMemorylessDescriptor(memoryless objectivec.IObject, descriptor objectivec.IObject) IOGPUMetalResource {
 	rv := objc.SendIfResponds[IOGPUMetalResource](i.ID, objc.Sel("initMemoryless:descriptor:"), memoryless, descriptor)

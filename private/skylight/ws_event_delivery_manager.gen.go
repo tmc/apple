@@ -100,7 +100,7 @@ type IWSEventDeliveryManager interface {
 	DispatchDiscreteEventsForReasonWithRules(reason objectivec.IObject, rules objectivec.IObject) objectivec.IObject
 	ResolveDestinationsForEventStartingFromPID(event *SLSEventRecord, pid int32) objectivec.IObject
 	TransactionAssertionWithReason(reason objectivec.IObject) objectivec.IObject
-	ValidateTokenAndEnvironmentForEventProcessManagerOutReason(event *SLSEventRecord, manager objectivec.IObject, reason []objectivec.IObject) bool
+	ValidateTokenAndEnvironmentForEventProcessManagerOutReason(event *SLSEventRecord, manager objectivec.IObject, reason *objc.ID) bool
 	InitWithObserverService(service objectivec.IObject) WSEventDeliveryManager
 }
 
@@ -161,8 +161,8 @@ func (w WSEventDeliveryManager) TransactionAssertionWithReason(reason objectivec
 	rv := objc.SendIfResponds[objc.ID](w.ID, objc.Sel("transactionAssertionWithReason:"), reason)
 	return objectivec.Object{ID: rv}
 }
-func (w WSEventDeliveryManager) ValidateTokenAndEnvironmentForEventProcessManagerOutReason(event *SLSEventRecord, manager objectivec.IObject, reason []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](w.ID, objc.Sel("validateTokenAndEnvironmentForEvent:processManager:outReason:"), unsafe.Pointer(event), manager, objectivec.IObjectSliceToNSArray(reason))
+func (w WSEventDeliveryManager) ValidateTokenAndEnvironmentForEventProcessManagerOutReason(event *SLSEventRecord, manager objectivec.IObject, reason *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](w.ID, objc.Sel("validateTokenAndEnvironmentForEvent:processManager:outReason:"), unsafe.Pointer(event), manager, unsafe.Pointer(reason))
 	return rv
 }
 func (w WSEventDeliveryManager) InitWithObserverService(service objectivec.IObject) WSEventDeliveryManager {

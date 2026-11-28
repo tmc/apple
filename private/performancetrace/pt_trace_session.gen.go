@@ -144,7 +144,7 @@ func NewPTTraceSession() PTTraceSession {
 }
 
 func (p PTTraceSession) _didPingService(service objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_didPingService:"), service)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_didPingService:"), service)
 }
 
 // DidPingService is an exported wrapper for the private method _didPingService.
@@ -180,7 +180,7 @@ func (p PTTraceSession) CanGetRemoteObjectProxy() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_getRemoteObjectProxy"))
 }
 func (p PTTraceSession) _initConnection() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_initConnection"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_initConnection"))
 }
 
 // InitConnection is an exported wrapper for the private method _initConnection.
@@ -198,7 +198,7 @@ func (p PTTraceSession) CanInitConnection() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_initConnection"))
 }
 func (p PTTraceSession) _invalidateSession() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_invalidateSession"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_invalidateSession"))
 }
 
 // InvalidateSession is an exported wrapper for the private method _invalidateSession.
@@ -216,7 +216,7 @@ func (p PTTraceSession) CanInvalidateSession() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_invalidateSession"))
 }
 func (p PTTraceSession) _ping(_ping objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_ping:"), _ping)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_ping:"), _ping)
 }
 
 // Ping is an exported wrapper for the private method _ping.
@@ -235,27 +235,27 @@ func (p PTTraceSession) CanPing() bool {
 }
 func (p PTTraceSession) DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("displayTraceCompletedAlertWithTraceFileURL:additionalInfo:notificationTimeoutSecs:completionHandler:"), url, info, secs, _block3)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("displayTraceCompletedAlertWithTraceFileURL:additionalInfo:notificationTimeoutSecs:completionHandler:"), url, info, secs, _block3)
 }
 func (p PTTraceSession) PerformanceTraceDidCompleteWithTokenWithError(complete objectivec.IObject, token objectivec.IObject, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("performanceTraceDidComplete:withToken:withError:"), complete, token, error_)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("performanceTraceDidComplete:withToken:withError:"), complete, token, error_)
 }
 func (p PTTraceSession) PerformanceTraceDidStart(start objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("performanceTraceDidStart:"), start)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("performanceTraceDidStart:"), start)
 }
 func (p PTTraceSession) PerformanceTraceDidStop(stop objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("performanceTraceDidStop:"), stop)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("performanceTraceDidStop:"), stop)
 }
 func (p PTTraceSession) StartPerformanceTrace() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startPerformanceTrace"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startPerformanceTrace"))
 }
 func (p PTTraceSession) StopPerformanceTrace() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopPerformanceTrace"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopPerformanceTrace"))
 }
 
-func (_PTTraceSessionClass PTTraceSessionClass) InitWithConfig(config objectivec.IObject) PTTraceSession {
-	rv := objc.SendIfResponds[PTTraceSession](objc.ID(_PTTraceSessionClass.class), objc.Sel("initWithConfig:"), config)
-	return rv
+func (_PTTraceSessionClass PTTraceSessionClass) InitWithConfig(config objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PTTraceSessionClass.class), objc.Sel("initWithConfig:"), config)
+	return objectivec.Object{ID: rv}
 }
 
 func (p PTTraceSession) Config() IPTTraceConfig {

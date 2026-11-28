@@ -344,7 +344,7 @@ func (t NSTabViewItem) InitWithIdentifier(identifier objectivec.IObject) NSTabVi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewItem/drawLabel(_:in:)
 func (t NSTabViewItem) DrawLabelInRect(shouldTruncateLabel bool, labelRect corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawLabel:inRect:"), shouldTruncateLabel, labelRect)
+	objc.Send[struct{}](t.ID, objc.Sel("drawLabel:inRect:"), shouldTruncateLabel, labelRect)
 }
 
 // Calculates the size of the receiver’s label.
@@ -370,7 +370,7 @@ func (t NSTabViewItem) InitWithCoder(coder foundation.INSCoder) NSTabViewItem {
 	return rv
 }
 func (t NSTabViewItem) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Sets the label text for the receiver to `label`.

@@ -169,7 +169,7 @@ func (g GTMioHeatmapBuilder) BuildHeatmapWidthHeightGenerationOptions(heatmap ui
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioHeatmapBuilder) BuildQuadData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("buildQuadData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("buildQuadData"))
 }
 func (g GTMioHeatmapBuilder) BuildTileHeatmapWidthHeightGenerationOptions(heatmap uint64, width uint64, height uint64, options GTMioHeatmapBuilderGenerationOptions) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("buildTileHeatmap:width:height:generationOptions:"), heatmap, width, height, options)

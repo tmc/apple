@@ -250,7 +250,7 @@ func NewDYShaderProfilerDrawCallInfoWithCoder(coder objectivec.IObject) DYShader
 }
 
 func (d DYShaderProfilerDrawCallInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderProfilerDrawCallInfo) IsComputeDispatchCall() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isComputeDispatchCall"))

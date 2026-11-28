@@ -132,7 +132,7 @@ func NewTKTokenKeychainContents() TKTokenKeychainContents {
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenKeychainContents/fill(with:)
 func (t TKTokenKeychainContents) FillWithItems(items []TKTokenKeychainItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("fillWithItems:"), objectivec.IObjectSliceToNSArray(items))
+	objc.Send[struct{}](t.ID, objc.Sel("fillWithItems:"), objectivec.IObjectSliceToNSArray(items))
 }
 
 // Returns the key for a specified object identifier.

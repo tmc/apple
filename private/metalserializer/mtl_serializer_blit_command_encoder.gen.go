@@ -178,74 +178,74 @@ func NewMTLSerializerBlitCommandEncoderWithCommandBufferSerializer(buffer object
 }
 
 func (m MTLSerializerBlitCommandEncoder) CopyFromBufferSourceOffsetToBufferDestinationOffsetSize(buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, size uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
 }
 func (m MTLSerializerBlitCommandEncoder) CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount(texture objectivec.IObject, slice uint64, level uint64, texture2 objectivec.IObject, slice2 uint64, level2 uint64, count uint64, count2 uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
 }
 func (m MTLSerializerBlitCommandEncoder) CopyFromTextureToTexture(texture objectivec.IObject, texture2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
 }
 func (m MTLSerializerBlitCommandEncoder) CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex(buffer objectivec.IObject, range_ foundation.NSRange, destination objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
 }
 func (m MTLSerializerBlitCommandEncoder) FillBufferRangePattern4(buffer objectivec.IObject, range_ foundation.NSRange, pattern4 uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
 }
 func (m MTLSerializerBlitCommandEncoder) FillBufferRangeValue(buffer objectivec.IObject, range_ foundation.NSRange, value byte) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("fillBuffer:range:value:"), buffer, range_, value)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("fillBuffer:range:value:"), buffer, range_, value)
 }
 func (m MTLSerializerBlitCommandEncoder) GenerateMipmapsForTexture(texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("generateMipmapsForTexture:"), texture)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("generateMipmapsForTexture:"), texture)
 }
 func (m MTLSerializerBlitCommandEncoder) GetType() uint64 {
 	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("getType"))
 	return rv
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeSliceLevelWithCommand(optimize objectivec.IObject, slice uint64, level uint64, command uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimize:slice:level:withCommand:"), optimize, slice, level, command)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimize:slice:level:withCommand:"), optimize, slice, level, command)
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeWithCommand(optimize objectivec.IObject, command uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimize:withCommand:"), optimize, command)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimize:withCommand:"), optimize, command)
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeContentsForCPUAccess(cPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeContentsForCPUAccessSliceLevel(cPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeContentsForGPUAccess(gPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeContentsForGPUAccessSliceLevel(gPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeIndirectCommandBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
 }
 func (m MTLSerializerBlitCommandEncoder) OptimizeResetWithRangeWithCommand(reset objectivec.IObject, range_ foundation.NSRange, command uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("optimizeReset:withRange:withCommand:"), reset, range_, command)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("optimizeReset:withRange:withCommand:"), reset, range_, command)
 }
 func (m MTLSerializerBlitCommandEncoder) ResetCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (m MTLSerializerBlitCommandEncoder) ResolveCountersInRangeDestinationBufferDestinationOffset(counters objectivec.IObject, range_ foundation.NSRange, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("resolveCounters:inRange:destinationBuffer:destinationOffset:"), counters, range_, buffer, offset)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("resolveCounters:inRange:destinationBuffer:destinationOffset:"), counters, range_, buffer, offset)
 }
 func (m MTLSerializerBlitCommandEncoder) SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
 }
 func (m MTLSerializerBlitCommandEncoder) SynchronizeResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("synchronizeResource:"), resource)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("synchronizeResource:"), resource)
 }
 func (m MTLSerializerBlitCommandEncoder) SynchronizeTextureSliceLevel(texture objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("synchronizeTexture:slice:level:"), texture, slice, level)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("synchronizeTexture:slice:level:"), texture, slice, level)
 }
 func (m MTLSerializerBlitCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("updateFence:"), fence)
 }
 func (m MTLSerializerBlitCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("waitForFence:"), fence)
 }
 func (m MTLSerializerBlitCommandEncoder) InitWithCommandBufferDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerBlitCommandEncoder {
 	rv := objc.SendIfResponds[MTLSerializerBlitCommandEncoder](m.ID, objc.Sel("initWithCommandBuffer:descriptor:serializer:"), buffer, descriptor, serializer)

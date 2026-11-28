@@ -294,7 +294,7 @@ func (g NSGlyphInfo) InitWithCoder(coder foundation.INSCoder) NSGlyphInfo {
 	return rv
 }
 func (g NSGlyphInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The string containing the character represented by the glyph.

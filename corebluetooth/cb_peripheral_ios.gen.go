@@ -14,7 +14,7 @@ import (
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/cancelChannelSoundingSession()
 func (c CBPeripheral) CancelChannelSoundingSession() {
-	objc.Send[objc.ID](c.ID, objc.Sel("cancelChannelSoundingSession"))
+	objc.Send[struct{}](c.ID, objc.Sel("cancelChannelSoundingSession"))
 }
 
 // configuration: An object specifying the channel sounding session configuration.
@@ -25,7 +25,7 @@ func (c CBPeripheral) CancelChannelSoundingSession() {
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheral/startChannelSoundingSession(_:)
 func (c CBPeripheral) StartChannelSoundingSession(configuration *uintptr) {
-	objc.Send[objc.ID](c.ID, objc.Sel("startChannelSoundingSession:"), configuration)
+	objc.Send[struct{}](c.ID, objc.Sel("startChannelSoundingSession:"), configuration)
 }
 
 // A Boolean value that indicates if the remote device has authorization to

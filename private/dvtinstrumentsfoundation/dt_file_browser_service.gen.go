@@ -144,7 +144,7 @@ func (d DTFileBrowserService) UpdateAttributesForItem(item objectivec.IObject) o
 }
 
 func (_DTFileBrowserServiceClass DTFileBrowserServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTFileBrowserServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTFileBrowserServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTFileBrowserService) DebugDescription() string {

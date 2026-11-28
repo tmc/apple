@@ -151,7 +151,7 @@ func NewSignpostSupportMachTimeTranslatorWithDictionaryRepresentation(representa
 }
 
 func (s SignpostSupportMachTimeTranslator) AddTimestampPairWithMachAbsoluteTimeMachContinuousTime(time uint64, time2 uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addTimestampPairWithMachAbsoluteTime:machContinuousTime:"), time, time2)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addTimestampPairWithMachAbsoluteTime:machContinuousTime:"), time, time2)
 }
 func (s SignpostSupportMachTimeTranslator) DataRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dataRepresentation"))

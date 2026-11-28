@@ -117,7 +117,7 @@ func NewVZTemporaryRAMStorageDeviceAttachmentWithURLReadOnlyError(url foundation
 
 func (v VZTemporaryRAMStorageDeviceAttachment) _getAttachmentWithQueueCompletionHandler(queue dispatch.Queue, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_getAttachmentWithQueue:completionHandler:"), uintptr(queue.Handle()), _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_getAttachmentWithQueue:completionHandler:"), uintptr(queue.Handle()), _block1)
 }
 
 // GetAttachmentWithQueueCompletionHandler is an exported wrapper for the private method _getAttachmentWithQueueCompletionHandler.

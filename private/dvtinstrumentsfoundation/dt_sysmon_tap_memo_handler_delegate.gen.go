@@ -116,13 +116,13 @@ func (d DTSysmonTapMemoHandlerDelegate) PeekAtMemo(memo objectivec.IObject) obje
 	return objectivec.Object{ID: rv}
 }
 func (d DTSysmonTapMemoHandlerDelegate) SendDataMemoToBulkReceiver(memo objectivec.IObject, receiver objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendDataMemo:toBulkReceiver:"), memo, receiver)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendDataMemo:toBulkReceiver:"), memo, receiver)
 }
 func (d DTSysmonTapMemoHandlerDelegate) SendDataMemoToClientUsingConfig(memo objectivec.IObject, config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendDataMemo:toClientUsingConfig:"), memo, config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendDataMemo:toClientUsingConfig:"), memo, config)
 }
 func (d DTSysmonTapMemoHandlerDelegate) SendHeartbeatMemoToClientUsingConfig(memo objectivec.IObject, config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendHeartbeatMemo:toClientUsingConfig:"), memo, config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendHeartbeatMemo:toClientUsingConfig:"), memo, config)
 }
 
 func (d DTSysmonTapMemoHandlerDelegate) DebugDescription() string {

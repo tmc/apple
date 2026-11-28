@@ -450,7 +450,7 @@ func (p NSPrintInfo) InitWithCoder(coder foundation.INSCoder) NSPrintInfo {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintInfo/setUpPrintOperationDefaultValues()
 func (p NSPrintInfo) SetUpPrintOperationDefaultValues() {
-	objc.Send[objc.ID](p.ID, objc.Sel("setUpPrintOperationDefaultValues"))
+	objc.Send[struct{}](p.ID, objc.Sel("setUpPrintOperationDefaultValues"))
 }
 
 // Returns the print info’s dictionary that contains the printing
@@ -565,7 +565,7 @@ func (p NSPrintInfo) PMPrintSettings() unsafe.Pointer {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintInfo/updateFromPMPageFormat()
 func (p NSPrintInfo) UpdateFromPMPageFormat() {
-	objc.Send[objc.ID](p.ID, objc.Sel("updateFromPMPageFormat"))
+	objc.Send[struct{}](p.ID, objc.Sel("updateFromPMPageFormat"))
 }
 
 // Synchronizes the print info’s print settings information with information
@@ -581,7 +581,7 @@ func (p NSPrintInfo) UpdateFromPMPageFormat() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintInfo/updateFromPMPrintSettings()
 func (p NSPrintInfo) UpdateFromPMPrintSettings() {
-	objc.Send[objc.ID](p.ID, objc.Sel("updateFromPMPrintSettings"))
+	objc.Send[struct{}](p.ID, objc.Sel("updateFromPMPrintSettings"))
 }
 
 // Updates the print info with all the settings and attributes in the
@@ -589,10 +589,10 @@ func (p NSPrintInfo) UpdateFromPMPrintSettings() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintInfo/takeSettings(from:)
 func (p NSPrintInfo) TakeSettingsFromPDFInfo(inPDFInfo INSPDFInfo) {
-	objc.Send[objc.ID](p.ID, objc.Sel("takeSettingsFromPDFInfo:"), inPDFInfo)
+	objc.Send[struct{}](p.ID, objc.Sel("takeSettingsFromPDFInfo:"), inPDFInfo)
 }
 func (p NSPrintInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The size of the paper.

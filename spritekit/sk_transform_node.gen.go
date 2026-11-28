@@ -210,12 +210,12 @@ func NewTransformNodeWithFileNamedSecurelyWithClassesAndError(filename string, c
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/setEulerAngles(_:)
 func (t SKTransformNode) SetEulerAngles(euler Vector_float3) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setEulerAngles:"), euler)
+	objc.Send[struct{}](t.ID, objc.Sel("setEulerAngles:"), euler)
 }
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/setRotationMatrix(_:)
 func (t SKTransformNode) SetRotationMatrix(rotationMatrix [3][4]float32) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setRotationMatrix:"), rotationMatrix)
+	objc.Send[struct{}](t.ID, objc.Sel("setRotationMatrix:"), rotationMatrix)
 }
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKTransformNode/eulerAngles()

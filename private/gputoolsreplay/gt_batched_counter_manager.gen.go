@@ -138,7 +138,7 @@ func (g GTBatchedCounterManager) CanAddBatchAtEncoderIndexInEncoderArray() bool 
 	return objc.RespondsToSelector(g.ID, objc.Sel("_addBatchAtEncoderIndex:inEncoderArray:"))
 }
 func (g GTBatchedCounterManager) _clearData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_clearData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_clearData"))
 }
 
 // ClearData is an exported wrapper for the private method _clearData.
@@ -156,7 +156,7 @@ func (g GTBatchedCounterManager) CanClearData() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_clearData"))
 }
 func (g GTBatchedCounterManager) _initializeData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_initializeData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_initializeData:"), data)
 }
 
 // InitializeData is an exported wrapper for the private method _initializeData.
@@ -174,7 +174,7 @@ func (g GTBatchedCounterManager) CanInitializeData() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_initializeData:"))
 }
 func (g GTBatchedCounterManager) Cleanup() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cleanup"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cleanup"))
 }
 func (g GTBatchedCounterManager) NextPerEncoderBatchList(list objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextPerEncoderBatchList:"), list)
@@ -185,10 +185,10 @@ func (g GTBatchedCounterManager) NextPerEncoderBatchListForHighPriorityBatchesWi
 	return rv
 }
 func (g GTBatchedCounterManager) Pause() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("pause"))
 }
 func (g GTBatchedCounterManager) Resume() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resume"))
 }
 func (g GTBatchedCounterManager) InitWithEncoderBatchPriorityList(list objectivec.IObject) GTBatchedCounterManager {
 	rv := objc.SendIfResponds[GTBatchedCounterManager](g.ID, objc.Sel("initWithEncoderBatchPriorityList:"), list)

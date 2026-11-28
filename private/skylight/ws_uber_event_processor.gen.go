@@ -116,7 +116,7 @@ func NewWSUberEventProcessorWithSession(session *CGXSession) WSUberEventProcesso
 }
 
 func (w WSUberEventProcessor) ClearEventState() {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("clearEventState"))
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("clearEventState"))
 }
 func (w WSUberEventProcessor) ProcessEventContextDispatcher(event *SLSEventRecord, context *CPXEventProcessorContext, dispatcher objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](w.ID, objc.Sel("processEvent:context:dispatcher:"), unsafe.Pointer(event), unsafe.Pointer(context), dispatcher)

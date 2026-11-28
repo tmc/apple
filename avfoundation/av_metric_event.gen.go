@@ -135,7 +135,7 @@ func (m AVMetricEvent) InitWithCoder(coder foundation.INSCoder) AVMetricEvent {
 	return rv
 }
 func (m AVMetricEvent) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/date

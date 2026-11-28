@@ -149,25 +149,25 @@ func NewIOGPUMetalIOCommandBufferWithQueueResourceListRetained(queue objectivec.
 }
 
 func (i IOGPUMetalIOCommandBuffer) Barrier() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("barrier"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("barrier"))
 }
 func (i IOGPUMetalIOCommandBuffer) BarrierComplete(complete int64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("barrierComplete:"), complete)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("barrierComplete:"), complete)
 }
 func (i IOGPUMetalIOCommandBuffer) CompleteCommandCallbackBlocks() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("completeCommandCallbackBlocks"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("completeCommandCallbackBlocks"))
 }
 func (i IOGPUMetalIOCommandBuffer) CreateCommandList() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("createCommandList"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("createCommandList"))
 }
 func (i IOGPUMetalIOCommandBuffer) DidCompleteWithStatus(status int64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("didCompleteWithStatus:"), status)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("didCompleteWithStatus:"), status)
 }
 func (i IOGPUMetalIOCommandBuffer) EncodeSignalEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
 }
 func (i IOGPUMetalIOCommandBuffer) EncodeWaitForEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
 }
 func (i IOGPUMetalIOCommandBuffer) GetCommandBufferBytes(bytes uint32) unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("getCommandBufferBytes:"), bytes)
@@ -178,7 +178,7 @@ func (i IOGPUMetalIOCommandBuffer) GlobalTraceObjectID() uint64 {
 	return rv
 }
 func (i IOGPUMetalIOCommandBuffer) GrowKernelCommandBuffer(buffer uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("growKernelCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("growKernelCommandBuffer:"), buffer)
 }
 func (i IOGPUMetalIOCommandBuffer) HasFollowOnWork() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("hasFollowOnWork"))
@@ -189,7 +189,7 @@ func (i IOGPUMetalIOCommandBuffer) IsCommitted() bool {
 	return rv
 }
 func (i IOGPUMetalIOCommandBuffer) LoadBufferOffsetSizeHandleHandleOffset(buffer objectivec.IObject, offset uint64, size uint64, handle objectivec.IObject, offset2 uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("loadBuffer:offset:size:handle:handleOffset:"), buffer, offset, size, handle, offset2)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("loadBuffer:offset:size:handle:handleOffset:"), buffer, offset, size, handle, offset2)
 }
 func (i IOGPUMetalIOCommandBuffer) ValidateNotificationCount() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("validateNotificationCount"))

@@ -307,7 +307,7 @@ func NewDevice() ICDevice {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestOpenSession()
 func (d ICDevice) RequestOpenSession() {
-	objc.Send[objc.ID](d.ID, objc.Sel("requestOpenSession"))
+	objc.Send[struct{}](d.ID, objc.Sel("requestOpenSession"))
 }
 
 // Requests to open a session on the device, then executes the completion
@@ -320,7 +320,7 @@ func (d ICDevice) RequestOpenSession() {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestOpenSession(options:completion:)
 func (d ICDevice) RequestOpenSessionWithOptionsCompletion(options foundation.INSDictionary, completion ErrorHandler) {
 	_block1, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](d.ID, objc.Sel("requestOpenSessionWithOptions:completion:"), options, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("requestOpenSessionWithOptions:completion:"), options, _block1)
 }
 
 // Asynchronously sends an arbitrary message with optional data to a device.
@@ -343,7 +343,7 @@ func (d ICDevice) RequestOpenSessionWithOptionsCompletion(options foundation.INS
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestSendMessage(_:outData:maxReturnedDataSize:sendMessageDelegate:didSendMessageSelector:contextInfo:)
 func (d ICDevice) RequestSendMessageOutDataMaxReturnedDataSizeSendMessageDelegateDidSendMessageSelectorContextInfo(messageCode uint32, data foundation.NSData, maxReturnedDataSize uint32, sendMessageDelegate objectivec.IObject, selector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](d.ID, objc.Sel("requestSendMessage:outData:maxReturnedDataSize:sendMessageDelegate:didSendMessageSelector:contextInfo:"), messageCode, data, maxReturnedDataSize, sendMessageDelegate, selector, contextInfo)
+	objc.Send[struct{}](d.ID, objc.Sel("requestSendMessage:outData:maxReturnedDataSize:sendMessageDelegate:didSendMessageSelector:contextInfo:"), messageCode, data, maxReturnedDataSize, sendMessageDelegate, selector, contextInfo)
 }
 
 // Requests to close an open session on the device.
@@ -357,7 +357,7 @@ func (d ICDevice) RequestSendMessageOutDataMaxReturnedDataSizeSendMessageDelegat
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestCloseSession()
 func (d ICDevice) RequestCloseSession() {
-	objc.Send[objc.ID](d.ID, objc.Sel("requestCloseSession"))
+	objc.Send[struct{}](d.ID, objc.Sel("requestCloseSession"))
 }
 
 // Requests to close an open session on the device, then executes the
@@ -370,7 +370,7 @@ func (d ICDevice) RequestCloseSession() {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestCloseSession(options:completion:)
 func (d ICDevice) RequestCloseSessionWithOptionsCompletion(options foundation.INSDictionary, completion ErrorHandler) {
 	_block1, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](d.ID, objc.Sel("requestCloseSessionWithOptions:completion:"), options, _block1)
+	objc.Send[struct{}](d.ID, objc.Sel("requestCloseSessionWithOptions:completion:"), options, _block1)
 }
 
 // Requests to eject the media if permitted by the device, or to disconnect
@@ -378,7 +378,7 @@ func (d ICDevice) RequestCloseSessionWithOptionsCompletion(options foundation.IN
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestEject()
 func (d ICDevice) RequestEject() {
-	objc.Send[objc.ID](d.ID, objc.Sel("requestEject"))
+	objc.Send[struct{}](d.ID, objc.Sel("requestEject"))
 }
 
 // Requests to eject the media if permitted by the device, or to disconnect
@@ -391,7 +391,7 @@ func (d ICDevice) RequestEject() {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestEject(completion:)
 func (d ICDevice) RequestEjectWithCompletion(completion ErrorHandler) {
 	_block0, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](d.ID, objc.Sel("requestEjectWithCompletion:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("requestEjectWithCompletion:"), _block0)
 }
 
 // The device’s name as reported by the device module, or if no device

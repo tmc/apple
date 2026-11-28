@@ -4,6 +4,7 @@ package ktrace
 
 import (
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/kernel"
 )
 
 // C struct types
@@ -90,7 +91,7 @@ type KtraceFile struct {
 	Field9  uint64
 	Field10 uint64
 	Field11 uint32
-	Field12 Timezone
+	Field12 kernel.Timezone
 	Field13 [2]uint32
 	Field14 int32
 	Field15 KtraceFileRef
@@ -169,9 +170,3 @@ type KtraceTargetProcess struct {
 
 // Ktrace_target_process is a type alias for KtraceTargetProcess for use in objc.Send[T] calls.
 type Ktrace_target_process = KtraceTargetProcess
-
-// Timezone
-type Timezone struct {
-	Field1 int32
-	Field2 int32
-}

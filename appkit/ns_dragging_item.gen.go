@@ -257,7 +257,7 @@ func (d NSDraggingItem) InitWithPasteboardWriter(pasteboardWriter NSPasteboardWr
 //
 // [icon]: https://developer.apple.com/documentation/AppKit/NSDraggingItem/ImageComponentKey/icon
 func (d NSDraggingItem) SetDraggingFrameContents(frame corefoundation.CGRect, contents objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setDraggingFrame:contents:"), frame, contents)
+	objc.Send[struct{}](d.ID, objc.Sel("setDraggingFrame:contents:"), frame, contents)
 }
 
 // The frame of the dragging item.

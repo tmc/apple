@@ -313,7 +313,7 @@ func (c NSCollectionViewDiffableDataSource) Snapshot() INSDiffableDataSourceSnap
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewDiffableDataSourceReference/applySnapshot(_:animatingDifferences:)
 func (c NSCollectionViewDiffableDataSource) ApplySnapshotAnimatingDifferences(snapshot INSDiffableDataSourceSnapshot, animatingDifferences bool) {
-	objc.Send[objc.ID](c.ID, objc.Sel("applySnapshot:animatingDifferences:"), snapshot, animatingDifferences)
+	objc.Send[struct{}](c.ID, objc.Sel("applySnapshot:animatingDifferences:"), snapshot, animatingDifferences)
 }
 
 // Asks your data source object to provide the item at the specified location

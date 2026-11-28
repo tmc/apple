@@ -146,32 +146,32 @@ func NewPLMonotonicTimer() PLMonotonicTimer {
 }
 
 func (p PLMonotonicTimer) _cancel() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_cancel"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_cancel"))
 }
 func (p PLMonotonicTimer) _setMonotonicFireDate(date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_setMonotonicFireDate:"), date)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_setMonotonicFireDate:"), date)
 }
 func (p PLMonotonicTimer) Cancel() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cancel"))
 }
 func (p PLMonotonicTimer) Fire() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fire"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("fire"))
 }
 func (p PLMonotonicTimer) Reschedule() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("reschedule"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("reschedule"))
 }
 func (p PLMonotonicTimer) Schedule() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("schedule"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("schedule"))
 }
 
 var _plmonotonictimer_setblock_p0_key byte
 
 func (p PLMonotonicTimer) SetBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBlock:"), _block0)
 }
 func (p PLMonotonicTimer) TimerFiredForMonotonicFireDate(date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("timerFiredForMonotonicFireDate:"), date)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("timerFiredForMonotonicFireDate:"), date)
 }
 func (p PLMonotonicTimer) InitWithMonotonicFireDateWithIntervalWithQueueWithBlock(date objectivec.IObject, interval float64, queue objectivec.IObject, block VoidHandler) PLMonotonicTimer {
 	_block3, _ := NewVoidBlock(block)

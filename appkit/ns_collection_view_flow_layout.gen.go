@@ -438,12 +438,12 @@ func NewCollectionViewFlowLayoutWithCoder(coder foundation.INSCoder) NSCollectio
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewFlowLayout/collapseSection(at:)
 func (c NSCollectionViewFlowLayout) CollapseSectionAtIndex(sectionIndex uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("collapseSectionAtIndex:"), sectionIndex)
+	objc.Send[struct{}](c.ID, objc.Sel("collapseSectionAtIndex:"), sectionIndex)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewFlowLayout/expandSection(at:)
 func (c NSCollectionViewFlowLayout) ExpandSectionAtIndex(sectionIndex uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("expandSectionAtIndex:"), sectionIndex)
+	objc.Send[struct{}](c.ID, objc.Sel("expandSectionAtIndex:"), sectionIndex)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewFlowLayout/section(atIndexIsCollapsed:)

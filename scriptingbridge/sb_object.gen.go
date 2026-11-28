@@ -390,7 +390,7 @@ func (s SBObject) Get() objectivec.IObject {
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (s SBObject) SetTo(value objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setTo:"), value)
+	objc.Send[struct{}](s.ID, objc.Sel("setTo:"), value)
 }
 
 // Returns an object of the designated scripting class representing the
@@ -465,5 +465,5 @@ func (s SBObject) LastError() foundation.NSError {
 	return foundation.NSErrorFromID(rv)
 }
 func (s SBObject) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }

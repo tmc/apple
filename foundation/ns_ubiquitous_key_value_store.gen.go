@@ -443,7 +443,7 @@ func (u NSUbiquitousKeyValueStore) DictionaryForKey(aKey string) INSDictionary {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-8o8mq
 func (u NSUbiquitousKeyValueStore) SetBoolForKey(value bool, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setBool:forKey:"), value, objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setBool:forKey:"), value, objc.String(aKey))
 }
 
 // Sets the value of the specified key to a double value.
@@ -459,7 +459,7 @@ func (u NSUbiquitousKeyValueStore) SetBoolForKey(value bool, aKey string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-1xml0
 func (u NSUbiquitousKeyValueStore) SetDoubleForKey(value float64, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDouble:forKey:"), value, objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setDouble:forKey:"), value, objc.String(aKey))
 }
 
 // Sets the value of the specified key to a 64-bit integer value.
@@ -475,7 +475,7 @@ func (u NSUbiquitousKeyValueStore) SetDoubleForKey(value float64, aKey string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-7tt20
 func (u NSUbiquitousKeyValueStore) SetLongLongForKey(value int64, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setLongLong:forKey:"), value, objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setLongLong:forKey:"), value, objc.String(aKey))
 }
 
 // Sets the value of the specified key to a string value.
@@ -486,7 +486,7 @@ func (u NSUbiquitousKeyValueStore) SetLongLongForKey(value int64, aKey string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-2rlp
 func (u NSUbiquitousKeyValueStore) SetStringForKey(aString string, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setString:forKey:"), objc.String(aString), objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setString:forKey:"), objc.String(aString), objc.String(aKey))
 }
 
 // Sets the value of the specified key to a data object.
@@ -506,7 +506,7 @@ func (u NSUbiquitousKeyValueStore) SetStringForKey(aString string, aKey string) 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-3ga7z
 func (u NSUbiquitousKeyValueStore) SetDataForKey(aData INSData, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setData:forKey:"), aData, objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setData:forKey:"), aData, objc.String(aKey))
 }
 
 // Sets the value of the specified key to a property list object.
@@ -522,7 +522,7 @@ func (u NSUbiquitousKeyValueStore) SetDataForKey(aData INSData, aKey string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-9e3de
 func (u NSUbiquitousKeyValueStore) SetObjectForKey(anObject objectivec.IObject, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setObject:forKey:"), anObject, objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setObject:forKey:"), anObject, objc.String(aKey))
 }
 
 // Sets the value of the specified key to an array of property list objects.
@@ -534,7 +534,7 @@ func (u NSUbiquitousKeyValueStore) SetObjectForKey(anObject objectivec.IObject, 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-40a8f
 func (u NSUbiquitousKeyValueStore) SetArrayForKey(anArray INSArray, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setArray:forKey:"), anArray, objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setArray:forKey:"), anArray, objc.String(aKey))
 }
 
 // Sets the value of the specified key to a dictionary of property list
@@ -547,7 +547,7 @@ func (u NSUbiquitousKeyValueStore) SetArrayForKey(anArray INSArray, aKey string)
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/set(_:forKey:)-9vmlm
 func (u NSUbiquitousKeyValueStore) SetDictionaryForKey(aDictionary INSDictionary, aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDictionary:forKey:"), aDictionary, objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("setDictionary:forKey:"), aDictionary, objc.String(aKey))
 }
 
 // Synchronizes the in-memory keys and values with the ones stored in iCloud.
@@ -599,12 +599,12 @@ func (u NSUbiquitousKeyValueStore) Synchronize() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUbiquitousKeyValueStore/removeObject(forKey:)
 func (u NSUbiquitousKeyValueStore) RemoveObjectForKey(aKey string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeObjectForKey:"), objc.String(aKey))
+	objc.Send[struct{}](u.ID, objc.Sel("removeObjectForKey:"), objc.String(aKey))
 }
 
 // Sets the value of the property identified by the given key. [Full Topic]
 func (u NSUbiquitousKeyValueStore) SetValueForKey(value objectivec.IObject, key string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](u.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
 }
 
 // Returns the value of the property identified by the given key. [Full Topic]

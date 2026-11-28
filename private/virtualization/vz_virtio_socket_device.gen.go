@@ -111,7 +111,7 @@ func (v VZVirtioSocketDevice) CanConfigurationOptions() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_configurationOptions"))
 }
 func (v VZVirtioSocketDevice) _setDelegate(delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDelegate:"), delegate)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDelegate:"), delegate)
 }
 
 // SetDelegate is an exported wrapper for the private method _setDelegate.

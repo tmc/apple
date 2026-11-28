@@ -9,7 +9,6 @@ import (
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [CLPCPolicyClient] class.
@@ -95,9 +94,9 @@ func NewCLPCPolicyClient() CLPCPolicyClient {
 	return rv
 }
 
-func NewCLPCPolicyClientWithValue(init_ []objectivec.IObject) CLPCPolicyClient {
+func NewCLPCPolicyClientWithValue(init_ *objc.ID) CLPCPolicyClient {
 	instance := getCLPCPolicyClientClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), objectivec.IObjectSliceToNSArray(init_))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), unsafe.Pointer(init_))
 	return CLPCPolicyClientFromID(rv)
 }
 

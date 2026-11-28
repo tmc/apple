@@ -27,7 +27,7 @@ func (b *CompletionHandlerBinding) Release() {
 	}
 	b.once.Do(func() {
 		if b.requestID != 0 {
-			objc.Send[struct{}](b.requestID, objc.Sel("setCompletionHandler:"), objc.ID(0))
+			objc.SendIfResponds[struct{}](b.requestID, objc.Sel("setCompletionHandler:"), objc.ID(0))
 			objectivec.Objc_setAssociatedObject(
 				objectivec.Object{ID: b.requestID},
 				unsafe.Pointer(&completionHandlerAssocKey),
@@ -62,7 +62,7 @@ func (a ANERequest) SetCompletionHandlerRetained(handler BoolHandler) *Completio
 		return nil
 	}
 	blockID, blockCleanup := NewBoolBlock(handler)
-	objc.Send[struct{}](a.ID, objc.Sel("setCompletionHandler:"), blockID)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setCompletionHandler:"), blockID)
 	objectivec.Objc_setAssociatedObject(
 		objectivec.Object{ID: a.ID},
 		unsafe.Pointer(&completionHandlerAssocKey),

@@ -144,10 +144,10 @@ func (v VMUVMRegionTracker) CanRegionIndexForAddress() bool {
 }
 func (v VMUVMRegionTracker) ConvertStackIDs(iDs VoidHandler) {
 	_block0, _ := NewVoidBlock(iDs)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("convertStackIDs:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("convertStackIDs:"), _block0)
 }
 func (v VMUVMRegionTracker) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMUVMRegionTracker) HandleStackLogTypeAddressSizeStackID(type_ uint32, address uint64, size uint64, id uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("handleStackLogType:address:size:stackID:"), type_, address, size, id)

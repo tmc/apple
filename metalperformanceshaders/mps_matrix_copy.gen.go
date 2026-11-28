@@ -219,12 +219,12 @@ func (m MPSMatrixCopy) InitWithDeviceCopyRowsCopyColumnsSourcesAreTransposedDest
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/encode(commandBuffer:copyDescriptor:)
 func (m MPSMatrixCopy) EncodeToCommandBufferCopyDescriptor(commandBuffer metal.MTLCommandBuffer, copyDescriptor IMPSMatrixCopyDescriptor) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:copyDescriptor:"), commandBuffer, copyDescriptor)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:copyDescriptor:"), commandBuffer, copyDescriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/encode(commandBuffer:copyDescriptor:rowPermuteIndices:rowPermuteOffset:columnPermuteIndices:columnPermuteOffset:)
 func (m MPSMatrixCopy) EncodeToCommandBufferCopyDescriptorRowPermuteIndicesRowPermuteOffsetColumnPermuteIndicesColumnPermuteOffset(commandBuffer metal.MTLCommandBuffer, copyDescriptor IMPSMatrixCopyDescriptor, rowPermuteIndices IMPSVector, rowPermuteOffset uint, columnPermuteIndices IMPSVector, columnPermuteOffset uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:copyDescriptor:rowPermuteIndices:rowPermuteOffset:columnPermuteIndices:columnPermuteOffset:"), commandBuffer, copyDescriptor, rowPermuteIndices, rowPermuteOffset, columnPermuteIndices, columnPermuteOffset)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:copyDescriptor:rowPermuteIndices:rowPermuteOffset:columnPermuteIndices:columnPermuteOffset:"), commandBuffer, copyDescriptor, rowPermuteIndices, rowPermuteOffset, columnPermuteIndices, columnPermuteOffset)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixCopy/copyColumns

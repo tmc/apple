@@ -96,5 +96,5 @@ func NewWarpGeometry() SKWarpGeometry {
 }
 
 func (w SKWarpGeometry) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](w.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](w.ID, objc.Sel("encodeWithCoder:"), coder)
 }

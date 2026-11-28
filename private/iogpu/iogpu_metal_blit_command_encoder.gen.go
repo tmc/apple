@@ -145,54 +145,54 @@ func NewIOGPUMetalBlitCommandEncoderWithCommandBuffer(buffer objectivec.IObject)
 }
 
 func (i IOGPUMetalBlitCommandEncoder) CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount(texture objectivec.IObject, slice uint64, level uint64, texture2 objectivec.IObject, slice2 uint64, level2 uint64, count uint64, count2 uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
 }
 func (i IOGPUMetalBlitCommandEncoder) CopyFromTextureToTexture(texture objectivec.IObject, texture2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
 }
 func (i IOGPUMetalBlitCommandEncoder) CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex(buffer objectivec.IObject, range_ foundation.NSRange, destination objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
 }
 func (i IOGPUMetalBlitCommandEncoder) FillBufferRangePattern4(buffer objectivec.IObject, range_ foundation.NSRange, pattern4 uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
 }
 func (i IOGPUMetalBlitCommandEncoder) GetType() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("getType"))
 	return rv
 }
 func (i IOGPUMetalBlitCommandEncoder) OptimizeContentsForCPUAccess(cPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
 }
 func (i IOGPUMetalBlitCommandEncoder) OptimizeContentsForCPUAccessSliceLevel(cPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
 }
 func (i IOGPUMetalBlitCommandEncoder) OptimizeContentsForGPUAccess(gPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
 }
 func (i IOGPUMetalBlitCommandEncoder) OptimizeContentsForGPUAccessSliceLevel(gPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
 }
 func (i IOGPUMetalBlitCommandEncoder) OptimizeIndirectCommandBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
 }
 func (i IOGPUMetalBlitCommandEncoder) ResetCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (i IOGPUMetalBlitCommandEncoder) ResolveCountersInRangeDestinationBufferDestinationOffset(counters objectivec.IObject, range_ foundation.NSRange, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("resolveCounters:inRange:destinationBuffer:destinationOffset:"), counters, range_, buffer, offset)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("resolveCounters:inRange:destinationBuffer:destinationOffset:"), counters, range_, buffer, offset)
 }
 func (i IOGPUMetalBlitCommandEncoder) SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
 }
 func (i IOGPUMetalBlitCommandEncoder) SynchronizeResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("synchronizeResource:"), resource)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("synchronizeResource:"), resource)
 }
 func (i IOGPUMetalBlitCommandEncoder) SynchronizeTextureSliceLevel(texture objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("synchronizeTexture:slice:level:"), texture, slice, level)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("synchronizeTexture:slice:level:"), texture, slice, level)
 }
 func (i IOGPUMetalBlitCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("updateFence:"), fence)
 }
 func (i IOGPUMetalBlitCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("waitForFence:"), fence)
 }

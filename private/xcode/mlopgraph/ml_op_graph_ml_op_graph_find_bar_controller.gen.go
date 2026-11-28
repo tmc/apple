@@ -131,10 +131,10 @@ func NewMLOpGraphMLOpGraphFindBarControllerWithNibNameBundle(name objectivec.IOb
 }
 
 func (m MLOpGraphMLOpGraphFindBarController) DoneButtonClicked(clicked objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("doneButtonClicked:"), clicked)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("doneButtonClicked:"), clicked)
 }
 func (m MLOpGraphMLOpGraphFindBarController) MoveResultClicked(clicked objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("moveResultClicked:"), clicked)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("moveResultClicked:"), clicked)
 }
 
 func (m MLOpGraphMLOpGraphFindBarController) DoneButton() appkit.NSButton {

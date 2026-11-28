@@ -113,7 +113,7 @@ func (a AVAudioBuffer) ByteLength() uint32 {
 	return rv
 }
 func (a AVAudioBuffer) SetByteLength(length uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setByteLength:"), length)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setByteLength:"), length)
 }
 func (a AVAudioBuffer) InitWithFormatByteCapacity(format objectivec.IObject, capacity uint32) AVAudioBuffer {
 	rv := objc.SendIfResponds[AVAudioBuffer](a.ID, objc.Sel("initWithFormat:byteCapacity:"), format, capacity)

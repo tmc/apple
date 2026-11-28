@@ -166,7 +166,7 @@ func (d DTCPUClusterInfo) CanRequiresPNameSwap() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_requiresPNameSwap"))
 }
 func (d DTCPUClusterInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DTCPUClusterInfo) InitWithClusterIDFlags(id uint64, flags uint64) DTCPUClusterInfo {
 	rv := objc.SendIfResponds[DTCPUClusterInfo](d.ID, objc.Sel("initWithClusterID:flags:"), id, flags)

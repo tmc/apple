@@ -122,8 +122,8 @@ func (_DTServiceHubClientClass DTServiceHubClientClass) LocalDeviceConnectionWit
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DTServiceHubClientClass DTServiceHubClientClass) LocalDeviceConnectionWithErrorReturningServerPid(error_ []objectivec.IObject, pid *int32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTServiceHubClientClass.class), objc.Sel("localDeviceConnectionWithError:returningServerPid:"), objectivec.IObjectSliceToNSArray(error_), pid)
+func (_DTServiceHubClientClass DTServiceHubClientClass) LocalDeviceConnectionWithErrorReturningServerPid(error_ *objc.ID, pid *int32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTServiceHubClientClass.class), objc.Sel("localDeviceConnectionWithError:returningServerPid:"), unsafe.Pointer(error_), pid)
 	return objectivec.Object{ID: rv}
 }
 func (_DTServiceHubClientClass DTServiceHubClientClass) ServiceHubBinaryPath() objectivec.IObject {

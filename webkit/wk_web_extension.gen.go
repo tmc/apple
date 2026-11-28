@@ -298,7 +298,7 @@ func (w WKWebExtension) SupportsManifestVersion(manifestVersion float64) bool {
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/extensionWithAppExtensionBundle:completionHandler:
 func (_WKWebExtensionClass WKWebExtensionClass) ExtensionWithAppExtensionBundleCompletionHandler(appExtensionBundle foundation.NSBundle, completionHandler WKWebExtensionErrorHandler) {
 	_block1, _ := NewWKWebExtensionErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_WKWebExtensionClass.class), objc.Sel("extensionWithAppExtensionBundle:completionHandler:"), appExtensionBundle, _block1)
+	objc.Send[struct{}](objc.ID(_WKWebExtensionClass.class), objc.Sel("extensionWithAppExtensionBundle:completionHandler:"), appExtensionBundle, _block1)
 }
 
 // Returns a web extension initialized with a specified resource base URL,
@@ -319,7 +319,7 @@ func (_WKWebExtensionClass WKWebExtensionClass) ExtensionWithAppExtensionBundleC
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/extensionWithResourceBaseURL:completionHandler:
 func (_WKWebExtensionClass WKWebExtensionClass) ExtensionWithResourceBaseURLCompletionHandler(resourceBaseURL foundation.NSURL, completionHandler WKWebExtensionErrorHandler) {
 	_block1, _ := NewWKWebExtensionErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_WKWebExtensionClass.class), objc.Sel("extensionWithResourceBaseURL:completionHandler:"), resourceBaseURL, _block1)
+	objc.Send[struct{}](objc.ID(_WKWebExtensionClass.class), objc.Sel("extensionWithResourceBaseURL:completionHandler:"), resourceBaseURL, _block1)
 }
 
 // The set of websites that the extension requires access to for injected

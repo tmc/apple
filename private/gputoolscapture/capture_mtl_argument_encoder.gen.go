@@ -158,23 +158,23 @@ type ICaptureMTLArgumentEncoder interface {
 	SetArgumentBufferOffset(buffer objectivec.IObject, offset uint64)
 	SetArgumentBufferStartOffsetArrayElement(buffer objectivec.IObject, offset uint64, element uint64)
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetComputePipelineStateAtIndex(state objectivec.IObject, index uint64)
-	SetComputePipelineStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetComputePipelineStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 	SetDepthStencilStateAtIndex(state objectivec.IObject, index uint64)
-	SetDepthStencilStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetDepthStencilStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 	SetIndirectCommandBufferAtIndex(buffer objectivec.IObject, index uint64)
-	SetIndirectCommandBuffersWithRange(buffers []objectivec.IObject, range_ foundation.NSRange)
+	SetIndirectCommandBuffersWithRange(buffers *objc.ID, range_ foundation.NSRange)
 	SetIntersectionFunctionTableAtIndex(table objectivec.IObject, index uint64)
-	SetIntersectionFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetIntersectionFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange)
 	SetRenderPipelineStateAtIndex(state objectivec.IObject, index uint64)
-	SetRenderPipelineStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetRenderPipelineStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 	SetSamplerStateAtIndex(state objectivec.IObject, index uint64)
-	SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 	SetTextureAtIndex(texture objectivec.IObject, index uint64)
-	SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange)
+	SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange)
 	SetVisibleFunctionTableAtIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange)
 	StreamReference() uint64
 	Touch()
 	TraceContext() GTTraceContextRef
@@ -224,70 +224,70 @@ func (c CaptureMTLArgumentEncoder) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLArgumentEncoder) SetAccelerationStructureAtIndex(structure objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setAccelerationStructure:atIndex:"), structure, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setAccelerationStructure:atIndex:"), structure, index)
 }
 func (c CaptureMTLArgumentEncoder) SetArgumentBufferOffset(buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setArgumentBuffer:offset:"), buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setArgumentBuffer:offset:"), buffer, offset)
 }
 func (c CaptureMTLArgumentEncoder) SetArgumentBufferStartOffsetArrayElement(buffer objectivec.IObject, offset uint64, element uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setArgumentBuffer:startOffset:arrayElement:"), buffer, offset, element)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setArgumentBuffer:startOffset:arrayElement:"), buffer, offset, element)
 }
 func (c CaptureMTLArgumentEncoder) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (c CaptureMTLArgumentEncoder) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (c CaptureMTLArgumentEncoder) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetComputePipelineStateAtIndex(state objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setComputePipelineState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setComputePipelineState:atIndex:"), state, index)
 }
-func (c CaptureMTLArgumentEncoder) SetComputePipelineStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setComputePipelineStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (c CaptureMTLArgumentEncoder) SetComputePipelineStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setComputePipelineStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetDepthStencilStateAtIndex(state objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthStencilState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthStencilState:atIndex:"), state, index)
 }
-func (c CaptureMTLArgumentEncoder) SetDepthStencilStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDepthStencilStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (c CaptureMTLArgumentEncoder) SetDepthStencilStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthStencilStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetIndirectCommandBufferAtIndex(buffer objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setIndirectCommandBuffer:atIndex:"), buffer, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setIndirectCommandBuffer:atIndex:"), buffer, index)
 }
-func (c CaptureMTLArgumentEncoder) SetIndirectCommandBuffersWithRange(buffers []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setIndirectCommandBuffers:withRange:"), objectivec.IObjectSliceToNSArray(buffers), range_)
+func (c CaptureMTLArgumentEncoder) SetIndirectCommandBuffersWithRange(buffers *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setIndirectCommandBuffers:withRange:"), unsafe.Pointer(buffers), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetIntersectionFunctionTableAtIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setIntersectionFunctionTable:atIndex:"), table, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setIntersectionFunctionTable:atIndex:"), table, index)
 }
-func (c CaptureMTLArgumentEncoder) SetIntersectionFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setIntersectionFunctionTables:withRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (c CaptureMTLArgumentEncoder) SetIntersectionFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setIntersectionFunctionTables:withRange:"), unsafe.Pointer(tables), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetRenderPipelineStateAtIndex(state objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setRenderPipelineState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setRenderPipelineState:atIndex:"), state, index)
 }
-func (c CaptureMTLArgumentEncoder) SetRenderPipelineStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setRenderPipelineStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (c CaptureMTLArgumentEncoder) SetRenderPipelineStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setRenderPipelineStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetSamplerStateAtIndex(state objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
 }
-func (c CaptureMTLArgumentEncoder) SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (c CaptureMTLArgumentEncoder) SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSamplerStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetTextureAtIndex(texture objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setTexture:atIndex:"), texture, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setTexture:atIndex:"), texture, index)
 }
-func (c CaptureMTLArgumentEncoder) SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setTextures:withRange:"), objectivec.IObjectSliceToNSArray(textures), range_)
+func (c CaptureMTLArgumentEncoder) SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setTextures:withRange:"), unsafe.Pointer(textures), range_)
 }
 func (c CaptureMTLArgumentEncoder) SetVisibleFunctionTableAtIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTable:atIndex:"), table, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTable:atIndex:"), table, index)
 }
-func (c CaptureMTLArgumentEncoder) SetVisibleFunctionTablesWithRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTables:withRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (c CaptureMTLArgumentEncoder) SetVisibleFunctionTablesWithRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTables:withRange:"), unsafe.Pointer(tables), range_)
 }
 func (c CaptureMTLArgumentEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLArgumentEncoder) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLArgumentEncoder {
 	rv := objc.SendIfResponds[CaptureMTLArgumentEncoder](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

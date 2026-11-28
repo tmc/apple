@@ -124,7 +124,7 @@ func NewSignpostAggregationValueSegmentParser() SignpostAggregationValueSegmentP
 }
 
 func (s SignpostAggregationValueSegmentParser) _clearFields() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_clearFields"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_clearFields"))
 }
 
 // ClearFields is an exported wrapper for the private method _clearFields.

@@ -112,7 +112,7 @@ func NewGTReplayQueryRasterMapReplyWithCoder(coder objectivec.IObject) GTReplayQ
 }
 
 func (g GTReplayQueryRasterMapReply) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTReplayQueryRasterMapReply) InitWithCoder(coder foundation.INSCoder) GTReplayQueryRasterMapReply {
 	rv := objc.SendIfResponds[GTReplayQueryRasterMapReply](g.ID, objc.Sel("initWithCoder:"), coder)

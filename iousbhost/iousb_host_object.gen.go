@@ -191,7 +191,7 @@ func NewUSBHostObject() IOUSBHostObject {
 //
 // [io_service_t]: https://developer.apple.com/documentation/iokit/io_service_t
 func (u IOUSBHostObject) Destroy() {
-	objc.Send[objc.ID](u.ID, objc.Sel("destroy"))
+	objc.Send[struct{}](u.ID, objc.Sel("destroy"))
 }
 
 // Allocates a buffer for input/output requests.
@@ -256,7 +256,7 @@ func (u IOUSBHostObject) ConfigurationDescriptorWithConfigurationValueError(conf
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostObject/destroy(options:)
 func (u IOUSBHostObject) DestroyWithOptions(options IOUSBHostObjectDestroyOptions) {
-	objc.Send[objc.ID](u.ID, objc.Sel("destroyWithOptions:"), options)
+	objc.Send[struct{}](u.ID, objc.Sel("destroyWithOptions:"), options)
 }
 
 // A reference to the kernel object.

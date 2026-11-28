@@ -77,5 +77,5 @@ func (g GanacheGanacheTableElement) Autorelease() GanacheGanacheTableElement {
 }
 
 func (g GanacheGanacheTableElement) ScrollViewBoundsDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scrollViewBoundsDidChange:"), change)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("scrollViewBoundsDidChange:"), change)
 }

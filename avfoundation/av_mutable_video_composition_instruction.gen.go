@@ -93,7 +93,7 @@ func AVMutableVideoCompositionInstructionFromID(id objc.ID) AVMutableVideoCompos
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoCompositionInstruction
 type IAVMutableVideoCompositionInstruction interface {
-	objectivec.IObject
+	IAVVideoCompositionInstruction
 
 	// Topic: Configuring the instructions
 

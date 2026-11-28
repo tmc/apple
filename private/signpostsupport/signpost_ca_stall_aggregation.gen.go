@@ -100,7 +100,7 @@ func NewSignpostCAStallAggregation() SignpostCAStallAggregation {
 }
 
 func (s SignpostCAStallAggregation) _addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem(duration uint64, type_ byte, path objectivec.IObject, pid int32, system bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addDuration:ofType:procExecutablePath:responsiblePID:aggregateForSystem:"), duration, type_, path, pid, system)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_addDuration:ofType:procExecutablePath:responsiblePID:aggregateForSystem:"), duration, type_, path, pid, system)
 }
 
 // AddDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem is an exported wrapper for the private method _addDurationOfTypeProcExecutablePathResponsiblePIDAggregateForSystem.
@@ -118,7 +118,7 @@ func (s SignpostCAStallAggregation) CanAddDurationOfTypeProcExecutablePathRespon
 	return objc.RespondsToSelector(s.ID, objc.Sel("_addDuration:ofType:procExecutablePath:responsiblePID:aggregateForSystem:"))
 }
 func (s SignpostCAStallAggregation) _addSystemDurationOfType(duration uint64, type_ byte) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addSystemDuration:ofType:"), duration, type_)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_addSystemDuration:ofType:"), duration, type_)
 }
 
 // AddSystemDurationOfType is an exported wrapper for the private method _addSystemDurationOfType.

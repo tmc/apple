@@ -186,34 +186,34 @@ func NewXRGPUAPSDataContainerWithConfigBaseFolderVariant(config objectivec.IObje
 }
 
 func (x XRGPUAPSDataContainer) AddConfigEntryValue(entry objectivec.IObject, value objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addConfigEntry:value:"), entry, value)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addConfigEntry:value:"), entry, value)
 }
 func (x XRGPUAPSDataContainer) AddCustomDataData(data objectivec.IObject, data2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addCustomData:data:"), data, data2)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addCustomData:data:"), data, data2)
 }
 func (x XRGPUAPSDataContainer) AddDataForRDESourceIndexBufferIndexData(index uint32, index2 uint32, data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addDataForRDESourceIndex:bufferIndex:data:"), index, index2, data)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addDataForRDESourceIndex:bufferIndex:data:"), index, index2, data)
 }
 func (x XRGPUAPSDataContainer) AddDataForUSCAtIndexData(index uint32, data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addDataForUSCAtIndex:data:"), index, data)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addDataForUSCAtIndex:data:"), index, data)
 }
 func (x XRGPUAPSDataContainer) AddShaderMapDataVariant(data objectivec.IObject, variant uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addShaderMapData:variant:"), data, variant)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addShaderMapData:variant:"), data, variant)
 }
 func (x XRGPUAPSDataContainer) Encode() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encode"))
 	return objectivec.Object{ID: rv}
 }
 func (x XRGPUAPSDataContainer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (x XRGPUAPSDataContainer) EnumerateRDEData(rDEData VoidHandler) {
 	_block0, _ := NewVoidBlock(rDEData)
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("enumerateRDEData:"), _block0)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enumerateRDEData:"), _block0)
 }
 func (x XRGPUAPSDataContainer) EnumerateUSCData(uSCData VoidHandler) {
 	_block0, _ := NewVoidBlock(uSCData)
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("enumerateUSCData:"), _block0)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enumerateUSCData:"), _block0)
 }
 func (x XRGPUAPSDataContainer) GetData(data objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("getData:"), data)
@@ -240,10 +240,10 @@ func (x XRGPUAPSDataContainer) ParseGRCConfig(gRCConfig objectivec.IObject) bool
 	return rv
 }
 func (x XRGPUAPSDataContainer) ReleaseData() {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("releaseData"))
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("releaseData"))
 }
 func (x XRGPUAPSDataContainer) SetRDECounterNames(names objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("setRDECounterNames:"), names)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("setRDECounterNames:"), names)
 }
 func (x XRGPUAPSDataContainer) InitWithCoder(coder foundation.INSCoder) XRGPUAPSDataContainer {
 	rv := objc.SendIfResponds[XRGPUAPSDataContainer](x.ID, objc.Sel("initWithCoder:"), coder)

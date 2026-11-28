@@ -190,7 +190,7 @@ func (s SLWindowMirroringManager) FilterForDisplay(display objectivec.IObject) o
 	return objectivec.Object{ID: rv}
 }
 func (s SLWindowMirroringManager) InvokeDelegateContentChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invokeDelegateContentChanged:"), changed)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invokeDelegateContentChanged:"), changed)
 }
 func (s SLWindowMirroringManager) MirrorTo(mirror objectivec.IObject, to objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("mirror:to:"), mirror, to)
@@ -237,7 +237,7 @@ func (s SLWindowMirroringManager) ReplaceWindowWithTo(window objectivec.IObject,
 	return rv
 }
 func (s SLWindowMirroringManager) ResetSession(session objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("resetSession:"), session)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("resetSession:"), session)
 }
 func (s SLWindowMirroringManager) ShieldWindowForDisplay(display objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("shieldWindowForDisplay:"), display)

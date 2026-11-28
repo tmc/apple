@@ -200,16 +200,16 @@ func NewVZVNCServerWithPortQueueSecurityConfiguration(port uint16, queue objecti
 }
 
 func (v VZVNCServer) FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("framebuffer:didUpdateGraphicsOrientation:"), framebuffer, orientation)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("framebuffer:didUpdateGraphicsOrientation:"), framebuffer, orientation)
 }
 func (v VZVNCServer) FramebufferDidUpdateColorSpace(space objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("framebufferDidUpdateColorSpace:"), space)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("framebufferDidUpdateColorSpace:"), space)
 }
 func (v VZVNCServer) Start() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("start"))
 }
 func (v VZVNCServer) Stop() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("stop"))
 }
 func (v VZVNCServer) InitWithBonjourServiceName(name objectivec.IObject) VZVNCServer {
 	rv := objc.SendIfResponds[VZVNCServer](v.ID, objc.Sel("initWithBonjourServiceName:"), name)

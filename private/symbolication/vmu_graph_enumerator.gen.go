@@ -138,19 +138,19 @@ func (v VMUGraphEnumerator) DestinationsOfNodes(nodes unsafe.Pointer) unsafe.Poi
 }
 func (v VMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlock(group objectivec.IObject, by objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfGroup:groupedBy:withBlock:"), group, by, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDestinationsOfGroup:groupedBy:withBlock:"), group, by, _block2)
 }
 func (v VMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlock(node uint32, by objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfNode:groupedBy:withBlock:"), node, by, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDestinationsOfNode:groupedBy:withBlock:"), node, by, _block2)
 }
 func (v VMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlock(nodes unsafe.Pointer, by objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateDestinationsOfNodes:groupedBy:withBlock:"), nodes, by, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDestinationsOfNodes:groupedBy:withBlock:"), nodes, by, _block2)
 }
 func (v VMUGraphEnumerator) EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, _block1)
 }
 func (v VMUGraphEnumerator) StatusDisplayDescription() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("statusDisplayDescription"))

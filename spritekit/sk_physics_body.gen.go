@@ -769,7 +769,7 @@ func (p SKPhysicsBody) AllContactedBodies() []SKPhysicsBody {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/applyForce(_:)
 func (p SKPhysicsBody) ApplyForce(force corefoundation.CGVector) {
-	objc.Send[objc.ID](p.ID, objc.Sel("applyForce:"), force)
+	objc.Send[struct{}](p.ID, objc.Sel("applyForce:"), force)
 }
 
 // Applies torque to an object.
@@ -784,7 +784,7 @@ func (p SKPhysicsBody) ApplyForce(force corefoundation.CGVector) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/applyTorque(_:)
 func (p SKPhysicsBody) ApplyTorque(torque float64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("applyTorque:"), torque)
+	objc.Send[struct{}](p.ID, objc.Sel("applyTorque:"), torque)
 }
 
 // Applies a force to a specific point of a physics body.
@@ -803,7 +803,7 @@ func (p SKPhysicsBody) ApplyTorque(torque float64) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/applyForce(_:at:)
 func (p SKPhysicsBody) ApplyForceAtPoint(force corefoundation.CGVector, point corefoundation.CGPoint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("applyForce:atPoint:"), force, point)
+	objc.Send[struct{}](p.ID, objc.Sel("applyForce:atPoint:"), force, point)
 }
 
 // Applies an impulse to the center of gravity of a physics body.
@@ -818,7 +818,7 @@ func (p SKPhysicsBody) ApplyForceAtPoint(force corefoundation.CGVector, point co
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/applyImpulse(_:)
 func (p SKPhysicsBody) ApplyImpulse(impulse corefoundation.CGVector) {
-	objc.Send[objc.ID](p.ID, objc.Sel("applyImpulse:"), impulse)
+	objc.Send[struct{}](p.ID, objc.Sel("applyImpulse:"), impulse)
 }
 
 // Applies an impulse that imparts angular momentum to an object.
@@ -832,7 +832,7 @@ func (p SKPhysicsBody) ApplyImpulse(impulse corefoundation.CGVector) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/applyAngularImpulse(_:)
 func (p SKPhysicsBody) ApplyAngularImpulse(impulse float64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("applyAngularImpulse:"), impulse)
+	objc.Send[struct{}](p.ID, objc.Sel("applyAngularImpulse:"), impulse)
 }
 
 // Applies an impulse to a specific point of a physics body.
@@ -850,10 +850,10 @@ func (p SKPhysicsBody) ApplyAngularImpulse(impulse float64) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsBody/applyImpulse(_:at:)
 func (p SKPhysicsBody) ApplyImpulseAtPoint(impulse corefoundation.CGVector, point corefoundation.CGPoint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("applyImpulse:atPoint:"), impulse, point)
+	objc.Send[struct{}](p.ID, objc.Sel("applyImpulse:atPoint:"), impulse, point)
 }
 func (p SKPhysicsBody) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether this physics body is affected by the

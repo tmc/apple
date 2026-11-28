@@ -100,7 +100,7 @@ func NewCaptureICBSnapshotMap() CaptureICBSnapshotMap {
 }
 
 func (c CaptureICBSnapshotMap) ClearOnBarrier(barrier uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("clearOnBarrier:"), barrier)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("clearOnBarrier:"), barrier)
 }
 func (c CaptureICBSnapshotMap) Create(create objectivec.IObject) *CaptureFuncSnapshot {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("create:"), create)
@@ -111,5 +111,5 @@ func (c CaptureICBSnapshotMap) Find(find objectivec.IObject) *CaptureFuncSnapsho
 	return (*CaptureFuncSnapshot)(rv)
 }
 func (c CaptureICBSnapshotMap) Remove(remove objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("remove:"), remove)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("remove:"), remove)
 }

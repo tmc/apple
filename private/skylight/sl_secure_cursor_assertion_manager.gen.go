@@ -106,17 +106,17 @@ func NewSLSecureCursorAssertionManager() SLSecureCursorAssertionManager {
 }
 
 func (s SLSecureCursorAssertionManager) InvalidateAll() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invalidateAll"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invalidateAll"))
 }
 func (s SLSecureCursorAssertionManager) InvalidateUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invalidateUUID:"), uuid)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invalidateUUID:"), uuid)
 }
 func (s SLSecureCursorAssertionManager) TakeAssertion() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("takeAssertion"))
 	return objectivec.Object{ID: rv}
 }
 func (s SLSecureCursorAssertionManager) UnmapUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("unmapUUID:"), uuid)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("unmapUUID:"), uuid)
 }
 
 func (_SLSecureCursorAssertionManagerClass SLSecureCursorAssertionManagerClass) SharedManager() SLSecureCursorAssertionManager {

@@ -149,7 +149,7 @@ func NewGTMioShaderProfilerGPUCommandWithMioGPUCommandStreamGPUCommandTraceData(
 }
 
 func (g GTMioShaderProfilerGPUCommand) AddBinaryKeyForType(key objectivec.IObject, type_ uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
 }
 func (g GTMioShaderProfilerGPUCommand) InitWithMioGPUCommandStreamGPUCommandTraceData(gPUCommand *GTMioDrawMetadata, gPUCommand2 unsafe.Pointer, data objectivec.IObject) GTMioShaderProfilerGPUCommand {
 	rv := objc.SendIfResponds[GTMioShaderProfilerGPUCommand](g.ID, objc.Sel("initWithMioGPUCommand:streamGPUCommand:traceData:"), unsafe.Pointer(gPUCommand), gPUCommand2, data)

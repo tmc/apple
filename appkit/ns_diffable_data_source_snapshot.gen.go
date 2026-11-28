@@ -305,7 +305,7 @@ func NewDiffableDataSourceSnapshot() NSDiffableDataSourceSnapshot {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/appendSections(withIdentifiers:)
 func (d NSDiffableDataSourceSnapshot) AppendSectionsWithIdentifiers(sectionIdentifiers []objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("appendSectionsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers))
+	objc.Send[struct{}](d.ID, objc.Sel("appendSectionsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers))
 }
 
 // Adds the items with the specified identifiers to the specified section of
@@ -317,7 +317,7 @@ func (d NSDiffableDataSourceSnapshot) AppendSectionsWithIdentifiers(sectionIdent
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/appendItems(withIdentifiers:intoSectionWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) AppendItemsWithIdentifiersIntoSectionWithIdentifier(identifiers []objectivec.IObject, sectionIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("appendItemsWithIdentifiers:intoSectionWithIdentifier:"), objectivec.IObjectSliceToNSArray(identifiers), sectionIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("appendItemsWithIdentifiers:intoSectionWithIdentifier:"), objectivec.IObjectSliceToNSArray(identifiers), sectionIdentifier)
 }
 
 // Adds the items with the specified identifiers to the last section of the
@@ -327,7 +327,7 @@ func (d NSDiffableDataSourceSnapshot) AppendItemsWithIdentifiersIntoSectionWithI
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/appendItems(withIdentifiers:)
 func (d NSDiffableDataSourceSnapshot) AppendItemsWithIdentifiers(identifiers []objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("appendItemsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(identifiers))
+	objc.Send[struct{}](d.ID, objc.Sel("appendItemsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(identifiers))
 }
 
 // Returns the number of items in the specified section of the snapshot.
@@ -426,7 +426,7 @@ func (d NSDiffableDataSourceSnapshot) SectionIdentifierForSectionContainingItemI
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/insertItems(withIdentifiers:afterItemWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) InsertItemsWithIdentifiersAfterItemWithIdentifier(identifiers []objectivec.IObject, itemIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("insertItemsWithIdentifiers:afterItemWithIdentifier:"), objectivec.IObjectSliceToNSArray(identifiers), itemIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("insertItemsWithIdentifiers:afterItemWithIdentifier:"), objectivec.IObjectSliceToNSArray(identifiers), itemIdentifier)
 }
 
 // Inserts the provided items immediately before the item with the specified
@@ -438,7 +438,7 @@ func (d NSDiffableDataSourceSnapshot) InsertItemsWithIdentifiersAfterItemWithIde
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/insertItems(withIdentifiers:beforeItemWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) InsertItemsWithIdentifiersBeforeItemWithIdentifier(identifiers []objectivec.IObject, itemIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("insertItemsWithIdentifiers:beforeItemWithIdentifier:"), objectivec.IObjectSliceToNSArray(identifiers), itemIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("insertItemsWithIdentifiers:beforeItemWithIdentifier:"), objectivec.IObjectSliceToNSArray(identifiers), itemIdentifier)
 }
 
 // Inserts the provided sections immediately after the section with the
@@ -451,7 +451,7 @@ func (d NSDiffableDataSourceSnapshot) InsertItemsWithIdentifiersBeforeItemWithId
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/insertSections(withIdentifiers:afterSectionWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) InsertSectionsWithIdentifiersAfterSectionWithIdentifier(sectionIdentifiers []objectivec.IObject, toSectionIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("insertSectionsWithIdentifiers:afterSectionWithIdentifier:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers), toSectionIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("insertSectionsWithIdentifiers:afterSectionWithIdentifier:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers), toSectionIdentifier)
 }
 
 // Inserts the provided sections immediately before the section with the
@@ -464,14 +464,14 @@ func (d NSDiffableDataSourceSnapshot) InsertSectionsWithIdentifiersAfterSectionW
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/insertSections(withIdentifiers:beforeSectionWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) InsertSectionsWithIdentifiersBeforeSectionWithIdentifier(sectionIdentifiers []objectivec.IObject, toSectionIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("insertSectionsWithIdentifiers:beforeSectionWithIdentifier:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers), toSectionIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("insertSectionsWithIdentifiers:beforeSectionWithIdentifier:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers), toSectionIdentifier)
 }
 
 // Deletes all of the items from the snapshot.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/deleteAllItems()
 func (d NSDiffableDataSourceSnapshot) DeleteAllItems() {
-	objc.Send[objc.ID](d.ID, objc.Sel("deleteAllItems"))
+	objc.Send[struct{}](d.ID, objc.Sel("deleteAllItems"))
 }
 
 // Deletes the items with the specified identifiers from the snapshot.
@@ -481,7 +481,7 @@ func (d NSDiffableDataSourceSnapshot) DeleteAllItems() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/deleteItems(withIdentifiers:)
 func (d NSDiffableDataSourceSnapshot) DeleteItemsWithIdentifiers(identifiers []objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("deleteItemsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(identifiers))
+	objc.Send[struct{}](d.ID, objc.Sel("deleteItemsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(identifiers))
 }
 
 // Deletes the sections with the specified identifiers from the snapshot.
@@ -491,7 +491,7 @@ func (d NSDiffableDataSourceSnapshot) DeleteItemsWithIdentifiers(identifiers []o
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/deleteSections(withIdentifiers:)
 func (d NSDiffableDataSourceSnapshot) DeleteSectionsWithIdentifiers(sectionIdentifiers []objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("deleteSectionsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers))
+	objc.Send[struct{}](d.ID, objc.Sel("deleteSectionsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers))
 }
 
 // Moves the item from its current position in the snapshot to the position
@@ -503,7 +503,7 @@ func (d NSDiffableDataSourceSnapshot) DeleteSectionsWithIdentifiers(sectionIdent
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/moveItem(withIdentifier:afterItemWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) MoveItemWithIdentifierAfterItemWithIdentifier(fromIdentifier unsafe.Pointer, toIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("moveItemWithIdentifier:afterItemWithIdentifier:"), fromIdentifier, toIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("moveItemWithIdentifier:afterItemWithIdentifier:"), fromIdentifier, toIdentifier)
 }
 
 // Moves the item from its current position in the snapshot to the position
@@ -515,7 +515,7 @@ func (d NSDiffableDataSourceSnapshot) MoveItemWithIdentifierAfterItemWithIdentif
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/moveItem(withIdentifier:beforeItemWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) MoveItemWithIdentifierBeforeItemWithIdentifier(fromIdentifier unsafe.Pointer, toIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("moveItemWithIdentifier:beforeItemWithIdentifier:"), fromIdentifier, toIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("moveItemWithIdentifier:beforeItemWithIdentifier:"), fromIdentifier, toIdentifier)
 }
 
 // Moves the section from its current position in the snapshot to the position
@@ -527,7 +527,7 @@ func (d NSDiffableDataSourceSnapshot) MoveItemWithIdentifierBeforeItemWithIdenti
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/moveSection(withIdentifier:afterSectionWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) MoveSectionWithIdentifierAfterSectionWithIdentifier(fromSectionIdentifier unsafe.Pointer, toSectionIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("moveSectionWithIdentifier:afterSectionWithIdentifier:"), fromSectionIdentifier, toSectionIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("moveSectionWithIdentifier:afterSectionWithIdentifier:"), fromSectionIdentifier, toSectionIdentifier)
 }
 
 // Moves the section from its current position in the snapshot to the position
@@ -539,7 +539,7 @@ func (d NSDiffableDataSourceSnapshot) MoveSectionWithIdentifierAfterSectionWithI
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/moveSection(withIdentifier:beforeSectionWithIdentifier:)
 func (d NSDiffableDataSourceSnapshot) MoveSectionWithIdentifierBeforeSectionWithIdentifier(fromSectionIdentifier unsafe.Pointer, toSectionIdentifier unsafe.Pointer) {
-	objc.Send[objc.ID](d.ID, objc.Sel("moveSectionWithIdentifier:beforeSectionWithIdentifier:"), fromSectionIdentifier, toSectionIdentifier)
+	objc.Send[struct{}](d.ID, objc.Sel("moveSectionWithIdentifier:beforeSectionWithIdentifier:"), fromSectionIdentifier, toSectionIdentifier)
 }
 
 // Reloads the data within the specified items in the snapshot.
@@ -549,7 +549,7 @@ func (d NSDiffableDataSourceSnapshot) MoveSectionWithIdentifierBeforeSectionWith
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/reloadItems(withIdentifiers:)
 func (d NSDiffableDataSourceSnapshot) ReloadItemsWithIdentifiers(identifiers []objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("reloadItemsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(identifiers))
+	objc.Send[struct{}](d.ID, objc.Sel("reloadItemsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(identifiers))
 }
 
 // Reloads the data within the specified sections of the snapshot.
@@ -559,7 +559,7 @@ func (d NSDiffableDataSourceSnapshot) ReloadItemsWithIdentifiers(identifiers []o
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDiffableDataSourceSnapshotReference/reloadSections(withIdentifiers:)
 func (d NSDiffableDataSourceSnapshot) ReloadSectionsWithIdentifiers(sectionIdentifiers []objectivec.IObject) {
-	objc.Send[objc.ID](d.ID, objc.Sel("reloadSectionsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers))
+	objc.Send[struct{}](d.ID, objc.Sel("reloadSectionsWithIdentifiers:"), objectivec.IObjectSliceToNSArray(sectionIdentifiers))
 }
 
 // The number of items in the snapshot.

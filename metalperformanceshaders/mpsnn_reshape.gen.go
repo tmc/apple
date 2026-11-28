@@ -83,9 +83,9 @@ type IMPSNNReshape interface {
 
 	// Topic: Instance Methods
 
-	EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState *MPSState, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) IMPSImage
+	EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState *objc.ID, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) IMPSImage
 	EncodeToCommandBufferSourceImageReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) IMPSImage
-	EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, outStates MPSStateBatch, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) MPSImageBatch
+	EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, outStates *objc.ID, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) MPSImageBatch
 	EncodeBatchToCommandBufferSourceImagesReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) MPSImageBatch
 }
 
@@ -158,7 +158,7 @@ func NewReshapeWithDevice(device metal.MTLDevice) MPSNNReshape {
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshape/encode(commandBuffer:sourceImage:destinationState:destinationStateIsTemporary:reshapedWidth:reshapedHeight:reshapedFeatureChannels:)
-func (r MPSNNReshape) EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState *MPSState, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) IMPSImage {
+func (r MPSNNReshape) EncodeToCommandBufferSourceImageDestinationStateDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, outState *objc.ID, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) IMPSImage {
 	rv := objc.Send[objc.ID](r.ID, objc.Sel("encodeToCommandBuffer:sourceImage:destinationState:destinationStateIsTemporary:reshapedWidth:reshapedHeight:reshapedFeatureChannels:"), commandBuffer, sourceImage, unsafe.Pointer(outState), isTemporary, reshapedWidth, reshapedHeight, reshapedFeatureChannels)
 	return MPSImageFromID(rv)
 }
@@ -170,8 +170,8 @@ func (r MPSNNReshape) EncodeToCommandBufferSourceImageReshapedWidthReshapedHeigh
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNReshape/encodeBatch(commandBuffer:sourceImages:destinationStates:destinationStateIsTemporary:reshapedWidth:reshapedHeight:reshapedFeatureChannels:)
-func (r MPSNNReshape) EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, outStates MPSStateBatch, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) MPSImageBatch {
-	rv := objc.Send[MPSImageBatch](r.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationStates:destinationStateIsTemporary:reshapedWidth:reshapedHeight:reshapedFeatureChannels:"), commandBuffer, sourceImages, outStates, isTemporary, reshapedWidth, reshapedHeight, reshapedFeatureChannels)
+func (r MPSNNReshape) EncodeBatchToCommandBufferSourceImagesDestinationStatesDestinationStateIsTemporaryReshapedWidthReshapedHeightReshapedFeatureChannels(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, outStates *objc.ID, isTemporary bool, reshapedWidth uint, reshapedHeight uint, reshapedFeatureChannels uint) MPSImageBatch {
+	rv := objc.Send[MPSImageBatch](r.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationStates:destinationStateIsTemporary:reshapedWidth:reshapedHeight:reshapedFeatureChannels:"), commandBuffer, sourceImages, unsafe.Pointer(outStates), isTemporary, reshapedWidth, reshapedHeight, reshapedFeatureChannels)
 	return MPSImageBatch(rv)
 }
 

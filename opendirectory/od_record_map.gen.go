@@ -132,7 +132,7 @@ func (o ODRecordMap) AttributeMapForStandardAttribute(standardAttribute string) 
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordMap/setAttribute(_:forStandardAttribute:)
 func (o ODRecordMap) SetAttributeMapForStandardAttribute(attributeMap IODAttributeMap, standardAttribute string) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setAttributeMap:forStandardAttribute:"), attributeMap, objc.String(standardAttribute))
+	objc.Send[struct{}](o.ID, objc.Sel("setAttributeMap:forStandardAttribute:"), attributeMap, objc.String(standardAttribute))
 }
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODRecordMap/attributes-swift.property

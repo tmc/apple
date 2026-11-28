@@ -247,7 +247,7 @@ func (o ODQuery) InitWithNodeForRecordTypesAttributeMatchTypeQueryValuesReturnAt
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQuery/schedule(in:forMode:)
 func (o ODQuery) ScheduleInRunLoopForMode(inRunLoop foundation.NSRunLoop, inMode string) {
-	objc.Send[objc.ID](o.ID, objc.Sel("scheduleInRunLoop:forMode:"), inRunLoop, objc.String(inMode))
+	objc.Send[struct{}](o.ID, objc.Sel("scheduleInRunLoop:forMode:"), inRunLoop, objc.String(inMode))
 }
 
 // Removes the query from a specified run loop.
@@ -258,7 +258,7 @@ func (o ODQuery) ScheduleInRunLoopForMode(inRunLoop foundation.NSRunLoop, inMode
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQuery/remove(from:forMode:)
 func (o ODQuery) RemoveFromRunLoopForMode(inRunLoop foundation.NSRunLoop, inMode string) {
-	objc.Send[objc.ID](o.ID, objc.Sel("removeFromRunLoop:forMode:"), inRunLoop, objc.String(inMode))
+	objc.Send[struct{}](o.ID, objc.Sel("removeFromRunLoop:forMode:"), inRunLoop, objc.String(inMode))
 }
 
 // Restarts a query, disposing of any results it has obtained.
@@ -272,7 +272,7 @@ func (o ODQuery) RemoveFromRunLoopForMode(inRunLoop foundation.NSRunLoop, inMode
 //
 // See: https://developer.apple.com/documentation/OpenDirectory/ODQuery/synchronize()
 func (o ODQuery) Synchronize() {
-	objc.Send[objc.ID](o.ID, objc.Sel("synchronize"))
+	objc.Send[struct{}](o.ID, objc.Sel("synchronize"))
 }
 
 // Returns results from a query synchronously.

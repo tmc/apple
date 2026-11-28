@@ -188,7 +188,7 @@ func NewContentSharingPicker() SCContentSharingPicker {
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker/add(_:)
 func (c SCContentSharingPicker) AddObserver(observer SCContentSharingPickerObserver) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addObserver:"), observer)
+	objc.Send[struct{}](c.ID, objc.Sel("addObserver:"), observer)
 }
 
 // Removes an observer instance from the content-sharing picker.
@@ -197,14 +197,14 @@ func (c SCContentSharingPicker) AddObserver(observer SCContentSharingPickerObser
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker/remove(_:)
 func (c SCContentSharingPicker) RemoveObserver(observer SCContentSharingPickerObserver) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeObserver:"), observer)
+	objc.Send[struct{}](c.ID, objc.Sel("removeObserver:"), observer)
 }
 
 // Displays the picker with no active selection for capture.
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker/present()
 func (c SCContentSharingPicker) Present() {
-	objc.Send[objc.ID](c.ID, objc.Sel("present"))
+	objc.Send[struct{}](c.ID, objc.Sel("present"))
 }
 
 // Displays the picker with an already running capture stream.
@@ -213,7 +213,7 @@ func (c SCContentSharingPicker) Present() {
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker/present(for:)
 func (c SCContentSharingPicker) PresentPickerForStream(stream ISCStream) {
-	objc.Send[objc.ID](c.ID, objc.Sel("presentPickerForStream:"), stream)
+	objc.Send[struct{}](c.ID, objc.Sel("presentPickerForStream:"), stream)
 }
 
 // Displays the picker for a single type of capture selection.
@@ -223,7 +223,7 @@ func (c SCContentSharingPicker) PresentPickerForStream(stream ISCStream) {
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker/present(using:)
 func (c SCContentSharingPicker) PresentPickerUsingContentStyle(contentStyle SCShareableContentStyle) {
-	objc.Send[objc.ID](c.ID, objc.Sel("presentPickerUsingContentStyle:"), contentStyle)
+	objc.Send[struct{}](c.ID, objc.Sel("presentPickerUsingContentStyle:"), contentStyle)
 }
 
 // Displays the picker with an existing capture stream, allowing for a single
@@ -236,7 +236,7 @@ func (c SCContentSharingPicker) PresentPickerUsingContentStyle(contentStyle SCSh
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker/present(for:using:)
 func (c SCContentSharingPicker) PresentPickerForStreamUsingContentStyle(stream ISCStream, contentStyle SCShareableContentStyle) {
-	objc.Send[objc.ID](c.ID, objc.Sel("presentPickerForStream:usingContentStyle:"), stream, contentStyle)
+	objc.Send[struct{}](c.ID, objc.Sel("presentPickerForStream:usingContentStyle:"), stream, contentStyle)
 }
 
 // Sets the configuration for the content capture picker for a capture stream,
@@ -251,7 +251,7 @@ func (c SCContentSharingPicker) PresentPickerForStreamUsingContentStyle(stream I
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker/setConfiguration:forStream:
 func (c SCContentSharingPicker) SetConfigurationForStream(pickerConfig ISCContentSharingPickerConfiguration, stream ISCStream) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setConfiguration:forStream:"), pickerConfig, stream)
+	objc.Send[struct{}](c.ID, objc.Sel("setConfiguration:forStream:"), pickerConfig, stream)
 }
 
 // A Boolean value that indicates if the picker is active.

@@ -694,7 +694,7 @@ func (f FileHandle) InitWithCoder(coder INSCoder) FileHandle {
 //
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 func (f FileHandle) AcceptConnectionInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotify"))
 }
 
 // Accepts a socket connection (for stream-type sockets only) in the
@@ -718,7 +718,7 @@ func (f FileHandle) AcceptConnectionInBackgroundAndNotify() {
 //
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 func (f FileHandle) AcceptConnectionInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("acceptConnectionInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Reads from the file or communications channel in the background and posts a
@@ -751,7 +751,7 @@ func (f FileHandle) AcceptConnectionInBackgroundAndNotifyForModes(modes []string
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 // [readCompletionNotification]: https://developer.apple.com/documentation/Foundation/FileHandle/readCompletionNotification
 func (f FileHandle) ReadInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("readInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("readInBackgroundAndNotify"))
 }
 
 // Reads from the file or communications channel in the background and posts a
@@ -772,7 +772,7 @@ func (f FileHandle) ReadInBackgroundAndNotify() {
 //
 // [readCompletionNotification]: https://developer.apple.com/documentation/Foundation/FileHandle/readCompletionNotification
 func (f FileHandle) ReadInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("readInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("readInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Reads to the end of file from the file or communications channel in the
@@ -798,7 +798,7 @@ func (f FileHandle) ReadInBackgroundAndNotifyForModes(modes []string) {
 // [NSFileHandleConnectionAccepted]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleConnectionAccepted
 // [NSFileHandleReadToEndOfFileCompletion]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleReadToEndOfFileCompletion
 func (f FileHandle) ReadToEndOfFileInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotify"))
 }
 
 // Reads to the end of file from the file or communications channel in the
@@ -820,7 +820,7 @@ func (f FileHandle) ReadToEndOfFileInBackgroundAndNotify() {
 //
 // [NSFileHandleReadToEndOfFileCompletion]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleReadToEndOfFileCompletion
 func (f FileHandle) ReadToEndOfFileInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("readToEndOfFileInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Asynchronously checks to see if data is available.
@@ -836,7 +836,7 @@ func (f FileHandle) ReadToEndOfFileInBackgroundAndNotifyForModes(modes []string)
 //
 // [NSFileHandleDataAvailable]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleDataAvailable
 func (f FileHandle) WaitForDataInBackgroundAndNotify() {
-	objc.Send[objc.ID](f.ID, objc.Sel("waitForDataInBackgroundAndNotify"))
+	objc.Send[struct{}](f.ID, objc.Sel("waitForDataInBackgroundAndNotify"))
 }
 
 // Asynchronously checks to see if data is available.
@@ -857,7 +857,7 @@ func (f FileHandle) WaitForDataInBackgroundAndNotify() {
 //
 // [NSFileHandleDataAvailable]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSFileHandleDataAvailable
 func (f FileHandle) WaitForDataInBackgroundAndNotifyForModes(modes []string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("waitForDataInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](f.ID, objc.Sel("waitForDataInBackgroundAndNotifyForModes:"), objectivec.StringSliceToNSArray(modes))
 }
 
 // Moves the file pointer to the specified offset within the file.
@@ -968,7 +968,7 @@ func (f FileHandle) TruncateAtOffsetError(offset uint64) (bool, error) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (f FileHandle) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Get the current position of the file pointer within the file.

@@ -173,7 +173,7 @@ func (c CaptureMTLTextureViewPool) SetTextureViewFromBufferDescriptorOffsetBytes
 	return metal.MTLResourceID(rv)
 }
 func (c CaptureMTLTextureViewPool) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLTextureViewPool) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLTextureViewPool {
 	rv := objc.SendIfResponds[CaptureMTLTextureViewPool](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

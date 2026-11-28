@@ -110,7 +110,7 @@ func NewAVAudioClockWithNode(node unsafe.Pointer) AVAudioClock {
 }
 
 func (a AVAudioClock) AwaitIOCycle(iOCycle *uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("awaitIOCycle:"), iOCycle)
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("awaitIOCycle:"), unsafe.Pointer(iOCycle))
 	return objectivec.Object{ID: rv}
 }
 func (a AVAudioClock) CurrentAudioTimeStamp() coreaudiotypes.AudioTimeStamp {

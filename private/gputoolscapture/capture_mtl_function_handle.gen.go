@@ -170,7 +170,7 @@ func (c CaptureMTLFunctionHandle) ResourceIndex() uint64 {
 	return rv
 }
 func (c CaptureMTLFunctionHandle) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLFunctionHandle) InitWithBaseObjectCaptureComputePipelineStateCaptureFunction(object objectivec.IObject, state objectivec.IObject, function objectivec.IObject) CaptureMTLFunctionHandle {
 	rv := objc.SendIfResponds[CaptureMTLFunctionHandle](c.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:captureFunction:"), object, state, function)

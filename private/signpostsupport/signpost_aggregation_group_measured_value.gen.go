@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -282,13 +283,13 @@ func (s SignpostAggregationGroupMeasuredValue) InitWithGroupNameTypeUnit(name ob
 	return rv
 }
 
-func (_SignpostAggregationGroupMeasuredValueClass SignpostAggregationGroupMeasuredValueClass) _sumOfValue0Value1ErrorOut(value0 objectivec.IObject, value1 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationGroupMeasuredValueClass.class), objc.Sel("_sumOfValue0:value1:errorOut:"), value0, value1, objectivec.IObjectSliceToNSArray(out))
+func (_SignpostAggregationGroupMeasuredValueClass SignpostAggregationGroupMeasuredValueClass) _sumOfValue0Value1ErrorOut(value0 objectivec.IObject, value1 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationGroupMeasuredValueClass.class), objc.Sel("_sumOfValue0:value1:errorOut:"), value0, value1, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 
 // SumOfValue0Value1ErrorOut is an exported wrapper for the private method _sumOfValue0Value1ErrorOut.
-func (_SignpostAggregationGroupMeasuredValueClass SignpostAggregationGroupMeasuredValueClass) SumOfValue0Value1ErrorOut(value0 objectivec.IObject, value1 objectivec.IObject, out []objectivec.IObject) (objectivec.IObject, error) {
+func (_SignpostAggregationGroupMeasuredValueClass SignpostAggregationGroupMeasuredValueClass) SumOfValue0Value1ErrorOut(value0 objectivec.IObject, value1 objectivec.IObject, out *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_SignpostAggregationGroupMeasuredValueClass.class), objc.Sel("_sumOfValue0:value1:errorOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_sumOfValue0:value1:errorOut:"}
 		return nil, err

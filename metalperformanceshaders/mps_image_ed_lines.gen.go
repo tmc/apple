@@ -245,7 +245,7 @@ func (i MPSImageEDLines) InitWithDeviceGaussianSigmaMinLineLengthMaxLinesDetailR
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/encode(to:sourceTexture:destinationTexture:endpointBuffer:endpointOffset:)
 func (i MPSImageEDLines) EncodeToCommandBufferSourceTextureDestinationTextureEndpointBufferEndpointOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, dest metal.MTLTexture, endpointBuffer metal.MTLBuffer, endpointOffset uint) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:endpointBuffer:endpointOffset:"), commandBuffer, source, dest, endpointBuffer, endpointOffset)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:endpointBuffer:endpointOffset:"), commandBuffer, source, dest, endpointBuffer, endpointOffset)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageEDLines/clipRectSource

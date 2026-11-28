@@ -117,7 +117,7 @@ func NewTTSApplebetMapperRule() TTSApplebetMapperRule {
 
 func (t TTSApplebetMapperRule) SetMatchRule(rule VoidHandler) {
 	_block0, _ := NewVoidBlock(rule)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setMatchRule:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setMatchRule:"), _block0)
 }
 
 func (_TTSApplebetMapperRuleClass TTSApplebetMapperRuleClass) RuleWithHeterogeniousArray(array objectivec.IObject) objectivec.IObject {

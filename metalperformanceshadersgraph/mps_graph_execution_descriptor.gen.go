@@ -159,7 +159,7 @@ func NewGraphExecutionDescriptor() MPSGraphExecutionDescriptor {
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutionDescriptor/signal(_:atExecutionEvent:value:)
 func (g MPSGraphExecutionDescriptor) SignalEventAtExecutionEventValue(event metal.MTLSharedEvent, executionStage MPSGraphExecutionStage, value uint64) {
-	objc.Send[objc.ID](g.ID, objc.Sel("signalEvent:atExecutionEvent:value:"), event, executionStage, value)
+	objc.Send[struct{}](g.ID, objc.Sel("signalEvent:atExecutionEvent:value:"), event, executionStage, value)
 }
 
 // Executable waits on these shared events before scheduling execution on the
@@ -171,7 +171,7 @@ func (g MPSGraphExecutionDescriptor) SignalEventAtExecutionEventValue(event meta
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutionDescriptor/wait(for:value:)
 func (g MPSGraphExecutionDescriptor) WaitForEventValue(event metal.MTLSharedEvent, value uint64) {
-	objc.Send[objc.ID](g.ID, objc.Sel("waitForEvent:value:"), event, value)
+	objc.Send[struct{}](g.ID, objc.Sel("waitForEvent:value:"), event, value)
 }
 
 // The compilation descriptor for the graph.

@@ -135,7 +135,7 @@ func (u UNNotification) InitWithCoder(coder foundation.INSCoder) UNNotification 
 	return rv
 }
 func (u UNNotification) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The notification request containing the payload and trigger condition for

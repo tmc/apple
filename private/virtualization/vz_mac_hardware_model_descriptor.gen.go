@@ -99,14 +99,14 @@ func NewVZMacHardwareModelDescriptor() VZMacHardwareModelDescriptor {
 }
 
 func (v VZMacHardwareModelDescriptor) SetBoardID(id uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setBoardID:"), id)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setBoardID:"), id)
 }
 func (v VZMacHardwareModelDescriptor) SetISA(isa int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setISA:"), isa)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setISA:"), isa)
 }
 func (v VZMacHardwareModelDescriptor) SetPlatformVersion(version uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setPlatformVersion:"), version)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setPlatformVersion:"), version)
 }
 func (v VZMacHardwareModelDescriptor) SetVariantIDVariantName(id uint32, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setVariantID:variantName:"), id, name)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setVariantID:variantName:"), id, name)
 }

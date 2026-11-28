@@ -116,10 +116,10 @@ func NewDTLocationSimulationServiceWithChannel(channel objectivec.IObject) DTLoc
 }
 
 func (d DTLocationSimulationService) SimulateLocationWithLatitudeLongitude(latitude objectivec.IObject, longitude objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("simulateLocationWithLatitude:longitude:"), latitude, longitude)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("simulateLocationWithLatitude:longitude:"), latitude, longitude)
 }
 func (d DTLocationSimulationService) StopLocationSimulation() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopLocationSimulation"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopLocationSimulation"))
 }
 func (d DTLocationSimulationService) InitWithChannel(channel objectivec.IObject) DTLocationSimulationService {
 	rv := objc.SendIfResponds[DTLocationSimulationService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -127,7 +127,7 @@ func (d DTLocationSimulationService) InitWithChannel(channel objectivec.IObject)
 }
 
 func (_DTLocationSimulationServiceClass DTLocationSimulationServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTLocationSimulationServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTLocationSimulationServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTLocationSimulationService) DebugDescription() string {

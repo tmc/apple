@@ -347,7 +347,7 @@ func (c CKQuery) InitWithCoder(aDecoder foundation.INSCoder) CKQuery {
 	return rv
 }
 func (c CKQuery) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (c CKQuery) InitWithRecordTypePredicate(recordType CKRecordType, predicate foundation.NSPredicate) CKQuery {
 	rv := objc.Send[CKQuery](c.ID, objc.Sel("initWithRecordType:predicate:"), objc.String(string(recordType)), predicate)

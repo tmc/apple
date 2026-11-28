@@ -852,7 +852,7 @@ func (c NSCollectionView) MakeItemWithIdentifierForIndexPath(identifier NSUserIn
 //
 // [init()]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/init()
 func (c NSCollectionView) RegisterClassForItemWithIdentifier(itemClass objc.Class, identifier NSUserInterfaceItemIdentifier) {
-	objc.Send[objc.ID](c.ID, objc.Sel("registerClass:forItemWithIdentifier:"), itemClass, objc.String(string(identifier)))
+	objc.Send[struct{}](c.ID, objc.Sel("registerClass:forItemWithIdentifier:"), itemClass, objc.String(string(identifier)))
 }
 
 // Registers a nib file to use when creating items in the collection view.
@@ -886,7 +886,7 @@ func (c NSCollectionView) RegisterClassForItemWithIdentifier(itemClass objc.Clas
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/register(_:forItemWithIdentifier:)-90h1i
 func (c NSCollectionView) RegisterNibForItemWithIdentifier(nib INSNib, identifier NSUserInterfaceItemIdentifier) {
-	objc.Send[objc.ID](c.ID, objc.Sel("registerNib:forItemWithIdentifier:"), nib, objc.String(string(identifier)))
+	objc.Send[struct{}](c.ID, objc.Sel("registerNib:forItemWithIdentifier:"), nib, objc.String(string(identifier)))
 }
 
 // Creates or returns a reusable supplementary view of the specified type.
@@ -968,7 +968,7 @@ func (c NSCollectionView) MakeSupplementaryViewOfKindWithIdentifierForIndexPath(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/register(_:forSupplementaryViewOfKind:withIdentifier:)-3dqa
 func (c NSCollectionView) RegisterClassForSupplementaryViewOfKindWithIdentifier(viewClass objc.Class, kind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier) {
-	objc.Send[objc.ID](c.ID, objc.Sel("registerClass:forSupplementaryViewOfKind:withIdentifier:"), viewClass, objc.String(string(kind)), objc.String(string(identifier)))
+	objc.Send[struct{}](c.ID, objc.Sel("registerClass:forSupplementaryViewOfKind:withIdentifier:"), viewClass, objc.String(string(kind)), objc.String(string(identifier)))
 }
 
 // Registers a nib file to use when creating supplementary views in the
@@ -1011,7 +1011,7 @@ func (c NSCollectionView) RegisterClassForSupplementaryViewOfKindWithIdentifier(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/register(_:forSupplementaryViewOfKind:withIdentifier:)-7gvf2
 func (c NSCollectionView) RegisterNibForSupplementaryViewOfKindWithIdentifier(nib INSNib, kind NSCollectionViewSupplementaryElementKind, identifier NSUserInterfaceItemIdentifier) {
-	objc.Send[objc.ID](c.ID, objc.Sel("registerNib:forSupplementaryViewOfKind:withIdentifier:"), nib, objc.String(string(kind)), objc.String(string(identifier)))
+	objc.Send[struct{}](c.ID, objc.Sel("registerNib:forSupplementaryViewOfKind:withIdentifier:"), nib, objc.String(string(kind)), objc.String(string(identifier)))
 }
 
 // Reloads all of the data for the collection view.
@@ -1032,7 +1032,7 @@ func (c NSCollectionView) RegisterNibForSupplementaryViewOfKindWithIdentifier(ni
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/reloadData()
 func (c NSCollectionView) ReloadData() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadData"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadData"))
 }
 
 // Reloads the data in the specified sections of the collection view.
@@ -1055,7 +1055,7 @@ func (c NSCollectionView) ReloadData() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/reloadSections(_:)
 func (c NSCollectionView) ReloadSections(sections foundation.NSIndexSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadSections:"), sections)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadSections:"), sections)
 }
 
 // Reloads only the specified items.
@@ -1074,7 +1074,7 @@ func (c NSCollectionView) ReloadSections(sections foundation.NSIndexSet) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/reloadItems(at:)
 func (c NSCollectionView) ReloadItemsAtIndexPaths(indexPaths foundation.INSSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadItemsAtIndexPaths:"), indexPaths)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadItemsAtIndexPaths:"), indexPaths)
 }
 
 // Returns the number of items in the specified section.
@@ -1122,7 +1122,7 @@ func (c NSCollectionView) NumberOfItemsInSection(section int) int {
 //
 // [NSIndexPath]: https://developer.apple.com/documentation/Foundation/NSIndexPath
 func (c NSCollectionView) InsertItemsAtIndexPaths(indexPaths foundation.INSSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("insertItemsAtIndexPaths:"), indexPaths)
+	objc.Send[struct{}](c.ID, objc.Sel("insertItemsAtIndexPaths:"), indexPaths)
 }
 
 // Moves an item from one location to another in the collection view.
@@ -1149,7 +1149,7 @@ func (c NSCollectionView) InsertItemsAtIndexPaths(indexPaths foundation.INSSet) 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/moveItem(at:to:)
 func (c NSCollectionView) MoveItemAtIndexPathToIndexPath(indexPath foundation.NSIndexPath, newIndexPath foundation.NSIndexPath) {
-	objc.Send[objc.ID](c.ID, objc.Sel("moveItemAtIndexPath:toIndexPath:"), indexPath, newIndexPath)
+	objc.Send[struct{}](c.ID, objc.Sel("moveItemAtIndexPath:toIndexPath:"), indexPath, newIndexPath)
 }
 
 // Deletes the items at the specified index paths.
@@ -1177,7 +1177,7 @@ func (c NSCollectionView) MoveItemAtIndexPathToIndexPath(indexPath foundation.NS
 //
 // [NSIndexPath]: https://developer.apple.com/documentation/Foundation/NSIndexPath
 func (c NSCollectionView) DeleteItemsAtIndexPaths(indexPaths foundation.INSSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteItemsAtIndexPaths:"), indexPaths)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteItemsAtIndexPaths:"), indexPaths)
 }
 
 // Inserts new sections at the specified indexes.
@@ -1201,7 +1201,7 @@ func (c NSCollectionView) DeleteItemsAtIndexPaths(indexPaths foundation.INSSet) 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/insertSections(_:)
 func (c NSCollectionView) InsertSections(sections foundation.NSIndexSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("insertSections:"), sections)
+	objc.Send[struct{}](c.ID, objc.Sel("insertSections:"), sections)
 }
 
 // Moves a section from its current location to a new location.
@@ -1226,7 +1226,7 @@ func (c NSCollectionView) InsertSections(sections foundation.NSIndexSet) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/moveSection(_:toSection:)
 func (c NSCollectionView) MoveSectionToSection(section int, newSection int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("moveSection:toSection:"), section, newSection)
+	objc.Send[struct{}](c.ID, objc.Sel("moveSection:toSection:"), section, newSection)
 }
 
 // Deletes the specified sections and their contained items.
@@ -1251,7 +1251,7 @@ func (c NSCollectionView) MoveSectionToSection(section int, newSection int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/deleteSections(_:)
 func (c NSCollectionView) DeleteSections(sections foundation.NSIndexSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteSections:"), sections)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteSections:"), sections)
 }
 
 // Collapses the section in which the sender resides into a single
@@ -1270,7 +1270,7 @@ func (c NSCollectionView) DeleteSections(sections foundation.NSIndexSet) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/toggleSectionCollapse(_:)
 func (c NSCollectionView) ToggleSectionCollapse(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("toggleSectionCollapse:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("toggleSectionCollapse:"), sender)
 }
 
 // Deselects all items in the collection view.
@@ -1293,7 +1293,7 @@ func (c NSCollectionView) ToggleSectionCollapse(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/deselectAll(_:)
 func (c NSCollectionView) DeselectAll(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("deselectAll:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("deselectAll:"), sender)
 }
 
 // Adds the specified items to the current selection and optionally scrolls
@@ -1315,7 +1315,7 @@ func (c NSCollectionView) DeselectAll(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/selectItems(at:scrollPosition:)
 func (c NSCollectionView) SelectItemsAtIndexPathsScrollPosition(indexPaths foundation.INSSet, scrollPosition NSCollectionViewScrollPosition) {
-	objc.Send[objc.ID](c.ID, objc.Sel("selectItemsAtIndexPaths:scrollPosition:"), indexPaths, scrollPosition)
+	objc.Send[struct{}](c.ID, objc.Sel("selectItemsAtIndexPaths:scrollPosition:"), indexPaths, scrollPosition)
 }
 
 // Removes the specified items from the current selection.
@@ -1331,7 +1331,7 @@ func (c NSCollectionView) SelectItemsAtIndexPathsScrollPosition(indexPaths found
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/deselectItems(at:)
 func (c NSCollectionView) DeselectItemsAtIndexPaths(indexPaths foundation.INSSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("deselectItemsAtIndexPaths:"), indexPaths)
+	objc.Send[struct{}](c.ID, objc.Sel("deselectItemsAtIndexPaths:"), indexPaths)
 }
 
 // Returns an array of the actively managed items in the collection view.
@@ -1544,7 +1544,7 @@ func (c NSCollectionView) SupplementaryViewForElementKindAtIndexPath(elementKind
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionView/scrollToItems(at:scrollPosition:)
 func (c NSCollectionView) ScrollToItemsAtIndexPathsScrollPosition(indexPaths foundation.INSSet, scrollPosition NSCollectionViewScrollPosition) {
-	objc.Send[objc.ID](c.ID, objc.Sel("scrollToItemsAtIndexPaths:scrollPosition:"), indexPaths, scrollPosition)
+	objc.Send[struct{}](c.ID, objc.Sel("scrollToItemsAtIndexPaths:scrollPosition:"), indexPaths, scrollPosition)
 }
 
 // Returns the layout information for the item at the specified index path.
@@ -1638,7 +1638,7 @@ func (c NSCollectionView) PerformBatchUpdatesCompletionHandler(updates VoidHandl
 	_block0, _cleanup0 := NewVoidBlock(updates)
 	defer _cleanup0()
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("performBatchUpdates:completionHandler:"), _block0, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("performBatchUpdates:completionHandler:"), _block0, _block1)
 }
 
 // Returns an image to use for dragging the specified items.
@@ -1810,7 +1810,7 @@ func (c NSCollectionView) DraggingImageForItemsAtIndexesWithEventOffset(indexes 
 //
 // [draggingSourceOperationMaskForLocal:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/draggingSourceOperationMaskForLocal:
 func (c NSCollectionView) SetDraggingSourceOperationMaskForLocal(dragOperationMask NSDragOperation, localDestination bool) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), dragOperationMask, localDestination)
+	objc.Send[struct{}](c.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), dragOperationMask, localDestination)
 }
 
 // Invoked when the dragging session has completed.
@@ -1825,7 +1825,7 @@ func (c NSCollectionView) SetDraggingSourceOperationMaskForLocal(dragOperationMa
 //
 // [NSDragOperation]: https://developer.apple.com/documentation/AppKit/NSDragOperation
 func (c NSCollectionView) DraggingSessionEndedAtPointOperation(session INSDraggingSession, screenPoint corefoundation.CGPoint, operation NSDragOperation) {
-	objc.Send[objc.ID](c.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, screenPoint, operation)
+	objc.Send[struct{}](c.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, screenPoint, operation)
 }
 
 // Invoked when the drag moves on the screen.
@@ -1836,7 +1836,7 @@ func (c NSCollectionView) DraggingSessionEndedAtPointOperation(session INSDraggi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingSource/draggingSession(_:movedTo:)
 func (c NSCollectionView) DraggingSessionMovedToPoint(session INSDraggingSession, screenPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("draggingSession:movedToPoint:"), session, screenPoint)
+	objc.Send[struct{}](c.ID, objc.Sel("draggingSession:movedToPoint:"), session, screenPoint)
 }
 
 // Declares the types of operations the source allows to be performed.
@@ -1871,7 +1871,7 @@ func (c NSCollectionView) DraggingSessionSourceOperationMaskForDraggingContext(s
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDraggingSource/draggingSession(_:willBeginAt:)
 func (c NSCollectionView) DraggingSessionWillBeginAtPoint(session INSDraggingSession, screenPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, screenPoint)
+	objc.Send[struct{}](c.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, screenPoint)
 }
 
 // Returns whether the modifier keys will be ignored for this dragging

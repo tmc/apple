@@ -133,7 +133,7 @@ func NewSignpostFrameAccumulatedStateWithFrameSeed(seed uint32) SignpostFrameAcc
 }
 
 func (s SignpostFrameAccumulatedState) _addSkippedRender(render objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_addSkippedRender:"), render)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_addSkippedRender:"), render)
 }
 
 // AddSkippedRender is an exported wrapper for the private method _addSkippedRender.

@@ -105,7 +105,7 @@ func NewRamXPCWithSize(size uint64) RamXPC {
 }
 
 func (r RamXPC) CreateRamBackend() {
-	objc.SendIfResponds[objc.ID](r.ID, objc.Sel("createRamBackend"))
+	objc.SendIfResponds[struct{}](r.ID, objc.Sel("createRamBackend"))
 }
 func (r RamXPC) InitWithSize(size uint64) RamXPC {
 	rv := objc.SendIfResponds[RamXPC](r.ID, objc.Sel("initWithSize:"), size)

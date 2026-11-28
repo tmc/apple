@@ -215,9 +215,9 @@ type ICaptureMTLIntersectionFunctionTable interface {
 	ResponsibleProcess() int32
 	SetResponsibleProcess(value int32)
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetFunctionAtIndex(function objectivec.IObject, index uint64)
-	SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange)
+	SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange)
 	SetGlobalBuffer(buffer objectivec.IObject)
 	SetGlobalBufferOffset(offset uint64)
 	SetOpaqueCurveIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64)
@@ -226,7 +226,7 @@ type ICaptureMTLIntersectionFunctionTable interface {
 	SetOpaqueTriangleIntersectionFunctionWithSignatureWithRange(signature uint64, range_ foundation.NSRange)
 	SetPurgeableState(state uint64) uint64
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	StorageMode() uint64
 	StreamReference() uint64
 	Touch()
@@ -326,7 +326,7 @@ func (c CaptureMTLIntersectionFunctionTable) IsWriteComplete() bool {
 	return rv
 }
 func (c CaptureMTLIntersectionFunctionTable) MakeAliasable() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("makeAliasable"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("makeAliasable"))
 }
 func (c CaptureMTLIntersectionFunctionTable) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
@@ -337,54 +337,54 @@ func (c CaptureMTLIntersectionFunctionTable) ResourceIndex() uint64 {
 	return rv
 }
 func (c CaptureMTLIntersectionFunctionTable) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (c CaptureMTLIntersectionFunctionTable) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (c CaptureMTLIntersectionFunctionTable) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetFunctionAtIndex(function objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setFunction:atIndex:"), function, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFunction:atIndex:"), function, index)
 }
-func (c CaptureMTLIntersectionFunctionTable) SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setFunctions:withRange:"), objectivec.IObjectSliceToNSArray(functions), range_)
+func (c CaptureMTLIntersectionFunctionTable) SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFunctions:withRange:"), unsafe.Pointer(functions), range_)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetGlobalBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setGlobalBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setGlobalBuffer:"), buffer)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetGlobalBufferOffset(offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setGlobalBufferOffset:"), offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setGlobalBufferOffset:"), offset)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetOpaqueCurveIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:atIndex:"), signature, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:atIndex:"), signature, index)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetOpaqueCurveIntersectionFunctionWithSignatureWithRange(signature uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:withRange:"), signature, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:withRange:"), signature, range_)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetOpaqueTriangleIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:atIndex:"), signature, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:atIndex:"), signature, index)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetOpaqueTriangleIntersectionFunctionWithSignatureWithRange(signature uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:withRange:"), signature, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:withRange:"), signature, range_)
 }
 func (c CaptureMTLIntersectionFunctionTable) SetPurgeableState(state uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("setPurgeableState:"), state)
 	return rv
 }
 func (c CaptureMTLIntersectionFunctionTable) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (c CaptureMTLIntersectionFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (c CaptureMTLIntersectionFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (c CaptureMTLIntersectionFunctionTable) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIntersectionFunctionTable) UniqueIdentifier() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("uniqueIdentifier"))
 	return rv
 }
 func (c CaptureMTLIntersectionFunctionTable) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
 func (c CaptureMTLIntersectionFunctionTable) InitWithBaseObjectCaptureComputePipelineStateDescriptor(object objectivec.IObject, state objectivec.IObject, descriptor objectivec.IObject) CaptureMTLIntersectionFunctionTable {
 	rv := objc.SendIfResponds[CaptureMTLIntersectionFunctionTable](c.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:descriptor:"), object, state, descriptor)

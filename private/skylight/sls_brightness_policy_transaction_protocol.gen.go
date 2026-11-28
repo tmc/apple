@@ -3,6 +3,8 @@
 package skylight
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -12,7 +14,7 @@ type SLSBrightnessPolicyTransaction interface {
 	objectivec.IObject
 
 	// CommitBrightnessPolicy protocol.
-	CommitBrightnessPolicy(policy []objectivec.IObject) bool
+	CommitBrightnessPolicy(policy *objc.ID) bool
 
 	// SetDimMessagingPolicy protocol.
 	SetDimMessagingPolicy(policy byte)
@@ -41,8 +43,8 @@ func SLSBrightnessPolicyTransactionObjectFromID(id objc.ID) SLSBrightnessPolicyT
 	}
 }
 
-func (o SLSBrightnessPolicyTransactionObject) CommitBrightnessPolicy(policy []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("commitBrightnessPolicy:"), objectivec.IObjectSliceToNSArray(policy))
+func (o SLSBrightnessPolicyTransactionObject) CommitBrightnessPolicy(policy *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("commitBrightnessPolicy:"), unsafe.Pointer(policy))
 	return rv
 }
 func (o SLSBrightnessPolicyTransactionObject) SetDimMessagingPolicy(policy byte) {

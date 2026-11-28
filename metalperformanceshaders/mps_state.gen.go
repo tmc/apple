@@ -354,7 +354,7 @@ func (s MPSState) ResourceTypeAtIndex(index uint) MPSStateResourceType {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/synchronize(on:)
 func (s MPSState) SynchronizeOnCommandBuffer(commandBuffer metal.MTLCommandBuffer) {
-	objc.Send[objc.ID](s.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
+	objc.Send[struct{}](s.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSState/textureInfo(at:)

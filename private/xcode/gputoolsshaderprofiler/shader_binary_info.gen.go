@@ -139,7 +139,7 @@ func NewShaderBinaryInfoWithCoder(coder objectivec.IObject) ShaderBinaryInfo {
 }
 
 func (s ShaderBinaryInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s ShaderBinaryInfo) InitWithCoder(coder foundation.INSCoder) ShaderBinaryInfo {
 	rv := objc.SendIfResponds[ShaderBinaryInfo](s.ID, objc.Sel("initWithCoder:"), coder)

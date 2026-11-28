@@ -3,6 +3,8 @@
 package gputoolscapture
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
@@ -20,13 +22,13 @@ type MTLIntersectionFunctionTable interface {
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
 
 	// SetBuffersOffsetsWithRange protocol.
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 
 	// SetFunctionAtIndex protocol.
 	SetFunctionAtIndex(function objectivec.IObject, index uint64)
 
 	// SetFunctionsWithRange protocol.
-	SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange)
+	SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange)
 
 	// SetOpaqueCurveIntersectionFunctionWithSignatureAtIndex protocol.
 	SetOpaqueCurveIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64)
@@ -44,7 +46,7 @@ type MTLIntersectionFunctionTable interface {
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetVisibleFunctionTablesWithBufferRange protocol.
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 }
 
 // MTLIntersectionFunctionTableObject wraps an existing Objective-C object that conforms to the MTLIntersectionFunctionTable protocol.
@@ -71,14 +73,14 @@ func (o MTLIntersectionFunctionTableObject) GpuResourceID() metal.MTLResourceID 
 func (o MTLIntersectionFunctionTableObject) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (o MTLIntersectionFunctionTableObject) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (o MTLIntersectionFunctionTableObject) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (o MTLIntersectionFunctionTableObject) SetFunctionAtIndex(function objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setFunction:atIndex:"), function, index)
 }
-func (o MTLIntersectionFunctionTableObject) SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setFunctions:withRange:"), objectivec.IObjectSliceToNSArray(functions), range_)
+func (o MTLIntersectionFunctionTableObject) SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setFunctions:withRange:"), unsafe.Pointer(functions), range_)
 }
 func (o MTLIntersectionFunctionTableObject) SetOpaqueCurveIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:atIndex:"), signature, index)
@@ -95,6 +97,6 @@ func (o MTLIntersectionFunctionTableObject) SetOpaqueTriangleIntersectionFunctio
 func (o MTLIntersectionFunctionTableObject) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLIntersectionFunctionTableObject) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLIntersectionFunctionTableObject) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }

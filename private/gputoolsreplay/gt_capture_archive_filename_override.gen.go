@@ -118,7 +118,7 @@ func NewGTCaptureArchiveFilenameOverrideWithCoder(coder objectivec.IObject) GTCa
 }
 
 func (g GTCaptureArchiveFilenameOverride) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureArchiveFilenameOverride) InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveFilenameOverride {
 	rv := objc.SendIfResponds[GTCaptureArchiveFilenameOverride](g.ID, objc.Sel("initWithCoder:"), coder)

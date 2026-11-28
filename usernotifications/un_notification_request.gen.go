@@ -192,7 +192,7 @@ func (u UNNotificationRequest) InitWithCoder(coder foundation.INSCoder) UNNotifi
 	return rv
 }
 func (u UNNotificationRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The unique identifier for this notification request.

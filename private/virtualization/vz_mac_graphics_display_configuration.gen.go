@@ -115,7 +115,7 @@ func NewVZMacGraphicsDisplayConfiguration() VZMacGraphicsDisplayConfiguration {
 }
 
 func (v VZMacGraphicsDisplayConfiguration) _setConnectionType(type_ int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setConnectionType:"), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setConnectionType:"), type_)
 }
 
 // SetConnectionType is an exported wrapper for the private method _setConnectionType.
@@ -133,7 +133,7 @@ func (v VZMacGraphicsDisplayConfiguration) CanSetConnectionType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setConnectionType:"))
 }
 func (v VZMacGraphicsDisplayConfiguration) _setDisplayIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDisplayIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayIdentifier:"), identifier)
 }
 
 // SetDisplayIdentifier is an exported wrapper for the private method _setDisplayIdentifier.
@@ -151,7 +151,7 @@ func (v VZMacGraphicsDisplayConfiguration) CanSetDisplayIdentifier() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayIdentifier:"))
 }
 func (v VZMacGraphicsDisplayConfiguration) _setDisplayMode(mode int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDisplayMode:"), mode)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayMode:"), mode)
 }
 
 // SetDisplayMode is an exported wrapper for the private method _setDisplayMode.

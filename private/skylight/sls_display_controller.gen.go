@@ -205,8 +205,8 @@ type ISLSDisplayController interface {
 	SetBrightnessAvailable(value bool)
 	BrightnessCapabilities() foundation.INSDictionary
 	SetBrightnessCapabilities(value foundation.INSDictionary)
-	CommitBrightness(brightness []objectivec.IObject) bool
-	CommitBrightnessTimeouts(timeouts []objectivec.IObject) bool
+	CommitBrightness(brightness *objc.ID) bool
+	CommitBrightnessTimeouts(timeouts *objc.ID) bool
 	ContainerId() foundation.NSUUID
 	SetContainerId(value foundation.NSUUID)
 	DisplayAttachmentSeed() uint64
@@ -317,12 +317,12 @@ func (s SLSDisplayController) AbortWhitePointRampError(ramp unsafe.Pointer) (boo
 	return rv, nil
 
 }
-func (s SLSDisplayController) CommitBrightness(brightness []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("commitBrightness:"), objectivec.IObjectSliceToNSArray(brightness))
+func (s SLSDisplayController) CommitBrightness(brightness *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("commitBrightness:"), unsafe.Pointer(brightness))
 	return rv
 }
-func (s SLSDisplayController) CommitBrightnessTimeouts(timeouts []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("commitBrightnessTimeouts:"), objectivec.IObjectSliceToNSArray(timeouts))
+func (s SLSDisplayController) CommitBrightnessTimeouts(timeouts *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("commitBrightnessTimeouts:"), unsafe.Pointer(timeouts))
 	return rv
 }
 func (s SLSDisplayController) DisplayInfo() objectivec.IObject {
@@ -360,23 +360,23 @@ func (s SLSDisplayController) NotificationQueue() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SLSDisplayController) PostNotificationPayload(notification objectivec.IObject, payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("postNotification:payload:"), notification, payload)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("postNotification:payload:"), notification, payload)
 }
 func (s SLSDisplayController) RegisterForNotificationsWithBlock(notifications objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("registerForNotifications:withBlock:"), notifications, _block1)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("registerForNotifications:withBlock:"), notifications, _block1)
 }
 func (s SLSDisplayController) SetAmbient(ambient float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setAmbient:"), ambient)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAmbient:"), ambient)
 }
 func (s SLSDisplayController) SetApplyPolicy() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setApplyPolicy"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setApplyPolicy"))
 }
 func (s SLSDisplayController) SetBrightnessLimit(limit float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setBrightnessLimit:"), limit)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setBrightnessLimit:"), limit)
 }
 func (s SLSDisplayController) SetContrastEnhancer(enhancer float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setContrastEnhancer:"), enhancer)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContrastEnhancer:"), enhancer)
 }
 func (s SLSDisplayController) SetContrastEnhancerRampDurationError(enhancer float32, duration float64) (bool, error) {
 	var errorPtr objc.ID
@@ -392,25 +392,25 @@ func (s SLSDisplayController) SetContrastEnhancerRampDurationError(enhancer floa
 
 }
 func (s SLSDisplayController) SetContrastPreservation(preservation float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setContrastPreservation:"), preservation)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContrastPreservation:"), preservation)
 }
 func (s SLSDisplayController) SetDimMessagingTimeout(timeout float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setDimMessagingTimeout:"), timeout)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDimMessagingTimeout:"), timeout)
 }
 func (s SLSDisplayController) SetFilteredAmbient(ambient float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setFilteredAmbient:"), ambient)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFilteredAmbient:"), ambient)
 }
 func (s SLSDisplayController) SetHeadroom(headroom float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setHeadroom:"), headroom)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHeadroom:"), headroom)
 }
 func (s SLSDisplayController) SetHighAmbientAdaptation(adaptation float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setHighAmbientAdaptation:"), adaptation)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHighAmbientAdaptation:"), adaptation)
 }
 func (s SLSDisplayController) SetIndicatorBrightness(brightness float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setIndicatorBrightness:"), brightness)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIndicatorBrightness:"), brightness)
 }
 func (s SLSDisplayController) SetIndicatorBrightnessLimit(limit float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setIndicatorBrightnessLimit:"), limit)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIndicatorBrightnessLimit:"), limit)
 }
 func (s SLSDisplayController) SetLinearBrightnessError(brightness float32) (bool, error) {
 	var errorPtr objc.ID
@@ -426,25 +426,25 @@ func (s SLSDisplayController) SetLinearBrightnessError(brightness float32) (bool
 
 }
 func (s SLSDisplayController) SetLowAmbientAdaptation(adaptation float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setLowAmbientAdaptation:"), adaptation)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLowAmbientAdaptation:"), adaptation)
 }
 func (s SLSDisplayController) SetNotificationQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setNotificationQueue:"), queue)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNotificationQueue:"), queue)
 }
 func (s SLSDisplayController) SetPotentialHeadroom(headroom float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setPotentialHeadroom:"), headroom)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPotentialHeadroom:"), headroom)
 }
 func (s SLSDisplayController) SetReferenceHeadroom(headroom float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setReferenceHeadroom:"), headroom)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setReferenceHeadroom:"), headroom)
 }
 func (s SLSDisplayController) SetSDRBrightness(sDRBrightness float32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSDRBrightness:"), sDRBrightness)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSDRBrightness:"), sDRBrightness)
 }
 func (s SLSDisplayController) SetShieldingTimeout(timeout float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setShieldingTimeout:"), timeout)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setShieldingTimeout:"), timeout)
 }
 func (s SLSDisplayController) SetSleepMessagingTimeout(timeout float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSleepMessagingTimeout:"), timeout)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSleepMessagingTimeout:"), timeout)
 }
 func (s SLSDisplayController) SetWhitePointRampDurationError(point unsafe.Pointer, duration float64) (bool, error) {
 	var errorPtr objc.ID
@@ -460,7 +460,7 @@ func (s SLSDisplayController) SetWhitePointRampDurationError(point unsafe.Pointe
 
 }
 func (s SLSDisplayController) UnregisterNotificationBlocks() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("unregisterNotificationBlocks"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("unregisterNotificationBlocks"))
 }
 func (s SLSDisplayController) InitWithDisplayIdCapabilitiesClient(id int32, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController {
 	rv := objc.SendIfResponds[SLSDisplayController](s.ID, objc.Sel("initWithDisplayId:capabilities:client:"), id, capabilities, client)

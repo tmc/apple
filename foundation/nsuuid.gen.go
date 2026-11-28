@@ -4,7 +4,6 @@ package foundation
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -197,7 +196,7 @@ func NewUUIDWithCoder(coder INSCoder) NSUUID {
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(uuidBytes:)
 func NewNSUUIDWithUUIDBytes(bytes *[16]byte) NSUUID {
 	instance := getNSUUIDClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUIDBytes:"), unsafe.Pointer(bytes))
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithUUIDBytes:"), bytes)
 	return NSUUIDFromID(rv)
 }
 
@@ -258,7 +257,7 @@ func (u NSUUID) InitWithUUIDString(string_ string) NSUUID {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(uuidBytes:)
 func (u NSUUID) InitWithUUIDBytes(bytes *[16]byte) NSUUID {
-	rv := objc.Send[NSUUID](u.ID, objc.Sel("initWithUUIDBytes:"), unsafe.Pointer(bytes))
+	rv := objc.Send[NSUUID](u.ID, objc.Sel("initWithUUIDBytes:"), bytes)
 	return rv
 }
 
@@ -268,7 +267,7 @@ func (u NSUUID) InitWithUUIDBytes(bytes *[16]byte) NSUUID {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/getBytes(_:)
 func (u NSUUID) GetUUIDBytes(uuid *[16]byte) {
-	objc.Send[objc.ID](u.ID, objc.Sel("getUUIDBytes:"), unsafe.Pointer(uuid))
+	objc.Send[struct{}](u.ID, objc.Sel("getUUIDBytes:"), uuid)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/compare(_:)
@@ -283,7 +282,7 @@ func (u NSUUID) Compare(otherUUID INSUUID) NSComparisonResult {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u NSUUID) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSUUID/init(coder:)

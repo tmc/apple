@@ -150,8 +150,8 @@ type INSPersistentStoreDescription interface {
 	Configuration() string
 	SetConfiguration(value string)
 	// The connection timeout for the associated store.
-	Timeout() foundation.NSTimeInterval
-	SetTimeout(value foundation.NSTimeInterval)
+	Timeout() foundation.TimeInterval
+	SetTimeout(value foundation.TimeInterval)
 	// The type of store this description represents.
 	Type() string
 	SetType(value string)
@@ -262,7 +262,7 @@ func (p NSPersistentStoreDescription) InitWithURL(url foundation.NSURL) NSPersis
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreDescription/setOption(_:forKey:)
 func (p NSPersistentStoreDescription) SetOptionForKey(option objectivec.NSObject, key string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setOption:forKey:"), option, objc.String(key))
+	objc.Send[struct{}](p.ID, objc.Sel("setOption:forKey:"), option, objc.String(key))
 }
 
 // Allows you to set pragmas for the SQLite store.
@@ -285,7 +285,7 @@ func (p NSPersistentStoreDescription) SetOptionForKey(option objectivec.NSObject
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [http://sqlite.org/pragma.html]: http://sqlite.org/pragma.html
 func (p NSPersistentStoreDescription) SetValueForPragmaNamed(value objectivec.NSObject, name string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setValue:forPragmaNamed:"), value, objc.String(name))
+	objc.Send[struct{}](p.ID, objc.Sel("setValue:forPragmaNamed:"), value, objc.String(name))
 }
 
 // The URL that the store will use for its location.
@@ -326,11 +326,11 @@ func (p NSPersistentStoreDescription) SetConfiguration(value string) {
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreDescription/timeout
 //
 // [NSPersistentStoreTimeoutOption]: https://developer.apple.com/documentation/CoreData/NSPersistentStoreTimeoutOption
-func (p NSPersistentStoreDescription) Timeout() foundation.NSTimeInterval {
+func (p NSPersistentStoreDescription) Timeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("timeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p NSPersistentStoreDescription) SetTimeout(value foundation.NSTimeInterval) {
+func (p NSPersistentStoreDescription) SetTimeout(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setTimeout:"), value)
 }
 

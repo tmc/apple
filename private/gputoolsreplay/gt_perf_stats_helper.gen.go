@@ -170,19 +170,19 @@ func (g GTPerfStatsHelper) ExportStats() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTPerfStatsHelper) GatherStats() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gatherStats"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("gatherStats"))
 }
 func (g GTPerfStatsHelper) Reset() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("reset"))
 }
 func (g GTPerfStatsHelper) Setup() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setup"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setup"))
 }
 func (g GTPerfStatsHelper) StartCollectingPerfStatsAtIntervalAndPeriodicSamplesAtInterval(interval uint64, interval2 uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("startCollectingPerfStatsAtInterval:andPeriodicSamplesAtInterval:"), interval, interval2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("startCollectingPerfStatsAtInterval:andPeriodicSamplesAtInterval:"), interval, interval2)
 }
 func (g GTPerfStatsHelper) StopCollectingStats() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stopCollectingStats"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stopCollectingStats"))
 }
 func (g GTPerfStatsHelper) InitWithConfigurationVariables(variables objectivec.IObject) GTPerfStatsHelper {
 	rv := objc.SendIfResponds[GTPerfStatsHelper](g.ID, objc.Sel("initWithConfigurationVariables:"), variables)

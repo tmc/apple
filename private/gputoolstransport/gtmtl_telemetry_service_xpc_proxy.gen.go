@@ -108,7 +108,7 @@ func NewGTMTLTelemetryServiceXPCProxyWithConnectionRemoteProperties(connection o
 }
 
 func (g GTMTLTelemetryServiceXPCProxy) DeregisterObserver(observer uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTMTLTelemetryServiceXPCProxy) Query(query objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("query:"), query)

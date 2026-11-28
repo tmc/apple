@@ -147,7 +147,7 @@ func (o ODMappings) RecordMapForStandardRecordType(stdType string) IODRecordMap 
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODMappings/setRecordMap(_:forStandardRecordType:)
 func (o ODMappings) SetRecordMapForStandardRecordType(map_ IODRecordMap, stdType string) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setRecordMap:forStandardRecordType:"), map_, objc.String(stdType))
+	objc.Send[struct{}](o.ID, objc.Sel("setRecordMap:forStandardRecordType:"), map_, objc.String(stdType))
 }
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODMappings/comment-swift.property

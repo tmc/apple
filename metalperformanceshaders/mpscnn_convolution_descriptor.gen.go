@@ -282,12 +282,12 @@ func (c MPSCNNConvolutionDescriptor) InitWithCoder(aDecoder foundation.INSCoder)
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/encode(with:)
 func (c MPSCNNConvolutionDescriptor) EncodeWithCoder(aCoder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), aCoder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), aCoder)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNConvolutionDescriptor/setBatchNormalizationParametersForInferenceWithMean(_:variance:gamma:beta:epsilon:)
 func (c MPSCNNConvolutionDescriptor) SetBatchNormalizationParametersForInferenceWithMeanVarianceGammaBetaEpsilon(mean *float32, variance *float32, gamma *float32, beta *float32, epsilon float32) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setBatchNormalizationParametersForInferenceWithMean:variance:gamma:beta:epsilon:"), mean, variance, gamma, beta, epsilon)
+	objc.Send[struct{}](c.ID, objc.Sel("setBatchNormalizationParametersForInferenceWithMean:variance:gamma:beta:epsilon:"), mean, variance, gamma, beta, epsilon)
 }
 
 // The number of groups that the input and output channels are divided into.

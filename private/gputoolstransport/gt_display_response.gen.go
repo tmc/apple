@@ -121,7 +121,7 @@ func NewGTDisplayResponseWithID(id uint64) GTDisplayResponse {
 }
 
 func (g GTDisplayResponse) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTDisplayResponse) InitWithCoder(coder foundation.INSCoder) GTDisplayResponse {
 	rv := objc.SendIfResponds[GTDisplayResponse](g.ID, objc.Sel("initWithCoder:"), coder)

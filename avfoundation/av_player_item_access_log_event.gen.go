@@ -158,7 +158,7 @@ type IAVPlayerItemAccessLogEvent interface {
 	// The number of network read requests over a WWAN.
 	MediaRequestsWWAN() int
 	// The accumulated duration, in seconds, of active network transfer of bytes.
-	TransferDuration() foundation.NSTimeInterval
+	TransferDuration() foundation.TimeInterval
 	// The accumulated number of bytes transferred by the item.
 	NumberOfBytesTransferred() int64
 	// The number of media read requests from the server to this client.
@@ -171,19 +171,19 @@ type IAVPlayerItemAccessLogEvent interface {
 	// A GUID that identifies the playback session.
 	PlaybackSessionID() string
 	// The offset, in seconds, in the playlist where the last uninterrupted period of playback began.
-	PlaybackStartOffset() foundation.NSTimeInterval
+	PlaybackStartOffset() foundation.TimeInterval
 	// The playback type.
 	PlaybackType() string
 	// The accumulated duration, in seconds, until the player item is ready to play.
-	StartupTime() foundation.NSTimeInterval
+	StartupTime() foundation.TimeInterval
 	// The accumulated duration, in seconds, of the media played.
-	DurationWatched() foundation.NSTimeInterval
+	DurationWatched() foundation.TimeInterval
 	// The total number of dropped video frames
 	NumberOfDroppedVideoFrames() int
 	// The total number of playback stalls encountered.
 	NumberOfStalls() int
 	// The accumulated duration, in seconds, of the media segments downloaded.
-	SegmentsDownloadedDuration() foundation.NSTimeInterval
+	SegmentsDownloadedDuration() foundation.TimeInterval
 	// The total number of times that downloading the segments took too long.
 	DownloadOverdue() int
 
@@ -312,9 +312,9 @@ func (p AVPlayerItemAccessLogEvent) MediaRequestsWWAN() int {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/transferDuration
-func (p AVPlayerItemAccessLogEvent) TransferDuration() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) TransferDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("transferDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The accumulated number of bytes transferred by the item.
@@ -399,9 +399,9 @@ func (p AVPlayerItemAccessLogEvent) PlaybackSessionID() string {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/playbackStartOffset
-func (p AVPlayerItemAccessLogEvent) PlaybackStartOffset() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) PlaybackStartOffset() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("playbackStartOffset"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The playback type.
@@ -433,9 +433,9 @@ func (p AVPlayerItemAccessLogEvent) PlaybackType() string {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/startupTime
-func (p AVPlayerItemAccessLogEvent) StartupTime() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) StartupTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("startupTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The accumulated duration, in seconds, of the media played.
@@ -449,9 +449,9 @@ func (p AVPlayerItemAccessLogEvent) StartupTime() foundation.NSTimeInterval {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/durationWatched
-func (p AVPlayerItemAccessLogEvent) DurationWatched() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) DurationWatched() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("durationWatched"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The total number of dropped video frames
@@ -497,9 +497,9 @@ func (p AVPlayerItemAccessLogEvent) NumberOfStalls() int {
 // This property is not compatible with key-value observing.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemAccessLogEvent/segmentsDownloadedDuration
-func (p AVPlayerItemAccessLogEvent) SegmentsDownloadedDuration() foundation.NSTimeInterval {
+func (p AVPlayerItemAccessLogEvent) SegmentsDownloadedDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("segmentsDownloadedDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The total number of times that downloading the segments took too long.

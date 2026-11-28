@@ -207,7 +207,7 @@ func (i NEIPv4Settings) InitWithAddressesSubnetMasks(addresses []string, subnetM
 	return rv
 }
 func (i NEIPv4Settings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // # Return Value

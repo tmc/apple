@@ -118,8 +118,11 @@ func (vc VMUProcessObjectGraphClass) Alloc() VMUProcessObjectGraph {
 //   - [VMUProcessObjectGraph.SetScanner]
 //   - [VMUProcessObjectGraph.SerializationOptions]
 //   - [VMUProcessObjectGraph.SetSerializationOptions]
+//   - [VMUProcessObjectGraph.SetBinaryImagesDescription]
 //   - [VMUProcessObjectGraph.SetBinarySectionNameForRange]
 //   - [VMUProcessObjectGraph.SetLabelForNode]
+//   - [VMUProcessObjectGraph.SetProcessDescriptionString]
+//   - [VMUProcessObjectGraph.SetProcessName]
 //   - [VMUProcessObjectGraph.SetRegionSymbolNameForRange]
 //   - [VMUProcessObjectGraph.SetThreadNameForRange]
 //   - [VMUProcessObjectGraph.SetThreadNameForThreadPort]
@@ -239,8 +242,11 @@ var _ IVMUProcessObjectGraph = VMUProcessObjectGraph{}
 //   - [IVMUProcessObjectGraph.SetScanner]
 //   - [IVMUProcessObjectGraph.SerializationOptions]
 //   - [IVMUProcessObjectGraph.SetSerializationOptions]
+//   - [IVMUProcessObjectGraph.SetBinaryImagesDescription]
 //   - [IVMUProcessObjectGraph.SetBinarySectionNameForRange]
 //   - [IVMUProcessObjectGraph.SetLabelForNode]
+//   - [IVMUProcessObjectGraph.SetProcessDescriptionString]
+//   - [IVMUProcessObjectGraph.SetProcessName]
 //   - [IVMUProcessObjectGraph.SetRegionSymbolNameForRange]
 //   - [IVMUProcessObjectGraph.SetThreadNameForRange]
 //   - [IVMUProcessObjectGraph.SetThreadNameForThreadPort]
@@ -349,8 +355,11 @@ type IVMUProcessObjectGraph interface {
 	SetScanner(value IVMUTaskMemoryScanner)
 	SerializationOptions() uint64
 	SetSerializationOptions(value uint64)
+	SetBinaryImagesDescription(description objectivec.IObject)
 	SetBinarySectionNameForRange(name objectivec.IObject, range_ VMURange)
 	SetLabelForNode(label objectivec.IObject, node uint32)
+	SetProcessDescriptionString(string_ objectivec.IObject)
+	SetProcessName(name objectivec.IObject)
 	SetRegionSymbolNameForRange(name objectivec.IObject, range_ VMURange)
 	SetThreadNameForRange(name objectivec.IObject, range_ VMURange)
 	SetThreadNameForThreadPort(name objectivec.IObject, port uint32)
@@ -458,7 +467,7 @@ func NewVMUProcessObjectGraphWithPlistRepresentationError(representation objecti
 }
 
 func (v VMUProcessObjectGraph) _deriveObjcClassStructureRanges() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_deriveObjcClassStructureRanges"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_deriveObjcClassStructureRanges"))
 }
 
 // DeriveObjcClassStructureRanges is an exported wrapper for the private method _deriveObjcClassStructureRanges.
@@ -494,7 +503,7 @@ func (v VMUProcessObjectGraph) CanDescriptionForRegionAddressWithOffsetShowSegme
 	return objc.RespondsToSelector(v.ID, objc.Sel("_descriptionForRegionAddress:withOffset:showSegment:"))
 }
 func (v VMUProcessObjectGraph) _generateSymbolStoreFromExistingGraph() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_generateSymbolStoreFromExistingGraph"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_generateSymbolStoreFromExistingGraph"))
 }
 
 // GenerateSymbolStoreFromExistingGraph is an exported wrapper for the private method _generateSymbolStoreFromExistingGraph.
@@ -512,7 +521,7 @@ func (v VMUProcessObjectGraph) CanGenerateSymbolStoreFromExistingGraph() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_generateSymbolStoreFromExistingGraph"))
 }
 func (v VMUProcessObjectGraph) _reorderLabelsWithNodeNameMap(map_ *uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_reorderLabelsWithNodeNameMap:"), map_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_reorderLabelsWithNodeNameMap:"), unsafe.Pointer(map_))
 }
 
 // ReorderLabelsWithNodeNameMap is an exported wrapper for the private method _reorderLabelsWithNodeNameMap.
@@ -568,16 +577,16 @@ func (v VMUProcessObjectGraph) LedgerValueForKeyKeyExists(key objectivec.IObject
 	return rv
 }
 func (v VMUProcessObjectGraph) MarkLeafNodes(nodes unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("markLeafNodes:"), nodes)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("markLeafNodes:"), nodes)
 }
 func (v VMUProcessObjectGraph) MarkReachableNodesFromRootsInMap(roots unsafe.Pointer, map_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("markReachableNodesFromRoots:inMap:"), roots, map_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("markReachableNodesFromRoots:inMap:"), roots, map_)
 }
 func (v VMUProcessObjectGraph) MarkReachableNodesFromRootsInMapOptions(roots unsafe.Pointer, map_ unsafe.Pointer, options uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("markReachableNodesFromRoots:inMap:options:"), roots, map_, options)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("markReachableNodesFromRoots:inMap:options:"), roots, map_, options)
 }
 func (v VMUProcessObjectGraph) MarkRootNodes(nodes unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("markRootNodes:"), nodes)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("markRootNodes:"), nodes)
 }
 func (v VMUProcessObjectGraph) NodeDescription(description uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("nodeDescription:"), description)
@@ -600,7 +609,7 @@ func (v VMUProcessObjectGraph) NodeReferencedFromDataRegionByGlobalSymbol(region
 	return rv
 }
 func (v VMUProcessObjectGraph) ParseAddressesFromNodeLabelsIntoSymbolStore() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseAddressesFromNodeLabelsIntoSymbolStore"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("parseAddressesFromNodeLabelsIntoSymbolStore"))
 }
 func (v VMUProcessObjectGraph) ParseMacOSArchitectureFromProcessDescription() CSArchitecture {
 	rv := objc.SendIfResponds[CSArchitecture](v.ID, objc.Sel("parseMacOSArchitectureFromProcessDescription"))
@@ -611,10 +620,10 @@ func (v VMUProcessObjectGraph) RangeForSymbolNameInRegion(name objectivec.IObjec
 	return VMURange(rv)
 }
 func (v VMUProcessObjectGraph) RefineEdgesWithOptionsMarkingInvalid(edges uint32, options uint32, invalid unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("refineEdges:withOptions:markingInvalid:"), edges, options, invalid)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("refineEdges:withOptions:markingInvalid:"), edges, options, invalid)
 }
 func (v VMUProcessObjectGraph) RefineTypesWithOverlay(overlay objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("refineTypesWithOverlay:"), overlay)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("refineTypesWithOverlay:"), overlay)
 }
 func (v VMUProcessObjectGraph) RegionSymbolNameForAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("regionSymbolNameForAddress:"), address)
@@ -625,13 +634,13 @@ func (v VMUProcessObjectGraph) RegionSymbolRangeContainingAddress(address uint64
 	return VMURange(rv)
 }
 func (v VMUProcessObjectGraph) RemoveWeakEdges() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeWeakEdges"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("removeWeakEdges"))
 }
 func (v VMUProcessObjectGraph) ResymbolicateNonObjectsUsingStackBacktrace() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resymbolicateNonObjectsUsingStackBacktrace"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("resymbolicateNonObjectsUsingStackBacktrace"))
 }
 func (v VMUProcessObjectGraph) ResymbolicatePrivateMaps() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resymbolicatePrivateMaps"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("resymbolicatePrivateMaps"))
 }
 func (v VMUProcessObjectGraph) ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError(path objectivec.IObject, names objectivec.IObject, all bool, progress objectivec.IObject, info bool) (bool, error) {
 	var errorPtr objc.ID
@@ -650,23 +659,32 @@ func (v VMUProcessObjectGraph) SampleBacktracesString() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sampleBacktracesString"))
 	return objectivec.Object{ID: rv}
 }
+func (v VMUProcessObjectGraph) SetBinaryImagesDescription(description objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setBinaryImagesDescription:"), description)
+}
 func (v VMUProcessObjectGraph) SetBinarySectionNameForRange(name objectivec.IObject, range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setBinarySectionName:forRange:"), name, range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setBinarySectionName:forRange:"), name, range_)
 }
 func (v VMUProcessObjectGraph) SetLabelForNode(label objectivec.IObject, node uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setLabel:forNode:"), label, node)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setLabel:forNode:"), label, node)
+}
+func (v VMUProcessObjectGraph) SetProcessDescriptionString(string_ objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setProcessDescriptionString:"), string_)
+}
+func (v VMUProcessObjectGraph) SetProcessName(name objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setProcessName:"), name)
 }
 func (v VMUProcessObjectGraph) SetRegionSymbolNameForRange(name objectivec.IObject, range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setRegionSymbolName:forRange:"), name, range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setRegionSymbolName:forRange:"), name, range_)
 }
 func (v VMUProcessObjectGraph) SetThreadNameForRange(name objectivec.IObject, range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setThreadName:forRange:"), name, range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setThreadName:forRange:"), name, range_)
 }
 func (v VMUProcessObjectGraph) SetThreadNameForThreadPort(name objectivec.IObject, port uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setThreadName:forThreadPort:"), name, port)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setThreadName:forThreadPort:"), name, port)
 }
 func (v VMUProcessObjectGraph) SetUserMarked(marked unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setUserMarked:"), marked)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setUserMarked:"), marked)
 }
 func (v VMUProcessObjectGraph) ShortLabelForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("shortLabelForNode:"), node)
@@ -694,7 +712,7 @@ func (v VMUProcessObjectGraph) VmuVMRegionForNode(node uint32) objectivec.IObjec
 }
 func (v VMUProcessObjectGraph) WithContentForNodeBlock(node uint32, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("withContentForNode:block:"), node, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("withContentForNode:block:"), node, _block1)
 }
 func (v VMUProcessObjectGraph) ZoneNameForIndex(index uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("zoneNameForIndex:"), index)

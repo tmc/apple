@@ -339,7 +339,7 @@ func NewPDFView() PDFView {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/annotationsChanged(on:)
 func (p PDFView) AnnotationsChangedOnPage(page IPDFPage) {
-	objc.Send[objc.ID](p.ID, objc.Sel("annotationsChangedOnPage:"), page)
+	objc.Send[struct{}](p.ID, objc.Sel("annotationsChangedOnPage:"), page)
 }
 
 // Returns the type of area the mouse cursor is over.
@@ -380,7 +380,7 @@ func (p PDFView) AreaOfInterestForPoint(cursorLocation corefoundation.CGPoint) P
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/clearSelection()
 func (p PDFView) ClearSelection() {
-	objc.Send[objc.ID](p.ID, objc.Sel("clearSelection"))
+	objc.Send[struct{}](p.ID, objc.Sel("clearSelection"))
 }
 
 // Converts a point from page space to view space.
@@ -443,21 +443,21 @@ func (p PDFView) ConvertRectToPage(rect corefoundation.CGRect, page IPDFPage) co
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/copy(_:)
 func (p PDFView) Copy(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("copy:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("copy:"), sender)
 }
 
 // Perform post-page rendering for a page rendered to a context.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/drawPagePost(_:to:)
 func (p PDFView) DrawPagePostToContext(page IPDFPage, context coregraphics.CGContextRef) {
-	objc.Send[objc.ID](p.ID, objc.Sel("drawPagePost:toContext:"), page, context)
+	objc.Send[struct{}](p.ID, objc.Sel("drawPagePost:toContext:"), page, context)
 }
 
 // Draw and render a visible page to a context.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/draw(_:to:)
 func (p PDFView) DrawPageToContext(page IPDFPage, context coregraphics.CGContextRef) {
-	objc.Send[objc.ID](p.ID, objc.Sel("drawPage:toContext:"), page, context)
+	objc.Send[struct{}](p.ID, objc.Sel("drawPage:toContext:"), page, context)
 }
 
 // Navigates back one step in the page history.
@@ -469,7 +469,7 @@ func (p PDFView) DrawPageToContext(page IPDFPage, context coregraphics.CGContext
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/goBack(_:)
 func (p PDFView) GoBack(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goBack:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("goBack:"), sender)
 }
 
 // Navigates forward one step in the page history.
@@ -481,7 +481,7 @@ func (p PDFView) GoBack(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/goForward(_:)
 func (p PDFView) GoForward(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goForward:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("goForward:"), sender)
 }
 
 // Navigates to the specified destination.
@@ -496,7 +496,7 @@ func (p PDFView) GoForward(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/go(to:)-5lh5d
 func (p PDFView) GoToDestination(destination IPDFDestination) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToDestination:"), destination)
+	objc.Send[struct{}](p.ID, objc.Sel("goToDestination:"), destination)
 }
 
 // Navigates to the first page of the document.
@@ -507,7 +507,7 @@ func (p PDFView) GoToDestination(destination IPDFDestination) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/goToFirstPage(_:)
 func (p PDFView) GoToFirstPage(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToFirstPage:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("goToFirstPage:"), sender)
 }
 
 // Navigates to the last page of the document.
@@ -518,7 +518,7 @@ func (p PDFView) GoToFirstPage(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/goToLastPage(_:)
 func (p PDFView) GoToLastPage(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToLastPage:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("goToLastPage:"), sender)
 }
 
 // Navigates to the next page of the document.
@@ -529,7 +529,7 @@ func (p PDFView) GoToLastPage(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/goToNextPage(_:)
 func (p PDFView) GoToNextPage(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToNextPage:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("goToNextPage:"), sender)
 }
 
 // Scrolls to the specified page.
@@ -540,7 +540,7 @@ func (p PDFView) GoToNextPage(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/go(to:)-6x8y2
 func (p PDFView) GoToPage(page IPDFPage) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToPage:"), page)
+	objc.Send[struct{}](p.ID, objc.Sel("goToPage:"), page)
 }
 
 // Navigates to the previous page of the document.
@@ -551,7 +551,7 @@ func (p PDFView) GoToPage(page IPDFPage) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/goToPreviousPage(_:)
 func (p PDFView) GoToPreviousPage(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToPreviousPage:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("goToPreviousPage:"), sender)
 }
 
 // Navigates to the specified rectangle on the specified page.
@@ -570,7 +570,7 @@ func (p PDFView) GoToPreviousPage(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/go(to:on:)
 func (p PDFView) GoToRectOnPage(rect corefoundation.CGRect, page IPDFPage) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToRect:onPage:"), rect, page)
+	objc.Send[struct{}](p.ID, objc.Sel("goToRect:onPage:"), rect, page)
 }
 
 // Scrolls to the first character of the specified selection.
@@ -581,7 +581,7 @@ func (p PDFView) GoToRectOnPage(rect corefoundation.CGRect, page IPDFPage) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/go(to:)-3t5go
 func (p PDFView) GoToSelection(selection IPDFSelection) {
-	objc.Send[objc.ID](p.ID, objc.Sel("goToSelection:"), selection)
+	objc.Send[struct{}](p.ID, objc.Sel("goToSelection:"), selection)
 }
 
 // Performs layout of the inner views.
@@ -602,7 +602,7 @@ func (p PDFView) GoToSelection(selection IPDFSelection) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/layoutDocumentView()
 func (p PDFView) LayoutDocumentView() {
-	objc.Send[objc.ID](p.ID, objc.Sel("layoutDocumentView"))
+	objc.Send[struct{}](p.ID, objc.Sel("layoutDocumentView"))
 }
 
 // Returns the page containing a point specified in view coordinates.
@@ -622,7 +622,7 @@ func (p PDFView) PageForPointNearest(point corefoundation.CGPoint, nearest bool)
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/perform(_:)
 func (p PDFView) PerformAction(action IPDFAction) {
-	objc.Send[objc.ID](p.ID, objc.Sel("performAction:"), action)
+	objc.Send[struct{}](p.ID, objc.Sel("performAction:"), action)
 }
 
 // Prints the document with the specified printer information.
@@ -636,7 +636,7 @@ func (p PDFView) PerformAction(action IPDFAction) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/print(with:autoRotate:)
 func (p PDFView) PrintWithInfoAutoRotate(printInfo appkit.NSPrintInfo, doRotate bool) {
-	objc.Send[objc.ID](p.ID, objc.Sel("printWithInfo:autoRotate:"), printInfo, doRotate)
+	objc.Send[struct{}](p.ID, objc.Sel("printWithInfo:autoRotate:"), printInfo, doRotate)
 }
 
 // Prints the document with the specified printer and page-scaling
@@ -654,7 +654,7 @@ func (p PDFView) PrintWithInfoAutoRotate(printInfo appkit.NSPrintInfo, doRotate 
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/print(with:autoRotate:pageScaling:)
 func (p PDFView) PrintWithInfoAutoRotatePageScaling(printInfo appkit.NSPrintInfo, doRotate bool, scale PDFPrintScalingMode) {
-	objc.Send[objc.ID](p.ID, objc.Sel("printWithInfo:autoRotate:pageScaling:"), printInfo, doRotate, scale)
+	objc.Send[struct{}](p.ID, objc.Sel("printWithInfo:autoRotate:pageScaling:"), printInfo, doRotate, scale)
 }
 
 // Returns the size needed to display a row of the current document page.
@@ -673,7 +673,7 @@ func (p PDFView) RowSizeForPage(page IPDFPage) corefoundation.CGSize {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/scrollSelectionToVisible(_:)
 func (p PDFView) ScrollSelectionToVisible(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("scrollSelectionToVisible:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("scrollSelectionToVisible:"), sender)
 }
 
 // Sets the current selection, in an animated way, if desired.
@@ -687,7 +687,7 @@ func (p PDFView) ScrollSelectionToVisible(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/setCurrentSelection(_:animate:)
 func (p PDFView) SetCurrentSelectionAnimate(selection IPDFSelection, animate bool) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setCurrentSelection:animate:"), selection, animate)
+	objc.Send[struct{}](p.ID, objc.Sel("setCurrentSelection:animate:"), selection, animate)
 }
 
 // Sets the type of mouse cursor according to the type of area the mouse
@@ -700,7 +700,7 @@ func (p PDFView) SetCurrentSelectionAnimate(selection IPDFSelection, animate boo
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/setCursorFor(_:)
 func (p PDFView) SetCursorForAreaOfInterest(area PDFAreaOfInterest) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setCursorForAreaOfInterest:"), area)
+	objc.Send[struct{}](p.ID, objc.Sel("setCursorForAreaOfInterest:"), area)
 }
 
 // Zooms in by increasing the scaling factor.
@@ -712,7 +712,7 @@ func (p PDFView) SetCursorForAreaOfInterest(area PDFAreaOfInterest) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/zoomIn(_:)
 func (p PDFView) ZoomIn(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("zoomIn:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("zoomIn:"), sender)
 }
 
 // Zooms out by decreasing the scaling factor.
@@ -724,7 +724,7 @@ func (p PDFView) ZoomIn(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/zoomOut(_:)
 func (p PDFView) ZoomOut(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("zoomOut:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("zoomOut:"), sender)
 }
 
 // Returns the document associated with a [PDFView] object.

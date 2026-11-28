@@ -701,7 +701,7 @@ func (m NSMutableData) InitWithLength(length uint) NSMutableData {
 //
 // [Working With Mutable Binary Data]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/BinaryData/Tasks/WorkingMutableData.html#//apple_ref/doc/uid/20002150
 func (m NSMutableData) AppendBytesLength(bytes []byte) {
-	objc.Send[objc.ID](m.ID, objc.Sel("appendBytes:length:"), objc.BytesPointer(bytes), uint(len(bytes)))
+	objc.Send[struct{}](m.ID, objc.Sel("appendBytes:length:"), objc.BytesPointer(bytes), uint(len(bytes)))
 }
 
 // Appends the content of another data object to the receiver.
@@ -711,7 +711,7 @@ func (m NSMutableData) AppendBytesLength(bytes []byte) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/append(_:)
 func (m NSMutableData) AppendData(other INSData) {
-	objc.Send[objc.ID](m.ID, objc.Sel("appendData:"), other)
+	objc.Send[struct{}](m.ID, objc.Sel("appendData:"), other)
 }
 
 // Increases the length of the receiver by a given number of bytes.
@@ -724,7 +724,7 @@ func (m NSMutableData) AppendData(other INSData) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/increaseLength(by:)
 func (m NSMutableData) IncreaseLengthBy(extraLength uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("increaseLengthBy:"), extraLength)
+	objc.Send[struct{}](m.ID, objc.Sel("increaseLengthBy:"), extraLength)
 }
 
 // Replaces with a given set of bytes a given range within the contents of the
@@ -747,7 +747,7 @@ func (m NSMutableData) IncreaseLengthBy(extraLength uint) {
 //
 // [Working With Mutable Binary Data]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/BinaryData/Tasks/WorkingMutableData.html#//apple_ref/doc/uid/20002150
 func (m NSMutableData) ReplaceBytesInRangeWithBytes(range_ NSRange, bytes unsafe.Pointer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceBytesInRange:withBytes:"), range_, bytes)
+	objc.Send[struct{}](m.ID, objc.Sel("replaceBytesInRange:withBytes:"), range_, bytes)
 }
 
 // Replaces with a given set of bytes a given range within the contents of the
@@ -772,7 +772,7 @@ func (m NSMutableData) ReplaceBytesInRangeWithBytes(range_ NSRange, bytes unsafe
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/replaceBytes(in:withBytes:length:)
 func (m NSMutableData) ReplaceBytesInRangeWithBytesLength(range_ NSRange, replacementBytes unsafe.Pointer, replacementLength uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceBytesInRange:withBytes:length:"), range_, replacementBytes, replacementLength)
+	objc.Send[struct{}](m.ID, objc.Sel("replaceBytesInRange:withBytes:length:"), range_, replacementBytes, replacementLength)
 }
 
 // Replaces with zeroes the contents of the receiver in a given range.
@@ -788,7 +788,7 @@ func (m NSMutableData) ReplaceBytesInRangeWithBytesLength(range_ NSRange, replac
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/resetBytes(in:)
 func (m NSMutableData) ResetBytesInRange(range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("resetBytesInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("resetBytesInRange:"), range_)
 }
 
 // Replaces the entire contents of the receiver with the contents of another
@@ -803,7 +803,7 @@ func (m NSMutableData) ResetBytesInRange(range_ NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableData/setData(_:)
 func (m NSMutableData) SetData(data INSData) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setData:"), data)
+	objc.Send[struct{}](m.ID, objc.Sel("setData:"), data)
 }
 
 // Compresses the data object’s bytes using an algorithm that you specify.

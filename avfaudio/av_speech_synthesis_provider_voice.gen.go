@@ -230,7 +230,7 @@ func (s AVSpeechSynthesisProviderVoice) InitWithCoder(coder foundation.INSCoder)
 	return rv
 }
 func (s AVSpeechSynthesisProviderVoice) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Updates the voices your app provides to the system.
@@ -241,7 +241,7 @@ func (s AVSpeechSynthesisProviderVoice) EncodeWithCoder(coder foundation.INSCode
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisProviderVoice/updateSpeechVoices()
 func (_AVSpeechSynthesisProviderVoiceClass AVSpeechSynthesisProviderVoiceClass) UpdateSpeechVoices() {
-	objc.Send[objc.ID](objc.ID(_AVSpeechSynthesisProviderVoiceClass.class), objc.Sel("updateSpeechVoices"))
+	objc.Send[struct{}](objc.ID(_AVSpeechSynthesisProviderVoiceClass.class), objc.Sel("updateSpeechVoices"))
 }
 
 // The age of the voice, in years.

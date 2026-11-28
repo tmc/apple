@@ -174,7 +174,7 @@ func (c CSSuggestion) InitWithCoder(coder foundation.INSCoder) CSSuggestion {
 	return rv
 }
 func (c CSSuggestion) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // An attributed string for the localized suggestion.

@@ -139,10 +139,10 @@ func (a AVAudioPlayer) STSLabel() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (a AVAudioPlayer) DecodeError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("decodeError:"), error_)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("decodeError:"), error_)
 }
 func (a AVAudioPlayer) FinishedPlaying(playing objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("finishedPlaying:"), playing)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("finishedPlaying:"), playing)
 }
 func (a AVAudioPlayer) Impl() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("impl"))
@@ -153,16 +153,16 @@ func (a AVAudioPlayer) MixToUplink() bool {
 	return rv
 }
 func (a AVAudioPlayer) PrivRemoveSessionListener() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privRemoveSessionListener"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privRemoveSessionListener"))
 }
 func (a AVAudioPlayer) SetMixToUplink(uplink bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setMixToUplink:"), uplink)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setMixToUplink:"), uplink)
 }
 func (a AVAudioPlayer) SetSTSLabel(sTSLabel objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSTSLabel:"), sTSLabel)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSTSLabel:"), sTSLabel)
 }
 func (a AVAudioPlayer) SetUseInjectionDevice(device bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setUseInjectionDevice:"), device)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setUseInjectionDevice:"), device)
 }
 func (a AVAudioPlayer) UseInjectionDevice() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("useInjectionDevice"))

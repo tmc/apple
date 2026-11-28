@@ -112,7 +112,7 @@ func NewGTCaptureArchiveOverrideKeyWithCoder(coder objectivec.IObject) GTCapture
 }
 
 func (g GTCaptureArchiveOverrideKey) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureArchiveOverrideKey) InitWithCoder(coder foundation.INSCoder) GTCaptureArchiveOverrideKey {
 	rv := objc.SendIfResponds[GTCaptureArchiveOverrideKey](g.ID, objc.Sel("initWithCoder:"), coder)

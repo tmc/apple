@@ -317,7 +317,7 @@ func (c AVCaptureIndexPicker) InitWithLocalizedTitleSymbolNameLocalizedIndexTitl
 // [isSameExclusiveExecutionContext(other:)]: https://developer.apple.com/documentation/Swift/SerialExecutor/isSameExclusiveExecutionContext(other:)-3ptya
 func (c AVCaptureIndexPicker) SetActionQueueAction(actionQueue dispatch.Queue, action IntHandler) {
 	_block1, _ := NewIntBlock(action)
-	objc.Send[objc.ID](c.ID, objc.Sel("setActionQueue:action:"), uintptr(actionQueue.Handle()), _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("setActionQueue:action:"), uintptr(actionQueue.Handle()), _block1)
 }
 
 // The currently selected index.

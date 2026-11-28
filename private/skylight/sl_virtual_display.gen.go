@@ -135,7 +135,7 @@ func (s SLVirtualDisplay) ApplySettingsError(settings objectivec.IObject) (bool,
 
 }
 func (s SLVirtualDisplay) Destroy() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("destroy"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("destroy"))
 }
 func (s SLVirtualDisplay) InitWithConfigurationError(configuration objectivec.IObject) (SLVirtualDisplay, error) {
 	var errorPtr objc.ID

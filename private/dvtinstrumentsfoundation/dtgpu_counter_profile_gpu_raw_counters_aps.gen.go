@@ -131,7 +131,7 @@ func (d DTGPUCounterProfileGPURawCountersAPS) CanValidateAndConfigureRawCounters
 	return objc.RespondsToSelector(d.ID, objc.Sel("_validateAndConfigureRawCounters"))
 }
 func (d DTGPUCounterProfileGPURawCountersAPS) SetAPSCounterConfig(config objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setAPSCounterConfig:"), config)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAPSCounterConfig:"), config)
 }
 func (d DTGPUCounterProfileGPURawCountersAPS) InitWithDeviceProfile(device objectivec.IObject, profile uint64) DTGPUCounterProfileGPURawCountersAPS {
 	rv := objc.SendIfResponds[DTGPUCounterProfileGPURawCountersAPS](d.ID, objc.Sel("initWithDevice:profile:"), device, profile)

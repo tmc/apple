@@ -163,7 +163,7 @@ func (f NEFilterRule) InitWithNetworkRuleAction(networkRule INENetworkRule, acti
 	return rv
 }
 func (f NEFilterRule) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The network rule that defines the network traffic characteristics that this

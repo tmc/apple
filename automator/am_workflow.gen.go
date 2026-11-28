@@ -334,7 +334,7 @@ func (a AMWorkflow) SetValueForVariableWithName(value objectivec.IObject, variab
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflow/addAction(_:)
 func (a AMWorkflow) AddAction(action IAMAction) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addAction:"), action)
+	objc.Send[struct{}](a.ID, objc.Sel("addAction:"), action)
 }
 
 // Inserts the specified action at the specified position of the receiving
@@ -351,7 +351,7 @@ func (a AMWorkflow) AddAction(action IAMAction) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflow/insertAction(_:at:)
 func (a AMWorkflow) InsertActionAtIndex(action IAMAction, index uint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("insertAction:atIndex:"), action, index)
+	objc.Send[struct{}](a.ID, objc.Sel("insertAction:atIndex:"), action, index)
 }
 
 // Moves the action from the specified start position to the specified end
@@ -367,7 +367,7 @@ func (a AMWorkflow) InsertActionAtIndex(action IAMAction, index uint) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflow/moveAction(at:to:)
 func (a AMWorkflow) MoveActionAtIndexToIndex(startIndex uint, endIndex uint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("moveActionAtIndex:toIndex:"), startIndex, endIndex)
+	objc.Send[struct{}](a.ID, objc.Sel("moveActionAtIndex:toIndex:"), startIndex, endIndex)
 }
 
 // Removes the specified action from the workflow.
@@ -380,7 +380,7 @@ func (a AMWorkflow) MoveActionAtIndexToIndex(startIndex uint, endIndex uint) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMWorkflow/removeAction(_:)
 func (a AMWorkflow) RemoveAction(action IAMAction) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeAction:"), action)
+	objc.Send[struct{}](a.ID, objc.Sel("removeAction:"), action)
 }
 
 // Loads and runs the specified workflow file.

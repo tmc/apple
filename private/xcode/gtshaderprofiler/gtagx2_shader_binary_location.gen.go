@@ -152,10 +152,10 @@ func NewGTAGX2ShaderBinaryLocationWithFunctionNameIndexFullPathIndexLineColumnBi
 }
 
 func (g GTAGX2ShaderBinaryLocation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTAGX2ShaderBinaryLocation) SetParent(parent objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setParent:"), parent)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setParent:"), parent)
 }
 func (g GTAGX2ShaderBinaryLocation) InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderBinaryLocation {
 	rv := objc.SendIfResponds[GTAGX2ShaderBinaryLocation](g.ID, objc.Sel("initWithCoder:"), coder)

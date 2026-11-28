@@ -260,77 +260,77 @@ func NewPLArchiveManager() PLArchiveManager {
 }
 
 func (p PLArchiveManager) Cleanup() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanup"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cleanup"))
 }
 func (p PLArchiveManager) DeprecateTables() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTables"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deprecateTables"))
 }
 func (p PLArchiveManager) DeprecateTablesBGSQL() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesBGSQL"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deprecateTablesBGSQL"))
 }
 func (p PLArchiveManager) DeprecateTablesEPSQL() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesEPSQL"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deprecateTablesEPSQL"))
 }
 func (p PLArchiveManager) DeprecateTablesXCSQL() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deprecateTablesXCSQL"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deprecateTablesXCSQL"))
 }
 func (p PLArchiveManager) Disable() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("disable"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("disable"))
 }
 func (p PLArchiveManager) EliglibleToVacuumEPSQLForDate(date objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("eliglibleToVacuumEPSQLForDate:"), date)
 	return rv
 }
 func (p PLArchiveManager) Enable() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enable"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enable"))
 }
 func (p PLArchiveManager) GetArchivingCriteria() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getArchivingCriteria"))
 	return objectivec.Object{ID: rv}
 }
 func (p PLArchiveManager) HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleFailure:forArchiveEntry:"), failure, entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleFailure:forArchiveEntry:"), failure, entry)
 }
 func (p PLArchiveManager) IsInterrupted() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isInterrupted"))
 	return rv
 }
 func (p PLArchiveManager) Migrate() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("migrate"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("migrate"))
 }
 func (p PLArchiveManager) MigrateArchive(archive objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("migrateArchive:"), archive)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("migrateArchive:"), archive)
 }
 func (p PLArchiveManager) Recover() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recover"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("recover"))
 }
 func (p PLArchiveManager) RegisterForArchivingNotificationUsingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("registerForArchivingNotificationUsingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForArchivingNotificationUsingBlock:"), _block0)
 }
 func (p PLArchiveManager) RunActivityWithLastCompletedDate(date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runActivityWithLastCompletedDate:"), date)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("runActivityWithLastCompletedDate:"), date)
 }
 func (p PLArchiveManager) RunArchiveJobs() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runArchiveJobs"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("runArchiveJobs"))
 }
 func (p PLArchiveManager) RunInitialActivity() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runInitialActivity"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("runInitialActivity"))
 }
 func (p PLArchiveManager) ScheduleArchiveJobs() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("scheduleArchiveJobs"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("scheduleArchiveJobs"))
 }
 func (p PLArchiveManager) TrimBackgroundProcessingLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimBackgroundProcessingLog"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trimBackgroundProcessingLog"))
 }
 func (p PLArchiveManager) TrimCleanEnergyLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimCleanEnergyLog"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trimCleanEnergyLog"))
 }
 func (p PLArchiveManager) TrimExtendedPersistenceLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimExtendedPersistenceLog"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trimExtendedPersistenceLog"))
 }
 func (p PLArchiveManager) TrimXcodeOrganizerLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trimXcodeOrganizerLog"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trimXcodeOrganizerLog"))
 }
 
 func (_PLArchiveManagerClass PLArchiveManagerClass) AllArchivePaths() objectivec.IObject {
@@ -366,7 +366,7 @@ func (_PLArchiveManagerClass PLArchiveManagerClass) StorageQueue() objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 func (_PLArchiveManagerClass PLArchiveManagerClass) SystemTimeChangedByOffset(offset float64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("systemTimeChangedByOffset:"), offset)
+	objc.SendIfResponds[struct{}](objc.ID(_PLArchiveManagerClass.class), objc.Sel("systemTimeChangedByOffset:"), offset)
 }
 func (_PLArchiveManagerClass PLArchiveManagerClass) WorkQueue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLArchiveManagerClass.class), objc.Sel("workQueue"))

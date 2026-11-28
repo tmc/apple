@@ -125,10 +125,10 @@ func NewGTBaseSocketTransportReplayer() GTBaseSocketTransportReplayer {
 }
 
 func (g GTBaseSocketTransportReplayer) _destroySharedMemoryTransport() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_destroySharedMemoryTransport"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_destroySharedMemoryTransport"))
 }
 func (g GTBaseSocketTransportReplayer) _readAndAccumulateLoop() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_readAndAccumulateLoop"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_readAndAccumulateLoop"))
 }
 
 // ReadAndAccumulateLoop is an exported wrapper for the private method _readAndAccumulateLoop.
@@ -146,7 +146,7 @@ func (g GTBaseSocketTransportReplayer) CanReadAndAccumulateLoop() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_readAndAccumulateLoop"))
 }
 func (g GTBaseSocketTransportReplayer) CloseSocketDescriptor() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("closeSocketDescriptor"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("closeSocketDescriptor"))
 }
 func (g GTBaseSocketTransportReplayer) CreateNewSharedMemoryTransport() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("createNewSharedMemoryTransport"))
@@ -157,7 +157,7 @@ func (g GTBaseSocketTransportReplayer) CreateNewSharedMemoryTransportWithURL(url
 	return objectivec.Object{ID: rv}
 }
 func (g GTBaseSocketTransportReplayer) DestroySharedMemoryTransport() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("destroySharedMemoryTransport"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("destroySharedMemoryTransport"))
 }
 func (g GTBaseSocketTransportReplayer) RelayMessageOverSharedMemoryTransportError(transport objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
@@ -173,10 +173,10 @@ func (g GTBaseSocketTransportReplayer) RelayMessageOverSharedMemoryTransportErro
 
 }
 func (g GTBaseSocketTransportReplayer) RunWithSocket(socket int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("runWithSocket:"), socket)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("runWithSocket:"), socket)
 }
 func (g GTBaseSocketTransportReplayer) ScheduleReadOnWritableSocket() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("scheduleReadOnWritableSocket"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("scheduleReadOnWritableSocket"))
 }
 
 func (g GTBaseSocketTransportReplayer) SmTransport() IGTSharedMemoryTransportReplayer {

@@ -227,8 +227,8 @@ func (e EspressoMxnetToolsImageBinaryRecordReader) SetLabelsPrivate(value founda
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setLabelsPrivate:"), value)
 }
 func (e EspressoMxnetToolsImageBinaryRecordReader) RecFileHandle() foundation.FileHandle {
-	rv := objc.SendIfResponds[foundation.NSFileHandle](e.ID, objc.Sel("recFileHandle"))
-	return foundation.FileHandle(rv)
+	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("recFileHandle"))
+	return foundation.FileHandleFromID(objc.ID(rv))
 }
 func (e EspressoMxnetToolsImageBinaryRecordReader) SetRecFileHandle(value foundation.FileHandle) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("setRecFileHandle:"), value)

@@ -93,12 +93,12 @@ func NewAVAudioUnitComponentManager() AVAudioUnitComponentManager {
 }
 
 func (a AVAudioUnitComponentManager) LocaleChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("localeChanged:"), changed)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("localeChanged:"), changed)
 }
 func (a AVAudioUnitComponentManager) RegistrationsChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("registrationsChanged:"), changed)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("registrationsChanged:"), changed)
 }
 
 func (_AVAudioUnitComponentManagerClass AVAudioUnitComponentManagerClass) PrivateAllocInitSingleton() {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVAudioUnitComponentManagerClass.class), objc.Sel("privateAllocInitSingleton"))
+	objc.SendIfResponds[struct{}](objc.ID(_AVAudioUnitComponentManagerClass.class), objc.Sel("privateAllocInitSingleton"))
 }

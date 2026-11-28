@@ -121,23 +121,23 @@ func (a AVAudioRecorder) BaseInit() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (a AVAudioRecorder) FinishedRecording(recording objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("finishedRecording:"), recording)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("finishedRecording:"), recording)
 }
 func (a AVAudioRecorder) InstantaneousMetering() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("instantaneousMetering"))
 	return rv
 }
 func (a AVAudioRecorder) PrivCommonCleanup() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privCommonCleanup"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privCommonCleanup"))
 }
 func (a AVAudioRecorder) PrivRemoveSessionPropertyListeners() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privRemoveSessionPropertyListeners"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privRemoveSessionPropertyListeners"))
 }
 func (a AVAudioRecorder) PrivSetDelegate(delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privSetDelegate:"), delegate)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privSetDelegate:"), delegate)
 }
 func (a AVAudioRecorder) SetInstantaneousMetering(metering bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setInstantaneousMetering:"), metering)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setInstantaneousMetering:"), metering)
 }
 
 func (a AVAudioRecorder) IsMeteringEnabled() bool {

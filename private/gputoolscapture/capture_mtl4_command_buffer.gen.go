@@ -217,7 +217,7 @@ func NewCaptureMTL4CommandBufferWithBaseObjectCaptureDeviceFuncRef(object object
 }
 
 func (c CaptureMTL4CommandBuffer) _beginCommandBufferWithAllocatorPostamble(postamble *GTTraceEncoder) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_beginCommandBufferWithAllocatorPostamble:"), unsafe.Pointer(postamble))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_beginCommandBufferWithAllocatorPostamble:"), unsafe.Pointer(postamble))
 }
 
 // BeginCommandBufferWithAllocatorPostamble is an exported wrapper for the private method _beginCommandBufferWithAllocatorPostamble.
@@ -258,13 +258,13 @@ func (c CaptureMTL4CommandBuffer) AccelerationStructureCommandEncodingPreamble()
 }
 func (c CaptureMTL4CommandBuffer) AddCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addCompletionHandler:"), _block0)
 }
 func (c CaptureMTL4CommandBuffer) BeginCommandBufferWithAllocator(allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("beginCommandBufferWithAllocator:"), allocator)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("beginCommandBufferWithAllocator:"), allocator)
 }
 func (c CaptureMTL4CommandBuffer) BeginCommandBufferWithAllocatorOptions(allocator objectivec.IObject, options objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("beginCommandBufferWithAllocator:options:"), allocator, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("beginCommandBufferWithAllocator:options:"), allocator, options)
 }
 func (c CaptureMTL4CommandBuffer) ComputeCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("computeCommandEncoder"))
@@ -275,7 +275,7 @@ func (c CaptureMTL4CommandBuffer) CurrentGeneration() uint64 {
 	return rv
 }
 func (c CaptureMTL4CommandBuffer) EndCommandBuffer() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endCommandBuffer"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endCommandBuffer"))
 }
 func (c CaptureMTL4CommandBuffer) MachineLearningCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("machineLearningCommandEncoder"))
@@ -290,10 +290,10 @@ func (c CaptureMTL4CommandBuffer) PopCompletionHandlers() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4CommandBuffer) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTL4CommandBuffer) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTL4CommandBuffer) RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("renderCommandEncoderWithDescriptor:"), descriptor)
@@ -304,7 +304,7 @@ func (c CaptureMTL4CommandBuffer) RenderCommandEncoderWithDescriptorOptions(desc
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4CommandBuffer) ResolveCounterHeapWithRangeIntoBufferWaitFenceUpdateFence(heap objectivec.IObject, range_ foundation.NSRange, buffer metal.MTL4BufferRange, fence objectivec.IObject, fence2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("resolveCounterHeap:withRange:intoBuffer:waitFence:updateFence:"), heap, range_, buffer, fence, fence2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("resolveCounterHeap:withRange:intoBuffer:waitFence:updateFence:"), heap, range_, buffer, fence, fence2)
 }
 func (c CaptureMTL4CommandBuffer) SampledComputeCommandEncoderCapacity(encoder unsafe.Pointer, capacity uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledComputeCommandEncoder:capacity:"), encoder, capacity)
@@ -315,13 +315,13 @@ func (c CaptureMTL4CommandBuffer) SampledRenderCommandEncoderWithDescriptorProgr
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4CommandBuffer) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4CommandBuffer) UseResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResidencySet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResidencySet:"), set)
 }
 func (c CaptureMTL4CommandBuffer) UseResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResidencySets:count:"), objc.CArray(sets), count)
 }
 func (c CaptureMTL4CommandBuffer) InitWithBaseObjectCaptureDeviceFuncRef(object objectivec.IObject, device objectivec.IObject, ref GTTraceFuncRef) CaptureMTL4CommandBuffer {
 	rv := objc.SendIfResponds[CaptureMTL4CommandBuffer](c.ID, objc.Sel("initWithBaseObject:captureDevice:funcRef:"), object, device, ref)

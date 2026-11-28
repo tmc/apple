@@ -214,7 +214,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanEffectiveBatchDrawKickTimes(
 	return objc.RespondsToSelector(g.ID, objc.Sel("_effectiveBatchDrawKickTimes:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _handleStreamingBatchResult(result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_handleStreamingBatchResult:"), result)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_handleStreamingBatchResult:"), result)
 }
 
 // HandleStreamingBatchResult is an exported wrapper for the private method _handleStreamingBatchResult.
@@ -232,7 +232,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanHandleStreamingBatchResult()
 	return objc.RespondsToSelector(g.ID, objc.Sel("_handleStreamingBatchResult:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _postProcessData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_postProcessData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_postProcessData"))
 }
 
 // PostProcessData is an exported wrapper for the private method _postProcessData.
@@ -250,7 +250,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanPostProcessData() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_postProcessData"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _preProcessStreamingUSCSampleData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_preProcessStreamingUSCSampleData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_preProcessStreamingUSCSampleData:"), data)
 }
 
 // PreProcessStreamingUSCSampleData is an exported wrapper for the private method _preProcessStreamingUSCSampleData.
@@ -268,7 +268,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanPreProcessStreamingUSCSample
 	return objc.RespondsToSelector(g.ID, objc.Sel("_preProcessStreamingUSCSampleData:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _preProcessStreamingUSCSampleDataWithAddressDataSampleDataFrameIndexRingBufferIdxTargetIndex(data objectivec.IObject, data2 objectivec.IObject, data3 objectivec.IObject, index uint32, idx uint32, index2 int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_preProcessStreamingUSCSampleData:withAddressData:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, data2, data3, index, idx, index2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_preProcessStreamingUSCSampleData:withAddressData:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, data2, data3, index, idx, index2)
 }
 
 // PreProcessStreamingUSCSampleDataWithAddressDataSampleDataFrameIndexRingBufferIdxTargetIndex is an exported wrapper for the private method _preProcessStreamingUSCSampleDataWithAddressDataSampleDataFrameIndexRingBufferIdxTargetIndex.
@@ -286,7 +286,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanPreProcessStreamingUSCSample
 	return objc.RespondsToSelector(g.ID, objc.Sel("_preProcessStreamingUSCSampleData:withAddressData:sampleData:frameIndex:ringBufferIdx:targetIndex:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _preProcessStreamingUSCSampleDataWithAddressMappingsSampleDataFrameIndexRingBufferIdxTargetIndex(data objectivec.IObject, mappings objectivec.IObject, data2 objectivec.IObject, index uint32, idx uint32, index2 int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_preProcessStreamingUSCSampleData:withAddressMappings:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, mappings, data2, index, idx, index2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_preProcessStreamingUSCSampleData:withAddressMappings:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, mappings, data2, index, idx, index2)
 }
 
 // PreProcessStreamingUSCSampleDataWithAddressMappingsSampleDataFrameIndexRingBufferIdxTargetIndex is an exported wrapper for the private method _preProcessStreamingUSCSampleDataWithAddressMappingsSampleDataFrameIndexRingBufferIdxTargetIndex.
@@ -304,7 +304,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanPreProcessStreamingUSCSample
 	return objc.RespondsToSelector(g.ID, objc.Sel("_preProcessStreamingUSCSampleData:withAddressMappings:sampleData:frameIndex:ringBufferIdx:targetIndex:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _processDerivedEncoderCounterData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processDerivedEncoderCounterData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processDerivedEncoderCounterData:"), data)
 }
 
 // ProcessDerivedEncoderCounterData is an exported wrapper for the private method _processDerivedEncoderCounterData.
@@ -322,7 +322,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanProcessDerivedEncoderCounter
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processDerivedEncoderCounterData:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _processFrameTimeData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processFrameTimeData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processFrameTimeData:"), data)
 }
 
 // ProcessFrameTimeData is an exported wrapper for the private method _processFrameTimeData.
@@ -340,7 +340,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanProcessFrameTimeData() bool 
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processFrameTimeData:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _processHarvestedBinaryData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processHarvestedBinaryData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processHarvestedBinaryData:"), data)
 }
 
 // ProcessHarvestedBinaryData is an exported wrapper for the private method _processHarvestedBinaryData.
@@ -358,7 +358,7 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) CanProcessHarvestedBinaryData()
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processHarvestedBinaryData:"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) _saveAddressListSizeFilename(list *GTAGX2ShaderProfilerProgramAddress, size uint32, filename string) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_saveAddressList:size:filename:"), unsafe.Pointer(list), size, unsafe.Pointer(unsafe.StringData(filename+"\x00")))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_saveAddressList:size:filename:"), unsafe.Pointer(list), size, unsafe.Pointer(unsafe.StringData(filename+"\x00")))
 }
 
 // SaveAddressListSizeFilename is an exported wrapper for the private method _saveAddressListSizeFilename.
@@ -384,13 +384,13 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) AnalyzeBinaryTypeNameDylibDataG
 	return objectivec.Object{ID: rv}
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) Process(process objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("process:"), process)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("process:"), process)
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) ProcessBatchIDFilteringData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processBatchIDFilteringData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processBatchIDFilteringData"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) ProcessBatchIDFilteringDataWithData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processBatchIDFilteringData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processBatchIDFilteringData:"), data)
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) ProcessBatchIdData(data objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processBatchIdData:"), data)
@@ -401,17 +401,17 @@ func (g GTAGX2StreamDataShaderProfilerProcessor) ProcessShaderProfilerStreamedRe
 	return objectivec.Object{ID: rv}
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) ProcessStreamData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processStreamData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processStreamData"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) SetupForBatchIDFilteringCounters(counters objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("setupForBatchIDFilteringCounters:"), counters)
 	return rv
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) WaitUntilBatchIDCounterFinished() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilBatchIDCounterFinished"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilBatchIDCounterFinished"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) WaitUntilStreamDataFinished() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilStreamDataFinished"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilStreamDataFinished"))
 }
 func (g GTAGX2StreamDataShaderProfilerProcessor) InitWithStreamData(data objectivec.IObject) GTAGX2StreamDataShaderProfilerProcessor {
 	rv := objc.SendIfResponds[GTAGX2StreamDataShaderProfilerProcessor](g.ID, objc.Sel("initWithStreamData:"), data)

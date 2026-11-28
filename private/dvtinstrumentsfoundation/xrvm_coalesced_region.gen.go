@@ -122,7 +122,7 @@ func NewXRVMCoalescedRegionWithRegionsGroupName(regions objectivec.IObject, name
 }
 
 func (x XRVMCoalescedRegion) AddRegion(region objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addRegion:"), region)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addRegion:"), region)
 }
 func (x XRVMCoalescedRegion) IsFakeAggregate() bool {
 	rv := objc.SendIfResponds[bool](x.ID, objc.Sel("isFakeAggregate"))
@@ -130,7 +130,7 @@ func (x XRVMCoalescedRegion) IsFakeAggregate() bool {
 }
 func (x XRVMCoalescedRegion) SortSubregionsWithComparator(comparator VoidHandler) {
 	_block0, _ := NewVoidBlock(comparator)
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("sortSubregionsWithComparator:"), _block0)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("sortSubregionsWithComparator:"), _block0)
 }
 func (x XRVMCoalescedRegion) SubRegions() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("subRegions"))

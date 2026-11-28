@@ -42,11 +42,6 @@ func (gc GanacheTensorViewerGanacheTensorViewerTableStyleClass) Alloc() GanacheT
 	return rv
 }
 
-// # Methods
-//
-//   - [GanacheTensorViewerGanacheTensorViewerTableStyle.DefaultCellSelection]
-//   - [GanacheTensorViewerGanacheTensorViewerTableStyle.HeaderHeight]
-//   - [GanacheTensorViewerGanacheTensorViewerTableStyle.RowPinned]
 type GanacheTensorViewerGanacheTensorViewerTableStyle struct {
 	objectivec.Object
 }
@@ -56,25 +51,12 @@ func GanacheTensorViewerGanacheTensorViewerTableStyleFromID(id objc.ID) GanacheT
 	return GanacheTensorViewerGanacheTensorViewerTableStyle{objectivec.Object{ID: id}}
 }
 
-// NOTE: GanacheTensorViewerGanacheTensorViewerTableStyle embeds objectivec.Object because the parent type is
-// unavailable, but IGanacheTensorViewerGanacheTensorViewerTableStyle embeds IGanacheBufferViewerStyle, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure GanacheTensorViewerGanacheTensorViewerTableStyle implements IGanacheTensorViewerGanacheTensorViewerTableStyle.
+var _ IGanacheTensorViewerGanacheTensorViewerTableStyle = GanacheTensorViewerGanacheTensorViewerTableStyle{}
 
 // An interface definition for the [GanacheTensorViewerGanacheTensorViewerTableStyle] class.
-//
-// # Methods
-//
-//   - [IGanacheTensorViewerGanacheTensorViewerTableStyle.DefaultCellSelection]
-//   - [IGanacheTensorViewerGanacheTensorViewerTableStyle.HeaderHeight]
-//   - [IGanacheTensorViewerGanacheTensorViewerTableStyle.RowPinned]
 type IGanacheTensorViewerGanacheTensorViewerTableStyle interface {
-	IGanacheBufferViewerStyle
-
-	// Topic: Methods
-
-	DefaultCellSelection() bool
-	HeaderHeight() int64
-	RowPinned() bool
+	objectivec.IObject
 }
 
 // Init initializes the instance.
@@ -93,18 +75,5 @@ func (g GanacheTensorViewerGanacheTensorViewerTableStyle) Autorelease() GanacheT
 func NewGanacheTensorViewerGanacheTensorViewerTableStyle() GanacheTensorViewerGanacheTensorViewerTableStyle {
 	class := getGanacheTensorViewerGanacheTensorViewerTableStyleClass()
 	rv := objc.SendIfResponds[GanacheTensorViewerGanacheTensorViewerTableStyle](objc.ID(class.class), objc.Sel("new"))
-	return rv
-}
-
-func (g GanacheTensorViewerGanacheTensorViewerTableStyle) DefaultCellSelection() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("defaultCellSelection"))
-	return rv
-}
-func (g GanacheTensorViewerGanacheTensorViewerTableStyle) HeaderHeight() int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("headerHeight"))
-	return rv
-}
-func (g GanacheTensorViewerGanacheTensorViewerTableStyle) RowPinned() bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("rowPinned"))
 	return rv
 }

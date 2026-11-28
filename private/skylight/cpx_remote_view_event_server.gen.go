@@ -124,17 +124,17 @@ func NewCPXRemoteViewEventServerWithConfig(config objectivec.IObject) CPXRemoteV
 }
 
 func (c CPXRemoteViewEventServer) DidUpdateRemoteViewEventManagerForSession() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("didUpdateRemoteViewEventManagerForSession"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("didUpdateRemoteViewEventManagerForSession"))
 }
 func (c CPXRemoteViewEventServer) Endpoint() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endpoint"))
 	return objectivec.Object{ID: rv}
 }
 func (c CPXRemoteViewEventServer) Invalidate() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("invalidate"))
 }
 func (c CPXRemoteViewEventServer) ListenerDidReceiveConnectionWithContext(listener objectivec.IObject, connection objectivec.IObject, context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("listener:didReceiveConnection:withContext:"), listener, connection, context)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("listener:didReceiveConnection:withContext:"), listener, connection, context)
 }
 func (c CPXRemoteViewEventServer) PendingConnectionsCount() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("pendingConnectionsCount"))

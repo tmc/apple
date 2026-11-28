@@ -154,7 +154,7 @@ func (g GTShaderProfilerProcessedData) ArchiveToURLError(url foundation.NSURL) (
 
 }
 func (g GTShaderProfilerProcessedData) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTShaderProfilerProcessedData) InitWithCoder(coder foundation.INSCoder) GTShaderProfilerProcessedData {
 	rv := objc.SendIfResponds[GTShaderProfilerProcessedData](g.ID, objc.Sel("initWithCoder:"), coder)

@@ -108,7 +108,7 @@ func NewAVAudioSourceNodeWithImpl(impl unsafe.Pointer) AVAudioSourceNode {
 
 func (_AVAudioSourceNodeClass AVAudioSourceNodeClass) PullInputBlockFromRenderBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](objc.ID(_AVAudioSourceNodeClass.class), objc.Sel("pullInputBlockFromRenderBlock:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_AVAudioSourceNodeClass.class), objc.Sel("pullInputBlockFromRenderBlock:"), _block0)
 }
 
 func (a AVAudioSourceNode) DebugDescription() string {

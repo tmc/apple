@@ -510,7 +510,7 @@ func (t SKTileDefinition) InitWithTexturesSizeTimePerFrame(textures []SKTexture,
 	return rv
 }
 func (t SKTileDefinition) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean that flips the definition’s image vertically.

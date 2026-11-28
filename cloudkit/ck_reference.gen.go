@@ -344,7 +344,7 @@ func (c CKReference) InitWithRecordAction(record ICKRecord, action CKReferenceAc
 	return rv
 }
 func (c CKReference) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The ownership behavior for the records.

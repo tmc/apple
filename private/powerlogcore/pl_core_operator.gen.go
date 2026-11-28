@@ -126,34 +126,34 @@ func (p PLCoreOperator) AllOperators() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLCoreOperator) Log() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("log"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("log"))
 }
 func (p PLCoreOperator) SetupEntryObjectsAndStorage(storage objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupEntryObjectsAndStorage:"), storage)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupEntryObjectsAndStorage:"), storage)
 }
 func (p PLCoreOperator) StartOperatorsOfSuperClassType(type_ objc.Class) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startOperatorsOfSuperClassType:"), type_)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startOperatorsOfSuperClassType:"), type_)
 }
 func (p PLCoreOperator) StartServicesForPreUnlockTelemetry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startServicesForPreUnlockTelemetry"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startServicesForPreUnlockTelemetry"))
 }
 func (p PLCoreOperator) TablesToTrimConditionsForTrimDate(date objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("tablesToTrimConditionsForTrimDate:"), date)
 	return objectivec.Object{ID: rv}
 }
 func (p PLCoreOperator) InitOperatorDependancies() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initOperatorDependancies"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initOperatorDependancies"))
 }
 func (p PLCoreOperator) InitOperatorDependanciesWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initOperatorDependanciesWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initOperatorDependanciesWithBlock:"), _block0)
 }
 func (p PLCoreOperator) InitTaskOperatorDependancies() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initTaskOperatorDependancies"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initTaskOperatorDependancies"))
 }
 
 func (_PLCoreOperatorClass PLCoreOperatorClass) RegisterOperator(operator objc.Class) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLCoreOperatorClass.class), objc.Sel("registerOperator:"), operator)
+	objc.SendIfResponds[struct{}](objc.ID(_PLCoreOperatorClass.class), objc.Sel("registerOperator:"), operator)
 }
 func (_PLCoreOperatorClass PLCoreOperatorClass) RegisteredOperators() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLCoreOperatorClass.class), objc.Sel("registeredOperators"))

@@ -148,7 +148,7 @@ func NewGTCaptureProgressStatisticsWithCoder(coder objectivec.IObject) GTCapture
 }
 
 func (g GTCaptureProgressStatistics) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCaptureProgressStatistics) InitWithCoder(coder foundation.INSCoder) GTCaptureProgressStatistics {
 	rv := objc.SendIfResponds[GTCaptureProgressStatistics](g.ID, objc.Sel("initWithCoder:"), coder)

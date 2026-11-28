@@ -137,5 +137,5 @@ func (c CKServerChangeToken) InitWithCoder(coder foundation.INSCoder) CKServerCh
 	return rv
 }
 func (c CKServerChangeToken) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }

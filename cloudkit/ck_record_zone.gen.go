@@ -337,7 +337,7 @@ func (c CKRecordZone) InitWithCoder(coder foundation.INSCoder) CKRecordZone {
 	return rv
 }
 func (c CKRecordZone) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the default record zone.

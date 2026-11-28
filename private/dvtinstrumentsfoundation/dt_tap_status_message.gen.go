@@ -47,6 +47,10 @@ func (dc DTTapStatusMessageClass) Alloc() DTTapStatusMessage {
 //
 //   - [DTTapStatusMessage.Info]
 //   - [DTTapStatusMessage.Notice]
+//   - [DTTapStatusMessage.SetInfo]
+//   - [DTTapStatusMessage.SetNotice]
+//   - [DTTapStatusMessage.SetStatus]
+//   - [DTTapStatusMessage.SetTimestamp]
 //   - [DTTapStatusMessage.Status]
 //   - [DTTapStatusMessage.Timestamp]
 //   - [DTTapStatusMessage.InitWithStatusTimestampNoticeInfo]
@@ -68,6 +72,10 @@ var _ IDTTapStatusMessage = DTTapStatusMessage{}
 //
 //   - [IDTTapStatusMessage.Info]
 //   - [IDTTapStatusMessage.Notice]
+//   - [IDTTapStatusMessage.SetInfo]
+//   - [IDTTapStatusMessage.SetNotice]
+//   - [IDTTapStatusMessage.SetStatus]
+//   - [IDTTapStatusMessage.SetTimestamp]
 //   - [IDTTapStatusMessage.Status]
 //   - [IDTTapStatusMessage.Timestamp]
 //   - [IDTTapStatusMessage.InitWithStatusTimestampNoticeInfo]
@@ -78,6 +86,10 @@ type IDTTapStatusMessage interface {
 
 	Info() foundation.INSDictionary
 	Notice() string
+	SetInfo(info objectivec.IObject)
+	SetNotice(notice objectivec.IObject)
+	SetStatus(status uint32)
+	SetTimestamp(timestamp uint64)
 	Status() uint32
 	Timestamp() uint64
 	InitWithStatusTimestampNoticeInfo(status uint32, timestamp uint64, notice objectivec.IObject, info objectivec.IObject) DTTapStatusMessage
@@ -120,6 +132,18 @@ func NewDTTapStatusMessageWithStatusTimestampNoticeInfo(status uint32, timestamp
 	return DTTapStatusMessageFromID(rv)
 }
 
+func (d DTTapStatusMessage) SetInfo(info objectivec.IObject) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInfo:"), info)
+}
+func (d DTTapStatusMessage) SetNotice(notice objectivec.IObject) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNotice:"), notice)
+}
+func (d DTTapStatusMessage) SetStatus(status uint32) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStatus:"), status)
+}
+func (d DTTapStatusMessage) SetTimestamp(timestamp uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTimestamp:"), timestamp)
+}
 func (d DTTapStatusMessage) InitWithStatusTimestampNoticeInfo(status uint32, timestamp uint64, notice objectivec.IObject, info objectivec.IObject) DTTapStatusMessage {
 	rv := objc.SendIfResponds[DTTapStatusMessage](d.ID, objc.Sel("initWithStatus:timestamp:notice:info:"), status, timestamp, notice, info)
 	return rv

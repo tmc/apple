@@ -119,15 +119,15 @@ type IIOGPUMetalIntersectionFunctionTable interface {
 	GpuResourceID() metal.MTLResourceID
 	ResourceIndex() uint64
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetFunctionAtIndex(function objectivec.IObject, index uint64)
-	SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange)
+	SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange)
 	SetOpaqueCurveIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64)
 	SetOpaqueCurveIntersectionFunctionWithSignatureWithRange(signature uint64, range_ foundation.NSRange)
 	SetOpaqueTriangleIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64)
 	SetOpaqueTriangleIntersectionFunctionWithSignatureWithRange(signature uint64, range_ foundation.NSRange)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	UniqueIdentifier() uint64
 	VisibleFunctionTable() IOGPUMetalResource
 	InitWithVisibleFunctionTable(table objectivec.IObject) IOGPUMetalIntersectionFunctionTable
@@ -193,34 +193,34 @@ func (i IOGPUMetalIntersectionFunctionTable) BufferAddressAtIndex(index uint64) 
 	return rv
 }
 func (i IOGPUMetalIntersectionFunctionTable) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (i IOGPUMetalIntersectionFunctionTable) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (i IOGPUMetalIntersectionFunctionTable) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (i IOGPUMetalIntersectionFunctionTable) SetFunctionAtIndex(function objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunction:atIndex:"), function, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunction:atIndex:"), function, index)
 }
-func (i IOGPUMetalIntersectionFunctionTable) SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunctions:withRange:"), objectivec.IObjectSliceToNSArray(functions), range_)
+func (i IOGPUMetalIntersectionFunctionTable) SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunctions:withRange:"), unsafe.Pointer(functions), range_)
 }
 func (i IOGPUMetalIntersectionFunctionTable) SetOpaqueCurveIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:atIndex:"), signature, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:atIndex:"), signature, index)
 }
 func (i IOGPUMetalIntersectionFunctionTable) SetOpaqueCurveIntersectionFunctionWithSignatureWithRange(signature uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:withRange:"), signature, range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setOpaqueCurveIntersectionFunctionWithSignature:withRange:"), signature, range_)
 }
 func (i IOGPUMetalIntersectionFunctionTable) SetOpaqueTriangleIntersectionFunctionWithSignatureAtIndex(signature uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:atIndex:"), signature, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:atIndex:"), signature, index)
 }
 func (i IOGPUMetalIntersectionFunctionTable) SetOpaqueTriangleIntersectionFunctionWithSignatureWithRange(signature uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:withRange:"), signature, range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setOpaqueTriangleIntersectionFunctionWithSignature:withRange:"), signature, range_)
 }
 func (i IOGPUMetalIntersectionFunctionTable) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (i IOGPUMetalIntersectionFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalIntersectionFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (i IOGPUMetalIntersectionFunctionTable) InitWithVisibleFunctionTable(table objectivec.IObject) IOGPUMetalIntersectionFunctionTable {
 	rv := objc.SendIfResponds[IOGPUMetalIntersectionFunctionTable](i.ID, objc.Sel("initWithVisibleFunctionTable:"), table)

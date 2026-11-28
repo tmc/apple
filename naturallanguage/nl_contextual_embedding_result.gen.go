@@ -145,7 +145,7 @@ func NewContextualEmbeddingResult() NLContextualEmbeddingResult {
 func (c NLContextualEmbeddingResult) EnumerateTokenVectorsInRangeUsingBlock(range_ foundation.NSRange, block NSNumberArrayNSRangeBoolHandler) {
 	_block1, _cleanup1 := NewNSNumberArrayNSRangeBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](c.ID, objc.Sel("enumerateTokenVectorsInRange:usingBlock:"), range_, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("enumerateTokenVectorsInRange:usingBlock:"), range_, _block1)
 }
 
 // Returns a token vector at the specified character index.

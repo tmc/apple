@@ -134,7 +134,7 @@ func NewDTGPUCounterProfileGPURawCountersWithProfileDevice(profile uint64, devic
 }
 
 func (d DTGPUCounterProfileGPURawCounters) _releaseCounterSource() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_releaseCounterSource"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_releaseCounterSource"))
 }
 
 // ReleaseCounterSource is an exported wrapper for the private method _releaseCounterSource.
@@ -152,7 +152,7 @@ func (d DTGPUCounterProfileGPURawCounters) CanReleaseCounterSource() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_releaseCounterSource"))
 }
 func (d DTGPUCounterProfileGPURawCounters) _releaseDataSource() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_releaseDataSource"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_releaseDataSource"))
 }
 
 // ReleaseDataSource is an exported wrapper for the private method _releaseDataSource.

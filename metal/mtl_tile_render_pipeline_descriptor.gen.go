@@ -274,7 +274,7 @@ func NewTileRenderPipelineDescriptor() MTLTileRenderPipelineDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLTileRenderPipelineDescriptor/reset()
 func (t MTLTileRenderPipelineDescriptor) Reset() {
-	objc.Send[objc.ID](t.ID, objc.Sel("reset"))
+	objc.Send[struct{}](t.ID, objc.Sel("reset"))
 }
 
 // A string that identifies the tile pipeline descriptor.

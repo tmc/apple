@@ -134,7 +134,7 @@ func (i IOGPUMetalMTLLateEvalEvent) NewSharedEventHandle() objectivec.IObject {
 }
 func (i IOGPUMetalMTLLateEvalEvent) NotifyListenerAtValueBlock(listener objectivec.IObject, value uint64, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("notifyListener:atValue:block:"), listener, value, _block2)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("notifyListener:atValue:block:"), listener, value, _block2)
 }
 func (i IOGPUMetalMTLLateEvalEvent) RetainedLabel() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("retainedLabel"))

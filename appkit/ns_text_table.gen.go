@@ -286,7 +286,7 @@ func (t NSTextTable) BoundsRectForBlockContentRectInRectTextContainerCharacterRa
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextTable/drawBackground(for:withFrame:in:characterRange:layoutManager:)
 func (t NSTextTable) DrawBackgroundForBlockWithFrameInViewCharacterRangeLayoutManager(block INSTextTableBlock, frameRect corefoundation.CGRect, controlView INSView, charRange foundation.NSRange, layoutManager INSLayoutManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawBackgroundForBlock:withFrame:inView:characterRange:layoutManager:"), block, frameRect, controlView, charRange, layoutManager)
+	objc.Send[struct{}](t.ID, objc.Sel("drawBackgroundForBlock:withFrame:inView:characterRange:layoutManager:"), block, frameRect, controlView, charRange, layoutManager)
 }
 
 // The number of columns in the text table.

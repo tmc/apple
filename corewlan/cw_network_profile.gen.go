@@ -212,7 +212,7 @@ func (c CWNetworkProfile) InitWithCoder(coder foundation.INSCoder) CWNetworkProf
 	return rv
 }
 func (c CWNetworkProfile) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The security mode for the network profile.

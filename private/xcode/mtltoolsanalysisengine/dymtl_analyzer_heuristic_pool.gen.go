@@ -101,7 +101,7 @@ func NewDYMTLAnalyzerHeuristicPoolWithEngineGraphicsEngineID(engine objectivec.I
 }
 
 func (d DYMTLAnalyzerHeuristicPool) ProcessPreMirrorHeuristicsCaptureBlockModeFunctionIndex(heuristics *Function, mode int32, index int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processPreMirrorHeuristics:captureBlockMode:functionIndex:"), unsafe.Pointer(heuristics), mode, index)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("processPreMirrorHeuristics:captureBlockMode:functionIndex:"), unsafe.Pointer(heuristics), mode, index)
 }
 func (d DYMTLAnalyzerHeuristicPool) InitWithEngineGraphicsEngineID(engine objectivec.IObject, id uint64) DYMTLAnalyzerHeuristicPool {
 	rv := objc.SendIfResponds[DYMTLAnalyzerHeuristicPool](d.ID, objc.Sel("initWithEngine:graphicsEngineID:"), engine, id)

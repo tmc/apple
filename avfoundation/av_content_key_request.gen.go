@@ -229,7 +229,7 @@ func NewContentKeyRequest() AVContentKeyRequest {
 // [AVContentKeyRequestProtocolVersionsKey]: https://developer.apple.com/documentation/AVFoundation/AVContentKeyRequestProtocolVersionsKey
 func (c AVContentKeyRequest) MakeStreamingContentKeyRequestDataForAppContentIdentifierOptionsCompletionHandler(appIdentifier foundation.NSData, contentIdentifier foundation.NSData, options foundation.INSDictionary, handler DataErrorHandler) {
 	_block3, _ := NewDataErrorBlock(handler)
-	objc.Send[objc.ID](c.ID, objc.Sel("makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:"), appIdentifier, contentIdentifier, options, _block3)
+	objc.Send[struct{}](c.ID, objc.Sel("makeStreamingContentKeyRequestDataForApp:contentIdentifier:options:completionHandler:"), appIdentifier, contentIdentifier, options, _block3)
 }
 
 // Sends the specified content key response to the receiver for processing.
@@ -248,7 +248,7 @@ func (c AVContentKeyRequest) MakeStreamingContentKeyRequestDataForAppContentIden
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKeyRequest/processContentKeyResponse(_:)
 func (c AVContentKeyRequest) ProcessContentKeyResponse(keyResponse IAVContentKeyResponse) {
-	objc.Send[objc.ID](c.ID, objc.Sel("processContentKeyResponse:"), keyResponse)
+	objc.Send[struct{}](c.ID, objc.Sel("processContentKeyResponse:"), keyResponse)
 }
 
 // Tells the receiver that the app was unable to obtain a content key
@@ -260,7 +260,7 @@ func (c AVContentKeyRequest) ProcessContentKeyResponse(keyResponse IAVContentKey
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (c AVContentKeyRequest) ProcessContentKeyResponseError(error_ foundation.NSError) {
-	objc.Send[objc.ID](c.ID, objc.Sel("processContentKeyResponseError:"), error_)
+	objc.Send[struct{}](c.ID, objc.Sel("processContentKeyResponseError:"), error_)
 }
 
 // Tells the receiver that the app requires a persistable content key request

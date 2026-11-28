@@ -135,7 +135,7 @@ func (g GanacheTensorViewerGanacheTensorViewerTableDataSource) OffsetDisplayValu
 	return rv
 }
 func (g GanacheTensorViewerGanacheTensorViewerTableDataSource) OpenResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("openResource:"), resource)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("openResource:"), resource)
 }
 func (g GanacheTensorViewerGanacheTensorViewerTableDataSource) RowAtOffset(offset uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("rowAtOffset:"), offset)

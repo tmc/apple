@@ -147,7 +147,7 @@ func (d MPSNNDefaultPadding) PaddingMethod() MPSNNPaddingMethod {
 	return MPSNNPaddingMethod(rv)
 }
 func (d MPSNNDefaultPadding) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNDefaultPadding/forTensorflowAveragePooling()

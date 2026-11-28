@@ -183,7 +183,7 @@ func (r VNRecognizedText) RequestRevision() uint {
 	return rv
 }
 func (r VNRecognizedText) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The top candidate for recognized text.

@@ -148,7 +148,7 @@ func (c CaptureMTL4MachineLearningPipelineState) OriginalObject() objectivec.IOb
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4MachineLearningPipelineState) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4MachineLearningPipelineState) InitWithBaseObjectDescriptorCaptureCompiler(object objectivec.IObject, descriptor objectivec.IObject, compiler objectivec.IObject) CaptureMTL4MachineLearningPipelineState {
 	rv := objc.SendIfResponds[CaptureMTL4MachineLearningPipelineState](c.ID, objc.Sel("initWithBaseObject:descriptor:captureCompiler:"), object, descriptor, compiler)

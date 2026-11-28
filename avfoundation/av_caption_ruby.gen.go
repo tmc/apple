@@ -200,7 +200,7 @@ func (c AVCaptionRuby) InitWithTextPositionAlignment(text string, position AVCap
 	return rv
 }
 func (c AVCaptionRuby) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The ruby text.

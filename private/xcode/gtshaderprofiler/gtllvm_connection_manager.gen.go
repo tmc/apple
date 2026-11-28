@@ -157,7 +157,7 @@ func NewGTLLVMConnectionManagerWithGPUNameWithTargetIndexBinaryPathWithGenWithSo
 }
 
 func (g GTLLVMConnectionManager) _acquireAllHosts() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_acquireAllHosts"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_acquireAllHosts"))
 }
 
 // AcquireAllHosts is an exported wrapper for the private method _acquireAllHosts.
@@ -247,7 +247,7 @@ func (g GTLLVMConnectionManager) CanQueryVersion() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_queryVersion"))
 }
 func (g GTLLVMConnectionManager) _releaseAllHosts() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_releaseAllHosts"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_releaseAllHosts"))
 }
 
 // ReleaseAllHosts is an exported wrapper for the private method _releaseAllHosts.
@@ -265,7 +265,7 @@ func (g GTLLVMConnectionManager) CanReleaseAllHosts() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_releaseAllHosts"))
 }
 func (g GTLLVMConnectionManager) _releaseAvailableClientAtIndex(index uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_releaseAvailableClientAtIndex:"), index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_releaseAvailableClientAtIndex:"), index)
 }
 
 // ReleaseAvailableClientAtIndex is an exported wrapper for the private method _releaseAvailableClientAtIndex.
@@ -283,7 +283,7 @@ func (g GTLLVMConnectionManager) CanReleaseAvailableClientAtIndex() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_releaseAvailableClientAtIndex:"))
 }
 func (g GTLLVMConnectionManager) _releaseHost(host uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_releaseHost:"), host)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_releaseHost:"), host)
 }
 
 // ReleaseHost is an exported wrapper for the private method _releaseHost.

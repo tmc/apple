@@ -169,7 +169,7 @@ func (g GTJSScriptingContext) CanCachedStringFromString() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_cachedStringFromString:"))
 }
 func (g GTJSScriptingContext) _clearCache() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_clearCache"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_clearCache"))
 }
 
 // ClearCache is an exported wrapper for the private method _clearCache.
@@ -187,7 +187,7 @@ func (g GTJSScriptingContext) CanClearCache() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_clearCache"))
 }
 func (g GTJSScriptingContext) AllocNewContext() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("allocNewContext"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("allocNewContext"))
 }
 func (g GTJSScriptingContext) CallFunctionWithArguments(function objectivec.IObject, arguments objectivec.IObject) float64 {
 	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("callFunction:withArguments:"), function, arguments)
@@ -219,30 +219,30 @@ func (g GTJSScriptingContext) GetValue(value objectivec.IObject) objectivec.IObj
 }
 func (g GTJSScriptingContext) SetExceptionHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setExceptionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setExceptionHandler:"), _block0)
 }
 func (g GTJSScriptingContext) SetGlobalDoubleValue(double string, value float64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setGlobalDouble:value:"), unsafe.Pointer(unsafe.StringData(double+"\x00")), value)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setGlobalDouble:value:"), unsafe.Pointer(unsafe.StringData(double+"\x00")), value)
 }
 func (g GTJSScriptingContext) SetGlobalJSONObjectValue(jSONObject string, value objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("setGlobalJSONObject:value:"), unsafe.Pointer(unsafe.StringData(jSONObject+"\x00")), value)
 	return rv
 }
 func (g GTJSScriptingContext) SetRawArrayValuesWithDoubleValuesAndNumCounters(values objectivec.IObject, values2 []float64, counters uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRawArrayValues:withDoubleValues:andNumCounters:"), values, values2, counters)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRawArrayValues:withDoubleValues:andNumCounters:"), values, values2, counters)
 }
 func (g GTJSScriptingContext) SetRawArrayValuesWithUint32ValuesAndNumCounters(values objectivec.IObject, uint32Values *uint32, counters uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRawArrayValues:withUint32Values:andNumCounters:"), values, uint32Values, counters)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRawArrayValues:withUint32Values:andNumCounters:"), values, unsafe.Pointer(uint32Values), counters)
 }
 func (g GTJSScriptingContext) SetRawArrayValuesWithUint64ValuesAndNumCounters(values objectivec.IObject, uint64Values *uint64, counters uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setRawArrayValues:withUint64Values:andNumCounters:"), values, uint64Values, counters)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRawArrayValues:withUint64Values:andNumCounters:"), values, unsafe.Pointer(uint64Values), counters)
 }
 func (g GTJSScriptingContext) SetValueValue(value objectivec.IObject, value2 objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setValue:value:"), value, value2)
 	return objectivec.Object{ID: rv}
 }
 func (g GTJSScriptingContext) SetValues(values objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setValues:"), values)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setValues:"), values)
 }
 
 func (_GTJSScriptingContextClass GTJSScriptingContextClass) SharedContext() GTJSScriptingContext {

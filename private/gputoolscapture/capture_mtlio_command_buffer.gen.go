@@ -204,7 +204,7 @@ func NewCaptureMTLIOCommandBufferWithBaseObjectCaptureIOCommandQueue(object obje
 }
 
 func (c CaptureMTLIOCommandBuffer) _preCommitWithIndex(index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_preCommitWithIndex:"), index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_preCommitWithIndex:"), index)
 }
 
 // PreCommitWithIndex is an exported wrapper for the private method _preCommitWithIndex.
@@ -222,57 +222,57 @@ func (c CaptureMTLIOCommandBuffer) CanPreCommitWithIndex() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_preCommitWithIndex:"))
 }
 func (c CaptureMTLIOCommandBuffer) AddBarrier() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addBarrier"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addBarrier"))
 }
 func (c CaptureMTLIOCommandBuffer) AddCompletedHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addCompletedHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addCompletedHandler:"), _block0)
 }
 func (c CaptureMTLIOCommandBuffer) Commit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commit"))
 }
 func (c CaptureMTLIOCommandBuffer) CopyStatusToBufferOffset(buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyStatusToBuffer:offset:"), buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyStatusToBuffer:offset:"), buffer, offset)
 }
 func (c CaptureMTLIOCommandBuffer) EncodeSignalEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeSignalEvent:value:"), event, value)
 }
 func (c CaptureMTLIOCommandBuffer) EncodeWaitForEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeWaitForEvent:value:"), event, value)
 }
 func (c CaptureMTLIOCommandBuffer) Enqueue() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enqueue"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enqueue"))
 }
 func (c CaptureMTLIOCommandBuffer) LoadBufferOffsetSizeSourceHandleSourceHandleOffset(buffer objectivec.IObject, offset uint64, size uint64, handle objectivec.IObject, offset2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("loadBuffer:offset:size:sourceHandle:sourceHandleOffset:"), buffer, offset, size, handle, offset2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("loadBuffer:offset:size:sourceHandle:sourceHandleOffset:"), buffer, offset, size, handle, offset2)
 }
 func (c CaptureMTLIOCommandBuffer) LoadBytesSizeSourceHandleSourceHandleOffset(bytes unsafe.Pointer, size uint64, handle objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("loadBytes:size:sourceHandle:sourceHandleOffset:"), bytes, size, handle, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("loadBytes:size:sourceHandle:sourceHandleOffset:"), bytes, size, handle, offset)
 }
 func (c CaptureMTLIOCommandBuffer) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIOCommandBuffer) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLIOCommandBuffer) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLIOCommandBuffer) SignalEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("signalEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("signalEvent:value:"), event, value)
 }
 func (c CaptureMTLIOCommandBuffer) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIOCommandBuffer) TryCancel() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("tryCancel"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("tryCancel"))
 }
 func (c CaptureMTLIOCommandBuffer) WaitForEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForEvent:value:"), event, value)
 }
 func (c CaptureMTLIOCommandBuffer) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilCompleted"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilCompleted"))
 }
 func (c CaptureMTLIOCommandBuffer) InitWithBaseObjectCaptureIOCommandQueue(object objectivec.IObject, queue objectivec.IObject) CaptureMTLIOCommandBuffer {
 	rv := objc.SendIfResponds[CaptureMTLIOCommandBuffer](c.ID, objc.Sel("initWithBaseObject:captureIOCommandQueue:"), object, queue)

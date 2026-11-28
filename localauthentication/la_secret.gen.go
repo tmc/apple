@@ -121,7 +121,7 @@ func NewSecret() LASecret {
 // See: https://developer.apple.com/documentation/LocalAuthentication/LASecret/loadData(completion:)
 func (s LASecret) LoadDataWithCompletion(handler DataErrorHandler) {
 	_block0, _ := NewDataErrorBlock(handler)
-	objc.Send[objc.ID](s.ID, objc.Sel("loadDataWithCompletion:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("loadDataWithCompletion:"), _block0)
 }
 
 // LoadData is a synchronous wrapper around [LASecret.LoadDataWithCompletion].

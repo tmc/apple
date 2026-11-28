@@ -166,7 +166,7 @@ func NewAssetResourceLoadingDataRequest() AVAssetResourceLoadingDataRequest {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingDataRequest/respond(with:)
 func (a AVAssetResourceLoadingDataRequest) RespondWithData(data foundation.NSData) {
-	objc.Send[objc.ID](a.ID, objc.Sel("respondWithData:"), data)
+	objc.Send[struct{}](a.ID, objc.Sel("respondWithData:"), data)
 }
 
 // The length, in bytes, of the data requested.

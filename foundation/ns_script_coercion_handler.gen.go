@@ -149,7 +149,7 @@ func (s NSScriptCoercionHandler) CoerceValueToClass(value objectivec.IObject, to
 //
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCoercionHandler/registerCoercer(_:selector:toConvertFrom:to:)
 func (s NSScriptCoercionHandler) RegisterCoercerSelectorToConvertFromClassToClass(coercer objectivec.IObject, selector objc.SEL, fromClass objc.Class, toClass objc.Class) {
-	objc.Send[objc.ID](s.ID, objc.Sel("registerCoercer:selector:toConvertFromClass:toClass:"), coercer, selector, fromClass, toClass)
+	objc.Send[struct{}](s.ID, objc.Sel("registerCoercer:selector:toConvertFromClass:toClass:"), coercer, selector, fromClass, toClass)
 }
 
 // Returns the shared [NSScriptCoercionHandler] for the application.

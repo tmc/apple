@@ -121,7 +121,7 @@ func (w WSHIDIncomingServiceConnectionManager) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (w WSHIDIncomingServiceConnectionManager) _queue_appendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("_queue_appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("_queue_appendDescriptionToStream:"), stream)
 }
 
 // Queue_appendDescriptionToStream is an exported wrapper for the private method _queue_appendDescriptionToStream.
@@ -193,19 +193,19 @@ func (w WSHIDIncomingServiceConnectionManager) CanQueue_eventDeliveryObserverSer
 	return objc.RespondsToSelector(w.ID, objc.Sel("_queue_eventDeliveryObserverServiceForAuditToken:"))
 }
 func (w WSHIDIncomingServiceConnectionManager) AppendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("appendDescriptionToStream:"), stream)
 }
 func (w WSHIDIncomingServiceConnectionManager) DidUpdateEventDeliveryManagerForSession() {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("didUpdateEventDeliveryManagerForSession"))
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("didUpdateEventDeliveryManagerForSession"))
 }
 func (w WSHIDIncomingServiceConnectionManager) HandleIncomingDeliveryManagerConnection(connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("handleIncomingDeliveryManagerConnection:"), connection)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("handleIncomingDeliveryManagerConnection:"), connection)
 }
 func (w WSHIDIncomingServiceConnectionManager) HandleIncomingDeliveryObserverConnection(connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("handleIncomingDeliveryObserverConnection:"), connection)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("handleIncomingDeliveryObserverConnection:"), connection)
 }
 func (w WSHIDIncomingServiceConnectionManager) IncomingServiceConnectionDidRevoke(revoke objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](w.ID, objc.Sel("incomingServiceConnectionDidRevoke:"), revoke)
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("incomingServiceConnectionDidRevoke:"), revoke)
 }
 
 func (_WSHIDIncomingServiceConnectionManagerClass WSHIDIncomingServiceConnectionManagerClass) SharedInstance() WSHIDIncomingServiceConnectionManager {

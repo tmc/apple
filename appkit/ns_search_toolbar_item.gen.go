@@ -186,7 +186,7 @@ func NewSearchToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSearchToolbarItem/beginSearchInteraction()
 func (s NSSearchToolbarItem) BeginSearchInteraction() {
-	objc.Send[objc.ID](s.ID, objc.Sel("beginSearchInteraction"))
+	objc.Send[struct{}](s.ID, objc.Sel("beginSearchInteraction"))
 }
 
 // Ends a search interaction by giving up the first responder and adjusting
@@ -201,7 +201,7 @@ func (s NSSearchToolbarItem) BeginSearchInteraction() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSearchToolbarItem/endSearchInteraction()
 func (s NSSearchToolbarItem) EndSearchInteraction() {
-	objc.Send[objc.ID](s.ID, objc.Sel("endSearchInteraction"))
+	objc.Send[struct{}](s.ID, objc.Sel("endSearchInteraction"))
 }
 
 // The preferred width for the toolbar item when it has keyboard focus.

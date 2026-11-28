@@ -284,7 +284,7 @@ func NewEffectNodeWithFileNamedSecurelyWithClassesAndError(filename string, clas
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKEffectNode/setValue(_:forAttribute:)
 func (e SKEffectNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[objc.ID](e.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
+	objc.Send[struct{}](e.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
 }
 
 // Gets the value of a shader attribute.

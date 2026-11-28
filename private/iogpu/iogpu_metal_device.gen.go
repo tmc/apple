@@ -297,7 +297,7 @@ func NewIOGPUMetalDeviceWithAcceleratorPortOptions(port uint32, options uint64) 
 }
 
 func (i IOGPUMetalDevice) _addResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_addResource:"), resource)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_addResource:"), resource)
 }
 
 // AddResource is an exported wrapper for the private method _addResource.
@@ -333,7 +333,7 @@ func (i IOGPUMetalDevice) CanDeviceWrapper() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_deviceWrapper"))
 }
 func (i IOGPUMetalDevice) _purgeDevice() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_purgeDevice"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_purgeDevice"))
 }
 
 // PurgeDevice is an exported wrapper for the private method _purgeDevice.
@@ -351,7 +351,7 @@ func (i IOGPUMetalDevice) CanPurgeDevice() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_purgeDevice"))
 }
 func (i IOGPUMetalDevice) _removeResource(resource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_removeResource:"), resource)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_removeResource:"), resource)
 }
 
 // RemoveResource is an exported wrapper for the private method _removeResource.
@@ -369,7 +369,7 @@ func (i IOGPUMetalDevice) CanRemoveResource() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_removeResource:"))
 }
 func (i IOGPUMetalDevice) _setAcceleratorService(service objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_setAcceleratorService:"), service)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_setAcceleratorService:"), service)
 }
 
 // SetAcceleratorService is an exported wrapper for the private method _setAcceleratorService.
@@ -387,7 +387,7 @@ func (i IOGPUMetalDevice) CanSetAcceleratorService() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_setAcceleratorService:"))
 }
 func (i IOGPUMetalDevice) _setDeviceWrapper(wrapper objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("_setDeviceWrapper:"), wrapper)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("_setDeviceWrapper:"), wrapper)
 }
 
 // SetDeviceWrapper is an exported wrapper for the private method _setDeviceWrapper.
@@ -413,11 +413,11 @@ func (i IOGPUMetalDevice) AkResourceListPool() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalDevice) AllocBufferSubDataWithLengthOptionsAlignmentHeapIndexBufferIndexBufferOffset(length uint64, options uint64, alignment uint64, index *int16, index2 *int16, offset *uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:"), length, options, alignment, index, index2, offset)
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:"), length, options, alignment, index, index2, unsafe.Pointer(offset))
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalDevice) AllocBufferSubDataWithLengthOptionsAlignmentHeapIndexBufferIndexBufferOffsetParentAddressParentLength(length uint64, options uint64, alignment uint64, index *int16, index2 *int16, offset *uint64, address uint64, length2 uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:parentAddress:parentLength:"), length, options, alignment, index, index2, offset, address, length2)
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("allocBufferSubDataWithLength:options:alignment:heapIndex:bufferIndex:bufferOffset:parentAddress:parentLength:"), length, options, alignment, index, index2, unsafe.Pointer(offset), address, length2)
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalDevice) CmdBufArgsSize() uint32 {
@@ -425,23 +425,23 @@ func (i IOGPUMetalDevice) CmdBufArgsSize() uint32 {
 	return rv
 }
 func (i IOGPUMetalDevice) DeallocBufferSubDataHeapIndexBufferIndexBufferOffsetLength(data objectivec.IObject, index int16, index2 int16, offset uint64, length uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("deallocBufferSubData:heapIndex:bufferIndex:bufferOffset:length:"), data, index, index2, offset, length)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("deallocBufferSubData:heapIndex:bufferIndex:bufferOffset:length:"), data, index, index2, offset, length)
 }
 func (i IOGPUMetalDevice) DeviceRef() uintptr {
 	rv := objc.SendIfResponds[uintptr](i.ID, objc.Sel("deviceRef"))
 	return rv
 }
 func (i IOGPUMetalDevice) GetBuiltInGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getBuiltInGPUProperties:transferRate:"), gPUProperties, rate)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getBuiltInGPUProperties:transferRate:"), unsafe.Pointer(gPUProperties), unsafe.Pointer(rate))
 }
 func (i IOGPUMetalDevice) GetExternalGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getExternalGPUProperties:transferRate:"), gPUProperties, rate)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getExternalGPUProperties:transferRate:"), unsafe.Pointer(gPUProperties), unsafe.Pointer(rate))
 }
 func (i IOGPUMetalDevice) GetSlottedGPUPropertiesTransferRate(gPUProperties *uint64, rate *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getSlottedGPUProperties:transferRate:"), gPUProperties, rate)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getSlottedGPUProperties:transferRate:"), unsafe.Pointer(gPUProperties), unsafe.Pointer(rate))
 }
 func (i IOGPUMetalDevice) GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int32 {
-	rv := objc.SendIfResponds[int32](i.ID, objc.Sel("getSurfaceMode:width:height:forId:"), mode, width, height, id)
+	rv := objc.SendIfResponds[int32](i.ID, objc.Sel("getSurfaceMode:width:height:forId:"), unsafe.Pointer(mode), unsafe.Pointer(width), unsafe.Pointer(height), id)
 	return rv
 }
 func (i IOGPUMetalDevice) IndirectArgumentBufferDecodingData() objectivec.IObject {
@@ -477,7 +477,7 @@ func (i IOGPUMetalDevice) IsSlotted() bool {
 	return rv
 }
 func (i IOGPUMetalDevice) LaunchMappingThread() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("launchMappingThread"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("launchMappingThread"))
 }
 func (i IOGPUMetalDevice) NewAccelerationStructureWithBufferOffset(buffer objectivec.IObject, offset uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newAccelerationStructureWithBuffer:offset:"), buffer, offset)
@@ -586,23 +586,23 @@ func (i IOGPUMetalDevice) NewUncachedIOHandleWithURLError(url foundation.NSURL) 
 
 }
 func (i IOGPUMetalDevice) ReleasePeerConnection(connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("releasePeerConnection:"), connection)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("releasePeerConnection:"), connection)
 }
 func (i IOGPUMetalDevice) RetainPeerConnection(connection objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("retainPeerConnection:"), connection)
 	return rv
 }
 func (i IOGPUMetalDevice) SetComputePipelineStateCommandShmemSize(size uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setComputePipelineStateCommandShmemSize:"), size)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setComputePipelineStateCommandShmemSize:"), size)
 }
 func (i IOGPUMetalDevice) SetHwResourcePoolCount(pool []objectivec.IObject, count int32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setHwResourcePool:count:"), objc.CArray(pool), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setHwResourcePool:count:"), objc.CArray(pool), count)
 }
 func (i IOGPUMetalDevice) SetIndirectArgumentBufferDecodingData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setIndirectArgumentBufferDecodingData:"), data)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setIndirectArgumentBufferDecodingData:"), data)
 }
 func (i IOGPUMetalDevice) SetSegmentListShmemSize(size uint32) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setSegmentListShmemSize:"), size)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setSegmentListShmemSize:"), size)
 }
 func (i IOGPUMetalDevice) SupportsBackgroundAppRole() bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("supportsBackgroundAppRole"))
@@ -613,7 +613,7 @@ func (i IOGPUMetalDevice) SupportsResourceDetachBacking() bool {
 	return rv
 }
 func (i IOGPUMetalDevice) UpdateGPUSelectionProperties() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("updateGPUSelectionProperties"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("updateGPUSelectionProperties"))
 }
 func (i IOGPUMetalDevice) InitWithAcceleratorPort(port uint32) IOGPUMetalDevice {
 	rv := objc.SendIfResponds[IOGPUMetalDevice](i.ID, objc.Sel("initWithAcceleratorPort:"), port)
@@ -625,10 +625,10 @@ func (i IOGPUMetalDevice) InitWithAcceleratorPortOptions(port uint32, options ui
 }
 
 func (_IOGPUMetalDeviceClass IOGPUMetalDeviceClass) RegisterAcceleratorService(service objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_IOGPUMetalDeviceClass.class), objc.Sel("registerAcceleratorService:"), service)
+	objc.SendIfResponds[struct{}](objc.ID(_IOGPUMetalDeviceClass.class), objc.Sel("registerAcceleratorService:"), service)
 }
 func (_IOGPUMetalDeviceClass IOGPUMetalDeviceClass) RegisterDevices() {
-	objc.SendIfResponds[objc.ID](objc.ID(_IOGPUMetalDeviceClass.class), objc.Sel("registerDevices"))
+	objc.SendIfResponds[struct{}](objc.ID(_IOGPUMetalDeviceClass.class), objc.Sel("registerDevices"))
 }
 
 func (i IOGPUMetalDevice) AcceleratorPort() uint32 {

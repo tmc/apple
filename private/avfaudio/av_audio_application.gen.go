@@ -172,7 +172,7 @@ func NewAVAudioApplicationWithSpecification(specification objectivec.IObject) AV
 }
 
 func (a AVAudioApplication) PostNotificationNameUserInfo(name objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("postNotificationName:userInfo:"), name, info)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("postNotificationName:userInfo:"), name, info)
 }
 func (a AVAudioApplication) PrivateCallInputMuteHandlerBlockInputMutedIsTopDownMuteContext(block VoidHandler, muted bool, mute bool, context objectivec.IObject) objectivec.IObject {
 	_block0, _ := NewVoidBlock(block)
@@ -184,13 +184,13 @@ func (a AVAudioApplication) PrivateCreateAudioApplicationInServer(server objecti
 	return rv
 }
 func (a AVAudioApplication) PrivateEnableSystemMute(mute bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privateEnableSystemMute:"), mute)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privateEnableSystemMute:"), mute)
 }
 func (a AVAudioApplication) PrivateHandlePing() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privateHandlePing"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privateHandlePing"))
 }
 func (a AVAudioApplication) PrivateOptInToStemClickMuting() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("privateOptInToStemClickMuting"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("privateOptInToStemClickMuting"))
 }
 func (a AVAudioApplication) PrivateRecreateAudioApplicationInServer() bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateRecreateAudioApplicationInServer"))
@@ -267,7 +267,7 @@ func (a AVAudioApplication) PrivateUpdateAppPropertyValueContext(property object
 }
 func (a AVAudioApplication) RequestRecordPermissionWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("requestRecordPermissionWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("requestRecordPermissionWithCompletionHandler:"), _block0)
 }
 func (a AVAudioApplication) SessionIDs() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionIDs"))
@@ -316,8 +316,8 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) AppleTVSupportsEnhanceDi
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("appleTVSupportsEnhanceDialogue"))
 	return rv
 }
-func (_AVAudioApplicationClass AVAudioApplicationClass) CurrentRouteSupportsEnhanceDialogue(dialogue []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("currentRouteSupportsEnhanceDialogue:"), objectivec.IObjectSliceToNSArray(dialogue))
+func (_AVAudioApplicationClass AVAudioApplicationClass) CurrentRouteSupportsEnhanceDialogue(dialogue *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("currentRouteSupportsEnhanceDialogue:"), unsafe.Pointer(dialogue))
 	return rv
 }
 func (_AVAudioApplicationClass AVAudioApplicationClass) GetEnhanceDialogueLevelError() (int64, error) {
@@ -337,8 +337,8 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) IosDeviceSupportsEnhance
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("iosDeviceSupportsEnhanceDialogue"))
 	return rv
 }
-func (_AVAudioApplicationClass AVAudioApplicationClass) MuteRunningInputs(inputs []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVAudioApplicationClass.class), objc.Sel("muteRunningInputs:"), objectivec.IObjectSliceToNSArray(inputs))
+func (_AVAudioApplicationClass AVAudioApplicationClass) MuteRunningInputs(inputs *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVAudioApplicationClass.class), objc.Sel("muteRunningInputs:"), unsafe.Pointer(inputs))
 	return objectivec.Object{ID: rv}
 }
 func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialogueLevelError(level int64) (bool, error) {
@@ -367,8 +367,8 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialoguePrefer
 	return rv, nil
 
 }
-func (_AVAudioApplicationClass AVAudioApplicationClass) ToggleInputMute(mute []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("toggleInputMute:"), objectivec.IObjectSliceToNSArray(mute))
+func (_AVAudioApplicationClass AVAudioApplicationClass) ToggleInputMute(mute *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("toggleInputMute:"), unsafe.Pointer(mute))
 	return rv
 }
 func (_AVAudioApplicationClass AVAudioApplicationClass) VisionosDeviceSupportsEnhanceDialogue() bool {

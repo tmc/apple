@@ -164,7 +164,7 @@ func NewVMUOptionParser() VMUOptionParser {
 }
 
 func (v VMUOptionParser) ClearOptionDescriptions() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("clearOptionDescriptions"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("clearOptionDescriptions"))
 }
 func (v VMUOptionParser) ParseArgumentsWithBlock(arguments *int8, block VoidHandler) objectivec.IObject {
 	_block1, _ := NewVoidBlock(block)
@@ -177,21 +177,21 @@ func (v VMUOptionParser) ParseArgumentsArrayWithBlock(array objectivec.IObject, 
 	return objectivec.Object{ID: rv}
 }
 func (v VMUOptionParser) PrintOptionDescriptions(descriptions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("printOptionDescriptions:"), descriptions)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("printOptionDescriptions:"), descriptions)
 }
 func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, flags uint64, handler VoidHandler) {
 	_block6, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:flags:handler:"), name, name2, kind, name3, description, flags, _block6)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:flags:handler:"), name, name2, kind, name3, description, flags, _block6)
 }
 func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, handler VoidHandler) {
 	_block5, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:handler:"), name, name2, kind, name3, description, _block5)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:handler:"), name, name2, kind, name3, description, _block5)
 }
 func (v VMUOptionParser) Usage(usage objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("usage:"), usage)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("usage:"), usage)
 }
 func (v VMUOptionParser) UsageShouldExit(usage objectivec.IObject, exit bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("usage:shouldExit:"), usage, exit)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("usage:shouldExit:"), usage, exit)
 }
 
 func (v VMUOptionParser) AbortOnError() bool {

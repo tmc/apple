@@ -96,5 +96,5 @@ func NewVZScreenCoordinatePointingDeviceWithTypeVirtualMachinePointingDeviceInde
 }
 
 func (v VZScreenCoordinatePointingDevice) SendPointerEvents(events objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendPointerEvents:"), events)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendPointerEvents:"), events)
 }

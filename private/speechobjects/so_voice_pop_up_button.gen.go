@@ -133,10 +133,10 @@ func NewSOVoicePopUpButtonWithCoder(coder objectivec.IObject) SOVoicePopUpButton
 }
 
 func (s SOVoicePopUpButton) _forcePopupsToAdoptCachedMenuExceptPopUp(up objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_forcePopupsToAdoptCachedMenuExceptPopUp:"), up)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_forcePopupsToAdoptCachedMenuExceptPopUp:"), up)
 }
 func (s SOVoicePopUpButton) _handleSpeechDataInstallationNotification() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleSpeechDataInstallationNotification"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleSpeechDataInstallationNotification"))
 }
 
 // HandleSpeechDataInstallationNotification is an exported wrapper for the private method _handleSpeechDataInstallationNotification.
@@ -172,7 +172,7 @@ func (s SOVoicePopUpButton) CanPreviouslyChosenVoiceIdentifier() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_previouslyChosenVoiceIdentifier"))
 }
 func (s SOVoicePopUpButton) _setPreviouslyChosenVoiceIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_setPreviouslyChosenVoiceIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_setPreviouslyChosenVoiceIdentifier:"), identifier)
 }
 
 // SetPreviouslyChosenVoiceIdentifier is an exported wrapper for the private method _setPreviouslyChosenVoiceIdentifier.
@@ -208,7 +208,7 @@ func (s SOVoicePopUpButton) CanStatusStringForActiveDownloads() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_statusStringForActiveDownloads"))
 }
 func (s SOVoicePopUpButton) _updateDownloadStatusFields() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateDownloadStatusFields"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateDownloadStatusFields"))
 }
 
 // UpdateDownloadStatusFields is an exported wrapper for the private method _updateDownloadStatusFields.
@@ -226,10 +226,10 @@ func (s SOVoicePopUpButton) CanUpdateDownloadStatusFields() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateDownloadStatusFields"))
 }
 func (s SOVoicePopUpButton) AddExcludedIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addExcludedIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addExcludedIdentifier:"), identifier)
 }
 func (s SOVoicePopUpButton) BuildPopUpButtonWithSelectVoiceIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("buildPopUpButtonWithSelectVoiceIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("buildPopUpButtonWithSelectVoiceIdentifier:"), identifier)
 }
 func (s SOVoicePopUpButton) IsSelectedVoiceAppropriateForCurrentLanguageWithUserConfirmationParentWindowForSheet(confirmation bool, sheet objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isSelectedVoiceAppropriateForCurrentLanguageWithUserConfirmation:parentWindowForSheet:"), confirmation, sheet)
@@ -240,17 +240,17 @@ func (s SOVoicePopUpButton) SelectedVoiceAttributes() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SOVoicePopUpButton) SetAllowSystemVoiceChoice(choice bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setAllowSystemVoiceChoice:"), choice)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAllowSystemVoiceChoice:"), choice)
 }
 func (s SOVoicePopUpButton) SetShowIndividualVoiceQualities(qualities bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setShowIndividualVoiceQualities:"), qualities)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setShowIndividualVoiceQualities:"), qualities)
 }
 func (s SOVoicePopUpButton) SetSystemVoiceLocalizedTextMenuItemTag(text objectivec.IObject, tag int64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSystemVoiceLocalizedText:menuItemTag:"), text, tag)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSystemVoiceLocalizedText:menuItemTag:"), text, tag)
 }
 
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) _forceAllVoicePopupsToUpdate() {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("_forceAllVoicePopupsToUpdate"))
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("_forceAllVoicePopupsToUpdate"))
 }
 
 // ForceAllVoicePopupsToUpdate is an exported wrapper for the private method _forceAllVoicePopupsToUpdate.
@@ -268,7 +268,7 @@ func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) CanForceAllVoicePopupsTo
 	return objc.RespondsToSelector(objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("_forceAllVoicePopupsToUpdate"))
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) _startDelayedForceAllVoicePopupsToUpdate() {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("_startDelayedForceAllVoicePopupsToUpdate"))
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("_startDelayedForceAllVoicePopupsToUpdate"))
 }
 
 // StartDelayedForceAllVoicePopupsToUpdate is an exported wrapper for the private method _startDelayedForceAllVoicePopupsToUpdate.
@@ -286,20 +286,20 @@ func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) CanStartDelayedForceAllV
 	return objc.RespondsToSelector(objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("_startDelayedForceAllVoicePopupsToUpdate"))
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) AddExcludedVoiceIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("addExcludedVoiceIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("addExcludedVoiceIdentifier:"), identifier)
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) AddRequiredVoiceIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("addRequiredVoiceIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("addRequiredVoiceIdentifier:"), identifier)
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) BuildSharedVoicesMenuShowingVOVoices(vOVoices bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("buildSharedVoicesMenuShowingVOVoices:"), vOVoices)
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("buildSharedVoicesMenuShowingVOVoices:"), vOVoices)
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) DisplayNameForGender(gender objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("displayNameForGender:"), gender)
 	return objectivec.Object{ID: rv}
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) ForcePopupsToAdoptCachedMenuExceptPopUp(up objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("forcePopupsToAdoptCachedMenuExceptPopUp:"), up)
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("forcePopupsToAdoptCachedMenuExceptPopUp:"), up)
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) IsRequiredVoiceIdentifier(identifier objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("isRequiredVoiceIdentifier:"), identifier)
@@ -310,10 +310,10 @@ func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) IsSiriVoiceIdentifier(id
 	return rv
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) RemoveRequiredVoiceIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("removeRequiredVoiceIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("removeRequiredVoiceIdentifier:"), identifier)
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) SetFallbackVoiceIdentifier(identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("setFallbackVoiceIdentifier:"), identifier)
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("setFallbackVoiceIdentifier:"), identifier)
 }
 func (_SOVoicePopUpButtonClass SOVoicePopUpButtonClass) ShouldExcludeVoiceIdentifier(identifier objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_SOVoicePopUpButtonClass.class), objc.Sel("shouldExcludeVoiceIdentifier:"), identifier)

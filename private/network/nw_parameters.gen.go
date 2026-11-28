@@ -587,10 +587,10 @@ func NewNWParametersWithParameters(parameters objectivec.IObject) NWParameters {
 }
 
 func (n NWParameters) AvoidNetworkAgentWithDomainType(domain objectivec.IObject, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("avoidNetworkAgentWithDomain:type:"), domain, type_)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("avoidNetworkAgentWithDomain:type:"), domain, type_)
 }
 func (n NWParameters) AvoidNetworkAgentWithUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("avoidNetworkAgentWithUUID:"), uuid)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("avoidNetworkAgentWithUUID:"), uuid)
 }
 func (n NWParameters) CopyCParameters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](n.ID, objc.Sel("copyCParameters"))
@@ -613,7 +613,7 @@ func (n NWParameters) DescriptionWithIndentShowFullContent(indent int32, content
 	return objectivec.Object{ID: rv}
 }
 func (n NWParameters) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (n NWParameters) HasDelegatedPIDForOriginatingPID(pid int32) bool {
 	rv := objc.SendIfResponds[bool](n.ID, objc.Sel("hasDelegatedPIDForOriginatingPID:"), pid)
@@ -640,37 +640,37 @@ func (n NWParameters) HasRequiredNetworkAgents() bool {
 	return rv
 }
 func (n NWParameters) PreferNetworkAgentWithDomainType(domain objectivec.IObject, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("preferNetworkAgentWithDomain:type:"), domain, type_)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("preferNetworkAgentWithDomain:type:"), domain, type_)
 }
 func (n NWParameters) PreferNetworkAgentWithUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("preferNetworkAgentWithUUID:"), uuid)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("preferNetworkAgentWithUUID:"), uuid)
 }
 func (n NWParameters) ProhibitInterface(interface_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("prohibitInterface:"), interface_)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("prohibitInterface:"), interface_)
 }
 func (n NWParameters) ProhibitInterfaceSubtype(subtype int64) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("prohibitInterfaceSubtype:"), subtype)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("prohibitInterfaceSubtype:"), subtype)
 }
 func (n NWParameters) ProhibitInterfaceType(type_ int64) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("prohibitInterfaceType:"), type_)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("prohibitInterfaceType:"), type_)
 }
 func (n NWParameters) ProhibitNetworkAgentWithUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("prohibitNetworkAgentWithUUID:"), uuid)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("prohibitNetworkAgentWithUUID:"), uuid)
 }
 func (n NWParameters) ProhibitNetworkAgentsWithDomainType(domain objectivec.IObject, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("prohibitNetworkAgentsWithDomain:type:"), domain, type_)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("prohibitNetworkAgentsWithDomain:type:"), domain, type_)
 }
 func (n NWParameters) RequireNetworkAgentWithDomainType(domain objectivec.IObject, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("requireNetworkAgentWithDomain:type:"), domain, type_)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("requireNetworkAgentWithDomain:type:"), domain, type_)
 }
 func (n NWParameters) RequireNetworkAgentWithUUID(uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("requireNetworkAgentWithUUID:"), uuid)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("requireNetworkAgentWithUUID:"), uuid)
 }
 func (n NWParameters) SetInitialDataPayload(payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("setInitialDataPayload:"), payload)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setInitialDataPayload:"), payload)
 }
 func (n NWParameters) SetSourceApplicationWithBundleID(id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](n.ID, objc.Sel("setSourceApplicationWithBundleID:"), id)
+	objc.SendIfResponds[struct{}](n.ID, objc.Sel("setSourceApplicationWithBundleID:"), id)
 }
 func (n NWParameters) TlsVersionWithSSLProtocol(sSLProtocol int32) uint16 {
 	rv := objc.SendIfResponds[uint16](n.ID, objc.Sel("tlsVersionWithSSLProtocol:"), sSLProtocol)

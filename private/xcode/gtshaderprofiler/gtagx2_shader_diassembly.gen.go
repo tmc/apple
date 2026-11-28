@@ -158,7 +158,7 @@ func NewGTAGX2ShaderDiassemblyWithOpcodeOpcodeTypeOpcodeMaskAddressDiassemblyBin
 }
 
 func (g GTAGX2ShaderDiassembly) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTAGX2ShaderDiassembly) InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderDiassembly {
 	rv := objc.SendIfResponds[GTAGX2ShaderDiassembly](g.ID, objc.Sel("initWithCoder:"), coder)

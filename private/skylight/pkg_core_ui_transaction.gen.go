@@ -129,7 +129,7 @@ func (p PKGCoreUITransaction) CanLayerUpdateKeyForOptions() bool {
 func (p PKGCoreUITransaction) _scheduleRendererWorkMainThreadWork(work VoidHandler, work2 VoidHandler) {
 	_block0, _ := NewVoidBlock(work)
 	_block1, _ := NewVoidBlock(work2)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_scheduleRendererWork:mainThreadWork:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_scheduleRendererWork:mainThreadWork:"), _block0, _block1)
 }
 
 // ScheduleRendererWorkMainThreadWork is an exported wrapper for the private method _scheduleRendererWorkMainThreadWork.
@@ -147,11 +147,11 @@ func (p PKGCoreUITransaction) CanScheduleRendererWorkMainThreadWork() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_scheduleRendererWork:mainThreadWork:"))
 }
 func (p PKGCoreUITransaction) Commit() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("commit"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("commit"))
 }
 func (p PKGCoreUITransaction) UpdateLayerKeyRendererWork(layer objectivec.IObject, key objectivec.IObject, work VoidHandler) {
 	_block2, _ := NewVoidBlock(work)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateLayer:key:rendererWork:"), layer, key, _block2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateLayer:key:rendererWork:"), layer, key, _block2)
 }
 func (p PKGCoreUITransaction) InitWithThemeUseAX(theme uint32, ax bool) PKGCoreUITransaction {
 	rv := objc.SendIfResponds[PKGCoreUITransaction](p.ID, objc.Sel("initWithTheme:useAX:"), theme, ax)

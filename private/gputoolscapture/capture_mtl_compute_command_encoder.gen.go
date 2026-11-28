@@ -263,29 +263,29 @@ type ICaptureMTLComputeCommandEncoder interface {
 	SetBufferWithOffsetAttributeStrideAtIndex(buffer objectivec.IObject, offset uint64, stride uint64, index uint64)
 	SetBufferOffsetAtIndex(offset uint64, index uint64)
 	SetBufferOffsetAttributeStrideAtIndex(offset uint64, stride uint64, index uint64)
-	SetBuffersOffsetsAttributeStridesWithRange(buffers []objectivec.IObject, offsets *uint64, strides *uint64, range_ foundation.NSRange)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsAttributeStridesWithRange(buffers *objc.ID, offsets *uint64, strides *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetBytesLengthAtIndex(bytes []byte, index uint64)
 	SetBytesLengthAttributeStrideAtIndex(bytes []byte, stride uint64, index uint64)
 	SetComputePipelineState(state objectivec.IObject)
 	SetImageblockWidthHeight(width uint64, height uint64)
 	SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	SetSamplerStateAtIndex(state objectivec.IObject, index uint64)
 	SetSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64)
-	SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
-	SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange)
+	SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange)
+	SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange)
 	SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64)
 	SetSubstream(substream uint32)
 	SetTextureAtIndex(texture objectivec.IObject, index uint64)
-	SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange)
+	SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange)
 	SetThreadgroupDistributionMode(mode int64)
 	SetThreadgroupDistributionModeWithClusterGroupIndex(index uint32)
 	SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64)
 	SetThreadgroupPackingDisabled(disabled bool)
 	SetToolsDispatchBufferSPIAtIndex(spi uint64, index uint64)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 	SignalProgress(progress uint32)
 	StreamReference() uint64
 	Touch()
@@ -335,16 +335,16 @@ func NewCaptureMTLComputeCommandEncoderWithBaseObjectCaptureCommandBuffer(object
 }
 
 func (c CaptureMTLComputeCommandEncoder) BarrierAfterQueueStagesBeforeStages(stages uint64, stages2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
 }
 func (c CaptureMTLComputeCommandEncoder) BeginVirtualSubstream() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("beginVirtualSubstream"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("beginVirtualSubstream"))
 }
 func (c CaptureMTLComputeCommandEncoder) DispatchThreadsWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dispatchThreadsWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dispatchThreadsWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)
 }
 func (c CaptureMTLComputeCommandEncoder) EnableNullBufferBinds(binds bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enableNullBufferBinds:"), binds)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enableNullBufferBinds:"), binds)
 }
 func (c CaptureMTLComputeCommandEncoder) EncodeEndDoWhileOffsetComparisonReferenceValue(while objectivec.IObject, offset uint64, comparison uint64, value uint32) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("encodeEndDoWhile:offset:comparison:referenceValue:"), while, offset, comparison, value)
@@ -359,43 +359,43 @@ func (c CaptureMTLComputeCommandEncoder) EncodeEndWhile() bool {
 	return rv
 }
 func (c CaptureMTLComputeCommandEncoder) EncodeStartDoWhile() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeStartDoWhile"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeStartDoWhile"))
 }
 func (c CaptureMTLComputeCommandEncoder) EncodeStartElse() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeStartElse"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeStartElse"))
 }
 func (c CaptureMTLComputeCommandEncoder) EncodeStartIfOffsetComparisonReferenceValue(if_ objectivec.IObject, offset uint64, comparison uint64, value uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeStartIf:offset:comparison:referenceValue:"), if_, offset, comparison, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeStartIf:offset:comparison:referenceValue:"), if_, offset, comparison, value)
 }
 func (c CaptureMTLComputeCommandEncoder) EncodeStartWhileOffsetComparisonReferenceValue(while objectivec.IObject, offset uint64, comparison uint64, value uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeStartWhile:offset:comparison:referenceValue:"), while, offset, comparison, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeStartWhile:offset:comparison:referenceValue:"), while, offset, comparison, value)
 }
 func (c CaptureMTLComputeCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTLComputeCommandEncoder) EndVirtualSubstream() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endVirtualSubstream"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endVirtualSubstream"))
 }
 func (c CaptureMTLComputeCommandEncoder) ExecuteCommandsInBufferIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:indirectBufferOffset:"), buffer, buffer2, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:indirectBufferOffset:"), buffer, buffer2, offset)
 }
 func (c CaptureMTLComputeCommandEncoder) ExecuteCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (c CaptureMTLComputeCommandEncoder) InsertCompressedTextureReinterpretationFlush() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertCompressedTextureReinterpretationFlush"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertCompressedTextureReinterpretationFlush"))
 }
 func (c CaptureMTLComputeCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTLComputeCommandEncoder) InsertSplit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertSplit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertSplit"))
 }
 func (c CaptureMTLComputeCommandEncoder) MemoryBarrierWithResourcesCount(resources []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("memoryBarrierWithResources:count:"), objc.CArray(resources), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("memoryBarrierWithResources:count:"), objc.CArray(resources), count)
 }
 func (c CaptureMTLComputeCommandEncoder) MemoryBarrierWithScope(scope uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("memoryBarrierWithScope:"), scope)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("memoryBarrierWithScope:"), scope)
 }
 func (c CaptureMTLComputeCommandEncoder) NewKernelDebugInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newKernelDebugInfo"))
@@ -410,136 +410,136 @@ func (c CaptureMTLComputeCommandEncoder) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLComputeCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLComputeCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLComputeCommandEncoder) SampleCountersInBufferAtSampleIndexWithBarrier(buffer objectivec.IObject, index uint64, barrier bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("sampleCountersInBuffer:atSampleIndex:withBarrier:"), buffer, index, barrier)
 }
 func (c CaptureMTLComputeCommandEncoder) SetAccelerationStructureAtBufferIndex(structure objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setAccelerationStructure:atBufferIndex:"), structure, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setAccelerationStructure:atBufferIndex:"), structure, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetBufferWithOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetBufferWithOffsetAttributeStrideAtIndex(buffer objectivec.IObject, offset uint64, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffer:offset:attributeStride:atIndex:"), buffer, offset, stride, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetBufferOffsetAtIndex(offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBufferOffset:atIndex:"), offset, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBufferOffset:atIndex:"), offset, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetBufferOffsetAttributeStrideAtIndex(offset uint64, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBufferOffset:attributeStride:atIndex:"), offset, stride, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBufferOffset:attributeStride:atIndex:"), offset, stride, index)
 }
-func (c CaptureMTLComputeCommandEncoder) SetBuffersOffsetsAttributeStridesWithRange(buffers []objectivec.IObject, offsets *uint64, strides *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffers:offsets:attributeStrides:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, strides, range_)
+func (c CaptureMTLComputeCommandEncoder) SetBuffersOffsetsAttributeStridesWithRange(buffers *objc.ID, offsets *uint64, strides *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffers:offsets:attributeStrides:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), unsafe.Pointer(strides), range_)
 }
-func (c CaptureMTLComputeCommandEncoder) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (c CaptureMTLComputeCommandEncoder) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (c CaptureMTLComputeCommandEncoder) SetBytesLengthAtIndex(bytes []byte, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBytes:length:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBytes:length:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetBytesLengthAttributeStrideAtIndex(bytes []byte, stride uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setBytes:length:attributeStride:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), stride, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setBytes:length:attributeStride:atIndex:"), objc.BytesPointer(bytes), uint(len(bytes)), stride, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetComputePipelineState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setComputePipelineState:"), state)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setComputePipelineState:"), state)
 }
 func (c CaptureMTLComputeCommandEncoder) SetImageblockWidthHeight(width uint64, height uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setImageblockWidth:height:"), width, height)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setImageblockWidth:height:"), width, height)
 }
 func (c CaptureMTLComputeCommandEncoder) SetIntersectionFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setIntersectionFunctionTable:atBufferIndex:"), table, index)
 }
-func (c CaptureMTLComputeCommandEncoder) SetIntersectionFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (c CaptureMTLComputeCommandEncoder) SetIntersectionFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setIntersectionFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (c CaptureMTLComputeCommandEncoder) SetSamplerStateAtIndex(state objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSamplerState:atIndex:"), state, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetSamplerStateLodMinClampLodMaxClampAtIndex(state objectivec.IObject, clamp float32, clamp2 float32, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSamplerState:lodMinClamp:lodMaxClamp:atIndex:"), state, clamp, clamp2, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSamplerState:lodMinClamp:lodMaxClamp:atIndex:"), state, clamp, clamp2, index)
 }
-func (c CaptureMTLComputeCommandEncoder) SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states []objectivec.IObject, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), objectivec.IObjectSliceToNSArray(states), clamps, clamps2, range_)
+func (c CaptureMTLComputeCommandEncoder) SetSamplerStatesLodMinClampsLodMaxClampsWithRange(states *objc.ID, clamps *float32, clamps2 *float32, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:"), unsafe.Pointer(states), clamps, clamps2, range_)
 }
-func (c CaptureMTLComputeCommandEncoder) SetSamplerStatesWithRange(states []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSamplerStates:withRange:"), objectivec.IObjectSliceToNSArray(states), range_)
+func (c CaptureMTLComputeCommandEncoder) SetSamplerStatesWithRange(states *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSamplerStates:withRange:"), unsafe.Pointer(states), range_)
 }
 func (c CaptureMTLComputeCommandEncoder) SetStageInRegionWithIndirectBufferIndirectBufferOffset(buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setStageInRegionWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setStageInRegionWithIndirectBuffer:indirectBufferOffset:"), buffer, offset)
 }
 func (c CaptureMTLComputeCommandEncoder) SetSubstream(substream uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSubstream:"), substream)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSubstream:"), substream)
 }
 func (c CaptureMTLComputeCommandEncoder) SetTextureAtIndex(texture objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setTexture:atIndex:"), texture, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setTexture:atIndex:"), texture, index)
 }
-func (c CaptureMTLComputeCommandEncoder) SetTexturesWithRange(textures []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setTextures:withRange:"), objectivec.IObjectSliceToNSArray(textures), range_)
+func (c CaptureMTLComputeCommandEncoder) SetTexturesWithRange(textures *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setTextures:withRange:"), unsafe.Pointer(textures), range_)
 }
 func (c CaptureMTLComputeCommandEncoder) SetThreadgroupDistributionMode(mode int64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setThreadgroupDistributionMode:"), mode)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setThreadgroupDistributionMode:"), mode)
 }
 func (c CaptureMTLComputeCommandEncoder) SetThreadgroupDistributionModeWithClusterGroupIndex(index uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setThreadgroupDistributionModeWithClusterGroupIndex:"), index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setThreadgroupDistributionModeWithClusterGroupIndex:"), index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetThreadgroupPackingDisabled(disabled bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setThreadgroupPackingDisabled:"), disabled)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setThreadgroupPackingDisabled:"), disabled)
 }
 func (c CaptureMTLComputeCommandEncoder) SetToolsDispatchBufferSPIAtIndex(spi uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setToolsDispatchBufferSPI:atIndex:"), spi, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setToolsDispatchBufferSPI:atIndex:"), spi, index)
 }
 func (c CaptureMTLComputeCommandEncoder) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (c CaptureMTLComputeCommandEncoder) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (c CaptureMTLComputeCommandEncoder) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (c CaptureMTLComputeCommandEncoder) SignalProgress(progress uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("signalProgress:"), progress)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("signalProgress:"), progress)
 }
 func (c CaptureMTLComputeCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLComputeCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateFence:"), fence)
 }
 func (c CaptureMTLComputeCommandEncoder) UseHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useHeap:"), heap)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useHeap:"), heap)
 }
 func (c CaptureMTLComputeCommandEncoder) UseHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useHeaps:count:"), objc.CArray(heaps), count)
 }
 func (c CaptureMTLComputeCommandEncoder) UseResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResidencySet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResidencySet:"), set)
 }
 func (c CaptureMTLComputeCommandEncoder) UseResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResidencySets:count:"), objc.CArray(sets), count)
 }
 func (c CaptureMTLComputeCommandEncoder) UseResourceUsage(resource objectivec.IObject, usage uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResource:usage:"), resource, usage)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResource:usage:"), resource, usage)
 }
 func (c CaptureMTLComputeCommandEncoder) UseResourceGroupUsage(group objectivec.IObject, usage uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResourceGroup:usage:"), group, usage)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResourceGroup:usage:"), group, usage)
 }
 func (c CaptureMTLComputeCommandEncoder) UseResourcesCountUsage(resources []objectivec.IObject, count uint64, usage uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("useResources:count:usage:"), objc.CArray(resources), count, usage)
 }
 func (c CaptureMTLComputeCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForFence:"), fence)
 }
 func (c CaptureMTLComputeCommandEncoder) WaitForProgress(progress uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForProgress:"), progress)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForProgress:"), progress)
 }
 func (c CaptureMTLComputeCommandEncoder) WaitForVirtualSubstream(substream uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForVirtualSubstream:"), substream)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForVirtualSubstream:"), substream)
 }
 func (c CaptureMTLComputeCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLComputeCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTLComputeCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

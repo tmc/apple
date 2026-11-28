@@ -348,7 +348,7 @@ func (a ANEVirtualClient) CopyAllModelFilesDictionaryIoSurfaceRefs(files objecti
 	return rv
 }
 func (a ANEVirtualClient) CopyDictionaryToIOSurfaceCopiedDataSizeCreatedIOSID(iOSurface objectivec.IObject, size *uint64, iosid *uint32) iosurface.IOSurfaceRef {
-	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyDictionaryToIOSurface:copiedDataSize:createdIOSID:"), iOSurface, size, iosid)
+	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyDictionaryToIOSurface:copiedDataSize:createdIOSID:"), iOSurface, unsafe.Pointer(size), unsafe.Pointer(iosid))
 	return iosurface.IOSurfaceRef(rv)
 }
 func (a ANEVirtualClient) CopyErrorValue(value *VMData) {
@@ -380,11 +380,11 @@ func (a ANEVirtualClient) CopyOptionsVmData(options objectivec.IObject, data *VM
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("copyOptions:vmData:"), options, unsafe.Pointer(data))
 }
 func (a ANEVirtualClient) CopyToIOSurfaceLengthIoSID(iOSurface objectivec.IObject, length uint64, sid *uint32) iosurface.IOSurfaceRef {
-	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyToIOSurface:length:ioSID:"), iOSurface, length, sid)
+	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyToIOSurface:length:ioSID:"), iOSurface, length, unsafe.Pointer(sid))
 	return iosurface.IOSurfaceRef(rv)
 }
 func (a ANEVirtualClient) CopyToIOSurfaceSizeIoSID(iOSurface string, size uint64, sid *uint32) iosurface.IOSurfaceRef {
-	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyToIOSurface:size:ioSID:"), unsafe.Pointer(unsafe.StringData(iOSurface+"\x00")), size, sid)
+	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](a.ID, objc.Sel("copyToIOSurface:size:ioSID:"), unsafe.Pointer(unsafe.StringData(iOSurface+"\x00")), size, unsafe.Pointer(sid))
 	return iosurface.IOSurfaceRef(rv)
 }
 func (a ANEVirtualClient) DoEvaluateWithModelOptionsRequestQosCompletionEventError(model objectivec.IObject, options objectivec.IObject, request objectivec.IObject, qos uint32, event objectivec.IObject) (bool, error) {
@@ -646,11 +646,11 @@ func (_ANEVirtualClientClass ANEVirtualClientClass) CopyDictionaryDataToStructDi
 	objc.SendIfResponds[struct{}](objc.ID(_ANEVirtualClientClass.class), objc.Sel("copyDictionaryDataToStruct:dictionary:"), unsafe.Pointer(struct_), dictionary)
 }
 func (_ANEVirtualClientClass ANEVirtualClientClass) CopyLLIRBundleToIOSurfaceWrittenDataSize(iOSurface objectivec.IObject, size *uint64) iosurface.IOSurfaceRef {
-	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](objc.ID(_ANEVirtualClientClass.class), objc.Sel("copyLLIRBundleToIOSurface:writtenDataSize:"), iOSurface, size)
+	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](objc.ID(_ANEVirtualClientClass.class), objc.Sel("copyLLIRBundleToIOSurface:writtenDataSize:"), iOSurface, unsafe.Pointer(size))
 	return iosurface.IOSurfaceRef(rv)
 }
 func (_ANEVirtualClientClass ANEVirtualClientClass) CreateIOSurfaceIoSID(iOSurface uint64, sid *uint32) iosurface.IOSurfaceRef {
-	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](objc.ID(_ANEVirtualClientClass.class), objc.Sel("createIOSurface:ioSID:"), iOSurface, sid)
+	rv := objc.SendIfResponds[iosurface.IOSurfaceRef](objc.ID(_ANEVirtualClientClass.class), objc.Sel("createIOSurface:ioSID:"), iOSurface, unsafe.Pointer(sid))
 	return iosurface.IOSurfaceRef(rv)
 }
 func (_ANEVirtualClientClass ANEVirtualClientClass) DictionaryGetInt64ForKeyKey(key corefoundation.CFDictionaryRef, key2 corefoundation.CFStringRef) int64 {

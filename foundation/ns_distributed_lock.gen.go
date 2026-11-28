@@ -258,7 +258,7 @@ func (d NSDistributedLock) TryLock() bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistributedLock/break()
 func (d NSDistributedLock) BreakLock() {
-	objc.Send[objc.ID](d.ID, objc.Sel("breakLock"))
+	objc.Send[struct{}](d.ID, objc.Sel("breakLock"))
 }
 
 // Relinquishes the receiver.
@@ -272,7 +272,7 @@ func (d NSDistributedLock) BreakLock() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDistributedLock/unlock()
 func (d NSDistributedLock) Unlock() {
-	objc.Send[objc.ID](d.ID, objc.Sel("unlock"))
+	objc.Send[struct{}](d.ID, objc.Sel("unlock"))
 }
 
 // Returns an [NSDistributedLock] object initialized to use as the locking

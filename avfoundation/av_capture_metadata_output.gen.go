@@ -180,7 +180,7 @@ func NewCaptureMetadataOutput() AVCaptureMetadataOutput {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureMetadataOutput/setMetadataObjectsDelegate(_:queue:)
 func (c AVCaptureMetadataOutput) SetMetadataObjectsDelegateQueue(objectsDelegate AVCaptureMetadataOutputObjectsDelegate, objectsCallbackQueue dispatch.Queue) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setMetadataObjectsDelegate:queue:"), objectsDelegate, uintptr(objectsCallbackQueue.Handle()))
+	objc.Send[struct{}](c.ID, objc.Sel("setMetadataObjectsDelegate:queue:"), objectsDelegate, uintptr(objectsCallbackQueue.Handle()))
 }
 
 // An array of strings identifying the types of metadata objects that can be

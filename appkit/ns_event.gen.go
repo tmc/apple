@@ -335,7 +335,7 @@ type INSEvent interface {
 	// The event location in the base coordinate system of the associated window.
 	LocationInWindow() corefoundation.CGPoint
 	// The time when the event occurred in seconds since system startup.
-	Timestamp() foundation.NSTimeInterval
+	Timestamp() foundation.TimeInterval
 	// The window object associated with the event.
 	Window() INSWindow
 	// The identifier for the window device associated with the event.
@@ -694,7 +694,7 @@ func (e NSEvent) CharactersByApplyingModifiers(modifiers NSEventModifierFlags) s
 // [NSEvent.Phase]: https://developer.apple.com/documentation/AppKit/NSEvent/Phase-swift.struct
 func (e NSEvent) TrackSwipeEventWithOptionsDampenAmountThresholdMinMaxUsingHandler(options NSEventSwipeTrackingOptions, minDampenThreshold float64, maxDampenThreshold float64, trackingHandler Float64NSEventPhaseBoolBoolHandler) {
 	_block3, _ := NewFloat64NSEventPhaseBoolBoolBlock(trackingHandler)
-	objc.Send[objc.ID](e.ID, objc.Sel("trackSwipeEventWithOptions:dampenAmountThresholdMin:max:usingHandler:"), options, minDampenThreshold, maxDampenThreshold, _block3)
+	objc.Send[struct{}](e.ID, objc.Sel("trackSwipeEventWithOptions:dampenAmountThresholdMin:max:usingHandler:"), options, minDampenThreshold, maxDampenThreshold, _block3)
 }
 
 // Returns the touch objects associated with the specified phase.
@@ -806,7 +806,7 @@ func (e NSEvent) InitWithCoder(coder foundation.INSCoder) NSEvent {
 	return rv
 }
 func (e NSEvent) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns a new event object that describes a key event.
@@ -994,7 +994,7 @@ func (_NSEventClass NSEventClass) OtherEventWithTypeLocationModifierFlagsTimesta
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/startPeriodicEvents(afterDelay:withPeriod:)
 func (_NSEventClass NSEventClass) StartPeriodicEventsAfterDelayWithPeriod(delay foundation.NSTimeInterval, period foundation.NSTimeInterval) {
-	objc.Send[objc.ID](objc.ID(_NSEventClass.class), objc.Sel("startPeriodicEventsAfterDelay:withPeriod:"), delay, period)
+	objc.Send[struct{}](objc.ID(_NSEventClass.class), objc.Sel("startPeriodicEventsAfterDelay:withPeriod:"), delay, period)
 }
 
 // Stops generating periodic events for the current thread and discards any
@@ -1007,7 +1007,7 @@ func (_NSEventClass NSEventClass) StartPeriodicEventsAfterDelayWithPeriod(delay 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/stopPeriodicEvents()
 func (_NSEventClass NSEventClass) StopPeriodicEvents() {
-	objc.Send[objc.ID](objc.ID(_NSEventClass.class), objc.Sel("stopPeriodicEvents"))
+	objc.Send[struct{}](objc.ID(_NSEventClass.class), objc.Sel("stopPeriodicEvents"))
 }
 
 // Installs an event monitor that receives copies of events the system posts
@@ -1141,7 +1141,7 @@ func (_NSEventClass NSEventClass) AddLocalMonitorForEventsMatchingMaskHandler(ma
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/removeMonitor(_:)
 func (_NSEventClass NSEventClass) RemoveMonitor(eventMonitor objectivec.IObject) {
-	objc.Send[objc.ID](objc.ID(_NSEventClass.class), objc.Sel("removeMonitor:"), eventMonitor)
+	objc.Send[struct{}](objc.ID(_NSEventClass.class), objc.Sel("removeMonitor:"), eventMonitor)
 }
 
 // The event’s type.
@@ -1211,9 +1211,9 @@ func (e NSEvent) LocationInWindow() corefoundation.CGPoint {
 // The time when the event occurred in seconds since system startup.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/timestamp
-func (e NSEvent) Timestamp() foundation.NSTimeInterval {
+func (e NSEvent) Timestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](e.ID, objc.Sel("timestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The window object associated with the event.
@@ -1275,7 +1275,7 @@ func (e NSEvent) EventRef() unsafe.Pointer {
 //
 // [CGEvent]: https://developer.apple.com/documentation/CoreGraphics/CGEvent
 func (e NSEvent) CGEvent() coregraphics.CGEvent {
-	rv := objc.Send[coregraphics.CGEvent](e.ID, objc.Sel("CGEvent"))
+	rv := objc.Send[coregraphics.CGEventRef](e.ID, objc.Sel("CGEvent"))
 	return coregraphics.CGEvent(rv)
 }
 

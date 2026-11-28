@@ -132,25 +132,25 @@ func NewDTGPUAPSCounterSourceWithSourceSourceGroupSelectsSourceIndexProfile(sour
 }
 
 func (d DTGPUAPSCounterSource) PullAndDrainCounters() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pullAndDrainCounters"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pullAndDrainCounters"))
 }
 func (d DTGPUAPSCounterSource) RequestVendorFeatures(request uint64, features objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("request:vendorFeatures:"), request, features)
 	return rv
 }
 func (d DTGPUAPSCounterSource) Resume() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resume"))
 }
 func (d DTGPUAPSCounterSource) SampleAPS(aps VoidHandler) {
 	_block0, _ := NewVoidBlock(aps)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleAPS:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleAPS:"), _block0)
 }
 func (d DTGPUAPSCounterSource) SampleCountersCallback(counters uint64, callback VoidHandler) {
 	_block1, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sampleCounters:callback:"), counters, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleCounters:callback:"), counters, _block1)
 }
 func (d DTGPUAPSCounterSource) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTGPUAPSCounterSource) InitWithSourceSourceGroupSelectsSourceIndexProfile(source objectivec.IObject, group objectivec.IObject, selects objectivec.IObject, index uint32, profile uint64) DTGPUAPSCounterSource {
 	rv := objc.SendIfResponds[DTGPUAPSCounterSource](d.ID, objc.Sel("initWithSource:sourceGroup:selects:sourceIndex:profile:"), source, group, selects, index, profile)

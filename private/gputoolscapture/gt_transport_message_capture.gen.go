@@ -201,7 +201,7 @@ func NewGTTransportMessageCaptureWithKindAttributesStringPayload(kind int32, att
 }
 
 func (g GTTransportMessageCapture) _setSerialReplySerialTransport(serial uint32, serial2 uint32, transport objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setSerial:replySerial:transport:"), serial, serial2, transport)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setSerial:replySerial:transport:"), serial, serial2, transport)
 }
 
 // SetSerialReplySerialTransport is an exported wrapper for the private method _setSerialReplySerialTransport.
@@ -219,7 +219,7 @@ func (g GTTransportMessageCapture) CanSetSerialReplySerialTransport() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setSerial:replySerial:transport:"))
 }
 func (g GTTransportMessageCapture) _setTransportSize(size uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setTransportSize:"), size)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setTransportSize:"), size)
 }
 func (g GTTransportMessageCapture) AttributeForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("attributeForKey:"), key)

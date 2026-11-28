@@ -259,7 +259,7 @@ func NewUNUserNotificationCenter() UNUserNotificationCenter {
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/getNotificationSettings(completionHandler:)
 func (u UNUserNotificationCenter) GetNotificationSettingsWithCompletionHandler(completionHandler UNNotificationSettingsHandler) {
 	_block0, _ := NewUNNotificationSettingsBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getNotificationSettingsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("getNotificationSettingsWithCompletionHandler:"), _block0)
 }
 
 // Updates the badge count for your app’s icon.
@@ -277,7 +277,7 @@ func (u UNUserNotificationCenter) GetNotificationSettingsWithCompletionHandler(c
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/setBadgeCount(_:withCompletionHandler:)
 func (u UNUserNotificationCenter) SetBadgeCountWithCompletionHandler(newBadgeCount int, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("setBadgeCount:withCompletionHandler:"), newBadgeCount, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("setBadgeCount:withCompletionHandler:"), newBadgeCount, _block1)
 }
 
 // Requests a person’s authorization to allow local and remote notifications
@@ -327,7 +327,7 @@ func (u UNUserNotificationCenter) SetBadgeCountWithCompletionHandler(newBadgeCou
 // [UNAuthorizationOptions]: https://developer.apple.com/documentation/UserNotifications/UNAuthorizationOptions
 func (u UNUserNotificationCenter) RequestAuthorizationWithOptionsCompletionHandler(options UNAuthorizationOptions, completionHandler BoolErrorHandler) {
 	_block1, _ := NewBoolErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("requestAuthorizationWithOptions:completionHandler:"), options, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("requestAuthorizationWithOptions:completionHandler:"), options, _block1)
 }
 
 // Schedules the delivery of a local notification.
@@ -358,7 +358,7 @@ func (u UNUserNotificationCenter) RequestAuthorizationWithOptionsCompletionHandl
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/add(_:withCompletionHandler:)
 func (u UNUserNotificationCenter) AddNotificationRequestWithCompletionHandler(request IUNNotificationRequest, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("addNotificationRequest:withCompletionHandler:"), request, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("addNotificationRequest:withCompletionHandler:"), request, _block1)
 }
 
 // Fetches all of your app’s local notifications that are pending delivery.
@@ -378,7 +378,7 @@ func (u UNUserNotificationCenter) AddNotificationRequestWithCompletionHandler(re
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/getPendingNotificationRequests(completionHandler:)
 func (u UNUserNotificationCenter) GetPendingNotificationRequestsWithCompletionHandler(completionHandler UNNotificationRequestArrayHandler) {
 	_block0, _ := NewUNNotificationRequestArrayBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getPendingNotificationRequestsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("getPendingNotificationRequestsWithCompletionHandler:"), _block0)
 }
 
 // Removes your app’s local notifications that are pending and match the
@@ -399,7 +399,7 @@ func (u UNUserNotificationCenter) GetPendingNotificationRequestsWithCompletionHa
 //
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (u UNUserNotificationCenter) RemovePendingNotificationRequestsWithIdentifiers(identifiers []string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removePendingNotificationRequestsWithIdentifiers:"), objectivec.StringSliceToNSArray(identifiers))
+	objc.Send[struct{}](u.ID, objc.Sel("removePendingNotificationRequestsWithIdentifiers:"), objectivec.StringSliceToNSArray(identifiers))
 }
 
 // Removes all of your app’s pending local notifications.
@@ -411,7 +411,7 @@ func (u UNUserNotificationCenter) RemovePendingNotificationRequestsWithIdentifie
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/removeAllPendingNotificationRequests()
 func (u UNUserNotificationCenter) RemoveAllPendingNotificationRequests() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllPendingNotificationRequests"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllPendingNotificationRequests"))
 }
 
 // Fetches all of your app’s delivered notifications that are still present
@@ -435,7 +435,7 @@ func (u UNUserNotificationCenter) RemoveAllPendingNotificationRequests() {
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/getDeliveredNotifications(completionHandler:)
 func (u UNUserNotificationCenter) GetDeliveredNotificationsWithCompletionHandler(completionHandler UNNotificationArrayHandler) {
 	_block0, _ := NewUNNotificationArrayBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("getDeliveredNotificationsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](u.ID, objc.Sel("getDeliveredNotificationsWithCompletionHandler:"), _block0)
 }
 
 // Removes your app’s notifications from Notification Center that match the
@@ -457,7 +457,7 @@ func (u UNUserNotificationCenter) GetDeliveredNotificationsWithCompletionHandler
 //
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (u UNUserNotificationCenter) RemoveDeliveredNotificationsWithIdentifiers(identifiers []string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeDeliveredNotificationsWithIdentifiers:"), objectivec.StringSliceToNSArray(identifiers))
+	objc.Send[struct{}](u.ID, objc.Sel("removeDeliveredNotificationsWithIdentifiers:"), objectivec.StringSliceToNSArray(identifiers))
 }
 
 // Removes all of your app’s delivered notifications from Notification
@@ -473,7 +473,7 @@ func (u UNUserNotificationCenter) RemoveDeliveredNotificationsWithIdentifiers(id
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/removeAllDeliveredNotifications()
 func (u UNUserNotificationCenter) RemoveAllDeliveredNotifications() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllDeliveredNotifications"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllDeliveredNotifications"))
 }
 
 // Registers the notification categories that your app supports.
@@ -500,7 +500,7 @@ func (u UNUserNotificationCenter) RemoveAllDeliveredNotifications() {
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/setNotificationCategories(_:)
 func (u UNUserNotificationCenter) SetNotificationCategories(categories foundation.INSSet) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setNotificationCategories:"), categories)
+	objc.Send[struct{}](u.ID, objc.Sel("setNotificationCategories:"), categories)
 }
 
 // Returns your app’s notification center.

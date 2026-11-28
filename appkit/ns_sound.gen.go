@@ -72,6 +72,7 @@ func (nc NSSoundClass) Alloc() NSSound {
 // # Configuring Sounds
 //
 //   - [NSSound.Name]: The name assigned to the sound.
+//   - [NSSound.SetName]
 //   - [NSSound.Volume]: The volume of the sound.
 //   - [NSSound.SetVolume]
 //   - [NSSound.CurrentTime]: The sound’s playback progress, in seconds.
@@ -131,6 +132,7 @@ func NSSoundFromID(id objc.ID) NSSound {
 // # Configuring Sounds
 //
 //   - [INSSound.Name]: The name assigned to the sound.
+//   - [INSSound.SetName]
 //   - [INSSound.Volume]: The volume of the sound.
 //   - [INSSound.SetVolume]
 //   - [INSSound.CurrentTime]: The sound’s playback progress, in seconds.
@@ -181,12 +183,13 @@ type INSSound interface {
 
 	// The name assigned to the sound.
 	Name() NSSoundName
+	SetName(string_ NSSoundName) bool
 	// The volume of the sound.
 	Volume() float32
 	SetVolume(value float32)
 	// The sound’s playback progress, in seconds.
-	CurrentTime() foundation.NSTimeInterval
-	SetCurrentTime(value foundation.NSTimeInterval)
+	CurrentTime() foundation.TimeInterval
+	SetCurrentTime(value foundation.TimeInterval)
 	// A Boolean that indicates whether the sound restarts playback when it reaches the end of its content.
 	Loops() bool
 	SetLoops(value bool)
@@ -197,7 +200,7 @@ type INSSound interface {
 	// Topic: Getting Sound Information
 
 	// The duration of the sound, in seconds.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 
 	// Topic: Playing Sounds
 
@@ -511,6 +514,12 @@ func (s NSSound) InitWithPasteboard(pasteboard INSPasteboard) NSSound {
 	return rv
 }
 
+// See: https://developer.apple.com/documentation/AppKit/NSSound/setName(_:)
+func (s NSSound) SetName(string_ NSSoundName) bool {
+	rv := objc.Send[bool](s.ID, objc.Sel("setName:"), objc.String(string(string_)))
+	return rv
+}
+
 // Pauses audio playback.
 //
 // # Return Value
@@ -579,7 +588,7 @@ func (s NSSound) Stop() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/write(to:)
 func (s NSSound) WriteToPasteboard(pasteboard INSPasteboard) {
-	objc.Send[objc.ID](s.ID, objc.Sel("writeToPasteboard:"), pasteboard)
+	objc.Send[struct{}](s.ID, objc.Sel("writeToPasteboard:"), pasteboard)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(coder:)
@@ -676,7 +685,7 @@ func (s NSSound) WritingOptionsForTypePasteboard(type_ NSPasteboardType, pastebo
 	return NSPasteboardWritingOptions(rv)
 }
 func (s NSSound) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Indicates whether the receiver can create an instance of itself from the
@@ -807,11 +816,11 @@ func (s NSSound) SetVolume(value float32) {
 // This property is not archived, copied, or stored on the pasteboard.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/currentTime
-func (s NSSound) CurrentTime() foundation.NSTimeInterval {
+func (s NSSound) CurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("currentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (s NSSound) SetCurrentTime(value foundation.NSTimeInterval) {
+func (s NSSound) SetCurrentTime(value foundation.TimeInterval) {
 	objc.Send[struct{}](s.ID, objc.Sel("setCurrentTime:"), value)
 }
 
@@ -848,9 +857,9 @@ func (s NSSound) SetPlaybackDeviceIdentifier(value NSSoundPlaybackDeviceIdentifi
 // The duration of the sound, in seconds.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSound/duration
-func (s NSSound) Duration() foundation.NSTimeInterval {
+func (s NSSound) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean that indicates whether the sound is playing its audio data.

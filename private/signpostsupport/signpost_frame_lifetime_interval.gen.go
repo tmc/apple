@@ -96,6 +96,7 @@ func (sc SignpostFrameLifetimeIntervalClass) Alloc() SignpostFrameLifetimeInterv
 //   - [SignpostFrameLifetimeInterval.SetProcessNameToPidsDict]
 //   - [SignpostFrameLifetimeInterval.RenderInterval]
 //   - [SignpostFrameLifetimeInterval.RenderIntervalIsLong]
+//   - [SignpostFrameLifetimeInterval.SetCommits]
 //   - [SignpostFrameLifetimeInterval.SkippedRenders]
 //   - [SignpostFrameLifetimeInterval.SurfaceID]
 //   - [SignpostFrameLifetimeInterval.SwapID]
@@ -172,6 +173,7 @@ var _ ISignpostFrameLifetimeInterval = SignpostFrameLifetimeInterval{}
 //   - [ISignpostFrameLifetimeInterval.SetProcessNameToPidsDict]
 //   - [ISignpostFrameLifetimeInterval.RenderInterval]
 //   - [ISignpostFrameLifetimeInterval.RenderIntervalIsLong]
+//   - [ISignpostFrameLifetimeInterval.SetCommits]
 //   - [ISignpostFrameLifetimeInterval.SkippedRenders]
 //   - [ISignpostFrameLifetimeInterval.SurfaceID]
 //   - [ISignpostFrameLifetimeInterval.SwapID]
@@ -237,6 +239,7 @@ type ISignpostFrameLifetimeInterval interface {
 	SetProcessNameToPidsDict(value foundation.INSDictionary)
 	RenderInterval() ISignpostRenderServerRenderInterval
 	RenderIntervalIsLong() bool
+	SetCommits(commits objectivec.IObject)
 	SkippedRenders() foundation.INSArray
 	SurfaceID() uint32
 	SwapID() uint32
@@ -445,6 +448,9 @@ func (s SignpostFrameLifetimeInterval) PidToContextIDtoContextFrameLifetimeDict(
 func (s SignpostFrameLifetimeInterval) PreviousFramePresentationMCTForContributingPID(pid objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("previousFramePresentationMCTForContributingPID:"), pid)
 	return rv
+}
+func (s SignpostFrameLifetimeInterval) SetCommits(commits objectivec.IObject) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCommits:"), commits)
 }
 func (s SignpostFrameLifetimeInterval) UpdateIntervalsForPID(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateIntervalsForPID:"), pid)

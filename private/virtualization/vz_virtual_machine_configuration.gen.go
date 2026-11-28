@@ -296,7 +296,7 @@ func (v VZVirtualMachineConfiguration) CanIsDuplicateUSBDeviceConfigurationAtUsb
 	return objc.RespondsToSelector(v.ID, objc.Sel("_isDuplicateUSBDeviceConfigurationAt:usbDeviceIndex:"))
 }
 func (v VZVirtualMachineConfiguration) _setAcceleratorDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setAcceleratorDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setAcceleratorDevices:"), devices)
 }
 
 // SetAcceleratorDevices is an exported wrapper for the private method _setAcceleratorDevices.
@@ -314,7 +314,7 @@ func (v VZVirtualMachineConfiguration) CanSetAcceleratorDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setAcceleratorDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setBifrostDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setBifrostDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setBifrostDevices:"), devices)
 }
 
 // SetBifrostDevices is an exported wrapper for the private method _setBifrostDevices.
@@ -332,7 +332,7 @@ func (v VZVirtualMachineConfiguration) CanSetBifrostDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setBifrostDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setBiometricDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setBiometricDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setBiometricDevices:"), devices)
 }
 
 // SetBiometricDevices is an exported wrapper for the private method _setBiometricDevices.
@@ -350,7 +350,7 @@ func (v VZVirtualMachineConfiguration) CanSetBiometricDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setBiometricDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setCPUEmulator(cPUEmulator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setCPUEmulator:"), cPUEmulator)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCPUEmulator:"), cPUEmulator)
 }
 
 // SetCPUEmulator is an exported wrapper for the private method _setCPUEmulator.
@@ -368,7 +368,7 @@ func (v VZVirtualMachineConfiguration) CanSetCPUEmulator() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setCPUEmulator:"))
 }
 func (v VZVirtualMachineConfiguration) _setCoprocessors(coprocessors objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setCoprocessors:"), coprocessors)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCoprocessors:"), coprocessors)
 }
 
 // SetCoprocessors is an exported wrapper for the private method _setCoprocessors.
@@ -386,7 +386,7 @@ func (v VZVirtualMachineConfiguration) CanSetCoprocessors() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setCoprocessors:"))
 }
 func (v VZVirtualMachineConfiguration) _setCustomMMIODevices(mMIODevices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setCustomMMIODevices:"), mMIODevices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCustomMMIODevices:"), mMIODevices)
 }
 
 // SetCustomMMIODevices is an exported wrapper for the private method _setCustomMMIODevices.
@@ -404,7 +404,7 @@ func (v VZVirtualMachineConfiguration) CanSetCustomMMIODevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setCustomMMIODevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setCustomVirtioDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setCustomVirtioDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCustomVirtioDevices:"), devices)
 }
 
 // SetCustomVirtioDevices is an exported wrapper for the private method _setCustomVirtioDevices.
@@ -422,7 +422,7 @@ func (v VZVirtualMachineConfiguration) CanSetCustomVirtioDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setCustomVirtioDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setDebugStub(stub objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDebugStub:"), stub)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDebugStub:"), stub)
 }
 
 // SetDebugStub is an exported wrapper for the private method _setDebugStub.
@@ -440,7 +440,7 @@ func (v VZVirtualMachineConfiguration) CanSetDebugStub() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDebugStub:"))
 }
 func (v VZVirtualMachineConfiguration) _setFatalErrorAction(action int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFatalErrorAction:"), action)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFatalErrorAction:"), action)
 }
 
 // SetFatalErrorAction is an exported wrapper for the private method _setFatalErrorAction.
@@ -458,7 +458,7 @@ func (v VZVirtualMachineConfiguration) CanSetFatalErrorAction() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFatalErrorAction:"))
 }
 func (v VZVirtualMachineConfiguration) _setHIDDevices(hIDDevices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setHIDDevices:"), hIDDevices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setHIDDevices:"), hIDDevices)
 }
 
 // SetHIDDevices is an exported wrapper for the private method _setHIDDevices.
@@ -476,7 +476,7 @@ func (v VZVirtualMachineConfiguration) CanSetHIDDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setHIDDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setMailboxDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setMailboxDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMailboxDevices:"), devices)
 }
 
 // SetMailboxDevices is an exported wrapper for the private method _setMailboxDevices.
@@ -494,7 +494,7 @@ func (v VZVirtualMachineConfiguration) CanSetMailboxDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setMailboxDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setMemoryOvercommitmentAllowed(allowed bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setMemoryOvercommitmentAllowed:"), allowed)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMemoryOvercommitmentAllowed:"), allowed)
 }
 
 // SetMemoryOvercommitmentAllowed is an exported wrapper for the private method _setMemoryOvercommitmentAllowed.
@@ -512,7 +512,7 @@ func (v VZVirtualMachineConfiguration) CanSetMemoryOvercommitmentAllowed() bool 
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setMemoryOvercommitmentAllowed:"))
 }
 func (v VZVirtualMachineConfiguration) _setMultiTouchDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setMultiTouchDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setMultiTouchDevices:"), devices)
 }
 
 // SetMultiTouchDevices is an exported wrapper for the private method _setMultiTouchDevices.
@@ -530,7 +530,7 @@ func (v VZVirtualMachineConfiguration) CanSetMultiTouchDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setMultiTouchDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setPCIPassthroughDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPCIPassthroughDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPCIPassthroughDevices:"), devices)
 }
 
 // SetPCIPassthroughDevices is an exported wrapper for the private method _setPCIPassthroughDevices.
@@ -548,7 +548,7 @@ func (v VZVirtualMachineConfiguration) CanSetPCIPassthroughDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPCIPassthroughDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setPanicAction(action int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPanicAction:"), action)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPanicAction:"), action)
 }
 
 // SetPanicAction is an exported wrapper for the private method _setPanicAction.
@@ -566,7 +566,7 @@ func (v VZVirtualMachineConfiguration) CanSetPanicAction() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPanicAction:"))
 }
 func (v VZVirtualMachineConfiguration) _setPanicDevice(device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPanicDevice:"), device)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPanicDevice:"), device)
 }
 
 // SetPanicDevice is an exported wrapper for the private method _setPanicDevice.
@@ -584,7 +584,7 @@ func (v VZVirtualMachineConfiguration) CanSetPanicDevice() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPanicDevice:"))
 }
 func (v VZVirtualMachineConfiguration) _setPowerSourceDevices(devices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPowerSourceDevices:"), devices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPowerSourceDevices:"), devices)
 }
 
 // SetPowerSourceDevices is an exported wrapper for the private method _setPowerSourceDevices.
@@ -602,7 +602,7 @@ func (v VZVirtualMachineConfiguration) CanSetPowerSourceDevices() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setPowerSourceDevices:"))
 }
 func (v VZVirtualMachineConfiguration) _setRestartAction(action int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setRestartAction:"), action)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRestartAction:"), action)
 }
 
 // SetRestartAction is an exported wrapper for the private method _setRestartAction.
@@ -620,7 +620,7 @@ func (v VZVirtualMachineConfiguration) CanSetRestartAction() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setRestartAction:"))
 }
 func (v VZVirtualMachineConfiguration) _setTerminationUnderMemoryPressureEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setTerminationUnderMemoryPressureEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setTerminationUnderMemoryPressureEnabled:"), enabled)
 }
 
 // SetTerminationUnderMemoryPressureEnabled is an exported wrapper for the private method _setTerminationUnderMemoryPressureEnabled.
@@ -638,7 +638,7 @@ func (v VZVirtualMachineConfiguration) CanSetTerminationUnderMemoryPressureEnabl
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setTerminationUnderMemoryPressureEnabled:"))
 }
 func (v VZVirtualMachineConfiguration) _setTestIgnoreEntitlementChecks(checks bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setTestIgnoreEntitlementChecks:"), checks)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setTestIgnoreEntitlementChecks:"), checks)
 }
 
 // SetTestIgnoreEntitlementChecks is an exported wrapper for the private method _setTestIgnoreEntitlementChecks.

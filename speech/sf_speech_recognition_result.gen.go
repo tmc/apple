@@ -151,7 +151,7 @@ func NewSpeechRecognitionResult() SFSpeechRecognitionResult {
 }
 
 func (s SFSpeechRecognitionResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The transcription with the highest confidence level.

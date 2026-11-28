@@ -124,7 +124,7 @@ func NewGTDownloadPoint() GTDownloadPoint {
 }
 
 func (g GTDownloadPoint) CreateContext(context *AprArrayHeader) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("createContext:"), unsafe.Pointer(context))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("createContext:"), unsafe.Pointer(context))
 }
 
 func (g GTDownloadPoint) DownloadContext() IGTDownloadContext {

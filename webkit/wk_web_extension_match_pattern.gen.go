@@ -350,7 +350,7 @@ func (w WKWebExtensionMatchPattern) MatchesPatternOptions(pattern IWKWebExtensio
 	return rv
 }
 func (w WKWebExtensionMatchPattern) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](w.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](w.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a pattern object that has `*` for scheme, host, and path.
@@ -381,7 +381,7 @@ func (_WKWebExtensionMatchPatternClass WKWebExtensionMatchPatternClass) AllURLsM
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MatchPattern/registerCustomURLScheme(_:)
 func (_WKWebExtensionMatchPatternClass WKWebExtensionMatchPatternClass) RegisterCustomURLScheme(urlScheme string) {
-	objc.Send[objc.ID](objc.ID(_WKWebExtensionMatchPatternClass.class), objc.Sel("registerCustomURLScheme:"), objc.String(urlScheme))
+	objc.Send[struct{}](objc.ID(_WKWebExtensionMatchPatternClass.class), objc.Sel("registerCustomURLScheme:"), objc.String(urlScheme))
 }
 
 // Returns a pattern object for the specified scheme, host, and path strings.

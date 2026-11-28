@@ -132,7 +132,7 @@ func (a AVAssetDownloadStorageManager) StorageManagementPolicyForURL(downloadSto
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetDownloadStorageManager/setStorageManagementPolicy(_:for:)
 func (a AVAssetDownloadStorageManager) SetStorageManagementPolicyForURL(storageManagementPolicy IAVAssetDownloadStorageManagementPolicy, downloadStorageURL foundation.NSURL) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setStorageManagementPolicy:forURL:"), storageManagementPolicy, downloadStorageURL)
+	objc.Send[struct{}](a.ID, objc.Sel("setStorageManagementPolicy:forURL:"), storageManagementPolicy, downloadStorageURL)
 }
 
 // Returns the shared storage manager instance.

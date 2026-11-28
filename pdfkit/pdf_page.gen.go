@@ -351,21 +351,21 @@ func (p PDFPage) BoundsForBox(box PDFDisplayBox) corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFPage/setBounds(_:for:)
 func (p PDFPage) SetBoundsForBox(bounds corefoundation.CGRect, box PDFDisplayBox) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setBounds:forBox:"), bounds, box)
+	objc.Send[struct{}](p.ID, objc.Sel("setBounds:forBox:"), bounds, box)
 }
 
 // Adds the specified annotation object to the page.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFPage/addAnnotation(_:)
 func (p PDFPage) AddAnnotation(annotation IPDFAnnotation) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addAnnotation:"), annotation)
+	objc.Send[struct{}](p.ID, objc.Sel("addAnnotation:"), annotation)
 }
 
 // Removes the specified annotation from the page.
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFPage/removeAnnotation(_:)
 func (p PDFPage) RemoveAnnotation(annotation IPDFAnnotation) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeAnnotation:"), annotation)
+	objc.Send[struct{}](p.ID, objc.Sel("removeAnnotation:"), annotation)
 }
 
 // Returns the annotation, if there is one, at the specified point.
@@ -500,7 +500,7 @@ func (p PDFPage) InitWithImageOptions(image appkit.NSImage, options foundation.I
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFPage/draw(with:to:)
 func (p PDFPage) DrawWithBoxToContext(box PDFDisplayBox, context coregraphics.CGContextRef) {
-	objc.Send[objc.ID](p.ID, objc.Sel("drawWithBox:toContext:"), box, context)
+	objc.Send[struct{}](p.ID, objc.Sel("drawWithBox:toContext:"), box, context)
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFPage/thumbnail(of:for:)
@@ -511,7 +511,7 @@ func (p PDFPage) ThumbnailOfSizeForBox(size corefoundation.CGSize, box PDFDispla
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFPage/transform(_:for:)
 func (p PDFPage) TransformContextForBox(context coregraphics.CGContextRef, box PDFDisplayBox) {
-	objc.Send[objc.ID](p.ID, objc.Sel("transformContext:forBox:"), context, box)
+	objc.Send[struct{}](p.ID, objc.Sel("transformContext:forBox:"), context, box)
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFPage/transform(for:)

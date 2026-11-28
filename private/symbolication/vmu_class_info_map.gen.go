@@ -150,7 +150,7 @@ func NewVMUClassInfoMapWithCoder(coder objectivec.IObject) VMUClassInfoMap {
 }
 
 func (v VMUClassInfoMap) _applyTypeOverlay(overlay objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_applyTypeOverlay:"), overlay)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_applyTypeOverlay:"), overlay)
 }
 
 // ApplyTypeOverlay is an exported wrapper for the private method _applyTypeOverlay.
@@ -168,7 +168,7 @@ func (v VMUClassInfoMap) CanApplyTypeOverlay() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_applyTypeOverlay:"))
 }
 func (v VMUClassInfoMap) _retainedLinearArrayWithReturnedCount(count *uint32) []objectivec.IObject {
-	rv := objc.SendIfResponds[[]objc.ID](v.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:"), count)
+	rv := objc.SendIfResponds[[]objc.ID](v.ID, objc.Sel("_retainedLinearArrayWithReturnedCount:"), unsafe.Pointer(count))
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
 		return objectivec.Object{ID: id}
 	})
@@ -192,7 +192,7 @@ func (v VMUClassInfoMap) AddClassInfoForAddress(info objectivec.IObject, address
 	return rv
 }
 func (v VMUClassInfoMap) AddClassInfosFromMap(map_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addClassInfosFromMap:"), map_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addClassInfosFromMap:"), map_)
 }
 func (v VMUClassInfoMap) AddFieldInfo(info objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("addFieldInfo:"), info)
@@ -207,11 +207,11 @@ func (v VMUClassInfoMap) ClassInfoForIndex(index uint32) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VMUClassInfoMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMUClassInfoMap) EnumerateInfosWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateInfosWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateInfosWithBlock:"), _block0)
 }
 func (v VMUClassInfoMap) FieldInfoForIndex(index uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("fieldInfoForIndex:"), index)
@@ -226,7 +226,7 @@ func (v VMUClassInfoMap) IndexForFieldInfo(info objectivec.IObject) uint32 {
 	return rv
 }
 func (v VMUClassInfoMap) MemoizeSwiftFieldWithNameOffsetKindTyperef(field objectivec.IObject, name string, offset uint32, kind uint32, typeref uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("memoizeSwiftField:withName:offset:kind:typeref:"), field, unsafe.Pointer(unsafe.StringData(name+"\x00")), offset, kind, typeref)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("memoizeSwiftField:withName:offset:kind:typeref:"), field, unsafe.Pointer(unsafe.StringData(name+"\x00")), offset, kind, typeref)
 }
 func (v VMUClassInfoMap) SwiftFieldWithNameOffsetKindTyperef(name string, offset uint32, kind uint32, typeref uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("swiftFieldWithName:offset:kind:typeref:"), unsafe.Pointer(unsafe.StringData(name+"\x00")), offset, kind, typeref)
@@ -237,12 +237,12 @@ func (v VMUClassInfoMap) InitWithCoder(coder foundation.INSCoder) VMUClassInfoMa
 	return rv
 }
 
-func (_VMUClassInfoMapClass VMUClassInfoMapClass) _destroyRetainedLinearArrayWithCount(array []objectivec.IObject, count uint32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_VMUClassInfoMapClass.class), objc.Sel("_destroyRetainedLinearArray:withCount:"), objectivec.IObjectSliceToNSArray(array), count)
+func (_VMUClassInfoMapClass VMUClassInfoMapClass) _destroyRetainedLinearArrayWithCount(array *objc.ID, count uint32) {
+	objc.SendIfResponds[struct{}](objc.ID(_VMUClassInfoMapClass.class), objc.Sel("_destroyRetainedLinearArray:withCount:"), unsafe.Pointer(array), count)
 }
 
 // DestroyRetainedLinearArrayWithCount is an exported wrapper for the private method _destroyRetainedLinearArrayWithCount.
-func (_VMUClassInfoMapClass VMUClassInfoMapClass) DestroyRetainedLinearArrayWithCount(array []objectivec.IObject, count uint32) error {
+func (_VMUClassInfoMapClass VMUClassInfoMapClass) DestroyRetainedLinearArrayWithCount(array *objc.ID, count uint32) error {
 	if !objc.RespondsToSelector(objc.ID(_VMUClassInfoMapClass.class), objc.Sel("_destroyRetainedLinearArray:withCount:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_destroyRetainedLinearArray:withCount:"}
 		return err

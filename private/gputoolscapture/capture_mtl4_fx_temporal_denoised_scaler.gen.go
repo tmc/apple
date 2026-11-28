@@ -392,7 +392,7 @@ func (c CaptureMTL4FXTemporalDenoisedScaler) DilatedMotionVectors() objectivec.I
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) EncodeToCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) InputContentHeight() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("inputContentHeight"))
@@ -415,19 +415,19 @@ func (c CaptureMTL4FXTemporalDenoisedScaler) Reset() bool {
 	return rv
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) SetColorTextureBarrierStages(stages uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setColorTextureBarrierStages:"), stages)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setColorTextureBarrierStages:"), stages)
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) SetDebugTexture(texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDebugTexture:"), texture)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDebugTexture:"), texture)
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) SetInputContentHeight(height uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setInputContentHeight:"), height)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setInputContentHeight:"), height)
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) SetInputContentWidth(width uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setInputContentWidth:"), width)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setInputContentWidth:"), width)
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) InitWithBaseObjectCaptureDeviceCaptureCompiler(object objectivec.IObject, device objectivec.IObject, compiler objectivec.IObject) CaptureMTL4FXTemporalDenoisedScaler {
 	rv := objc.SendIfResponds[CaptureMTL4FXTemporalDenoisedScaler](c.ID, objc.Sel("initWithBaseObject:captureDevice:captureCompiler:"), object, device, compiler)

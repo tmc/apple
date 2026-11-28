@@ -168,25 +168,25 @@ func (p PLSubmissionFilePLL) CopyUpgradePowerlogToPath(path objectivec.IObject) 
 	return rv
 }
 func (p PLSubmissionFilePLL) EmitCopyResult(result bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitCopyResult:"), result)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitCopyResult:"), result)
 }
 func (p PLSubmissionFilePLL) EmitDecompressionResult(result bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitDecompressionResult:"), result)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitDecompressionResult:"), result)
 }
 func (p PLSubmissionFilePLL) EmitFileExists(exists bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitFileExists:"), exists)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitFileExists:"), exists)
 }
 func (p PLSubmissionFilePLL) EmitPreparationResult(result bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("emitPreparationResult:"), result)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitPreparationResult:"), result)
 }
 func (p PLSubmissionFilePLL) Flush() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flush"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("flush"))
 }
 func (p PLSubmissionFilePLL) GenerateSubmissionTagForCurrentLog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("generateSubmissionTagForCurrentLog"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("generateSubmissionTagForCurrentLog"))
 }
 func (p PLSubmissionFilePLL) LogSubmissionSizeToAnalyticsWithUncompressedSize(analytics uint64, size uint64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logSubmissionSizeToAnalytics:withUncompressedSize:"), analytics, size)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logSubmissionSizeToAnalytics:withUncompressedSize:"), analytics, size)
 }
 func (p PLSubmissionFilePLL) PrepareDatabaseAtPath(path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("prepareDatabaseAtPath:"), path)

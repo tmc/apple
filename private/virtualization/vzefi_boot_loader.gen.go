@@ -96,7 +96,7 @@ func NewVZEFIBootLoader() VZEFIBootLoader {
 }
 
 func (v VZEFIBootLoader) _setROMImageURL(url foundation.NSURL) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setROMImageURL:"), url)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setROMImageURL:"), url)
 }
 
 // SetROMImageURL is an exported wrapper for the private method _setROMImageURL.

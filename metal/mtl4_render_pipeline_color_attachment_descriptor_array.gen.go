@@ -118,7 +118,7 @@ func NewMTL4RenderPipelineColorAttachmentDescriptorArray() MTL4RenderPipelineCol
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4RenderPipelineColorAttachmentDescriptorArray/reset()
 func (m MTL4RenderPipelineColorAttachmentDescriptorArray) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // Accesses a color attachment at a specific index.
@@ -147,5 +147,5 @@ func (m MTL4RenderPipelineColorAttachmentDescriptorArray) ObjectAtIndexedSubscri
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4RenderPipelineColorAttachmentDescriptorArray/setObject:atIndexedSubscript:
 func (m MTL4RenderPipelineColorAttachmentDescriptorArray) SetObjectAtIndexedSubscript(attachment IMTL4RenderPipelineColorAttachmentDescriptor, attachmentIndex uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
+	objc.Send[struct{}](m.ID, objc.Sel("setObject:atIndexedSubscript:"), attachment, attachmentIndex)
 }

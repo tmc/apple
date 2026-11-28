@@ -124,7 +124,7 @@ func NewTTSAssetBaseWithCoder(coder objectivec.IObject) TTSAssetBase {
 }
 
 func (t TTSAssetBase) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (t TTSAssetBase) InitWithCoder(coder foundation.INSCoder) TTSAssetBase {
 	rv := objc.SendIfResponds[TTSAssetBase](t.ID, objc.Sel("initWithCoder:"), coder)

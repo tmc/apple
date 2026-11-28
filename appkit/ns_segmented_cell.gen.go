@@ -375,7 +375,7 @@ func NewSegmentedCellWithCoder(coder foundation.INSCoder) NSSegmentedCell {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetSelectedForSegment(selected bool, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setSelected:forSegment:"), selected, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setSelected:forSegment:"), selected, segment)
 }
 
 // Selects the segment with the specified tag.
@@ -408,7 +408,7 @@ func (s NSSegmentedCell) SelectSegmentWithTag(tag int) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedCell/makeNextSegmentKey()
 func (s NSSegmentedCell) MakeNextSegmentKey() {
-	objc.Send[objc.ID](s.ID, objc.Sel("makeNextSegmentKey"))
+	objc.Send[struct{}](s.ID, objc.Sel("makeNextSegmentKey"))
 }
 
 // Selects the previous segment.
@@ -421,7 +421,7 @@ func (s NSSegmentedCell) MakeNextSegmentKey() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSegmentedCell/makePreviousSegmentKey()
 func (s NSSegmentedCell) MakePreviousSegmentKey() {
-	objc.Send[objc.ID](s.ID, objc.Sel("makePreviousSegmentKey"))
+	objc.Send[struct{}](s.ID, objc.Sel("makePreviousSegmentKey"))
 }
 
 // Returns a Boolean value indicating whether the specified segment is
@@ -455,7 +455,7 @@ func (s NSSegmentedCell) IsSelectedForSegment(segment int) bool {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetLabelForSegment(label string, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setLabel:forSegment:"), objc.String(label), segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setLabel:forSegment:"), objc.String(label), segment)
 }
 
 // Returns the label of the specified segment.
@@ -484,7 +484,7 @@ func (s NSSegmentedCell) LabelForSegment(segment int) string {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetImageForSegment(image INSImage, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setImage:forSegment:"), image, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setImage:forSegment:"), image, segment)
 }
 
 // Returns the image associated with the specified segment.
@@ -522,7 +522,7 @@ func (s NSSegmentedCell) ImageForSegment(segment int) INSImage {
 // [NSSegmentedControl.Style]: https://developer.apple.com/documentation/AppKit/NSSegmentedControl/Style
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetImageScalingForSegment(scaling NSImageScaling, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setImageScaling:forSegment:"), scaling, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setImageScaling:forSegment:"), scaling, segment)
 }
 
 // Returns the image scaling mode associated with the specified segment.
@@ -558,7 +558,7 @@ func (s NSSegmentedCell) ImageScalingForSegment(segment int) NSImageScaling {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetWidthForSegment(width float64, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setWidth:forSegment:"), width, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setWidth:forSegment:"), width, segment)
 }
 
 // Returns the width of the specified segment.
@@ -585,7 +585,7 @@ func (s NSSegmentedCell) WidthForSegment(segment int) float64 {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetEnabledForSegment(enabled bool, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setEnabled:forSegment:"), enabled, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setEnabled:forSegment:"), enabled, segment)
 }
 
 // Returns a Boolean value indicating whether the specified segment is
@@ -624,7 +624,7 @@ func (s NSSegmentedCell) IsEnabledForSegment(segment int) bool {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetMenuForSegment(menu INSMenu, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setMenu:forSegment:"), menu, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setMenu:forSegment:"), menu, segment)
 }
 
 // Returns the menu for the specified segment.
@@ -659,7 +659,7 @@ func (s NSSegmentedCell) MenuForSegment(segment int) INSMenu {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetToolTipForSegment(toolTip string, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setToolTip:forSegment:"), objc.String(toolTip), segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setToolTip:forSegment:"), objc.String(toolTip), segment)
 }
 
 // Returns the tooltip of the specified segment.
@@ -694,7 +694,7 @@ func (s NSSegmentedCell) ToolTipForSegment(segment int) string {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) SetTagForSegment(tag int, segment int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setTag:forSegment:"), tag, segment)
+	objc.Send[struct{}](s.ID, objc.Sel("setTag:forSegment:"), tag, segment)
 }
 
 // Returns the tag of the specified segment.
@@ -734,7 +734,7 @@ func (s NSSegmentedCell) TagForSegment(segment int) int {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (s NSSegmentedCell) DrawSegmentInFrameWithView(segment int, frame corefoundation.CGRect, controlView INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawSegment:inFrame:withView:"), segment, frame, controlView)
+	objc.Send[struct{}](s.ID, objc.Sel("drawSegment:inFrame:withView:"), segment, frame, controlView)
 }
 
 // Returns the interior background style for the specified segment.

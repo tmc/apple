@@ -128,11 +128,11 @@ func (_HIRunLoopUtilitiesClass HIRunLoopUtilitiesClass) CanCurrentRunLoopMode() 
 	return objc.RespondsToSelector(objc.ID(_HIRunLoopUtilitiesClass.class), objc.Sel("_currentRunLoopMode"))
 }
 func (_HIRunLoopUtilitiesClass HIRunLoopUtilitiesClass) AddRunLoopModesForDeferredActions(actions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_HIRunLoopUtilitiesClass.class), objc.Sel("addRunLoopModesForDeferredActions:"), actions)
+	objc.SendIfResponds[struct{}](objc.ID(_HIRunLoopUtilitiesClass.class), objc.Sel("addRunLoopModesForDeferredActions:"), actions)
 }
 func (_HIRunLoopUtilitiesClass HIRunLoopUtilitiesClass) DeferActions(actions VoidHandler) {
 	_block0, _ := NewVoidBlock(actions)
-	objc.SendIfResponds[objc.ID](objc.ID(_HIRunLoopUtilitiesClass.class), objc.Sel("deferActions:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_HIRunLoopUtilitiesClass.class), objc.Sel("deferActions:"), _block0)
 }
 
 // DeferActionsSync is a synchronous wrapper around [HIRunLoopUtilities.DeferActions].

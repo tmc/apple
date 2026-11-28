@@ -228,14 +228,14 @@ func NewPhysicsWorld() SKPhysicsWorld {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/add(_:)
 func (p SKPhysicsWorld) AddJoint(joint ISKPhysicsJoint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addJoint:"), joint)
+	objc.Send[struct{}](p.ID, objc.Sel("addJoint:"), joint)
 }
 
 // Removes all joints from the physics world.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/removeAllJoints()
 func (p SKPhysicsWorld) RemoveAllJoints() {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeAllJoints"))
+	objc.Send[struct{}](p.ID, objc.Sel("removeAllJoints"))
 }
 
 // Removes a specific joint from the physics world.
@@ -244,7 +244,7 @@ func (p SKPhysicsWorld) RemoveAllJoints() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/remove(_:)
 func (p SKPhysicsWorld) RemoveJoint(joint ISKPhysicsJoint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeJoint:"), joint)
+	objc.Send[struct{}](p.ID, objc.Sel("removeJoint:"), joint)
 }
 
 // Searches for the first physics body that intersects a ray.
@@ -314,7 +314,7 @@ func (p SKPhysicsWorld) BodyInRect(rect corefoundation.CGRect) ISKPhysicsBody {
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/enumerateBodies(alongRayStart:end:using:)
 func (p SKPhysicsWorld) EnumerateBodiesAlongRayStartEndUsingBlock(start corefoundation.CGPoint, end corefoundation.CGPoint, block SKPhysicsBodyCGPointCGVectorBoolHandler) {
 	_block2, _ := NewSKPhysicsBodyCGPointCGVectorBoolBlock(block)
-	objc.Send[objc.ID](p.ID, objc.Sel("enumerateBodiesAlongRayStart:end:usingBlock:"), start, end, _block2)
+	objc.Send[struct{}](p.ID, objc.Sel("enumerateBodiesAlongRayStart:end:usingBlock:"), start, end, _block2)
 }
 
 // Enumerates all the physics bodies in the scene that contain a point.
@@ -331,7 +331,7 @@ func (p SKPhysicsWorld) EnumerateBodiesAlongRayStartEndUsingBlock(start corefoun
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/enumerateBodies(at:using:)
 func (p SKPhysicsWorld) EnumerateBodiesAtPointUsingBlock(point corefoundation.CGPoint, block SKPhysicsBodyBoolHandler) {
 	_block1, _ := NewSKPhysicsBodyBoolBlock(block)
-	objc.Send[objc.ID](p.ID, objc.Sel("enumerateBodiesAtPoint:usingBlock:"), point, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("enumerateBodiesAtPoint:usingBlock:"), point, _block1)
 }
 
 // Enumerates all the physics bodies in the scene that intersect the specified
@@ -349,7 +349,7 @@ func (p SKPhysicsWorld) EnumerateBodiesAtPointUsingBlock(point corefoundation.CG
 // See: https://developer.apple.com/documentation/SpriteKit/SKPhysicsWorld/enumerateBodies(in:using:)
 func (p SKPhysicsWorld) EnumerateBodiesInRectUsingBlock(rect corefoundation.CGRect, block SKPhysicsBodyBoolHandler) {
 	_block1, _ := NewSKPhysicsBodyBoolBlock(block)
-	objc.Send[objc.ID](p.ID, objc.Sel("enumerateBodiesInRect:usingBlock:"), rect, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("enumerateBodiesInRect:usingBlock:"), rect, _block1)
 }
 
 // Samples all of the field nodes in the scene and returns the summation of
@@ -373,7 +373,7 @@ func (p SKPhysicsWorld) SampleFieldsAt(position Vector_float3) Vector_float3 {
 	return Vector_float3(rv)
 }
 func (p SKPhysicsWorld) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A vector that specifies the gravitational acceleration applied to physics

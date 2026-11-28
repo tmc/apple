@@ -363,7 +363,7 @@ func (g MPSGraphExecutable) RunAsyncWithMTLCommandQueueInputsArrayResultsArrayEx
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutable/serialize(package:descriptor:)
 func (g MPSGraphExecutable) SerializeToMPSGraphPackageAtURLDescriptor(url foundation.NSURL, descriptor IMPSGraphExecutableSerializationDescriptor) {
-	objc.Send[objc.ID](g.ID, objc.Sel("serializeToMPSGraphPackageAtURL:descriptor:"), url, descriptor)
+	objc.Send[struct{}](g.ID, objc.Sel("serializeToMPSGraphPackageAtURL:descriptor:"), url, descriptor)
 }
 
 // Specialize the executable and optimize it.
@@ -383,7 +383,7 @@ func (g MPSGraphExecutable) SerializeToMPSGraphPackageAtURLDescriptor(url founda
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutable/specialize(with:inputTypes:compilationDescriptor:)
 func (g MPSGraphExecutable) SpecializeWithDeviceInputTypesCompilationDescriptor(device IMPSGraphDevice, inputTypes []MPSGraphType, compilationDescriptor IMPSGraphCompilationDescriptor) {
-	objc.Send[objc.ID](g.ID, objc.Sel("specializeWithDevice:inputTypes:compilationDescriptor:"), device, objectivec.IObjectSliceToNSArray(inputTypes), compilationDescriptor)
+	objc.Send[struct{}](g.ID, objc.Sel("specializeWithDevice:inputTypes:compilationDescriptor:"), device, objectivec.IObjectSliceToNSArray(inputTypes), compilationDescriptor)
 }
 
 // Tensors fed to the graph, can be used to order the inputs when executable

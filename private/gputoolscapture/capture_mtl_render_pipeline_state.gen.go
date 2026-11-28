@@ -343,7 +343,7 @@ type ICaptureMTLRenderPipelineState interface {
 	MeshThreadExecutionWidth() uint64
 	NewFragmentIntersectionFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	NewFragmentShaderDebugInfo() objectivec.IObject
-	NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle []objectivec.IObject, handle2 objectivec.IObject, function objectivec.IObject) bool
+	NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle *objc.ID, handle2 objectivec.IObject, function objectivec.IObject) bool
 	NewIntersectionFunctionTableWithDescriptorStage(descriptor objectivec.IObject, stage uint64) objectivec.IObject
 	NewMeshIntersectionFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	NewObjectIntersectionFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
@@ -459,7 +459,7 @@ func NewCaptureMTLRenderPipelineStateWithBaseObjectDescriptorDynamicLinkingDescr
 }
 
 func (c CaptureMTLRenderPipelineState) CommonInitCaptureDevice(init_ objectivec.IObject, device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commonInit:captureDevice:"), init_, device)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commonInit:captureDevice:"), init_, device)
 }
 func (c CaptureMTLRenderPipelineState) FragmentFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("fragmentFunctionHandleWithFunction:"), function)
@@ -505,8 +505,8 @@ func (c CaptureMTLRenderPipelineState) NewFragmentShaderDebugInfo() objectivec.I
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFragmentShaderDebugInfo"))
 	return objectivec.Object{ID: rv}
 }
-func (c CaptureMTLRenderPipelineState) NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle []objectivec.IObject, handle2 objectivec.IObject, function objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newFunctionHandle:associatedWithBaseFunctionHandle:captureFunction:"), objectivec.IObjectSliceToNSArray(handle), handle2, function)
+func (c CaptureMTLRenderPipelineState) NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle *objc.ID, handle2 objectivec.IObject, function objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newFunctionHandle:associatedWithBaseFunctionHandle:captureFunction:"), unsafe.Pointer(handle), handle2, function)
 	return rv
 }
 func (c CaptureMTLRenderPipelineState) NewIntersectionFunctionTableWithDescriptorStage(descriptor objectivec.IObject, stage uint64) objectivec.IObject {
@@ -614,14 +614,14 @@ func (c CaptureMTLRenderPipelineState) ReflectionForFunctionDescriptor(descripto
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLRenderPipelineState) SwapObject(object objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("swapObject:"), object)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("swapObject:"), object)
 }
 func (c CaptureMTLRenderPipelineState) TileFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("tileFunctionHandleWithFunction:"), function)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLRenderPipelineState) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLRenderPipelineState) VertexFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("vertexFunctionHandleWithFunction:"), function)

@@ -32,25 +32,51 @@ under `private/xcode/`) now use the selected-Xcode loader
 
 The stale `NewAudioUnitSamplerWithImpl` compatibility shim in
 `private/avfaudio/compat_deprecated.go` was removed because `AVAudioUnitSampler`
-no longer has private-only methods emitted in `private/avfaudio`. Four
-deprecated wrapper signatures in `private/iogpu/compat_deprecated.go` were
-updated from `*uintptr` to `*IOGPUDevice` to match the regenerated constructors.
+no longer has private-only methods emitted in `private/avfaudio`, and 10 dead
+deprecated wrappers for filtered C++ value-type constructors were removed across
+`private/{avfaudio,coreml,diskimages2}/compat_deprecated.go`. Deprecated wrapper
+signatures in `private/iogpu/compat_deprecated.go` were updated to match the
+regenerated `*IOGPUDevice` and `*objc.ID` out-parameter constructors, and 3
+examples (`networkextension-flow-callback-demo`, `avfaudio/inputtap`,
+`metalperformanceshaders/copyallocator`) were updated for the `*objc.ID`
+out-parameter ABI fix.
+
+### ANE, Espresso, and CoreML runtime remediation
+
+Converged from `release/v0.7.x` through `28f7dbdac` plus `ane-espresso-parity`:
+
+- Added live runtime conformance suites for `coreml`, `private/coreml`,
+  `private/remotecoreml`, `private/appleneuralengine` (817 live ObjC sends),
+  and `private/espresso` (live C-API + 16-byte struct ABI checks).
+- Wired `x/espresso` `Network.Eval` / `EvalAsync` / `EvalWithOptions` /
+  `EvalWithStorage` through the live C `Plan` API, added `examples/espresso/espresso-infer`,
+  unskipped `x/espresso` trainer tests, and added CPU/GPU/ANE parity plus
+  `CompileAndLoadPackage` E2E tests.
+- Added `examples/ane` 7-case runtime smoke tests (`e5rtdispatch`,
+  `espressoe5rtdispatch`, `bundlereuse`, `statecache`, `pipelinelogits`,
+  `modelchain`) and verified `GOOS=linux GOARCH=arm64` cross-OS builds for
+  `x/ane/...`, `x/espresso`, `x/coremlcompiler`, `x/coremlconfig`, and
+  `x/coremlruntime`.
 
 ### Known issues
 
-The bindings' class metadata has not been checked against the running
-frameworks for this release. An earlier, bounded check covered 14 of the 15
-frameworks selected for it; it does not apply to the current generator.
-`private/xcode/symbolicationdt` still declares its own
+The bindings' class metadata has not been checked against every running
+framework for this release (live conformance tests cover `coreml`,
+`private/coreml`, `private/remotecoreml`, `private/appleneuralengine`, and
+`private/espresso`). `private/xcode/symbolicationdt` still declares its own
 `VMUCommonGraphInterface` and `VMUCommonGraphInterfaceObject` parallel to
 `private/symbolication`.
 
+`private/espresso/functions.gen.go` still carries 139 local `/Users/tmc/`
+doc-comment path citations from `espresso.yaml`; stripping them is scheduled
+for `v0.7.1`.
+
 Five macOS-27-only enums without archive version metadata remain unresolved on
-SDK 26.5, as in `v0.6.20`, and resolve on `v0.8.0-beta`.
+SDK 26.5, as in `v0.6.20`, and resolve on `v0.8.0-beta.1`.
 
 `applegen verify --packed` reports 4 pre-existing unresolved 2-byte-in-4-byte
 storage accesses in `kernel/types.gen.go` (`If_msghdr2.Ifm_index` and
-`Xsocket64.So_error`) across 4,050 sites (224 packages, 7,638 generated files,
+`Xsocket64.So_error`) across 4,050 sites (224 packages, 7,633 generated files,
 0 invalid packages, 104 files excluded by build context).
 
 `apidiff` against `v0.6.20` reports expected incompatible deltas because
@@ -61,36 +87,34 @@ The profile targets macOS 26.0 as its deployment target and runtime floor.
 Nothing has been run on 26.0: this release was generated and tested on
 macOS 26.6.2 (25G83) on arm64 only.
 
-`go vet ./...` reports 1,150 findings, all possible misuse of `unsafe.Pointer`,
-a 0 delta from `v0.6.20`. The v0.6.20 known issues below still apply.
+The v0.6.20 known issues below still apply (including the two struct layout
+fixes scheduled for `v0.7.1`).
 
 ### Notes for maintainers
 
-All 130 framework packages were regenerated with one pinned `applegen` binary
-built from `appledocs` `708bfd423d` (SHA256
-`57327643dfccd3023a9f1e6ba95fcf755251e66b7a5c67b3bead3022d4a7288f`) using
+All 130 framework packages were regenerated with a pinned `applegen` binary
+built from `appledocs` `e8858bd676` (on `appledocs-private` branch
+`release/macos26-27-gen`, binary SHA256
+`dbdf1c149f06ee8e7ec9efc61cab1dc31bdd2c472e60b34b2fc03eeb4c38a3ba`) using
 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`,
-`MACOSX_DEPLOYMENT_TARGET=26.0`, `NO_CACHE=1`, `APPLEGEN_OWNERSHIP_CACHE=off`,
 `DYLD_FALLBACK_FRAMEWORK_PATH` pointing at Xcode's
 `GPUDebugger.ideplugin/Contents/Frameworks`, `SharedFrameworks`, and
-`Frameworks`, and `--generation-profile generation/macos26-arm64.json`. Two
-sequential cold regenerations produced byte-identical trees across all 7,742
-generated `.gen.go` files (0 bytes diff).
+`Frameworks`, and `--generation-profile generation/macos26-arm64.json`.
 
-`applegen verify` checked 502,551 cross-package references over 225 packages
-with 0 undeclared symbols. `go build ./...` is clean (including `examples/...`).
-`go test -p=2 -count=1 ./...` passes all 149 of 149 test packages (0 FAIL; 218
-packages have no test files).
-`go test -count=1 ./internal/signaturegate/...` passes all gates. Against
-baseline `7b66b9767d` (`v0.6.17`), the degradation gate compares 5,787 files
-and records 197 entries in `knownFindings` (down from 225 after fixing all 54
-`kernel/types.gen.go` BSD socket struct fields; includes 18 repaired
-`applicationservices` `GDevice`/`PixPat` packed `uintptr` handle accessors, 7
-`iousbhost` typed USB descriptor pointer returns, 1 `audiotoolbox`
-`AUAudioUnit` completion result repair, 5 local `private/espresso` `Analytics*`
-pointer returns, 4 local private struct pointer replacements, 2 `iobluetooth`
-`va_list` parameters lowered to `uintptr`, and 1 `avfoundation` `DispatchBlock`
-lowered to `unsafe.Pointer`).
+`applegen verify` checked 491,101 cross-package references over 225 packages
+with 0 undeclared symbols (down ~11.5k from the earlier `708bfd423d` pass after
+filtering non-trivial C++ by-value methods/properties). `go build ./...` is
+clean (including `examples/...`) and `GOOS=linux GOARCH=arm64 go build` passes
+for `x/ane/...`, `x/espresso`, and `x/coreml*`. `go test -p=2 -count=1 ./...`
+passes all 151 of 151 test packages (0 FAIL).
+`go test -count=1 ./internal/signaturegate` passes all gates: against baseline
+`7b66b9767d` (`v0.6.17`), the degradation gate compares 5,787 files and records
+345 entries in `knownFindings` (0 new, 0 stale, 0 uncommitted). The increase
+from 197 reflects 177 newly accepted ABI improvements from converging
+`applegen-improvements` (125 C function-pointer struct fields stored as raw
+`uintptr` code addresses instead of `unsafe.Pointer`, and 52 ObjC `^@` object
+out-parameters rendered as writable `*objc.ID` pointers) minus 29 superseded or
+repaired entries.
 
 ## v0.6.20
 

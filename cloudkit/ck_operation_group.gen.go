@@ -187,7 +187,7 @@ func (c CKOperationGroup) InitWithCoder(aDecoder foundation.INSCoder) CKOperatio
 	return rv
 }
 func (c CKOperationGroup) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The default configuration for operations in the group.

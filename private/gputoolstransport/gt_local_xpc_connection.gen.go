@@ -155,16 +155,16 @@ func NewGTLocalXPCConnectionWithXPCConnectionMessageQueue(xPCConnection objectiv
 func (g GTLocalXPCConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
 	_block1, _ := NewVoidBlock(handler2)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
 }
 func (g GTLocalXPCConnection) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cancel"))
 }
 func (g GTLocalXPCConnection) DeregisterDispatcher(dispatcher uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterDispatcher:"), dispatcher)
 }
 func (g GTLocalXPCConnection) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTLocalXPCConnection) IsTrusted() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isTrusted"))
@@ -175,17 +175,17 @@ func (g GTLocalXPCConnection) RegisterDispatcher(dispatcher objectivec.IObject) 
 	return rv
 }
 func (g GTLocalXPCConnection) RegisterDispatcherForPort(dispatcher objectivec.IObject, port uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("registerDispatcher:forPort:"), dispatcher, port)
 }
 func (g GTLocalXPCConnection) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:"), message)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:"), message)
 }
 func (g GTLocalXPCConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
 }
 func (g GTLocalXPCConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
 }
 func (g GTLocalXPCConnection) SendMessageWithReplySync(sync objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:"), sync)

@@ -93,7 +93,7 @@ func NewTextToSpeechTTSSpeechTracer() TextToSpeechTTSSpeechTracer {
 }
 
 func (t TextToSpeechTTSSpeechTracer) EmitWithEventForIdentifier(event objectivec.IObject, identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("emitWithEvent:forIdentifier:"), event, identifier)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("emitWithEvent:forIdentifier:"), event, identifier)
 }
 func (t TextToSpeechTTSSpeechTracer) MakeSpeechJobIdentifier() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("makeSpeechJobIdentifier"))

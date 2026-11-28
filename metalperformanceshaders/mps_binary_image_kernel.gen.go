@@ -121,9 +121,9 @@ type IMPSBinaryImageKernel interface {
 	// Topic: Methods
 
 	// This method attempts to apply a kernel in place on a texture.
-	EncodeToCommandBufferPrimaryTextureInPlaceSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, primaryTexture metal.MTLTexture, inPlaceSecondaryTexture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool
+	EncodeToCommandBufferPrimaryTextureInPlaceSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, primaryTexture metal.MTLTexture, inPlaceSecondaryTexture *objc.ID, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool
 	// This method attempts to apply a kernel in place on a texture.
-	EncodeToCommandBufferInPlacePrimaryTextureSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, inPlacePrimaryTexture metal.MTLTexture, secondaryTexture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool
+	EncodeToCommandBufferInPlacePrimaryTextureSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, inPlacePrimaryTexture *objc.ID, secondaryTexture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool
 	// Encodes a kernel into a command buffer, out-of-place.
 	EncodeToCommandBufferPrimaryTextureSecondaryTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, primaryTexture metal.MTLTexture, secondaryTexture metal.MTLTexture, destinationTexture metal.MTLTexture)
 	EncodeToCommandBufferPrimaryImageSecondaryImageDestinationImage(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, destinationImage IMPSImage)
@@ -270,7 +270,7 @@ func NewBinaryImageKernelWithDevice(device metal.MTLDevice) MPSBinaryImageKernel
 // returned.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/encode(commandBuffer:primaryTexture:inPlaceSecondaryTexture:fallbackCopyAllocator:)
-func (b MPSBinaryImageKernel) EncodeToCommandBufferPrimaryTextureInPlaceSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, primaryTexture metal.MTLTexture, inPlaceSecondaryTexture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool {
+func (b MPSBinaryImageKernel) EncodeToCommandBufferPrimaryTextureInPlaceSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, primaryTexture metal.MTLTexture, inPlaceSecondaryTexture *objc.ID, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool {
 	_block3, _ := NewMTLTextureMPSKernelMTLCommandBufferMTLTextureBlock(copyAllocator)
 	rv := objc.Send[bool](b.ID, objc.Sel("encodeToCommandBuffer:primaryTexture:inPlaceSecondaryTexture:fallbackCopyAllocator:"), commandBuffer, primaryTexture, inPlaceSecondaryTexture, _block3)
 	return rv
@@ -327,7 +327,7 @@ func (b MPSBinaryImageKernel) EncodeToCommandBufferPrimaryTextureInPlaceSecondar
 // returned.
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/encode(commandBuffer:inPlacePrimaryTexture:secondaryTexture:fallbackCopyAllocator:)
-func (b MPSBinaryImageKernel) EncodeToCommandBufferInPlacePrimaryTextureSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, inPlacePrimaryTexture metal.MTLTexture, secondaryTexture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool {
+func (b MPSBinaryImageKernel) EncodeToCommandBufferInPlacePrimaryTextureSecondaryTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, inPlacePrimaryTexture *objc.ID, secondaryTexture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool {
 	_block3, _ := NewMTLTextureMPSKernelMTLCommandBufferMTLTextureBlock(copyAllocator)
 	rv := objc.Send[bool](b.ID, objc.Sel("encodeToCommandBuffer:inPlacePrimaryTexture:secondaryTexture:fallbackCopyAllocator:"), commandBuffer, inPlacePrimaryTexture, secondaryTexture, _block3)
 	return rv
@@ -346,12 +346,12 @@ func (b MPSBinaryImageKernel) EncodeToCommandBufferInPlacePrimaryTextureSecondar
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/encode(commandBuffer:primaryTexture:secondaryTexture:destinationTexture:)
 func (b MPSBinaryImageKernel) EncodeToCommandBufferPrimaryTextureSecondaryTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, primaryTexture metal.MTLTexture, secondaryTexture metal.MTLTexture, destinationTexture metal.MTLTexture) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeToCommandBuffer:primaryTexture:secondaryTexture:destinationTexture:"), commandBuffer, primaryTexture, secondaryTexture, destinationTexture)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeToCommandBuffer:primaryTexture:secondaryTexture:destinationTexture:"), commandBuffer, primaryTexture, secondaryTexture, destinationTexture)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSBinaryImageKernel/encode(commandBuffer:primaryImage:secondaryImage:destinationImage:)
 func (b MPSBinaryImageKernel) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationImage(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, destinationImage IMPSImage) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationImage:"), commandBuffer, primaryImage, secondaryImage, destinationImage)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationImage:"), commandBuffer, primaryImage, secondaryImage, destinationImage)
 }
 
 // Determines the region of the primary source texture that will be read for

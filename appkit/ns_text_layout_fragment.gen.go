@@ -374,7 +374,7 @@ func (t NSTextLayoutFragment) TextLineFragmentForVerticalOffsetRequiresExactMatc
 //
 // [CGPoint]: https://developer.apple.com/documentation/CoreFoundation/CGPoint
 func (t NSTextLayoutFragment) DrawAtPointInContext(point corefoundation.CGPoint, context coregraphics.CGContextRef) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawAtPoint:inContext:"), point, context)
+	objc.Send[struct{}](t.ID, objc.Sel("drawAtPoint:inContext:"), point, context)
 }
 
 // Invalidates any layout information associated with the text layout
@@ -382,7 +382,7 @@ func (t NSTextLayoutFragment) DrawAtPointInContext(point corefoundation.CGPoint,
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutFragment/invalidateLayout()
 func (t NSTextLayoutFragment) InvalidateLayout() {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidateLayout"))
+	objc.Send[struct{}](t.ID, objc.Sel("invalidateLayout"))
 }
 
 // Returns the frame in the text layout fragment coordinate system for the
@@ -408,7 +408,7 @@ func (t NSTextLayoutFragment) FrameForTextAttachmentAtLocation(location NSTextLo
 	return corefoundation.CGRect(rv)
 }
 func (t NSTextLayoutFragment) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // An array of text line fragments.

@@ -556,10 +556,10 @@ func (_SignpostAnimationIntervalClass SignpostAnimationIntervalClass) OverrunInt
 	return objectivec.Object{ID: rv}
 }
 func (_SignpostAnimationIntervalClass SignpostAnimationIntervalClass) SetForcedGlitchTimeRatioAdjustedVersion(version uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SignpostAnimationIntervalClass.class), objc.Sel("setForcedGlitchTimeRatioAdjustedVersion:"), version)
+	objc.SendIfResponds[struct{}](objc.ID(_SignpostAnimationIntervalClass.class), objc.Sel("setForcedGlitchTimeRatioAdjustedVersion:"), version)
 }
 func (_SignpostAnimationIntervalClass SignpostAnimationIntervalClass) SetForcedGlitchTimeRatioContributedVersion(version uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SignpostAnimationIntervalClass.class), objc.Sel("setForcedGlitchTimeRatioContributedVersion:"), version)
+	objc.SendIfResponds[struct{}](objc.ID(_SignpostAnimationIntervalClass.class), objc.Sel("setForcedGlitchTimeRatioContributedVersion:"), version)
 }
 func (_SignpostAnimationIntervalClass SignpostAnimationIntervalClass) TimeRatioMSPerSForOverrunQueryFrameLifetimesApplyPerceptionAdjustments(query objectivec.IObject, lifetimes objectivec.IObject, adjustments uint64) float64 {
 	rv := objc.SendIfResponds[float64](objc.ID(_SignpostAnimationIntervalClass.class), objc.Sel("timeRatioMSPerSForOverrunQuery:frameLifetimes:applyPerceptionAdjustments:"), query, lifetimes, adjustments)

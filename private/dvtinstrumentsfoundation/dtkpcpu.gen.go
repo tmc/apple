@@ -177,8 +177,8 @@ func (_DTKPCPUClass DTKPCPUClass) CpuNamedFromSerializedDataError(named objectiv
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DTKPCPUClass DTKPCPUClass) LocalCPU(cpu []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTKPCPUClass.class), objc.Sel("localCPU:"), objectivec.IObjectSliceToNSArray(cpu))
+func (_DTKPCPUClass DTKPCPUClass) LocalCPU(cpu *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTKPCPUClass.class), objc.Sel("localCPU:"), unsafe.Pointer(cpu))
 	return objectivec.Object{ID: rv}
 }
 

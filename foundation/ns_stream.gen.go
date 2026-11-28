@@ -285,7 +285,7 @@ func (s Stream) SetPropertyForKey(property objectivec.IObject, key NSStreamPrope
 //
 // See: https://developer.apple.com/documentation/Foundation/Stream/open()
 func (s Stream) Open() {
-	objc.Send[objc.ID](s.ID, objc.Sel("open"))
+	objc.Send[struct{}](s.ID, objc.Sel("open"))
 }
 
 // Closes the receiver.
@@ -300,7 +300,7 @@ func (s Stream) Open() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Stream/close()
 func (s Stream) Close() {
-	objc.Send[objc.ID](s.ID, objc.Sel("close"))
+	objc.Send[struct{}](s.ID, objc.Sel("close"))
 }
 
 // Schedules the receiver on a given run loop in a given mode.
@@ -317,7 +317,7 @@ func (s Stream) Close() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Stream/schedule(in:forMode:)
 func (s Stream) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](s.ID, objc.Sel("scheduleInRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
+	objc.Send[struct{}](s.ID, objc.Sel("scheduleInRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }
 
 // Removes the receiver from a given run loop running in a given mode.
@@ -328,7 +328,7 @@ func (s Stream) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode
 //
 // See: https://developer.apple.com/documentation/Foundation/Stream/remove(from:forMode:)
 func (s Stream) RemoveFromRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeFromRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
+	objc.Send[struct{}](s.ID, objc.Sel("removeFromRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }
 
 // Creates and returns by reference a bound pair of input and output streams.
@@ -352,8 +352,8 @@ func (s Stream) RemoveFromRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode
 // See: https://developer.apple.com/documentation/Foundation/Stream/getBoundStreams(withBufferSize:inputStream:outputStream:)
 //
 // [CFStreamCreateBoundPair(_:_:_:_:)]: https://developer.apple.com/documentation/CoreFoundation/CFStreamCreateBoundPair(_:_:_:_:)
-func (_StreamClass StreamClass) GetBoundStreamsWithBufferSizeInputStreamOutputStream(bufferSize uint, inputStream *NSInputStream, outputStream *NSOutputStream) {
-	objc.Send[objc.ID](objc.ID(_StreamClass.class), objc.Sel("getBoundStreamsWithBufferSize:inputStream:outputStream:"), bufferSize, unsafe.Pointer(inputStream), unsafe.Pointer(outputStream))
+func (_StreamClass StreamClass) GetBoundStreamsWithBufferSizeInputStreamOutputStream(bufferSize uint, inputStream *objc.ID, outputStream *objc.ID) {
+	objc.Send[struct{}](objc.ID(_StreamClass.class), objc.Sel("getBoundStreamsWithBufferSize:inputStream:outputStream:"), bufferSize, unsafe.Pointer(inputStream), unsafe.Pointer(outputStream))
 }
 
 // Sets the receiver’s delegate.

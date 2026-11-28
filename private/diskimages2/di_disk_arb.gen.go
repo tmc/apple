@@ -167,7 +167,7 @@ func NewDIDiskArbWithError() (DIDiskArb, error) {
 }
 
 func (d DIDiskArb) AddDisappearedCallbackWithMountPointShadowMountPointsDelegate(point objectivec.IObject, points objectivec.IObject, delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addDisappearedCallbackWithMountPoint:shadowMountPoints:delegate:"), point, points, delegate)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addDisappearedCallbackWithMountPoint:shadowMountPoints:delegate:"), point, points, delegate)
 }
 func (d DIDiskArb) CopyDescriptionWithBSDName(bSDName objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyDescriptionWithBSDName:"), bSDName)
@@ -200,10 +200,10 @@ func (d DIDiskArb) MountWithDeviceNameArgsFilesystemMountURLError(name objective
 
 }
 func (d DIDiskArb) OnDiskDisappearedWithDisk(disk DADiskRef) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("onDiskDisappearedWithDisk:"), disk)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("onDiskDisappearedWithDisk:"), disk)
 }
 func (d DIDiskArb) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DIDiskArb) UnmountWithMountPointError(point objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID

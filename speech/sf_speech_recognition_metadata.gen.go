@@ -91,13 +91,13 @@ type ISFSpeechRecognitionMetadata interface {
 	// Topic: Getting audio timing information
 
 	// The average pause duration between words, measured in seconds.
-	AveragePauseDuration() foundation.NSTimeInterval
+	AveragePauseDuration() foundation.TimeInterval
 	// The number of words spoken per minute.
 	SpeakingRate() float64
 	// The duration in seconds of speech in the audio.
-	SpeechDuration() foundation.NSTimeInterval
+	SpeechDuration() foundation.TimeInterval
 	// The start timestamp of speech in the audio.
-	SpeechStartTimestamp() foundation.NSTimeInterval
+	SpeechStartTimestamp() foundation.TimeInterval
 
 	// Topic: Analyzing voice
 
@@ -134,15 +134,15 @@ func NewSpeechRecognitionMetadata() SFSpeechRecognitionMetadata {
 }
 
 func (s SFSpeechRecognitionMetadata) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The average pause duration between words, measured in seconds.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognitionMetadata/averagePauseDuration
-func (s SFSpeechRecognitionMetadata) AveragePauseDuration() foundation.NSTimeInterval {
+func (s SFSpeechRecognitionMetadata) AveragePauseDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("averagePauseDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of words spoken per minute.
@@ -156,17 +156,17 @@ func (s SFSpeechRecognitionMetadata) SpeakingRate() float64 {
 // The duration in seconds of speech in the audio.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognitionMetadata/speechDuration
-func (s SFSpeechRecognitionMetadata) SpeechDuration() foundation.NSTimeInterval {
+func (s SFSpeechRecognitionMetadata) SpeechDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("speechDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The start timestamp of speech in the audio.
 //
 // See: https://developer.apple.com/documentation/Speech/SFSpeechRecognitionMetadata/speechStartTimestamp
-func (s SFSpeechRecognitionMetadata) SpeechStartTimestamp() foundation.NSTimeInterval {
+func (s SFSpeechRecognitionMetadata) SpeechStartTimestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](s.ID, objc.Sel("speechStartTimestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // An analysis of the transcription segment’s vocal properties.

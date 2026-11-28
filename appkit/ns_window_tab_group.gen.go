@@ -176,7 +176,7 @@ func NewWindowTabGroup() NSWindowTabGroup {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowTabGroup/addWindow(_:)
 func (w NSWindowTabGroup) AddWindow(window INSWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("addWindow:"), window)
+	objc.Send[struct{}](w.ID, objc.Sel("addWindow:"), window)
 }
 
 // Inserts a window at a specific location within the tab group.
@@ -198,7 +198,7 @@ func (w NSWindowTabGroup) AddWindow(window INSWindow) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowTabGroup/insertWindow(_:at:)
 func (w NSWindowTabGroup) InsertWindowAtIndex(window INSWindow, index int) {
-	objc.Send[objc.ID](w.ID, objc.Sel("insertWindow:atIndex:"), window, index)
+	objc.Send[struct{}](w.ID, objc.Sel("insertWindow:atIndex:"), window, index)
 }
 
 // Removes a window from the tab group.
@@ -217,7 +217,7 @@ func (w NSWindowTabGroup) InsertWindowAtIndex(window INSWindow, index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowTabGroup/removeWindow(_:)
 func (w NSWindowTabGroup) RemoveWindow(window INSWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("removeWindow:"), window)
+	objc.Send[struct{}](w.ID, objc.Sel("removeWindow:"), window)
 }
 
 // The unique identifier for a tabbed window group.

@@ -435,7 +435,7 @@ func (t NSToolbarItem) InitWithItemIdentifier(itemIdentifier NSToolbarItemIdenti
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItem/validate()
 func (t NSToolbarItem) Validate() {
-	objc.Send[objc.ID](t.ID, objc.Sel("validate"))
+	objc.Send[struct{}](t.ID, objc.Sel("validate"))
 }
 
 // Implemented to override the default action of enabling or disabling a

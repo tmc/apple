@@ -127,8 +127,8 @@ type INSAnimationContext interface {
 	// Topic: Modifying the Animation Duration
 
 	// The duration used by animations created as a result of setting new values for an animatable property.
-	Duration() foundation.NSTimeInterval
-	SetDuration(value foundation.NSTimeInterval)
+	Duration() foundation.TimeInterval
+	SetDuration(value foundation.TimeInterval)
 	// The timing function used for all animations within this animation proxy group.
 	TimingFunction() quartzcore.CAMediaTimingFunction
 	SetTimingFunction(value quartzcore.CAMediaTimingFunction)
@@ -170,14 +170,14 @@ func NewAnimationContext() NSAnimationContext {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationContext/beginGrouping()
 func (_NSAnimationContextClass NSAnimationContextClass) BeginGrouping() {
-	objc.Send[objc.ID](objc.ID(_NSAnimationContextClass.class), objc.Sel("beginGrouping"))
+	objc.Send[struct{}](objc.ID(_NSAnimationContextClass.class), objc.Sel("beginGrouping"))
 }
 
 // Ends the current animation grouping.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationContext/endGrouping()
 func (_NSAnimationContextClass NSAnimationContextClass) EndGrouping() {
-	objc.Send[objc.ID](objc.ID(_NSAnimationContextClass.class), objc.Sel("endGrouping"))
+	objc.Send[struct{}](objc.ID(_NSAnimationContextClass.class), objc.Sel("endGrouping"))
 }
 
 // Allows you to specify a completion block body after the set of animation
@@ -212,14 +212,14 @@ func (_NSAnimationContextClass NSAnimationContextClass) RunAnimationGroupComplet
 	_block0, _cleanup0 := NewAnimationContextBlock(changes)
 	defer _cleanup0()
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAnimationContextClass.class), objc.Sel("runAnimationGroup:completionHandler:"), _block0, _block1)
+	objc.Send[struct{}](objc.ID(_NSAnimationContextClass.class), objc.Sel("runAnimationGroup:completionHandler:"), _block0, _block1)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationContext/runAnimationGroup(_:)
 func (_NSAnimationContextClass NSAnimationContextClass) RunAnimationGroup(changes AnimationContextHandler) {
 	_block0, _cleanup0 := NewAnimationContextBlock(changes)
 	defer _cleanup0()
-	objc.Send[objc.ID](objc.ID(_NSAnimationContextClass.class), objc.Sel("runAnimationGroup:"), _block0)
+	objc.Send[struct{}](objc.ID(_NSAnimationContextClass.class), objc.Sel("runAnimationGroup:"), _block0)
 }
 
 // A completion Block that is called when the animations in the grouping are
@@ -268,11 +268,11 @@ func (a NSAnimationContext) SetCompletionHandler(value VoidHandler) {
 // properties in the current context will run for this duration.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimationContext/duration
-func (a NSAnimationContext) Duration() foundation.NSTimeInterval {
+func (a NSAnimationContext) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a NSAnimationContext) SetDuration(value foundation.NSTimeInterval) {
+func (a NSAnimationContext) SetDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 

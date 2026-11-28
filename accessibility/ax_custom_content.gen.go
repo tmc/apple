@@ -176,7 +176,7 @@ func (a AXCustomContent) InitWithCoder(coder foundation.INSCoder) AXCustomConten
 	return rv
 }
 func (a AXCustomContent) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A localized string that identifies the label for this content.

@@ -209,7 +209,7 @@ func (n NotificationQueue) InitWithNotificationCenter(notificationCenter INSNoti
 //
 // [default]: https://developer.apple.com/documentation/Foundation/RunLoop/Mode/default
 func (n NotificationQueue) EnqueueNotificationPostingStyleCoalesceMaskForModes(notification INSNotification, postingStyle NSPostingStyle, coalesceMask NSNotificationCoalescing, modes []string) {
-	objc.Send[objc.ID](n.ID, objc.Sel("enqueueNotification:postingStyle:coalesceMask:forModes:"), notification, postingStyle, coalesceMask, objectivec.StringSliceToNSArray(modes))
+	objc.Send[struct{}](n.ID, objc.Sel("enqueueNotification:postingStyle:coalesceMask:forModes:"), notification, postingStyle, coalesceMask, objectivec.StringSliceToNSArray(modes))
 }
 
 // Adds a notification to the notification queue with a specified posting
@@ -232,7 +232,7 @@ func (n NotificationQueue) EnqueueNotificationPostingStyleCoalesceMaskForModes(n
 //
 // [default]: https://developer.apple.com/documentation/Foundation/RunLoop/Mode/default
 func (n NotificationQueue) EnqueueNotificationPostingStyle(notification INSNotification, postingStyle NSPostingStyle) {
-	objc.Send[objc.ID](n.ID, objc.Sel("enqueueNotification:postingStyle:"), notification, postingStyle)
+	objc.Send[struct{}](n.ID, objc.Sel("enqueueNotification:postingStyle:"), notification, postingStyle)
 }
 
 // Removes all notifications from the queue that match a provided notification
@@ -248,7 +248,7 @@ func (n NotificationQueue) EnqueueNotificationPostingStyle(notification INSNotif
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationQueue/dequeueNotifications(matching:coalesceMask:)
 func (n NotificationQueue) DequeueNotificationsMatchingCoalesceMask(notification INSNotification, coalesceMask uint) {
-	objc.Send[objc.ID](n.ID, objc.Sel("dequeueNotificationsMatching:coalesceMask:"), notification, coalesceMask)
+	objc.Send[struct{}](n.ID, objc.Sel("dequeueNotificationsMatching:coalesceMask:"), notification, coalesceMask)
 }
 
 // Returns the default notification queue for the current thread.

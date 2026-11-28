@@ -105,7 +105,7 @@ func NewGTShaderProfilerRegisterUsageWithBitsetString(string_ objectivec.IObject
 }
 
 func (g GTShaderProfilerRegisterUsage) Combine(combine objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("combine:"), combine)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("combine:"), combine)
 }
 func (g GTShaderProfilerRegisterUsage) Test(test uint64) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("test:"), test)

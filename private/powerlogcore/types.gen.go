@@ -4,16 +4,14 @@ package powerlogcore
 
 import (
 	"unsafe"
+
+	"github.com/tmc/apple/kernel"
 )
 
 // C struct types
 
 // IONotificationPort
 type IONotificationPort struct {
-}
-
-// NSZone
-type NSZone struct {
 }
 
 // PLTimeIntervalRange
@@ -101,17 +99,9 @@ type In6Addr struct {
 // In6_addr is a type alias for In6Addr for use in objc.Send[T] calls.
 type In6_addr = In6Addr
 
-// InAddr
-type InAddr struct {
-	Field1 uint32
-}
-
-// In_addr is a type alias for InAddr for use in objc.Send[T] calls.
-type In_addr = InAddr
-
 // InAddr46
 type InAddr46 struct {
-	Field1 InAddr
+	Field1 kernel.In_addr
 	Field2 In6Addr
 }
 
@@ -190,9 +180,3 @@ type Sqlite3Stmt struct {
 
 // Sqlite3_stmt is a type alias for Sqlite3Stmt for use in objc.Send[T] calls.
 type Sqlite3_stmt = Sqlite3Stmt
-
-// Timeval
-type Timeval struct {
-	Field1 int64
-	Field2 int32
-}

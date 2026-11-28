@@ -445,7 +445,7 @@ func (f NSFontManager) AvailableMembersOfFontFamily(fam string) []foundation.NSA
 //
 // [changeFont:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/changeFont:
 func (f NSFontManager) SetSelectedFontIsMultiple(fontObj INSFont, flag bool) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setSelectedFont:isMultiple:"), fontObj, flag)
+	objc.Send[struct{}](f.ID, objc.Sel("setSelectedFont:isMultiple:"), fontObj, flag)
 }
 
 // A Boolean value that indicates whether a responder handled the font
@@ -508,7 +508,7 @@ func (f NSFontManager) LocalizedNameForFamilyFace(family string, faceKey string)
 //
 // [changeFont:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/changeFont:
 func (f NSFontManager) AddFontTrait(sender objectivec.IObject) {
-	objc.Send[objc.ID](f.ID, objc.Sel("addFontTrait:"), sender)
+	objc.Send[struct{}](f.ID, objc.Sel("addFontTrait:"), sender)
 }
 
 // Removes a trait from the font.
@@ -530,7 +530,7 @@ func (f NSFontManager) AddFontTrait(sender objectivec.IObject) {
 //
 // [changeFont:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/changeFont:
 func (f NSFontManager) RemoveFontTrait(sender objectivec.IObject) {
-	objc.Send[objc.ID](f.ID, objc.Sel("removeFontTrait:"), sender)
+	objc.Send[struct{}](f.ID, objc.Sel("removeFontTrait:"), sender)
 }
 
 // Modifies a trait of the font.
@@ -553,7 +553,7 @@ func (f NSFontManager) RemoveFontTrait(sender objectivec.IObject) {
 //
 // [changeFont:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/changeFont:
 func (f NSFontManager) ModifyFont(sender objectivec.IObject) {
-	objc.Send[objc.ID](f.ID, objc.Sel("modifyFont:"), sender)
+	objc.Send[struct{}](f.ID, objc.Sel("modifyFont:"), sender)
 }
 
 // Modifies a font trait using input from the Font panel.
@@ -576,7 +576,7 @@ func (f NSFontManager) ModifyFont(sender objectivec.IObject) {
 //
 // [changeFont:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/changeFont:
 func (f NSFontManager) ModifyFontViaPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](f.ID, objc.Sel("modifyFontViaPanel:"), sender)
+	objc.Send[struct{}](f.ID, objc.Sel("modifyFontViaPanel:"), sender)
 }
 
 // Opens the Font Styles panel.
@@ -585,7 +585,7 @@ func (f NSFontManager) ModifyFontViaPanel(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/orderFrontStylesPanel(_:)
 func (f NSFontManager) OrderFrontStylesPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](f.ID, objc.Sel("orderFrontStylesPanel:"), sender)
+	objc.Send[struct{}](f.ID, objc.Sel("orderFrontStylesPanel:"), sender)
 }
 
 // Opens the Font panel, creating it if necessary, and displays that panel in
@@ -595,7 +595,7 @@ func (f NSFontManager) OrderFrontStylesPanel(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/orderFrontFontPanel(_:)
 func (f NSFontManager) OrderFrontFontPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](f.ID, objc.Sel("orderFrontFontPanel:"), sender)
+	objc.Send[struct{}](f.ID, objc.Sel("orderFrontFontPanel:"), sender)
 }
 
 // Converts the given font according to the object that initiated a font
@@ -891,7 +891,7 @@ func (f NSFontManager) FontPanel(create bool) INSFontPanel {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/setFontMenu(_:)
 func (f NSFontManager) SetFontMenu(newMenu INSMenu) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setFontMenu:"), newMenu)
+	objc.Send[struct{}](f.ID, objc.Sel("setFontMenu:"), newMenu)
 }
 
 // Returns the menu that’s connected to the font conversion system, creating
@@ -923,7 +923,7 @@ func (f NSFontManager) FontMenu(create bool) INSMenu {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/setSelectedAttributes(_:isMultiple:)
 func (f NSFontManager) SetSelectedAttributesIsMultiple(attributes foundation.INSDictionary, flag bool) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setSelectedAttributes:isMultiple:"), attributes, flag)
+	objc.Send[struct{}](f.ID, objc.Sel("setSelectedAttributes:isMultiple:"), attributes, flag)
 }
 
 // Converts attributes in response to an object initiating an attribute
@@ -997,7 +997,7 @@ func (f NSFontManager) ValidateMenuItem(menuItem INSMenuItem) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/setFontManagerFactory(_:)
 func (_NSFontManagerClass NSFontManagerClass) SetFontManagerFactory(factoryId objc.Class) {
-	objc.Send[objc.ID](objc.ID(_NSFontManagerClass.class), objc.Sel("setFontManagerFactory:"), factoryId)
+	objc.Send[struct{}](objc.ID(_NSFontManagerClass.class), objc.Sel("setFontManagerFactory:"), factoryId)
 }
 
 // Sets the class that creates the shared Font panel object.
@@ -1012,7 +1012,7 @@ func (_NSFontManagerClass NSFontManagerClass) SetFontManagerFactory(factoryId ob
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/setFontPanelFactory(_:)
 func (_NSFontManagerClass NSFontManagerClass) SetFontPanelFactory(factoryId objc.Class) {
-	objc.Send[objc.ID](objc.ID(_NSFontManagerClass.class), objc.Sel("setFontPanelFactory:"), factoryId)
+	objc.Send[struct{}](objc.ID(_NSFontManagerClass.class), objc.Sel("setFontPanelFactory:"), factoryId)
 }
 
 // The names of the fonts available in the system (not the [NSFont] objects

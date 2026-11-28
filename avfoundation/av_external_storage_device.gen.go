@@ -217,7 +217,7 @@ func (e AVExternalStorageDevice) NextAvailableURLsWithPathExtensionsError(extens
 // See: https://developer.apple.com/documentation/AVFoundation/AVExternalStorageDevice/requestAccess(completionHandler:)
 func (_AVExternalStorageDeviceClass AVExternalStorageDeviceClass) RequestAccessWithCompletionHandler(handler BoolHandler) {
 	_block0, _ := NewBoolBlock(handler)
-	objc.Send[objc.ID](objc.ID(_AVExternalStorageDeviceClass.class), objc.Sel("requestAccessWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_AVExternalStorageDeviceClass.class), objc.Sel("requestAccessWithCompletionHandler:"), _block0)
 }
 
 // A Boolean value that indicates whether the system has a connection to the

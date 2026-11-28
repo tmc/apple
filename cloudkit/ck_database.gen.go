@@ -259,7 +259,7 @@ func NewCKDatabase() CKDatabase {
 // [records(for:desiredKeys:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/records(for:desiredKeys:)
 func (c CKDatabase) FetchRecordWithIDCompletionHandler(recordID ICKRecordID, completionHandler CKRecordErrorHandler) {
 	_block1, _ := NewCKRecordErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchRecordWithID:completionHandler:"), recordID, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchRecordWithID:completionHandler:"), recordID, _block1)
 }
 
 // Saves a specific record.
@@ -287,7 +287,7 @@ func (c CKDatabase) FetchRecordWithIDCompletionHandler(recordID ICKRecordID, com
 // [modifyRecords(saving:deleting:savePolicy:atomically:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecords(saving:deleting:savePolicy:atomically:)
 func (c CKDatabase) SaveRecordCompletionHandler(record ICKRecord, completionHandler CKRecordErrorHandler) {
 	_block1, _ := NewCKRecordErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("saveRecord:completionHandler:"), record, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("saveRecord:completionHandler:"), record, _block1)
 }
 
 // Deletes a specific record.
@@ -316,7 +316,7 @@ func (c CKDatabase) SaveRecordCompletionHandler(record ICKRecord, completionHand
 // [modifyRecords(saving:deleting:savePolicy:atomically:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecords(saving:deleting:savePolicy:atomically:)
 func (c CKDatabase) DeleteRecordWithIDCompletionHandler(recordID ICKRecordID, completionHandler CKRecordIDErrorHandler) {
 	_block1, _ := NewCKRecordIDErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteRecordWithID:completionHandler:"), recordID, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteRecordWithID:completionHandler:"), recordID, _block1)
 }
 
 // Fetches all record zones from the current database.
@@ -335,7 +335,7 @@ func (c CKDatabase) DeleteRecordWithIDCompletionHandler(recordID ICKRecordID, co
 // See: https://developer.apple.com/documentation/CloudKit/CKDatabase/fetchAllRecordZones(completionHandler:)
 func (c CKDatabase) FetchAllRecordZonesWithCompletionHandler(completionHandler CKRecordZoneArrayErrorHandler) {
 	_block0, _ := NewCKRecordZoneArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchAllRecordZonesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchAllRecordZonesWithCompletionHandler:"), _block0)
 }
 
 // Fetches a specific record zone.
@@ -361,7 +361,7 @@ func (c CKDatabase) FetchAllRecordZonesWithCompletionHandler(completionHandler C
 // [recordZones(for:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/recordZones(for:)
 func (c CKDatabase) FetchRecordZoneWithIDCompletionHandler(zoneID ICKRecordZoneID, completionHandler CKRecordZoneErrorHandler) {
 	_block1, _ := NewCKRecordZoneErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchRecordZoneWithID:completionHandler:"), zoneID, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchRecordZoneWithID:completionHandler:"), zoneID, _block1)
 }
 
 // Saves a specific record zone.
@@ -386,7 +386,7 @@ func (c CKDatabase) FetchRecordZoneWithIDCompletionHandler(zoneID ICKRecordZoneI
 // [modifyRecordZones(saving:deleting:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecordZones(saving:deleting:)
 func (c CKDatabase) SaveRecordZoneCompletionHandler(zone ICKRecordZone, completionHandler CKRecordZoneErrorHandler) {
 	_block1, _ := NewCKRecordZoneErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("saveRecordZone:completionHandler:"), zone, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("saveRecordZone:completionHandler:"), zone, _block1)
 }
 
 // Deletes a specific record zone.
@@ -411,7 +411,7 @@ func (c CKDatabase) SaveRecordZoneCompletionHandler(zone ICKRecordZone, completi
 // [modifyRecordZones(saving:deleting:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifyRecordZones(saving:deleting:)
 func (c CKDatabase) DeleteRecordZoneWithIDCompletionHandler(zoneID ICKRecordZoneID, completionHandler CKRecordZoneIDErrorHandler) {
 	_block1, _ := NewCKRecordZoneIDErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("deleteRecordZoneWithID:completionHandler:"), zoneID, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("deleteRecordZoneWithID:completionHandler:"), zoneID, _block1)
 }
 
 // Fetches all subscriptions from the current database.
@@ -433,7 +433,7 @@ func (c CKDatabase) DeleteRecordZoneWithIDCompletionHandler(zoneID ICKRecordZone
 // See: https://developer.apple.com/documentation/CloudKit/CKDatabase/fetchAllSubscriptions(completionHandler:)
 func (c CKDatabase) FetchAllSubscriptionsWithCompletionHandler(completionHandler CKSubscriptionArrayErrorHandler) {
 	_block0, _ := NewCKSubscriptionArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchAllSubscriptionsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchAllSubscriptionsWithCompletionHandler:"), _block0)
 }
 
 // Saves a specific subscription.
@@ -458,7 +458,7 @@ func (c CKDatabase) FetchAllSubscriptionsWithCompletionHandler(completionHandler
 // [modifySubscriptions(saving:deleting:)]: https://developer.apple.com/documentation/CloudKit/CKDatabase/modifySubscriptions(saving:deleting:)
 func (c CKDatabase) SaveSubscriptionCompletionHandler(subscription ICKSubscription, completionHandler CKSubscriptionErrorHandler) {
 	_block1, _ := NewCKSubscriptionErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("saveSubscription:completionHandler:"), subscription, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("saveSubscription:completionHandler:"), subscription, _block1)
 }
 
 // Executes the specified operation in the current database.
@@ -478,7 +478,7 @@ func (c CKDatabase) SaveSubscriptionCompletionHandler(subscription ICKSubscripti
 // [qualityOfService]: https://developer.apple.com/documentation/Foundation/Operation/qualityOfService
 // [queuePriority]: https://developer.apple.com/documentation/Foundation/Operation/queuePriority-swift.property
 func (c CKDatabase) AddOperation(operation ICKDatabaseOperation) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addOperation:"), operation)
+	objc.Send[struct{}](c.ID, objc.Sel("addOperation:"), operation)
 }
 
 // The type of database.

@@ -124,7 +124,7 @@ func NewAVAudioSequencerWithImpl(impl unsafe.Pointer) AVAudioSequencer {
 }
 
 func (a AVAudioSequencer) CleanTracks() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("cleanTracks"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("cleanTracks"))
 }
 func (a AVAudioSequencer) GetTempoTrack() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getTempoTrack"))
@@ -135,16 +135,16 @@ func (a AVAudioSequencer) NumberOfTracks() uint64 {
 	return rv
 }
 func (a AVAudioSequencer) SetTempoTrack(track objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setTempoTrack:"), track)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setTempoTrack:"), track)
 }
 func (a AVAudioSequencer) SetTrackArray(array objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setTrackArray:"), array)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setTrackArray:"), array)
 }
 func (a AVAudioSequencer) SetupTrackArray() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setupTrackArray"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setupTrackArray"))
 }
 func (a AVAudioSequencer) SetupTracks() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setupTracks"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setupTracks"))
 }
 func (a AVAudioSequencer) TrackArray() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("trackArray"))

@@ -558,7 +558,7 @@ func (c CIColor) InitWithRedGreenBlue(red float64, green float64, blue float64) 
 	return rv
 }
 func (c CIColor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Create a Core Image color object in the sRGB color space with the specified

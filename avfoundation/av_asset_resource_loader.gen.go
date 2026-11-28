@@ -179,7 +179,7 @@ func NewAssetResourceLoader() AVAssetResourceLoader {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoader/setDelegate(_:queue:)
 func (a AVAssetResourceLoader) SetDelegateQueue(delegate AVAssetResourceLoaderDelegate, delegateQueue dispatch.Queue) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
+	objc.Send[struct{}](a.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
 }
 
 // The delegate object to use when handling resource requests.

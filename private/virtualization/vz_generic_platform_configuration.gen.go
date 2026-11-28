@@ -121,7 +121,7 @@ func NewVZGenericPlatformConfiguration() VZGenericPlatformConfiguration {
 }
 
 func (v VZGenericPlatformConfiguration) _setFineGrainedTrapsEmulationEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"), enabled)
 }
 
 // SetFineGrainedTrapsEmulationEnabled is an exported wrapper for the private method _setFineGrainedTrapsEmulationEnabled.
@@ -139,7 +139,7 @@ func (v VZGenericPlatformConfiguration) CanSetFineGrainedTrapsEmulationEnabled()
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setFineGrainedTrapsEmulationEnabled:"))
 }
 func (v VZGenericPlatformConfiguration) _setGuestType(type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setGuestType:"), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setGuestType:"), type_)
 }
 
 // SetGuestType is an exported wrapper for the private method _setGuestType.
@@ -157,7 +157,7 @@ func (v VZGenericPlatformConfiguration) CanSetGuestType() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setGuestType:"))
 }
 func (v VZGenericPlatformConfiguration) _setPerformanceMonitoringUnitEmulationEnabled(enabled bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:"), enabled)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPerformanceMonitoringUnitEmulationEnabled:"), enabled)
 }
 
 // SetPerformanceMonitoringUnitEmulationEnabled is an exported wrapper for the private method _setPerformanceMonitoringUnitEmulationEnabled.

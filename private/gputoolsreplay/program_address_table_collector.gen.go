@@ -120,22 +120,22 @@ func NewProgramAddressTableCollectorForHarvestingBinaries() ProgramAddressTableC
 }
 
 func (p ProgramAddressTableCollector) AddBinaries(binaries objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addBinaries:"), binaries)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addBinaries:"), binaries)
 }
 func (p ProgramAddressTableCollector) AddBinaryMappingForEncoderAtEncoderIndexForIndex(mapping objectivec.IObject, encoder uint32, index uint32, index2 uint32) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addBinaryMapping:forEncoder:atEncoderIndex:forIndex:"), mapping, encoder, index, index2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addBinaryMapping:forEncoder:atEncoderIndex:forIndex:"), mapping, encoder, index, index2)
 }
 func (p ProgramAddressTableCollector) AddOtherEncoderFunctionIndexForEncoderAtEncoderIndexForType(index uint64, encoder uint32, index2 uint32, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addOtherEncoderFunctionIndex:forEncoder:atEncoderIndex:forType:"), index, encoder, index2, type_)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addOtherEncoderFunctionIndex:forEncoder:atEncoderIndex:forType:"), index, encoder, index2, type_)
 }
 func (p ProgramAddressTableCollector) AddProgramAddressTableForEncoderAtEncoderIndex(table objectivec.IObject, encoder uint32, index uint32) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addProgramAddressTable:forEncoder:atEncoderIndex:"), table, encoder, index)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addProgramAddressTable:forEncoder:atEncoderIndex:"), table, encoder, index)
 }
 func (p ProgramAddressTableCollector) AddSampledCallFunctionIndex(index uint64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addSampledCallFunctionIndex:"), index)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addSampledCallFunctionIndex:"), index)
 }
 func (p ProgramAddressTableCollector) AddSampledCallFunctionIndexForIndexForEncoderAtEncoderIndexForType(index uint64, index2 uint32, encoder uint32, index3 uint32, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addSampledCallFunctionIndex:forIndex:forEncoder:atEncoderIndex:forType:"), index, index2, encoder, index3, type_)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addSampledCallFunctionIndex:forIndex:forEncoder:atEncoderIndex:forType:"), index, index2, encoder, index3, type_)
 }
 func (p ProgramAddressTableCollector) Binaries() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("binaries"))

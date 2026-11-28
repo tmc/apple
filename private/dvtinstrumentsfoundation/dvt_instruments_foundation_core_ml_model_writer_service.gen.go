@@ -100,7 +100,7 @@ func NewDVTInstrumentsFoundationCoreMLModelWriterServiceWithChannel(channel obje
 }
 
 func (d DVTInstrumentsFoundationCoreMLModelWriterService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DVTInstrumentsFoundationCoreMLModelWriterService) InitWithChannel(channel objectivec.IObject) DVTInstrumentsFoundationCoreMLModelWriterService {
 	rv := objc.SendIfResponds[DVTInstrumentsFoundationCoreMLModelWriterService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -108,5 +108,5 @@ func (d DVTInstrumentsFoundationCoreMLModelWriterService) InitWithChannel(channe
 }
 
 func (_DVTInstrumentsFoundationCoreMLModelWriterServiceClass DVTInstrumentsFoundationCoreMLModelWriterServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DVTInstrumentsFoundationCoreMLModelWriterServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DVTInstrumentsFoundationCoreMLModelWriterServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }

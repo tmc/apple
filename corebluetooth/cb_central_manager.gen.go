@@ -320,7 +320,7 @@ func (c CBCentralManager) InitWithDelegateQueueOptions(delegate CBCentralManager
 //
 // [Peripheral Connection Options]: https://developer.apple.com/documentation/CoreBluetooth/peripheral-connection-options
 func (c CBCentralManager) ConnectPeripheralOptions(peripheral ICBPeripheral, options foundation.INSDictionary) {
-	objc.Send[objc.ID](c.ID, objc.Sel("connectPeripheral:options:"), peripheral, options)
+	objc.Send[struct{}](c.ID, objc.Sel("connectPeripheral:options:"), peripheral, options)
 }
 
 // Cancels an active or pending local connection to a peripheral.
@@ -340,7 +340,7 @@ func (c CBCentralManager) ConnectPeripheralOptions(peripheral ICBPeripheral, opt
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCentralManager/cancelPeripheralConnection(_:)
 func (c CBCentralManager) CancelPeripheralConnection(peripheral ICBPeripheral) {
-	objc.Send[objc.ID](c.ID, objc.Sel("cancelPeripheralConnection:"), peripheral)
+	objc.Send[struct{}](c.ID, objc.Sel("cancelPeripheralConnection:"), peripheral)
 }
 
 // Returns a list of the peripherals connected to the system whose services
@@ -419,14 +419,14 @@ func (c CBCentralManager) RetrievePeripheralsWithIdentifiers(identifiers []found
 //
 // [Peripheral Scanning Options]: https://developer.apple.com/documentation/CoreBluetooth/peripheral-scanning-options
 func (c CBCentralManager) ScanForPeripheralsWithServicesOptions(serviceUUIDs []CBUUID, options foundation.INSDictionary) {
-	objc.Send[objc.ID](c.ID, objc.Sel("scanForPeripheralsWithServices:options:"), objectivec.IObjectSliceToNSArray(serviceUUIDs), options)
+	objc.Send[struct{}](c.ID, objc.Sel("scanForPeripheralsWithServices:options:"), objectivec.IObjectSliceToNSArray(serviceUUIDs), options)
 }
 
 // Asks the central manager to stop scanning for peripherals.
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBCentralManager/stopScan()
 func (c CBCentralManager) StopScan() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopScan"))
+	objc.Send[struct{}](c.ID, objc.Sel("stopScan"))
 }
 
 // A Boolean value that indicates whether the central is currently scanning.

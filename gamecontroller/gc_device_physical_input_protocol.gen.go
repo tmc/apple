@@ -106,17 +106,17 @@ func (o GCDevicePhysicalInputObject) Capture() GCDevicePhysicalInputState {
 // The time of the most recent event.
 //
 // See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventTimestamp
-func (o GCDevicePhysicalInputObject) LastEventTimestamp() foundation.NSTimeInterval {
+func (o GCDevicePhysicalInputObject) LastEventTimestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastEventTimestamp"))
-	return rv
+	return foundation.TimeInterval(rv)
 }
 
 // The time in seconds between the last event and the current time.
 //
 // See: https://developer.apple.com/documentation/GameController/GCDevicePhysicalInputState/lastEventLatency
-func (o GCDevicePhysicalInputObject) LastEventLatency() foundation.NSTimeInterval {
+func (o GCDevicePhysicalInputObject) LastEventLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](o.ID, objc.Sel("lastEventLatency"))
-	return rv
+	return foundation.TimeInterval(rv)
 }
 
 // Returns the element that the key specifies.

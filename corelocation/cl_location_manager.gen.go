@@ -436,7 +436,7 @@ func NewLocationManager() CLLocationManager {
 //
 // [Choosing the  Location Services Authorization to Request]: https://developer.apple.com/documentation/BundleResources/choosing-the-location-services-authorization-to-request
 func (l CLLocationManager) RequestWhenInUseAuthorization() {
-	objc.Send[objc.ID](l.ID, objc.Sel("requestWhenInUseAuthorization"))
+	objc.Send[struct{}](l.ID, objc.Sel("requestWhenInUseAuthorization"))
 }
 
 // Requests the user’s permission to use location services regardless of
@@ -521,7 +521,7 @@ func (l CLLocationManager) RequestWhenInUseAuthorization() {
 // [NSLocationAlwaysUsageDescription]: https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSLocationAlwaysUsageDescription
 // [NSLocationWhenInUseUsageDescription]: https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSLocationWhenInUseUsageDescription
 func (l CLLocationManager) RequestAlwaysAuthorization() {
-	objc.Send[objc.ID](l.ID, objc.Sel("requestAlwaysAuthorization"))
+	objc.Send[struct{}](l.ID, objc.Sel("requestAlwaysAuthorization"))
 }
 
 // Requests permission to temporarily use location services with full accuracy
@@ -574,7 +574,7 @@ func (l CLLocationManager) RequestAlwaysAuthorization() {
 // [NSLocationTemporaryUsageDescriptionDictionary]: https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSLocationTemporaryUsageDescriptionDictionary
 func (l CLLocationManager) RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion(purposeKey string, completion ErrorHandler) {
 	_block1, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](l.ID, objc.Sel("requestTemporaryFullAccuracyAuthorizationWithPurposeKey:completion:"), objc.String(purposeKey), _block1)
+	objc.Send[struct{}](l.ID, objc.Sel("requestTemporaryFullAccuracyAuthorizationWithPurposeKey:completion:"), objc.String(purposeKey), _block1)
 }
 
 // Requests permission to temporarily use location services with full
@@ -600,7 +600,7 @@ func (l CLLocationManager) RequestTemporaryFullAccuracyAuthorizationWithPurposeK
 //
 // [NSLocationTemporaryUsageDescriptionDictionary]: https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSLocationTemporaryUsageDescriptionDictionary
 func (l CLLocationManager) RequestTemporaryFullAccuracyAuthorizationWithPurposeKey(purposeKey string) {
-	objc.Send[objc.ID](l.ID, objc.Sel("requestTemporaryFullAccuracyAuthorizationWithPurposeKey:"), objc.String(purposeKey))
+	objc.Send[struct{}](l.ID, objc.Sel("requestTemporaryFullAccuracyAuthorizationWithPurposeKey:"), objc.String(purposeKey))
 }
 
 // Starts the generation of updates that report the user’s current location.
@@ -635,7 +635,7 @@ func (l CLLocationManager) RequestTemporaryFullAccuracyAuthorizationWithPurposeK
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/startUpdatingLocation()
 func (l CLLocationManager) StartUpdatingLocation() {
-	objc.Send[objc.ID](l.ID, objc.Sel("startUpdatingLocation"))
+	objc.Send[struct{}](l.ID, objc.Sel("startUpdatingLocation"))
 }
 
 // Stops the generation of location updates.
@@ -651,7 +651,7 @@ func (l CLLocationManager) StartUpdatingLocation() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/stopUpdatingLocation()
 func (l CLLocationManager) StopUpdatingLocation() {
-	objc.Send[objc.ID](l.ID, objc.Sel("stopUpdatingLocation"))
+	objc.Send[struct{}](l.ID, objc.Sel("stopUpdatingLocation"))
 }
 
 // Requests the one-time delivery of the user’s current location.
@@ -688,7 +688,7 @@ func (l CLLocationManager) StopUpdatingLocation() {
 //
 // [allowDeferredLocationUpdates(untilTraveled:timeout:)]: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/allowDeferredLocationUpdates(untilTraveled:timeout:)
 func (l CLLocationManager) RequestLocation() {
-	objc.Send[objc.ID](l.ID, objc.Sel("requestLocation"))
+	objc.Send[struct{}](l.ID, objc.Sel("requestLocation"))
 }
 
 // Starts the generation of updates based on significant location changes.
@@ -738,7 +738,7 @@ func (l CLLocationManager) RequestLocation() {
 // [application(_:willFinishLaunchingWithOptions:)]: https://developer.apple.com/documentation/UIKit/UIApplicationDelegate/application(_:willFinishLaunchingWithOptions:)
 // [location]: https://developer.apple.com/documentation/UIKit/UIApplication/LaunchOptionsKey/location
 func (l CLLocationManager) StartMonitoringSignificantLocationChanges() {
-	objc.Send[objc.ID](l.ID, objc.Sel("startMonitoringSignificantLocationChanges"))
+	objc.Send[struct{}](l.ID, objc.Sel("startMonitoringSignificantLocationChanges"))
 }
 
 // Stops the delivery of location events based on significant location
@@ -753,7 +753,7 @@ func (l CLLocationManager) StartMonitoringSignificantLocationChanges() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/stopMonitoringSignificantLocationChanges()
 func (l CLLocationManager) StopMonitoringSignificantLocationChanges() {
-	objc.Send[objc.ID](l.ID, objc.Sel("stopMonitoringSignificantLocationChanges"))
+	objc.Send[struct{}](l.ID, objc.Sel("stopMonitoringSignificantLocationChanges"))
 }
 
 // Starts the delivery of visit-related events.
@@ -782,7 +782,7 @@ func (l CLLocationManager) StopMonitoringSignificantLocationChanges() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/startMonitoringVisits()
 func (l CLLocationManager) StartMonitoringVisits() {
-	objc.Send[objc.ID](l.ID, objc.Sel("startMonitoringVisits"))
+	objc.Send[struct{}](l.ID, objc.Sel("startMonitoringVisits"))
 }
 
 // Stops the delivery of visit-related events.
@@ -795,7 +795,7 @@ func (l CLLocationManager) StartMonitoringVisits() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/stopMonitoringVisits()
 func (l CLLocationManager) StopMonitoringVisits() {
-	objc.Send[objc.ID](l.ID, objc.Sel("stopMonitoringVisits"))
+	objc.Send[struct{}](l.ID, objc.Sel("stopMonitoringVisits"))
 }
 
 // Starts the generation of updates that report the user’s current heading.
@@ -833,7 +833,7 @@ func (l CLLocationManager) StopMonitoringVisits() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/startUpdatingHeading()
 func (l CLLocationManager) StartUpdatingHeading() {
-	objc.Send[objc.ID](l.ID, objc.Sel("startUpdatingHeading"))
+	objc.Send[struct{}](l.ID, objc.Sel("startUpdatingHeading"))
 }
 
 // Dismisses the heading calibration view from the screen immediately.
@@ -849,7 +849,7 @@ func (l CLLocationManager) StartUpdatingHeading() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/dismissHeadingCalibrationDisplay()
 func (l CLLocationManager) DismissHeadingCalibrationDisplay() {
-	objc.Send[objc.ID](l.ID, objc.Sel("dismissHeadingCalibrationDisplay"))
+	objc.Send[struct{}](l.ID, objc.Sel("dismissHeadingCalibrationDisplay"))
 }
 
 // Starts the delivery of notifications for the specified beacon constraints.
@@ -858,7 +858,7 @@ func (l CLLocationManager) DismissHeadingCalibrationDisplay() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/startRangingBeacons(satisfying:)
 func (l CLLocationManager) StartRangingBeaconsSatisfyingConstraint(constraint ICLBeaconIdentityConstraint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("startRangingBeaconsSatisfyingConstraint:"), constraint)
+	objc.Send[struct{}](l.ID, objc.Sel("startRangingBeaconsSatisfyingConstraint:"), constraint)
 }
 
 // Stops the delivery of notifications for the specified beacon constraints.
@@ -867,7 +867,7 @@ func (l CLLocationManager) StartRangingBeaconsSatisfyingConstraint(constraint IC
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/stopRangingBeacons(satisfying:)
 func (l CLLocationManager) StopRangingBeaconsSatisfyingConstraint(constraint ICLBeaconIdentityConstraint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("stopRangingBeaconsSatisfyingConstraint:"), constraint)
+	objc.Send[struct{}](l.ID, objc.Sel("stopRangingBeaconsSatisfyingConstraint:"), constraint)
 }
 
 // Returns a Boolean value indicating whether the significant-change location

@@ -389,7 +389,7 @@ func (c AVCaptureVideoDataOutput) AvailableVideoCodecTypesForAssetWriterWithOutp
 // [dispatch_release]: https://developer.apple.com/documentation/Dispatch/dispatch_release
 // [dispatch_retain]: https://developer.apple.com/documentation/Dispatch/dispatch_retain
 func (c AVCaptureVideoDataOutput) SetSampleBufferDelegateQueue(sampleBufferDelegate AVCaptureVideoDataOutputSampleBufferDelegate, sampleBufferCallbackQueue dispatch.Queue) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setSampleBufferDelegate:queue:"), sampleBufferDelegate, uintptr(sampleBufferCallbackQueue.Handle()))
+	objc.Send[struct{}](c.ID, objc.Sel("setSampleBufferDelegate:queue:"), sampleBufferDelegate, uintptr(sampleBufferCallbackQueue.Handle()))
 }
 
 // A dictionary that contains the compression settings for the output.

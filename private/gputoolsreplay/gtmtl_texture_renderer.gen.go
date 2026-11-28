@@ -116,20 +116,20 @@ func NewGTMTLTextureRendererWithDevice(device objectivec.IObject) GTMTLTextureRe
 }
 
 func (g GTMTLTextureRenderer) EncodeWaitsCommandBuffer(waits objectivec.IObject, buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWaits:commandBuffer:"), waits, buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWaits:commandBuffer:"), waits, buffer)
 }
 func (g GTMTLTextureRenderer) GetPipelineStateFromCacheWithDescriptorWithFormat(cache objectivec.IObject, descriptor objectivec.IObject, format uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("getPipelineStateFromCache:withDescriptor:withFormat:"), cache, descriptor, format)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLTextureRenderer) RenderWithEncoderWithFormatRenderTargetSizeViewContentsScale(render objectivec.IObject, encoder objectivec.IObject, format uint64, size corefoundation.CGSize, scale float64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("render:withEncoder:withFormat:renderTargetSize:viewContentsScale:"), render, encoder, format, size, scale)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("render:withEncoder:withFormat:renderTargetSize:viewContentsScale:"), render, encoder, format, size, scale)
 }
 func (g GTMTLTextureRenderer) RenderOverlayColorShrinkToFitWithEncoderWithFormatTransformAnchorBoundsRenderTargetSizeViewContentsScale(overlay objectivec.IObject, color uint32, fit bool, encoder objectivec.IObject, format uint64, transform quartzcore.CATransform3D, anchor corefoundation.CGPoint, bounds corefoundation.CGRect, size corefoundation.CGSize, scale float64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("renderOverlay:color:shrinkToFit:withEncoder:withFormat:transform:anchor:bounds:renderTargetSize:viewContentsScale:"), overlay, color, fit, encoder, format, transform, anchor, bounds, size, scale)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("renderOverlay:color:shrinkToFit:withEncoder:withFormat:transform:anchor:bounds:renderTargetSize:viewContentsScale:"), overlay, color, fit, encoder, format, transform, anchor, bounds, size, scale)
 }
 func (g GTMTLTextureRenderer) RenderTextureIsDepthStencilShrinkToFitWithEncoderWithFormatTransformAnchorBoundsRenderTargetSizeViewContentsScale(texture objectivec.IObject, stencil bool, fit bool, encoder objectivec.IObject, format uint64, transform quartzcore.CATransform3D, anchor corefoundation.CGPoint, bounds corefoundation.CGRect, size corefoundation.CGSize, scale float64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("renderTexture:isDepthStencil:shrinkToFit:withEncoder:withFormat:transform:anchor:bounds:renderTargetSize:viewContentsScale:"), texture, stencil, fit, encoder, format, transform, anchor, bounds, size, scale)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("renderTexture:isDepthStencil:shrinkToFit:withEncoder:withFormat:transform:anchor:bounds:renderTargetSize:viewContentsScale:"), texture, stencil, fit, encoder, format, transform, anchor, bounds, size, scale)
 }
 func (g GTMTLTextureRenderer) WrapLinear(linear objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("wrapLinear:"), linear)

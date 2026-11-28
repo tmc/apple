@@ -126,5 +126,5 @@ func (t TKTokenAuthOperation) FinishWithError() (bool, error) {
 
 }
 func (t TKTokenAuthOperation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }

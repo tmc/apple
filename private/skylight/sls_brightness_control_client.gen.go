@@ -118,8 +118,8 @@ type ISLSBrightnessControlClient interface {
 
 	// Topic: Methods
 
-	BrightnessControls(controls []objectivec.IObject) objectivec.IObject
-	CommitBrightnessPolicy(policy []objectivec.IObject) bool
+	BrightnessControls(controls *objc.ID) objectivec.IObject
+	CommitBrightnessPolicy(policy *objc.ID) bool
 	ControllerWithId(id uint32) objectivec.IObject
 	Displays() foundation.INSArray
 	SetDisplays(value foundation.INSArray)
@@ -141,8 +141,8 @@ type ISLSBrightnessControlClient interface {
 	SetNotifyBlock(block VoidHandler)
 	SetShieldingPolicy(policy byte)
 	SetSleepMessagingPolicy(policy byte)
-	InitBrightnessControlClientNotifyQueueNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, block VoidHandler) SLSBrightnessControlClient
-	InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSBrightnessControlClient
+	InitBrightnessControlClientNotifyQueueNotificationBlock(client *objc.ID, queue objectivec.IObject, block VoidHandler) SLSBrightnessControlClient
+	InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSBrightnessControlClient
 }
 
 // Init initializes the instance.
@@ -164,12 +164,12 @@ func NewSLSBrightnessControlClient() SLSBrightnessControlClient {
 	return rv
 }
 
-func (s SLSBrightnessControlClient) BrightnessControls(controls []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("brightnessControls:"), objectivec.IObjectSliceToNSArray(controls))
+func (s SLSBrightnessControlClient) BrightnessControls(controls *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("brightnessControls:"), unsafe.Pointer(controls))
 	return objectivec.Object{ID: rv}
 }
-func (s SLSBrightnessControlClient) CommitBrightnessPolicy(policy []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("commitBrightnessPolicy:"), objectivec.IObjectSliceToNSArray(policy))
+func (s SLSBrightnessControlClient) CommitBrightnessPolicy(policy *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("commitBrightnessPolicy:"), unsafe.Pointer(policy))
 	return rv
 }
 func (s SLSBrightnessControlClient) ControllerWithId(id uint32) objectivec.IObject {
@@ -186,7 +186,7 @@ func (s SLSBrightnessControlClient) GetWhitePointMatrixWithKeyFromReply(matrix u
 	return rv
 }
 func (s SLSBrightnessControlClient) HandleServerMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleServerMessage:"), message)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleServerMessage:"), message)
 }
 func (s SLSBrightnessControlClient) RequestAbortRampCommandDisplayError(ramp unsafe.Pointer, command uint64, display int32) (int32, error) {
 	var errorPtr objc.ID
@@ -279,27 +279,27 @@ func (s SLSBrightnessControlClient) SendSynchronousRequestCommandError(request o
 
 }
 func (s SLSBrightnessControlClient) SetDimMessagingPolicy(policy byte) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setDimMessagingPolicy:"), policy)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDimMessagingPolicy:"), policy)
 }
 
 var _slsbrightnesscontrolclient_setnotifyblock_p0_key byte
 
 func (s SLSBrightnessControlClient) SetNotifyBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setNotifyBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNotifyBlock:"), _block0)
 }
 func (s SLSBrightnessControlClient) SetShieldingPolicy(policy byte) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setShieldingPolicy:"), policy)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setShieldingPolicy:"), policy)
 }
 func (s SLSBrightnessControlClient) SetSleepMessagingPolicy(policy byte) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSleepMessagingPolicy:"), policy)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSleepMessagingPolicy:"), policy)
 }
-func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, block VoidHandler) SLSBrightnessControlClient {
+func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationBlock(client *objc.ID, queue objectivec.IObject, block VoidHandler) SLSBrightnessControlClient {
 	_block2, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[SLSBrightnessControlClient](s.ID, objc.Sel("initBrightnessControlClient:notifyQueue:notificationBlock:"), client, queue, _block2)
 	return rv
 }
-func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock(client []objectivec.IObject, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSBrightnessControlClient {
+func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSBrightnessControlClient {
 	_block3, _ := NewVoidBlock(block)
 	rv := objc.SendIfResponds[SLSBrightnessControlClient](s.ID, objc.Sel("initBrightnessControlClient:notifyQueue:notificationType:notificationBlock:"), client, queue, type_, _block3)
 	return rv
@@ -325,6 +325,36 @@ func (s SLSBrightnessControlClient) SetService(value ISLSXPCService) {
 func (s SLSBrightnessControlClient) SetNotifyBlockSync(ctx context.Context) error {
 	done := make(chan struct{}, 1)
 	s.SetNotifyBlock(func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitBrightnessControlClientNotifyQueueNotificationBlockSync is a synchronous wrapper around [SLSBrightnessControlClient.InitBrightnessControlClientNotifyQueueNotificationBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationBlockSync(ctx context.Context, client *objc.ID, queue objectivec.IObject) error {
+	done := make(chan struct{}, 1)
+	s.InitBrightnessControlClientNotifyQueueNotificationBlock(client, queue, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
+// InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSBrightnessControlClient.InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client *objc.ID, queue objectivec.IObject, type_ uint64) error {
+	done := make(chan struct{}, 1)
+	s.InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock(client, queue, type_, func() {
 		done <- struct{}{}
 	})
 	select {

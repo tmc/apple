@@ -112,10 +112,10 @@ func NewVZMacBatteryPowerSourceDevice() VZMacBatteryPowerSourceDevice {
 }
 
 func (v VZMacBatteryPowerSourceDevice) BatterySourceDidUpdateCharge(source objectivec.IObject, charge float64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("batterySource:didUpdateCharge:"), source, charge)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("batterySource:didUpdateCharge:"), source, charge)
 }
 func (v VZMacBatteryPowerSourceDevice) BatterySourceDidUpdateConnectivity(source objectivec.IObject, connectivity int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("batterySource:didUpdateConnectivity:"), source, connectivity)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("batterySource:didUpdateConnectivity:"), source, connectivity)
 }
 
 func (v VZMacBatteryPowerSourceDevice) DebugDescription() string {

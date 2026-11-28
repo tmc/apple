@@ -102,7 +102,7 @@ func NewDTKTraceTapLocalShaderTimelineEventProducer() DTKTraceTapLocalShaderTime
 }
 
 func (d DTKTraceTapLocalShaderTimelineEventProducer) _notifyShaderBinaryInfo() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_notifyShaderBinaryInfo"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_notifyShaderBinaryInfo"))
 }
 
 // NotifyShaderBinaryInfo is an exported wrapper for the private method _notifyShaderBinaryInfo.
@@ -120,16 +120,16 @@ func (d DTKTraceTapLocalShaderTimelineEventProducer) CanNotifyShaderBinaryInfo()
 	return objc.RespondsToSelector(d.ID, objc.Sel("_notifyShaderBinaryInfo"))
 }
 func (d DTKTraceTapLocalShaderTimelineEventProducer) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTKTraceTapLocalShaderTimelineEventProducer) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTKTraceTapLocalShaderTimelineEventProducer) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTKTraceTapLocalShaderTimelineEventProducer) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 
 func (_DTKTraceTapLocalShaderTimelineEventProducerClass DTKTraceTapLocalShaderTimelineEventProducerClass) SupportsConfig(config objectivec.IObject) bool {

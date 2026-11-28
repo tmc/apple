@@ -23,7 +23,7 @@ import (
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/requestPlaybackRestrictionsAuthorization(_:)
 func (p AVPlayerItem) RequestPlaybackRestrictionsAuthorization(completion BoolErrorHandler) {
 	_block0, _ := NewBoolErrorBlock(completion)
-	objc.Send[objc.ID](p.ID, objc.Sel("requestPlaybackRestrictionsAuthorization:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("requestPlaybackRestrictionsAuthorization:"), _block0)
 }
 
 // Cancels a pending authorization request and dismisses the passcode entry,
@@ -31,7 +31,7 @@ func (p AVPlayerItem) RequestPlaybackRestrictionsAuthorization(completion BoolEr
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/cancelPlaybackRestrictionsAuthorizationRequest()
 func (p AVPlayerItem) CancelPlaybackRestrictionsAuthorizationRequest() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancelPlaybackRestrictionsAuthorizationRequest"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancelPlaybackRestrictionsAuthorizationRequest"))
 }
 
 // An array of additional metadata for the player item to supplement or

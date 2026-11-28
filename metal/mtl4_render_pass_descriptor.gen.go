@@ -253,7 +253,7 @@ func (m MTL4RenderPassDescriptor) GetSamplePositionsCount(positions []MTLSampleP
 //
 // [MTLSamplePosition]: https://developer.apple.com/documentation/Metal/MTLSamplePosition
 func (m MTL4RenderPassDescriptor) SetSamplePositionsCount(positions []MTLSamplePosition, count uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setSamplePositions:count:"), objc.CArray(positions), count)
+	objc.Send[struct{}](m.ID, objc.Sel("setSamplePositions:count:"), objc.CArray(positions), count)
 }
 
 // Accesses the array of state information for render attachments that store

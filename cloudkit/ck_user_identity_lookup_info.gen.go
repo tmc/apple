@@ -240,7 +240,7 @@ func (c CKUserIdentityLookupInfo) InitWithUserRecordID(userRecordID ICKRecordID)
 	return rv
 }
 func (c CKUserIdentityLookupInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns an array of lookup infos for the specifed email addresses.

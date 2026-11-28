@@ -137,7 +137,7 @@ type INSAccessibilityElement interface {
 	// Returns the column header accessibility elements for the table or outline.
 	AccessibilityColumnHeaderUIElements() foundation.INSArray
 	// Returns the column index range of the cell.
-	AccessibilityColumnIndexRange() foundation.NSRange
+	AccessibilityColumnIndexRange() foundation.Range
 	// Returns the column titles for the accessibility element.
 	AccessibilityColumnTitles() foundation.INSArray
 	// Returns the column accessibility elements for the table or outline.
@@ -269,11 +269,11 @@ type INSAccessibilityElement interface {
 	// Returns the rich text format (RTF) data that describes the specified range of characters.
 	AccessibilityRTFForRange(range_ foundation.NSRange) foundation.NSData
 	// Returns the range of characters for the glyph that includes the specified character.
-	AccessibilityRangeForIndex(index int) foundation.NSRange
+	AccessibilityRangeForIndex(index int) foundation.Range
 	// Returns the range of characters in the specified line.
-	AccessibilityRangeForLine(line int) foundation.NSRange
+	AccessibilityRangeForLine(line int) foundation.Range
 	// Returns the range of characters for the glyph at the specified point.
-	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange
+	AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range
 	// Returns the type of interface element that the accessibility element represents.
 	AccessibilityRole() NSAccessibilityRole
 	// Returns a localized, human-intelligible description of the accessibility element’s role, such as radio button.
@@ -283,7 +283,7 @@ type INSAccessibilityElement interface {
 	// Returns the row header accessibility elements for the table or outline.
 	AccessibilityRowHeaderUIElements() foundation.INSArray
 	// Returns the row index range of the cell.
-	AccessibilityRowIndexRange() foundation.NSRange
+	AccessibilityRowIndexRange() foundation.Range
 	// Returns the row accessibility elements for the table or outline.
 	AccessibilityRows() foundation.INSArray
 	// Returns the type of markers for the ruler.
@@ -307,13 +307,13 @@ type INSAccessibilityElement interface {
 	// Returns the currently selected text.
 	AccessibilitySelectedText() string
 	// Returns the range of the currently selected text.
-	AccessibilitySelectedTextRange() foundation.NSRange
+	AccessibilitySelectedTextRange() foundation.Range
 	// Returns an array of ranges for the currently selected text.
 	AccessibilitySelectedTextRanges() []foundation.NSValue
 	// Returns the list of elements that the accessibility element is a title for.
 	AccessibilityServesAsTitleForUIElements() foundation.INSArray
 	// Returns the range of characters that the accessibility element displays.
-	AccessibilitySharedCharacterRange() foundation.NSRange
+	AccessibilitySharedCharacterRange() foundation.Range
 	// Returns the array of elements that shares the keyboard focus with the accessibility element.
 	AccessibilitySharedFocusElements() foundation.INSArray
 	// Returns the other elements that share text with the accessibility element.
@@ -327,7 +327,7 @@ type INSAccessibilityElement interface {
 	// Returns the substring for the specified range.
 	AccessibilityStringForRange(range_ foundation.NSRange) string
 	// Returns a range of characters that all have the same style as the specified character.
-	AccessibilityStyleRangeForIndex(index int) foundation.NSRange
+	AccessibilityStyleRangeForIndex(index int) foundation.Range
 	// Returns the specialized interface element type that the accessibility element represents.
 	AccessibilitySubrole() NSAccessibilitySubrole
 	// Returns the tab accessibility elements for the tab view.
@@ -360,7 +360,7 @@ type INSAccessibilityElement interface {
 	// Returns the visible cells for the table.
 	AccessibilityVisibleCells() foundation.INSArray
 	// Returns the range of visible characters in the document.
-	AccessibilityVisibleCharacterRange() foundation.NSRange
+	AccessibilityVisibleCharacterRange() foundation.Range
 	// Returns the accessibility element’s visible child accessibility elements.
 	AccessibilityVisibleChildren() foundation.INSArray
 	// Returns the visible columns for the table or outline.
@@ -694,7 +694,7 @@ func NewAccessibilityElement() NSAccessibilityElement {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityElement-swift.class/accessibilityAddChildElement(_:)
 func (a NSAccessibilityElement) AccessibilityAddChildElement(childElement INSAccessibilityElement) {
-	objc.Send[objc.ID](a.ID, objc.Sel("accessibilityAddChildElement:"), childElement)
+	objc.Send[struct{}](a.ID, objc.Sel("accessibilityAddChildElement:"), childElement)
 }
 
 // Returns the activation point for the user interface element.
@@ -830,9 +830,9 @@ func (a NSAccessibilityElement) AccessibilityColumnHeaderUIElements() foundation
 // Returns the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityColumnIndexRange()
-func (a NSAccessibilityElement) AccessibilityColumnIndexRange() foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilityColumnIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityColumnIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the column titles for the accessibility element.
@@ -1536,9 +1536,9 @@ func (a NSAccessibilityElement) AccessibilityRTFForRange(range_ foundation.NSRan
 // additional characters if that character is part of a multicharacter glyph.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-6kv3
-func (a NSAccessibilityElement) AccessibilityRangeForIndex(index int) foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilityRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters in the specified line.
@@ -1551,9 +1551,9 @@ func (a NSAccessibilityElement) AccessibilityRangeForIndex(index int) foundation
 // with a newline character, including the newline is preferred.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(forLine:)
-func (a NSAccessibilityElement) AccessibilityRangeForLine(line int) foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilityRangeForLine(line int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRangeForLine:"), line)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the range of characters for the glyph at the specified point.
@@ -1565,9 +1565,9 @@ func (a NSAccessibilityElement) AccessibilityRangeForLine(line int) foundation.N
 // The range of characters that make up the glyph at the given point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRange(for:)-1iudm
-func (a NSAccessibilityElement) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilityRangeForPosition(point corefoundation.CGPoint) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRangeForPosition:"), point)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the type of interface element that the accessibility element
@@ -1607,9 +1607,9 @@ func (a NSAccessibilityElement) AccessibilityRowHeaderUIElements() foundation.IN
 // Returns the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityRowIndexRange()
-func (a NSAccessibilityElement) AccessibilityRowIndexRange() foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilityRowIndexRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityRowIndexRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the row accessibility elements for the table or outline.
@@ -1717,9 +1717,9 @@ func (a NSAccessibilityElement) AccessibilitySelectedText() string {
 // Returns the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySelectedTextRange()
-func (a NSAccessibilityElement) AccessibilitySelectedTextRange() foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilitySelectedTextRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilitySelectedTextRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns an array of ranges for the currently selected text.
@@ -1743,9 +1743,9 @@ func (a NSAccessibilityElement) AccessibilityServesAsTitleForUIElements() founda
 // Returns the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilitySharedCharacterRange()
-func (a NSAccessibilityElement) AccessibilitySharedCharacterRange() foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilitySharedCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilitySharedCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the array of elements that shares the keyboard focus with the
@@ -1822,9 +1822,9 @@ func (a NSAccessibilityElement) AccessibilityStringForRange(range_ foundation.NS
 // returns only the specified character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityStyleRange(for:)
-func (a NSAccessibilityElement) AccessibilityStyleRangeForIndex(index int) foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilityStyleRangeForIndex(index int) foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityStyleRangeForIndex:"), index)
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the specialized interface element type that the accessibility
@@ -1961,9 +1961,9 @@ func (a NSAccessibilityElement) AccessibilityVisibleCells() foundation.INSArray 
 // Returns the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/accessibilityVisibleCharacterRange()
-func (a NSAccessibilityElement) AccessibilityVisibleCharacterRange() foundation.NSRange {
+func (a NSAccessibilityElement) AccessibilityVisibleCharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](a.ID, objc.Sel("accessibilityVisibleCharacterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Returns the accessibility element’s visible child accessibility elements.
@@ -2185,14 +2185,14 @@ func (a NSAccessibilityElement) IsAccessibilitySelectorAllowed(selector objc.SEL
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityActivationPoint(_:)
 func (a NSAccessibilityElement) SetAccessibilityActivationPoint(accessibilityActivationPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityActivationPoint:"), accessibilityActivationPoint)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityActivationPoint:"), accessibilityActivationPoint)
 }
 
 // Sets the allowed values for the slider accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityAllowedValues(_:)
 func (a NSAccessibilityElement) SetAccessibilityAllowedValues(accessibilityAllowedValues []foundation.NSNumber) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityAllowedValues:"), objectivec.IObjectSliceToNSArray(accessibilityAllowedValues))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityAllowedValues:"), objectivec.IObjectSliceToNSArray(accessibilityAllowedValues))
 }
 
 // Sets the Boolean value that determines whether the accessibility
@@ -2200,19 +2200,19 @@ func (a NSAccessibilityElement) SetAccessibilityAllowedValues(accessibilityAllow
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityAlternateUIVisible(_:)
 func (a NSAccessibilityElement) SetAccessibilityAlternateUIVisible(accessibilityAlternateUIVisible bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityAlternateUIVisible:"), accessibilityAlternateUIVisible)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityAlternateUIVisible:"), accessibilityAlternateUIVisible)
 }
 
 // Sets the child accessibility element with the current focus.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityApplicationFocusedUIElement(_:)
 func (a NSAccessibilityElement) SetAccessibilityApplicationFocusedUIElement(accessibilityApplicationFocusedUIElement objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityApplicationFocusedUIElement:"), accessibilityApplicationFocusedUIElement)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityApplicationFocusedUIElement:"), accessibilityApplicationFocusedUIElement)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityAttributedUserInputLabels(_:)
 func (a NSAccessibilityElement) SetAccessibilityAttributedUserInputLabels(accessibilityAttributedUserInputLabels []foundation.NSAttributedString) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityAttributedUserInputLabels:"), objectivec.IObjectSliceToNSArray(accessibilityAttributedUserInputLabels))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityAttributedUserInputLabels:"), objectivec.IObjectSliceToNSArray(accessibilityAttributedUserInputLabels))
 }
 
 // Sets the child accessibility element that represents the window’s cancel
@@ -2220,14 +2220,14 @@ func (a NSAccessibilityElement) SetAccessibilityAttributedUserInputLabels(access
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityCancelButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityCancelButton(accessibilityCancelButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityCancelButton:"), accessibilityCancelButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityCancelButton:"), accessibilityCancelButton)
 }
 
 // Sets the child accessibility elements in the accessibility hierarchy.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityChildren(_:)
 func (a NSAccessibilityElement) SetAccessibilityChildren(accessibilityChildren foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityChildren:"), accessibilityChildren)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityChildren:"), accessibilityChildren)
 }
 
 // Sets the array of child accessibility elements in order for linear
@@ -2235,14 +2235,14 @@ func (a NSAccessibilityElement) SetAccessibilityChildren(accessibilityChildren f
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityChildrenInNavigationOrder(_:)
 func (a NSAccessibilityElement) SetAccessibilityChildrenInNavigationOrder(accessibilityChildrenInNavigationOrder []objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityChildrenInNavigationOrder:"), objectivec.IObjectSliceToNSArray(accessibilityChildrenInNavigationOrder))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityChildrenInNavigationOrder:"), objectivec.IObjectSliceToNSArray(accessibilityChildrenInNavigationOrder))
 }
 
 // Sets the clear button for the search field.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityClearButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityClearButton(accessibilityClearButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityClearButton:"), accessibilityClearButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityClearButton:"), accessibilityClearButton)
 }
 
 // Sets the child accessibility element that represents the window’s close
@@ -2250,77 +2250,77 @@ func (a NSAccessibilityElement) SetAccessibilityClearButton(accessibilityClearBu
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityCloseButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityCloseButton(accessibilityCloseButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityCloseButton:"), accessibilityCloseButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityCloseButton:"), accessibilityCloseButton)
 }
 
 // Sets the number of columns in the accessibility element’s grid.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityColumnCount(_:)
 func (a NSAccessibilityElement) SetAccessibilityColumnCount(accessibilityColumnCount int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityColumnCount:"), accessibilityColumnCount)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityColumnCount:"), accessibilityColumnCount)
 }
 
 // Sets the column header accessibility elements for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityColumnHeaderUIElements(_:)
 func (a NSAccessibilityElement) SetAccessibilityColumnHeaderUIElements(accessibilityColumnHeaderUIElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityColumnHeaderUIElements:"), accessibilityColumnHeaderUIElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityColumnHeaderUIElements:"), accessibilityColumnHeaderUIElements)
 }
 
 // Sets the column index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityColumnIndexRange(_:)
 func (a NSAccessibilityElement) SetAccessibilityColumnIndexRange(accessibilityColumnIndexRange foundation.NSRange) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityColumnIndexRange:"), accessibilityColumnIndexRange)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityColumnIndexRange:"), accessibilityColumnIndexRange)
 }
 
 // Sets the column titles for the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityColumnTitles(_:)
 func (a NSAccessibilityElement) SetAccessibilityColumnTitles(accessibilityColumnTitles foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityColumnTitles:"), accessibilityColumnTitles)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityColumnTitles:"), accessibilityColumnTitles)
 }
 
 // Sets the column accessibility elements for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityColumns(_:)
 func (a NSAccessibilityElement) SetAccessibilityColumns(accessibilityColumns foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityColumns:"), accessibilityColumns)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityColumns:"), accessibilityColumns)
 }
 
 // Sets the contents of the current accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityContents(_:)
 func (a NSAccessibilityElement) SetAccessibilityContents(accessibilityContents foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityContents:"), accessibilityContents)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityContents:"), accessibilityContents)
 }
 
 // Sets the critical value for the level indicator.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityCriticalValue(_:)
 func (a NSAccessibilityElement) SetAccessibilityCriticalValue(accessibilityCriticalValue objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityCriticalValue:"), accessibilityCriticalValue)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityCriticalValue:"), accessibilityCriticalValue)
 }
 
 // Sets the custom actions of the current accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityCustomActions(_:)
 func (a NSAccessibilityElement) SetAccessibilityCustomActions(accessibilityCustomActions []NSAccessibilityCustomAction) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityCustomActions:"), objectivec.IObjectSliceToNSArray(accessibilityCustomActions))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityCustomActions:"), objectivec.IObjectSliceToNSArray(accessibilityCustomActions))
 }
 
 // Sets the custom rotors of the current accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityCustomRotors(_:)
 func (a NSAccessibilityElement) SetAccessibilityCustomRotors(accessibilityCustomRotors []NSAccessibilityCustomRotor) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityCustomRotors:"), objectivec.IObjectSliceToNSArray(accessibilityCustomRotors))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityCustomRotors:"), objectivec.IObjectSliceToNSArray(accessibilityCustomRotors))
 }
 
 // Sets the decrement button for the stepper accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityDecrementButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityDecrementButton(accessibilityDecrementButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityDecrementButton:"), accessibilityDecrementButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityDecrementButton:"), accessibilityDecrementButton)
 }
 
 // Sets the child accessibility element that represents the window’s default
@@ -2328,7 +2328,7 @@ func (a NSAccessibilityElement) SetAccessibilityDecrementButton(accessibilityDec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityDefaultButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityDefaultButton(accessibilityDefaultButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityDefaultButton:"), accessibilityDefaultButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityDefaultButton:"), accessibilityDefaultButton)
 }
 
 // Sets a Boolean value that determines whether the row is disclosing other
@@ -2336,35 +2336,35 @@ func (a NSAccessibilityElement) SetAccessibilityDefaultButton(accessibilityDefau
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityDisclosed(_:)
 func (a NSAccessibilityElement) SetAccessibilityDisclosed(accessibilityDisclosed bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityDisclosed:"), accessibilityDisclosed)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityDisclosed:"), accessibilityDisclosed)
 }
 
 // Sets the row disclosing the current row.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityDisclosedByRow(_:)
 func (a NSAccessibilityElement) SetAccessibilityDisclosedByRow(accessibilityDisclosedByRow objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityDisclosedByRow:"), accessibilityDisclosedByRow)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityDisclosedByRow:"), accessibilityDisclosedByRow)
 }
 
 // Sets the rows that the current row discloses.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityDisclosedRows(_:)
 func (a NSAccessibilityElement) SetAccessibilityDisclosedRows(accessibilityDisclosedRows objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityDisclosedRows:"), accessibilityDisclosedRows)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityDisclosedRows:"), accessibilityDisclosedRows)
 }
 
 // Sets the indention level for the row.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityDisclosureLevel(_:)
 func (a NSAccessibilityElement) SetAccessibilityDisclosureLevel(accessibilityDisclosureLevel int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityDisclosureLevel:"), accessibilityDisclosureLevel)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityDisclosureLevel:"), accessibilityDisclosureLevel)
 }
 
 // Sets the URL for the file that the accessibility element represents.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityDocument(_:)
 func (a NSAccessibilityElement) SetAccessibilityDocument(accessibilityDocument string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityDocument:"), objc.String(accessibilityDocument))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityDocument:"), objc.String(accessibilityDocument))
 }
 
 // Sets a Boolean value that indicates whether the accessibility element is in
@@ -2372,7 +2372,7 @@ func (a NSAccessibilityElement) SetAccessibilityDocument(accessibilityDocument s
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityEdited(_:)
 func (a NSAccessibilityElement) SetAccessibilityEdited(accessibilityEdited bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityEdited:"), accessibilityEdited)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityEdited:"), accessibilityEdited)
 }
 
 // Sets a Boolean value that determines whether the accessibility element
@@ -2380,7 +2380,7 @@ func (a NSAccessibilityElement) SetAccessibilityEdited(accessibilityEdited bool)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityElement(_:)
 func (a NSAccessibilityElement) SetAccessibilityElement(accessibilityElement bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityElement:"), accessibilityElement)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityElement:"), accessibilityElement)
 }
 
 // Sets a Boolean value that determines whether the accessibility element
@@ -2388,7 +2388,7 @@ func (a NSAccessibilityElement) SetAccessibilityElement(accessibilityElement boo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityEnabled(_:)
 func (a NSAccessibilityElement) SetAccessibilityEnabled(accessibilityEnabled bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityEnabled:"), accessibilityEnabled)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityEnabled:"), accessibilityEnabled)
 }
 
 // Sets a Boolean value that determines whether accessibility element is in an
@@ -2396,21 +2396,21 @@ func (a NSAccessibilityElement) SetAccessibilityEnabled(accessibilityEnabled boo
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityExpanded(_:)
 func (a NSAccessibilityElement) SetAccessibilityExpanded(accessibilityExpanded bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityExpanded:"), accessibilityExpanded)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityExpanded:"), accessibilityExpanded)
 }
 
 // Sets the icon for the app’s menu bar extra.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityExtrasMenuBar(_:)
 func (a NSAccessibilityElement) SetAccessibilityExtrasMenuBar(accessibilityExtrasMenuBar objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityExtrasMenuBar:"), accessibilityExtrasMenuBar)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityExtrasMenuBar:"), accessibilityExtrasMenuBar)
 }
 
 // Sets the filename for the file that the accessibility element represents.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityFilename(_:)
 func (a NSAccessibilityElement) SetAccessibilityFilename(accessibilityFilename string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityFilename:"), objc.String(accessibilityFilename))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityFilename:"), objc.String(accessibilityFilename))
 }
 
 // Sets a Boolean value that determines whether the accessibility element has
@@ -2418,28 +2418,28 @@ func (a NSAccessibilityElement) SetAccessibilityFilename(accessibilityFilename s
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityFocused(_:)
 func (a NSAccessibilityElement) SetAccessibilityFocused(accessibilityFocused bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityFocused:"), accessibilityFocused)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityFocused:"), accessibilityFocused)
 }
 
 // Sets the child window with the current focus.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityFocusedWindow(_:)
 func (a NSAccessibilityElement) SetAccessibilityFocusedWindow(accessibilityFocusedWindow objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityFocusedWindow:"), accessibilityFocusedWindow)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityFocusedWindow:"), accessibilityFocusedWindow)
 }
 
 // Sets the accessibility element’s frame in screen coordinates.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityFrame(_:)
 func (a NSAccessibilityElement) SetAccessibilityFrame(accessibilityFrame corefoundation.CGRect) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityFrame:"), accessibilityFrame)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityFrame:"), accessibilityFrame)
 }
 
 // Sets a Boolean value that determines whether the app is the frontmost app.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityFrontmost(_:)
 func (a NSAccessibilityElement) SetAccessibilityFrontmost(accessibilityFrontmost bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityFrontmost:"), accessibilityFrontmost)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityFrontmost:"), accessibilityFrontmost)
 }
 
 // Sets the child accessibility element that represents the window’s
@@ -2447,7 +2447,7 @@ func (a NSAccessibilityElement) SetAccessibilityFrontmost(accessibilityFrontmost
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityFullScreenButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityFullScreenButton(accessibilityFullScreenButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityFullScreenButton:"), accessibilityFullScreenButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityFullScreenButton:"), accessibilityFullScreenButton)
 }
 
 // Sets the child accessibility element that represents the window’s grow
@@ -2455,70 +2455,70 @@ func (a NSAccessibilityElement) SetAccessibilityFullScreenButton(accessibilityFu
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityGrowArea(_:)
 func (a NSAccessibilityElement) SetAccessibilityGrowArea(accessibilityGrowArea objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityGrowArea:"), accessibilityGrowArea)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityGrowArea:"), accessibilityGrowArea)
 }
 
 // Sets the drag handle accessibility elements for the layout item element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityHandles(_:)
 func (a NSAccessibilityElement) SetAccessibilityHandles(accessibilityHandles foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityHandles:"), accessibilityHandles)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityHandles:"), accessibilityHandles)
 }
 
 // Sets the header for the table view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityHeader(_:)
 func (a NSAccessibilityElement) SetAccessibilityHeader(accessibilityHeader objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityHeader:"), accessibilityHeader)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityHeader:"), accessibilityHeader)
 }
 
 // Sets the help text for the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityHelp(_:)
 func (a NSAccessibilityElement) SetAccessibilityHelp(accessibilityHelp string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityHelp:"), objc.String(accessibilityHelp))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityHelp:"), objc.String(accessibilityHelp))
 }
 
 // Sets a Boolean value that determines whether the app is in a hidden state.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityHidden(_:)
 func (a NSAccessibilityElement) SetAccessibilityHidden(accessibilityHidden bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityHidden:"), accessibilityHidden)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityHidden:"), accessibilityHidden)
 }
 
 // Sets the horizontal scroll bar for the scroll view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityHorizontalScrollBar(_:)
 func (a NSAccessibilityElement) SetAccessibilityHorizontalScrollBar(accessibilityHorizontalScrollBar objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityHorizontalScrollBar:"), accessibilityHorizontalScrollBar)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityHorizontalScrollBar:"), accessibilityHorizontalScrollBar)
 }
 
 // Sets the description of the layout area’s horizontal units.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityHorizontalUnitDescription(_:)
 func (a NSAccessibilityElement) SetAccessibilityHorizontalUnitDescription(accessibilityHorizontalUnitDescription string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityHorizontalUnitDescription:"), objc.String(accessibilityHorizontalUnitDescription))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityHorizontalUnitDescription:"), objc.String(accessibilityHorizontalUnitDescription))
 }
 
 // Sets the units that the layout area uses for horizontal values.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityHorizontalUnits(_:)
 func (a NSAccessibilityElement) SetAccessibilityHorizontalUnits(accessibilityHorizontalUnits NSAccessibilityUnits) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityHorizontalUnits:"), accessibilityHorizontalUnits)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityHorizontalUnits:"), accessibilityHorizontalUnits)
 }
 
 // Sets the accessibility element’s identity.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityIdentifier(_:)
 func (a NSAccessibilityElement) SetAccessibilityIdentifier(accessibilityIdentifier string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityIdentifier:"), objc.String(accessibilityIdentifier))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityIdentifier:"), objc.String(accessibilityIdentifier))
 }
 
 // Sets the increment button for the stepper accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityIncrementButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityIncrementButton(accessibilityIncrementButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityIncrementButton:"), accessibilityIncrementButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityIncrementButton:"), accessibilityIncrementButton)
 }
 
 // Sets the index of the row or column that the accessibility element
@@ -2526,42 +2526,42 @@ func (a NSAccessibilityElement) SetAccessibilityIncrementButton(accessibilityInc
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityIndex(_:)
 func (a NSAccessibilityElement) SetAccessibilityIndex(accessibilityIndex int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityIndex:"), accessibilityIndex)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityIndex:"), accessibilityIndex)
 }
 
 // Sets the line number that contains the insertion point.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityInsertionPointLineNumber(_:)
 func (a NSAccessibilityElement) SetAccessibilityInsertionPointLineNumber(accessibilityInsertionPointLineNumber int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityInsertionPointLineNumber:"), accessibilityInsertionPointLineNumber)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityInsertionPointLineNumber:"), accessibilityInsertionPointLineNumber)
 }
 
 // Sets a short description of the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityLabel(_:)
 func (a NSAccessibilityElement) SetAccessibilityLabel(accessibilityLabel string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityLabel:"), objc.String(accessibilityLabel))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityLabel:"), objc.String(accessibilityLabel))
 }
 
 // Sets the child label elements for the slider accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityLabelUIElements(_:)
 func (a NSAccessibilityElement) SetAccessibilityLabelUIElements(accessibilityLabelUIElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityLabelUIElements:"), accessibilityLabelUIElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityLabelUIElements:"), accessibilityLabelUIElements)
 }
 
 // Sets the value of the label accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityLabelValue(_:)
 func (a NSAccessibilityElement) SetAccessibilityLabelValue(accessibilityLabelValue float32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityLabelValue:"), accessibilityLabelValue)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityLabelValue:"), accessibilityLabelValue)
 }
 
 // Sets the elements that have links with the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityLinkedUIElements(_:)
 func (a NSAccessibilityElement) SetAccessibilityLinkedUIElements(accessibilityLinkedUIElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityLinkedUIElements:"), accessibilityLinkedUIElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityLinkedUIElements:"), accessibilityLinkedUIElements)
 }
 
 // Sets a Boolean value that determines whether the window is the app’s main
@@ -2569,14 +2569,14 @@ func (a NSAccessibilityElement) SetAccessibilityLinkedUIElements(accessibilityLi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMain(_:)
 func (a NSAccessibilityElement) SetAccessibilityMain(accessibilityMain bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMain:"), accessibilityMain)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMain:"), accessibilityMain)
 }
 
 // Sets the app’s main window.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMainWindow(_:)
 func (a NSAccessibilityElement) SetAccessibilityMainWindow(accessibilityMainWindow objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMainWindow:"), accessibilityMainWindow)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMainWindow:"), accessibilityMainWindow)
 }
 
 // Sets the user interface element that functions as a marker group for the
@@ -2584,49 +2584,49 @@ func (a NSAccessibilityElement) SetAccessibilityMainWindow(accessibilityMainWind
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMarkerGroupUIElement(_:)
 func (a NSAccessibilityElement) SetAccessibilityMarkerGroupUIElement(accessibilityMarkerGroupUIElement objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMarkerGroupUIElement:"), accessibilityMarkerGroupUIElement)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMarkerGroupUIElement:"), accessibilityMarkerGroupUIElement)
 }
 
 // Sets the human-readable description of the marker type.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMarkerTypeDescription(_:)
 func (a NSAccessibilityElement) SetAccessibilityMarkerTypeDescription(accessibilityMarkerTypeDescription string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMarkerTypeDescription:"), objc.String(accessibilityMarkerTypeDescription))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMarkerTypeDescription:"), objc.String(accessibilityMarkerTypeDescription))
 }
 
 // Sets the array of marker accessibility elements for the ruler.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMarkerUIElements(_:)
 func (a NSAccessibilityElement) SetAccessibilityMarkerUIElements(accessibilityMarkerUIElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMarkerUIElements:"), accessibilityMarkerUIElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMarkerUIElements:"), accessibilityMarkerUIElements)
 }
 
 // Sets the marker values for the ruler.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMarkerValues(_:)
 func (a NSAccessibilityElement) SetAccessibilityMarkerValues(accessibilityMarkerValues objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMarkerValues:"), accessibilityMarkerValues)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMarkerValues:"), accessibilityMarkerValues)
 }
 
 // Sets the maximum value for the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMaxValue(_:)
 func (a NSAccessibilityElement) SetAccessibilityMaxValue(accessibilityMaxValue objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMaxValue:"), accessibilityMaxValue)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMaxValue:"), accessibilityMaxValue)
 }
 
 // Sets the app’s menu bar.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMenuBar(_:)
 func (a NSAccessibilityElement) SetAccessibilityMenuBar(accessibilityMenuBar objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMenuBar:"), accessibilityMenuBar)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMenuBar:"), accessibilityMenuBar)
 }
 
 // Sets the minimum value for the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMinValue(_:)
 func (a NSAccessibilityElement) SetAccessibilityMinValue(accessibilityMinValue objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMinValue:"), accessibilityMinValue)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMinValue:"), accessibilityMinValue)
 }
 
 // Sets the child accessibility element that represents the window’s
@@ -2634,7 +2634,7 @@ func (a NSAccessibilityElement) SetAccessibilityMinValue(accessibilityMinValue o
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMinimizeButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityMinimizeButton(accessibilityMinimizeButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMinimizeButton:"), accessibilityMinimizeButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMinimizeButton:"), accessibilityMinimizeButton)
 }
 
 // Sets the Boolean value that determines whether the window is in a minimized
@@ -2642,28 +2642,28 @@ func (a NSAccessibilityElement) SetAccessibilityMinimizeButton(accessibilityMini
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityMinimized(_:)
 func (a NSAccessibilityElement) SetAccessibilityMinimized(accessibilityMinimized bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityMinimized:"), accessibilityMinimized)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityMinimized:"), accessibilityMinimized)
 }
 
 // Sets a Boolean value that determines whether the window is modal.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityModal(_:)
 func (a NSAccessibilityElement) SetAccessibilityModal(accessibilityModal bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityModal:"), accessibilityModal)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityModal:"), accessibilityModal)
 }
 
 // Sets the contents that follow the divider accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityNextContents(_:)
 func (a NSAccessibilityElement) SetAccessibilityNextContents(accessibilityNextContents foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityNextContents:"), accessibilityNextContents)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityNextContents:"), accessibilityNextContents)
 }
 
 // Sets the number of characters in the text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityNumberOfCharacters(_:)
 func (a NSAccessibilityElement) SetAccessibilityNumberOfCharacters(accessibilityNumberOfCharacters int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityNumberOfCharacters:"), accessibilityNumberOfCharacters)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityNumberOfCharacters:"), accessibilityNumberOfCharacters)
 }
 
 // Sets a Boolean value that determines whether the element’s grid is in row
@@ -2671,42 +2671,42 @@ func (a NSAccessibilityElement) SetAccessibilityNumberOfCharacters(accessibility
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityOrderedByRow(_:)
 func (a NSAccessibilityElement) SetAccessibilityOrderedByRow(accessibilityOrderedByRow bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityOrderedByRow:"), accessibilityOrderedByRow)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityOrderedByRow:"), accessibilityOrderedByRow)
 }
 
 // Sets the orientation of the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityOrientation(_:)
 func (a NSAccessibilityElement) SetAccessibilityOrientation(accessibilityOrientation NSAccessibilityOrientation) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityOrientation:"), accessibilityOrientation)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityOrientation:"), accessibilityOrientation)
 }
 
 // Sets the overflow button for the toolbar.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityOverflowButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityOverflowButton(accessibilityOverflowButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityOverflowButton:"), accessibilityOverflowButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityOverflowButton:"), accessibilityOverflowButton)
 }
 
 // Sets the accessibility element’s parent in the accessibility hierarchy.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityParent(_:)
 func (a NSAccessibilityElement) SetAccessibilityParent(accessibilityParent objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityParent:"), accessibilityParent)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityParent:"), accessibilityParent)
 }
 
 // Sets the placeholder value for the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityPlaceholderValue(_:)
 func (a NSAccessibilityElement) SetAccessibilityPlaceholderValue(accessibilityPlaceholderValue string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityPlaceholderValue:"), objc.String(accessibilityPlaceholderValue))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityPlaceholderValue:"), objc.String(accessibilityPlaceholderValue))
 }
 
 // Sets the contents that precede the divider accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityPreviousContents(_:)
 func (a NSAccessibilityElement) SetAccessibilityPreviousContents(accessibilityPreviousContents foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityPreviousContents:"), accessibilityPreviousContents)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityPreviousContents:"), accessibilityPreviousContents)
 }
 
 // Sets a Boolean value that determines whether the accessibility element
@@ -2714,7 +2714,7 @@ func (a NSAccessibilityElement) SetAccessibilityPreviousContents(accessibilityPr
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityProtectedContent(_:)
 func (a NSAccessibilityElement) SetAccessibilityProtectedContent(accessibilityProtectedContent bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityProtectedContent:"), accessibilityProtectedContent)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityProtectedContent:"), accessibilityProtectedContent)
 }
 
 // Sets the child accessibility element that represents the window’s proxy
@@ -2722,7 +2722,7 @@ func (a NSAccessibilityElement) SetAccessibilityProtectedContent(accessibilityPr
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityProxy(_:)
 func (a NSAccessibilityElement) SetAccessibilityProxy(accessibilityProxy objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityProxy:"), accessibilityProxy)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityProxy:"), accessibilityProxy)
 }
 
 // Sets a Boolean value that determines whether the accessibility element must
@@ -2730,7 +2730,7 @@ func (a NSAccessibilityElement) SetAccessibilityProxy(accessibilityProxy objecti
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRequired(_:)
 func (a NSAccessibilityElement) SetAccessibilityRequired(accessibilityRequired bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRequired:"), accessibilityRequired)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRequired:"), accessibilityRequired)
 }
 
 // Sets the type of interface element that the accessibility element
@@ -2738,7 +2738,7 @@ func (a NSAccessibilityElement) SetAccessibilityRequired(accessibilityRequired b
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRole(_:)
 func (a NSAccessibilityElement) SetAccessibilityRole(accessibilityRole NSAccessibilityRole) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRole:"), objc.String(string(accessibilityRole)))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRole:"), objc.String(string(accessibilityRole)))
 }
 
 // Sets the localized, human-intelligible description of the accessibility
@@ -2746,56 +2746,56 @@ func (a NSAccessibilityElement) SetAccessibilityRole(accessibilityRole NSAccessi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRoleDescription(_:)
 func (a NSAccessibilityElement) SetAccessibilityRoleDescription(accessibilityRoleDescription string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRoleDescription:"), objc.String(accessibilityRoleDescription))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRoleDescription:"), objc.String(accessibilityRoleDescription))
 }
 
 // Sets the number of rows in the accessibility element’s grid.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRowCount(_:)
 func (a NSAccessibilityElement) SetAccessibilityRowCount(accessibilityRowCount int) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRowCount:"), accessibilityRowCount)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRowCount:"), accessibilityRowCount)
 }
 
 // Sets the row header accessibility elements for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRowHeaderUIElements(_:)
 func (a NSAccessibilityElement) SetAccessibilityRowHeaderUIElements(accessibilityRowHeaderUIElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRowHeaderUIElements:"), accessibilityRowHeaderUIElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRowHeaderUIElements:"), accessibilityRowHeaderUIElements)
 }
 
 // Sets the row index range of the cell.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRowIndexRange(_:)
 func (a NSAccessibilityElement) SetAccessibilityRowIndexRange(accessibilityRowIndexRange foundation.NSRange) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRowIndexRange:"), accessibilityRowIndexRange)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRowIndexRange:"), accessibilityRowIndexRange)
 }
 
 // Sets the row accessibility elements for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRows(_:)
 func (a NSAccessibilityElement) SetAccessibilityRows(accessibilityRows foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRows:"), accessibilityRows)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRows:"), accessibilityRows)
 }
 
 // Sets the type of markers for the ruler.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityRulerMarkerType(_:)
 func (a NSAccessibilityElement) SetAccessibilityRulerMarkerType(accessibilityRulerMarkerType NSAccessibilityRulerMarkerType) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityRulerMarkerType:"), accessibilityRulerMarkerType)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityRulerMarkerType:"), accessibilityRulerMarkerType)
 }
 
 // Sets the search button for the search field.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySearchButton(_:)
 func (a NSAccessibilityElement) SetAccessibilitySearchButton(accessibilitySearchButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySearchButton:"), accessibilitySearchButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySearchButton:"), accessibilitySearchButton)
 }
 
 // Sets the search menu for the search field.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySearchMenu(_:)
 func (a NSAccessibilityElement) SetAccessibilitySearchMenu(accessibilitySearchMenu objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySearchMenu:"), accessibilitySearchMenu)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySearchMenu:"), accessibilitySearchMenu)
 }
 
 // Sets a Boolean value that determines whether the accessibility element is
@@ -2803,70 +2803,70 @@ func (a NSAccessibilityElement) SetAccessibilitySearchMenu(accessibilitySearchMe
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelected(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelected(accessibilitySelected bool) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelected:"), accessibilitySelected)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelected:"), accessibilitySelected)
 }
 
 // Sets the currently selected cells for the table.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelectedCells(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelectedCells(accessibilitySelectedCells foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelectedCells:"), accessibilitySelectedCells)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelectedCells:"), accessibilitySelectedCells)
 }
 
 // Sets the accessibility element’s currently selected children.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelectedChildren(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelectedChildren(accessibilitySelectedChildren foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelectedChildren:"), accessibilitySelectedChildren)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelectedChildren:"), accessibilitySelectedChildren)
 }
 
 // Sets the currently selected columns for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelectedColumns(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelectedColumns(accessibilitySelectedColumns foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelectedColumns:"), accessibilitySelectedColumns)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelectedColumns:"), accessibilitySelectedColumns)
 }
 
 // Sets the currently selected rows for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelectedRows(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelectedRows(accessibilitySelectedRows foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelectedRows:"), accessibilitySelectedRows)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelectedRows:"), accessibilitySelectedRows)
 }
 
 // Sets the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelectedText(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelectedText(accessibilitySelectedText string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelectedText:"), objc.String(accessibilitySelectedText))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelectedText:"), objc.String(accessibilitySelectedText))
 }
 
 // Sets the range of the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelectedTextRange(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelectedTextRange(accessibilitySelectedTextRange foundation.NSRange) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelectedTextRange:"), accessibilitySelectedTextRange)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelectedTextRange:"), accessibilitySelectedTextRange)
 }
 
 // Sets an array of ranges for the currently selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySelectedTextRanges(_:)
 func (a NSAccessibilityElement) SetAccessibilitySelectedTextRanges(accessibilitySelectedTextRanges []foundation.NSValue) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySelectedTextRanges:"), objectivec.IObjectSliceToNSArray(accessibilitySelectedTextRanges))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySelectedTextRanges:"), objectivec.IObjectSliceToNSArray(accessibilitySelectedTextRanges))
 }
 
 // Sets the list of elements that the accessibility element is a title for.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityServesAsTitleForUIElements(_:)
 func (a NSAccessibilityElement) SetAccessibilityServesAsTitleForUIElements(accessibilityServesAsTitleForUIElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityServesAsTitleForUIElements:"), accessibilityServesAsTitleForUIElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityServesAsTitleForUIElements:"), accessibilityServesAsTitleForUIElements)
 }
 
 // Sets the range of characters that the accessibility element displays.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySharedCharacterRange(_:)
 func (a NSAccessibilityElement) SetAccessibilitySharedCharacterRange(accessibilitySharedCharacterRange foundation.NSRange) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySharedCharacterRange:"), accessibilitySharedCharacterRange)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySharedCharacterRange:"), accessibilitySharedCharacterRange)
 }
 
 // Sets the array of elements that shares the keyboard focus with the
@@ -2874,28 +2874,28 @@ func (a NSAccessibilityElement) SetAccessibilitySharedCharacterRange(accessibili
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySharedFocusElements(_:)
 func (a NSAccessibilityElement) SetAccessibilitySharedFocusElements(accessibilitySharedFocusElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySharedFocusElements:"), accessibilitySharedFocusElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySharedFocusElements:"), accessibilitySharedFocusElements)
 }
 
 // Sets the other elements that share text with the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySharedTextUIElements(_:)
 func (a NSAccessibilityElement) SetAccessibilitySharedTextUIElements(accessibilitySharedTextUIElements foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySharedTextUIElements:"), accessibilitySharedTextUIElements)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySharedTextUIElements:"), accessibilitySharedTextUIElements)
 }
 
 // Sets the menu currently displaying for the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityShownMenu(_:)
 func (a NSAccessibilityElement) SetAccessibilityShownMenu(accessibilityShownMenu objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityShownMenu:"), accessibilityShownMenu)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityShownMenu:"), accessibilityShownMenu)
 }
 
 // Sets the accessibility element’s sort direction.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySortDirection(_:)
 func (a NSAccessibilityElement) SetAccessibilitySortDirection(accessibilitySortDirection NSAccessibilitySortDirection) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySortDirection:"), accessibilitySortDirection)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySortDirection:"), accessibilitySortDirection)
 }
 
 // Sets the array that contains the views and splitter bar from the split
@@ -2903,7 +2903,7 @@ func (a NSAccessibilityElement) SetAccessibilitySortDirection(accessibilitySortD
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySplitters(_:)
 func (a NSAccessibilityElement) SetAccessibilitySplitters(accessibilitySplitters foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySplitters:"), accessibilitySplitters)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySplitters:"), accessibilitySplitters)
 }
 
 // Sets the specialized interface element type that the accessibility element
@@ -2911,21 +2911,21 @@ func (a NSAccessibilityElement) SetAccessibilitySplitters(accessibilitySplitters
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilitySubrole(_:)
 func (a NSAccessibilityElement) SetAccessibilitySubrole(accessibilitySubrole NSAccessibilitySubrole) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilitySubrole:"), objc.String(string(accessibilitySubrole)))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilitySubrole:"), objc.String(string(accessibilitySubrole)))
 }
 
 // Sets the tab accessibility elements for the tab view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityTabs(_:)
 func (a NSAccessibilityElement) SetAccessibilityTabs(accessibilityTabs foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityTabs:"), accessibilityTabs)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityTabs:"), accessibilityTabs)
 }
 
 // Sets the title of the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityTitle(_:)
 func (a NSAccessibilityElement) SetAccessibilityTitle(accessibilityTitle string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityTitle:"), objc.String(accessibilityTitle))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityTitle:"), objc.String(accessibilityTitle))
 }
 
 // Sets the static text element that represents the accessibility element’s
@@ -2933,7 +2933,7 @@ func (a NSAccessibilityElement) SetAccessibilityTitle(accessibilityTitle string)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityTitleUIElement(_:)
 func (a NSAccessibilityElement) SetAccessibilityTitleUIElement(accessibilityTitleUIElement objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityTitleUIElement:"), accessibilityTitleUIElement)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityTitleUIElement:"), accessibilityTitleUIElement)
 }
 
 // Sets the child accessibility element that represents the window’s toolbar
@@ -2941,131 +2941,131 @@ func (a NSAccessibilityElement) SetAccessibilityTitleUIElement(accessibilityTitl
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityToolbarButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityToolbarButton(accessibilityToolbarButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityToolbarButton:"), accessibilityToolbarButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityToolbarButton:"), accessibilityToolbarButton)
 }
 
 // Sets the top-level element that contains the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityTopLevelUIElement(_:)
 func (a NSAccessibilityElement) SetAccessibilityTopLevelUIElement(accessibilityTopLevelUIElement objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityTopLevelUIElement:"), accessibilityTopLevelUIElement)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityTopLevelUIElement:"), accessibilityTopLevelUIElement)
 }
 
 // Sets the URL for the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityURL(_:)
 func (a NSAccessibilityElement) SetAccessibilityURL(accessibilityURL foundation.NSURL) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityURL:"), accessibilityURL)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityURL:"), accessibilityURL)
 }
 
 // Sets the human-readable description of the ruler’s units.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityUnitDescription(_:)
 func (a NSAccessibilityElement) SetAccessibilityUnitDescription(accessibilityUnitDescription string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityUnitDescription:"), objc.String(accessibilityUnitDescription))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityUnitDescription:"), objc.String(accessibilityUnitDescription))
 }
 
 // Sets the units used for the ruler.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityUnits(_:)
 func (a NSAccessibilityElement) SetAccessibilityUnits(accessibilityUnits NSAccessibilityUnits) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityUnits:"), accessibilityUnits)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityUnits:"), accessibilityUnits)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityUserInputLabels(_:)
 func (a NSAccessibilityElement) SetAccessibilityUserInputLabels(accessibilityUserInputLabels []string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityUserInputLabels:"), objectivec.StringSliceToNSArray(accessibilityUserInputLabels))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityUserInputLabels:"), objectivec.StringSliceToNSArray(accessibilityUserInputLabels))
 }
 
 // Sets the accessibility element’s value.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityValue(_:)
 func (a NSAccessibilityElement) SetAccessibilityValue(accessibilityValue objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityValue:"), accessibilityValue)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityValue:"), accessibilityValue)
 }
 
 // Sets the human-readable description of the accessibility element’s value.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityValueDescription(_:)
 func (a NSAccessibilityElement) SetAccessibilityValueDescription(accessibilityValueDescription string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityValueDescription:"), objc.String(accessibilityValueDescription))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityValueDescription:"), objc.String(accessibilityValueDescription))
 }
 
 // Sets the vertical scroll bar for the scroll view.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVerticalScrollBar(_:)
 func (a NSAccessibilityElement) SetAccessibilityVerticalScrollBar(accessibilityVerticalScrollBar objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVerticalScrollBar:"), accessibilityVerticalScrollBar)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVerticalScrollBar:"), accessibilityVerticalScrollBar)
 }
 
 // Sets the description of the layout area’s vertical units.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVerticalUnitDescription(_:)
 func (a NSAccessibilityElement) SetAccessibilityVerticalUnitDescription(accessibilityVerticalUnitDescription string) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVerticalUnitDescription:"), objc.String(accessibilityVerticalUnitDescription))
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVerticalUnitDescription:"), objc.String(accessibilityVerticalUnitDescription))
 }
 
 // Sets the units that the layout area uses for vertical values.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVerticalUnits(_:)
 func (a NSAccessibilityElement) SetAccessibilityVerticalUnits(accessibilityVerticalUnits NSAccessibilityUnits) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVerticalUnits:"), accessibilityVerticalUnits)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVerticalUnits:"), accessibilityVerticalUnits)
 }
 
 // Sets the visible cells for the table.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVisibleCells(_:)
 func (a NSAccessibilityElement) SetAccessibilityVisibleCells(accessibilityVisibleCells foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVisibleCells:"), accessibilityVisibleCells)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVisibleCells:"), accessibilityVisibleCells)
 }
 
 // Sets the range of visible characters in the document.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVisibleCharacterRange(_:)
 func (a NSAccessibilityElement) SetAccessibilityVisibleCharacterRange(accessibilityVisibleCharacterRange foundation.NSRange) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVisibleCharacterRange:"), accessibilityVisibleCharacterRange)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVisibleCharacterRange:"), accessibilityVisibleCharacterRange)
 }
 
 // Sets the accessibility element’s visible child accessibility elements.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVisibleChildren(_:)
 func (a NSAccessibilityElement) SetAccessibilityVisibleChildren(accessibilityVisibleChildren foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVisibleChildren:"), accessibilityVisibleChildren)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVisibleChildren:"), accessibilityVisibleChildren)
 }
 
 // Sets the visible columns for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVisibleColumns(_:)
 func (a NSAccessibilityElement) SetAccessibilityVisibleColumns(accessibilityVisibleColumns foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVisibleColumns:"), accessibilityVisibleColumns)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVisibleColumns:"), accessibilityVisibleColumns)
 }
 
 // Sets the visible rows for the table or outline.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityVisibleRows(_:)
 func (a NSAccessibilityElement) SetAccessibilityVisibleRows(accessibilityVisibleRows foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityVisibleRows:"), accessibilityVisibleRows)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityVisibleRows:"), accessibilityVisibleRows)
 }
 
 // Sets the warning value for the level indicator.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityWarningValue(_:)
 func (a NSAccessibilityElement) SetAccessibilityWarningValue(accessibilityWarningValue objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityWarningValue:"), accessibilityWarningValue)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityWarningValue:"), accessibilityWarningValue)
 }
 
 // Sets the window that contains the accessibility element.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityWindow(_:)
 func (a NSAccessibilityElement) SetAccessibilityWindow(accessibilityWindow objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityWindow:"), accessibilityWindow)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityWindow:"), accessibilityWindow)
 }
 
 // Sets the array that contains all the app’s windows.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityWindows(_:)
 func (a NSAccessibilityElement) SetAccessibilityWindows(accessibilityWindows foundation.INSArray) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityWindows:"), accessibilityWindows)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityWindows:"), accessibilityWindows)
 }
 
 // Sets the child accessibility element that represents the window’s zoom
@@ -3073,7 +3073,7 @@ func (a NSAccessibilityElement) SetAccessibilityWindows(accessibilityWindows fou
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAccessibilityProtocol/setAccessibilityZoomButton(_:)
 func (a NSAccessibilityElement) SetAccessibilityZoomButton(accessibilityZoomButton objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setAccessibilityZoomButton:"), accessibilityZoomButton)
+	objc.Send[struct{}](a.ID, objc.Sel("setAccessibilityZoomButton:"), accessibilityZoomButton)
 }
 
 // Instantiates and configures a new accessibility element.

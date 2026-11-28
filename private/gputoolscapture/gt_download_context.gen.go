@@ -162,33 +162,33 @@ func (g GTDownloadContext) ComputeCommandEncoder() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTDownloadContext) FinalizeRequestWithData(request *GTResourceDownloaderRequest, data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withData:"), unsafe.Pointer(request), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finalizeRequest:withData:"), unsafe.Pointer(request), data)
 }
 func (g GTDownloadContext) FinalizeRequestWithDataSubIndex(request *GTResourceDownloaderRequest, data objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withData:subIndex:"), unsafe.Pointer(request), data, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finalizeRequest:withData:subIndex:"), unsafe.Pointer(request), data, index)
 }
 func (g GTDownloadContext) FinalizeRequestWithICBDescriptor(request *GTResourceDownloaderRequest, icb objectivec.IObject, descriptor objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withICB:descriptor:"), unsafe.Pointer(request), icb, descriptor)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finalizeRequest:withICB:descriptor:"), unsafe.Pointer(request), icb, descriptor)
 }
 func (g GTDownloadContext) FinalizeRequestWithStore(request *GTResourceDownloaderRequest, store objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withStore:"), unsafe.Pointer(request), store)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finalizeRequest:withStore:"), unsafe.Pointer(request), store)
 }
 func (g GTDownloadContext) FinalizeRequestWithStoreSubIndex(request *GTResourceDownloaderRequest, store objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeRequest:withStore:subIndex:"), unsafe.Pointer(request), store, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finalizeRequest:withStore:subIndex:"), unsafe.Pointer(request), store, index)
 }
 func (g GTDownloadContext) Flush() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flush"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("flush"))
 }
 func (g GTDownloadContext) FlushWithCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flushWithCallback:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("flushWithCallback:"), _block0)
 }
 func (g GTDownloadContext) NewCommandBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("newCommandBuffer"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTDownloadContext) RetainMTLResource(mTLResource objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("retainMTLResource:"), mTLResource)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("retainMTLResource:"), mTLResource)
 }
 func (g GTDownloadContext) InitWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext {
 	rv := objc.SendIfResponds[GTDownloadContext](g.ID, objc.Sel("initWithQueue:forRequest:"), queue, unsafe.Pointer(request))

@@ -321,7 +321,7 @@ func NewMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction(asset I
 func (_AVMutableVideoCompositionClass AVMutableVideoCompositionClass) VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler(asset IAVAsset, applier AVAsynchronousCIImageFilteringRequestHandler, completionHandler AVMutableVideoCompositionErrorHandler) {
 	_block1, _ := NewAVAsynchronousCIImageFilteringRequestBlock(applier)
 	_block2, _ := NewAVMutableVideoCompositionErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_AVMutableVideoCompositionClass.class), objc.Sel("videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler:"), asset, _block1, _block2)
+	objc.Send[struct{}](objc.ID(_AVMutableVideoCompositionClass.class), objc.Sel("videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler:"), asset, _block1, _block2)
 }
 
 // Creates a new mutable video composition.

@@ -124,7 +124,7 @@ func NewGTTpacketRequestWithCoder(coder objectivec.IObject) GTTpacketRequest {
 }
 
 func (g GTTpacketRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTTpacketRequest) InitWithCoder(coder foundation.INSCoder) GTTpacketRequest {
 	rv := objc.SendIfResponds[GTTpacketRequest](g.ID, objc.Sel("initWithCoder:"), coder)

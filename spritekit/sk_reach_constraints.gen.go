@@ -190,7 +190,7 @@ func (r SKReachConstraints) InitWithLowerAngleLimitUpperAngleLimit(lowerAngleLim
 	return rv
 }
 func (r SKReachConstraints) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The minimum angle that the node can have after it is rotated by a reach

@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -158,7 +159,7 @@ type ISSCAMetalLayerSession interface {
 	_ingestAggregationTimebaseRatioParentClientSessionParentAccumulator(aggregation objectivec.IObject, ratio float64, session objectivec.IObject, accumulator objectivec.IObject) objectivec.IObject
 	_ingestConfigurationInterval(interval objectivec.IObject) objectivec.IObject
 	_ingestOnGlassDrawableInterval(interval objectivec.IObject) objectivec.IObject
-	_sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out []objectivec.IObject) objectivec.IObject
+	_sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out *objc.ID) objectivec.IObject
 	CachedStats() ISSOnGlassCAMetalDrawableStats
 	SetCachedStats(value ISSOnGlassCAMetalDrawableStats)
 	ConfigurationTimeline() foundation.INSArray
@@ -177,8 +178,8 @@ type ISSCAMetalLayerSession interface {
 	IncludeTimelines() bool
 	JsonDescription(description uint64) objectivec.IObject
 	LayerID() uint64
-	LayerSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) objectivec.IObject
-	LayerSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out []objectivec.IObject) objectivec.IObject
+	LayerSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out *objc.ID) objectivec.IObject
+	LayerSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out *objc.ID) objectivec.IObject
 	MutableConfigurationTimeline() foundation.INSArray
 	MutableOnGlassDrawableIntervalTimeline() foundation.INSArray
 	SetMutableOnGlassDrawableIntervalTimeline(value foundation.INSArray)
@@ -283,13 +284,13 @@ func (s SSCAMetalLayerSession) IngestOnGlassDrawableInterval(interval objectivec
 func (s SSCAMetalLayerSession) CanIngestOnGlassDrawableInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_ingestOnGlassDrawableInterval:"))
 }
-func (s SSCAMetalLayerSession) _sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_sessionFromFilteredResults:configurationTimeline:onGlassTimeline:errorOut:"), results, timeline, timeline2, objectivec.IObjectSliceToNSArray(out))
+func (s SSCAMetalLayerSession) _sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_sessionFromFilteredResults:configurationTimeline:onGlassTimeline:errorOut:"), results, timeline, timeline2, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 
 // SessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut is an exported wrapper for the private method _sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut.
-func (s SSCAMetalLayerSession) SessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out []objectivec.IObject) (objectivec.IObject, error) {
+func (s SSCAMetalLayerSession) SessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_sessionFromFilteredResults:configurationTimeline:onGlassTimeline:errorOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_sessionFromFilteredResults:configurationTimeline:onGlassTimeline:errorOut:"}
 		return nil, err
@@ -341,12 +342,12 @@ func (s SSCAMetalLayerSession) JsonDescription(description uint64) objectivec.IO
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
 	return objectivec.Object{ID: rv}
 }
-func (s SSCAMetalLayerSession) LayerSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("layerSessionFilteredToStartDate:endDate:errorOut:"), date, date2, objectivec.IObjectSliceToNSArray(out))
+func (s SSCAMetalLayerSession) LayerSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("layerSessionFilteredToStartDate:endDate:errorOut:"), date, date2, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
-func (s SSCAMetalLayerSession) LayerSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("layerSessionFilteredToStartMCT:endMCT:errorOut:"), mct, mct2, objectivec.IObjectSliceToNSArray(out))
+func (s SSCAMetalLayerSession) LayerSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("layerSessionFilteredToStartMCT:endMCT:errorOut:"), mct, mct2, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 func (s SSCAMetalLayerSession) StartMachContinuousTime() uint64 {

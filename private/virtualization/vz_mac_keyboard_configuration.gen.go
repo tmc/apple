@@ -104,7 +104,7 @@ func NewVZMacKeyboardConfiguration() VZMacKeyboardConfiguration {
 }
 
 func (v VZMacKeyboardConfiguration) _setSoftwareKeyboard(keyboard bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSoftwareKeyboard:"), keyboard)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSoftwareKeyboard:"), keyboard)
 }
 
 // SetSoftwareKeyboard is an exported wrapper for the private method _setSoftwareKeyboard.
@@ -122,7 +122,7 @@ func (v VZMacKeyboardConfiguration) CanSetSoftwareKeyboard() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setSoftwareKeyboard:"))
 }
 func (v VZMacKeyboardConfiguration) _setSupportsGlobeKey(key bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setSupportsGlobeKey:"), key)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setSupportsGlobeKey:"), key)
 }
 
 // SetSupportsGlobeKey is an exported wrapper for the private method _setSupportsGlobeKey.

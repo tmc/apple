@@ -165,7 +165,7 @@ func NewTemporaryVectorWithDeviceDescriptor(device metal.MTLDevice, descriptor I
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryVector/prefetchStorage(with:descriptorList:)
 func (_MPSTemporaryVectorClass MPSTemporaryVectorClass) PrefetchStorageWithCommandBufferDescriptorList(commandBuffer metal.MTLCommandBuffer, descriptorList []MPSVectorDescriptor) {
-	objc.Send[objc.ID](objc.ID(_MPSTemporaryVectorClass.class), objc.Sel("prefetchStorageWithCommandBuffer:descriptorList:"), commandBuffer, objectivec.IObjectSliceToNSArray(descriptorList))
+	objc.Send[struct{}](objc.ID(_MPSTemporaryVectorClass.class), objc.Sel("prefetchStorageWithCommandBuffer:descriptorList:"), commandBuffer, objectivec.IObjectSliceToNSArray(descriptorList))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSTemporaryVector/readCount

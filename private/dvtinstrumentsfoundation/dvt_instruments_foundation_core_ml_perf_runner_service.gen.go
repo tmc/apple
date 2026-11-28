@@ -100,7 +100,7 @@ func NewDVTInstrumentsFoundationCoreMLPerfRunnerServiceWithChannel(channel objec
 }
 
 func (d DVTInstrumentsFoundationCoreMLPerfRunnerService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DVTInstrumentsFoundationCoreMLPerfRunnerService) InitWithChannel(channel objectivec.IObject) DVTInstrumentsFoundationCoreMLPerfRunnerService {
 	rv := objc.SendIfResponds[DVTInstrumentsFoundationCoreMLPerfRunnerService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -108,5 +108,5 @@ func (d DVTInstrumentsFoundationCoreMLPerfRunnerService) InitWithChannel(channel
 }
 
 func (_DVTInstrumentsFoundationCoreMLPerfRunnerServiceClass DVTInstrumentsFoundationCoreMLPerfRunnerServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DVTInstrumentsFoundationCoreMLPerfRunnerServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DVTInstrumentsFoundationCoreMLPerfRunnerServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }

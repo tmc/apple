@@ -275,10 +275,10 @@ func NewPropertyDescription() NSPropertyDescription {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPropertyDescription/setValidationPredicates(_:withValidationWarnings:)
 func (p NSPropertyDescription) SetValidationPredicatesWithValidationWarnings(validationPredicates []foundation.NSPredicate, validationWarnings []string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setValidationPredicates:withValidationWarnings:"), objectivec.IObjectSliceToNSArray(validationPredicates), objectivec.StringSliceToNSArray(validationWarnings))
+	objc.Send[struct{}](p.ID, objc.Sel("setValidationPredicates:withValidationWarnings:"), objectivec.IObjectSliceToNSArray(validationPredicates), objectivec.StringSliceToNSArray(validationWarnings))
 }
 func (p NSPropertyDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The entity description of the receiver.

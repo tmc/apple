@@ -1433,612 +1433,612 @@ func (d DOMCSSStyleDeclaration) Right() string {
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setAzimuth(_:)
 func (d DOMCSSStyleDeclaration) SetAzimuth(azimuth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setAzimuth:"), objc.String(azimuth))
+	objc.Send[struct{}](d.ID, objc.Sel("setAzimuth:"), objc.String(azimuth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBackground(_:)
 func (d DOMCSSStyleDeclaration) SetBackground(background string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBackground:"), objc.String(background))
+	objc.Send[struct{}](d.ID, objc.Sel("setBackground:"), objc.String(background))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBackgroundAttachment(_:)
 func (d DOMCSSStyleDeclaration) SetBackgroundAttachment(backgroundAttachment string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBackgroundAttachment:"), objc.String(backgroundAttachment))
+	objc.Send[struct{}](d.ID, objc.Sel("setBackgroundAttachment:"), objc.String(backgroundAttachment))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBackgroundColor(_:)
 func (d DOMCSSStyleDeclaration) SetBackgroundColor(backgroundColor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBackgroundColor:"), objc.String(backgroundColor))
+	objc.Send[struct{}](d.ID, objc.Sel("setBackgroundColor:"), objc.String(backgroundColor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBackgroundImage(_:)
 func (d DOMCSSStyleDeclaration) SetBackgroundImage(backgroundImage string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBackgroundImage:"), objc.String(backgroundImage))
+	objc.Send[struct{}](d.ID, objc.Sel("setBackgroundImage:"), objc.String(backgroundImage))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBackgroundPosition(_:)
 func (d DOMCSSStyleDeclaration) SetBackgroundPosition(backgroundPosition string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBackgroundPosition:"), objc.String(backgroundPosition))
+	objc.Send[struct{}](d.ID, objc.Sel("setBackgroundPosition:"), objc.String(backgroundPosition))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBackgroundRepeat(_:)
 func (d DOMCSSStyleDeclaration) SetBackgroundRepeat(backgroundRepeat string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBackgroundRepeat:"), objc.String(backgroundRepeat))
+	objc.Send[struct{}](d.ID, objc.Sel("setBackgroundRepeat:"), objc.String(backgroundRepeat))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorder(_:)
 func (d DOMCSSStyleDeclaration) SetBorder(border string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorder:"), objc.String(border))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorder:"), objc.String(border))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderBottom(_:)
 func (d DOMCSSStyleDeclaration) SetBorderBottom(borderBottom string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderBottom:"), objc.String(borderBottom))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderBottom:"), objc.String(borderBottom))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderBottomColor(_:)
 func (d DOMCSSStyleDeclaration) SetBorderBottomColor(borderBottomColor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderBottomColor:"), objc.String(borderBottomColor))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderBottomColor:"), objc.String(borderBottomColor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderBottomStyle(_:)
 func (d DOMCSSStyleDeclaration) SetBorderBottomStyle(borderBottomStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderBottomStyle:"), objc.String(borderBottomStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderBottomStyle:"), objc.String(borderBottomStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderBottomWidth(_:)
 func (d DOMCSSStyleDeclaration) SetBorderBottomWidth(borderBottomWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderBottomWidth:"), objc.String(borderBottomWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderBottomWidth:"), objc.String(borderBottomWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderCollapse(_:)
 func (d DOMCSSStyleDeclaration) SetBorderCollapse(borderCollapse string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderCollapse:"), objc.String(borderCollapse))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderCollapse:"), objc.String(borderCollapse))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderColor(_:)
 func (d DOMCSSStyleDeclaration) SetBorderColor(borderColor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderColor:"), objc.String(borderColor))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderColor:"), objc.String(borderColor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderLeft(_:)
 func (d DOMCSSStyleDeclaration) SetBorderLeft(borderLeft string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderLeft:"), objc.String(borderLeft))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderLeft:"), objc.String(borderLeft))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderLeftColor(_:)
 func (d DOMCSSStyleDeclaration) SetBorderLeftColor(borderLeftColor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderLeftColor:"), objc.String(borderLeftColor))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderLeftColor:"), objc.String(borderLeftColor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderLeftStyle(_:)
 func (d DOMCSSStyleDeclaration) SetBorderLeftStyle(borderLeftStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderLeftStyle:"), objc.String(borderLeftStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderLeftStyle:"), objc.String(borderLeftStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderLeftWidth(_:)
 func (d DOMCSSStyleDeclaration) SetBorderLeftWidth(borderLeftWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderLeftWidth:"), objc.String(borderLeftWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderLeftWidth:"), objc.String(borderLeftWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderRight(_:)
 func (d DOMCSSStyleDeclaration) SetBorderRight(borderRight string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderRight:"), objc.String(borderRight))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderRight:"), objc.String(borderRight))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderRightColor(_:)
 func (d DOMCSSStyleDeclaration) SetBorderRightColor(borderRightColor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderRightColor:"), objc.String(borderRightColor))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderRightColor:"), objc.String(borderRightColor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderRightStyle(_:)
 func (d DOMCSSStyleDeclaration) SetBorderRightStyle(borderRightStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderRightStyle:"), objc.String(borderRightStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderRightStyle:"), objc.String(borderRightStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderRightWidth(_:)
 func (d DOMCSSStyleDeclaration) SetBorderRightWidth(borderRightWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderRightWidth:"), objc.String(borderRightWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderRightWidth:"), objc.String(borderRightWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderSpacing(_:)
 func (d DOMCSSStyleDeclaration) SetBorderSpacing(borderSpacing string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderSpacing:"), objc.String(borderSpacing))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderSpacing:"), objc.String(borderSpacing))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderStyle(_:)
 func (d DOMCSSStyleDeclaration) SetBorderStyle(borderStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderStyle:"), objc.String(borderStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderStyle:"), objc.String(borderStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderTop(_:)
 func (d DOMCSSStyleDeclaration) SetBorderTop(borderTop string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderTop:"), objc.String(borderTop))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderTop:"), objc.String(borderTop))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderTopColor(_:)
 func (d DOMCSSStyleDeclaration) SetBorderTopColor(borderTopColor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderTopColor:"), objc.String(borderTopColor))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderTopColor:"), objc.String(borderTopColor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderTopStyle(_:)
 func (d DOMCSSStyleDeclaration) SetBorderTopStyle(borderTopStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderTopStyle:"), objc.String(borderTopStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderTopStyle:"), objc.String(borderTopStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderTopWidth(_:)
 func (d DOMCSSStyleDeclaration) SetBorderTopWidth(borderTopWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderTopWidth:"), objc.String(borderTopWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderTopWidth:"), objc.String(borderTopWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBorderWidth(_:)
 func (d DOMCSSStyleDeclaration) SetBorderWidth(borderWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBorderWidth:"), objc.String(borderWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setBorderWidth:"), objc.String(borderWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setBottom(_:)
 func (d DOMCSSStyleDeclaration) SetBottom(bottom string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setBottom:"), objc.String(bottom))
+	objc.Send[struct{}](d.ID, objc.Sel("setBottom:"), objc.String(bottom))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCaptionSide(_:)
 func (d DOMCSSStyleDeclaration) SetCaptionSide(captionSide string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCaptionSide:"), objc.String(captionSide))
+	objc.Send[struct{}](d.ID, objc.Sel("setCaptionSide:"), objc.String(captionSide))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setClear(_:)
 func (d DOMCSSStyleDeclaration) SetClear(clear string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setClear:"), objc.String(clear))
+	objc.Send[struct{}](d.ID, objc.Sel("setClear:"), objc.String(clear))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setClip(_:)
 func (d DOMCSSStyleDeclaration) SetClip(clip string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setClip:"), objc.String(clip))
+	objc.Send[struct{}](d.ID, objc.Sel("setClip:"), objc.String(clip))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setColor(_:)
 func (d DOMCSSStyleDeclaration) SetColor(color string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setColor:"), objc.String(color))
+	objc.Send[struct{}](d.ID, objc.Sel("setColor:"), objc.String(color))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setContent(_:)
 func (d DOMCSSStyleDeclaration) SetContent(content string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setContent:"), objc.String(content))
+	objc.Send[struct{}](d.ID, objc.Sel("setContent:"), objc.String(content))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCounterIncrement(_:)
 func (d DOMCSSStyleDeclaration) SetCounterIncrement(counterIncrement string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCounterIncrement:"), objc.String(counterIncrement))
+	objc.Send[struct{}](d.ID, objc.Sel("setCounterIncrement:"), objc.String(counterIncrement))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCounterReset(_:)
 func (d DOMCSSStyleDeclaration) SetCounterReset(counterReset string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCounterReset:"), objc.String(counterReset))
+	objc.Send[struct{}](d.ID, objc.Sel("setCounterReset:"), objc.String(counterReset))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCssFloat(_:)
 func (d DOMCSSStyleDeclaration) SetCssFloat(cssFloat string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCssFloat:"), objc.String(cssFloat))
+	objc.Send[struct{}](d.ID, objc.Sel("setCssFloat:"), objc.String(cssFloat))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCue(_:)
 func (d DOMCSSStyleDeclaration) SetCue(cue string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCue:"), objc.String(cue))
+	objc.Send[struct{}](d.ID, objc.Sel("setCue:"), objc.String(cue))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCueAfter(_:)
 func (d DOMCSSStyleDeclaration) SetCueAfter(cueAfter string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCueAfter:"), objc.String(cueAfter))
+	objc.Send[struct{}](d.ID, objc.Sel("setCueAfter:"), objc.String(cueAfter))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCueBefore(_:)
 func (d DOMCSSStyleDeclaration) SetCueBefore(cueBefore string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCueBefore:"), objc.String(cueBefore))
+	objc.Send[struct{}](d.ID, objc.Sel("setCueBefore:"), objc.String(cueBefore))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setCursor(_:)
 func (d DOMCSSStyleDeclaration) SetCursor(cursor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setCursor:"), objc.String(cursor))
+	objc.Send[struct{}](d.ID, objc.Sel("setCursor:"), objc.String(cursor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setDirection(_:)
 func (d DOMCSSStyleDeclaration) SetDirection(direction string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setDirection:"), objc.String(direction))
+	objc.Send[struct{}](d.ID, objc.Sel("setDirection:"), objc.String(direction))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setDisplay(_:)
 func (d DOMCSSStyleDeclaration) SetDisplay(display string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setDisplay:"), objc.String(display))
+	objc.Send[struct{}](d.ID, objc.Sel("setDisplay:"), objc.String(display))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setElevation(_:)
 func (d DOMCSSStyleDeclaration) SetElevation(elevation string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setElevation:"), objc.String(elevation))
+	objc.Send[struct{}](d.ID, objc.Sel("setElevation:"), objc.String(elevation))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setEmptyCells(_:)
 func (d DOMCSSStyleDeclaration) SetEmptyCells(emptyCells string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setEmptyCells:"), objc.String(emptyCells))
+	objc.Send[struct{}](d.ID, objc.Sel("setEmptyCells:"), objc.String(emptyCells))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFont(_:)
 func (d DOMCSSStyleDeclaration) SetFont(font string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFont:"), objc.String(font))
+	objc.Send[struct{}](d.ID, objc.Sel("setFont:"), objc.String(font))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFontFamily(_:)
 func (d DOMCSSStyleDeclaration) SetFontFamily(fontFamily string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFontFamily:"), objc.String(fontFamily))
+	objc.Send[struct{}](d.ID, objc.Sel("setFontFamily:"), objc.String(fontFamily))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFontSize(_:)
 func (d DOMCSSStyleDeclaration) SetFontSize(fontSize string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFontSize:"), objc.String(fontSize))
+	objc.Send[struct{}](d.ID, objc.Sel("setFontSize:"), objc.String(fontSize))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFontSizeAdjust(_:)
 func (d DOMCSSStyleDeclaration) SetFontSizeAdjust(fontSizeAdjust string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFontSizeAdjust:"), objc.String(fontSizeAdjust))
+	objc.Send[struct{}](d.ID, objc.Sel("setFontSizeAdjust:"), objc.String(fontSizeAdjust))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFontStretch(_:)
 func (d DOMCSSStyleDeclaration) SetFontStretch(fontStretch string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFontStretch:"), objc.String(fontStretch))
+	objc.Send[struct{}](d.ID, objc.Sel("setFontStretch:"), objc.String(fontStretch))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFontStyle(_:)
 func (d DOMCSSStyleDeclaration) SetFontStyle(fontStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFontStyle:"), objc.String(fontStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setFontStyle:"), objc.String(fontStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFontVariant(_:)
 func (d DOMCSSStyleDeclaration) SetFontVariant(fontVariant string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFontVariant:"), objc.String(fontVariant))
+	objc.Send[struct{}](d.ID, objc.Sel("setFontVariant:"), objc.String(fontVariant))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setFontWeight(_:)
 func (d DOMCSSStyleDeclaration) SetFontWeight(fontWeight string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setFontWeight:"), objc.String(fontWeight))
+	objc.Send[struct{}](d.ID, objc.Sel("setFontWeight:"), objc.String(fontWeight))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setHeight(_:)
 func (d DOMCSSStyleDeclaration) SetHeight(height string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setHeight:"), objc.String(height))
+	objc.Send[struct{}](d.ID, objc.Sel("setHeight:"), objc.String(height))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setLeft(_:)
 func (d DOMCSSStyleDeclaration) SetLeft(left string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setLeft:"), objc.String(left))
+	objc.Send[struct{}](d.ID, objc.Sel("setLeft:"), objc.String(left))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setLetterSpacing(_:)
 func (d DOMCSSStyleDeclaration) SetLetterSpacing(letterSpacing string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setLetterSpacing:"), objc.String(letterSpacing))
+	objc.Send[struct{}](d.ID, objc.Sel("setLetterSpacing:"), objc.String(letterSpacing))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setLineHeight(_:)
 func (d DOMCSSStyleDeclaration) SetLineHeight(lineHeight string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setLineHeight:"), objc.String(lineHeight))
+	objc.Send[struct{}](d.ID, objc.Sel("setLineHeight:"), objc.String(lineHeight))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setListStyle(_:)
 func (d DOMCSSStyleDeclaration) SetListStyle(listStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setListStyle:"), objc.String(listStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setListStyle:"), objc.String(listStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setListStyleImage(_:)
 func (d DOMCSSStyleDeclaration) SetListStyleImage(listStyleImage string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setListStyleImage:"), objc.String(listStyleImage))
+	objc.Send[struct{}](d.ID, objc.Sel("setListStyleImage:"), objc.String(listStyleImage))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setListStylePosition(_:)
 func (d DOMCSSStyleDeclaration) SetListStylePosition(listStylePosition string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setListStylePosition:"), objc.String(listStylePosition))
+	objc.Send[struct{}](d.ID, objc.Sel("setListStylePosition:"), objc.String(listStylePosition))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setListStyleType(_:)
 func (d DOMCSSStyleDeclaration) SetListStyleType(listStyleType string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setListStyleType:"), objc.String(listStyleType))
+	objc.Send[struct{}](d.ID, objc.Sel("setListStyleType:"), objc.String(listStyleType))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMargin(_:)
 func (d DOMCSSStyleDeclaration) SetMargin(margin string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMargin:"), objc.String(margin))
+	objc.Send[struct{}](d.ID, objc.Sel("setMargin:"), objc.String(margin))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMarginBottom(_:)
 func (d DOMCSSStyleDeclaration) SetMarginBottom(marginBottom string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMarginBottom:"), objc.String(marginBottom))
+	objc.Send[struct{}](d.ID, objc.Sel("setMarginBottom:"), objc.String(marginBottom))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMarginLeft(_:)
 func (d DOMCSSStyleDeclaration) SetMarginLeft(marginLeft string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMarginLeft:"), objc.String(marginLeft))
+	objc.Send[struct{}](d.ID, objc.Sel("setMarginLeft:"), objc.String(marginLeft))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMarginRight(_:)
 func (d DOMCSSStyleDeclaration) SetMarginRight(marginRight string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMarginRight:"), objc.String(marginRight))
+	objc.Send[struct{}](d.ID, objc.Sel("setMarginRight:"), objc.String(marginRight))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMarginTop(_:)
 func (d DOMCSSStyleDeclaration) SetMarginTop(marginTop string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMarginTop:"), objc.String(marginTop))
+	objc.Send[struct{}](d.ID, objc.Sel("setMarginTop:"), objc.String(marginTop))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMarkerOffset(_:)
 func (d DOMCSSStyleDeclaration) SetMarkerOffset(markerOffset string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMarkerOffset:"), objc.String(markerOffset))
+	objc.Send[struct{}](d.ID, objc.Sel("setMarkerOffset:"), objc.String(markerOffset))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMarks(_:)
 func (d DOMCSSStyleDeclaration) SetMarks(marks string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMarks:"), objc.String(marks))
+	objc.Send[struct{}](d.ID, objc.Sel("setMarks:"), objc.String(marks))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMaxHeight(_:)
 func (d DOMCSSStyleDeclaration) SetMaxHeight(maxHeight string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMaxHeight:"), objc.String(maxHeight))
+	objc.Send[struct{}](d.ID, objc.Sel("setMaxHeight:"), objc.String(maxHeight))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMaxWidth(_:)
 func (d DOMCSSStyleDeclaration) SetMaxWidth(maxWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMaxWidth:"), objc.String(maxWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setMaxWidth:"), objc.String(maxWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMinHeight(_:)
 func (d DOMCSSStyleDeclaration) SetMinHeight(minHeight string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMinHeight:"), objc.String(minHeight))
+	objc.Send[struct{}](d.ID, objc.Sel("setMinHeight:"), objc.String(minHeight))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setMinWidth(_:)
 func (d DOMCSSStyleDeclaration) SetMinWidth(minWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setMinWidth:"), objc.String(minWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setMinWidth:"), objc.String(minWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setOrphans(_:)
 func (d DOMCSSStyleDeclaration) SetOrphans(orphans string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setOrphans:"), objc.String(orphans))
+	objc.Send[struct{}](d.ID, objc.Sel("setOrphans:"), objc.String(orphans))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setOutline(_:)
 func (d DOMCSSStyleDeclaration) SetOutline(outline string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setOutline:"), objc.String(outline))
+	objc.Send[struct{}](d.ID, objc.Sel("setOutline:"), objc.String(outline))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setOutlineColor(_:)
 func (d DOMCSSStyleDeclaration) SetOutlineColor(outlineColor string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setOutlineColor:"), objc.String(outlineColor))
+	objc.Send[struct{}](d.ID, objc.Sel("setOutlineColor:"), objc.String(outlineColor))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setOutlineStyle(_:)
 func (d DOMCSSStyleDeclaration) SetOutlineStyle(outlineStyle string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setOutlineStyle:"), objc.String(outlineStyle))
+	objc.Send[struct{}](d.ID, objc.Sel("setOutlineStyle:"), objc.String(outlineStyle))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setOutlineWidth(_:)
 func (d DOMCSSStyleDeclaration) SetOutlineWidth(outlineWidth string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setOutlineWidth:"), objc.String(outlineWidth))
+	objc.Send[struct{}](d.ID, objc.Sel("setOutlineWidth:"), objc.String(outlineWidth))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setOverflow(_:)
 func (d DOMCSSStyleDeclaration) SetOverflow(overflow string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setOverflow:"), objc.String(overflow))
+	objc.Send[struct{}](d.ID, objc.Sel("setOverflow:"), objc.String(overflow))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPadding(_:)
 func (d DOMCSSStyleDeclaration) SetPadding(padding string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPadding:"), objc.String(padding))
+	objc.Send[struct{}](d.ID, objc.Sel("setPadding:"), objc.String(padding))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPaddingBottom(_:)
 func (d DOMCSSStyleDeclaration) SetPaddingBottom(paddingBottom string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPaddingBottom:"), objc.String(paddingBottom))
+	objc.Send[struct{}](d.ID, objc.Sel("setPaddingBottom:"), objc.String(paddingBottom))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPaddingLeft(_:)
 func (d DOMCSSStyleDeclaration) SetPaddingLeft(paddingLeft string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPaddingLeft:"), objc.String(paddingLeft))
+	objc.Send[struct{}](d.ID, objc.Sel("setPaddingLeft:"), objc.String(paddingLeft))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPaddingRight(_:)
 func (d DOMCSSStyleDeclaration) SetPaddingRight(paddingRight string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPaddingRight:"), objc.String(paddingRight))
+	objc.Send[struct{}](d.ID, objc.Sel("setPaddingRight:"), objc.String(paddingRight))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPaddingTop(_:)
 func (d DOMCSSStyleDeclaration) SetPaddingTop(paddingTop string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPaddingTop:"), objc.String(paddingTop))
+	objc.Send[struct{}](d.ID, objc.Sel("setPaddingTop:"), objc.String(paddingTop))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPage(_:)
 func (d DOMCSSStyleDeclaration) SetPage(page string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPage:"), objc.String(page))
+	objc.Send[struct{}](d.ID, objc.Sel("setPage:"), objc.String(page))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPageBreakAfter(_:)
 func (d DOMCSSStyleDeclaration) SetPageBreakAfter(pageBreakAfter string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPageBreakAfter:"), objc.String(pageBreakAfter))
+	objc.Send[struct{}](d.ID, objc.Sel("setPageBreakAfter:"), objc.String(pageBreakAfter))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPageBreakBefore(_:)
 func (d DOMCSSStyleDeclaration) SetPageBreakBefore(pageBreakBefore string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPageBreakBefore:"), objc.String(pageBreakBefore))
+	objc.Send[struct{}](d.ID, objc.Sel("setPageBreakBefore:"), objc.String(pageBreakBefore))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPageBreakInside(_:)
 func (d DOMCSSStyleDeclaration) SetPageBreakInside(pageBreakInside string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPageBreakInside:"), objc.String(pageBreakInside))
+	objc.Send[struct{}](d.ID, objc.Sel("setPageBreakInside:"), objc.String(pageBreakInside))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPause(_:)
 func (d DOMCSSStyleDeclaration) SetPause(pause string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPause:"), objc.String(pause))
+	objc.Send[struct{}](d.ID, objc.Sel("setPause:"), objc.String(pause))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPauseAfter(_:)
 func (d DOMCSSStyleDeclaration) SetPauseAfter(pauseAfter string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPauseAfter:"), objc.String(pauseAfter))
+	objc.Send[struct{}](d.ID, objc.Sel("setPauseAfter:"), objc.String(pauseAfter))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPauseBefore(_:)
 func (d DOMCSSStyleDeclaration) SetPauseBefore(pauseBefore string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPauseBefore:"), objc.String(pauseBefore))
+	objc.Send[struct{}](d.ID, objc.Sel("setPauseBefore:"), objc.String(pauseBefore))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPitch(_:)
 func (d DOMCSSStyleDeclaration) SetPitch(pitch string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPitch:"), objc.String(pitch))
+	objc.Send[struct{}](d.ID, objc.Sel("setPitch:"), objc.String(pitch))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPitchRange(_:)
 func (d DOMCSSStyleDeclaration) SetPitchRange(pitchRange string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPitchRange:"), objc.String(pitchRange))
+	objc.Send[struct{}](d.ID, objc.Sel("setPitchRange:"), objc.String(pitchRange))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPlayDuring(_:)
 func (d DOMCSSStyleDeclaration) SetPlayDuring(playDuring string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPlayDuring:"), objc.String(playDuring))
+	objc.Send[struct{}](d.ID, objc.Sel("setPlayDuring:"), objc.String(playDuring))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setPosition(_:)
 func (d DOMCSSStyleDeclaration) SetPosition(position string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setPosition:"), objc.String(position))
+	objc.Send[struct{}](d.ID, objc.Sel("setPosition:"), objc.String(position))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setQuotes(_:)
 func (d DOMCSSStyleDeclaration) SetQuotes(quotes string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setQuotes:"), objc.String(quotes))
+	objc.Send[struct{}](d.ID, objc.Sel("setQuotes:"), objc.String(quotes))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setRichness(_:)
 func (d DOMCSSStyleDeclaration) SetRichness(richness string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setRichness:"), objc.String(richness))
+	objc.Send[struct{}](d.ID, objc.Sel("setRichness:"), objc.String(richness))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setRight(_:)
 func (d DOMCSSStyleDeclaration) SetRight(right string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setRight:"), objc.String(right))
+	objc.Send[struct{}](d.ID, objc.Sel("setRight:"), objc.String(right))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setSize(_:)
 func (d DOMCSSStyleDeclaration) SetSize(size string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setSize:"), objc.String(size))
+	objc.Send[struct{}](d.ID, objc.Sel("setSize:"), objc.String(size))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setSpeak(_:)
 func (d DOMCSSStyleDeclaration) SetSpeak(speak string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setSpeak:"), objc.String(speak))
+	objc.Send[struct{}](d.ID, objc.Sel("setSpeak:"), objc.String(speak))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setSpeakHeader(_:)
 func (d DOMCSSStyleDeclaration) SetSpeakHeader(speakHeader string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setSpeakHeader:"), objc.String(speakHeader))
+	objc.Send[struct{}](d.ID, objc.Sel("setSpeakHeader:"), objc.String(speakHeader))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setSpeakNumeral(_:)
 func (d DOMCSSStyleDeclaration) SetSpeakNumeral(speakNumeral string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setSpeakNumeral:"), objc.String(speakNumeral))
+	objc.Send[struct{}](d.ID, objc.Sel("setSpeakNumeral:"), objc.String(speakNumeral))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setSpeakPunctuation(_:)
 func (d DOMCSSStyleDeclaration) SetSpeakPunctuation(speakPunctuation string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setSpeakPunctuation:"), objc.String(speakPunctuation))
+	objc.Send[struct{}](d.ID, objc.Sel("setSpeakPunctuation:"), objc.String(speakPunctuation))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setSpeechRate(_:)
 func (d DOMCSSStyleDeclaration) SetSpeechRate(speechRate string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setSpeechRate:"), objc.String(speechRate))
+	objc.Send[struct{}](d.ID, objc.Sel("setSpeechRate:"), objc.String(speechRate))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setStress(_:)
 func (d DOMCSSStyleDeclaration) SetStress(stress string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setStress:"), objc.String(stress))
+	objc.Send[struct{}](d.ID, objc.Sel("setStress:"), objc.String(stress))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setTableLayout(_:)
 func (d DOMCSSStyleDeclaration) SetTableLayout(tableLayout string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setTableLayout:"), objc.String(tableLayout))
+	objc.Send[struct{}](d.ID, objc.Sel("setTableLayout:"), objc.String(tableLayout))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setTextAlign(_:)
 func (d DOMCSSStyleDeclaration) SetTextAlign(textAlign string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setTextAlign:"), objc.String(textAlign))
+	objc.Send[struct{}](d.ID, objc.Sel("setTextAlign:"), objc.String(textAlign))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setTextDecoration(_:)
 func (d DOMCSSStyleDeclaration) SetTextDecoration(textDecoration string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setTextDecoration:"), objc.String(textDecoration))
+	objc.Send[struct{}](d.ID, objc.Sel("setTextDecoration:"), objc.String(textDecoration))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setTextIndent(_:)
 func (d DOMCSSStyleDeclaration) SetTextIndent(textIndent string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setTextIndent:"), objc.String(textIndent))
+	objc.Send[struct{}](d.ID, objc.Sel("setTextIndent:"), objc.String(textIndent))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setTextShadow(_:)
 func (d DOMCSSStyleDeclaration) SetTextShadow(textShadow string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setTextShadow:"), objc.String(textShadow))
+	objc.Send[struct{}](d.ID, objc.Sel("setTextShadow:"), objc.String(textShadow))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setTextTransform(_:)
 func (d DOMCSSStyleDeclaration) SetTextTransform(textTransform string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setTextTransform:"), objc.String(textTransform))
+	objc.Send[struct{}](d.ID, objc.Sel("setTextTransform:"), objc.String(textTransform))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setTop(_:)
 func (d DOMCSSStyleDeclaration) SetTop(top string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setTop:"), objc.String(top))
+	objc.Send[struct{}](d.ID, objc.Sel("setTop:"), objc.String(top))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setUnicodeBidi(_:)
 func (d DOMCSSStyleDeclaration) SetUnicodeBidi(unicodeBidi string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setUnicodeBidi:"), objc.String(unicodeBidi))
+	objc.Send[struct{}](d.ID, objc.Sel("setUnicodeBidi:"), objc.String(unicodeBidi))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setVerticalAlign(_:)
 func (d DOMCSSStyleDeclaration) SetVerticalAlign(verticalAlign string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setVerticalAlign:"), objc.String(verticalAlign))
+	objc.Send[struct{}](d.ID, objc.Sel("setVerticalAlign:"), objc.String(verticalAlign))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setVisibility(_:)
 func (d DOMCSSStyleDeclaration) SetVisibility(visibility string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setVisibility:"), objc.String(visibility))
+	objc.Send[struct{}](d.ID, objc.Sel("setVisibility:"), objc.String(visibility))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setVoiceFamily(_:)
 func (d DOMCSSStyleDeclaration) SetVoiceFamily(voiceFamily string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setVoiceFamily:"), objc.String(voiceFamily))
+	objc.Send[struct{}](d.ID, objc.Sel("setVoiceFamily:"), objc.String(voiceFamily))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setVolume(_:)
 func (d DOMCSSStyleDeclaration) SetVolume(volume string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setVolume:"), objc.String(volume))
+	objc.Send[struct{}](d.ID, objc.Sel("setVolume:"), objc.String(volume))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setWhiteSpace(_:)
 func (d DOMCSSStyleDeclaration) SetWhiteSpace(whiteSpace string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setWhiteSpace:"), objc.String(whiteSpace))
+	objc.Send[struct{}](d.ID, objc.Sel("setWhiteSpace:"), objc.String(whiteSpace))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setWidows(_:)
 func (d DOMCSSStyleDeclaration) SetWidows(widows string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setWidows:"), objc.String(widows))
+	objc.Send[struct{}](d.ID, objc.Sel("setWidows:"), objc.String(widows))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setWidth(_:)
 func (d DOMCSSStyleDeclaration) SetWidth(width string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setWidth:"), objc.String(width))
+	objc.Send[struct{}](d.ID, objc.Sel("setWidth:"), objc.String(width))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setWordSpacing(_:)
 func (d DOMCSSStyleDeclaration) SetWordSpacing(wordSpacing string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setWordSpacing:"), objc.String(wordSpacing))
+	objc.Send[struct{}](d.ID, objc.Sel("setWordSpacing:"), objc.String(wordSpacing))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/setZIndex(_:)
 func (d DOMCSSStyleDeclaration) SetZIndex(zIndex string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setZIndex:"), objc.String(zIndex))
+	objc.Send[struct{}](d.ID, objc.Sel("setZIndex:"), objc.String(zIndex))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/DOMCSSStyleDeclaration/size()

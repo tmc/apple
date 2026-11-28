@@ -143,7 +143,7 @@ func NewDYGTMTLDeviceProfileWithCoder(coder objectivec.IObject) DYGTMTLDevicePro
 }
 
 func (d DYGTMTLDeviceProfile) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGTMTLDeviceProfile) InitWithCoder(coder foundation.INSCoder) DYGTMTLDeviceProfile {
 	rv := objc.SendIfResponds[DYGTMTLDeviceProfile](d.ID, objc.Sel("initWithCoder:"), coder)

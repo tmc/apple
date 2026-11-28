@@ -3,6 +3,8 @@
 package iogpu
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -34,7 +36,7 @@ type MTLVisibleFunctionTableSPI interface {
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
 
 	// SetBuffersOffsetsWithRange protocol.
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 
 	// SetGlobalBuffer protocol.
 	SetGlobalBuffer(buffer objectivec.IObject)
@@ -52,7 +54,7 @@ type MTLVisibleFunctionTableSPI interface {
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
 
 	// SetVisibleFunctionTablesWithBufferRange protocol.
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 
 	// UniqueIdentifier protocol.
 	UniqueIdentifier() uint64
@@ -102,8 +104,8 @@ func (o MTLVisibleFunctionTableSPIObject) ResourceIndex() uint64 {
 func (o MTLVisibleFunctionTableSPIObject) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (o MTLVisibleFunctionTableSPIObject) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (o MTLVisibleFunctionTableSPIObject) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (o MTLVisibleFunctionTableSPIObject) SetGlobalBuffer(buffer objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setGlobalBuffer:"), buffer)
@@ -120,8 +122,8 @@ func (o MTLVisibleFunctionTableSPIObject) SetValueWithRange(value uint64, range_
 func (o MTLVisibleFunctionTableSPIObject) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (o MTLVisibleFunctionTableSPIObject) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (o MTLVisibleFunctionTableSPIObject) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 func (o MTLVisibleFunctionTableSPIObject) UniqueIdentifier() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("uniqueIdentifier"))

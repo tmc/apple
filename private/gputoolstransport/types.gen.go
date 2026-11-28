@@ -66,7 +66,3 @@ type MessageRemoteRoutingInfo struct {
 	Field4 bool
 	Field5 [7]int8
 }
-
-// NSZone
-type NSZone struct {
-}

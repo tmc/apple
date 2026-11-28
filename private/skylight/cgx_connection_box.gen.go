@@ -106,7 +106,7 @@ func NewCGXConnectionBoxWithCGXConnection(cGXConnection *CGXConnection) CGXConne
 }
 
 func (c CGXConnectionBox) InvalidateBackreference() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("invalidateBackreference"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("invalidateBackreference"))
 }
 func (c CGXConnectionBox) InitWithCGXConnection(cGXConnection *CGXConnection) CGXConnectionBox {
 	rv := objc.SendIfResponds[CGXConnectionBox](c.ID, objc.Sel("initWithCGXConnection:"), unsafe.Pointer(cGXConnection))

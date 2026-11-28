@@ -185,7 +185,7 @@ func (_AVSpeechSynthesisProviderVoiceClass AVSpeechSynthesisProviderVoiceClass) 
 	return rv
 }
 func (_AVSpeechSynthesisProviderVoiceClass AVSpeechSynthesisProviderVoiceClass) UpdateSpeechVoicesForClient(client objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVSpeechSynthesisProviderVoiceClass.class), objc.Sel("updateSpeechVoicesForClient:"), client)
+	objc.SendIfResponds[struct{}](objc.ID(_AVSpeechSynthesisProviderVoiceClass.class), objc.Sel("updateSpeechVoicesForClient:"), client)
 }
 
 func (a AVSpeechSynthesisProviderVoice) ExtraAttributes() foundation.INSDictionary {

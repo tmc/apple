@@ -155,5 +155,5 @@ func (f NSFileProviderDomainVersion) Next() INSFileProviderDomainVersion {
 	return NSFileProviderDomainVersionFromID(rv)
 }
 func (f NSFileProviderDomainVersion) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }

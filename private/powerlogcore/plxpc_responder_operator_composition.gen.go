@@ -124,7 +124,7 @@ var _plxpcresponderoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLXPCResponderOperatorComposition) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLXPCResponderOperatorComposition) InitWithOperatorWithRegistrationWithBlock(operator objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCResponderOperatorComposition {
 	_block2, _ := NewVoidBlock(block)

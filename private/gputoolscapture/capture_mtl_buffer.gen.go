@@ -321,14 +321,14 @@ func (c CaptureMTLBuffer) CanQuicklookData() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_quicklookData"))
 }
 func (c CaptureMTLBuffer) AddDebugMarkerRange(marker objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addDebugMarker:range:"), marker, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addDebugMarker:range:"), marker, range_)
 }
 func (c CaptureMTLBuffer) Contents() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("contents"))
 	return rv
 }
 func (c CaptureMTLBuffer) DidModifyRange(range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("didModifyRange:"), range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("didModifyRange:"), range_)
 }
 func (c CaptureMTLBuffer) DoesAliasAllResourcesCount(resources []objectivec.IObject, count uint64) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("doesAliasAllResources:count:"), objc.CArray(resources), count)
@@ -359,7 +359,7 @@ func (c CaptureMTLBuffer) IsWriteComplete() bool {
 	return rv
 }
 func (c CaptureMTLBuffer) MakeAliasable() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("makeAliasable"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("makeAliasable"))
 }
 func (c CaptureMTLBuffer) NewLinearTextureWithDescriptorOffsetBytesPerRowBytesPerImage(descriptor objectivec.IObject, offset uint64, row uint64, image uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newLinearTextureWithDescriptor:offset:bytesPerRow:bytesPerImage:"), descriptor, offset, row, image)
@@ -392,17 +392,17 @@ func (c CaptureMTLBuffer) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLBuffer) RemoveAllDebugMarkers() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeAllDebugMarkers"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllDebugMarkers"))
 }
 func (c CaptureMTLBuffer) SetPurgeableState(state uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("setPurgeableState:"), state)
 	return rv
 }
 func (c CaptureMTLBuffer) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLBuffer) WaitUntilComplete() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilComplete"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
 func (c CaptureMTLBuffer) InitWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLBuffer {
 	rv := objc.SendIfResponds[CaptureMTLBuffer](c.ID, objc.Sel("initWithBaseObject:captureBuffer:"), object, buffer)

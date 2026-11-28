@@ -229,7 +229,7 @@ func (t NSTreeNode) DescendantNodeAtIndexPath(indexPath foundation.NSIndexPath) 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTreeNode/sort(with:recursively:)
 func (t NSTreeNode) SortWithSortDescriptorsRecursively(sortDescriptors []foundation.NSSortDescriptor, recursively bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("sortWithSortDescriptors:recursively:"), objectivec.IObjectSliceToNSArray(sortDescriptors), recursively)
+	objc.Send[struct{}](t.ID, objc.Sel("sortWithSortDescriptors:recursively:"), objectivec.IObjectSliceToNSArray(sortDescriptors), recursively)
 }
 
 // Creates and returns a tree node that represents the specified object.

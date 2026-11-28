@@ -601,7 +601,7 @@ func (c AVCaptureDevice) LockForConfiguration() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/unlockForConfiguration()
 func (c AVCaptureDevice) UnlockForConfiguration() {
-	objc.Send[objc.ID](c.ID, objc.Sel("unlockForConfiguration"))
+	objc.Send[struct{}](c.ID, objc.Sel("unlockForConfiguration"))
 }
 
 // Fix focus at a distance.
@@ -618,7 +618,7 @@ func (c AVCaptureDevice) UnlockForConfiguration() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/setCinematicVideoFixedFocus(at:focusMode:)
 func (c AVCaptureDevice) SetCinematicVideoFixedFocusAtPointFocusMode(point corefoundation.CGPoint, focusMode AVCaptureCinematicVideoFocusMode) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setCinematicVideoFixedFocusAtPoint:focusMode:"), point, focusMode)
+	objc.Send[struct{}](c.ID, objc.Sel("setCinematicVideoFixedFocusAtPoint:focusMode:"), point, focusMode)
 }
 
 // Focus on and start tracking an object if it can be detected at the region
@@ -631,7 +631,7 @@ func (c AVCaptureDevice) SetCinematicVideoFixedFocusAtPointFocusMode(point coref
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/setCinematicVideoTrackingFocus(at:focusMode:)
 func (c AVCaptureDevice) SetCinematicVideoTrackingFocusAtPointFocusMode(point corefoundation.CGPoint, focusMode AVCaptureCinematicVideoFocusMode) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setCinematicVideoTrackingFocusAtPoint:focusMode:"), point, focusMode)
+	objc.Send[struct{}](c.ID, objc.Sel("setCinematicVideoTrackingFocusAtPoint:focusMode:"), point, focusMode)
 }
 
 // Focus on and start tracking a detected object.
@@ -642,7 +642,7 @@ func (c AVCaptureDevice) SetCinematicVideoTrackingFocusAtPointFocusMode(point co
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/setCinematicVideoTrackingFocus(detectedObjectID:focusMode:)
 func (c AVCaptureDevice) SetCinematicVideoTrackingFocusWithDetectedObjectIDFocusMode(detectedObjectID int, focusMode AVCaptureCinematicVideoFocusMode) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setCinematicVideoTrackingFocusWithDetectedObjectID:focusMode:"), detectedObjectID, focusMode)
+	objc.Send[struct{}](c.ID, objc.Sel("setCinematicVideoTrackingFocusWithDetectedObjectID:focusMode:"), detectedObjectID, focusMode)
 }
 
 // Sets the switching behavior of the primary constituent device.
@@ -671,7 +671,7 @@ func (c AVCaptureDevice) SetCinematicVideoTrackingFocusWithDetectedObjectIDFocus
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/setPrimaryConstituentDeviceSwitchingBehavior(_:restrictedSwitchingBehaviorConditions:)
 func (c AVCaptureDevice) SetPrimaryConstituentDeviceSwitchingBehaviorRestrictedSwitchingBehaviorConditions(switchingBehavior AVCapturePrimaryConstituentDeviceSwitchingBehavior, restrictedSwitchingBehaviorConditions AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setPrimaryConstituentDeviceSwitchingBehavior:restrictedSwitchingBehaviorConditions:"), switchingBehavior, restrictedSwitchingBehaviorConditions)
+	objc.Send[struct{}](c.ID, objc.Sel("setPrimaryConstituentDeviceSwitchingBehavior:restrictedSwitchingBehaviorConditions:"), switchingBehavior, restrictedSwitchingBehaviorConditions)
 }
 
 // Specify whether to enable camera lens smudge detection, and the interval
@@ -705,7 +705,7 @@ func (c AVCaptureDevice) SetPrimaryConstituentDeviceSwitchingBehaviorRestrictedS
 //
 // [AVCaptureCameraLensSmudgeDetectionStatus]: https://developer.apple.com/documentation/AVFoundation/AVCaptureCameraLensSmudgeDetectionStatus
 func (c AVCaptureDevice) SetCameraLensSmudgeDetectionEnabledDetectionInterval(cameraLensSmudgeDetectionEnabled bool, detectionInterval coremedia.CMTime) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setCameraLensSmudgeDetectionEnabled:detectionInterval:"), cameraLensSmudgeDetectionEnabled, detectionInterval)
+	objc.Send[struct{}](c.ID, objc.Sel("setCameraLensSmudgeDetectionEnabled:detectionInterval:"), cameraLensSmudgeDetectionEnabled, detectionInterval)
 }
 
 // The default rectangle of interest used for a given exposure point of
@@ -821,7 +821,7 @@ func (c AVCaptureDevice) IsWhiteBalanceModeSupported(whiteBalanceMode AVCaptureW
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/performEffect(for:)
 func (c AVCaptureDevice) PerformEffectForReaction(reactionType AVCaptureReactionType) {
-	objc.Send[objc.ID](c.ID, objc.Sel("performEffectForReaction:"), objc.String(string(reactionType)))
+	objc.Send[struct{}](c.ID, objc.Sel("performEffectForReaction:"), objc.String(string(reactionType)))
 }
 
 // Sets the illumination level when in torch mode.
@@ -882,7 +882,7 @@ func (c AVCaptureDevice) SetTorchModeOnWithLevelError(torchLevel float32) (bool,
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/setTransportControlsPlaybackMode(_:speed:)
 func (c AVCaptureDevice) SetTransportControlsPlaybackModeSpeed(mode AVCaptureDeviceTransportControlsPlaybackMode, speed AVCaptureDeviceTransportControlsSpeed) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setTransportControlsPlaybackMode:speed:"), mode, speed)
+	objc.Send[struct{}](c.ID, objc.Sel("setTransportControlsPlaybackMode:speed:"), mode, speed)
 }
 
 // Returns the default device for the specified device type, media type, and
@@ -967,7 +967,7 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) DefaultDeviceWithMediaType(med
 // [MainActor]: https://developer.apple.com/documentation/Swift/MainActor
 func (_AVCaptureDeviceClass AVCaptureDeviceClass) RequestAccessForMediaTypeCompletionHandler(mediaType AVMediaType, handler BoolHandler) {
 	_block1, _ := NewBoolBlock(handler)
-	objc.Send[objc.ID](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("requestAccessForMediaType:completionHandler:"), mediaType, _block1)
+	objc.Send[struct{}](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("requestAccessForMediaType:completionHandler:"), mediaType, _block1)
 }
 
 // Returns an authorization status that indicates whether the user grants the
@@ -1017,7 +1017,7 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) AuthorizationStatusForMediaTyp
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDevice/showSystemUserInterface(_:)
 func (_AVCaptureDeviceClass AVCaptureDeviceClass) ShowSystemUserInterface(systemUserInterface AVCaptureSystemUserInterface) {
-	objc.Send[objc.ID](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("showSystemUserInterface:"), systemUserInterface)
+	objc.Send[struct{}](objc.ID(_AVCaptureDeviceClass.class), objc.Sel("showSystemUserInterface:"), systemUserInterface)
 }
 
 // An identifier that uniquely identifies the device.

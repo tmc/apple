@@ -310,7 +310,7 @@ func (e NSError) InitWithDomainCodeUserInfo(domain NSErrorDomain, code int, dict
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSError) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSError/init(coder:)
@@ -364,7 +364,7 @@ func (e NSError) InitWithCoder(coder INSCoder) NSError {
 // [NSLocalizedDescriptionKey]: https://developer.apple.com/documentation/Foundation/NSLocalizedDescriptionKey
 func (_NSErrorClass NSErrorClass) SetUserInfoValueProviderForDomainProvider(errorDomain NSErrorDomain, provider IObjectErrorHandler) {
 	_block1, _ := NewIObjectErrorBlock(provider)
-	objc.Send[objc.ID](objc.ID(_NSErrorClass.class), objc.Sel("setUserInfoValueProviderForDomain:provider:"), objc.String(string(errorDomain)), _block1)
+	objc.Send[struct{}](objc.ID(_NSErrorClass.class), objc.Sel("setUserInfoValueProviderForDomain:provider:"), objc.String(string(errorDomain)), _block1)
 }
 
 // Returns any user info provider specified for a given error domain.

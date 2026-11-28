@@ -127,7 +127,7 @@ func NewXRGPUATRCImporterWithkTraceFile(file objectivec.IObject) XRGPUATRCImport
 }
 
 func (x XRGPUATRCImporter) _loadKTrace() {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_loadKTrace"))
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_loadKTrace"))
 }
 
 // LoadKTrace is an exported wrapper for the private method _loadKTrace.
@@ -163,7 +163,7 @@ func (x XRGPUATRCImporter) CanParseAGXBlockLengthContainer() bool {
 	return objc.RespondsToSelector(x.ID, objc.Sel("_parseAGXBlock:length:container:"))
 }
 func (x XRGPUATRCImporter) AddBlockData(block uint32, data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("addBlock:data:"), block, data)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("addBlock:data:"), block, data)
 }
 func (x XRGPUATRCImporter) AgxDriverConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](x.ID, objc.Sel("agxDriverConfig"))
@@ -190,7 +190,7 @@ func (x XRGPUATRCImporter) ParseStringListWithBufferSizeCount(buffer string, siz
 	return objectivec.Object{ID: rv}
 }
 func (x XRGPUATRCImporter) RemoveBlocksWithTag(tag uint64) {
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("removeBlocksWithTag:"), tag)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("removeBlocksWithTag:"), tag)
 }
 func (x XRGPUATRCImporter) InitWithkTraceFile(file objectivec.IObject) XRGPUATRCImporter {
 	rv := objc.SendIfResponds[XRGPUATRCImporter](x.ID, objc.Sel("initWithkTraceFile:"), file)

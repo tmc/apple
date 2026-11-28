@@ -215,15 +215,15 @@ type INSFileCoordinator interface {
 	// Topic: Coordinating File Operations Synchronously
 
 	// Initiates a read operation on a single file or directory using the specified options.
-	CoordinateReadingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorReadingOptions, outError INSError, reader URLHandler)
+	CoordinateReadingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorReadingOptions, outError *objc.ID, reader URLHandler)
 	// Initiates a write operation on a single file or directory using the specified options.
-	CoordinateWritingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorWritingOptions, outError INSError, writer URLHandler)
+	CoordinateWritingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorWritingOptions, outError *objc.ID, writer URLHandler)
 	// Initiates a read operation that contains a follow-up write operation.
-	CoordinateReadingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(readingURL INSURL, readingOptions NSFileCoordinatorReadingOptions, writingURL INSURL, writingOptions NSFileCoordinatorWritingOptions, outError INSError, readerWriter URLURLHandler)
+	CoordinateReadingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(readingURL INSURL, readingOptions NSFileCoordinatorReadingOptions, writingURL INSURL, writingOptions NSFileCoordinatorWritingOptions, outError *objc.ID, readerWriter URLURLHandler)
 	// Initiates a write operation that involves a secondary write operation.
-	CoordinateWritingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(url1 INSURL, options1 NSFileCoordinatorWritingOptions, url2 INSURL, options2 NSFileCoordinatorWritingOptions, outError INSError, writer URLURLHandler)
+	CoordinateWritingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(url1 INSURL, options1 NSFileCoordinatorWritingOptions, url2 INSURL, options2 NSFileCoordinatorWritingOptions, outError *objc.ID, writer URLURLHandler)
 	// Prepare to read or write from multiple files in a single batch operation.
-	PrepareForReadingItemsAtURLsOptionsWritingItemsAtURLsOptionsErrorByAccessor(readingURLs []NSURL, readingOptions NSFileCoordinatorReadingOptions, writingURLs []NSURL, writingOptions NSFileCoordinatorWritingOptions, outError INSError, batchAccessor ErrorHandler)
+	PrepareForReadingItemsAtURLsOptionsWritingItemsAtURLsOptionsErrorByAccessor(readingURLs []NSURL, readingOptions NSFileCoordinatorReadingOptions, writingURLs []NSURL, writingOptions NSFileCoordinatorWritingOptions, outError *objc.ID, batchAccessor ErrorHandler)
 	// Announces that your app is moving a file to a new URL.
 	ItemAtURLWillMoveToURL(oldURL INSURL, newURL INSURL)
 	// Notifies relevant file presenters that the location of a file or directory changed.
@@ -505,7 +505,7 @@ func (f NSFileCoordinator) InitWithFilePresenter(filePresenterOrNil NSFilePresen
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 func (f NSFileCoordinator) CoordinateAccessWithIntentsQueueByAccessor(intents []NSFileAccessIntent, queue INSOperationQueue, accessor ErrorHandler) {
 	_block2, _ := NewErrorBlock(accessor)
-	objc.Send[objc.ID](f.ID, objc.Sel("coordinateAccessWithIntents:queue:byAccessor:"), intents, queue, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("coordinateAccessWithIntents:queue:byAccessor:"), intents, queue, _block2)
 }
 
 // Initiates a read operation on a single file or directory using the
@@ -597,10 +597,10 @@ func (f NSFileCoordinator) CoordinateAccessWithIntentsQueueByAccessor(intents []
 // [NSFileCoordinator.ReadingOptions]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/ReadingOptions
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 // [NSMetadataUbiquitousItemDownloadingStatusKey]: https://developer.apple.com/documentation/Foundation/NSMetadataUbiquitousItemDownloadingStatusKey
-func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorReadingOptions, outError INSError, reader URLHandler) {
+func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorReadingOptions, outError *objc.ID, reader URLHandler) {
 	_block3, _cleanup3 := NewURLBlock(reader)
 	defer _cleanup3()
-	objc.Send[objc.ID](f.ID, objc.Sel("coordinateReadingItemAtURL:options:error:byAccessor:"), url, options, outError, _block3)
+	objc.Send[struct{}](f.ID, objc.Sel("coordinateReadingItemAtURL:options:error:byAccessor:"), url, options, outError, _block3)
 }
 
 // Initiates a write operation on a single file or directory using the
@@ -683,10 +683,10 @@ func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsErrorByAccessor(url 
 //
 // [NSFileCoordinator.WritingOptions]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/WritingOptions
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
-func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorWritingOptions, outError INSError, writer URLHandler) {
+func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsErrorByAccessor(url INSURL, options NSFileCoordinatorWritingOptions, outError *objc.ID, writer URLHandler) {
 	_block3, _cleanup3 := NewURLBlock(writer)
 	defer _cleanup3()
-	objc.Send[objc.ID](f.ID, objc.Sel("coordinateWritingItemAtURL:options:error:byAccessor:"), url, options, outError, _block3)
+	objc.Send[struct{}](f.ID, objc.Sel("coordinateWritingItemAtURL:options:error:byAccessor:"), url, options, outError, _block3)
 }
 
 // Initiates a read operation that contains a follow-up write operation.
@@ -750,10 +750,10 @@ func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsErrorByAccessor(url 
 // [NSFileCoordinator.ReadingOptions]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/ReadingOptions
 // [NSFileCoordinator.WritingOptions]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/WritingOptions
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
-func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(readingURL INSURL, readingOptions NSFileCoordinatorReadingOptions, writingURL INSURL, writingOptions NSFileCoordinatorWritingOptions, outError INSError, readerWriter URLURLHandler) {
+func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(readingURL INSURL, readingOptions NSFileCoordinatorReadingOptions, writingURL INSURL, writingOptions NSFileCoordinatorWritingOptions, outError *objc.ID, readerWriter URLURLHandler) {
 	_block5, _cleanup5 := NewURLURLBlock(readerWriter)
 	defer _cleanup5()
-	objc.Send[objc.ID](f.ID, objc.Sel("coordinateReadingItemAtURL:options:writingItemAtURL:options:error:byAccessor:"), readingURL, readingOptions, writingURL, writingOptions, outError, _block5)
+	objc.Send[struct{}](f.ID, objc.Sel("coordinateReadingItemAtURL:options:writingItemAtURL:options:error:byAccessor:"), readingURL, readingOptions, writingURL, writingOptions, outError, _block5)
 }
 
 // Initiates a write operation that involves a secondary write operation.
@@ -813,10 +813,10 @@ func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsWritingItemAtURLOpti
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
 //
 // [NSFileCoordinator.WritingOptions]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/WritingOptions
-func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(url1 INSURL, options1 NSFileCoordinatorWritingOptions, url2 INSURL, options2 NSFileCoordinatorWritingOptions, outError INSError, writer URLURLHandler) {
+func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsWritingItemAtURLOptionsErrorByAccessor(url1 INSURL, options1 NSFileCoordinatorWritingOptions, url2 INSURL, options2 NSFileCoordinatorWritingOptions, outError *objc.ID, writer URLURLHandler) {
 	_block5, _cleanup5 := NewURLURLBlock(writer)
 	defer _cleanup5()
-	objc.Send[objc.ID](f.ID, objc.Sel("coordinateWritingItemAtURL:options:writingItemAtURL:options:error:byAccessor:"), url1, options1, url2, options2, outError, _block5)
+	objc.Send[struct{}](f.ID, objc.Sel("coordinateWritingItemAtURL:options:writingItemAtURL:options:error:byAccessor:"), url1, options1, url2, options2, outError, _block5)
 }
 
 // Prepare to read or write from multiple files in a single batch operation.
@@ -887,10 +887,10 @@ func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsWritingItemAtURLOpti
 // [NSFileCoordinator.ReadingOptions]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/ReadingOptions
 // [NSFileCoordinator.WritingOptions]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/WritingOptions
 // [Block object]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/Block.html#//apple_ref/doc/uid/TP40008195-CH3
-func (f NSFileCoordinator) PrepareForReadingItemsAtURLsOptionsWritingItemsAtURLsOptionsErrorByAccessor(readingURLs []NSURL, readingOptions NSFileCoordinatorReadingOptions, writingURLs []NSURL, writingOptions NSFileCoordinatorWritingOptions, outError INSError, batchAccessor ErrorHandler) {
+func (f NSFileCoordinator) PrepareForReadingItemsAtURLsOptionsWritingItemsAtURLsOptionsErrorByAccessor(readingURLs []NSURL, readingOptions NSFileCoordinatorReadingOptions, writingURLs []NSURL, writingOptions NSFileCoordinatorWritingOptions, outError *objc.ID, batchAccessor ErrorHandler) {
 	_block5, _cleanup5 := NewErrorBlock(batchAccessor)
 	defer _cleanup5()
-	objc.Send[objc.ID](f.ID, objc.Sel("prepareForReadingItemsAtURLs:options:writingItemsAtURLs:options:error:byAccessor:"), readingURLs, readingOptions, writingURLs, writingOptions, outError, _block5)
+	objc.Send[struct{}](f.ID, objc.Sel("prepareForReadingItemsAtURLs:options:writingItemsAtURLs:options:error:byAccessor:"), readingURLs, readingOptions, writingURLs, writingOptions, outError, _block5)
 }
 
 // Announces that your app is moving a file to a new URL.
@@ -919,7 +919,7 @@ func (f NSFileCoordinator) PrepareForReadingItemsAtURLsOptionsWritingItemsAtURLs
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/item(at:willMoveTo:)
 func (f NSFileCoordinator) ItemAtURLWillMoveToURL(oldURL INSURL, newURL INSURL) {
-	objc.Send[objc.ID](f.ID, objc.Sel("itemAtURL:willMoveToURL:"), oldURL, newURL)
+	objc.Send[struct{}](f.ID, objc.Sel("itemAtURL:willMoveToURL:"), oldURL, newURL)
 }
 
 // Notifies relevant file presenters that the location of a file or directory
@@ -946,7 +946,7 @@ func (f NSFileCoordinator) ItemAtURLWillMoveToURL(oldURL INSURL, newURL INSURL) 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/item(at:didMoveTo:)
 func (f NSFileCoordinator) ItemAtURLDidMoveToURL(oldURL INSURL, newURL INSURL) {
-	objc.Send[objc.ID](f.ID, objc.Sel("itemAtURL:didMoveToURL:"), oldURL, newURL)
+	objc.Send[struct{}](f.ID, objc.Sel("itemAtURL:didMoveToURL:"), oldURL, newURL)
 }
 
 // Cancels any active file coordination calls.
@@ -975,7 +975,7 @@ func (f NSFileCoordinator) ItemAtURLDidMoveToURL(oldURL INSURL, newURL INSURL) {
 //
 // [NSUserCancelledError]: https://developer.apple.com/documentation/Foundation/NSUserCancelledError-swift.var
 func (f NSFileCoordinator) Cancel() {
-	objc.Send[objc.ID](f.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](f.ID, objc.Sel("cancel"))
 }
 
 // Tells observing file providers that the item’s ubiquity attributes have
@@ -996,7 +996,7 @@ func (f NSFileCoordinator) Cancel() {
 //
 // [NSFilePresenter]: https://developer.apple.com/library/archive/releasenotes/Foundation/RN-FoundationOlderNotes/index.html#//apple_ref/doc/uid/TP40008080-TRANSLATED_CHAPTER_965-TRANSLATED_DEST_6
 func (f NSFileCoordinator) ItemAtURLDidChangeUbiquityAttributes(url INSURL, attributes INSSet) {
-	objc.Send[objc.ID](f.ID, objc.Sel("itemAtURL:didChangeUbiquityAttributes:"), url, attributes)
+	objc.Send[struct{}](f.ID, objc.Sel("itemAtURL:didChangeUbiquityAttributes:"), url, attributes)
 }
 
 // Registers the specified file presenter object so that it can receive
@@ -1030,7 +1030,7 @@ func (f NSFileCoordinator) ItemAtURLDidChangeUbiquityAttributes(url INSURL, attr
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/addFilePresenter(_:)
 func (_NSFileCoordinatorClass NSFileCoordinatorClass) AddFilePresenter(filePresenter NSFilePresenter) {
-	objc.Send[objc.ID](objc.ID(_NSFileCoordinatorClass.class), objc.Sel("addFilePresenter:"), filePresenter)
+	objc.Send[struct{}](objc.ID(_NSFileCoordinatorClass.class), objc.Sel("addFilePresenter:"), filePresenter)
 }
 
 // Unregisters the specified file presenter object.
@@ -1045,7 +1045,7 @@ func (_NSFileCoordinatorClass NSFileCoordinatorClass) AddFilePresenter(filePrese
 //
 // See: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/removeFilePresenter(_:)
 func (_NSFileCoordinatorClass NSFileCoordinatorClass) RemoveFilePresenter(filePresenter NSFilePresenter) {
-	objc.Send[objc.ID](objc.ID(_NSFileCoordinatorClass.class), objc.Sel("removeFilePresenter:"), filePresenter)
+	objc.Send[struct{}](objc.ID(_NSFileCoordinatorClass.class), objc.Sel("removeFilePresenter:"), filePresenter)
 }
 
 // A string that uniquely identifies the file access that was performed by
@@ -1100,7 +1100,7 @@ func (_NSFileCoordinatorClass NSFileCoordinatorClass) FilePresenters() []objecti
 
 // CoordinateReadingItemAtURLOptionsErrorByAccessorSync is a synchronous wrapper around [NSFileCoordinator.CoordinateReadingItemAtURLOptionsErrorByAccessor].
 // It blocks until the completion handler fires or the context is cancelled.
-func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsErrorByAccessorSync(ctx context.Context, url INSURL, options NSFileCoordinatorReadingOptions, outError INSError) (*NSURL, error) {
+func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsErrorByAccessorSync(ctx context.Context, url INSURL, options NSFileCoordinatorReadingOptions, outError *objc.ID) (*NSURL, error) {
 	done := make(chan *NSURL, 1)
 	f.CoordinateReadingItemAtURLOptionsErrorByAccessor(url, options, outError, func(val *NSURL) {
 		done <- val
@@ -1115,7 +1115,7 @@ func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsErrorByAccessorSync(
 
 // CoordinateWritingItemAtURLOptionsErrorByAccessorSync is a synchronous wrapper around [NSFileCoordinator.CoordinateWritingItemAtURLOptionsErrorByAccessor].
 // It blocks until the completion handler fires or the context is cancelled.
-func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsErrorByAccessorSync(ctx context.Context, url INSURL, options NSFileCoordinatorWritingOptions, outError INSError) (*NSURL, error) {
+func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsErrorByAccessorSync(ctx context.Context, url INSURL, options NSFileCoordinatorWritingOptions, outError *objc.ID) (*NSURL, error) {
 	done := make(chan *NSURL, 1)
 	f.CoordinateWritingItemAtURLOptionsErrorByAccessor(url, options, outError, func(val *NSURL) {
 		done <- val

@@ -164,7 +164,7 @@ func (d DTScreenshotRequestService) TakeScreenshot() objectivec.IObject {
 }
 
 func (_DTScreenshotRequestServiceClass DTScreenshotRequestServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTScreenshotRequestServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTScreenshotRequestServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTScreenshotRequestService) DebugDescription() string {

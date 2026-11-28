@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -149,7 +150,7 @@ type ISSInflightCAMetalLayerIntervalStats interface {
 	SkippedFrameStatsAggregation() ISignpostAggregation
 	SetSkippedFrameStatsAggregation(value ISignpostAggregation)
 	TimebaseRatio() float64
-	InitWithAggregationParentSessionTimebaseRatioErrorOut(aggregation objectivec.IObject, session objectivec.IObject, ratio float64, out []objectivec.IObject) SSInflightCAMetalLayerIntervalStats
+	InitWithAggregationParentSessionTimebaseRatioErrorOut(aggregation objectivec.IObject, session objectivec.IObject, ratio float64, out *objc.ID) SSInflightCAMetalLayerIntervalStats
 }
 
 // Init initializes the instance.
@@ -171,14 +172,14 @@ func NewSSInflightCAMetalLayerIntervalStats() SSInflightCAMetalLayerIntervalStat
 	return rv
 }
 
-func NewSSInflightCAMetalLayerIntervalStatsWithAggregationParentSessionTimebaseRatioErrorOut(aggregation objectivec.IObject, session objectivec.IObject, ratio float64, out []objectivec.IObject) SSInflightCAMetalLayerIntervalStats {
+func NewSSInflightCAMetalLayerIntervalStatsWithAggregationParentSessionTimebaseRatioErrorOut(aggregation objectivec.IObject, session objectivec.IObject, ratio float64, out *objc.ID) SSInflightCAMetalLayerIntervalStats {
 	instance := getSSInflightCAMetalLayerIntervalStatsClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAggregation:parentSession:timebaseRatio:errorOut:"), aggregation, session, ratio, objectivec.IObjectSliceToNSArray(out))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAggregation:parentSession:timebaseRatio:errorOut:"), aggregation, session, ratio, unsafe.Pointer(out))
 	return SSInflightCAMetalLayerIntervalStatsFromID(rv)
 }
 
 func (s SSInflightCAMetalLayerIntervalStats) _checkAggregationForGroupNameWithMeasuredValuesLabelAccumulatedErrors(aggregation objectivec.IObject, name objectivec.IObject, values objectivec.IObject, label objectivec.IObject, errors objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_checkAggregation:forGroupName:withMeasuredValues:label:accumulatedErrors:"), aggregation, name, values, label, errors)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_checkAggregation:forGroupName:withMeasuredValues:label:accumulatedErrors:"), aggregation, name, values, label, errors)
 }
 
 // CheckAggregationForGroupNameWithMeasuredValuesLabelAccumulatedErrors is an exported wrapper for the private method _checkAggregationForGroupNameWithMeasuredValuesLabelAccumulatedErrors.
@@ -214,7 +215,7 @@ func (s SSInflightCAMetalLayerIntervalStats) CanCheckCollisionExistingLabel() bo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_checkCollision:existing:label:"))
 }
 func (s SSInflightCAMetalLayerIntervalStats) _checkFrameStatsAggregationExistingLabelAccumulatedErrors(aggregation objectivec.IObject, existing objectivec.IObject, label objectivec.IObject, errors objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_checkFrameStatsAggregation:existing:label:accumulatedErrors:"), aggregation, existing, label, errors)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_checkFrameStatsAggregation:existing:label:accumulatedErrors:"), aggregation, existing, label, errors)
 }
 
 // CheckFrameStatsAggregationExistingLabelAccumulatedErrors is an exported wrapper for the private method _checkFrameStatsAggregationExistingLabelAccumulatedErrors.
@@ -397,8 +398,8 @@ func (s SSInflightCAMetalLayerIntervalStats) IngestAggregationIsFinalizedOut(agg
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("ingestAggregation:isFinalizedOut:"), aggregation, out)
 	return objectivec.Object{ID: rv}
 }
-func (s SSInflightCAMetalLayerIntervalStats) InitWithAggregationParentSessionTimebaseRatioErrorOut(aggregation objectivec.IObject, session objectivec.IObject, ratio float64, out []objectivec.IObject) SSInflightCAMetalLayerIntervalStats {
-	rv := objc.SendIfResponds[SSInflightCAMetalLayerIntervalStats](s.ID, objc.Sel("initWithAggregation:parentSession:timebaseRatio:errorOut:"), aggregation, session, ratio, objectivec.IObjectSliceToNSArray(out))
+func (s SSInflightCAMetalLayerIntervalStats) InitWithAggregationParentSessionTimebaseRatioErrorOut(aggregation objectivec.IObject, session objectivec.IObject, ratio float64, out *objc.ID) SSInflightCAMetalLayerIntervalStats {
+	rv := objc.SendIfResponds[SSInflightCAMetalLayerIntervalStats](s.ID, objc.Sel("initWithAggregation:parentSession:timebaseRatio:errorOut:"), aggregation, session, ratio, unsafe.Pointer(out))
 	return rv
 }
 

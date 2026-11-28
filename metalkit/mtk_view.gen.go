@@ -521,7 +521,7 @@ func (v MTKView) InitWithFrameDevice(frameRect corefoundation.CGRect, device met
 //
 // [draw(_:)]: https://developer.apple.com/documentation/UIKit/UIView/draw(_:)
 func (v MTKView) Draw() {
-	objc.Send[objc.ID](v.ID, objc.Sel("draw"))
+	objc.Send[struct{}](v.ID, objc.Sel("draw"))
 }
 
 // Releases the [MTKView.DepthStencilTexture] and
@@ -536,7 +536,7 @@ func (v MTKView) Draw() {
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKView/releaseDrawables()
 func (v MTKView) ReleaseDrawables() {
-	objc.Send[objc.ID](v.ID, objc.Sel("releaseDrawables"))
+	objc.Send[struct{}](v.ID, objc.Sel("releaseDrawables"))
 }
 
 // The view’s delegate.

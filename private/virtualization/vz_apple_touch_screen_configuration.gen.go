@@ -97,7 +97,7 @@ func NewVZAppleTouchScreenConfiguration() VZAppleTouchScreenConfiguration {
 }
 
 func (v VZAppleTouchScreenConfiguration) _setRegistryProperties(properties objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setRegistryProperties:"), properties)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRegistryProperties:"), properties)
 }
 
 // SetRegistryProperties is an exported wrapper for the private method _setRegistryProperties.

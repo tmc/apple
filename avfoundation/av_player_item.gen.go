@@ -684,8 +684,8 @@ type IAVPlayerItem interface {
 	PreferredPeakBitRate() float64
 	SetPreferredPeakBitRate(value float64)
 	// The duration the player should buffer media from the network ahead of the playhead to guard against playback disruption.
-	PreferredForwardBufferDuration() foundation.NSTimeInterval
-	SetPreferredForwardBufferDuration(value foundation.NSTimeInterval)
+	PreferredForwardBufferDuration() foundation.TimeInterval
+	SetPreferredForwardBufferDuration(value foundation.TimeInterval)
 	// A Boolean value that indicates whether the player item can use network resources to keep the playback state up to date while paused.
 	CanUseNetworkResourcesForLiveStreamingWhilePaused() bool
 	SetCanUseNetworkResourcesForLiveStreamingWhilePaused(value bool)
@@ -921,7 +921,7 @@ func (p AVPlayerItem) InitWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, 
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/step(byCount:)
 func (p AVPlayerItem) StepByCount(stepCount int) {
-	objc.Send[objc.ID](p.ID, objc.Sel("stepByCount:"), stepCount)
+	objc.Send[struct{}](p.ID, objc.Sel("stepByCount:"), stepCount)
 }
 
 // Sets the current playback time to the specified time.
@@ -948,7 +948,7 @@ func (p AVPlayerItem) StepByCount(stepCount int) {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/seek(to:completionHandler:)-91gnw
 func (p AVPlayerItem) SeekToTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToTime:completionHandler:"), time, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:completionHandler:"), time, _block1)
 }
 
 // Sets the current playback time within a specified time bound and invokes
@@ -991,7 +991,7 @@ func (p AVPlayerItem) SeekToTimeCompletionHandler(time coremedia.CMTime, complet
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
 func (p AVPlayerItem) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler) {
 	_block3, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
 }
 
 // Sets the current playback time to the time specified by the date object.
@@ -1038,7 +1038,7 @@ func (p AVPlayerItem) SeekToDateCompletionHandler(date foundation.NSDate, comple
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/cancelPendingSeeks()
 func (p AVPlayerItem) CancelPendingSeeks() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancelPendingSeeks"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancelPendingSeeks"))
 }
 
 // When the associated AVPlayer’s appliesMediaSelectionCriteriaAutomatically
@@ -1073,7 +1073,7 @@ func (p AVPlayerItem) CancelPendingSeeks() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/select(_:for:)
 func (p AVPlayerItem) SelectMediaPresentationSettingForMediaSelectionGroup(mediaPresentationSetting IAVMediaPresentationSetting, mediaSelectionGroup IAVMediaSelectionGroup) {
-	objc.Send[objc.ID](p.ID, objc.Sel("selectMediaPresentationSetting:forMediaSelectionGroup:"), mediaPresentationSetting, mediaSelectionGroup)
+	objc.Send[struct{}](p.ID, objc.Sel("selectMediaPresentationSetting:forMediaSelectionGroup:"), mediaPresentationSetting, mediaSelectionGroup)
 }
 
 // Indicates the media presentation settings with media characteristics that
@@ -1128,7 +1128,7 @@ func (p AVPlayerItem) EffectiveMediaPresentationSettingsForMediaSelectionGroup(m
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/selectMediaPresentationLanguage(_:for:)
 func (p AVPlayerItem) SelectMediaPresentationLanguageForMediaSelectionGroup(language string, mediaSelectionGroup IAVMediaSelectionGroup) {
-	objc.Send[objc.ID](p.ID, objc.Sel("selectMediaPresentationLanguage:forMediaSelectionGroup:"), objc.String(language), mediaSelectionGroup)
+	objc.Send[struct{}](p.ID, objc.Sel("selectMediaPresentationLanguage:forMediaSelectionGroup:"), objc.String(language), mediaSelectionGroup)
 }
 
 // Returns the selected media presentation language for the specified media
@@ -1190,7 +1190,7 @@ func (p AVPlayerItem) SelectedMediaPresentationSettingsForMediaSelectionGroup(me
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/select(_:in:)
 func (p AVPlayerItem) SelectMediaOptionInMediaSelectionGroup(mediaSelectionOption IAVMediaSelectionOption, mediaSelectionGroup IAVMediaSelectionGroup) {
-	objc.Send[objc.ID](p.ID, objc.Sel("selectMediaOption:inMediaSelectionGroup:"), mediaSelectionOption, mediaSelectionGroup)
+	objc.Send[struct{}](p.ID, objc.Sel("selectMediaOption:inMediaSelectionGroup:"), mediaSelectionOption, mediaSelectionGroup)
 }
 
 // Selects the media option in the specified media selection group that best
@@ -1209,7 +1209,7 @@ func (p AVPlayerItem) SelectMediaOptionInMediaSelectionGroup(mediaSelectionOptio
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/selectMediaOptionAutomatically(in:)
 func (p AVPlayerItem) SelectMediaOptionAutomaticallyInMediaSelectionGroup(mediaSelectionGroup IAVMediaSelectionGroup) {
-	objc.Send[objc.ID](p.ID, objc.Sel("selectMediaOptionAutomaticallyInMediaSelectionGroup:"), mediaSelectionGroup)
+	objc.Send[struct{}](p.ID, objc.Sel("selectMediaOptionAutomaticallyInMediaSelectionGroup:"), mediaSelectionGroup)
 }
 
 // Returns the current time of the item.
@@ -1293,7 +1293,7 @@ func (p AVPlayerItem) ErrorLog() IAVPlayerItemErrorLog {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/add(_:)-16ctk
 func (p AVPlayerItem) AddOutput(output IAVPlayerItemOutput) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addOutput:"), output)
+	objc.Send[struct{}](p.ID, objc.Sel("addOutput:"), output)
 }
 
 // Removes the specified player item output object from the receiver.
@@ -1302,7 +1302,7 @@ func (p AVPlayerItem) AddOutput(output IAVPlayerItemOutput) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/remove(_:)-46b1r
 func (p AVPlayerItem) RemoveOutput(output IAVPlayerItemOutput) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeOutput:"), output)
+	objc.Send[struct{}](p.ID, objc.Sel("removeOutput:"), output)
 }
 
 // Adds the specified media data collector to the player item’s collection
@@ -1317,7 +1317,7 @@ func (p AVPlayerItem) RemoveOutput(output IAVPlayerItemOutput) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/add(_:)-9l3to
 func (p AVPlayerItem) AddMediaDataCollector(collector IAVPlayerItemMediaDataCollector) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addMediaDataCollector:"), collector)
+	objc.Send[struct{}](p.ID, objc.Sel("addMediaDataCollector:"), collector)
 }
 
 // Removes the specified media data collector from the player item’s
@@ -1327,7 +1327,7 @@ func (p AVPlayerItem) AddMediaDataCollector(collector IAVPlayerItemMediaDataColl
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/remove(_:)-29iuz
 func (p AVPlayerItem) RemoveMediaDataCollector(collector IAVPlayerItemMediaDataCollector) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeMediaDataCollector:"), collector)
+	objc.Send[struct{}](p.ID, objc.Sel("removeMediaDataCollector:"), collector)
 }
 
 // Presents the user the opportunity to authorize the content for playback.
@@ -1359,7 +1359,7 @@ func (p AVPlayerItem) RemoveMediaDataCollector(collector IAVPlayerItemMediaDataC
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/requestContentAuthorizationAsynchronously(withTimeoutInterval:completionHandler:)
 func (p AVPlayerItem) RequestContentAuthorizationAsynchronouslyWithTimeoutIntervalCompletionHandler(timeoutInterval foundation.NSTimeInterval, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("requestContentAuthorizationAsynchronouslyWithTimeoutInterval:completionHandler:"), timeoutInterval, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("requestContentAuthorizationAsynchronouslyWithTimeoutInterval:completionHandler:"), timeoutInterval, _block1)
 }
 
 // Cancels the currently outstanding content authorization request.
@@ -1374,7 +1374,7 @@ func (p AVPlayerItem) RequestContentAuthorizationAsynchronouslyWithTimeoutInterv
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/cancelContentAuthorizationRequest()
 func (p AVPlayerItem) CancelContentAuthorizationRequest() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancelContentAuthorizationRequest"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancelContentAuthorizationRequest"))
 }
 
 // Returns a new player item for a specified asset.
@@ -2226,11 +2226,11 @@ func (p AVPlayerItem) SetPreferredPeakBitRate(value float64) {
 // will increase demand on system resources.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/preferredForwardBufferDuration
-func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.NSTimeInterval {
+func (p AVPlayerItem) PreferredForwardBufferDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("preferredForwardBufferDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.NSTimeInterval) {
+func (p AVPlayerItem) SetPreferredForwardBufferDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setPreferredForwardBufferDuration:"), value)
 }
 

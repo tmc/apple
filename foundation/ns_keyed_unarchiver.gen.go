@@ -289,7 +289,7 @@ func (k NSKeyedUnarchiver) InitForReadingFromDataError(data INSData) (NSKeyedUna
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/finishDecoding()
 func (k NSKeyedUnarchiver) FinishDecoding() {
-	objc.Send[objc.ID](k.ID, objc.Sel("finishDecoding"))
+	objc.Send[struct{}](k.ID, objc.Sel("finishDecoding"))
 }
 
 // Decodes a previously-archived object graph, returning the root object as
@@ -334,7 +334,7 @@ func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) UnarchivedObjectOfClassesF
 //
 // See: https://developer.apple.com/documentation/Foundation/NSKeyedUnarchiver/setClass(_:forClassName:)-swift.type.method
 func (_NSKeyedUnarchiverClass NSKeyedUnarchiverClass) SetClassForClassName(cls objc.Class, codedName string) {
-	objc.Send[objc.ID](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("setClass:forClassName:"), cls, objc.String(codedName))
+	objc.Send[struct{}](objc.ID(_NSKeyedUnarchiverClass.class), objc.Sel("setClass:forClassName:"), cls, objc.String(codedName))
 }
 
 // Returns the class from which this unarchiver instantiates an encoded object

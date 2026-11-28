@@ -376,7 +376,7 @@ func (t NSTextContainer) InitWithCoder(coder foundation.INSCoder) NSTextContaine
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextContainer/replaceLayoutManager(_:)
 func (t NSTextContainer) ReplaceLayoutManager(newLayoutManager INSLayoutManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceLayoutManager:"), newLayoutManager)
+	objc.Send[struct{}](t.ID, objc.Sel("replaceLayoutManager:"), newLayoutManager)
 }
 
 // Returns the bounds of a line fragment rectangle inside the text container
@@ -485,7 +485,7 @@ func (t NSTextContainer) LayoutOrientation() NSTextLayoutOrientation {
 	return NSTextLayoutOrientation(rv)
 }
 func (t NSTextContainer) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The text container’s layout manager.

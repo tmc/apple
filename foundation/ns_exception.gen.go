@@ -246,7 +246,7 @@ func (e NSException) InitWithNameReasonUserInfo(aName NSExceptionName, aReason s
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/raise()
 func (e NSException) Raise() {
-	objc.Send[objc.ID](e.ID, objc.Sel("raise"))
+	objc.Send[struct{}](e.ID, objc.Sel("raise"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -255,7 +255,7 @@ func (e NSException) Raise() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (e NSException) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSException/init(coder:)
@@ -281,7 +281,7 @@ func (e NSException) InitWithCoder(coder INSCoder) NSException {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/raise(_:format:arguments:)
 func (_NSExceptionClass NSExceptionClass) RaiseFormatArguments(name NSExceptionName, format string, argList kernel.VaList) {
-	objc.Send[objc.ID](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:arguments:"), objc.String(string(name)), objc.String(format), argList)
+	objc.Send[struct{}](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:arguments:"), objc.String(string(name)), objc.String(format), argList)
 }
 
 // Creates and returns an exception object .
@@ -319,7 +319,7 @@ func (_NSExceptionClass NSExceptionClass) ExceptionWithNameReasonUserInfo(name N
 //
 // See: https://developer.apple.com/documentation/Foundation/NSException/raise:format:
 func (_NSExceptionClass NSExceptionClass) RaiseFormat(name NSExceptionName, format string) {
-	objc.Send[objc.ID](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:"), objc.String(string(name)), objc.String(format))
+	objc.Send[struct{}](objc.ID(_NSExceptionClass.class), objc.Sel("raise:format:"), objc.String(string(name)), objc.String(format))
 }
 
 // A string used to uniquely identify the receiver.

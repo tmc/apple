@@ -366,7 +366,7 @@ func (r NSRulerMarker) InitWithRulerViewMarkerLocationImageImageOrigin(ruler INS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRulerMarker/draw(_:)
 func (r NSRulerMarker) DrawRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](r.ID, objc.Sel("drawRect:"), rect)
+	objc.Send[struct{}](r.ID, objc.Sel("drawRect:"), rect)
 }
 
 // Handles user manipulation of the receiver in its ruler view.
@@ -443,7 +443,7 @@ func (r NSRulerMarker) InitWithCoder(coder foundation.INSCoder) NSRulerMarker {
 	return rv
 }
 func (r NSRulerMarker) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](r.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](r.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The receiver’s ruler view.

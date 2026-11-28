@@ -130,7 +130,7 @@ func NewPersistentStoreAsynchronousResult() NSPersistentStoreAsynchronousResult 
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreAsynchronousResult/cancel()
 func (p NSPersistentStoreAsynchronousResult) Cancel() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancel"))
 }
 
 // The managed object context for the result.

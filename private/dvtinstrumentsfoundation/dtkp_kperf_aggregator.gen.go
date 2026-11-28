@@ -132,7 +132,7 @@ type IDTKPKperfAggregator interface {
 	_kernelCallbackNotifyCallblock(callblock uint32)
 	_kernelCallbackStart() objectivec.IObject
 	_kernelCallbackStop()
-	_ktraceTeardown(teardown []objectivec.IObject) bool
+	_ktraceTeardown(teardown *objc.ID) bool
 	_releaseKernelResources()
 	_reportCallbackStats()
 	_reportStats()
@@ -143,7 +143,7 @@ type IDTKPKperfAggregator interface {
 	SetCallback(callback VoidHandler)
 	Start() objectivec.IObject
 	Stop() objectivec.IObject
-	SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject
+	SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject
 	InitWithConfig(config objectivec.IObject) DTKPKperfAggregator
 	DebugDescription() string
 	Description() string
@@ -273,7 +273,7 @@ func (d DTKPKperfAggregator) CanKdebugReadWithMoreLockedError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_kdebugReadWithMoreLocked:error:"))
 }
 func (d DTKPKperfAggregator) _kernelCallbackError() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_kernelCallbackError"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_kernelCallbackError"))
 }
 
 // KernelCallbackError is an exported wrapper for the private method _kernelCallbackError.
@@ -327,7 +327,7 @@ func (d DTKPKperfAggregator) CanKernelCallbackInit() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_kernelCallbackInit"))
 }
 func (d DTKPKperfAggregator) _kernelCallbackNotifyCallblock(callblock uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_kernelCallbackNotifyCallblock:"), callblock)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_kernelCallbackNotifyCallblock:"), callblock)
 }
 
 // KernelCallbackNotifyCallblock is an exported wrapper for the private method _kernelCallbackNotifyCallblock.
@@ -363,7 +363,7 @@ func (d DTKPKperfAggregator) CanKernelCallbackStart() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_kernelCallbackStart"))
 }
 func (d DTKPKperfAggregator) _kernelCallbackStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_kernelCallbackStop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_kernelCallbackStop"))
 }
 
 // KernelCallbackStop is an exported wrapper for the private method _kernelCallbackStop.
@@ -380,13 +380,13 @@ func (d DTKPKperfAggregator) KernelCallbackStop() error {
 func (d DTKPKperfAggregator) CanKernelCallbackStop() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_kernelCallbackStop"))
 }
-func (d DTKPKperfAggregator) _ktraceTeardown(teardown []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_ktraceTeardown:"), objectivec.IObjectSliceToNSArray(teardown))
+func (d DTKPKperfAggregator) _ktraceTeardown(teardown *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_ktraceTeardown:"), unsafe.Pointer(teardown))
 	return rv
 }
 
 // KtraceTeardown is an exported wrapper for the private method _ktraceTeardown.
-func (d DTKPKperfAggregator) KtraceTeardown(teardown []objectivec.IObject) (bool, error) {
+func (d DTKPKperfAggregator) KtraceTeardown(teardown *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_ktraceTeardown:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_ktraceTeardown:"}
 		return false, err
@@ -399,7 +399,7 @@ func (d DTKPKperfAggregator) CanKtraceTeardown() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_ktraceTeardown:"))
 }
 func (d DTKPKperfAggregator) _releaseKernelResources() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_releaseKernelResources"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_releaseKernelResources"))
 }
 
 // ReleaseKernelResources is an exported wrapper for the private method _releaseKernelResources.
@@ -417,7 +417,7 @@ func (d DTKPKperfAggregator) CanReleaseKernelResources() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_releaseKernelResources"))
 }
 func (d DTKPKperfAggregator) _reportCallbackStats() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_reportCallbackStats"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_reportCallbackStats"))
 }
 
 // ReportCallbackStats is an exported wrapper for the private method _reportCallbackStats.
@@ -435,7 +435,7 @@ func (d DTKPKperfAggregator) CanReportCallbackStats() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_reportCallbackStats"))
 }
 func (d DTKPKperfAggregator) _reportStats() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_reportStats"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_reportStats"))
 }
 
 // ReportStats is an exported wrapper for the private method _reportStats.
@@ -453,7 +453,7 @@ func (d DTKPKperfAggregator) CanReportStats() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_reportStats"))
 }
 func (d DTKPKperfAggregator) _reportTimeStats() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_reportTimeStats"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_reportTimeStats"))
 }
 
 // ReportTimeStats is an exported wrapper for the private method _reportTimeStats.
@@ -471,7 +471,7 @@ func (d DTKPKperfAggregator) CanReportTimeStats() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_reportTimeStats"))
 }
 func (d DTKPKperfAggregator) _resetStats() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_resetStats"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_resetStats"))
 }
 
 // ResetStats is an exported wrapper for the private method _resetStats.
@@ -501,7 +501,7 @@ var _dtkpkperfaggregator_setcallback_p0_key byte
 
 func (d DTKPKperfAggregator) SetCallback(callback VoidHandler) {
 	_block0, _ := NewVoidBlock(callback)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setCallback:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCallback:"), _block0)
 }
 func (d DTKPKperfAggregator) Start() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
@@ -511,8 +511,8 @@ func (d DTKPKperfAggregator) Stop() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
 	return objectivec.Object{ID: rv}
 }
-func (d DTKPKperfAggregator) SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swapOutCurrentDatastream:"), objectivec.IObjectSliceToNSArray(datastream))
+func (d DTKPKperfAggregator) SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swapOutCurrentDatastream:"), unsafe.Pointer(datastream))
 	return objectivec.Object{ID: rv}
 }
 func (d DTKPKperfAggregator) InitWithConfig(config objectivec.IObject) DTKPKperfAggregator {

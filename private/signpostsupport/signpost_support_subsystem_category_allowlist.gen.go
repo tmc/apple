@@ -99,7 +99,7 @@ func NewSignpostSupportSubsystemCategoryAllowlistWithEntries(entries objectivec.
 }
 
 func (s SignpostSupportSubsystemCategoryAllowlist) AddAllowlist(allowlist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addAllowlist:"), allowlist)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addAllowlist:"), allowlist)
 }
 func (s SignpostSupportSubsystemCategoryAllowlist) InitWithEntries(entries objectivec.IObject) SignpostSupportSubsystemCategoryAllowlist {
 	rv := objc.SendIfResponds[SignpostSupportSubsystemCategoryAllowlist](s.ID, objc.Sel("initWithEntries:"), entries)

@@ -266,7 +266,7 @@ func NewBluetoothHandsFreeDeviceWithDeviceDelegate(device IIOBluetoothDevice, de
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/acceptCall()
 func (b IOBluetoothHandsFreeDevice) AcceptCall() {
-	objc.Send[objc.ID](b.ID, objc.Sel("acceptCall"))
+	objc.Send[struct{}](b.ID, objc.Sel("acceptCall"))
 }
 
 // Accepts an incoming call and transfers the audio to the managed hands-free
@@ -274,14 +274,14 @@ func (b IOBluetoothHandsFreeDevice) AcceptCall() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/acceptCallOnPhone()
 func (b IOBluetoothHandsFreeDevice) AcceptCallOnPhone() {
-	objc.Send[objc.ID](b.ID, objc.Sel("acceptCallOnPhone"))
+	objc.Send[struct{}](b.ID, objc.Sel("acceptCallOnPhone"))
 }
 
 // Ends all calls that are active or on hold, and accepts any waiting calls.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/callTransfer()
 func (b IOBluetoothHandsFreeDevice) CallTransfer() {
-	objc.Send[objc.ID](b.ID, objc.Sel("callTransfer"))
+	objc.Send[struct{}](b.ID, objc.Sel("callTransfer"))
 }
 
 // Calls the phone number on a hands-free phone or headset.
@@ -290,7 +290,7 @@ func (b IOBluetoothHandsFreeDevice) CallTransfer() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/dialNumber(_:)
 func (b IOBluetoothHandsFreeDevice) DialNumber(aNumber string) {
-	objc.Send[objc.ID](b.ID, objc.Sel("dialNumber:"), objc.String(aNumber))
+	objc.Send[struct{}](b.ID, objc.Sel("dialNumber:"), objc.String(aNumber))
 }
 
 // Calls the phone number stored in a speed dial or memory slot of the
@@ -300,28 +300,28 @@ func (b IOBluetoothHandsFreeDevice) DialNumber(aNumber string) {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/memoryDial(_:)
 func (b IOBluetoothHandsFreeDevice) MemoryDial(memoryLocation int32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("memoryDial:"), memoryLocation)
+	objc.Send[struct{}](b.ID, objc.Sel("memoryDial:"), memoryLocation)
 }
 
 // Calls the number stored on the hands-free phone or headset again.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/redial()
 func (b IOBluetoothHandsFreeDevice) Redial() {
-	objc.Send[objc.ID](b.ID, objc.Sel("redial"))
+	objc.Send[struct{}](b.ID, objc.Sel("redial"))
 }
 
 // Places all active calls on hold and accepts a held or waiting call.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/holdCall()
 func (b IOBluetoothHandsFreeDevice) HoldCall() {
-	objc.Send[objc.ID](b.ID, objc.Sel("holdCall"))
+	objc.Send[struct{}](b.ID, objc.Sel("holdCall"))
 }
 
 // Adds held calls to the current conversation.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/addHeldCall()
 func (b IOBluetoothHandsFreeDevice) AddHeldCall() {
-	objc.Send[objc.ID](b.ID, objc.Sel("addHeldCall"))
+	objc.Send[struct{}](b.ID, objc.Sel("addHeldCall"))
 }
 
 // Places all calls except the call with the specified index on hold.
@@ -330,14 +330,14 @@ func (b IOBluetoothHandsFreeDevice) AddHeldCall() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/placeAllOthers(onHold:)
 func (b IOBluetoothHandsFreeDevice) PlaceAllOthersOnHold(index int32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("placeAllOthersOnHold:"), index)
+	objc.Send[struct{}](b.ID, objc.Sel("placeAllOthersOnHold:"), index)
 }
 
 // Ends the current call or refuses an incoming call.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/endCall()
 func (b IOBluetoothHandsFreeDevice) EndCall() {
-	objc.Send[objc.ID](b.ID, objc.Sel("endCall"))
+	objc.Send[struct{}](b.ID, objc.Sel("endCall"))
 }
 
 // Ends the call with the specified index.
@@ -346,14 +346,14 @@ func (b IOBluetoothHandsFreeDevice) EndCall() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/releaseCall(_:)
 func (b IOBluetoothHandsFreeDevice) ReleaseCall(index int32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("releaseCall:"), index)
+	objc.Send[struct{}](b.ID, objc.Sel("releaseCall:"), index)
 }
 
 // Ends all active calls and accepts a held or waiting call.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/releaseActiveCalls()
 func (b IOBluetoothHandsFreeDevice) ReleaseActiveCalls() {
-	objc.Send[objc.ID](b.ID, objc.Sel("releaseActiveCalls"))
+	objc.Send[struct{}](b.ID, objc.Sel("releaseActiveCalls"))
 }
 
 // Ends all calls that are on hold or returns a busy signal for a waiting
@@ -361,7 +361,7 @@ func (b IOBluetoothHandsFreeDevice) ReleaseActiveCalls() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/releaseHeldCalls()
 func (b IOBluetoothHandsFreeDevice) ReleaseHeldCalls() {
-	objc.Send[objc.ID](b.ID, objc.Sel("releaseHeldCalls"))
+	objc.Send[struct{}](b.ID, objc.Sel("releaseHeldCalls"))
 }
 
 // Sends a text message to a phone number.
@@ -373,7 +373,7 @@ func (b IOBluetoothHandsFreeDevice) ReleaseHeldCalls() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/sendSMS(_:message:)
 func (b IOBluetoothHandsFreeDevice) SendSMSMessage(aNumber string, aMessage string) {
-	objc.Send[objc.ID](b.ID, objc.Sel("sendSMS:message:"), objc.String(aNumber), objc.String(aMessage))
+	objc.Send[struct{}](b.ID, objc.Sel("sendSMS:message:"), objc.String(aNumber), objc.String(aMessage))
 }
 
 // Sends the tone associated with a phone key to the hands-free Bluetooth
@@ -389,7 +389,7 @@ func (b IOBluetoothHandsFreeDevice) SendSMSMessage(aNumber string, aMessage stri
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/sendDTMF(_:)
 func (b IOBluetoothHandsFreeDevice) SendDTMF(character string) {
-	objc.Send[objc.ID](b.ID, objc.Sel("sendDTMF:"), objc.String(character))
+	objc.Send[struct{}](b.ID, objc.Sel("sendDTMF:"), objc.String(character))
 }
 
 // Sends an AT command to the Bluetooth audio gateway.
@@ -398,7 +398,7 @@ func (b IOBluetoothHandsFreeDevice) SendDTMF(character string) {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/send(atCommand:)
 func (b IOBluetoothHandsFreeDevice) SendATCommand(atCommand string) {
-	objc.Send[objc.ID](b.ID, objc.Sel("sendATCommand:"), objc.String(atCommand))
+	objc.Send[struct{}](b.ID, objc.Sel("sendATCommand:"), objc.String(atCommand))
 }
 
 // Send an AT command to the Bluetooth audio gateway and performs a selector
@@ -414,7 +414,7 @@ func (b IOBluetoothHandsFreeDevice) SendATCommand(atCommand string) {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/send(atCommand:timeout:selector:target:)
 func (b IOBluetoothHandsFreeDevice) SendATCommandTimeoutSelectorTarget(atCommand string, timeout float32, selector objc.SEL, target objectivec.IObject) {
-	objc.Send[objc.ID](b.ID, objc.Sel("sendATCommand:timeout:selector:target:"), objc.String(atCommand), timeout, selector, target)
+	objc.Send[struct{}](b.ID, objc.Sel("sendATCommand:timeout:selector:target:"), objc.String(atCommand), timeout, selector, target)
 }
 
 // Requests that the Bluetooth audio gateway send the subscriber number to the
@@ -427,7 +427,7 @@ func (b IOBluetoothHandsFreeDevice) SendATCommandTimeoutSelectorTarget(atCommand
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/subscriberNumber()
 func (b IOBluetoothHandsFreeDevice) SubscriberNumber() {
-	objc.Send[objc.ID](b.ID, objc.Sel("subscriberNumber"))
+	objc.Send[struct{}](b.ID, objc.Sel("subscriberNumber"))
 }
 
 // Requests that the Bluetooth audio gateway send the delegate a list of calls
@@ -440,19 +440,19 @@ func (b IOBluetoothHandsFreeDevice) SubscriberNumber() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/currentCallList()
 func (b IOBluetoothHandsFreeDevice) CurrentCallList() {
-	objc.Send[objc.ID](b.ID, objc.Sel("currentCallList"))
+	objc.Send[struct{}](b.ID, objc.Sel("currentCallList"))
 }
 
 // Moves the audio for current and future calls to a Mac.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/transferAudioToComputer()
 func (b IOBluetoothHandsFreeDevice) TransferAudioToComputer() {
-	objc.Send[objc.ID](b.ID, objc.Sel("transferAudioToComputer"))
+	objc.Send[struct{}](b.ID, objc.Sel("transferAudioToComputer"))
 }
 
 // Moves the audio for current or future calls to a phone.
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeDevice/transferAudioToPhone()
 func (b IOBluetoothHandsFreeDevice) TransferAudioToPhone() {
-	objc.Send[objc.ID](b.ID, objc.Sel("transferAudioToPhone"))
+	objc.Send[struct{}](b.ID, objc.Sel("transferAudioToPhone"))
 }

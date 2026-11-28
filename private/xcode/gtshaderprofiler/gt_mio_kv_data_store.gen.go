@@ -119,7 +119,7 @@ type IGTMioKVDataStore interface {
 
 	_blockForName(name objectivec.IObject) *GTMioKVDataBlock
 	_enumerateBlocks(blocks objectivec.IObject) bool
-	_serializeData(_serialize objectivec.IObject, data []objectivec.IObject) bool
+	_serializeData(_serialize objectivec.IObject, data *objc.ID) bool
 	_valueForName(name objectivec.IObject) objectivec.IObject
 	AddChildForKey(child objectivec.IObject, key objectivec.IObject) bool
 	AddChildArrayForKey(array objectivec.IObject, key objectivec.IObject) bool
@@ -203,13 +203,13 @@ func (g GTMioKVDataStore) _enumerateBlocks(blocks objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_enumerateBlocks:"), blocks)
 	return rv
 }
-func (g GTMioKVDataStore) _serializeData(_serialize objectivec.IObject, data []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_serialize:data:"), _serialize, objectivec.IObjectSliceToNSArray(data))
+func (g GTMioKVDataStore) _serializeData(_serialize objectivec.IObject, data *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_serialize:data:"), _serialize, unsafe.Pointer(data))
 	return rv
 }
 
 // SerializeData is an exported wrapper for the private method _serializeData.
-func (g GTMioKVDataStore) SerializeData(_serialize objectivec.IObject, data []objectivec.IObject) (bool, error) {
+func (g GTMioKVDataStore) SerializeData(_serialize objectivec.IObject, data *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_serialize:data:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_serialize:data:"}
 		return false, err
@@ -268,7 +268,7 @@ func (g GTMioKVDataStore) DescriptionWithLevel(level uint32) objectivec.IObject 
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioKVDataStore) EnumerateBlocks(blocks objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBlocks:"), blocks)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBlocks:"), blocks)
 }
 func (g GTMioKVDataStore) GetChild(child objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("getChild:"), child)

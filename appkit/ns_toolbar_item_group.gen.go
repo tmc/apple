@@ -289,7 +289,7 @@ func (t NSToolbarItemGroup) IsSelectedAtIndex(index int) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbarItemGroup/setSelected(_:at:)
 func (t NSToolbarItemGroup) SetSelectedAtIndex(selected bool, index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setSelected:atIndex:"), selected, index)
+	objc.Send[struct{}](t.ID, objc.Sel("setSelected:atIndex:"), selected, index)
 }
 
 // The subitems of the grouped toolbar item.

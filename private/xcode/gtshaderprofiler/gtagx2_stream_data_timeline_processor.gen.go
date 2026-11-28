@@ -133,7 +133,7 @@ func NewGTAGX2StreamDataTimelineProcessorWithStreamData(data objectivec.IObject)
 }
 
 func (g GTAGX2StreamDataTimelineProcessor) _addDerivedCounterDataToTimelineInfoForWorkloadInfo(info objectivec.IObject, info2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_addDerivedCounterDataToTimelineInfo:forWorkloadInfo:"), info, info2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_addDerivedCounterDataToTimelineInfo:forWorkloadInfo:"), info, info2)
 }
 
 // AddDerivedCounterDataToTimelineInfoForWorkloadInfo is an exported wrapper for the private method _addDerivedCounterDataToTimelineInfoForWorkloadInfo.
@@ -151,7 +151,7 @@ func (g GTAGX2StreamDataTimelineProcessor) CanAddDerivedCounterDataToTimelineInf
 	return objc.RespondsToSelector(g.ID, objc.Sel("_addDerivedCounterDataToTimelineInfo:forWorkloadInfo:"))
 }
 func (g GTAGX2StreamDataTimelineProcessor) _calculatePerSampleActiveShadersForWorkloadInfo(shaders objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculatePerSampleActiveShaders:forWorkloadInfo:"), shaders, info)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_calculatePerSampleActiveShaders:forWorkloadInfo:"), shaders, info)
 }
 
 // CalculatePerSampleActiveShadersForWorkloadInfo is an exported wrapper for the private method _calculatePerSampleActiveShadersForWorkloadInfo.
@@ -169,7 +169,7 @@ func (g GTAGX2StreamDataTimelineProcessor) CanCalculatePerSampleActiveShadersFor
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculatePerSampleActiveShaders:forWorkloadInfo:"))
 }
 func (g GTAGX2StreamDataTimelineProcessor) _calculatePerSampleAggregatedActiveShadersForWorkloadInfo(shaders objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_calculatePerSampleAggregatedActiveShaders:forWorkloadInfo:"), shaders, info)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_calculatePerSampleAggregatedActiveShaders:forWorkloadInfo:"), shaders, info)
 }
 
 // CalculatePerSampleAggregatedActiveShadersForWorkloadInfo is an exported wrapper for the private method _calculatePerSampleAggregatedActiveShadersForWorkloadInfo.
@@ -187,7 +187,7 @@ func (g GTAGX2StreamDataTimelineProcessor) CanCalculatePerSampleAggregatedActive
 	return objc.RespondsToSelector(g.ID, objc.Sel("_calculatePerSampleAggregatedActiveShaders:forWorkloadInfo:"))
 }
 func (g GTAGX2StreamDataTimelineProcessor) _updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer(info objectivec.IObject, ex objectivec.IObject, info2 objectivec.IObject, mapping unsafe.Pointer, buffer uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_updateShaderTimelineInfo:withShaderTimelineDataEx:forGPUTimelineInfo:withEncoderGlobalTraceIdToStateMirrorIdMapping:forRingBuffer:"), info, ex, info2, mapping, buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_updateShaderTimelineInfo:withShaderTimelineDataEx:forGPUTimelineInfo:withEncoderGlobalTraceIdToStateMirrorIdMapping:forRingBuffer:"), info, ex, info2, mapping, buffer)
 }
 
 // UpdateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer is an exported wrapper for the private method _updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer.
@@ -205,26 +205,26 @@ func (g GTAGX2StreamDataTimelineProcessor) CanUpdateShaderTimelineInfoWithShader
 	return objc.RespondsToSelector(g.ID, objc.Sel("_updateShaderTimelineInfo:withShaderTimelineDataEx:forGPUTimelineInfo:withEncoderGlobalTraceIdToStateMirrorIdMapping:forRingBuffer:"))
 }
 func (g GTAGX2StreamDataTimelineProcessor) Process(process objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("process:"), process)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("process:"), process)
 }
 func (g GTAGX2StreamDataTimelineProcessor) ProcessStreamData() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processStreamData"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processStreamData"))
 }
 func (g GTAGX2StreamDataTimelineProcessor) ProcessTimelineStreamedResult(result objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processTimelineStreamedResult:"), result)
 	return objectivec.Object{ID: rv}
 }
 func (g GTAGX2StreamDataTimelineProcessor) SaveAddressListSizeFilename(list *GTAGX2ShaderProfilerProgramAddress, size uint32, filename objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("saveAddressList:size:filename:"), unsafe.Pointer(list), size, filename)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("saveAddressList:size:filename:"), unsafe.Pointer(list), size, filename)
 }
 func (g GTAGX2StreamDataTimelineProcessor) SaveAddressMappingsFilename(mappings objectivec.IObject, filename objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("saveAddressMappings:filename:"), mappings, filename)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("saveAddressMappings:filename:"), mappings, filename)
 }
 func (g GTAGX2StreamDataTimelineProcessor) SaveSampleDataFromGPURawCountersSizeFilenameWithTimeStamps(counters *uint64, size uint32, filename objectivec.IObject, stamps *uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("saveSampleDataFromGPURawCounters:size:filename:withTimeStamps:"), counters, size, filename, stamps)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("saveSampleDataFromGPURawCounters:size:filename:withTimeStamps:"), unsafe.Pointer(counters), size, filename, unsafe.Pointer(stamps))
 }
 func (g GTAGX2StreamDataTimelineProcessor) WaitUntilFinished() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilFinished"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilFinished"))
 }
 func (g GTAGX2StreamDataTimelineProcessor) InitWithStreamData(data objectivec.IObject) GTAGX2StreamDataTimelineProcessor {
 	rv := objc.SendIfResponds[GTAGX2StreamDataTimelineProcessor](g.ID, objc.Sel("initWithStreamData:"), data)

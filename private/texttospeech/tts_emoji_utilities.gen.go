@@ -81,7 +81,7 @@ func NewTTSEmojiUtilities() TTSEmojiUtilities {
 }
 
 func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) _initializeEmojiStructures(structures objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSEmojiUtilitiesClass.class), objc.Sel("_initializeEmojiStructures:"), structures)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSEmojiUtilitiesClass.class), objc.Sel("_initializeEmojiStructures:"), structures)
 }
 
 // InitializeEmojiStructures is an exported wrapper for the private method _initializeEmojiStructures.
@@ -104,7 +104,7 @@ func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) EmojiRangeFromStringWithSe
 }
 func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) EnumerateEmojiCharactersInStringLanguageCodeWithBlock(string_ objectivec.IObject, code objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSEmojiUtilitiesClass.class), objc.Sel("enumerateEmojiCharactersInString:languageCode:withBlock:"), string_, code, _block2)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSEmojiUtilitiesClass.class), objc.Sel("enumerateEmojiCharactersInString:languageCode:withBlock:"), string_, code, _block2)
 }
 func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) StringByRemovingEmojiCharacters(characters objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_TTSEmojiUtilitiesClass.class), objc.Sel("stringByRemovingEmojiCharacters:"), characters)

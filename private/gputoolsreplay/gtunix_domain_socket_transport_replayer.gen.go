@@ -111,7 +111,7 @@ func NewGTUNIXDomainSocketTransportReplayerWithMode(mode int32) GTUNIXDomainSock
 }
 
 func (g GTUNIXDomainSocketTransportReplayer) _connectClientFuture(client objectivec.IObject, future objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_connectClient:future:"), client, future)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_connectClient:future:"), client, future)
 }
 
 // ConnectClientFuture is an exported wrapper for the private method _connectClientFuture.
@@ -129,7 +129,7 @@ func (g GTUNIXDomainSocketTransportReplayer) CanConnectClientFuture() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_connectClient:future:"))
 }
 func (g GTUNIXDomainSocketTransportReplayer) _connectServerFuture(server objectivec.IObject, future objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_connectServer:future:"), server, future)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_connectServer:future:"), server, future)
 }
 
 // ConnectServerFuture is an exported wrapper for the private method _connectServerFuture.

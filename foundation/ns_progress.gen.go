@@ -602,7 +602,7 @@ func (p Progress) InitWithParentUserInfo(parentProgressOrNil INSProgress, userIn
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/becomeCurrent(withPendingUnitCount:)
 func (p Progress) BecomeCurrentWithPendingUnitCount(unitCount int64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("becomeCurrentWithPendingUnitCount:"), unitCount)
+	objc.Send[struct{}](p.ID, objc.Sel("becomeCurrentWithPendingUnitCount:"), unitCount)
 }
 
 // Adds a process object as a suboperation of a progress tree.
@@ -618,7 +618,7 @@ func (p Progress) BecomeCurrentWithPendingUnitCount(unitCount int64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/addChild(_:withPendingUnitCount:)
 func (p Progress) AddChildWithPendingUnitCount(child INSProgress, inUnitCount int64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addChild:withPendingUnitCount:"), child, inUnitCount)
+	objc.Send[struct{}](p.ID, objc.Sel("addChild:withPendingUnitCount:"), child, inUnitCount)
 }
 
 // Restores the previous progress object to become the current progress object
@@ -634,7 +634,7 @@ func (p Progress) AddChildWithPendingUnitCount(child INSProgress, inUnitCount in
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/resignCurrent()
 func (p Progress) ResignCurrent() {
-	objc.Send[objc.ID](p.ID, objc.Sel("resignCurrent"))
+	objc.Send[struct{}](p.ID, objc.Sel("resignCurrent"))
 }
 
 // Cancels progress tracking.
@@ -650,7 +650,7 @@ func (p Progress) ResignCurrent() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/cancel()
 func (p Progress) Cancel() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancel"))
 }
 
 // Pauses progress tracking.
@@ -666,7 +666,7 @@ func (p Progress) Cancel() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/pause()
 func (p Progress) Pause() {
-	objc.Send[objc.ID](p.ID, objc.Sel("pause"))
+	objc.Send[struct{}](p.ID, objc.Sel("pause"))
 }
 
 // Resumes progress tracking.
@@ -682,7 +682,7 @@ func (p Progress) Pause() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/resume()
 func (p Progress) Resume() {
-	objc.Send[objc.ID](p.ID, objc.Sel("resume"))
+	objc.Send[struct{}](p.ID, objc.Sel("resume"))
 }
 
 // Sets a value in the user info dictionary.
@@ -704,7 +704,7 @@ func (p Progress) Resume() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/setUserInfoObject(_:forKey:)
 func (p Progress) SetUserInfoObjectForKey(objectOrNil objectivec.IObject, key NSProgressUserInfoKey) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setUserInfoObject:forKey:"), objectOrNil, objc.String(string(key)))
+	objc.Send[struct{}](p.ID, objc.Sel("setUserInfoObject:forKey:"), objectOrNil, objc.String(string(key)))
 }
 
 // Publishes the progress object for other processes to observe it.
@@ -741,7 +741,7 @@ func (p Progress) SetUserInfoObjectForKey(objectOrNil objectivec.IObject, key NS
 // [fileURLKey]: https://developer.apple.com/documentation/Foundation/ProgressUserInfoKey/fileURLKey
 // [file]: https://developer.apple.com/documentation/Foundation/ProgressKind/file
 func (p Progress) Publish() {
-	objc.Send[objc.ID](p.ID, objc.Sel("publish"))
+	objc.Send[struct{}](p.ID, objc.Sel("publish"))
 }
 
 // Removes a progress object from publication, making it unobservable by other
@@ -749,7 +749,7 @@ func (p Progress) Publish() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/unpublish()
 func (p Progress) Unpublish() {
-	objc.Send[objc.ID](p.ID, objc.Sel("unpublish"))
+	objc.Send[struct{}](p.ID, objc.Sel("unpublish"))
 }
 
 // Retrieves the current thread’s progress object, executes the specified
@@ -769,7 +769,7 @@ func (p Progress) Unpublish() {
 func (p Progress) PerformAsCurrentWithPendingUnitCountUsingBlock(unitCount int64, work VoidHandler) {
 	_block1, _cleanup1 := NewVoidBlock(work)
 	defer _cleanup1()
-	objc.Send[objc.ID](p.ID, objc.Sel("performAsCurrentWithPendingUnitCount:usingBlock:"), unitCount, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("performAsCurrentWithPendingUnitCount:usingBlock:"), unitCount, _block1)
 }
 
 // Creates and returns a progress instance with the specified unit count that
@@ -877,7 +877,7 @@ func (_ProgressClass ProgressClass) AddSubscriberForFileURLWithPublishingHandler
 //
 // See: https://developer.apple.com/documentation/Foundation/Progress/removeSubscriber(_:)
 func (_ProgressClass ProgressClass) RemoveSubscriber(subscriber objectivec.IObject) {
-	objc.Send[objc.ID](objc.ID(_ProgressClass.class), objc.Sel("removeSubscriber:"), subscriber)
+	objc.Send[struct{}](objc.ID(_ProgressClass.class), objc.Sel("removeSubscriber:"), subscriber)
 }
 
 // The total number of tracked units of work for the current progress.

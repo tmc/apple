@@ -255,7 +255,7 @@ func (c NSColorPicker) InitWithPickerMaskColorPanel(mask uint, owningColorPanel 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPicker/insertNewButtonImage(_:in:)
 func (c NSColorPicker) InsertNewButtonImageIn(newButtonImage INSImage, buttonCell INSButtonCell) {
-	objc.Send[objc.ID](c.ID, objc.Sel("insertNewButtonImage:in:"), newButtonImage, buttonCell)
+	objc.Send[struct{}](c.ID, objc.Sel("insertNewButtonImage:in:"), newButtonImage, buttonCell)
 }
 
 // Overriden to set the color picker’s mode.
@@ -276,7 +276,7 @@ func (c NSColorPicker) InsertNewButtonImageIn(newButtonImage INSImage, buttonCel
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPicker/setMode(_:)
 func (c NSColorPicker) SetMode(mode NSColorPanelMode) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setMode:"), mode)
+	objc.Send[struct{}](c.ID, objc.Sel("setMode:"), mode)
 }
 
 // Overriden to attach a color list to a color picker.
@@ -285,7 +285,7 @@ func (c NSColorPicker) SetMode(mode NSColorPanelMode) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPicker/attachColorList(_:)
 func (c NSColorPicker) AttachColorList(colorList INSColorList) {
-	objc.Send[objc.ID](c.ID, objc.Sel("attachColorList:"), colorList)
+	objc.Send[struct{}](c.ID, objc.Sel("attachColorList:"), colorList)
 }
 
 // Overriden to detach a color list from a color picker.
@@ -294,14 +294,14 @@ func (c NSColorPicker) AttachColorList(colorList INSColorList) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPicker/detachColorList(_:)
 func (c NSColorPicker) DetachColorList(colorList INSColorList) {
-	objc.Send[objc.ID](c.ID, objc.Sel("detachColorList:"), colorList)
+	objc.Send[struct{}](c.ID, objc.Sel("detachColorList:"), colorList)
 }
 
 // Overriden to respond to a size change.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPicker/viewSizeChanged(_:)
 func (c NSColorPicker) ViewSizeChanged(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("viewSizeChanged:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("viewSizeChanged:"), sender)
 }
 
 // Sent when the color panel’s opacity controls have been hidden or
@@ -320,7 +320,7 @@ func (c NSColorPicker) ViewSizeChanged(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPickingDefault/alphaControlAddedOrRemoved(_:)
 func (c NSColorPicker) AlphaControlAddedOrRemoved(sender objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("alphaControlAddedOrRemoved:"), sender)
+	objc.Send[struct{}](c.ID, objc.Sel("alphaControlAddedOrRemoved:"), sender)
 }
 
 // The color panel instance that owns the color picker.

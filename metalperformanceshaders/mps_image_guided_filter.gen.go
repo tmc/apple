@@ -234,22 +234,22 @@ func (i MPSImageGuidedFilter) InitWithDeviceKernelDiameter(device metal.MTLDevic
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/encodeReconstruction(commandBuffer:guidance:coefficientsA:coefficientsB:destination:)
 func (i MPSImageGuidedFilter) EncodeReconstructionToCommandBufferGuidanceTextureCoefficientsTextureACoefficientsTextureBDestinationTexture(commandBuffer metal.MTLCommandBuffer, guidanceTexture metal.MTLTexture, coefficientsTextureA metal.MTLTexture, coefficientsTextureB metal.MTLTexture, destinationTexture metal.MTLTexture) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeReconstructionToCommandBuffer:guidanceTexture:coefficientsTextureA:coefficientsTextureB:destinationTexture:"), commandBuffer, guidanceTexture, coefficientsTextureA, coefficientsTextureB, destinationTexture)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeReconstructionToCommandBuffer:guidanceTexture:coefficientsTextureA:coefficientsTextureB:destinationTexture:"), commandBuffer, guidanceTexture, coefficientsTextureA, coefficientsTextureB, destinationTexture)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/encodeReconstruction(to:guidanceTexture:coefficientsTexture:destinationTexture:)
 func (i MPSImageGuidedFilter) EncodeReconstructionToCommandBufferGuidanceTextureCoefficientsTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, guidanceTexture metal.MTLTexture, coefficientsTexture metal.MTLTexture, destinationTexture metal.MTLTexture) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeReconstructionToCommandBuffer:guidanceTexture:coefficientsTexture:destinationTexture:"), commandBuffer, guidanceTexture, coefficientsTexture, destinationTexture)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeReconstructionToCommandBuffer:guidanceTexture:coefficientsTexture:destinationTexture:"), commandBuffer, guidanceTexture, coefficientsTexture, destinationTexture)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/encodeRegression(commandBuffer:source:guidance:weights:destinationCoefficientsA:destinationCoefficientsB:)
 func (i MPSImageGuidedFilter) EncodeRegressionToCommandBufferSourceTextureGuidanceTextureWeightsTextureDestinationCoefficientsTextureADestinationCoefficientsTextureB(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, guidanceTexture metal.MTLTexture, weightsTexture metal.MTLTexture, destinationCoefficientsTextureA metal.MTLTexture, destinationCoefficientsTextureB metal.MTLTexture) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeRegressionToCommandBuffer:sourceTexture:guidanceTexture:weightsTexture:destinationCoefficientsTextureA:destinationCoefficientsTextureB:"), commandBuffer, sourceTexture, guidanceTexture, weightsTexture, destinationCoefficientsTextureA, destinationCoefficientsTextureB)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeRegressionToCommandBuffer:sourceTexture:guidanceTexture:weightsTexture:destinationCoefficientsTextureA:destinationCoefficientsTextureB:"), commandBuffer, sourceTexture, guidanceTexture, weightsTexture, destinationCoefficientsTextureA, destinationCoefficientsTextureB)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/encodeRegression(to:sourceTexture:guidanceTexture:weightsTexture:destinationCoefficientsTexture:)
 func (i MPSImageGuidedFilter) EncodeRegressionToCommandBufferSourceTextureGuidanceTextureWeightsTextureDestinationCoefficientsTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, guidanceTexture metal.MTLTexture, weightsTexture metal.MTLTexture, destinationCoefficientsTexture metal.MTLTexture) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeRegressionToCommandBuffer:sourceTexture:guidanceTexture:weightsTexture:destinationCoefficientsTexture:"), commandBuffer, sourceTexture, guidanceTexture, weightsTexture, destinationCoefficientsTexture)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeRegressionToCommandBuffer:sourceTexture:guidanceTexture:weightsTexture:destinationCoefficientsTexture:"), commandBuffer, sourceTexture, guidanceTexture, weightsTexture, destinationCoefficientsTexture)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageGuidedFilter/epsilon

@@ -132,7 +132,7 @@ func NewFilterReport() NEFilterReport {
 }
 
 func (f NEFilterReport) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The flow on which the associated action was taken.

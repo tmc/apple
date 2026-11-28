@@ -111,11 +111,11 @@ func (d DTAssetResponseService) CanContinueServingRequestWithIdentifier(identifi
 	return objectivec.Object{ID: rv}
 }
 func (d DTAssetResponseService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 
 func (_DTAssetResponseServiceClass DTAssetResponseServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTAssetResponseServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTAssetResponseServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTAssetResponseService) DebugDescription() string {

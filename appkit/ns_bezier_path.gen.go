@@ -546,7 +546,7 @@ func NewBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xRad
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/move(to:)
 func (b NSBezierPath) MoveToPoint(point corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("moveToPoint:"), point)
+	objc.Send[struct{}](b.ID, objc.Sel("moveToPoint:"), point)
 }
 
 // Appends a straight line to the path.
@@ -569,7 +569,7 @@ func (b NSBezierPath) MoveToPoint(point corefoundation.CGPoint) {
 //
 // [genericException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/genericException
 func (b NSBezierPath) LineToPoint(point corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("lineToPoint:"), point)
+	objc.Send[struct{}](b.ID, objc.Sel("lineToPoint:"), point)
 }
 
 // Adds a Bezier cubic curve to the path.
@@ -593,12 +593,12 @@ func (b NSBezierPath) LineToPoint(point corefoundation.CGPoint) {
 //
 // [genericException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/genericException
 func (b NSBezierPath) CurveToPointControlPoint1ControlPoint2(endPoint corefoundation.CGPoint, controlPoint1 corefoundation.CGPoint, controlPoint2 corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("curveToPoint:controlPoint1:controlPoint2:"), endPoint, controlPoint1, controlPoint2)
+	objc.Send[struct{}](b.ID, objc.Sel("curveToPoint:controlPoint1:controlPoint2:"), endPoint, controlPoint1, controlPoint2)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/curve(to:controlPoint:)
 func (b NSBezierPath) CurveToPointControlPoint(endPoint corefoundation.CGPoint, controlPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("curveToPoint:controlPoint:"), endPoint, controlPoint)
+	objc.Send[struct{}](b.ID, objc.Sel("curveToPoint:controlPoint:"), endPoint, controlPoint)
 }
 
 // Closes the most recently added subpath.
@@ -612,7 +612,7 @@ func (b NSBezierPath) CurveToPointControlPoint(endPoint corefoundation.CGPoint, 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/close()
 func (b NSBezierPath) ClosePath() {
-	objc.Send[objc.ID](b.ID, objc.Sel("closePath"))
+	objc.Send[struct{}](b.ID, objc.Sel("closePath"))
 }
 
 // Moves the path’s current point to a new point whose location is the
@@ -639,7 +639,7 @@ func (b NSBezierPath) ClosePath() {
 //
 // [genericException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/genericException
 func (b NSBezierPath) RelativeMoveToPoint(point corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("relativeMoveToPoint:"), point)
+	objc.Send[struct{}](b.ID, objc.Sel("relativeMoveToPoint:"), point)
 }
 
 // Appends a straight line segment to the path starting at the current point
@@ -663,7 +663,7 @@ func (b NSBezierPath) RelativeMoveToPoint(point corefoundation.CGPoint) {
 //
 // [genericException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/genericException
 func (b NSBezierPath) RelativeLineToPoint(point corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("relativeLineToPoint:"), point)
+	objc.Send[struct{}](b.ID, objc.Sel("relativeLineToPoint:"), point)
 }
 
 // Adds a Bezier cubic curve to the path from the current point to a new
@@ -689,12 +689,12 @@ func (b NSBezierPath) RelativeLineToPoint(point corefoundation.CGPoint) {
 //
 // [genericException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/genericException
 func (b NSBezierPath) RelativeCurveToPointControlPoint1ControlPoint2(endPoint corefoundation.CGPoint, controlPoint1 corefoundation.CGPoint, controlPoint2 corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("relativeCurveToPoint:controlPoint1:controlPoint2:"), endPoint, controlPoint1, controlPoint2)
+	objc.Send[struct{}](b.ID, objc.Sel("relativeCurveToPoint:controlPoint1:controlPoint2:"), endPoint, controlPoint1, controlPoint2)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/relativeCurve(to:controlPoint:)
 func (b NSBezierPath) RelativeCurveToPointControlPoint(endPoint corefoundation.CGPoint, controlPoint corefoundation.CGPoint) {
-	objc.Send[objc.ID](b.ID, objc.Sel("relativeCurveToPoint:controlPoint:"), endPoint, controlPoint)
+	objc.Send[struct{}](b.ID, objc.Sel("relativeCurveToPoint:controlPoint:"), endPoint, controlPoint)
 }
 
 // Appends the contents of the specified path object to the path.
@@ -710,7 +710,7 @@ func (b NSBezierPath) RelativeCurveToPointControlPoint(endPoint corefoundation.C
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/append(_:)
 func (b NSBezierPath) AppendBezierPath(path INSBezierPath) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPath:"), path)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPath:"), path)
 }
 
 // Appends a series of line segments to the path.
@@ -735,7 +735,7 @@ func (b NSBezierPath) AppendBezierPath(path INSBezierPath) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendPoints(_:count:)
 func (b NSBezierPath) AppendBezierPathWithPointsCount(points []foundation.NSPointArray, count int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithPoints:count:"), objc.CArray(points), count)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithPoints:count:"), objc.CArray(points), count)
 }
 
 // Appends an oval path to the path, inscribing the oval in the specified
@@ -753,7 +753,7 @@ func (b NSBezierPath) AppendBezierPathWithPointsCount(points []foundation.NSPoin
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendOval(in:)
 func (b NSBezierPath) AppendBezierPathWithOvalInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithOvalInRect:"), rect)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithOvalInRect:"), rect)
 }
 
 // Appends an arc to the path.
@@ -791,7 +791,7 @@ func (b NSBezierPath) AppendBezierPathWithOvalInRect(rect corefoundation.CGRect)
 //
 // [genericException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/genericException
 func (b NSBezierPath) AppendBezierPathWithArcFromPointToPointRadius(point1 corefoundation.CGPoint, point2 corefoundation.CGPoint, radius float64) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithArcFromPoint:toPoint:radius:"), point1, point2, radius)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithArcFromPoint:toPoint:radius:"), point1, point2, radius)
 }
 
 // Appends an arc of a circle to the path.
@@ -820,7 +820,7 @@ func (b NSBezierPath) AppendBezierPathWithArcFromPointToPointRadius(point1 coref
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendArc(withCenter:radius:startAngle:endAngle:)
 func (b NSBezierPath) AppendBezierPathWithArcWithCenterRadiusStartAngleEndAngle(center corefoundation.CGPoint, radius float64, startAngle float64, endAngle float64) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithArcWithCenter:radius:startAngle:endAngle:"), center, radius, startAngle, endAngle)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithArcWithCenter:radius:startAngle:endAngle:"), center, radius, startAngle, endAngle)
 }
 
 // Appends an arc of a circle to the path.
@@ -853,7 +853,7 @@ func (b NSBezierPath) AppendBezierPathWithArcWithCenterRadiusStartAngleEndAngle(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendArc(withCenter:radius:startAngle:endAngle:clockwise:)
 func (b NSBezierPath) AppendBezierPathWithArcWithCenterRadiusStartAngleEndAngleClockwise(center corefoundation.CGPoint, radius float64, startAngle float64, endAngle float64, clockwise bool) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithArcWithCenter:radius:startAngle:endAngle:clockwise:"), center, radius, startAngle, endAngle, clockwise)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithArcWithCenter:radius:startAngle:endAngle:clockwise:"), center, radius, startAngle, endAngle, clockwise)
 }
 
 // Appends a rectangular path to the path.
@@ -870,7 +870,7 @@ func (b NSBezierPath) AppendBezierPathWithArcWithCenterRadiusStartAngleEndAngleC
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendRect(_:)
 func (b NSBezierPath) AppendBezierPathWithRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithRect:"), rect)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithRect:"), rect)
 }
 
 // Appends a rounded rectangular path to the path.
@@ -892,21 +892,21 @@ func (b NSBezierPath) AppendBezierPathWithRect(rect corefoundation.CGRect) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendRoundedRect(_:xRadius:yRadius:)
 func (b NSBezierPath) AppendBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xRadius float64, yRadius float64) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithRoundedRect:xRadius:yRadius:"), rect, xRadius, yRadius)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithRoundedRect:xRadius:yRadius:"), rect, xRadius, yRadius)
 }
 
 // Appends an outline of the specified glyph to the path.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/append(withCGGlyph:in:)
 func (b NSBezierPath) AppendBezierPathWithCGGlyphInFont(glyph coregraphics.CGGlyph, font INSFont) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithCGGlyph:inFont:"), glyph, font)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithCGGlyph:inFont:"), glyph, font)
 }
 
 // Appends the outlines of the specified glyphs to the path.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/append(withCGGlyphs:count:in:)
 func (b NSBezierPath) AppendBezierPathWithCGGlyphsCountInFont(glyphs []coregraphics.CGGlyph, count int, font INSFont) {
-	objc.Send[objc.ID](b.ID, objc.Sel("appendBezierPathWithCGGlyphs:count:inFont:"), objc.CArray(glyphs), count, font)
+	objc.Send[struct{}](b.ID, objc.Sel("appendBezierPathWithCGGlyphs:count:inFont:"), objc.CArray(glyphs), count, font)
 }
 
 // Returns the line-stroking pattern for the receiver.
@@ -938,7 +938,7 @@ func (b NSBezierPath) AppendBezierPathWithCGGlyphsCountInFont(glyphs []coregraph
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/getLineDash(_:count:phase:)
 func (b NSBezierPath) GetLineDashCountPhase(pattern []float64, count *int, phase *float64) {
-	objc.Send[objc.ID](b.ID, objc.Sel("getLineDash:count:phase:"), objc.CArray(pattern), count, phase)
+	objc.Send[struct{}](b.ID, objc.Sel("getLineDash:count:phase:"), objc.CArray(pattern), count, phase)
 }
 
 // Sets the line-stroking pattern for the path.
@@ -965,7 +965,7 @@ func (b NSBezierPath) GetLineDashCountPhase(pattern []float64, count *int, phase
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/setLineDash(_:count:phase:)
 func (b NSBezierPath) SetLineDashCountPhase(pattern []float64, count int, phase float64) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setLineDash:count:phase:"), objc.CArray(pattern), count, phase)
+	objc.Send[struct{}](b.ID, objc.Sel("setLineDash:count:phase:"), objc.CArray(pattern), count, phase)
 }
 
 // Draws a line along the path using the current stroke color and drawing
@@ -980,7 +980,7 @@ func (b NSBezierPath) SetLineDashCountPhase(pattern []float64, count int, phase 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/stroke()
 func (b NSBezierPath) Stroke() {
-	objc.Send[objc.ID](b.ID, objc.Sel("stroke"))
+	objc.Send[struct{}](b.ID, objc.Sel("stroke"))
 }
 
 // Paints the region enclosed by the path.
@@ -998,7 +998,7 @@ func (b NSBezierPath) Stroke() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/fill()
 func (b NSBezierPath) Fill() {
-	objc.Send[objc.ID](b.ID, objc.Sel("fill"))
+	objc.Send[struct{}](b.ID, objc.Sel("fill"))
 }
 
 // Intersects the area enclosed by the path with the clipping path of the
@@ -1012,7 +1012,7 @@ func (b NSBezierPath) Fill() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/addClip()
 func (b NSBezierPath) AddClip() {
-	objc.Send[objc.ID](b.ID, objc.Sel("addClip"))
+	objc.Send[struct{}](b.ID, objc.Sel("addClip"))
 }
 
 // Replaces the clipping path of the current graphics context with the area
@@ -1031,7 +1031,7 @@ func (b NSBezierPath) AddClip() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/setClip()
 func (b NSBezierPath) SetClip() {
-	objc.Send[objc.ID](b.ID, objc.Sel("setClip"))
+	objc.Send[struct{}](b.ID, objc.Sel("setClip"))
 }
 
 // Returns a Boolean value that indicates whether the path contains the
@@ -1072,7 +1072,7 @@ func (b NSBezierPath) ContainsPoint(point corefoundation.CGPoint) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/transform(using:)
 func (b NSBezierPath) TransformUsingAffineTransform(transform foundation.NSAffineTransform) {
-	objc.Send[objc.ID](b.ID, objc.Sel("transformUsingAffineTransform:"), transform)
+	objc.Send[struct{}](b.ID, objc.Sel("transformUsingAffineTransform:"), transform)
 }
 
 // Returns the type of path element at the specified index.
@@ -1135,7 +1135,7 @@ func (b NSBezierPath) ElementAtIndexAssociatedPoints(index int, points foundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/removeAllPoints()
 func (b NSBezierPath) RemoveAllPoints() {
-	objc.Send[objc.ID](b.ID, objc.Sel("removeAllPoints"))
+	objc.Send[struct{}](b.ID, objc.Sel("removeAllPoints"))
 }
 
 // Changes the points associated with the specified path element.
@@ -1161,7 +1161,7 @@ func (b NSBezierPath) RemoveAllPoints() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/setAssociatedPoints(_:at:)
 func (b NSBezierPath) SetAssociatedPointsAtIndex(points foundation.NSPointArray, index int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setAssociatedPoints:atIndex:"), points, index)
+	objc.Send[struct{}](b.ID, objc.Sel("setAssociatedPoints:atIndex:"), points, index)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(coder:)
@@ -1170,7 +1170,7 @@ func (b NSBezierPath) InitWithCoder(coder foundation.INSCoder) NSBezierPath {
 	return rv
 }
 func (b NSBezierPath) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Fills the specified rectangular path with the current fill color.
@@ -1185,7 +1185,7 @@ func (b NSBezierPath) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/fill(_:)
 func (_NSBezierPathClass NSBezierPathClass) FillRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](objc.ID(_NSBezierPathClass.class), objc.Sel("fillRect:"), rect)
+	objc.Send[struct{}](objc.ID(_NSBezierPathClass.class), objc.Sel("fillRect:"), rect)
 }
 
 // Strokes the path of the specified rectangle using the current stroke color
@@ -1201,7 +1201,7 @@ func (_NSBezierPathClass NSBezierPathClass) FillRect(rect corefoundation.CGRect)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/stroke(_:)
 func (_NSBezierPathClass NSBezierPathClass) StrokeRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](objc.ID(_NSBezierPathClass.class), objc.Sel("strokeRect:"), rect)
+	objc.Send[struct{}](objc.ID(_NSBezierPathClass.class), objc.Sel("strokeRect:"), rect)
 }
 
 // Strokes a line between two points using the current stroke color and the
@@ -1217,7 +1217,7 @@ func (_NSBezierPathClass NSBezierPathClass) StrokeRect(rect corefoundation.CGRec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/strokeLine(from:to:)
 func (_NSBezierPathClass NSBezierPathClass) StrokeLineFromPointToPoint(point1 corefoundation.CGPoint, point2 corefoundation.CGPoint) {
-	objc.Send[objc.ID](objc.ID(_NSBezierPathClass.class), objc.Sel("strokeLineFromPoint:toPoint:"), point1, point2)
+	objc.Send[struct{}](objc.ID(_NSBezierPathClass.class), objc.Sel("strokeLineFromPoint:toPoint:"), point1, point2)
 }
 
 // Draws a set of packed glyphs at the specified point in the current
@@ -1241,7 +1241,7 @@ func (_NSBezierPathClass NSBezierPathClass) StrokeLineFromPointToPoint(point1 co
 // [appendGlyph(_:in:)]: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendGlyph(_:in:)
 // [appendGlyphs(_:count:in:)]: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendGlyphs(_:count:in:)
 func (_NSBezierPathClass NSBezierPathClass) DrawPackedGlyphsAtPoint(packedGlyphs string, point corefoundation.CGPoint) {
-	objc.Send[objc.ID](objc.ID(_NSBezierPathClass.class), objc.Sel("drawPackedGlyphs:atPoint:"), unsafe.Pointer(unsafe.StringData(packedGlyphs+"\x00")), point)
+	objc.Send[struct{}](objc.ID(_NSBezierPathClass.class), objc.Sel("drawPackedGlyphs:atPoint:"), unsafe.Pointer(unsafe.StringData(packedGlyphs+"\x00")), point)
 }
 
 // Intersects the specified rectangle with the clipping path of the current
@@ -1251,7 +1251,7 @@ func (_NSBezierPathClass NSBezierPathClass) DrawPackedGlyphsAtPoint(packedGlyphs
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/clip(_:)
 func (_NSBezierPathClass NSBezierPathClass) ClipRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](objc.ID(_NSBezierPathClass.class), objc.Sel("clipRect:"), rect)
+	objc.Send[struct{}](objc.ID(_NSBezierPathClass.class), objc.Sel("clipRect:"), rect)
 }
 
 // Creates and returns a new Bézier path object.

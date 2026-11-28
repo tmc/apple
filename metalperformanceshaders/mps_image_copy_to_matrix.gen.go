@@ -234,12 +234,12 @@ func (i MPSImageCopyToMatrix) InitWithDeviceDataLayout(device metal.MTLDevice, d
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageCopyToMatrix/encode(commandBuffer:sourceImage:destinationMatrix:)
 func (i MPSImageCopyToMatrix) EncodeToCommandBufferSourceImageDestinationMatrix(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, destinationMatrix IMPSMatrix) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeToCommandBuffer:sourceImage:destinationMatrix:"), commandBuffer, sourceImage, destinationMatrix)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeToCommandBuffer:sourceImage:destinationMatrix:"), commandBuffer, sourceImage, destinationMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageCopyToMatrix/encodeBatch(commandBuffer:sourceImages:destinationMatrix:)
 func (i MPSImageCopyToMatrix) EncodeBatchToCommandBufferSourceImagesDestinationMatrix(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, destinationMatrix IMPSMatrix) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationMatrix:"), commandBuffer, sourceImages, destinationMatrix)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:destinationMatrix:"), commandBuffer, sourceImages, destinationMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageCopyToMatrix/dataLayout

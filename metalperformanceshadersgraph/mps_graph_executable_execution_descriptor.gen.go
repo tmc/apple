@@ -151,7 +151,7 @@ func NewGraphExecutableExecutionDescriptor() MPSGraphExecutableExecutionDescript
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutableExecutionDescriptor/signal(_:atExecutionEvent:value:)
 func (g MPSGraphExecutableExecutionDescriptor) SignalEventAtExecutionEventValue(event metal.MTLSharedEvent, executionStage MPSGraphExecutionStage, value uint64) {
-	objc.Send[objc.ID](g.ID, objc.Sel("signalEvent:atExecutionEvent:value:"), event, executionStage, value)
+	objc.Send[struct{}](g.ID, objc.Sel("signalEvent:atExecutionEvent:value:"), event, executionStage, value)
 }
 
 // Waits on these shared events before scheduling execution on the HW.
@@ -166,7 +166,7 @@ func (g MPSGraphExecutableExecutionDescriptor) SignalEventAtExecutionEventValue(
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShadersGraph/MPSGraphExecutableExecutionDescriptor/wait(for:value:)
 func (g MPSGraphExecutableExecutionDescriptor) WaitForEventValue(event metal.MTLSharedEvent, value uint64) {
-	objc.Send[objc.ID](g.ID, objc.Sel("waitForEvent:value:"), event, value)
+	objc.Send[struct{}](g.ID, objc.Sel("waitForEvent:value:"), event, value)
 }
 
 // A notification that appears when graph-executable execution is finished.

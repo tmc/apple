@@ -136,7 +136,7 @@ func NewSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferGeneratorBatch/makeDataReady(completionHandler:)
 func (s AVSampleBufferGeneratorBatch) MakeDataReadyWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](s.ID, objc.Sel("makeDataReadyWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("makeDataReadyWithCompletionHandler:"), _block0)
 }
 
 // Cancels any I/O for this batch.
@@ -148,7 +148,7 @@ func (s AVSampleBufferGeneratorBatch) MakeDataReadyWithCompletionHandler(complet
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferGeneratorBatch/cancel()
 func (s AVSampleBufferGeneratorBatch) Cancel() {
-	objc.Send[objc.ID](s.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](s.ID, objc.Sel("cancel"))
 }
 
 // MakeDataReady is a synchronous wrapper around [AVSampleBufferGeneratorBatch.MakeDataReadyWithCompletionHandler].

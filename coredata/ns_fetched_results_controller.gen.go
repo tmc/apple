@@ -584,7 +584,7 @@ func (f NSFetchedResultsController) SectionIndexTitleForSectionName(sectionName 
 //
 // See: https://developer.apple.com/documentation/CoreData/NSFetchedResultsController/deleteCache(withName:)
 func (_NSFetchedResultsControllerClass NSFetchedResultsControllerClass) DeleteCacheWithName(name string) {
-	objc.Send[objc.ID](objc.ID(_NSFetchedResultsControllerClass.class), objc.Sel("deleteCacheWithName:"), objc.String(name))
+	objc.Send[struct{}](objc.ID(_NSFetchedResultsControllerClass.class), objc.Sel("deleteCacheWithName:"), objc.String(name))
 }
 
 // The fetch request used to do the fetching.

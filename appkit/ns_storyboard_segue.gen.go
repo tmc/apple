@@ -241,7 +241,7 @@ func (s NSStoryboardSegue) InitWithIdentifierSourceDestination(identifier NSStor
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStoryboardSegue/perform()
 func (s NSStoryboardSegue) Perform() {
-	objc.Send[objc.ID](s.ID, objc.Sel("perform"))
+	objc.Send[struct{}](s.ID, objc.Sel("perform"))
 }
 
 // Creates a storyboard segue and a block used when the segue is performed.

@@ -85,7 +85,7 @@ type IDiskImageCreatorFromFolder interface {
 
 	CompactAndEjectWithCreateParamsError(params objectivec.IObject) (bool, error)
 	CreateImageWithSrcFolderCompletionBlock(folder objectivec.IObject, block VoidHandler) objectivec.IObject
-	CreateImageWithSrcFolderProgressCreateParamsConvertParamsError(folder objectivec.IObject, progress objectivec.IObject, params objectivec.IObject, params2 []objectivec.IObject) (bool, error)
+	CreateImageWithSrcFolderProgressCreateParamsConvertParamsError(folder objectivec.IObject, progress objectivec.IObject, params objectivec.IObject, params2 *objc.ID) (bool, error)
 	ResizeDataPartitionWithError() (bool, error)
 	UpdateNumBlocksWithFolderSizeNumFiles(size uint64, files uint64)
 	UpdatePartitionMapWithError() (bool, error)
@@ -157,9 +157,9 @@ func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderCompletionBlock(fold
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createImageWithSrcFolder:completionBlock:"), folder, _block1)
 	return objectivec.Object{ID: rv}
 }
-func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderProgressCreateParamsConvertParamsError(folder objectivec.IObject, progress objectivec.IObject, params objectivec.IObject, params2 []objectivec.IObject) (bool, error) {
+func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderProgressCreateParamsConvertParamsError(folder objectivec.IObject, progress objectivec.IObject, params objectivec.IObject, params2 *objc.ID) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createImageWithSrcFolder:progress:createParams:convertParams:error:"), folder, progress, params, objectivec.IObjectSliceToNSArray(params2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createImageWithSrcFolder:progress:createParams:convertParams:error:"), folder, progress, params, unsafe.Pointer(params2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -184,7 +184,7 @@ func (d DiskImageCreatorFromFolder) ResizeDataPartitionWithError() (bool, error)
 
 }
 func (d DiskImageCreatorFromFolder) UpdateNumBlocksWithFolderSizeNumFiles(size uint64, files uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("updateNumBlocksWithFolderSize:numFiles:"), size, files)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("updateNumBlocksWithFolderSize:numFiles:"), size, files)
 }
 func (d DiskImageCreatorFromFolder) UpdatePartitionMapWithError() (bool, error) {
 	var errorPtr objc.ID

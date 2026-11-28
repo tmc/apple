@@ -103,7 +103,7 @@ func NewQueryGenerationToken() NSQueryGenerationToken {
 }
 
 func (q NSQueryGenerationToken) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](q.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](q.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A token that informs a context to use the current generation.

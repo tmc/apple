@@ -99,6 +99,7 @@ func (cc CaptureMTLCommandQueueClass) Alloc() CaptureMTLCommandQueue {
 //   - [CaptureMTLCommandQueue.RequestCountersWithIndex]
 //   - [CaptureMTLCommandQueue.SetBackgroundGPUPriority]
 //   - [CaptureMTLCommandQueue.SetBackgroundGPUPriorityOffset]
+//   - [CaptureMTLCommandQueue.SetCompletionQueue]
 //   - [CaptureMTLCommandQueue.SetGPUPriority]
 //   - [CaptureMTLCommandQueue.SetGPUPriorityOffset]
 //   - [CaptureMTLCommandQueue.SetSubmissionQueue]
@@ -186,6 +187,7 @@ var _ ICaptureMTLCommandQueue = CaptureMTLCommandQueue{}
 //   - [ICaptureMTLCommandQueue.RequestCountersWithIndex]
 //   - [ICaptureMTLCommandQueue.SetBackgroundGPUPriority]
 //   - [ICaptureMTLCommandQueue.SetBackgroundGPUPriorityOffset]
+//   - [ICaptureMTLCommandQueue.SetCompletionQueue]
 //   - [ICaptureMTLCommandQueue.SetGPUPriority]
 //   - [ICaptureMTLCommandQueue.SetGPUPriorityOffset]
 //   - [ICaptureMTLCommandQueue.SetSubmissionQueue]
@@ -262,6 +264,7 @@ type ICaptureMTLCommandQueue interface {
 	RequestCountersWithIndex(counters objectivec.IObject, index uint64) int32
 	SetBackgroundGPUPriority(gPUPriority uint64) bool
 	SetBackgroundGPUPriorityOffset(gPUPriority uint64, offset uint16) bool
+	SetCompletionQueue(queue objectivec.IObject)
 	SetGPUPriority(gPUPriority uint64) bool
 	SetGPUPriorityOffset(gPUPriority uint64, offset uint16) bool
 	SetSubmissionQueue(queue objectivec.IObject)
@@ -310,13 +313,13 @@ func NewCaptureMTLCommandQueueWithBaseObjectCaptureDevice(object objectivec.IObj
 
 func (c CaptureMTLCommandQueue) AddPerfSampleHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addPerfSampleHandler:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addPerfSampleHandler:"), _block0)
 }
 func (c CaptureMTLCommandQueue) AddResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addResidencySet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResidencySet:"), set)
 }
 func (c CaptureMTLCommandQueue) AddResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResidencySets:count:"), objc.CArray(sets), count)
 }
 func (c CaptureMTLCommandQueue) AvailableCounters() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("availableCounters"))
@@ -339,13 +342,13 @@ func (c CaptureMTLCommandQueue) CommandBufferWithUnretainedReferences() objectiv
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandQueue) CommitCommandBufferWithIndex(buffer objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commitCommandBuffer:withIndex:"), buffer, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commitCommandBuffer:withIndex:"), buffer, index)
 }
 func (c CaptureMTLCommandQueue) EnqueueCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enqueueCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enqueueCommandBuffer:"), buffer)
 }
 func (c CaptureMTLCommandQueue) Finish() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("finish"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("finish"))
 }
 func (c CaptureMTLCommandQueue) GetBackgroundGPUPriority() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("getBackgroundGPUPriority"))
@@ -360,17 +363,17 @@ func (c CaptureMTLCommandQueue) GetRequestedCounters() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandQueue) InsertDebugCaptureBoundary() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugCaptureBoundary"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugCaptureBoundary"))
 }
 func (c CaptureMTLCommandQueue) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandQueue) RemoveResidencySet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeResidencySet:"), set)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResidencySet:"), set)
 }
 func (c CaptureMTLCommandQueue) RemoveResidencySetsCount(sets []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("removeResidencySets:count:"), objc.CArray(sets), count)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResidencySets:count:"), objc.CArray(sets), count)
 }
 func (c CaptureMTLCommandQueue) RequestCounters(counters objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("requestCounters:"), counters)
@@ -388,6 +391,9 @@ func (c CaptureMTLCommandQueue) SetBackgroundGPUPriorityOffset(gPUPriority uint6
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setBackgroundGPUPriority:offset:"), gPUPriority, offset)
 	return rv
 }
+func (c CaptureMTLCommandQueue) SetCompletionQueue(queue objectivec.IObject) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setCompletionQueue:"), queue)
+}
 func (c CaptureMTLCommandQueue) SetGPUPriority(gPUPriority uint64) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setGPUPriority:"), gPUPriority)
 	return rv
@@ -397,14 +403,14 @@ func (c CaptureMTLCommandQueue) SetGPUPriorityOffset(gPUPriority uint64, offset 
 	return rv
 }
 func (c CaptureMTLCommandQueue) SetSubmissionQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setSubmissionQueue:"), queue)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setSubmissionQueue:"), queue)
 }
 func (c CaptureMTLCommandQueue) SubdivideCounterList(list objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("subdivideCounterList:"), list)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandQueue) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLCommandQueue) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLCommandQueue {
 	rv := objc.SendIfResponds[CaptureMTLCommandQueue](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

@@ -165,7 +165,7 @@ func NewMTL4TileRenderPipelineDescriptor() MTL4TileRenderPipelineDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4TileRenderPipelineDescriptor/reset()
 func (m MTL4TileRenderPipelineDescriptor) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // Access an array of descriptors that configure the properties of each color

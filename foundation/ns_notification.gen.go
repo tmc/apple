@@ -264,7 +264,7 @@ func (n NSNotification) InitWithNameObjectUserInfo(name NSNotificationName, obje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (n NSNotification) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns a notification object with a specified name, object, and user

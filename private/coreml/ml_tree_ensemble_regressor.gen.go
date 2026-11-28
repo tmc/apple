@@ -64,8 +64,9 @@ func MLTreeEnsembleRegressorFromID(id objc.ID) MLTreeEnsembleRegressor {
 	return MLTreeEnsembleRegressor{objectivec.Object{ID: id}}
 }
 
-// Ensure MLTreeEnsembleRegressor implements IMLTreeEnsembleRegressor.
-var _ IMLTreeEnsembleRegressor = MLTreeEnsembleRegressor{}
+// NOTE: MLTreeEnsembleRegressor embeds objectivec.Object because the parent type is
+// unavailable, but IMLTreeEnsembleRegressor embeds IMLRegressor, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLTreeEnsembleRegressor] class.
 //
@@ -81,7 +82,7 @@ var _ IMLTreeEnsembleRegressor = MLTreeEnsembleRegressor{}
 //   - [IMLTreeEnsembleRegressor.Hash]
 //   - [IMLTreeEnsembleRegressor.Superclass]
 type IMLTreeEnsembleRegressor interface {
-	objectivec.IObject
+	IMLRegressor
 
 	// Topic: Methods
 

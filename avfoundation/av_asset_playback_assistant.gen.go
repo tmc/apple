@@ -132,7 +132,7 @@ func NewAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssistant
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetPlaybackAssistant/loadPlaybackConfigurationOptions(completionHandler:)
 func (a AVAssetPlaybackAssistant) LoadPlaybackConfigurationOptionsWithCompletionHandler(completionHandler stringArrayHandler) {
 	_block0, _ := NewstringArrayBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadPlaybackConfigurationOptionsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("loadPlaybackConfigurationOptionsWithCompletionHandler:"), _block0)
 }
 
 // LoadPlaybackConfigurationOptions is a synchronous wrapper around [AVAssetPlaybackAssistant.LoadPlaybackConfigurationOptionsWithCompletionHandler].

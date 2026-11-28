@@ -426,7 +426,7 @@ func (t SKTileMapNode) TileRowIndexFromPosition(position corefoundation.CGPoint)
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKTileMapNode/setValue(_:forAttribute:)
 func (t SKTileMapNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
+	objc.Send[struct{}](t.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
 }
 
 // The value of a shader attribute.

@@ -112,7 +112,7 @@ func (d DTKTraceTapServiceDelegate) CreateConfigWithPlist(plist objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (d DTKTraceTapServiceDelegate) DidStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("didStop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("didStop"))
 }
 func (d DTKTraceTapServiceDelegate) RequiresExpiredPIDCacheForConfig(config objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("requiresExpiredPIDCacheForConfig:"), config)
@@ -128,5 +128,5 @@ func (d DTKTraceTapServiceDelegate) InitWithMessageSender(sender objectivec.IObj
 }
 
 func (_DTKTraceTapServiceDelegateClass DTKTraceTapServiceDelegateClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTKTraceTapServiceDelegateClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTKTraceTapServiceDelegateClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }

@@ -436,7 +436,7 @@ func (l NSLayoutAnchor) InitWithCoder(coder foundation.INSCoder) NSLayoutAnchor 
 	return rv
 }
 func (l NSLayoutAnchor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The constraints that impact the layout of the anchor.

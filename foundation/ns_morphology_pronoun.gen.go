@@ -167,7 +167,7 @@ func (m NSMorphologyPronoun) InitWithCoder(coder INSCoder) NSMorphologyPronoun {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMorphologyPronoun) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSMorphologyPronoun/pronoun

@@ -232,7 +232,7 @@ func (a NSAttributedStringMarkdownSourcePosition) InitWithCoder(coder INSCoder) 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSAttributedStringMarkdownSourcePosition) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The line where the text begins in the Markdown source.

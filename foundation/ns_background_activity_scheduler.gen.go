@@ -345,7 +345,7 @@ func (b NSBackgroundActivityScheduler) InitWithIdentifier(identifier string) NSB
 //
 // See: https://developer.apple.com/documentation/Foundation/NSBackgroundActivityScheduler/invalidate()
 func (b NSBackgroundActivityScheduler) Invalidate() {
-	objc.Send[objc.ID](b.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](b.ID, objc.Sel("invalidate"))
 }
 
 // A unique reverse DNS notation string, such as

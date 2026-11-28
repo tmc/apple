@@ -117,13 +117,13 @@ func NewDvtVMUSymbolStoreXMLParserDelegate() DvtVMUSymbolStoreXMLParserDelegate 
 }
 
 func (d DvtVMUSymbolStoreXMLParserDelegate) ParserDidEndElementNamespaceURIQualifiedName(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parser:didEndElement:namespaceURI:qualifiedName:"), parser, element, uri, name)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("parser:didEndElement:namespaceURI:qualifiedName:"), parser, element, uri, name)
 }
 func (d DvtVMUSymbolStoreXMLParserDelegate) ParserDidStartElementNamespaceURIQualifiedNameAttributes(parser objectivec.IObject, element objectivec.IObject, uri objectivec.IObject, name objectivec.IObject, attributes objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parser:didStartElement:namespaceURI:qualifiedName:attributes:"), parser, element, uri, name, attributes)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("parser:didStartElement:namespaceURI:qualifiedName:attributes:"), parser, element, uri, name, attributes)
 }
 func (d DvtVMUSymbolStoreXMLParserDelegate) ParserFoundCharacters(parser objectivec.IObject, characters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parser:foundCharacters:"), parser, characters)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("parser:foundCharacters:"), parser, characters)
 }
 
 func (d DvtVMUSymbolStoreXMLParserDelegate) DebugDescription() string {

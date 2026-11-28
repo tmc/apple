@@ -103,5 +103,5 @@ func NewGanacheGanacheRenderViewWithFrame(frame corefoundation.CGRect) GanacheGa
 }
 
 func (g GanacheGanacheRenderView) SetOpaque(opaque bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setOpaque:"), opaque)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOpaque:"), opaque)
 }

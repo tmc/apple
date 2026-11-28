@@ -248,7 +248,7 @@ func (s SignpostIntervalBuilder) CanAnimationWithBeginEndEvent() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_animationWithBegin:endEvent:"))
 }
 func (s SignpostIntervalBuilder) _cleanupStateForBeginEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_cleanupStateForBeginEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_cleanupStateForBeginEvent:"), event)
 }
 
 // CleanupStateForBeginEvent is an exported wrapper for the private method _cleanupStateForBeginEvent.
@@ -302,7 +302,7 @@ func (s SignpostIntervalBuilder) CanHandleMacOsSpecialIntervals() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_handleMacOsSpecialIntervals:"))
 }
 func (s SignpostIntervalBuilder) _initializeMapsIfNecessary() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_initializeMapsIfNecessary"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_initializeMapsIfNecessary"))
 }
 
 // InitializeMapsIfNecessary is an exported wrapper for the private method _initializeMapsIfNecessary.
@@ -324,7 +324,7 @@ func (s SignpostIntervalBuilder) _matchingEventForEventRemoveIfFound(event objec
 	return objectivec.Object{ID: rv}
 }
 func (s SignpostIntervalBuilder) _processSkyLightCompositeInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processSkyLightCompositeInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processSkyLightCompositeInterval:"), interval)
 }
 
 // ProcessSkyLightCompositeInterval is an exported wrapper for the private method _processSkyLightCompositeInterval.
@@ -342,7 +342,7 @@ func (s SignpostIntervalBuilder) CanProcessSkyLightCompositeInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processSkyLightCompositeInterval:"))
 }
 func (s SignpostIntervalBuilder) _splitAnimationWithBeginEventAtEventIntervalBuilderSource(event objectivec.IObject, event2 objectivec.IObject, source objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_splitAnimationWithBeginEvent:atEvent:intervalBuilderSource:"), event, event2, source)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_splitAnimationWithBeginEvent:atEvent:intervalBuilderSource:"), event, event2, source)
 }
 
 // SplitAnimationWithBeginEventAtEventIntervalBuilderSource is an exported wrapper for the private method _splitAnimationWithBeginEventAtEventIntervalBuilderSource.
@@ -360,7 +360,7 @@ func (s SignpostIntervalBuilder) CanSplitAnimationWithBeginEventAtEventIntervalB
 	return objc.RespondsToSelector(s.ID, objc.Sel("_splitAnimationWithBeginEvent:atEvent:intervalBuilderSource:"))
 }
 func (s SignpostIntervalBuilder) _splitAnimationsIfNeededWithEventIntervalBuilderSource(event objectivec.IObject, source objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_splitAnimationsIfNeededWithEvent:intervalBuilderSource:"), event, source)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_splitAnimationsIfNeededWithEvent:intervalBuilderSource:"), event, source)
 }
 
 // SplitAnimationsIfNeededWithEventIntervalBuilderSource is an exported wrapper for the private method _splitAnimationsIfNeededWithEventIntervalBuilderSource.
@@ -378,7 +378,7 @@ func (s SignpostIntervalBuilder) CanSplitAnimationsIfNeededWithEventIntervalBuil
 	return objc.RespondsToSelector(s.ID, objc.Sel("_splitAnimationsIfNeededWithEvent:intervalBuilderSource:"))
 }
 func (s SignpostIntervalBuilder) _startTrackingAnimationWithBeginEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_startTrackingAnimationWithBeginEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_startTrackingAnimationWithBeginEvent:"), event)
 }
 
 // StartTrackingAnimationWithBeginEvent is an exported wrapper for the private method _startTrackingAnimationWithBeginEvent.
@@ -414,14 +414,14 @@ func (s SignpostIntervalBuilder) CanTrackBegin() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_trackBegin:"))
 }
 func (s SignpostIntervalBuilder) CollectPIDToProcessNameForEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("collectPIDToProcessNameForEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("collectPIDToProcessNameForEvent:"), event)
 }
 func (s SignpostIntervalBuilder) DoneProcessingWithIntervalBuilderSource(source objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("doneProcessingWithIntervalBuilderSource:"), source)
 	return objectivec.Object{ID: rv}
 }
 func (s SignpostIntervalBuilder) DropAccumulatedState() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dropAccumulatedState"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("dropAccumulatedState"))
 }
 func (s SignpostIntervalBuilder) IsMetadataSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isMetadataSubsystem:category:"), subsystem, category)
@@ -448,10 +448,10 @@ func (s SignpostIntervalBuilder) ProcessBeginEventIntervalBuilderSource(event ob
 	return rv
 }
 func (s SignpostIntervalBuilder) ProcessEmittedEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processEmittedEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("processEmittedEvent:"), event)
 }
 func (s SignpostIntervalBuilder) ProcessEmittedEventIntervalBuilderSource(event objectivec.IObject, source objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processEmittedEvent:intervalBuilderSource:"), event, source)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("processEmittedEvent:intervalBuilderSource:"), event, source)
 }
 func (s SignpostIntervalBuilder) ProcessEndEventIntervalBuilderSourceIsAnimation(event objectivec.IObject, source objectivec.IObject, animation *bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processEndEvent:intervalBuilderSource:isAnimation:"), event, source, animation)
@@ -459,7 +459,7 @@ func (s SignpostIntervalBuilder) ProcessEndEventIntervalBuilderSourceIsAnimation
 }
 func (s SignpostIntervalBuilder) RunSynchronized(synchronized VoidHandler) {
 	_block0, _ := NewVoidBlock(synchronized)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("runSynchronized:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("runSynchronized:"), _block0)
 }
 func (s SignpostIntervalBuilder) SignpostIsAnimationMetadata(metadata objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("signpostIsAnimationMetadata:"), metadata)

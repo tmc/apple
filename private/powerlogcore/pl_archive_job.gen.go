@@ -163,40 +163,40 @@ func NewPLArchiveJobWithManagerAndArchiveEntry(manager objectivec.IObject, entry
 }
 
 func (p PLArchiveJob) Recover() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recover"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("recover"))
 }
 func (p PLArchiveJob) RecoverCompress() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recoverCompress"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("recoverCompress"))
 }
 func (p PLArchiveJob) RecoverCopy() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recoverCopy"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("recoverCopy"))
 }
 func (p PLArchiveJob) RecoverTrim() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("recoverTrim"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("recoverTrim"))
 }
 func (p PLArchiveJob) Run() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("run"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("run"))
 }
 func (p PLArchiveJob) StageCompress() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stageCompress"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stageCompress"))
 }
 func (p PLArchiveJob) StageCopy() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stageCopy"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stageCopy"))
 }
 func (p PLArchiveJob) StageRemove() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stageRemove"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stageRemove"))
 }
 func (p PLArchiveJob) StageStart() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stageStart"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stageStart"))
 }
 func (p PLArchiveJob) StageTrim() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stageTrim"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stageTrim"))
 }
 func (p PLArchiveJob) StartWatchdog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startWatchdog"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startWatchdog"))
 }
 func (p PLArchiveJob) StopWatchdog() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopWatchdog"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopWatchdog"))
 }
 func (p PLArchiveJob) InitWithManagerAndArchiveEntry(manager objectivec.IObject, entry objectivec.IObject) PLArchiveJob {
 	rv := objc.SendIfResponds[PLArchiveJob](p.ID, objc.Sel("initWithManager:andArchiveEntry:"), manager, entry)

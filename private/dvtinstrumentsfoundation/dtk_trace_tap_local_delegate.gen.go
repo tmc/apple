@@ -185,7 +185,7 @@ func (d DTKTraceTapLocalDelegate) CanGetSessionMetadata() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_getSessionMetadata"))
 }
 func (d DTKTraceTapLocalDelegate) _sendStackshot() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_sendStackshot"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_sendStackshot"))
 }
 
 // SendStackshot is an exported wrapper for the private method _sendStackshot.
@@ -230,22 +230,22 @@ func (d DTKTraceTapLocalDelegate) CanFetchWhileArchiving() bool {
 }
 func (d DTKTraceTapLocalDelegate) FetchDataForReasonBlock(reason uint64, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
 }
 func (d DTKTraceTapLocalDelegate) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DTKTraceTapLocalDelegate) SetTap(tap objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTap:"), tap)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTap:"), tap)
 }
 func (d DTKTraceTapLocalDelegate) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DTKTraceTapLocalDelegate) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DTKTraceTapLocalDelegate) Unpause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unpause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unpause"))
 }
 func (d DTKTraceTapLocalDelegate) ValidateConfig() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("validateConfig"))

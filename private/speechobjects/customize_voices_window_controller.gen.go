@@ -203,7 +203,7 @@ func (c CustomizeVoicesWindowController) CanAnyVoicePlaying() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_anyVoicePlaying"))
 }
 func (c CustomizeVoicesWindowController) _delayedPopUpUpdate() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_delayedPopUpUpdate"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_delayedPopUpUpdate"))
 }
 
 // DelayedPopUpUpdate is an exported wrapper for the private method _delayedPopUpUpdate.
@@ -239,7 +239,7 @@ func (c CustomizeVoicesWindowController) CanIsSampleAvailableForVoiceObject() bo
 	return objc.RespondsToSelector(c.ID, objc.Sel("_isSampleAvailableForVoiceObject:"))
 }
 func (c CustomizeVoicesWindowController) _propagateCheckboxSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_propagateCheckboxSelection:"), selection)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_propagateCheckboxSelection:"), selection)
 }
 
 // PropagateCheckboxSelection is an exported wrapper for the private method _propagateCheckboxSelection.
@@ -257,7 +257,7 @@ func (c CustomizeVoicesWindowController) CanPropagateCheckboxSelection() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_propagateCheckboxSelection:"))
 }
 func (c CustomizeVoicesWindowController) _propagateDownloadCheckboxSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_propagateDownloadCheckboxSelection:"), selection)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_propagateDownloadCheckboxSelection:"), selection)
 }
 
 // PropagateDownloadCheckboxSelection is an exported wrapper for the private method _propagateDownloadCheckboxSelection.
@@ -275,7 +275,7 @@ func (c CustomizeVoicesWindowController) CanPropagateDownloadCheckboxSelection()
 	return objc.RespondsToSelector(c.ID, objc.Sel("_propagateDownloadCheckboxSelection:"))
 }
 func (c CustomizeVoicesWindowController) _propagateDownloadVariantSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_propagateDownloadVariantSelection:"), selection)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_propagateDownloadVariantSelection:"), selection)
 }
 
 // PropagateDownloadVariantSelection is an exported wrapper for the private method _propagateDownloadVariantSelection.
@@ -293,7 +293,7 @@ func (c CustomizeVoicesWindowController) CanPropagateDownloadVariantSelection() 
 	return objc.RespondsToSelector(c.ID, objc.Sel("_propagateDownloadVariantSelection:"))
 }
 func (c CustomizeVoicesWindowController) _rebuildVoiceList() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_rebuildVoiceList"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_rebuildVoiceList"))
 }
 
 // RebuildVoiceList is an exported wrapper for the private method _rebuildVoiceList.
@@ -311,7 +311,7 @@ func (c CustomizeVoicesWindowController) CanRebuildVoiceList() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_rebuildVoiceList"))
 }
 func (c CustomizeVoicesWindowController) _setRowDownloadCheckboxVoiceObjectIsSelected(checkbox objectivec.IObject, object objectivec.IObject, selected bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_setRowDownloadCheckbox:voiceObject:isSelected:"), checkbox, object, selected)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_setRowDownloadCheckbox:voiceObject:isSelected:"), checkbox, object, selected)
 }
 
 // SetRowDownloadCheckboxVoiceObjectIsSelected is an exported wrapper for the private method _setRowDownloadCheckboxVoiceObjectIsSelected.
@@ -329,7 +329,7 @@ func (c CustomizeVoicesWindowController) CanSetRowDownloadCheckboxVoiceObjectIsS
 	return objc.RespondsToSelector(c.ID, objc.Sel("_setRowDownloadCheckbox:voiceObject:isSelected:"))
 }
 func (c CustomizeVoicesWindowController) _setRowStatusFieldViewVoiceObjectIsSelected(view objectivec.IObject, object objectivec.IObject, selected bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_setRowStatusFieldView:voiceObject:isSelected:"), view, object, selected)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_setRowStatusFieldView:voiceObject:isSelected:"), view, object, selected)
 }
 
 // SetRowStatusFieldViewVoiceObjectIsSelected is an exported wrapper for the private method _setRowStatusFieldViewVoiceObjectIsSelected.
@@ -365,7 +365,7 @@ func (c CustomizeVoicesWindowController) CanShouldAllowRemovalOfVoiceObject() bo
 	return objc.RespondsToSelector(c.ID, objc.Sel("_shouldAllowRemovalOfVoiceObject:"))
 }
 func (c CustomizeVoicesWindowController) _showPlayStopButtonAsPlaying(playing bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_showPlayStopButtonAsPlaying:"), playing)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_showPlayStopButtonAsPlaying:"), playing)
 }
 
 // ShowPlayStopButtonAsPlaying is an exported wrapper for the private method _showPlayStopButtonAsPlaying.
@@ -383,7 +383,7 @@ func (c CustomizeVoicesWindowController) CanShowPlayStopButtonAsPlaying() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_showPlayStopButtonAsPlaying:"))
 }
 func (c CustomizeVoicesWindowController) _stopAndResetAllVoicePlaying() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_stopAndResetAllVoicePlaying"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_stopAndResetAllVoicePlaying"))
 }
 
 // StopAndResetAllVoicePlaying is an exported wrapper for the private method _stopAndResetAllVoicePlaying.
@@ -401,7 +401,7 @@ func (c CustomizeVoicesWindowController) CanStopAndResetAllVoicePlaying() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_stopAndResetAllVoicePlaying"))
 }
 func (c CustomizeVoicesWindowController) _updateButtonStates() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_updateButtonStates"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_updateButtonStates"))
 }
 
 // UpdateButtonStates is an exported wrapper for the private method _updateButtonStates.
@@ -419,7 +419,7 @@ func (c CustomizeVoicesWindowController) CanUpdateButtonStates() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_updateButtonStates"))
 }
 func (c CustomizeVoicesWindowController) _updateDisplayedVoicesUsingFilterString(string_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_updateDisplayedVoicesUsingFilterString:"), string_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_updateDisplayedVoicesUsingFilterString:"), string_)
 }
 
 // UpdateDisplayedVoicesUsingFilterString is an exported wrapper for the private method _updateDisplayedVoicesUsingFilterString.
@@ -437,7 +437,7 @@ func (c CustomizeVoicesWindowController) CanUpdateDisplayedVoicesUsingFilterStri
 	return objc.RespondsToSelector(c.ID, objc.Sel("_updateDisplayedVoicesUsingFilterString:"))
 }
 func (c CustomizeVoicesWindowController) _updateRowDownloadStatus() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("_updateRowDownloadStatus"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_updateRowDownloadStatus"))
 }
 
 // UpdateRowDownloadStatus is an exported wrapper for the private method _updateRowDownloadStatus.
@@ -473,29 +473,29 @@ func (c CustomizeVoicesWindowController) CanVoiceObjectForCurrentlySelectedRow()
 	return objc.RespondsToSelector(c.ID, objc.Sel("_voiceObjectForCurrentlySelectedRow"))
 }
 func (c CustomizeVoicesWindowController) AcceptVoiceSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("acceptVoiceSelection:"), selection)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("acceptVoiceSelection:"), selection)
 }
 func (c CustomizeVoicesWindowController) CancelVoiceSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("cancelVoiceSelection:"), selection)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("cancelVoiceSelection:"), selection)
 }
 func (c CustomizeVoicesWindowController) NumberOfRowsInTableView(view objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](c.ID, objc.Sel("numberOfRowsInTableView:"), view)
 	return rv
 }
 func (c CustomizeVoicesWindowController) SearchFieldChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("searchFieldChanged:"), changed)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("searchFieldChanged:"), changed)
 }
 func (c CustomizeVoicesWindowController) ShowSheetForWindowShowIndividualVoiceQualitiesVoiceIdentifiersNotToBeRemoved(window objectivec.IObject, qualities bool, removed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("showSheetForWindow:showIndividualVoiceQualities:voiceIdentifiersNotToBeRemoved:"), window, qualities, removed)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("showSheetForWindow:showIndividualVoiceQualities:voiceIdentifiersNotToBeRemoved:"), window, qualities, removed)
 }
 func (c CustomizeVoicesWindowController) SoundDidFinishPlaying(sound objectivec.IObject, playing bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sound:didFinishPlaying:"), sound, playing)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("sound:didFinishPlaying:"), sound, playing)
 }
 func (c CustomizeVoicesWindowController) SpeechSynthesizerDidFinishSpeaking(synthesizer objectivec.IObject, speaking bool) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("speechSynthesizer:didFinishSpeaking:"), synthesizer, speaking)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("speechSynthesizer:didFinishSpeaking:"), synthesizer, speaking)
 }
 func (c CustomizeVoicesWindowController) StartStopPlayingSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("startStopPlayingSelection:"), selection)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("startStopPlayingSelection:"), selection)
 }
 func (c CustomizeVoicesWindowController) TableViewIsGroupRow(view objectivec.IObject, row int32) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("tableView:isGroupRow:"), view, row)
@@ -510,7 +510,7 @@ func (c CustomizeVoicesWindowController) TableViewViewForTableColumnRow(view obj
 	return objectivec.Object{ID: rv}
 }
 func (c CustomizeVoicesWindowController) TableViewSelectionDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("tableViewSelectionDidChange:"), change)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("tableViewSelectionDidChange:"), change)
 }
 
 func (c CustomizeVoicesWindowController) DebugDescription() string {

@@ -240,32 +240,32 @@ func (c MPSCNNBatchNormalization) InitWithDeviceDataSourceFusedNeuronDescriptor(
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/encode(to:sourceImage:batchNormalizationState:destinationImage:)
 func (c MPSCNNBatchNormalization) EncodeToCommandBufferSourceImageBatchNormalizationStateDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, batchNormalizationState IMPSCNNBatchNormalizationState, destinationImage IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:batchNormalizationState:destinationImage:"), commandBuffer, sourceImage, batchNormalizationState, destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:sourceImage:batchNormalizationState:destinationImage:"), commandBuffer, sourceImage, batchNormalizationState, destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/encodeBatch(to:sourceImages:batchNormalizationState:destinationImages:)
 func (c MPSCNNBatchNormalization) EncodeBatchToCommandBufferSourceImagesBatchNormalizationStateDestinationImages(commandBuffer metal.MTLCommandBuffer, sourceImages MPSImageBatch, batchNormalizationState IMPSCNNBatchNormalizationState, destinationImages MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:batchNormalizationState:destinationImages:"), commandBuffer, sourceImages, batchNormalizationState, destinationImages)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceImages:batchNormalizationState:destinationImages:"), commandBuffer, sourceImages, batchNormalizationState, destinationImages)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/reloadGammaAndBeta(with:gammaAndBetaState:)
 func (c MPSCNNBatchNormalization) ReloadGammaAndBetaWithCommandBufferGammaAndBetaState(commandBuffer metal.MTLCommandBuffer, gammaAndBetaState IMPSCNNNormalizationGammaAndBetaState) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadGammaAndBetaWithCommandBuffer:gammaAndBetaState:"), commandBuffer, gammaAndBetaState)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadGammaAndBetaWithCommandBuffer:gammaAndBetaState:"), commandBuffer, gammaAndBetaState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/reloadGammaAndBetaFromDataSource()
 func (c MPSCNNBatchNormalization) ReloadGammaAndBetaFromDataSource() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadGammaAndBetaFromDataSource"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadGammaAndBetaFromDataSource"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/reloadMeanAndVariance(with:meanAndVarianceState:)
 func (c MPSCNNBatchNormalization) ReloadMeanAndVarianceWithCommandBufferMeanAndVarianceState(commandBuffer metal.MTLCommandBuffer, meanAndVarianceState IMPSCNNNormalizationMeanAndVarianceState) {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadMeanAndVarianceWithCommandBuffer:meanAndVarianceState:"), commandBuffer, meanAndVarianceState)
+	objc.Send[struct{}](c.ID, objc.Sel("reloadMeanAndVarianceWithCommandBuffer:meanAndVarianceState:"), commandBuffer, meanAndVarianceState)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/reloadMeanAndVarianceFromDataSource()
 func (c MPSCNNBatchNormalization) ReloadMeanAndVarianceFromDataSource() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadMeanAndVarianceFromDataSource"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadMeanAndVarianceFromDataSource"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalization/dataSource

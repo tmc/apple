@@ -77,5 +77,5 @@ func (t TextToSpeechSpokenContentSelectionProvider) Autorelease() TextToSpeechSp
 }
 
 func (t TextToSpeechSpokenContentSelectionProvider) SiriVoiceChanged() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("siriVoiceChanged"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("siriVoiceChanged"))
 }

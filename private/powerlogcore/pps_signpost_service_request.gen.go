@@ -127,7 +127,7 @@ func NewPPSSignpostServiceRequestWithCoder(coder objectivec.IObject) PPSSignpost
 }
 
 func (p PPSSignpostServiceRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (p PPSSignpostServiceRequest) InitWithCoder(coder foundation.INSCoder) PPSSignpostServiceRequest {
 	rv := objc.SendIfResponds[PPSSignpostServiceRequest](p.ID, objc.Sel("initWithCoder:"), coder)

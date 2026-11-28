@@ -125,7 +125,7 @@ func NewEnvironment() LAEnvironment {
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAEnvironment/addObserver(_:)
 func (e LAEnvironment) AddObserver(observer LAEnvironmentObserver) {
-	objc.Send[objc.ID](e.ID, objc.Sel("addObserver:"), observer)
+	objc.Send[struct{}](e.ID, objc.Sel("addObserver:"), observer)
 }
 
 // # Discussion
@@ -136,7 +136,7 @@ func (e LAEnvironment) AddObserver(observer LAEnvironmentObserver) {
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAEnvironment/removeObserver(_:)
 func (e LAEnvironment) RemoveObserver(observer LAEnvironmentObserver) {
-	objc.Send[objc.ID](e.ID, objc.Sel("removeObserver:"), observer)
+	objc.Send[struct{}](e.ID, objc.Sel("removeObserver:"), observer)
 }
 
 // The environment state information.

@@ -137,8 +137,8 @@ type IAVSpeechSynthesisMarker interface {
 	Phoneme() string
 	SetPhoneme(value string)
 	// The location and length of the request’s text.
-	TextRange() foundation.NSRange
-	SetTextRange(value foundation.NSRange)
+	TextRange() foundation.Range
+	SetTextRange(value foundation.Range)
 	// The byte offset into the audio buffer.
 	ByteSampleOffset() uint
 	SetByteSampleOffset(value uint)
@@ -397,7 +397,7 @@ func (s AVSpeechSynthesisMarker) InitWithCoder(coder foundation.INSCoder) AVSpee
 	return rv
 }
 func (s AVSpeechSynthesisMarker) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The type that describes the text.
@@ -436,11 +436,11 @@ func (s AVSpeechSynthesisMarker) SetPhoneme(value string) {
 // The location and length of the request’s text.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVSpeechSynthesisMarker/textRange
-func (s AVSpeechSynthesisMarker) TextRange() foundation.NSRange {
+func (s AVSpeechSynthesisMarker) TextRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](s.ID, objc.Sel("textRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (s AVSpeechSynthesisMarker) SetTextRange(value foundation.NSRange) {
+func (s AVSpeechSynthesisMarker) SetTextRange(value foundation.Range) {
 	objc.Send[struct{}](s.ID, objc.Sel("setTextRange:"), value)
 }
 

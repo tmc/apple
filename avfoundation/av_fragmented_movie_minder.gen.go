@@ -205,7 +205,7 @@ func (f AVFragmentedMovieMinder) InitWithMovieMindingInterval(movie IAVFragmente
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedMovieMinder/add(_:)
 func (f AVFragmentedMovieMinder) AddFragmentedMovie(movie IAVFragmentedMovie) {
-	objc.Send[objc.ID](f.ID, objc.Sel("addFragmentedMovie:"), movie)
+	objc.Send[struct{}](f.ID, objc.Sel("addFragmentedMovie:"), movie)
 }
 
 // Removes a fragmented movie from the array of movies being minded.
@@ -214,7 +214,7 @@ func (f AVFragmentedMovieMinder) AddFragmentedMovie(movie IAVFragmentedMovie) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVFragmentedMovieMinder/remove(_:)
 func (f AVFragmentedMovieMinder) RemoveFragmentedMovie(movie IAVFragmentedMovie) {
-	objc.Send[objc.ID](f.ID, objc.Sel("removeFragmentedMovie:"), movie)
+	objc.Send[struct{}](f.ID, objc.Sel("removeFragmentedMovie:"), movie)
 }
 
 // Creates a movie minder and adds a movie with a minding interval.

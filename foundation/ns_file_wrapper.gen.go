@@ -765,7 +765,7 @@ func (f FileWrapper) AddFileWrapper(child INSFileWrapper) string {
 //
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/removeFileWrapper(_:)
 func (f FileWrapper) RemoveFileWrapper(child INSFileWrapper) {
-	objc.Send[objc.ID](f.ID, objc.Sel("removeFileWrapper:"), child)
+	objc.Send[struct{}](f.ID, objc.Sel("removeFileWrapper:"), child)
 }
 
 // Creates a regular-file file wrapper with the given contents and adds it to
@@ -961,7 +961,7 @@ func (f FileWrapper) InitWithCoder(inCoder INSCoder) FileWrapper {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (f FileWrapper) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // This property contains a boolean value that indicates whether the file

@@ -231,7 +231,7 @@ type IICCameraDevice interface {
 	// Topic: Synchronizing the Clock
 
 	// The time offset, in seconds, between the camera’s clock and the computer’s clock.
-	TimeOffset() foundation.NSTimeInterval
+	TimeOffset() foundation.TimeInterval
 	// Synchronizes the camera’s clock with the computer’s clock.
 	RequestSyncClock()
 
@@ -308,14 +308,14 @@ func (c ICCameraDevice) FilesOfType(fileUTType string) []string {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestReadData(from:atOffset:length:readDelegate:didReadDataSelector:contextInfo:)
 func (c ICCameraDevice) RequestReadDataFromFileAtOffsetLengthReadDelegateDidReadDataSelectorContextInfo(file IICCameraFile, offset int64, length int64, readDelegate objectivec.IObject, selector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestReadDataFromFile:atOffset:length:readDelegate:didReadDataSelector:contextInfo:"), file, offset, length, readDelegate, selector, contextInfo)
+	objc.Send[struct{}](c.ID, objc.Sel("requestReadDataFromFile:atOffset:length:readDelegate:didReadDataSelector:contextInfo:"), file, offset, length, readDelegate, selector, contextInfo)
 }
 
 // Cancels a download from the camera.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/cancelDownload()
 func (c ICCameraDevice) CancelDownload() {
-	objc.Send[objc.ID](c.ID, objc.Sel("cancelDownload"))
+	objc.Send[struct{}](c.ID, objc.Sel("cancelDownload"))
 }
 
 // Downloads a file from the camera.
@@ -327,21 +327,21 @@ func (c ICCameraDevice) CancelDownload() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestDownloadFile(_:options:downloadDelegate:didDownloadSelector:contextInfo:)
 func (c ICCameraDevice) RequestDownloadFileOptionsDownloadDelegateDidDownloadSelectorContextInfo(file IICCameraFile, options foundation.INSDictionary, downloadDelegate ICCameraDeviceDownloadDelegate, selector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestDownloadFile:options:downloadDelegate:didDownloadSelector:contextInfo:"), file, options, downloadDelegate, selector, contextInfo)
+	objc.Send[struct{}](c.ID, objc.Sel("requestDownloadFile:options:downloadDelegate:didDownloadSelector:contextInfo:"), file, options, downloadDelegate, selector, contextInfo)
 }
 
 // Deletes files from the camera.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestDeleteFiles(_:)
 func (c ICCameraDevice) RequestDeleteFiles(files []ICCameraItem) {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestDeleteFiles:"), files)
+	objc.Send[struct{}](c.ID, objc.Sel("requestDeleteFiles:"), files)
 }
 
 // Cancels the current delete operation.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/cancelDelete()
 func (c ICCameraDevice) CancelDelete() {
-	objc.Send[objc.ID](c.ID, objc.Sel("cancelDelete"))
+	objc.Send[struct{}](c.ID, objc.Sel("cancelDelete"))
 }
 
 // Captures a new image using the camera.
@@ -355,7 +355,7 @@ func (c ICCameraDevice) CancelDelete() {
 //
 // [requestEnableTethering()]: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestEnableTethering()
 func (c ICCameraDevice) RequestTakePicture() {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestTakePicture"))
+	objc.Send[struct{}](c.ID, objc.Sel("requestTakePicture"))
 }
 
 // Sends a Picture Transfer Protocol (PTP) command to a camera asynchronously.
@@ -373,7 +373,7 @@ func (c ICCameraDevice) RequestTakePicture() {
 //
 // [cameraDeviceCanAcceptPTPCommands]: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceCapability/cameraDeviceCanAcceptPTPCommands
 func (c ICCameraDevice) RequestSendPTPCommandOutDataSendCommandDelegateDidSendCommandSelectorContextInfo(command foundation.NSData, data foundation.NSData, sendCommandDelegate objectivec.IObject, selector objc.SEL, contextInfo uintptr) {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestSendPTPCommand:outData:sendCommandDelegate:didSendCommandSelector:contextInfo:"), command, data, sendCommandDelegate, selector, contextInfo)
+	objc.Send[struct{}](c.ID, objc.Sel("requestSendPTPCommand:outData:sendCommandDelegate:didSendCommandSelector:contextInfo:"), command, data, sendCommandDelegate, selector, contextInfo)
 }
 
 // Sends a Picture Transfer Protocol (PTP) command to a camera asynchronously.
@@ -385,7 +385,7 @@ func (c ICCameraDevice) RequestSendPTPCommandOutDataSendCommandDelegateDidSendCo
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestSendPTPCommand(_:outData:completion:)
 func (c ICCameraDevice) RequestSendPTPCommandOutDataCompletion(ptpCommand foundation.NSData, ptpData foundation.NSData, completion DataDataErrorHandler) {
 	_block2, _ := NewDataDataErrorBlock(completion)
-	objc.Send[objc.ID](c.ID, objc.Sel("requestSendPTPCommand:outData:completion:"), ptpCommand, ptpData, _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("requestSendPTPCommand:outData:completion:"), ptpCommand, ptpData, _block2)
 }
 
 // Synchronizes the camera’s clock with the computer’s clock.
@@ -399,7 +399,7 @@ func (c ICCameraDevice) RequestSendPTPCommandOutDataCompletion(ptpCommand founda
 //
 // [cameraDeviceCanSyncClock]: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceCapability/cameraDeviceCanSyncClock
 func (c ICCameraDevice) RequestSyncClock() {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestSyncClock"))
+	objc.Send[struct{}](c.ID, objc.Sel("requestSyncClock"))
 }
 
 // All image, movie, and audio files stored on the camera, in an order that
@@ -516,9 +516,9 @@ func (c ICCameraDevice) BatteryLevel() uint {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/timeOffset
 //
 // [cameraDeviceCanSyncClock]: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceCapability/cameraDeviceCanSyncClock
-func (c ICCameraDevice) TimeOffset() foundation.NSTimeInterval {
+func (c ICCameraDevice) TimeOffset() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](c.ID, objc.Sel("timeOffset"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean value indicating whether the device is an Apple device,

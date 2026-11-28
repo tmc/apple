@@ -3,6 +3,8 @@
 package symbolication
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -150,15 +152,15 @@ func (o VMUStackLogReaderObject) FunctionRangeContainingPCaddress(pCaddress uint
 	return rv
 }
 func (o VMUStackLogReaderObject) GetFramesForAddressSizeInLiteZoneStackFramesBuffer(address uint64, size uint64, zone bool, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("getFramesForAddress:size:inLiteZone:stackFramesBuffer:"), address, size, zone, buffer)
+	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("getFramesForAddress:size:inLiteZone:stackFramesBuffer:"), address, size, zone, unsafe.Pointer(buffer))
 	return rv
 }
 func (o VMUStackLogReaderObject) GetFramesForNodeInLiteZoneStackFramesBuffer(node uint32, zone bool, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("getFramesForNode:inLiteZone:stackFramesBuffer:"), node, zone, buffer)
+	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("getFramesForNode:inLiteZone:stackFramesBuffer:"), node, zone, unsafe.Pointer(buffer))
 	return rv
 }
 func (o VMUStackLogReaderObject) GetFramesForStackIDStackFramesBuffer(id uint64, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("getFramesForStackID:stackFramesBuffer:"), id, buffer)
+	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("getFramesForStackID:stackFramesBuffer:"), id, unsafe.Pointer(buffer))
 	return rv
 }
 func (o VMUStackLogReaderObject) IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces objectivec.IObject, map_ objectivec.IObject, block Uint32Uint32Handler) {
@@ -212,7 +214,7 @@ func (o VMUStackLogReaderObject) StreamFullStackLogsToBlock(block IntUnsafePoint
 	return rv
 }
 func (o VMUStackLogReaderObject) SymbolicatedBacktraceForFramesFrameCountOptions(frames *uint64, count int64, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("symbolicatedBacktraceForFrames:frameCount:options:"), frames, count, options)
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("symbolicatedBacktraceForFrames:frameCount:options:"), unsafe.Pointer(frames), count, options)
 	return objectivec.Object{ID: rv}
 }
 func (o VMUStackLogReaderObject) SymbolicatedBacktraceForStackIDOptions(id uint64, options uint64) objectivec.IObject {

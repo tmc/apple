@@ -109,7 +109,7 @@ func NewSignpostAggregationAccumulatorWithIncludeRawIntervals(intervals bool) Si
 }
 
 func (s SignpostAggregationAccumulator) HandleInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("handleInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleInterval:"), interval)
 }
 func (s SignpostAggregationAccumulator) InitWithIncludeRawIntervals(intervals bool) SignpostAggregationAccumulator {
 	rv := objc.SendIfResponds[SignpostAggregationAccumulator](s.ID, objc.Sel("initWithIncludeRawIntervals:"), intervals)

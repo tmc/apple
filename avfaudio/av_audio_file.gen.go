@@ -568,7 +568,7 @@ func (a AVAudioFile) WriteFromBufferError(buffer IAVAudioPCMBuffer) (bool, error
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioFile/close()
 func (a AVAudioFile) Close() {
-	objc.Send[objc.ID](a.ID, objc.Sel("close"))
+	objc.Send[struct{}](a.ID, objc.Sel("close"))
 }
 
 // The location of the audio file.

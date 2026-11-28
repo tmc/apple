@@ -91,5 +91,5 @@ func NewCKSyncEngineStateSerialization() CKSyncEngineStateSerialization {
 }
 
 func (c CKSyncEngineStateSerialization) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }

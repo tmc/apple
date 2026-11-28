@@ -438,7 +438,7 @@ func (d NSDateInterval) ContainsDate(date INSDate) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDateInterval) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The start date of the date interval.

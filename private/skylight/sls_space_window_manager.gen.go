@@ -238,7 +238,7 @@ func NewSLSSpaceWindowManagerWithConnectionIDDelegateCapabilities(id uint32, del
 }
 
 func (s SLSSpaceWindowManager) _beginBatch() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_beginBatch"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_beginBatch"))
 }
 
 // BeginBatch is an exported wrapper for the private method _beginBatch.
@@ -256,7 +256,7 @@ func (s SLSSpaceWindowManager) CanBeginBatch() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_beginBatch"))
 }
 func (s SLSSpaceWindowManager) _checkDisplayState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_checkDisplayState:"), state)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_checkDisplayState:"), state)
 }
 
 // CheckDisplayState is an exported wrapper for the private method _checkDisplayState.
@@ -274,7 +274,7 @@ func (s SLSSpaceWindowManager) CanCheckDisplayState() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_checkDisplayState:"))
 }
 func (s SLSSpaceWindowManager) _checkSpaceMovedToDisplayDisplayUUID(display objectivec.IObject, uuid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_checkSpaceMovedToDisplay:displayUUID:"), display, uuid)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_checkSpaceMovedToDisplay:displayUUID:"), display, uuid)
 }
 
 // CheckSpaceMovedToDisplayDisplayUUID is an exported wrapper for the private method _checkSpaceMovedToDisplayDisplayUUID.
@@ -292,7 +292,7 @@ func (s SLSSpaceWindowManager) CanCheckSpaceMovedToDisplayDisplayUUID() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_checkSpaceMovedToDisplay:displayUUID:"))
 }
 func (s SLSSpaceWindowManager) _endBatch() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_endBatch"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_endBatch"))
 }
 
 // EndBatch is an exported wrapper for the private method _endBatch.
@@ -310,7 +310,7 @@ func (s SLSSpaceWindowManager) CanEndBatch() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_endBatch"))
 }
 func (s SLSSpaceWindowManager) _fullRebuildSpaceChange(change uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_fullRebuildSpaceChange:"), change)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_fullRebuildSpaceChange:"), change)
 }
 
 // FullRebuildSpaceChange is an exported wrapper for the private method _fullRebuildSpaceChange.
@@ -328,7 +328,7 @@ func (s SLSSpaceWindowManager) CanFullRebuildSpaceChange() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_fullRebuildSpaceChange:"))
 }
 func (s SLSSpaceWindowManager) _fullRebuildSpacesChanged() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_fullRebuildSpacesChanged"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_fullRebuildSpacesChanged"))
 }
 
 // FullRebuildSpacesChanged is an exported wrapper for the private method _fullRebuildSpacesChanged.
@@ -365,7 +365,7 @@ func (s SLSSpaceWindowManager) CanGetDisplayUUIDForSpace() bool {
 }
 func (s SLSSpaceWindowManager) _performBatchingCallouts(callouts VoidHandler) {
 	_block0, _ := NewVoidBlock(callouts)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_performBatchingCallouts:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_performBatchingCallouts:"), _block0)
 }
 
 // PerformBatchingCallouts is an exported wrapper for the private method _performBatchingCallouts.
@@ -383,7 +383,7 @@ func (s SLSSpaceWindowManager) CanPerformBatchingCallouts() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_performBatchingCallouts:"))
 }
 func (s SLSSpaceWindowManager) _postActiveDisplayChange() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_postActiveDisplayChange"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_postActiveDisplayChange"))
 }
 
 // PostActiveDisplayChange is an exported wrapper for the private method _postActiveDisplayChange.
@@ -401,7 +401,7 @@ func (s SLSSpaceWindowManager) CanPostActiveDisplayChange() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_postActiveDisplayChange"))
 }
 func (s SLSSpaceWindowManager) _removeSpace(space uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_removeSpace:"), space)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_removeSpace:"), space)
 }
 
 // RemoveSpace is an exported wrapper for the private method _removeSpace.
@@ -419,7 +419,7 @@ func (s SLSSpaceWindowManager) CanRemoveSpace() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_removeSpace:"))
 }
 func (s SLSSpaceWindowManager) _spaceAddWindow(_space uint64, window uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_space:addWindow:"), _space, window)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_space:addWindow:"), _space, window)
 }
 
 // SpaceAddWindow is an exported wrapper for the private method _spaceAddWindow.
@@ -437,7 +437,7 @@ func (s SLSSpaceWindowManager) CanSpaceAddWindow() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_space:addWindow:"))
 }
 func (s SLSSpaceWindowManager) _spaceRemoveWindow(_space uint64, window uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_space:removeWindow:"), _space, window)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_space:removeWindow:"), _space, window)
 }
 
 // SpaceRemoveWindow is an exported wrapper for the private method _spaceRemoveWindow.
@@ -455,7 +455,7 @@ func (s SLSSpaceWindowManager) CanSpaceRemoveWindow() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_space:removeWindow:"))
 }
 func (s SLSSpaceWindowManager) _spaceChangedDisplay(display uint64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_spaceChangedDisplay:"), display)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_spaceChangedDisplay:"), display)
 }
 
 // SpaceChangedDisplay is an exported wrapper for the private method _spaceChangedDisplay.
@@ -491,7 +491,7 @@ func (s SLSSpaceWindowManager) CanSpaceWithIDCreateIfNeeded() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_spaceWithID:createIfNeeded:"))
 }
 func (s SLSSpaceWindowManager) _updateSpaceWithData(data unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateSpaceWithData:"), data)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateSpaceWithData:"), data)
 }
 
 // UpdateSpaceWithData is an exported wrapper for the private method _updateSpaceWithData.
@@ -509,40 +509,40 @@ func (s SLSSpaceWindowManager) CanUpdateSpaceWithData() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateSpaceWithData:"))
 }
 func (s SLSSpaceWindowManager) Activate() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("activate"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("activate"))
 }
 func (s SLSSpaceWindowManager) AddWindowsToSpacesRemovingFromTransaction(windows objectivec.IObject, spaces objectivec.IObject, from uint32, transaction SLSTransactionRef) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addWindows:toSpaces:removingFrom:transaction:"), windows, spaces, from, transaction)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addWindows:toSpaces:removingFrom:transaction:"), windows, spaces, from, transaction)
 }
 func (s SLSSpaceWindowManager) BatchedDelegate() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("batchedDelegate"))
 	return objectivec.Object{ID: rv}
 }
 func (s SLSSpaceWindowManager) Invalidate() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invalidate"))
 }
 func (s SLSSpaceWindowManager) IsWindowPresentOnUnmanagedSpaces(spaces uint32) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isWindowPresentOnUnmanagedSpaces:"), spaces)
 	return rv
 }
 func (s SLSSpaceWindowManager) MoveDraggedWindowToPointMouseLocationTimestampTransaction(window uint32, point corefoundation.CGPoint, location corefoundation.CGPoint, timestamp uint64, transaction SLSTransactionRef) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("moveDraggedWindow:toPoint:mouseLocation:timestamp:transaction:"), window, point, location, timestamp, transaction)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("moveDraggedWindow:toPoint:mouseLocation:timestamp:transaction:"), window, point, location, timestamp, transaction)
 }
 func (s SLSSpaceWindowManager) RebuildMenuBarOnSpaceFrontConnectionTransaction(space uint64, connection uint32, transaction SLSTransactionRef) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("rebuildMenuBarOnSpace:frontConnection:transaction:"), space, connection, transaction)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("rebuildMenuBarOnSpace:frontConnection:transaction:"), space, connection, transaction)
 }
 func (s SLSSpaceWindowManager) RequestSpaceSwitchForWindowTransaction(window uint32, transaction SLSTransactionRef) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("requestSpaceSwitchForWindow:transaction:"), window, transaction)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("requestSpaceSwitchForWindow:transaction:"), window, transaction)
 }
 func (s SLSSpaceWindowManager) SetGlobalWindowVisibilityListTransaction(list objectivec.IObject, transaction SLSTransactionRef) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setGlobalWindowVisibilityList:transaction:"), list, transaction)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGlobalWindowVisibilityList:transaction:"), list, transaction)
 }
 func (s SLSSpaceWindowManager) SpaceWithID(id uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("spaceWithID:"), id)
 	return objectivec.Object{ID: rv}
 }
 func (s SLSSpaceWindowManager) Synchronize() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("synchronize"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("synchronize"))
 }
 func (s SLSSpaceWindowManager) InitWithConnectionIDDelegateCapabilities(id uint32, delegate objectivec.IObject, capabilities uint64) SLSSpaceWindowManager {
 	rv := objc.SendIfResponds[SLSSpaceWindowManager](s.ID, objc.Sel("initWithConnectionID:delegate:capabilities:"), id, delegate, capabilities)

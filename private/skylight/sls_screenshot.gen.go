@@ -119,7 +119,7 @@ func NewSLSScreenshot() SLSScreenshot {
 
 func (s SLSScreenshot) SetHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setHandler:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHandler:"), _block0)
 }
 
 func (_SLSScreenshotClass SLSScreenshotClass) ConvertContentStreamPropertiesToScreenshot(screenshot objectivec.IObject) objectivec.IObject {

@@ -118,7 +118,7 @@ func NewGTRejectedConnectionReportWithCoder(coder objectivec.IObject) GTRejected
 }
 
 func (g GTRejectedConnectionReport) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTRejectedConnectionReport) InitWithCoder(coder foundation.INSCoder) GTRejectedConnectionReport {
 	rv := objc.SendIfResponds[GTRejectedConnectionReport](g.ID, objc.Sel("initWithCoder:"), coder)

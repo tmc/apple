@@ -106,7 +106,7 @@ func NewDYShaderProfilerTimingWrapperWithCoder(coder objectivec.IObject) DYShade
 }
 
 func (d DYShaderProfilerTimingWrapper) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderProfilerTimingWrapper) InitWithCoder(coder foundation.INSCoder) DYShaderProfilerTimingWrapper {
 	rv := objc.SendIfResponds[DYShaderProfilerTimingWrapper](d.ID, objc.Sel("initWithCoder:"), coder)

@@ -5,6 +5,7 @@ package dvtinstrumentsfoundation
 import (
 	"context"
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -139,7 +140,7 @@ func NewDTLeaksServiceWithChannel(channel objectivec.IObject) DTLeaksService {
 
 func (d DTLeaksService) _internalRequestForPidMessageCompletion(pid int32, message objectivec.IObject, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_internalRequestForPid:message:completion:"), pid, message, _block2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_internalRequestForPid:message:completion:"), pid, message, _block2)
 }
 
 // InternalRequestForPidMessageCompletion is an exported wrapper for the private method _internalRequestForPidMessageCompletion.
@@ -157,7 +158,7 @@ func (d DTLeaksService) CanInternalRequestForPidMessageCompletion() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_internalRequestForPid:message:completion:"))
 }
 func (d DTLeaksService) _lookupGraphByTokenResponse(token uint64, response objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_lookupGraphByToken:response:"), token, response)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_lookupGraphByToken:response:"), token, response)
 }
 
 // LookupGraphByTokenResponse is an exported wrapper for the private method _lookupGraphByTokenResponse.
@@ -193,21 +194,21 @@ func (d DTLeaksService) CanPreserveDictForPid() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_preserveDict:forPid:"))
 }
 func (d DTLeaksService) CancelAllRequests() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("cancelAllRequests"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("cancelAllRequests"))
 }
 func (d DTLeaksService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTLeaksService) RequestGraphOptions(graph uint64, options objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestGraph:options:"), graph, options)
 	return objectivec.Object{ID: rv}
 }
 func (d DTLeaksService) RequestMallocStackLogForAddressSizeIsLiteZone(log int32, address *uint64, size uint64, zone uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestMallocStackLog:forAddress:size:isLiteZone:"), log, address, size, zone)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestMallocStackLog:forAddress:size:isLiteZone:"), log, unsafe.Pointer(address), size, zone)
 	return objectivec.Object{ID: rv}
 }
 func (d DTLeaksService) RequestVMregionStackLogForAddressSize(log int32, address *uint64, size uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestVMregionStackLog:forAddress:size:"), log, address, size)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestVMregionStackLog:forAddress:size:"), log, unsafe.Pointer(address), size)
 	return objectivec.Object{ID: rv}
 }
 func (d DTLeaksService) SetMallocStackLoggingModeForPid(mode int32, pid int32) int32 {
@@ -220,7 +221,7 @@ func (d DTLeaksService) InitWithChannel(channel objectivec.IObject) DTLeaksServi
 }
 
 func (_DTLeaksServiceClass DTLeaksServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTLeaksServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTLeaksServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTLeaksService) DebugDescription() string {

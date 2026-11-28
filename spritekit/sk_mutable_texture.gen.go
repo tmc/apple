@@ -274,5 +274,5 @@ func (m SKMutableTexture) InitWithSize(size corefoundation.CGSize) SKMutableText
 // See: https://developer.apple.com/documentation/SpriteKit/SKMutableTexture/modifyPixelData(_:)
 func (m SKMutableTexture) ModifyPixelDataWithBlock(block UnsafePointerUintptrHandler) {
 	_block0, _ := NewUnsafePointerUintptrBlock(block)
-	objc.Send[objc.ID](m.ID, objc.Sel("modifyPixelDataWithBlock:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("modifyPixelDataWithBlock:"), _block0)
 }

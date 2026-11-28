@@ -139,8 +139,8 @@ type IAUAudioUnitBus interface {
 	// An array of audio channel layout tags.
 	SupportedChannelLayoutTags() []foundation.NSNumber
 	// Information about latency in the audio unit’s processing context.
-	ContextPresentationLatency() foundation.NSTimeInterval
-	SetContextPresentationLatency(value foundation.NSTimeInterval)
+	ContextPresentationLatency() foundation.TimeInterval
+	SetContextPresentationLatency(value foundation.TimeInterval)
 	ShouldAllocateBuffer() bool
 	SetShouldAllocateBuffer(value bool)
 
@@ -429,11 +429,11 @@ func (a AUAudioUnitBus) SupportedChannelLayoutTags() []foundation.NSNumber {
 // `kAudioUnitProperty_PresentationLatency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBus/contextPresentationLatency
-func (a AUAudioUnitBus) ContextPresentationLatency() foundation.NSTimeInterval {
+func (a AUAudioUnitBus) ContextPresentationLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("contextPresentationLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AUAudioUnitBus) SetContextPresentationLatency(value foundation.NSTimeInterval) {
+func (a AUAudioUnitBus) SetContextPresentationLatency(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setContextPresentationLatency:"), value)
 }
 

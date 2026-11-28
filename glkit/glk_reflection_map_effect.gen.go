@@ -130,7 +130,7 @@ func NewGLKReflectionMapEffect() GLKReflectionMapEffect {
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKNamedEffect/prepareToDraw()
 func (g GLKReflectionMapEffect) PrepareToDraw() {
-	objc.Send[objc.ID](g.ID, objc.Sel("prepareToDraw"))
+	objc.Send[struct{}](g.ID, objc.Sel("prepareToDraw"))
 }
 
 // The texture map to apply in the reflection stage.

@@ -86,7 +86,7 @@ type IMPSNDArrayMultiaryKernel interface {
 	EncodeToCommandBufferSourceArrays(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray) IMPSNDArray
 	EncodeToCommandBufferSourceArraysDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, destination IMPSNDArray)
 	EncodeToCommandBufferSourceArraysResultStateDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState IMPSState, destination IMPSNDArray)
-	EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray
+	EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState *objc.ID, outputStateIsTemporary bool) IMPSNDArray
 }
 
 // Init initializes the instance.
@@ -187,7 +187,7 @@ func NewNDArrayMultiaryKernelWithDeviceSourceCount(device metal.MTLDevice, count
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:commandBuffer:sourceArrays:destinationArray:)
 func (n MPSNDArrayMultiaryKernel) EncodeToCommandEncoderCommandBufferSourceArraysDestinationArray(encoder metal.MTLComputeCommandEncoder, commandBuffer metal.MTLCommandBuffer, sourceArrays []MPSNDArray, destination IMPSNDArray) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandEncoder:commandBuffer:sourceArrays:destinationArray:"), encoder, commandBuffer, objectivec.IObjectSliceToNSArray(sourceArrays), destination)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeToCommandEncoder:commandBuffer:sourceArrays:destinationArray:"), encoder, commandBuffer, objectivec.IObjectSliceToNSArray(sourceArrays), destination)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:sourceArrays:)
@@ -198,16 +198,16 @@ func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArrays(cmdBuf metal
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:sourceArrays:destinationArray:)
 func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArraysDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, destination IMPSNDArray) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArrays:destinationArray:"), cmdBuf, objectivec.IObjectSliceToNSArray(sourceArrays), destination)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeToCommandBuffer:sourceArrays:destinationArray:"), cmdBuf, objectivec.IObjectSliceToNSArray(sourceArrays), destination)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:sourceArrays:resultState:destinationArray:)
 func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArraysResultStateDestinationArray(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState IMPSState, destination IMPSNDArray) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArrays:resultState:destinationArray:"), cmdBuf, objectivec.IObjectSliceToNSArray(sourceArrays), outGradientState, destination)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeToCommandBuffer:sourceArrays:resultState:destinationArray:"), cmdBuf, objectivec.IObjectSliceToNSArray(sourceArrays), outGradientState, destination)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNDArrayMultiaryKernel/encode(to:sourceArrays:resultState:outputStateIsTemporary:)
-func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState *MPSState, outputStateIsTemporary bool) IMPSNDArray {
+func (n MPSNDArrayMultiaryKernel) EncodeToCommandBufferSourceArraysResultStateOutputStateIsTemporary(cmdBuf metal.MTLCommandBuffer, sourceArrays []MPSNDArray, outGradientState *objc.ID, outputStateIsTemporary bool) IMPSNDArray {
 	rv := objc.Send[objc.ID](n.ID, objc.Sel("encodeToCommandBuffer:sourceArrays:resultState:outputStateIsTemporary:"), cmdBuf, objectivec.IObjectSliceToNSArray(sourceArrays), unsafe.Pointer(outGradientState), outputStateIsTemporary)
 	return MPSNDArrayFromID(rv)
 }

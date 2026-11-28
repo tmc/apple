@@ -161,7 +161,7 @@ func NewAppProxyTCPFlow() NEAppProxyTCPFlow {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a NEAppProxyTCPFlow) WriteDataWithCompletionHandler(data foundation.NSData, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("writeData:withCompletionHandler:"), data, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("writeData:withCompletionHandler:"), data, _block1)
 }
 
 // Read data from the flow.
@@ -176,7 +176,7 @@ func (a NEAppProxyTCPFlow) WriteDataWithCompletionHandler(data foundation.NSData
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyTCPFlow/readData(completionHandler:)
 func (a NEAppProxyTCPFlow) ReadDataWithCompletionHandler(completionHandler DataErrorHandler) {
 	_block0, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("readDataWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("readDataWithCompletionHandler:"), _block0)
 }
 
 // An [NWEndpoint] object containing information about the intended remote

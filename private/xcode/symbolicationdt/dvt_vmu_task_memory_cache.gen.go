@@ -227,7 +227,7 @@ func NewDvtVMUTaskMemoryCacheWithTask(task uint32) DvtVMUTaskMemoryCache {
 }
 
 func (d DvtVMUTaskMemoryCache) _createOriginalSymbolOwnersWithPaths(paths objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_createOriginalSymbolOwnersWithPaths:"), paths)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_createOriginalSymbolOwnersWithPaths:"), paths)
 }
 
 // CreateOriginalSymbolOwnersWithPaths is an exported wrapper for the private method _createOriginalSymbolOwnersWithPaths.
@@ -245,7 +245,7 @@ func (d DvtVMUTaskMemoryCache) CanCreateOriginalSymbolOwnersWithPaths() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_createOriginalSymbolOwnersWithPaths:"))
 }
 func (d DvtVMUTaskMemoryCache) _kernelCorePageRangeQueryWithAddressSizeDispositionsDispositionsCount(address uint64, size uint64, dispositions uint64, count *uint64) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("_kernelCorePageRangeQueryWithAddress:size:dispositions:dispositionsCount:"), address, size, dispositions, count)
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("_kernelCorePageRangeQueryWithAddress:size:dispositions:dispositionsCount:"), address, size, dispositions, unsafe.Pointer(count))
 	return rv
 }
 
@@ -281,14 +281,14 @@ func (d DvtVMUTaskMemoryCache) CopyRangeTo(range_ VMURange, to unsafe.Pointer) b
 }
 func (d DvtVMUTaskMemoryCache) EnumerateMemoryCache(cache VoidHandler) {
 	_block0, _ := NewVoidBlock(cache)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateMemoryCache:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateMemoryCache:"), _block0)
 }
 func (d DvtVMUTaskMemoryCache) ExistingMappingForAddressSize(address uint64, size uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("existingMappingForAddress:size:"), address, size)
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUTaskMemoryCache) FlushMemoryCache() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("flushMemoryCache"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("flushMemoryCache"))
 }
 func (d DvtVMUTaskMemoryCache) GetCoreFileCPUType() (int, bool) {
 	var cPUType int
@@ -296,7 +296,7 @@ func (d DvtVMUTaskMemoryCache) GetCoreFileCPUType() (int, bool) {
 	return cPUType, rv
 }
 func (d DvtVMUTaskMemoryCache) GetPlatform(platform *uint32) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("getPlatform:"), platform)
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("getPlatform:"), unsafe.Pointer(platform))
 	return rv
 }
 func (d DvtVMUTaskMemoryCache) IsDriverKit() bool {
@@ -378,7 +378,7 @@ func (d DvtVMUTaskMemoryCache) NsStringForUTF8StringAtAddress(address uint64) ob
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUTaskMemoryCache) PrintMemoryCache() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("printMemoryCache"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printMemoryCache"))
 }
 func (d DvtVMUTaskMemoryCache) ProcRegionFileNameForAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("procRegionFileNameForAddress:"), address)
@@ -394,7 +394,7 @@ var _dvtvmutaskmemorycache_setregioninfoblock_p0_key byte
 
 func (d DvtVMUTaskMemoryCache) SetRegionInfoBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRegionInfoBlock:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRegionInfoBlock:"), _block0)
 }
 func (d DvtVMUTaskMemoryCache) StartPeekingWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -432,7 +432,7 @@ func (d DvtVMUTaskMemoryCache) TaskPort() uint32 {
 }
 func (d DvtVMUTaskMemoryCache) TaskThreadsWithListListCntError(list **uint32, cnt *uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("taskThreadsWithList:listCnt:error:"), list, cnt, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("taskThreadsWithList:listCnt:error:"), unsafe.Pointer(list), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -445,7 +445,7 @@ func (d DvtVMUTaskMemoryCache) TaskThreadsWithListListCntError(list **uint32, cn
 }
 func (d DvtVMUTaskMemoryCache) ThreadGetStateWithFlavorOldStateOldStateCntError(state uint32, flavor int32, state2 *uint32, cnt *uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("threadGetState:withFlavor:oldState:oldStateCnt:error:"), state, flavor, state2, cnt, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("threadGetState:withFlavor:oldState:oldStateCnt:error:"), state, flavor, unsafe.Pointer(state2), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
@@ -466,7 +466,7 @@ func (d DvtVMUTaskMemoryCache) TryPeekAtAddressOutPtr(address uint64, ptr unsafe
 }
 func (d DvtVMUTaskMemoryCache) WithBytesFromAddressSizeBlock(address uint64, size uint64, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("withBytesFromAddress:size:block:"), address, size, _block2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("withBytesFromAddress:size:block:"), address, size, _block2)
 }
 func (d DvtVMUTaskMemoryCache) InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTaskMemoryCache, error) {
 	var errorPtr objc.ID

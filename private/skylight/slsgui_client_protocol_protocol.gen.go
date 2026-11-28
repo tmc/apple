@@ -3,6 +3,8 @@
 package skylight
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -12,13 +14,13 @@ type SLSGUIClientProtocol interface {
 	objectivec.IObject
 
 	// ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock protocol.
-	ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject
+	ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject
 
 	// RequestDisplaysIdleError protocol.
 	RequestDisplaysIdleError(idle objectivec.IObject) (uint64, error)
 
 	// TerminateConnection protocol.
-	TerminateConnection(connection []objectivec.IObject)
+	TerminateConnection(connection *objc.ID)
 }
 
 // SLSGUIClientProtocolObject wraps an existing Objective-C object that conforms to the SLSGUIClientProtocol protocol.
@@ -38,10 +40,10 @@ func SLSGUIClientProtocolObjectFromID(id objc.ID) SLSGUIClientProtocolObject {
 	}
 }
 
-func (o SLSGUIClientProtocolObject) ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, error_ []objectivec.IObject, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject {
+func (o SLSGUIClientProtocolObject) ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block UnsafePointerHandler) objectivec.IObject {
 	_block4, _cleanup4 := NewUnsafePointerBlock(block)
 	defer _cleanup4()
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("configGUIClient:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, objectivec.IObjectSliceToNSArray(error_), queue, type_, objc.ID(_block4))
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("configGUIClient:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, unsafe.Pointer(error_), queue, type_, objc.ID(_block4))
 	return objectivec.Object{ID: rv}
 }
 func (o SLSGUIClientProtocolObject) RequestDisplaysIdleError(idle objectivec.IObject) (uint64, error) {
@@ -51,6 +53,6 @@ func (o SLSGUIClientProtocolObject) RequestDisplaysIdleError(idle objectivec.IOb
 	}
 	return rv, nil
 }
-func (o SLSGUIClientProtocolObject) TerminateConnection(connection []objectivec.IObject) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("terminateConnection:"), objectivec.IObjectSliceToNSArray(connection))
+func (o SLSGUIClientProtocolObject) TerminateConnection(connection *objc.ID) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("terminateConnection:"), unsafe.Pointer(connection))
 }

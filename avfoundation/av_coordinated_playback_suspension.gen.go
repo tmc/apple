@@ -147,7 +147,7 @@ func NewCoordinatedPlaybackSuspension() AVCoordinatedPlaybackSuspension {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackSuspension/end()
 func (c AVCoordinatedPlaybackSuspension) End() {
-	objc.Send[objc.ID](c.ID, objc.Sel("end"))
+	objc.Send[struct{}](c.ID, objc.Sel("end"))
 }
 
 // Ends a suspension and proposes a new playback time to the group.
@@ -167,7 +167,7 @@ func (c AVCoordinatedPlaybackSuspension) End() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCoordinatedPlaybackSuspension/end(proposingNewTime:)
 func (c AVCoordinatedPlaybackSuspension) EndProposingNewTime(time coremedia.CMTime) {
-	objc.Send[objc.ID](c.ID, objc.Sel("endProposingNewTime:"), time)
+	objc.Send[struct{}](c.ID, objc.Sel("endProposingNewTime:"), time)
 }
 
 // The time the suspension begins.

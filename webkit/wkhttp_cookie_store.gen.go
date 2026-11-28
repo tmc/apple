@@ -195,7 +195,7 @@ func NewHTTPCookieStore() WKHTTPCookieStore {
 // [HTTPCookie]: https://developer.apple.com/documentation/Foundation/HTTPCookie
 func (h WKHTTPCookieStore) GetAllCookies(completionHandler NSHTTPCookieArrayHandler) {
 	_block0, _ := NewNSHTTPCookieArrayBlock(completionHandler)
-	objc.Send[objc.ID](h.ID, objc.Sel("getAllCookies:"), _block0)
+	objc.Send[struct{}](h.ID, objc.Sel("getAllCookies:"), _block0)
 }
 
 // Adds a cookie to the cookie store.
@@ -209,7 +209,7 @@ func (h WKHTTPCookieStore) GetAllCookies(completionHandler NSHTTPCookieArrayHand
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/setCookie(_:completionHandler:)
 func (h WKHTTPCookieStore) SetCookieCompletionHandler(cookie foundation.NSHTTPCookie, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](h.ID, objc.Sel("setCookie:completionHandler:"), cookie, _block1)
+	objc.Send[struct{}](h.ID, objc.Sel("setCookie:completionHandler:"), cookie, _block1)
 }
 
 // Deletes the specified cookie.
@@ -223,7 +223,7 @@ func (h WKHTTPCookieStore) SetCookieCompletionHandler(cookie foundation.NSHTTPCo
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/delete(_:completionHandler:)
 func (h WKHTTPCookieStore) DeleteCookieCompletionHandler(cookie foundation.NSHTTPCookie, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](h.ID, objc.Sel("deleteCookie:completionHandler:"), cookie, _block1)
+	objc.Send[struct{}](h.ID, objc.Sel("deleteCookie:completionHandler:"), cookie, _block1)
 }
 
 // Returns a cookie policy that indicates whether the cookie store allows
@@ -240,7 +240,7 @@ func (h WKHTTPCookieStore) DeleteCookieCompletionHandler(cookie foundation.NSHTT
 // [WKHTTPCookieStore.CookiePolicy]: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/CookiePolicy
 func (h WKHTTPCookieStore) GetCookiePolicy(completionHandler WKCookiePolicyHandler) {
 	_block0, _ := NewWKCookiePolicyBlock(completionHandler)
-	objc.Send[objc.ID](h.ID, objc.Sel("getCookiePolicy:"), _block0)
+	objc.Send[struct{}](h.ID, objc.Sel("getCookiePolicy:"), _block0)
 }
 
 // Sets a cookie policy that indicates whether the cookie store allows cookie
@@ -254,7 +254,7 @@ func (h WKHTTPCookieStore) GetCookiePolicy(completionHandler WKCookiePolicyHandl
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/setCookiePolicy(_:completionHandler:)
 func (h WKHTTPCookieStore) SetCookiePolicyCompletionHandler(policy WKCookiePolicy, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](h.ID, objc.Sel("setCookiePolicy:completionHandler:"), policy, _block1)
+	objc.Send[struct{}](h.ID, objc.Sel("setCookiePolicy:completionHandler:"), policy, _block1)
 }
 
 // Adds an observer to the cookie store.
@@ -265,7 +265,7 @@ func (h WKHTTPCookieStore) SetCookiePolicyCompletionHandler(policy WKCookiePolic
 //
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/add(_:)
 func (h WKHTTPCookieStore) AddObserver(observer WKHTTPCookieStoreObserver) {
-	objc.Send[objc.ID](h.ID, objc.Sel("addObserver:"), observer)
+	objc.Send[struct{}](h.ID, objc.Sel("addObserver:"), observer)
 }
 
 // Removes an observer from the cookie store.
@@ -274,7 +274,7 @@ func (h WKHTTPCookieStore) AddObserver(observer WKHTTPCookieStoreObserver) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/remove(_:)
 func (h WKHTTPCookieStore) RemoveObserver(observer WKHTTPCookieStoreObserver) {
-	objc.Send[objc.ID](h.ID, objc.Sel("removeObserver:"), observer)
+	objc.Send[struct{}](h.ID, objc.Sel("removeObserver:"), observer)
 }
 
 // cookies: An array of cookies to set.
@@ -288,7 +288,7 @@ func (h WKHTTPCookieStore) RemoveObserver(observer WKHTTPCookieStoreObserver) {
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/setCookies(_:completionHandler:)
 func (h WKHTTPCookieStore) SetCookiesCompletionHandler(cookies []foundation.NSHTTPCookie, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](h.ID, objc.Sel("setCookies:completionHandler:"), cookies, _block1)
+	objc.Send[struct{}](h.ID, objc.Sel("setCookies:completionHandler:"), cookies, _block1)
 }
 
 // GetAllCookiesSync is a synchronous wrapper around [WKHTTPCookieStore.GetAllCookies].

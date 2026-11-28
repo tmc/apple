@@ -238,7 +238,7 @@ func (m MPSMatrixSum) InitWithDeviceCountRowsColumnsTranspose(device metal.MTLDe
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSum/encode(to:sourceMatrices:resultMatrix:scale:offsetVector:biasVector:start:)
 func (m MPSMatrixSum) EncodeToCommandBufferSourceMatricesResultMatrixScaleVectorOffsetVectorBiasVectorStartIndex(buffer metal.MTLCommandBuffer, sourceMatrices []MPSMatrix, resultMatrix IMPSMatrix, scaleVector IMPSVector, offsetVector IMPSVector, biasVector IMPSVector, startIndex uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrices:resultMatrix:scaleVector:offsetVector:biasVector:startIndex:"), buffer, objectivec.IObjectSliceToNSArray(sourceMatrices), resultMatrix, scaleVector, offsetVector, biasVector, startIndex)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrices:resultMatrix:scaleVector:offsetVector:biasVector:startIndex:"), buffer, objectivec.IObjectSliceToNSArray(sourceMatrices), resultMatrix, scaleVector, offsetVector, biasVector, startIndex)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSum/neuronType()
@@ -249,7 +249,7 @@ func (m MPSMatrixSum) NeuronType() MPSCNNNeuronType {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSum/setNeuronType(_:parameterA:parameterB:parameterC:)
 func (m MPSMatrixSum) SetNeuronTypeParameterAParameterBParameterC(neuronType MPSCNNNeuronType, parameterA float32, parameterB float32, parameterC float32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
+	objc.Send[struct{}](m.ID, objc.Sel("setNeuronType:parameterA:parameterB:parameterC:"), neuronType, parameterA, parameterB, parameterC)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSum/columns

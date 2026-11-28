@@ -145,7 +145,7 @@ func (f VNFaceLandmarks) RequestRevision() uint {
 	return rv
 }
 func (f VNFaceLandmarks) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A confidence estimate for the detected landmarks.

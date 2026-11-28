@@ -310,7 +310,7 @@ func NewURLConnectionWithRequestDelegateStartImmediately(request INSURLRequest, 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/start()
 func (u NSURLConnection) Start() {
-	objc.Send[objc.ID](u.ID, objc.Sel("start"))
+	objc.Send[struct{}](u.ID, objc.Sel("start"))
 }
 
 // Cancels an asynchronous load of a request.
@@ -323,7 +323,7 @@ func (u NSURLConnection) Start() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/cancel()
 func (u NSURLConnection) Cancel() {
-	objc.Send[objc.ID](u.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](u.ID, objc.Sel("cancel"))
 }
 
 // Determines the run loop and mode that the connection uses to call methods
@@ -350,7 +350,7 @@ func (u NSURLConnection) Cancel() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/schedule(in:forMode:)
 func (u NSURLConnection) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](u.ID, objc.Sel("scheduleInRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
+	objc.Send[struct{}](u.ID, objc.Sel("scheduleInRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }
 
 // Determines the operation queue that is used to call methods on the
@@ -374,7 +374,7 @@ func (u NSURLConnection) ScheduleInRunLoopForMode(aRunLoop INSRunLoop, mode NSRu
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/setDelegateQueue(_:)
 func (u NSURLConnection) SetDelegateQueue(queue INSOperationQueue) {
-	objc.Send[objc.ID](u.ID, objc.Sel("setDelegateQueue:"), queue)
+	objc.Send[struct{}](u.ID, objc.Sel("setDelegateQueue:"), queue)
 }
 
 // Causes the connection to stop calling delegate methods in the specified run
@@ -401,7 +401,7 @@ func (u NSURLConnection) SetDelegateQueue(queue INSOperationQueue) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURLConnection/unschedule(from:forMode:)
 func (u NSURLConnection) UnscheduleFromRunLoopForMode(aRunLoop INSRunLoop, mode NSRunLoopMode) {
-	objc.Send[objc.ID](u.ID, objc.Sel("unscheduleFromRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
+	objc.Send[struct{}](u.ID, objc.Sel("unscheduleFromRunLoop:forMode:"), aRunLoop, objc.String(string(mode)))
 }
 
 // Returns whether a request can be handled based on a preflight evaluation.

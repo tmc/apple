@@ -328,7 +328,7 @@ func (t Thread) InitWithTargetSelectorObject(target objectivec.IObject, selector
 //
 // [NSWillBecomeMultiThreaded]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSWillBecomeMultiThreaded
 func (t Thread) Start() {
-	objc.Send[objc.ID](t.ID, objc.Sel("start"))
+	objc.Send[struct{}](t.ID, objc.Sel("start"))
 }
 
 // The main entry point routine for the thread.
@@ -346,7 +346,7 @@ func (t Thread) Start() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Thread/main()
 func (t Thread) Main() {
-	objc.Send[objc.ID](t.ID, objc.Sel("main"))
+	objc.Send[struct{}](t.ID, objc.Sel("main"))
 }
 
 // Changes the cancelled state of the receiver to indicate that it should
@@ -365,7 +365,7 @@ func (t Thread) Main() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Thread/cancel()
 func (t Thread) Cancel() {
-	objc.Send[objc.ID](t.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](t.ID, objc.Sel("cancel"))
 }
 
 // See: https://developer.apple.com/documentation/Foundation/Thread/init(block:)
@@ -400,7 +400,7 @@ func (t Thread) InitWithBlock(block VoidHandler) Thread {
 //
 // [NSWillBecomeMultiThreaded]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSWillBecomeMultiThreaded
 func (_ThreadClass ThreadClass) DetachNewThreadSelectorToTargetWithObject(selector objc.SEL, target objectivec.IObject, argument objectivec.IObject) {
-	objc.Send[objc.ID](objc.ID(_ThreadClass.class), objc.Sel("detachNewThreadSelector:toTarget:withObject:"), selector, target, argument)
+	objc.Send[struct{}](objc.ID(_ThreadClass.class), objc.Sel("detachNewThreadSelector:toTarget:withObject:"), selector, target, argument)
 }
 
 // Blocks the current thread until the time specified.
@@ -413,7 +413,7 @@ func (_ThreadClass ThreadClass) DetachNewThreadSelectorToTargetWithObject(select
 //
 // See: https://developer.apple.com/documentation/Foundation/Thread/sleep(until:)
 func (_ThreadClass ThreadClass) SleepUntilDate(date INSDate) {
-	objc.Send[objc.ID](objc.ID(_ThreadClass.class), objc.Sel("sleepUntilDate:"), date)
+	objc.Send[struct{}](objc.ID(_ThreadClass.class), objc.Sel("sleepUntilDate:"), date)
 }
 
 // Sleeps the thread for a given time interval.
@@ -426,7 +426,7 @@ func (_ThreadClass ThreadClass) SleepUntilDate(date INSDate) {
 //
 // See: https://developer.apple.com/documentation/Foundation/Thread/sleep(forTimeInterval:)
 func (_ThreadClass ThreadClass) SleepForTimeInterval(ti float64) {
-	objc.Send[objc.ID](objc.ID(_ThreadClass.class), objc.Sel("sleepForTimeInterval:"), ti)
+	objc.Send[struct{}](objc.ID(_ThreadClass.class), objc.Sel("sleepForTimeInterval:"), ti)
 }
 
 // Terminates the current thread.
@@ -447,7 +447,7 @@ func (_ThreadClass ThreadClass) SleepForTimeInterval(ti float64) {
 //
 // [NSThreadWillExit]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSThreadWillExit
 func (_ThreadClass ThreadClass) Exit() {
-	objc.Send[objc.ID](objc.ID(_ThreadClass.class), objc.Sel("exit"))
+	objc.Send[struct{}](objc.ID(_ThreadClass.class), objc.Sel("exit"))
 }
 
 // Returns whether the application is multithreaded.
@@ -516,7 +516,7 @@ func (_ThreadClass ThreadClass) SetThreadPriority(p float64) bool {
 // See: https://developer.apple.com/documentation/Foundation/Thread/detachNewThread(_:)
 func (_ThreadClass ThreadClass) DetachNewThreadWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](objc.ID(_ThreadClass.class), objc.Sel("detachNewThreadWithBlock:"), _block0)
+	objc.Send[struct{}](objc.ID(_ThreadClass.class), objc.Sel("detachNewThreadWithBlock:"), _block0)
 }
 
 // A Boolean value that indicates whether the receiver is executing.

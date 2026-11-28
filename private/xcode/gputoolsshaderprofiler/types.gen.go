@@ -12,10 +12,6 @@ type DYShaderProfilerTiming struct {
 	Field4 float64
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // SBALUTargetBlockInfo
 type SBALUTargetBlockInfo struct {
 }

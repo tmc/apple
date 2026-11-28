@@ -169,7 +169,7 @@ func (g GTMTLReplaySharedBlitBuffer) BufferWithLengthAlignment(length uint64, al
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplaySharedBlitBuffer) ClearCommandBuffer() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("clearCommandBuffer"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("clearCommandBuffer"))
 }
 func (g GTMTLReplaySharedBlitBuffer) CommandBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commandBuffer"))
@@ -196,7 +196,7 @@ func (g GTMTLReplaySharedBlitBuffer) CommitCommandBufferWithLog(log objectivec.I
 	return rv
 }
 func (g GTMTLReplaySharedBlitBuffer) ReleaseBuffer() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseBuffer"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("releaseBuffer"))
 }
 func (g GTMTLReplaySharedBlitBuffer) RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("renderCommandEncoderWithDescriptor:"), descriptor)

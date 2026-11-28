@@ -200,14 +200,14 @@ func (g GTMioHeatmapImpl) QuadLocationForPixelXPixelYSlice(x uint64, y uint64, s
 	return rv
 }
 func (g GTMioHeatmapImpl) SetPixelToQuadLocMap(map_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setPixelToQuadLocMap:"), map_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPixelToQuadLocMap:"), map_)
 }
 func (g GTMioHeatmapImpl) ThreadPositionForPixelXPixelYSliceXYZ(x uint64, y uint64, slice uint64, x2 *uint32, y2 *uint32, z *uint32) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("threadPositionForPixelX:pixelY:slice:x:y:z:"), x, y, slice, x2, y2, z)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("threadPositionForPixelX:pixelY:slice:x:y:z:"), x, y, slice, unsafe.Pointer(x2), unsafe.Pointer(y2), unsafe.Pointer(z))
 	return rv
 }
 func (g GTMioHeatmapImpl) ThreadRangeForPixelXPixelYSliceMinXMaxXMinYMaxYMinZMaxZ(x uint64, y uint64, slice uint64, x2 *uint32, x3 *uint32, y2 *uint32, y3 *uint32, z *uint32, z2 *uint32) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("threadRangeForPixelX:pixelY:slice:minX:maxX:minY:maxY:minZ:maxZ:"), x, y, slice, x2, x3, y2, y3, z, z2)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("threadRangeForPixelX:pixelY:slice:minX:maxX:minY:maxY:minZ:maxZ:"), x, y, slice, unsafe.Pointer(x2), unsafe.Pointer(x3), unsafe.Pointer(y2), unsafe.Pointer(y3), unsafe.Pointer(z), unsafe.Pointer(z2))
 	return rv
 }
 func (g GTMioHeatmapImpl) ValueForPixelXPixelYSlice(x uint64, y uint64, slice uint64) uint64 {

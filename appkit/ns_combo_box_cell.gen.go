@@ -379,7 +379,7 @@ func NewComboBoxCellWithCoder(coder foundation.INSCoder) NSComboBoxCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/addItems(withObjectValues:)
 func (c NSComboBoxCell) AddItemsWithObjectValues(objects foundation.INSArray) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addItemsWithObjectValues:"), objects)
+	objc.Send[struct{}](c.ID, objc.Sel("addItemsWithObjectValues:"), objects)
 }
 
 // Adds the specified object to the internal item list.
@@ -392,7 +392,7 @@ func (c NSComboBoxCell) AddItemsWithObjectValues(objects foundation.INSArray) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/addItem(withObjectValue:)
 func (c NSComboBoxCell) AddItemWithObjectValue(object objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addItemWithObjectValue:"), object)
+	objc.Send[struct{}](c.ID, objc.Sel("addItemWithObjectValue:"), object)
 }
 
 // Inserts an object at the specified location in the internal item list.
@@ -409,7 +409,7 @@ func (c NSComboBoxCell) AddItemWithObjectValue(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/insertItem(withObjectValue:at:)
 func (c NSComboBoxCell) InsertItemWithObjectValueAtIndex(object objectivec.IObject, index int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("insertItemWithObjectValue:atIndex:"), object, index)
+	objc.Send[struct{}](c.ID, objc.Sel("insertItemWithObjectValue:atIndex:"), object, index)
 }
 
 // Removes all items from the combo box’s internal item list.
@@ -420,7 +420,7 @@ func (c NSComboBoxCell) InsertItemWithObjectValueAtIndex(object objectivec.IObje
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/removeAllItems()
 func (c NSComboBoxCell) RemoveAllItems() {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeAllItems"))
+	objc.Send[struct{}](c.ID, objc.Sel("removeAllItems"))
 }
 
 // Removes the object at the specified location from the combo box’s
@@ -437,7 +437,7 @@ func (c NSComboBoxCell) RemoveAllItems() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/removeItem(at:)
 func (c NSComboBoxCell) RemoveItemAtIndex(index int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeItemAtIndex:"), index)
+	objc.Send[struct{}](c.ID, objc.Sel("removeItemAtIndex:"), index)
 }
 
 // Removes all occurrences of the specified object from the combo box’s
@@ -452,7 +452,7 @@ func (c NSComboBoxCell) RemoveItemAtIndex(index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/removeItem(withObjectValue:)
 func (c NSComboBoxCell) RemoveItemWithObjectValue(object objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeItemWithObjectValue:"), object)
+	objc.Send[struct{}](c.ID, objc.Sel("removeItemWithObjectValue:"), object)
 }
 
 // Searches the combo box’s internal item list for the given object and
@@ -514,7 +514,7 @@ func (c NSComboBoxCell) ItemObjectValueAtIndex(index int) objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/noteNumberOfItemsChanged()
 func (c NSComboBoxCell) NoteNumberOfItemsChanged() {
-	objc.Send[objc.ID](c.ID, objc.Sel("noteNumberOfItemsChanged"))
+	objc.Send[struct{}](c.ID, objc.Sel("noteNumberOfItemsChanged"))
 }
 
 // Marks the combo box as needing redisplay, so that it will reload the data
@@ -522,7 +522,7 @@ func (c NSComboBoxCell) NoteNumberOfItemsChanged() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/reloadData()
 func (c NSComboBoxCell) ReloadData() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reloadData"))
+	objc.Send[struct{}](c.ID, objc.Sel("reloadData"))
 }
 
 // Scrolls the combo box’s pop-up list vertically so that the item at the
@@ -536,7 +536,7 @@ func (c NSComboBoxCell) ReloadData() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/scrollItemAtIndexToTop(_:)
 func (c NSComboBoxCell) ScrollItemAtIndexToTop(index int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("scrollItemAtIndexToTop:"), index)
+	objc.Send[struct{}](c.ID, objc.Sel("scrollItemAtIndexToTop:"), index)
 }
 
 // Scrolls the combo box’s pop-up list vertically so that the item at the
@@ -550,7 +550,7 @@ func (c NSComboBoxCell) ScrollItemAtIndexToTop(index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSComboBoxCell/scrollItemAtIndexToVisible(_:)
 func (c NSComboBoxCell) ScrollItemAtIndexToVisible(index int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("scrollItemAtIndexToVisible:"), index)
+	objc.Send[struct{}](c.ID, objc.Sel("scrollItemAtIndexToVisible:"), index)
 }
 
 // Deselects the pop-up list item at the given index if it’s selected.
@@ -566,7 +566,7 @@ func (c NSComboBoxCell) ScrollItemAtIndexToVisible(index int) {
 //
 // [selectionDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSComboBox/selectionDidChangeNotification
 func (c NSComboBoxCell) DeselectItemAtIndex(index int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("deselectItemAtIndex:"), index)
+	objc.Send[struct{}](c.ID, objc.Sel("deselectItemAtIndex:"), index)
 }
 
 // Selects the pop-up list row at the given index.
@@ -585,7 +585,7 @@ func (c NSComboBoxCell) DeselectItemAtIndex(index int) {
 // [Combo Box Programming Topics]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ComboBox/ComboBox.html#//apple_ref/doc/uid/10000020i
 // [selectionDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSComboBox/selectionDidChangeNotification
 func (c NSComboBoxCell) SelectItemAtIndex(index int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("selectItemAtIndex:"), index)
+	objc.Send[struct{}](c.ID, objc.Sel("selectItemAtIndex:"), index)
 }
 
 // Selects the first pop-up list item that corresponds to the specified
@@ -607,7 +607,7 @@ func (c NSComboBoxCell) SelectItemAtIndex(index int) {
 // [Setting the Combo Box’s Value]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ComboBox/Tasks/SettingComboBoxValue.html#//apple_ref/doc/uid/20000256
 // [selectionDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSComboBox/selectionDidChangeNotification
 func (c NSComboBoxCell) SelectItemWithObjectValue(object objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("selectItemWithObjectValue:"), object)
+	objc.Send[struct{}](c.ID, objc.Sel("selectItemWithObjectValue:"), object)
 }
 
 // Returns a string from the combo box’s pop-up list that starts with the

@@ -100,7 +100,7 @@ func NewDVTProcessorTraceRecorderConfigurationWithCoder(coder objectivec.IObject
 }
 
 func (d DVTProcessorTraceRecorderConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DVTProcessorTraceRecorderConfiguration) InitWithCoder(coder foundation.INSCoder) DVTProcessorTraceRecorderConfiguration {
 	rv := objc.SendIfResponds[DVTProcessorTraceRecorderConfiguration](d.ID, objc.Sel("initWithCoder:"), coder)

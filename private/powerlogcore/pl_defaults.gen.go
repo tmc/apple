@@ -258,34 +258,34 @@ func (_PLDefaultsClass PLDefaultsClass) OldFullMode() bool {
 	return rv
 }
 func (_PLDefaultsClass PLDefaultsClass) RegisterEPLNotificationWithQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("registerEPLNotificationWithQueue:"), queue)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("registerEPLNotificationWithQueue:"), queue)
 }
 func (_PLDefaultsClass PLDefaultsClass) ResetUserDefaultCacheForKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("resetUserDefaultCacheForKey:"), key)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("resetUserDefaultCacheForKey:"), key)
 }
 func (_PLDefaultsClass PLDefaultsClass) ResetUserDefaultCacheForKeyForApplicationID(key objectivec.IObject, id objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("resetUserDefaultCacheForKey:forApplicationID:"), key, id)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("resetUserDefaultCacheForKey:forApplicationID:"), key, id)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetClassDebugEnabled(class objc.Class, enabled bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("setClass:debugEnabled:"), class, enabled)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setClass:debugEnabled:"), class, enabled)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetClassDebugEnabledForKey(class objc.Class, enabled bool, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("setClass:debugEnabled:forKey:"), class, enabled, key)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setClass:debugEnabled:forKey:"), class, enabled, key)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetClassNameDebugEnabled(name objectivec.IObject, enabled bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("setClassName:debugEnabled:"), name, enabled)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setClassName:debugEnabled:"), name, enabled)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetClassNameDebugEnabledForKey(name objectivec.IObject, enabled bool, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("setClassName:debugEnabled:forKey:"), name, enabled, key)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setClassName:debugEnabled:forKey:"), name, enabled, key)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetObjectForKey(object objectivec.IObject, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("setObject:forKey:"), object, key)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setObject:forKey:"), object, key)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetObjectForKeyForApplicationIDSaveToDisk(object objectivec.IObject, key objectivec.IObject, id objectivec.IObject, disk bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("setObject:forKey:forApplicationID:saveToDisk:"), object, key, id, disk)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setObject:forKey:forApplicationID:saveToDisk:"), object, key, id, disk)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetObjectForKeySaveToDisk(object objectivec.IObject, key objectivec.IObject, disk bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("setObject:forKey:saveToDisk:"), object, key, disk)
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setObject:forKey:saveToDisk:"), object, key, disk)
 }
 func (_PLDefaultsClass PLDefaultsClass) SharedDefaults() PLDefaults {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("sharedDefaults"))

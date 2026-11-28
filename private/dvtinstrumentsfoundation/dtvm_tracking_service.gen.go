@@ -123,24 +123,24 @@ func (d DTVMTrackingService) ConfigureLaunchEnvironment(environment objectivec.I
 	return objectivec.Object{ID: rv}
 }
 func (d DTVMTrackingService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTVMTrackingService) RequestVMSnapshot() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestVMSnapshot"))
 	return objectivec.Object{ID: rv}
 }
 func (d DTVMTrackingService) SetTargetPidReferenceDate(pid objectivec.IObject, date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTargetPid:referenceDate:"), pid, date)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTargetPid:referenceDate:"), pid, date)
 }
 func (d DTVMTrackingService) StartTracking() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startTracking"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startTracking"))
 }
 func (d DTVMTrackingService) StopTracking() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopTracking"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopTracking"))
 }
 
 func (_DTVMTrackingServiceClass DTVMTrackingServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTVMTrackingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTVMTrackingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTVMTrackingService) DebugDescription() string {

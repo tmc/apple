@@ -152,7 +152,7 @@ func NewCaptureMTLIOCommandQueueWithBaseObjectCaptureDevice(object objectivec.IO
 }
 
 func (c CaptureMTLIOCommandQueue) Barrier() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrier"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrier"))
 }
 func (c CaptureMTLIOCommandQueue) CommandBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commandBuffer"))
@@ -163,14 +163,14 @@ func (c CaptureMTLIOCommandQueue) CommandBufferWithUnretainedReferences() object
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIOCommandQueue) EnqueueBarrier() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enqueueBarrier"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enqueueBarrier"))
 }
 func (c CaptureMTLIOCommandQueue) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIOCommandQueue) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIOCommandQueue) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLIOCommandQueue {
 	rv := objc.SendIfResponds[CaptureMTLIOCommandQueue](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

@@ -278,11 +278,11 @@ func (o GPURawCounterSourceProtocolObject) ResetRawDataPostProcessor() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("resetRawDataPostProcessor"))
 }
 func (o GPURawCounterSourceProtocolObject) RingBufferInfoAtIndexBaseSizeDataOffsetDataSize(index uint32, base *int8, size *uint32, offset *uint32, size2 *uint32) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:"), index, base, size, offset, size2)
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2))
 	return rv
 }
 func (o GPURawCounterSourceProtocolObject) RingBufferInfoAtIndexBaseSizeDataOffsetDataSizeError(index uint32, base *int8, size *uint32, offset *uint32, size2 *uint32) (bool, error) {
-	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, size, offset, size2)
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2))
 	if err != nil {
 		return false, err
 	}

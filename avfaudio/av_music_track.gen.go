@@ -188,8 +188,8 @@ type IAVMusicTrack interface {
 	LengthInBeats() AVMusicTimeStamp
 	SetLengthInBeats(value AVMusicTimeStamp)
 	// The total duration of the track, in seconds.
-	LengthInSeconds() foundation.NSTimeInterval
-	SetLengthInSeconds(value foundation.NSTimeInterval)
+	LengthInSeconds() foundation.TimeInterval
+	SetLengthInSeconds(value foundation.TimeInterval)
 
 	// Topic: Configuring the Track Destinations
 
@@ -278,7 +278,7 @@ func NewMusicTrack() AVMusicTrack {
 //
 // [AVMIDIMetaEvent.EventType]: https://developer.apple.com/documentation/AVFAudio/AVMIDIMetaEvent/EventType
 func (m AVMusicTrack) AddEventAtBeat(event IAVMusicEvent, beat AVMusicTimeStamp) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addEvent:atBeat:"), event, beat)
+	objc.Send[struct{}](m.ID, objc.Sel("addEvent:atBeat:"), event, beat)
 }
 
 // Moves the beat location of all events in the given beat range by the amount
@@ -290,7 +290,7 @@ func (m AVMusicTrack) AddEventAtBeat(event IAVMusicEvent, beat AVMusicTimeStamp)
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicTrack/moveEvents(in:by:)
 func (m AVMusicTrack) MoveEventsInRangeByAmount(range_ AVBeatRange, beatAmount AVMusicTimeStamp) {
-	objc.Send[objc.ID](m.ID, objc.Sel("moveEventsInRange:byAmount:"), range_, beatAmount)
+	objc.Send[struct{}](m.ID, objc.Sel("moveEventsInRange:byAmount:"), range_, beatAmount)
 }
 
 // Removes all events in the given beat range from the music track.
@@ -303,7 +303,7 @@ func (m AVMusicTrack) MoveEventsInRangeByAmount(range_ AVBeatRange, beatAmount A
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicTrack/clearEvents(in:)
 func (m AVMusicTrack) ClearEventsInRange(range_ AVBeatRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("clearEventsInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("clearEventsInRange:"), range_)
 }
 
 // Splices all events in the beat range from the music track.
@@ -317,7 +317,7 @@ func (m AVMusicTrack) ClearEventsInRange(range_ AVBeatRange) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicTrack/cutEvents(in:)
 func (m AVMusicTrack) CutEventsInRange(range_ AVBeatRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("cutEventsInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("cutEventsInRange:"), range_)
 }
 
 // Copies the events from the source track and splices them into the current
@@ -336,7 +336,7 @@ func (m AVMusicTrack) CutEventsInRange(range_ AVBeatRange) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicTrack/copyEvents(in:from:insertAt:)
 func (m AVMusicTrack) CopyEventsInRangeFromTrackInsertAtBeat(range_ AVBeatRange, sourceTrack IAVMusicTrack, insertStartBeat AVMusicTimeStamp) {
-	objc.Send[objc.ID](m.ID, objc.Sel("copyEventsInRange:fromTrack:insertAtBeat:"), range_, sourceTrack, insertStartBeat)
+	objc.Send[struct{}](m.ID, objc.Sel("copyEventsInRange:fromTrack:insertAtBeat:"), range_, sourceTrack, insertStartBeat)
 }
 
 // Copies the events from the source track and merges them into the current
@@ -356,7 +356,7 @@ func (m AVMusicTrack) CopyEventsInRangeFromTrackInsertAtBeat(range_ AVBeatRange,
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicTrack/copyAndMergeEvents(in:from:mergeAt:)
 func (m AVMusicTrack) CopyAndMergeEventsInRangeFromTrackMergeAtBeat(range_ AVBeatRange, sourceTrack IAVMusicTrack, mergeStartBeat AVMusicTimeStamp) {
-	objc.Send[objc.ID](m.ID, objc.Sel("copyAndMergeEventsInRange:fromTrack:mergeAtBeat:"), range_, sourceTrack, mergeStartBeat)
+	objc.Send[struct{}](m.ID, objc.Sel("copyAndMergeEventsInRange:fromTrack:mergeAtBeat:"), range_, sourceTrack, mergeStartBeat)
 }
 
 // A Boolean value that indicates whether the track is in a muted state.
@@ -470,11 +470,11 @@ func (m AVMusicTrack) SetLengthInBeats(value AVMusicTimeStamp) {
 // calculated length.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicTrack/lengthInSeconds
-func (m AVMusicTrack) LengthInSeconds() foundation.NSTimeInterval {
+func (m AVMusicTrack) LengthInSeconds() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("lengthInSeconds"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (m AVMusicTrack) SetLengthInSeconds(value foundation.NSTimeInterval) {
+func (m AVMusicTrack) SetLengthInSeconds(value foundation.TimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setLengthInSeconds:"), value)
 }
 

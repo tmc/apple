@@ -136,7 +136,7 @@ type ISFTranscription interface {
 	// Topic: Deprecated
 
 	// The average pause duration between words, measured in seconds.
-	AveragePauseDuration() foundation.NSTimeInterval
+	AveragePauseDuration() foundation.TimeInterval
 	// The number of words spoken per minute.
 	SpeakingRate() float64
 
@@ -170,7 +170,7 @@ func NewTranscription() SFTranscription {
 }
 
 func (t SFTranscription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The entire transcription of utterances, formatted into a single,
@@ -201,9 +201,9 @@ func (t SFTranscription) Segments() []SFTranscriptionSegment {
 // The average pause duration between words, measured in seconds.
 //
 // See: https://developer.apple.com/documentation/Speech/SFTranscription/averagePauseDuration
-func (t SFTranscription) AveragePauseDuration() foundation.NSTimeInterval {
+func (t SFTranscription) AveragePauseDuration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](t.ID, objc.Sel("averagePauseDuration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of words spoken per minute.

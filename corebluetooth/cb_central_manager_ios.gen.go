@@ -25,7 +25,7 @@ import (
 //
 // [Peripheral Connection Options]: https://developer.apple.com/documentation/CoreBluetooth/peripheral-connection-options
 func (c CBCentralManager) RegisterForConnectionEventsWithOptions(options foundation.INSDictionary) {
-	objc.Send[objc.ID](c.ID, objc.Sel("registerForConnectionEventsWithOptions:"), options)
+	objc.Send[struct{}](c.ID, objc.Sel("registerForConnectionEventsWithOptions:"), options)
 }
 
 // Returns a Boolean that indicates whether the device supports a specific set

@@ -220,7 +220,7 @@ func NewPLArchiveEntryWithStartDateEndDateAndUUID(date objectivec.IObject, date2
 }
 
 func (p PLArchiveEntry) Log() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("log"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("log"))
 }
 func (p PLArchiveEntry) InitWithMetadata(metadata objectivec.IObject) PLArchiveEntry {
 	rv := objc.SendIfResponds[PLArchiveEntry](p.ID, objc.Sel("initWithMetadata:"), metadata)

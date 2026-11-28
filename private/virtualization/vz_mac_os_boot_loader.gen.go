@@ -96,7 +96,7 @@ func NewVZMacOSBootLoader() VZMacOSBootLoader {
 }
 
 func (v VZMacOSBootLoader) _setROMURL(romurl foundation.NSURL) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setROMURL:"), romurl)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setROMURL:"), romurl)
 }
 
 // SetROMURL is an exported wrapper for the private method _setROMURL.

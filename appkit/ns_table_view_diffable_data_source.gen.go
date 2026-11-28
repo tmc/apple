@@ -344,7 +344,7 @@ func (t NSTableViewDiffableDataSource) Snapshot() INSDiffableDataSourceSnapshot 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/applySnapshot(_:animatingDifferences:)
 func (t NSTableViewDiffableDataSource) ApplySnapshotAnimatingDifferences(snapshot INSDiffableDataSourceSnapshot, animatingDifferences bool) {
-	objc.Send[objc.ID](t.ID, objc.Sel("applySnapshot:animatingDifferences:"), snapshot, animatingDifferences)
+	objc.Send[struct{}](t.ID, objc.Sel("applySnapshot:animatingDifferences:"), snapshot, animatingDifferences)
 }
 
 // Updates the UI to reflect the state of the data in the specified snapshot,
@@ -370,7 +370,7 @@ func (t NSTableViewDiffableDataSource) ApplySnapshotAnimatingDifferences(snapsho
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDiffableDataSourceReference/applySnapshot(_:animatingDifferences:completion:)
 func (t NSTableViewDiffableDataSource) ApplySnapshotAnimatingDifferencesCompletion(snapshot INSDiffableDataSourceSnapshot, animatingDifferences bool, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.Send[objc.ID](t.ID, objc.Sel("applySnapshot:animatingDifferences:completion:"), snapshot, animatingDifferences, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("applySnapshot:animatingDifferences:completion:"), snapshot, animatingDifferences, _block2)
 }
 
 // Returns the number of records managed for `aTableView` by the data source
@@ -449,7 +449,7 @@ func (t NSTableViewDiffableDataSource) TableViewAcceptDropRowDropOperation(table
 //
 // [NSDragOperation]: https://developer.apple.com/documentation/AppKit/NSDragOperation
 func (t NSTableViewDiffableDataSource) TableViewDraggingSessionEndedAtPointOperation(tableView INSTableView, session INSDraggingSession, screenPoint corefoundation.CGPoint, operation NSDragOperation) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tableView:draggingSession:endedAtPoint:operation:"), tableView, session, screenPoint, operation)
+	objc.Send[struct{}](t.ID, objc.Sel("tableView:draggingSession:endedAtPoint:operation:"), tableView, session, screenPoint, operation)
 }
 
 // Implement this method to determine when a dragging session will begin.
@@ -476,7 +476,7 @@ func (t NSTableViewDiffableDataSource) TableViewDraggingSessionEndedAtPointOpera
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:draggingSession:willBeginAt:forRowIndexes:)
 func (t NSTableViewDiffableDataSource) TableViewDraggingSessionWillBeginAtPointForRowIndexes(tableView INSTableView, session INSDraggingSession, screenPoint corefoundation.CGPoint, rowIndexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tableView:draggingSession:willBeginAtPoint:forRowIndexes:"), tableView, session, screenPoint, rowIndexes)
+	objc.Send[struct{}](t.ID, objc.Sel("tableView:draggingSession:willBeginAtPoint:forRowIndexes:"), tableView, session, screenPoint, rowIndexes)
 }
 
 // Called by the table view to return the data object associated with the
@@ -546,7 +546,7 @@ func (t NSTableViewDiffableDataSource) TableViewPasteboardWriterForRow(tableView
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:setObjectValue:for:row:)
 func (t NSTableViewDiffableDataSource) TableViewSetObjectValueForTableColumnRow(tableView INSTableView, object objectivec.IObject, tableColumn INSTableColumn, row int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tableView:setObjectValue:forTableColumn:row:"), tableView, object, tableColumn, row)
+	objc.Send[struct{}](t.ID, objc.Sel("tableView:setObjectValue:forTableColumn:row:"), tableView, object, tableColumn, row)
 }
 
 // Called by `aTableView` to indicate that sorting may need to be done.
@@ -565,7 +565,7 @@ func (t NSTableViewDiffableDataSource) TableViewSetObjectValueForTableColumnRow(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:sortDescriptorsDidChange:)
 func (t NSTableViewDiffableDataSource) TableViewSortDescriptorsDidChange(tableView INSTableView, oldDescriptors []foundation.NSSortDescriptor) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tableView:sortDescriptorsDidChange:"), tableView, objectivec.IObjectSliceToNSArray(oldDescriptors))
+	objc.Send[struct{}](t.ID, objc.Sel("tableView:sortDescriptorsDidChange:"), tableView, objectivec.IObjectSliceToNSArray(oldDescriptors))
 }
 
 // Implement this method to allow the table to update dragging items as they
@@ -589,7 +589,7 @@ func (t NSTableViewDiffableDataSource) TableViewSortDescriptorsDidChange(tableVi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableViewDataSource/tableView(_:updateDraggingItemsForDrag:)
 func (t NSTableViewDiffableDataSource) TableViewUpdateDraggingItemsForDrag(tableView INSTableView, draggingInfo NSDraggingInfo) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tableView:updateDraggingItemsForDrag:"), tableView, draggingInfo)
+	objc.Send[struct{}](t.ID, objc.Sel("tableView:updateDraggingItemsForDrag:"), tableView, draggingInfo)
 }
 
 // Used by `aTableView` to determine a valid drop target.

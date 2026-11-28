@@ -157,10 +157,10 @@ func (v VZFramebufferView) ActionForLayerForKey(layer objectivec.IObject, key ob
 	return objectivec.Object{ID: rv}
 }
 func (v VZFramebufferView) FramebufferDidUpdateGraphicsOrientation(framebuffer objectivec.IObject, orientation int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("framebuffer:didUpdateGraphicsOrientation:"), framebuffer, orientation)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("framebuffer:didUpdateGraphicsOrientation:"), framebuffer, orientation)
 }
 func (v VZFramebufferView) FramebufferDidUpdateColorSpace(space objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("framebufferDidUpdateColorSpace:"), space)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("framebufferDidUpdateColorSpace:"), space)
 }
 
 func (v VZFramebufferView) Cursor() appkit.NSCursor {

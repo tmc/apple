@@ -177,7 +177,7 @@ func (g NSGridCell) InitWithCoder(coder foundation.INSCoder) NSGridCell {
 	return rv
 }
 func (g NSGridCell) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSGridCell/column

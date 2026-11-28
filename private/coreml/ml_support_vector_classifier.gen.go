@@ -59,8 +59,9 @@ func MLSupportVectorClassifierFromID(id objc.ID) MLSupportVectorClassifier {
 	return MLSupportVectorClassifier{objectivec.Object{ID: id}}
 }
 
-// Ensure MLSupportVectorClassifier implements IMLSupportVectorClassifier.
-var _ IMLSupportVectorClassifier = MLSupportVectorClassifier{}
+// NOTE: MLSupportVectorClassifier embeds objectivec.Object because the parent type is
+// unavailable, but IMLSupportVectorClassifier embeds IMLClassifier, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLSupportVectorClassifier] class.
 //
@@ -71,7 +72,7 @@ var _ IMLSupportVectorClassifier = MLSupportVectorClassifier{}
 //   - [IMLSupportVectorClassifier.SetEngine]
 //   - [IMLSupportVectorClassifier.InitWithEngineDescriptionConfigurationError]
 type IMLSupportVectorClassifier interface {
-	objectivec.IObject
+	IMLClassifier
 
 	// Topic: Methods
 

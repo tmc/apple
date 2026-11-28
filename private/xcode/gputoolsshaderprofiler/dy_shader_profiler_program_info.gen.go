@@ -220,7 +220,7 @@ func NewDYShaderProfilerProgramInfoWithCoder(coder objectivec.IObject) DYShaderP
 }
 
 func (d DYShaderProfilerProgramInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderProfilerProgramInfo) InitWithCoder(coder foundation.INSCoder) DYShaderProfilerProgramInfo {
 	rv := objc.SendIfResponds[DYShaderProfilerProgramInfo](d.ID, objc.Sel("initWithCoder:"), coder)

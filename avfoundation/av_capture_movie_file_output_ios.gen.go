@@ -51,7 +51,7 @@ func (c AVCaptureMovieFileOutput) RecordsVideoOrientationAndMirroringChangesAsMe
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureMovieFileOutput/setRecordsVideoOrientationAndMirroringChangesAsMetadataTrack(_:for:)
 func (c AVCaptureMovieFileOutput) SetRecordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection(doRecordChanges bool, connection IAVCaptureConnection) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setRecordsVideoOrientationAndMirroringChanges:asMetadataTrackForConnection:"), doRecordChanges, connection)
+	objc.Send[struct{}](c.ID, objc.Sel("setRecordsVideoOrientationAndMirroringChanges:asMetadataTrackForConnection:"), doRecordChanges, connection)
 }
 
 // The video codecs types the output supports for recording movie files.

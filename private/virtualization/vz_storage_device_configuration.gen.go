@@ -127,7 +127,7 @@ func (v VZStorageDeviceConfiguration) CanInitWithAttachment() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_initWithAttachment:"))
 }
 func (v VZStorageDeviceConfiguration) _setAttachment(attachment objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setAttachment:"), attachment)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setAttachment:"), attachment)
 }
 
 // SetAttachment is an exported wrapper for the private method _setAttachment.

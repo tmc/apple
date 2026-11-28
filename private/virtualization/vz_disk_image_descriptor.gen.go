@@ -131,7 +131,7 @@ func (v VZDiskImageDescriptor) BackendType() int64 {
 	return rv
 }
 func (v VZDiskImageDescriptor) SetBackendType(type_ int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setBackendType:"), type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setBackendType:"), type_)
 }
 func (v VZDiskImageDescriptor) InitWithURL(url foundation.NSURL) VZDiskImageDescriptor {
 	rv := objc.SendIfResponds[VZDiskImageDescriptor](v.ID, objc.Sel("initWithURL:"), url)

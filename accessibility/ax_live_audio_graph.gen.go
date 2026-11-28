@@ -96,14 +96,14 @@ func NewAXLiveAudioGraph() AXLiveAudioGraph {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXLiveAudioGraph/start()
 func (_AXLiveAudioGraphClass AXLiveAudioGraphClass) Start() {
-	objc.Send[objc.ID](objc.ID(_AXLiveAudioGraphClass.class), objc.Sel("start"))
+	objc.Send[struct{}](objc.ID(_AXLiveAudioGraphClass.class), objc.Sel("start"))
 }
 
 // Ends the live audio graph session.
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXLiveAudioGraph/stop()
 func (_AXLiveAudioGraphClass AXLiveAudioGraphClass) Stop() {
-	objc.Send[objc.ID](objc.ID(_AXLiveAudioGraphClass.class), objc.Sel("stop"))
+	objc.Send[struct{}](objc.ID(_AXLiveAudioGraphClass.class), objc.Sel("stop"))
 }
 
 // Sets the pitch of the audio graph’s tone.
@@ -114,5 +114,5 @@ func (_AXLiveAudioGraphClass AXLiveAudioGraphClass) Stop() {
 //
 // See: https://developer.apple.com/documentation/Accessibility/AXLiveAudioGraph/updateValue(_:)
 func (_AXLiveAudioGraphClass AXLiveAudioGraphClass) UpdateValue(value float64) {
-	objc.Send[objc.ID](objc.ID(_AXLiveAudioGraphClass.class), objc.Sel("updateValue:"), value)
+	objc.Send[struct{}](objc.ID(_AXLiveAudioGraphClass.class), objc.Sel("updateValue:"), value)
 }

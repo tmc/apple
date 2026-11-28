@@ -214,7 +214,7 @@ func (c CKAllowedSharingOptions) InitWithCoder(coder foundation.INSCoder) CKAllo
 	return rv
 }
 func (c CKAllowedSharingOptions) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The permission option the system uses to control whether a user can share

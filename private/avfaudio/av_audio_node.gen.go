@@ -190,7 +190,7 @@ func (a AVAudioNode) DestinationForMixerBus(mixer objectivec.IObject, bus uint64
 	return objectivec.Object{ID: rv}
 }
 func (a AVAudioNode) DidAttachToEngine(engine objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("didAttachToEngine:"), engine)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("didAttachToEngine:"), engine)
 }
 func (a AVAudioNode) DidDetachFromEngineError(engine objectivec.IObject) error {
 	var errorPtr objc.ID
@@ -239,41 +239,41 @@ func (a AVAudioNode) SetInputFormatForBus(format objectivec.IObject, bus uint64)
 	return rv
 }
 func (a AVAudioNode) SetNumberOfInputs(inputs uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setNumberOfInputs:"), inputs)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setNumberOfInputs:"), inputs)
 }
 func (a AVAudioNode) SetNumberOfOutputs(outputs uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setNumberOfOutputs:"), outputs)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setNumberOfOutputs:"), outputs)
 }
 func (a AVAudioNode) SetObstruction(obstruction float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setObstruction:"), obstruction)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setObstruction:"), obstruction)
 }
 func (a AVAudioNode) SetOcclusion(occlusion float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setOcclusion:"), occlusion)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setOcclusion:"), occlusion)
 }
 func (a AVAudioNode) SetOutputFormatForBus(format objectivec.IObject, bus uint64) bool {
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setOutputFormat:forBus:"), format, bus)
 	return rv
 }
 func (a AVAudioNode) SetPan(pan float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPan:"), pan)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPan:"), pan)
 }
 func (a AVAudioNode) SetPointSourceInHeadMode(mode int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setPointSourceInHeadMode:"), mode)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setPointSourceInHeadMode:"), mode)
 }
 func (a AVAudioNode) SetRate(rate float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setRate:"), rate)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRate:"), rate)
 }
 func (a AVAudioNode) SetRenderingAlgorithm(algorithm int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setRenderingAlgorithm:"), algorithm)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setRenderingAlgorithm:"), algorithm)
 }
 func (a AVAudioNode) SetReverbBlend(blend float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setReverbBlend:"), blend)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setReverbBlend:"), blend)
 }
 func (a AVAudioNode) SetSourceMode(mode int64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSourceMode:"), mode)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSourceMode:"), mode)
 }
 func (a AVAudioNode) SetVolume(volume float32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setVolume:"), volume)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setVolume:"), volume)
 }
 func (a AVAudioNode) SourceMode() int64 {
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("sourceMode"))

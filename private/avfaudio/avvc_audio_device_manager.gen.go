@@ -133,7 +133,7 @@ func NewAVVCAudioDeviceManagerWithError() (AVVCAudioDeviceManager, error) {
 }
 
 func (a AVVCAudioDeviceManager) SelectDeviceForActivationMode(mode objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("selectDeviceForActivationMode:"), mode)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("selectDeviceForActivationMode:"), mode)
 }
 func (a AVVCAudioDeviceManager) InitWithActivationContextWithError(context objectivec.IObject) (AVVCAudioDeviceManager, error) {
 	var errorPtr objc.ID
@@ -157,10 +157,10 @@ func (a AVVCAudioDeviceManager) InitWithError() (AVVCAudioDeviceManager, error) 
 }
 
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) BuildAOPAggregateDevice() {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("BuildAOPAggregateDevice"))
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("BuildAOPAggregateDevice"))
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) DestroyAOPAggregateDevice() {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("DestroyAOPAggregateDevice"))
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("DestroyAOPAggregateDevice"))
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetAOPDeviceAggregateID() uint32 {
 	rv := objc.SendIfResponds[uint32](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetAOPDeviceAggregateID"))
@@ -191,14 +191,14 @@ func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetDefaultAudioD
 	return rv
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetDevicesForActivationModeOutRecordDeviceOutPlaybackDevice(mode int64, device *uint32, device2 *uint32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetDevicesForActivationMode:outRecordDevice:outPlaybackDevice:"), mode, device, device2)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetDevicesForActivationMode:outRecordDevice:outPlaybackDevice:"), mode, unsafe.Pointer(device), unsafe.Pointer(device2))
 }
-func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetHALDeviceForBuiltInDeviceOutHALDeviceIDOutHALDeviceUID(device objectivec.IObject, id *uint32, uid []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetHALDeviceForBuiltInDevice:outHALDeviceID:outHALDeviceUID:"), device, id, objectivec.IObjectSliceToNSArray(uid))
+func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetHALDeviceForBuiltInDeviceOutHALDeviceIDOutHALDeviceUID(device objectivec.IObject, id *uint32, uid *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetHALDeviceForBuiltInDevice:outHALDeviceID:outHALDeviceUID:"), device, unsafe.Pointer(id), unsafe.Pointer(uid))
 	return rv
 }
-func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetHALDeviceIdentifiersForDeviceUIDOutHALDeviceUIDOutPluginDeviceUUID(uid objectivec.IObject, uid2 []objectivec.IObject, uuid []objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetHALDeviceIdentifiersForDeviceUID:outHALDeviceUID:outPluginDeviceUUID:"), uid, objectivec.IObjectSliceToNSArray(uid2), objectivec.IObjectSliceToNSArray(uuid))
+func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetHALDeviceIdentifiersForDeviceUIDOutHALDeviceUIDOutPluginDeviceUUID(uid objectivec.IObject, uid2 *objc.ID, uuid *objc.ID) {
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetHALDeviceIdentifiersForDeviceUID:outHALDeviceUID:outPluginDeviceUUID:"), uid, unsafe.Pointer(uid2), unsafe.Pointer(uuid))
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) GetNonAppleBluetoothSpeakerDevice() uint32 {
 	rv := objc.SendIfResponds[uint32](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("GetNonAppleBluetoothSpeakerDevice"))
@@ -249,10 +249,10 @@ func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) IsSiriSupportedE
 	return rv
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) UpdateAOPDeviceID() {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("UpdateAOPDeviceID"))
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("UpdateAOPDeviceID"))
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) AddReporterIDToDevice(id int64, device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("addReporterID:toDevice:"), id, device)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("addReporterID:toDevice:"), id, device)
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) FindHALDeviceUIDFromUUID(uuid objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("findHALDeviceUIDFromUUID:"), uuid)
@@ -308,26 +308,26 @@ func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) IsProcessDeviceI
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) IterateOverProcessObjectList(list VoidHandler) {
 	_block0, _ := NewVoidBlock(list)
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("iterateOverProcessObjectList:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("iterateOverProcessObjectList:"), _block0)
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) RemoveReporterIDFromDevice(id int64, device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("removeReporterID:fromDevice:"), id, device)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("removeReporterID:fromDevice:"), id, device)
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) SetBufferSizeOnDevice(size int32, device objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("setBufferSize:onDevice:"), size, device)
 	return rv
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) SetClientDescriptionKindOnDevice(kind uint32, device uint32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("setClientDescriptionKind:onDevice:"), kind, device)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("setClientDescriptionKind:onDevice:"), kind, device)
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) SetGainOnDevice(gain float32, device uint32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("setGain:onDevice:"), gain, device)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("setGain:onDevice:"), gain, device)
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) SetMuteOnDeviceIsInputDevice(mute bool, device uint32, device2 bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("setMute:onDevice:isInputDevice:"), mute, device, device2)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("setMute:onDevice:isInputDevice:"), mute, device, device2)
 }
 func (_AVVCAudioDeviceManagerClass AVVCAudioDeviceManagerClass) SuppressRecordingIndicator(indicator uint32) {
-	objc.SendIfResponds[objc.ID](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("suppressRecordingIndicator:"), indicator)
+	objc.SendIfResponds[struct{}](objc.ID(_AVVCAudioDeviceManagerClass.class), objc.Sel("suppressRecordingIndicator:"), indicator)
 }
 
 func (a AVVCAudioDeviceManager) InputDeviceID() uint32 {

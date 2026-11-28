@@ -331,7 +331,7 @@ func (r MTLRenderPassDescriptor) GetSamplePositionsCount(positions []MTLSamplePo
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRenderPassDescriptor/setSamplePositions:count:
 func (r MTLRenderPassDescriptor) SetSamplePositionsCount(positions []MTLSamplePosition, count uint) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setSamplePositions:count:"), objc.CArray(positions), count)
+	objc.Send[struct{}](r.ID, objc.Sel("setSamplePositions:count:"), objc.CArray(positions), count)
 }
 
 // Creates a default render pass descriptor.

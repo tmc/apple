@@ -99,5 +99,5 @@ func (_PLValueUtiltiesClass PLValueUtiltiesClass) IsNil(nil_ objectivec.IObject)
 	return rv
 }
 func (_PLValueUtiltiesClass PLValueUtiltiesClass) ResetTimestampFormaterTimezone() {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("resetTimestampFormaterTimezone"))
+	objc.SendIfResponds[struct{}](objc.ID(_PLValueUtiltiesClass.class), objc.Sel("resetTimestampFormaterTimezone"))
 }

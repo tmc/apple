@@ -663,7 +663,7 @@ func (l NSLocale) DisplayNameForKeyValue(key NSLocaleKey, value objectivec.IObje
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (l NSLocale) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the canonical identifier for a given locale identification string.

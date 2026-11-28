@@ -112,10 +112,10 @@ func NewPLAccountingOperatorForTest() PLAccountingOperator {
 }
 
 func (p PLAccountingOperator) StartAccounting() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startAccounting"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startAccounting"))
 }
 func (p PLAccountingOperator) StopAccounting() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopAccounting"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopAccounting"))
 }
 
 func (_PLAccountingOperatorClass PLAccountingOperatorClass) EntryAggregateDefinitionEnergy() objectivec.IObject {

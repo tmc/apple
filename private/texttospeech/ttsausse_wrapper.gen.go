@@ -109,10 +109,10 @@ func NewTTSAUSSEWrapperWithAudioUnit(unit objectivec.IObject) TTSAUSSEWrapper {
 }
 
 func (t TTSAUSSEWrapper) CancelSpeechRequest() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("cancelSpeechRequest"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("cancelSpeechRequest"))
 }
 func (t TTSAUSSEWrapper) SynthesizeSpeechRequest(request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("synthesizeSpeechRequest:"), request)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("synthesizeSpeechRequest:"), request)
 }
 func (t TTSAUSSEWrapper) InitWithAudioUnit(unit objectivec.IObject) TTSAUSSEWrapper {
 	rv := objc.SendIfResponds[TTSAUSSEWrapper](t.ID, objc.Sel("initWithAudioUnit:"), unit)

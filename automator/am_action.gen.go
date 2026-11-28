@@ -385,7 +385,7 @@ func (a AMAction) InitWithContentsOfURLError(fileURL foundation.NSURL) (AMAction
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/write(to:)
 func (a AMAction) WriteToDictionary(dictionary foundation.INSDictionary) {
-	objc.Send[objc.ID](a.ID, objc.Sel("writeToDictionary:"), dictionary)
+	objc.Send[struct{}](a.ID, objc.Sel("writeToDictionary:"), dictionary)
 }
 
 // Requests the action to perform its task using the specified input.
@@ -450,7 +450,7 @@ func (a AMAction) RunWithInputError(input objectivec.IObject) (objectivec.IObjec
 //
 // [runWithInput:fromAction:error:]: https://developer.apple.com/documentation/Automator/AMAction/runWithInput:fromAction:error:
 func (a AMAction) RunAsynchronouslyWithInput(input objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("runAsynchronouslyWithInput:"), input)
+	objc.Send[struct{}](a.ID, objc.Sel("runAsynchronouslyWithInput:"), input)
 }
 
 // Causes the action to stop running and return an error, which, in turn,
@@ -467,7 +467,7 @@ func (a AMAction) RunAsynchronouslyWithInput(input objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/finishRunningWithError(_:)
 func (a AMAction) FinishRunningWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](a.ID, objc.Sel("finishRunningWithError:"), error_)
+	objc.Send[struct{}](a.ID, objc.Sel("finishRunningWithError:"), error_)
 }
 
 // Provides an opportunity for an action to perform cleanup operations, such
@@ -481,7 +481,7 @@ func (a AMAction) FinishRunningWithError(error_ foundation.NSError) {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/willFinishRunning()
 func (a AMAction) WillFinishRunning() {
-	objc.Send[objc.ID](a.ID, objc.Sel("willFinishRunning"))
+	objc.Send[struct{}](a.ID, objc.Sel("willFinishRunning"))
 }
 
 // Stops the action from running.
@@ -493,7 +493,7 @@ func (a AMAction) WillFinishRunning() {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/stop()
 func (a AMAction) Stop() {
-	objc.Send[objc.ID](a.ID, objc.Sel("stop"))
+	objc.Send[struct{}](a.ID, objc.Sel("stop"))
 }
 
 // Resets the action to its initial state.
@@ -505,7 +505,7 @@ func (a AMAction) Stop() {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/reset()
 func (a AMAction) Reset() {
-	objc.Send[objc.ID](a.ID, objc.Sel("reset"))
+	objc.Send[struct{}](a.ID, objc.Sel("reset"))
 }
 
 // Allows the action to synchronize its information with settings in another
@@ -521,7 +521,7 @@ func (a AMAction) Reset() {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/activated()
 func (a AMAction) Activated() {
-	objc.Send[objc.ID](a.ID, objc.Sel("activated"))
+	objc.Send[struct{}](a.ID, objc.Sel("activated"))
 }
 
 // Allows the action to initialize its user interface.
@@ -537,7 +537,7 @@ func (a AMAction) Activated() {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/opened()
 func (a AMAction) Opened() {
-	objc.Send[objc.ID](a.ID, objc.Sel("opened"))
+	objc.Send[struct{}](a.ID, objc.Sel("opened"))
 }
 
 // Requests the action to update its user interface from its stored
@@ -545,7 +545,7 @@ func (a AMAction) Opened() {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/parametersUpdated()
 func (a AMAction) ParametersUpdated() {
-	objc.Send[objc.ID](a.ID, objc.Sel("parametersUpdated"))
+	objc.Send[struct{}](a.ID, objc.Sel("parametersUpdated"))
 }
 
 // Requests the action to update its stored set of parameters from the
@@ -560,7 +560,7 @@ func (a AMAction) ParametersUpdated() {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/updateParameters()
 func (a AMAction) UpdateParameters() {
-	objc.Send[objc.ID](a.ID, objc.Sel("updateParameters"))
+	objc.Send[struct{}](a.ID, objc.Sel("updateParameters"))
 }
 
 // Invoked by Automator when the receiving action is removed from a workflow,
@@ -573,7 +573,7 @@ func (a AMAction) UpdateParameters() {
 //
 // See: https://developer.apple.com/documentation/Automator/AMAction/closed()
 func (a AMAction) Closed() {
-	objc.Send[objc.ID](a.ID, objc.Sel("closed"))
+	objc.Send[struct{}](a.ID, objc.Sel("closed"))
 }
 
 // The name of the action.

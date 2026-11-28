@@ -20,7 +20,7 @@ import (
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioApplication/requestMicrophoneInjectionPermission(completionHandler:)
 func (_AVAudioApplicationClass AVAudioApplicationClass) RequestMicrophoneInjectionPermissionWithCompletionHandler(response AVAudioApplicationMicrophoneInjectionPermissionHandler) {
 	_block0, _ := NewAVAudioApplicationMicrophoneInjectionPermissionBlock(response)
-	objc.Send[objc.ID](objc.ID(_AVAudioApplicationClass.class), objc.Sel("requestMicrophoneInjectionPermissionWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_AVAudioApplicationClass.class), objc.Sel("requestMicrophoneInjectionPermissionWithCompletionHandler:"), _block0)
 }
 
 // A value that indicates an app’s permission to add audio to calls.

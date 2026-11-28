@@ -206,5 +206,5 @@ func (m MPSMatrixSolveTriangular) InitWithDeviceRightUpperTransposeUnitOrderNumb
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixSolveTriangular/encode(commandBuffer:sourceMatrix:rightHandSideMatrix:solutionMatrix:)
 func (m MPSMatrixSolveTriangular) EncodeToCommandBufferSourceMatrixRightHandSideMatrixSolutionMatrix(commandBuffer metal.MTLCommandBuffer, sourceMatrix IMPSMatrix, rightHandSideMatrix IMPSMatrix, solutionMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:rightHandSideMatrix:solutionMatrix:"), commandBuffer, sourceMatrix, rightHandSideMatrix, solutionMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:sourceMatrix:rightHandSideMatrix:solutionMatrix:"), commandBuffer, sourceMatrix, rightHandSideMatrix, solutionMatrix)
 }

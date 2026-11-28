@@ -157,10 +157,10 @@ func NewVMURangeArrayWithRangesCount(ranges []VMURange, count uint32) VMURangeAr
 }
 
 func (v VMURangeArray) AddRange(range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addRange:"), range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addRange:"), range_)
 }
 func (v VMURangeArray) AddRanges(ranges objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("addRanges:"), ranges)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addRanges:"), ranges)
 }
 func (v VMURangeArray) ContainsLocation(location uint64) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("containsLocation:"), location)
@@ -179,7 +179,7 @@ func (v VMURangeArray) IndexForLocation(location uint64) uint64 {
 	return rv
 }
 func (v VMURangeArray) InsertRangeAtIndex(range_ VMURange, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("insertRange:atIndex:"), range_, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("insertRange:atIndex:"), range_, index)
 }
 func (v VMURangeArray) IntersectsLocation(location uint64) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("intersectsLocation:"), location)
@@ -210,16 +210,16 @@ func (v VMURangeArray) Ranges() *VMURange {
 	return (*VMURange)(rv)
 }
 func (v VMURangeArray) RemoveAllRanges() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeAllRanges"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("removeAllRanges"))
 }
 func (v VMURangeArray) RemoveRangeAtIndex(index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("removeRangeAtIndex:"), index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("removeRangeAtIndex:"), index)
 }
 func (v VMURangeArray) SetCapacity(capacity uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setCapacity:"), capacity)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setCapacity:"), capacity)
 }
 func (v VMURangeArray) Sort() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sort"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sort"))
 }
 func (v VMURangeArray) SubrangeNotExcludedBySelfForRange(range_ VMURange) VMURange {
 	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("subrangeNotExcludedBySelfForRange:"), range_)

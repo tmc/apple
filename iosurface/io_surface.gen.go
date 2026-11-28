@@ -292,7 +292,7 @@ func (s IOSurface) BytesPerRowOfPlaneAtIndex(planeIndex uint) int {
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/decrementUseCount()
 func (s IOSurface) DecrementUseCount() {
-	objc.Send[objc.ID](s.ID, objc.Sel("decrementUseCount"))
+	objc.Send[struct{}](s.ID, objc.Sel("decrementUseCount"))
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/elementHeightOfPlane(at:)
@@ -315,33 +315,33 @@ func (s IOSurface) HeightOfPlaneAtIndex(planeIndex uint) int {
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/incrementUseCount()
 func (s IOSurface) IncrementUseCount() {
-	objc.Send[objc.ID](s.ID, objc.Sel("incrementUseCount"))
+	objc.Send[struct{}](s.ID, objc.Sel("incrementUseCount"))
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/lock(options:seed:)
 func (s IOSurface) LockWithOptionsSeed(options IOSurfaceLockOptions, seed *uint32) int32 {
-	rv := objc.Send[int32](s.ID, objc.Sel("lockWithOptions:seed:"), options, seed)
+	rv := objc.Send[int32](s.ID, objc.Sel("lockWithOptions:seed:"), options, unsafe.Pointer(seed))
 	return rv
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/removeAllAttachments()
 func (s IOSurface) RemoveAllAttachments() {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeAllAttachments"))
+	objc.Send[struct{}](s.ID, objc.Sel("removeAllAttachments"))
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/removeAttachment(forKey:)
 func (s IOSurface) RemoveAttachmentForKey(key string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeAttachmentForKey:"), objc.String(key))
+	objc.Send[struct{}](s.ID, objc.Sel("removeAttachmentForKey:"), objc.String(key))
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/setAllAttachments(_:)
 func (s IOSurface) SetAllAttachments(dict foundation.INSDictionary) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setAllAttachments:"), dict)
+	objc.Send[struct{}](s.ID, objc.Sel("setAllAttachments:"), dict)
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/setAttachment(_:forKey:)
 func (s IOSurface) SetAttachmentForKey(anObject objectivec.IObject, key string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setAttachment:forKey:"), anObject, objc.String(key))
+	objc.Send[struct{}](s.ID, objc.Sel("setAttachment:forKey:"), anObject, objc.String(key))
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/setPurgeable(_:oldState:)
@@ -352,7 +352,7 @@ func (s IOSurface) SetPurgeableOldState(newState IOSurfacePurgeabilityState, old
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/unlock(options:seed:)
 func (s IOSurface) UnlockWithOptionsSeed(options IOSurfaceLockOptions, seed *uint32) int32 {
-	rv := objc.Send[int32](s.ID, objc.Sel("unlockWithOptions:seed:"), options, seed)
+	rv := objc.Send[int32](s.ID, objc.Sel("unlockWithOptions:seed:"), options, unsafe.Pointer(seed))
 	return rv
 }
 
@@ -368,7 +368,7 @@ func (s IOSurface) InitWithCoder(coder foundation.INSCoder) IOSurface {
 	return rv
 }
 func (s IOSurface) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/IOSurface/IOSurface/allocationSize

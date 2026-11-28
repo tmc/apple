@@ -196,7 +196,7 @@ func (c MPSCNNBatchNormalizationGradient) EncodeToCommandBufferSourceGradientSou
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationGradient/encode(to:sourceGradient:sourceImage:batchNormalizationState:destinationGradient:)
 func (c MPSCNNBatchNormalizationGradient) EncodeToCommandBufferSourceGradientSourceImageBatchNormalizationStateDestinationGradient(commandBuffer metal.MTLCommandBuffer, sourceGradient IMPSImage, sourceImage IMPSImage, batchNormalizationState IMPSCNNBatchNormalizationState, destinationGradient IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceGradient:sourceImage:batchNormalizationState:destinationGradient:"), commandBuffer, sourceGradient, sourceImage, batchNormalizationState, destinationGradient)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:sourceGradient:sourceImage:batchNormalizationState:destinationGradient:"), commandBuffer, sourceGradient, sourceImage, batchNormalizationState, destinationGradient)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationGradient/encodeBatch(to:sourceGradients:sourceImages:batchNormalizationState:)
@@ -207,5 +207,5 @@ func (c MPSCNNBatchNormalizationGradient) EncodeBatchToCommandBufferSourceGradie
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationGradient/encodeBatch(to:sourceGradients:sourceImages:batchNormalizationState:destinationGradients:)
 func (c MPSCNNBatchNormalizationGradient) EncodeBatchToCommandBufferSourceGradientsSourceImagesBatchNormalizationStateDestinationGradients(commandBuffer metal.MTLCommandBuffer, sourceGradients MPSImageBatch, sourceImages MPSImageBatch, batchNormalizationState IMPSCNNBatchNormalizationState, destinationGradients MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceGradients:sourceImages:batchNormalizationState:destinationGradients:"), commandBuffer, sourceGradients, sourceImages, batchNormalizationState, destinationGradients)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceGradients:sourceImages:batchNormalizationState:destinationGradients:"), commandBuffer, sourceGradients, sourceImages, batchNormalizationState, destinationGradients)
 }

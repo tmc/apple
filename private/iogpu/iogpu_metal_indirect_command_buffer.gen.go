@@ -162,7 +162,7 @@ func NewIOGPUMetalIndirectCommandBufferWithResource(resource objectivec.IObject)
 }
 
 func (i IOGPUMetalIndirectCommandBuffer) GetHeaderHeaderSize(header unsafe.Pointer, size *uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("getHeader:headerSize:"), header, size)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getHeader:headerSize:"), header, unsafe.Pointer(size))
 }
 func (i IOGPUMetalIndirectCommandBuffer) IndirectComputeCommandAtIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("indirectComputeCommandAtIndex:"), index)
@@ -173,7 +173,7 @@ func (i IOGPUMetalIndirectCommandBuffer) IndirectRenderCommandAtIndex(index uint
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalIndirectCommandBuffer) ResetWithRange(range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("resetWithRange:"), range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("resetWithRange:"), range_)
 }
 func (i IOGPUMetalIndirectCommandBuffer) UniqueIdentifier() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("uniqueIdentifier"))

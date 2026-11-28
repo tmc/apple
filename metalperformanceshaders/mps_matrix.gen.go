@@ -303,7 +303,7 @@ func (m MPSMatrix) ResourceSize() uint {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrix/synchronize(on:)
 func (m MPSMatrix) SynchronizeOnCommandBuffer(commandBuffer metal.MTLCommandBuffer) {
-	objc.Send[objc.ID](m.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
+	objc.Send[struct{}](m.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
 }
 
 // The device on which the matrix will be used.

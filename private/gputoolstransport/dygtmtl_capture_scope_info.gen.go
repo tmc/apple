@@ -142,7 +142,7 @@ func NewDYGTMTLCaptureScopeInfoWithCoder(coder objectivec.IObject) DYGTMTLCaptur
 }
 
 func (d DYGTMTLCaptureScopeInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGTMTLCaptureScopeInfo) InitWithCoder(coder foundation.INSCoder) DYGTMTLCaptureScopeInfo {
 	rv := objc.SendIfResponds[DYGTMTLCaptureScopeInfo](d.ID, objc.Sel("initWithCoder:"), coder)

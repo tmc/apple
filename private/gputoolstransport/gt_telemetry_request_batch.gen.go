@@ -114,7 +114,7 @@ func NewGTTelemetryRequestBatchNoRequestID() GTTelemetryRequestBatch {
 
 func (g GTTelemetryRequestBatch) SetCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 func (g GTTelemetryRequestBatch) InitNoRequestID() GTTelemetryRequestBatch {
 	rv := objc.SendIfResponds[GTTelemetryRequestBatch](g.ID, objc.Sel("initNoRequestID"))

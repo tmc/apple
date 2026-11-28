@@ -311,7 +311,7 @@ func (t NSTabViewController) TabViewItemForViewController(viewController INSView
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewController/addTabViewItem(_:)
 func (t NSTabViewController) AddTabViewItem(tabViewItem INSTabViewItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("addTabViewItem:"), tabViewItem)
+	objc.Send[struct{}](t.ID, objc.Sel("addTabViewItem:"), tabViewItem)
 }
 
 // Inserts a tab view into the tab view controller’s list of tabs.
@@ -341,7 +341,7 @@ func (t NSTabViewController) AddTabViewItem(tabViewItem INSTabViewItem) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewController/insertTabViewItem(_:at:)
 func (t NSTabViewController) InsertTabViewItemAtIndex(tabViewItem INSTabViewItem, index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertTabViewItem:atIndex:"), tabViewItem, index)
+	objc.Send[struct{}](t.ID, objc.Sel("insertTabViewItem:atIndex:"), tabViewItem, index)
 }
 
 // Removes the specified tab view item from the tab view controller.
@@ -361,7 +361,7 @@ func (t NSTabViewController) InsertTabViewItemAtIndex(tabViewItem INSTabViewItem
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewController/removeTabViewItem(_:)
 func (t NSTabViewController) RemoveTabViewItem(tabViewItem INSTabViewItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeTabViewItem:"), tabViewItem)
+	objc.Send[struct{}](t.ID, objc.Sel("removeTabViewItem:"), tabViewItem)
 }
 
 // Asks the tab view controller if the specified tab should be selected.
@@ -407,7 +407,7 @@ func (t NSTabViewController) TabViewShouldSelectTabViewItem(tabView INSTabView, 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewController/tabView(_:willSelect:)
 func (t NSTabViewController) TabViewWillSelectTabViewItem(tabView INSTabView, tabViewItem INSTabViewItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tabView:willSelectTabViewItem:"), tabView, tabViewItem)
+	objc.Send[struct{}](t.ID, objc.Sel("tabView:willSelectTabViewItem:"), tabView, tabViewItem)
 }
 
 // Informs the tab view controller that the specified tab was selected.
@@ -427,7 +427,7 @@ func (t NSTabViewController) TabViewWillSelectTabViewItem(tabView INSTabView, ta
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewController/tabView(_:didSelect:)
 func (t NSTabViewController) TabViewDidSelectTabViewItem(tabView INSTabView, tabViewItem INSTabViewItem) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tabView:didSelectTabViewItem:"), tabView, tabViewItem)
+	objc.Send[struct{}](t.ID, objc.Sel("tabView:didSelectTabViewItem:"), tabView, tabViewItem)
 }
 
 // Returns the toolbar item for the specified identifier.
@@ -578,7 +578,7 @@ func (t NSTabViewController) ToolbarSelectableItemIdentifiers(toolbar INSToolbar
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewDelegate/tabViewDidChangeNumberOfTabViewItems(_:)
 func (t NSTabViewController) TabViewDidChangeNumberOfTabViewItems(tabView INSTabView) {
-	objc.Send[objc.ID](t.ID, objc.Sel("tabViewDidChangeNumberOfTabViewItems:"), tabView)
+	objc.Send[struct{}](t.ID, objc.Sel("tabViewDidChangeNumberOfTabViewItems:"), tabView)
 }
 
 // Tells the delegate that the toolbar removed the specified item.
@@ -593,7 +593,7 @@ func (t NSTabViewController) TabViewDidChangeNumberOfTabViewItems(tabView INSTab
 //
 // [didRemoveItemNotification]: https://developer.apple.com/documentation/AppKit/NSToolbar/didRemoveItemNotification
 func (t NSTabViewController) ToolbarDidRemoveItem(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toolbarDidRemoveItem:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("toolbarDidRemoveItem:"), notification)
 }
 
 // Asks the delegate to provide the items that people can’t remove from the
@@ -666,7 +666,7 @@ func (t NSTabViewController) ToolbarItemIdentifierCanBeInsertedAtIndex(toolbar I
 //
 // [willAddItemNotification]: https://developer.apple.com/documentation/AppKit/NSToolbar/willAddItemNotification
 func (t NSTabViewController) ToolbarWillAddItem(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toolbarWillAddItem:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("toolbarWillAddItem:"), notification)
 }
 
 // The style used to display the tabs.

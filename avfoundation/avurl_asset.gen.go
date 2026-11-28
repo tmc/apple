@@ -303,7 +303,7 @@ func (u AVURLAsset) InitWithURLOptions(URL foundation.NSURL, options foundation.
 // See: https://developer.apple.com/documentation/AVFoundation/AVURLAsset/findCompatibleTrack(for:completionHandler:)
 func (u AVURLAsset) FindCompatibleTrackForCompositionTrackCompletionHandler(compositionTrack IAVCompositionTrack, completionHandler AVAssetTrackErrorHandler) {
 	_block1, _ := NewAVAssetTrackErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("findCompatibleTrackForCompositionTrack:completionHandler:"), compositionTrack, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("findCompatibleTrackForCompositionTrack:completionHandler:"), compositionTrack, _block1)
 }
 
 // Tells the recipient that a content key is available.
@@ -317,7 +317,7 @@ func (u AVURLAsset) FindCompatibleTrackForCompositionTrackCompletionHandler(comp
 //
 // [CMSampleBuffer]: https://developer.apple.com/documentation/CoreMedia/CMSampleBuffer
 func (u AVURLAsset) ContentKeySessionDidProvideContentKey(contentKeySession IAVContentKeySession, contentKey IAVContentKey) {
-	objc.Send[objc.ID](u.ID, objc.Sel("contentKeySession:didProvideContentKey:"), contentKeySession, contentKey)
+	objc.Send[struct{}](u.ID, objc.Sel("contentKeySession:didProvideContentKey:"), contentKeySession, contentKey)
 }
 
 // Returns an array of the MIME types the asset supports.

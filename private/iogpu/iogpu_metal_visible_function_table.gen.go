@@ -107,13 +107,13 @@ type IIOGPUMetalVisibleFunctionTable interface {
 	GpuHandle() uint64
 	GpuResourceID() metal.MTLResourceID
 	SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64)
-	SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange)
+	SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange)
 	SetFunctionAtIndex(function objectivec.IObject, index uint64)
-	SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange)
+	SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange)
 	SetValueAtIndex(value uint64, index uint64)
 	SetValueWithRange(value uint64, range_ foundation.NSRange)
 	SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64)
-	SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange)
+	SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange)
 }
 
 // Init initializes the instance.
@@ -218,28 +218,28 @@ func (i IOGPUMetalVisibleFunctionTable) BufferAddressAtIndex(index uint64) uint6
 	return rv
 }
 func (i IOGPUMetalVisibleFunctionTable) SetBufferOffsetAtIndex(buffer objectivec.IObject, offset uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setBuffer:offset:atIndex:"), buffer, offset, index)
 }
-func (i IOGPUMetalVisibleFunctionTable) SetBuffersOffsetsWithRange(buffers []objectivec.IObject, offsets *uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setBuffers:offsets:withRange:"), objectivec.IObjectSliceToNSArray(buffers), offsets, range_)
+func (i IOGPUMetalVisibleFunctionTable) SetBuffersOffsetsWithRange(buffers *objc.ID, offsets *uint64, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setBuffers:offsets:withRange:"), unsafe.Pointer(buffers), unsafe.Pointer(offsets), range_)
 }
 func (i IOGPUMetalVisibleFunctionTable) SetFunctionAtIndex(function objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunction:atIndex:"), function, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunction:atIndex:"), function, index)
 }
-func (i IOGPUMetalVisibleFunctionTable) SetFunctionsWithRange(functions []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setFunctions:withRange:"), objectivec.IObjectSliceToNSArray(functions), range_)
+func (i IOGPUMetalVisibleFunctionTable) SetFunctionsWithRange(functions *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setFunctions:withRange:"), unsafe.Pointer(functions), range_)
 }
 func (i IOGPUMetalVisibleFunctionTable) SetValueAtIndex(value uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setValue:atIndex:"), value, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setValue:atIndex:"), value, index)
 }
 func (i IOGPUMetalVisibleFunctionTable) SetValueWithRange(value uint64, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setValue:withRange:"), value, range_)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setValue:withRange:"), value, range_)
 }
 func (i IOGPUMetalVisibleFunctionTable) SetVisibleFunctionTableAtBufferIndex(table objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTable:atBufferIndex:"), table, index)
 }
-func (i IOGPUMetalVisibleFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables []objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), objectivec.IObjectSliceToNSArray(tables), range_)
+func (i IOGPUMetalVisibleFunctionTable) SetVisibleFunctionTablesWithBufferRange(tables *objc.ID, range_ foundation.NSRange) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setVisibleFunctionTables:withBufferRange:"), unsafe.Pointer(tables), range_)
 }
 
 func (i IOGPUMetalVisibleFunctionTable) GlobalBuffer() unsafe.Pointer {

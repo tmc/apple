@@ -128,7 +128,7 @@ func (d DTXPCServiceController) CanConfigureInstanceIdentifierServicePidEnvironm
 }
 func (d DTXPCServiceController) _matchRemove(remove VoidHandler) {
 	_block0, _ := NewVoidBlock(remove)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_matchRemove:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_matchRemove:"), _block0)
 }
 
 // MatchRemove is an exported wrapper for the private method _matchRemove.
@@ -147,7 +147,7 @@ func (d DTXPCServiceController) CanMatchRemove() bool {
 }
 func (d DTXPCServiceController) _registryModifyIdentifierParentClientBlock(modify bool, identifier objectivec.IObject, parent int32, client objectivec.IObject, block VoidHandler) {
 	_block4, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_registryModify:identifier:parent:client:block:"), modify, identifier, parent, client, _block4)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_registryModify:identifier:parent:client:block:"), modify, identifier, parent, client, _block4)
 }
 
 // RegistryModifyIdentifierParentClientBlock is an exported wrapper for the private method _registryModifyIdentifierParentClientBlock.
@@ -166,17 +166,17 @@ func (d DTXPCServiceController) CanRegistryModifyIdentifierParentClientBlock() b
 }
 func (d DTXPCServiceController) RegisterClientForXPCServiceEnvironmentArgumentsOptionsHandler(client objectivec.IObject, xPCService objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject, handler VoidHandler) {
 	_block5, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("registerClient:forXPCService:environment:arguments:options:handler:"), client, xPCService, environment, arguments, options, _block5)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("registerClient:forXPCService:environment:arguments:options:handler:"), client, xPCService, environment, arguments, options, _block5)
 }
 func (d DTXPCServiceController) ReleaseAssertionsMadeByClient(client objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("releaseAssertionsMadeByClient:"), client)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("releaseAssertionsMadeByClient:"), client)
 }
 func (d DTXPCServiceController) RequestDebugLaunchOfDaemonWithSpecifierProgramPathEnvironmentArgumentsOptionsHandler(specifier objectivec.IObject, path objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject, handler VoidHandler) {
 	_block5, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("requestDebugLaunchOfDaemonWithSpecifier:programPath:environment:arguments:options:handler:"), specifier, path, environment, arguments, options, _block5)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("requestDebugLaunchOfDaemonWithSpecifier:programPath:environment:arguments:options:handler:"), specifier, path, environment, arguments, options, _block5)
 }
 func (d DTXPCServiceController) UnregisterClientWithIdentifierParent(client objectivec.IObject, identifier objectivec.IObject, parent int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("unregisterClient:withIdentifier:parent:"), client, identifier, parent)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unregisterClient:withIdentifier:parent:"), client, identifier, parent)
 }
 
 func (_DTXPCServiceControllerClass DTXPCServiceControllerClass) SharedInstance() DTXPCServiceController {

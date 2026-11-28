@@ -166,70 +166,70 @@ func NewGanacheGanacheViewWithFrame(frame corefoundation.CGRect) GanacheGanacheV
 }
 
 func (g GanacheGanacheView) ApplicationDidChangeScreenParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("applicationDidChangeScreenParameters:"), parameters)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("applicationDidChangeScreenParameters:"), parameters)
 }
 func (g GanacheGanacheView) Copy(copy_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("copy:"), copy_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("copy:"), copy_)
 }
 func (g GanacheGanacheView) DraggingSessionEndedAtPointOperation(session objectivec.IObject, point corefoundation.CGPoint, operation uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, point, operation)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("draggingSession:endedAtPoint:operation:"), session, point, operation)
 }
 func (g GanacheGanacheView) DraggingSessionMovedToPoint(session objectivec.IObject, point corefoundation.CGPoint) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("draggingSession:movedToPoint:"), session, point)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("draggingSession:movedToPoint:"), session, point)
 }
 func (g GanacheGanacheView) DraggingSessionSourceOperationMaskForDraggingContext(session objectivec.IObject, context int64) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("draggingSession:sourceOperationMaskForDraggingContext:"), session, context)
 	return rv
 }
 func (g GanacheGanacheView) DraggingSessionWillBeginAtPoint(session objectivec.IObject, point corefoundation.CGPoint) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, point)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("draggingSession:willBeginAtPoint:"), session, point)
 }
 func (g GanacheGanacheView) EnclosingScrollViewBoundsDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enclosingScrollViewBoundsDidChange:"), change)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enclosingScrollViewBoundsDidChange:"), change)
 }
 func (g GanacheGanacheView) GestureRecognizerShouldAttemptToRecognizeWithEvent(recognizer objectivec.IObject, event objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("gestureRecognizer:shouldAttemptToRecognizeWithEvent:"), recognizer, event)
 	return rv
 }
 func (g GanacheGanacheView) HandleClickGesture(gesture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("handleClickGesture:"), gesture)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handleClickGesture:"), gesture)
 }
 func (g GanacheGanacheView) HandleMagnificationGesture(gesture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("handleMagnificationGesture:"), gesture)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handleMagnificationGesture:"), gesture)
 }
 func (g GanacheGanacheView) HandlePanGesture(gesture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("handlePanGesture:"), gesture)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handlePanGesture:"), gesture)
 }
 func (g GanacheGanacheView) HandlePressGesture(gesture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("handlePressGesture:"), gesture)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handlePressGesture:"), gesture)
 }
 func (g GanacheGanacheView) WindowDidBecomeKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowDidBecomeKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowDidBecomeKey:"), key)
 }
 func (g GanacheGanacheView) WindowDidChangeScreen(screen objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowDidChangeScreen:"), screen)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowDidChangeScreen:"), screen)
 }
 func (g GanacheGanacheView) WindowDidEnterFullScreen(screen objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowDidEnterFullScreen:"), screen)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowDidEnterFullScreen:"), screen)
 }
 func (g GanacheGanacheView) WindowDidExitFullScreen(screen objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowDidExitFullScreen:"), screen)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowDidExitFullScreen:"), screen)
 }
 func (g GanacheGanacheView) WindowDidOrderOnScreen(screen objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowDidOrderOnScreen:"), screen)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowDidOrderOnScreen:"), screen)
 }
 func (g GanacheGanacheView) WindowDidResignKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowDidResignKey:"), key)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowDidResignKey:"), key)
 }
 func (g GanacheGanacheView) WindowWillClose(close_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowWillClose:"), close_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowWillClose:"), close_)
 }
 func (g GanacheGanacheView) WindowWillEnterFullScreen(screen objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowWillEnterFullScreen:"), screen)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowWillEnterFullScreen:"), screen)
 }
 func (g GanacheGanacheView) WindowWillExitFullScreen(screen objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("windowWillExitFullScreen:"), screen)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("windowWillExitFullScreen:"), screen)
 }
 func (g GanacheGanacheView) WorkspaceAccessibilityDisplayOptionsDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("workspaceAccessibilityDisplayOptionsDidChange:"), change)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("workspaceAccessibilityDisplayOptionsDidChange:"), change)
 }

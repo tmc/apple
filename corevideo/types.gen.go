@@ -13,8 +13,9 @@ import (
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreVideo/CVFillExtendedPixelsCallBackData
 type CVFillExtendedPixelsCallBackData struct {
-	Version      int // The version of this fill algorithm.
-	FillCallBack CVFillExtendedPixelsCallBack
+	Version int // The version of this fill algorithm.
+	// C: CVFillExtendedPixelsCallBack (unsigned char (*)(struct __CVBuffer *, void *))
+	FillCallBack uintptr
 	RefCon       unsafe.Pointer // A pointer to application-defined data that is passed to your custom pixel fill function.
 
 }

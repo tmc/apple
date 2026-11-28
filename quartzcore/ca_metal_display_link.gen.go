@@ -265,7 +265,7 @@ func (m CAMetalDisplayLink) InitWithMetalLayer(layer ICAMetalLayer) CAMetalDispl
 //
 // [RunLoop]: https://developer.apple.com/documentation/Foundation/RunLoop
 func (m CAMetalDisplayLink) AddToRunLoopForMode(runloop foundation.NSRunLoop, mode foundation.NSRunLoopMode) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addToRunLoop:forMode:"), runloop, objc.String(string(mode)))
+	objc.Send[struct{}](m.ID, objc.Sel("addToRunLoop:forMode:"), runloop, objc.String(string(mode)))
 }
 
 // Removes a mode’s display link from a run loop.
@@ -281,14 +281,14 @@ func (m CAMetalDisplayLink) AddToRunLoopForMode(runloop foundation.NSRunLoop, mo
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAMetalDisplayLink/remove(from:forMode:)
 func (m CAMetalDisplayLink) RemoveFromRunLoopForMode(runloop foundation.NSRunLoop, mode foundation.NSRunLoopMode) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeFromRunLoop:forMode:"), runloop, objc.String(string(mode)))
+	objc.Send[struct{}](m.ID, objc.Sel("removeFromRunLoop:forMode:"), runloop, objc.String(string(mode)))
 }
 
 // Removes the display link from all run loops for all modes.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAMetalDisplayLink/invalidate()
 func (m CAMetalDisplayLink) Invalidate() {
-	objc.Send[objc.ID](m.ID, objc.Sel("invalidate"))
+	objc.Send[struct{}](m.ID, objc.Sel("invalidate"))
 }
 
 // A range of frequencies your app allows for frame updates, affecting how

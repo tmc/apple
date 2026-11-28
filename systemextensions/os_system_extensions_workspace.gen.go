@@ -127,7 +127,7 @@ func (o OSSystemExtensionsWorkspace) AddObserverError(observer OSSystemExtension
 //
 // See: https://developer.apple.com/documentation/SystemExtensions/OSSystemExtensionsWorkspace/removeObserver(_:)
 func (o OSSystemExtensionsWorkspace) RemoveObserver(observer OSSystemExtensionsWorkspaceObserver) {
-	objc.Send[objc.ID](o.ID, objc.Sel("removeObserver:"), observer)
+	objc.Send[struct{}](o.ID, objc.Sel("removeObserver:"), observer)
 }
 
 // See: https://developer.apple.com/documentation/SystemExtensions/OSSystemExtensionsWorkspace/shared

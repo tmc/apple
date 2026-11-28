@@ -106,7 +106,7 @@ func NewTransparentProxyManager() NETransparentProxyManager {
 // See: https://developer.apple.com/documentation/NetworkExtension/NETransparentProxyManager/loadAllFromPreferences(completionHandler:)
 func (_NETransparentProxyManagerClass NETransparentProxyManagerClass) LoadAllFromPreferencesWithCompletionHandler(completionHandler NETransparentProxyManagerArrayErrorHandler) {
 	_block0, _ := NewNETransparentProxyManagerArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NETransparentProxyManagerClass.class), objc.Sel("loadAllFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_NETransparentProxyManagerClass.class), objc.Sel("loadAllFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // LoadAllFromPreferences is a synchronous wrapper around [NETransparentProxyManager.LoadAllFromPreferencesWithCompletionHandler].

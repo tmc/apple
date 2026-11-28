@@ -103,7 +103,7 @@ func NewCPXPSNWrapper() CPXPSNWrapper {
 }
 
 func (c CPXPSNWrapper) AppendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
 }
 
 func (c CPXPSNWrapper) DebugDescription() string {

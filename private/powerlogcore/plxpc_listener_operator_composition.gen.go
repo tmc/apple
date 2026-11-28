@@ -107,14 +107,14 @@ func NewPLXPCListenerOperatorComposition() PLXPCListenerOperatorComposition {
 }
 
 func (p PLXPCListenerOperatorComposition) MessageRecievedForClientIDWithProcessNameWithKeyWithPayload(id int16, name objectivec.IObject, key objectivec.IObject, payload objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("messageRecievedForClientID:withProcessName:withKey:withPayload:"), id, name, key, payload)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("messageRecievedForClientID:withProcessName:withKey:withPayload:"), id, name, key, payload)
 }
 
 var _plxpclisteneroperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLXPCListenerOperatorComposition) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLXPCListenerOperatorComposition) InitWithOperatorWithRegistrationWithBlock(operator objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCListenerOperatorComposition {
 	_block2, _ := NewVoidBlock(block)

@@ -258,7 +258,7 @@ func (s SSCAMetalLayerConfiguration) StartSeconds() float64 {
 	return rv
 }
 func (s SSCAMetalLayerConfiguration) UpdateTimeRange(range_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateTimeRange:"), range_)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("updateTimeRange:"), range_)
 }
 func (s SSCAMetalLayerConfiguration) InitWithInterval(interval objectivec.IObject) SSCAMetalLayerConfiguration {
 	rv := objc.SendIfResponds[SSCAMetalLayerConfiguration](s.ID, objc.Sel("initWithInterval:"), interval)

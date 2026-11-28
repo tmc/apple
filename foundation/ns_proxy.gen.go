@@ -193,7 +193,7 @@ func NewProxy() NSProxy {
 //
 // [dealloc]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/dealloc
 func (p NSProxy) Dealloc() {
-	objc.Send[objc.ID](p.ID, objc.Sel("dealloc"))
+	objc.Send[struct{}](p.ID, objc.Sel("dealloc"))
 }
 
 // The garbage collector invokes this method on the receiver before disposing
@@ -209,7 +209,7 @@ func (p NSProxy) Dealloc() {
 //
 // [finalize()]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/finalize()
 func (p NSProxy) Finalize() {
-	objc.Send[objc.ID](p.ID, objc.Sel("finalize"))
+	objc.Send[struct{}](p.ID, objc.Sel("finalize"))
 }
 
 // Passes a given invocation to the real object the proxy represents.
@@ -227,7 +227,7 @@ func (p NSProxy) Finalize() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSProxy/forwardInvocation(_:)
 func (p NSProxy) ForwardInvocation(invocation INSInvocation) {
-	objc.Send[objc.ID](p.ID, objc.Sel("forwardInvocation:"), invocation)
+	objc.Send[struct{}](p.ID, objc.Sel("forwardInvocation:"), invocation)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSProxy/allowsWeakReference

@@ -111,7 +111,7 @@ func (g GTDisplayServiceXPCProxy) ShowCompletionHandler(show objectivec.IObject,
 	return objectivec.Object{ID: rv}
 }
 func (g GTDisplayServiceXPCProxy) TerminateProcess() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("terminateProcess"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("terminateProcess"))
 }
 func (g GTDisplayServiceXPCProxy) UpdateCompletionHandler(update objectivec.IObject, handler ErrorHandler) objectivec.IObject {
 	_block1, _ := NewErrorBlock(handler)

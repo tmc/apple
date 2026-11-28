@@ -196,7 +196,7 @@ func (m VZMacOSInstaller) InitWithVirtualMachineRestoreImageURL(virtualMachine I
 // See: https://developer.apple.com/documentation/Virtualization/VZMacOSInstaller/install()
 func (m VZMacOSInstaller) InstallWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](m.ID, objc.Sel("installWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("installWithCompletionHandler:"), _block0)
 }
 
 // A progress object that you can use to observe or cancel an installation.

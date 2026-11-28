@@ -139,37 +139,37 @@ func NewGTMTLTextureRenderEncoderWithDevice(device objectivec.IObject) GTMTLText
 }
 
 func (g GTMTLTextureRenderEncoder) DrawOverlayColorShrinkToFit(overlay objectivec.IObject, color uint32, fit bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawOverlay:color:shrinkToFit:"), overlay, color, fit)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("drawOverlay:color:shrinkToFit:"), overlay, color, fit)
 }
 func (g GTMTLTextureRenderEncoder) DrawOverlayColorShrinkToFitWaitEventWaitValue(overlay objectivec.IObject, color uint32, fit bool, event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawOverlay:color:shrinkToFit:waitEvent:waitValue:"), overlay, color, fit, event, value)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("drawOverlay:color:shrinkToFit:waitEvent:waitValue:"), overlay, color, fit, event, value)
 }
 func (g GTMTLTextureRenderEncoder) DrawTextureIsDepthStencilShrinkToFit(texture objectivec.IObject, stencil bool, fit bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawTexture:isDepthStencil:shrinkToFit:"), texture, stencil, fit)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("drawTexture:isDepthStencil:shrinkToFit:"), texture, stencil, fit)
 }
 func (g GTMTLTextureRenderEncoder) DrawTextureIsDepthStencilShrinkToFitWaitEventWaitValue(texture objectivec.IObject, stencil bool, fit bool, event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("drawTexture:isDepthStencil:shrinkToFit:waitEvent:waitValue:"), texture, stencil, fit, event, value)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("drawTexture:isDepthStencil:shrinkToFit:waitEvent:waitValue:"), texture, stencil, fit, event, value)
 }
 func (g GTMTLTextureRenderEncoder) Reset() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("reset"))
 }
 func (g GTMTLTextureRenderEncoder) ResetCommand() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resetCommand"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resetCommand"))
 }
 func (g GTMTLTextureRenderEncoder) SetAnchor(anchor corefoundation.CGPoint) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setAnchor:"), anchor)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAnchor:"), anchor)
 }
 func (g GTMTLTextureRenderEncoder) SetBoundsContentsScale(bounds corefoundation.CGRect, scale float64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setBounds:contentsScale:"), bounds, scale)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBounds:contentsScale:"), bounds, scale)
 }
 func (g GTMTLTextureRenderEncoder) SetTransform(transform quartzcore.CATransform3D) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setTransform:"), transform)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTransform:"), transform)
 }
 func (g GTMTLTextureRenderEncoder) SetWaitForEventValue(event objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setWaitForEvent:value:"), event, value)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWaitForEvent:value:"), event, value)
 }
 func (g GTMTLTextureRenderEncoder) SubmitCommand() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("submitCommand"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("submitCommand"))
 }
 func (g GTMTLTextureRenderEncoder) InitWithDevice(device objectivec.IObject) GTMTLTextureRenderEncoder {
 	rv := objc.SendIfResponds[GTMTLTextureRenderEncoder](g.ID, objc.Sel("initWithDevice:"), device)

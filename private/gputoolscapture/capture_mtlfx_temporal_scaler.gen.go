@@ -294,17 +294,17 @@ func NewCaptureMTLFXTemporalScalerWithBaseObjectCaptureDevice(object objectivec.
 }
 
 func (c CaptureMTLFXTemporalScaler) EncodeToCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
 }
 func (c CaptureMTLFXTemporalScaler) EncodeToCommandQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeToCommandQueue:"), queue)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeToCommandQueue:"), queue)
 }
 func (c CaptureMTLFXTemporalScaler) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFXTemporalScaler) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLFXTemporalScaler) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFXTemporalScaler {
 	rv := objc.SendIfResponds[CaptureMTLFXTemporalScaler](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

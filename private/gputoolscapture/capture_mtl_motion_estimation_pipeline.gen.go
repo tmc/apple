@@ -138,7 +138,7 @@ func (c CaptureMTLMotionEstimationPipeline) OriginalObject() objectivec.IObject 
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLMotionEstimationPipeline) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLMotionEstimationPipeline) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLMotionEstimationPipeline {
 	rv := objc.SendIfResponds[CaptureMTLMotionEstimationPipeline](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

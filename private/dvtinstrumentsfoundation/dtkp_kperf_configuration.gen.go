@@ -4,6 +4,7 @@ package dvtinstrumentsfoundation
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -162,9 +163,9 @@ type IDTKPKperfConfiguration interface {
 	CollectionMode() byte
 	SetCollectionMode(value byte)
 	CounterAllocator() objectivec.IObject
-	CreateTriggerKDebug(kDebug []objectivec.IObject) objectivec.IObject
-	CreateTriggerPMI(pmi []objectivec.IObject) objectivec.IObject
-	CreateTriggerTime(time []objectivec.IObject) objectivec.IObject
+	CreateTriggerKDebug(kDebug *objc.ID) objectivec.IObject
+	CreateTriggerPMI(pmi *objc.ID) objectivec.IObject
+	CreateTriggerTime(time *objc.ID) objectivec.IObject
 	EnabledKPCClasses() uint32
 	FirstTriggerTime() objectivec.IObject
 	GenerateConfigWords() objectivec.IObject
@@ -205,7 +206,7 @@ func NewDTKPKperfConfiguration() DTKPKperfConfiguration {
 }
 
 func (d DTKPKperfConfiguration) _disableKdebugCodes() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_disableKdebugCodes"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_disableKdebugCodes"))
 }
 
 // DisableKdebugCodes is an exported wrapper for the private method _disableKdebugCodes.
@@ -223,7 +224,7 @@ func (d DTKPKperfConfiguration) CanDisableKdebugCodes() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_disableKdebugCodes"))
 }
 func (d DTKPKperfConfiguration) _enableKdebugCodes() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_enableKdebugCodes"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_enableKdebugCodes"))
 }
 
 // EnableKdebugCodes is an exported wrapper for the private method _enableKdebugCodes.
@@ -277,7 +278,7 @@ func (d DTKPKperfConfiguration) CanValidateConfigLocked() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_validateConfigLocked"))
 }
 func (d DTKPKperfConfiguration) AddCodeSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addCodeSet:"), set)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addCodeSet:"), set)
 }
 func (d DTKPKperfConfiguration) AllTriggerTime() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allTriggerTime"))
@@ -288,31 +289,31 @@ func (d DTKPKperfConfiguration) Apply() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTKPKperfConfiguration) ClearAllTriggerTime() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("clearAllTriggerTime"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("clearAllTriggerTime"))
 }
 func (d DTKPKperfConfiguration) ClearTriggerKDebug() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("clearTriggerKDebug"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("clearTriggerKDebug"))
 }
 func (d DTKPKperfConfiguration) ClearTriggerPMI() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("clearTriggerPMI"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("clearTriggerPMI"))
 }
 func (d DTKPKperfConfiguration) ClearTriggerTimeAtIndex(index uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("clearTriggerTimeAtIndex:"), index)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("clearTriggerTimeAtIndex:"), index)
 }
 func (d DTKPKperfConfiguration) CounterAllocator() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counterAllocator"))
 	return objectivec.Object{ID: rv}
 }
-func (d DTKPKperfConfiguration) CreateTriggerKDebug(kDebug []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createTriggerKDebug:"), objectivec.IObjectSliceToNSArray(kDebug))
+func (d DTKPKperfConfiguration) CreateTriggerKDebug(kDebug *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createTriggerKDebug:"), unsafe.Pointer(kDebug))
 	return objectivec.Object{ID: rv}
 }
-func (d DTKPKperfConfiguration) CreateTriggerPMI(pmi []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createTriggerPMI:"), objectivec.IObjectSliceToNSArray(pmi))
+func (d DTKPKperfConfiguration) CreateTriggerPMI(pmi *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createTriggerPMI:"), unsafe.Pointer(pmi))
 	return objectivec.Object{ID: rv}
 }
-func (d DTKPKperfConfiguration) CreateTriggerTime(time []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createTriggerTime:"), objectivec.IObjectSliceToNSArray(time))
+func (d DTKPKperfConfiguration) CreateTriggerTime(time *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createTriggerTime:"), unsafe.Pointer(time))
 	return objectivec.Object{ID: rv}
 }
 func (d DTKPKperfConfiguration) FirstTriggerTime() objectivec.IObject {
@@ -332,7 +333,7 @@ func (d DTKPKperfConfiguration) Reset() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTKPKperfConfiguration) SetRecountConfiguration(configuration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setRecountConfiguration:"), configuration)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRecountConfiguration:"), configuration)
 }
 func (d DTKPKperfConfiguration) TriggerKDebug() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("triggerKDebug"))

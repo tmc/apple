@@ -107,7 +107,7 @@ func (s SLSBridgedWindowManagementOperationResult) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SLSBridgedWindowManagementOperationResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s SLSBridgedWindowManagementOperationResult) InitWithCoder(coder foundation.INSCoder) SLSBridgedWindowManagementOperationResult {
 	rv := objc.SendIfResponds[SLSBridgedWindowManagementOperationResult](s.ID, objc.Sel("initWithCoder:"), coder)

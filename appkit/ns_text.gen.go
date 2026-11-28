@@ -369,8 +369,8 @@ type INSText interface {
 	// Topic: Changing the selection
 
 	// The receiver’s characters within `aRange`.
-	SelectedRange() foundation.NSRange
-	SetSelectedRange(value foundation.NSRange)
+	SelectedRange() foundation.Range
+	SetSelectedRange(value foundation.Range)
 
 	// Topic: Replacing text
 
@@ -560,7 +560,7 @@ func NewTextWithFrame(frameRect corefoundation.CGRect) NSText {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/toggleRuler(_:)
 func (t NSText) ToggleRuler(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("toggleRuler:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("toggleRuler:"), sender)
 }
 
 // Replaces the characters in the given range with RTF text interpreted from
@@ -588,7 +588,7 @@ func (t NSText) ToggleRuler(sender objectivec.IObject) {
 //
 // [NSMutableAttributedString]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString
 func (t NSText) ReplaceCharactersInRangeWithRTF(range_ foundation.NSRange, rtfData foundation.NSData) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceCharactersInRange:withRTF:"), range_, rtfData)
+	objc.Send[struct{}](t.ID, objc.Sel("replaceCharactersInRange:withRTF:"), range_, rtfData)
 }
 
 // Replaces the characters in the given range with RTFD text interpreted from
@@ -616,7 +616,7 @@ func (t NSText) ReplaceCharactersInRangeWithRTF(range_ foundation.NSRange, rtfDa
 //
 // [NSMutableAttributedString]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString
 func (t NSText) ReplaceCharactersInRangeWithRTFD(range_ foundation.NSRange, rtfdData foundation.NSData) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceCharactersInRange:withRTFD:"), range_, rtfdData)
+	objc.Send[struct{}](t.ID, objc.Sel("replaceCharactersInRange:withRTFD:"), range_, rtfdData)
 }
 
 // Replaces the characters in the given range with those in the given string.
@@ -646,7 +646,7 @@ func (t NSText) ReplaceCharactersInRangeWithRTFD(range_ foundation.NSRange, rtfd
 //
 // [NSMutableAttributedString]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString
 func (t NSText) ReplaceCharactersInRangeWithString(range_ foundation.NSRange, string_ string) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceCharactersInRange:withString:"), range_, objc.String(string_))
+	objc.Send[struct{}](t.ID, objc.Sel("replaceCharactersInRange:withString:"), range_, objc.String(string_))
 }
 
 // This action method copies the selected text onto the general pasteboard, in
@@ -659,7 +659,7 @@ func (t NSText) ReplaceCharactersInRangeWithString(range_ foundation.NSRange, st
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/copy(_:)
 func (t NSText) Copy(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("copy:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("copy:"), sender)
 }
 
 // This action method deletes the selected text and places it onto the general
@@ -672,7 +672,7 @@ func (t NSText) Copy(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/cut(_:)
 func (t NSText) Cut(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("cut:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("cut:"), sender)
 }
 
 // This action method pastes text from the general pasteboard at the insertion
@@ -680,7 +680,7 @@ func (t NSText) Cut(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/paste(_:)
 func (t NSText) Paste(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("paste:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("paste:"), sender)
 }
 
 // This action method copies the font information for the first character of
@@ -689,7 +689,7 @@ func (t NSText) Paste(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/copyFont(_:)
 func (t NSText) CopyFont(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("copyFont:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("copyFont:"), sender)
 }
 
 // This action method pastes font information from the font pasteboard onto
@@ -698,7 +698,7 @@ func (t NSText) CopyFont(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/pasteFont(_:)
 func (t NSText) PasteFont(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("pasteFont:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("pasteFont:"), sender)
 }
 
 // This action method copies the paragraph style information for first
@@ -707,7 +707,7 @@ func (t NSText) PasteFont(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/copyRuler(_:)
 func (t NSText) CopyRuler(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("copyRuler:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("copyRuler:"), sender)
 }
 
 // This action method pastes paragraph style information from the ruler
@@ -719,14 +719,14 @@ func (t NSText) CopyRuler(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/pasteRuler(_:)
 func (t NSText) PasteRuler(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("pasteRuler:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("pasteRuler:"), sender)
 }
 
 // This action method deletes the selected text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/delete(_:)
 func (t NSText) Delete(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("delete:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("delete:"), sender)
 }
 
 // This action method changes the font of the selection for a rich text
@@ -743,7 +743,7 @@ func (t NSText) Delete(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/changeFont(_:)
 func (t NSText) ChangeFont(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("changeFont:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("changeFont:"), sender)
 }
 
 // Sets the font of characters within `aRange` to `aFont`.
@@ -759,7 +759,7 @@ func (t NSText) ChangeFont(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/setFont(_:range:)
 func (t NSText) SetFontRange(font INSFont, range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setFont:range:"), font, range_)
+	objc.Send[struct{}](t.ID, objc.Sel("setFont:range:"), font, range_)
 }
 
 // This action method applies center alignment to selected paragraphs (or all
@@ -767,7 +767,7 @@ func (t NSText) SetFontRange(font INSFont, range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/alignCenter(_:)
 func (t NSText) AlignCenter(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("alignCenter:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("alignCenter:"), sender)
 }
 
 // This action method applies left alignment to selected paragraphs (or all
@@ -775,7 +775,7 @@ func (t NSText) AlignCenter(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/alignLeft(_:)
 func (t NSText) AlignLeft(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("alignLeft:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("alignLeft:"), sender)
 }
 
 // This action method applies right alignment to selected paragraphs (or all
@@ -783,7 +783,7 @@ func (t NSText) AlignLeft(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/alignRight(_:)
 func (t NSText) AlignRight(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("alignRight:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("alignRight:"), sender)
 }
 
 // Sets the text color of characters within the specified range to the
@@ -801,7 +801,7 @@ func (t NSText) AlignRight(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/setTextColor(_:range:)
 func (t NSText) SetTextColorRange(color INSColor, range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setTextColor:range:"), color, range_)
+	objc.Send[struct{}](t.ID, objc.Sel("setTextColor:range:"), color, range_)
 }
 
 // This action method applies a superscript attribute to selected text (or all
@@ -810,7 +810,7 @@ func (t NSText) SetTextColorRange(color INSColor, range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/superscript(_:)
 func (t NSText) Superscript(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("superscript:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("superscript:"), sender)
 }
 
 // This action method applies a subscript attribute to selected text (or all
@@ -819,7 +819,7 @@ func (t NSText) Superscript(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/subscript(_:)
 func (t NSText) Subscript(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("subscript:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("subscript:"), sender)
 }
 
 // This action method removes any superscripting or subscripting from selected
@@ -827,7 +827,7 @@ func (t NSText) Subscript(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/unscript(_:)
 func (t NSText) Unscript(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("unscript:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("unscript:"), sender)
 }
 
 // Adds the underline attribute to the selected text attributes if absent;
@@ -845,7 +845,7 @@ func (t NSText) Unscript(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/underline(_:)
 func (t NSText) Underline(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("underline:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("underline:"), sender)
 }
 
 // Attempts to read the RTFD file at the specified path.
@@ -931,7 +931,7 @@ func (t NSText) RTFFromRange(range_ foundation.NSRange) foundation.NSData {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/checkSpelling(_:)
 func (t NSText) CheckSpelling(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("checkSpelling:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("checkSpelling:"), sender)
 }
 
 // This action method opens the Spelling panel, allowing the user to make a
@@ -939,7 +939,7 @@ func (t NSText) CheckSpelling(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/showGuessPanel(_:)
 func (t NSText) ShowGuessPanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("showGuessPanel:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("showGuessPanel:"), sender)
 }
 
 // Resizes the receiver to fit its text.
@@ -950,7 +950,7 @@ func (t NSText) ShowGuessPanel(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/sizeToFit()
 func (t NSText) SizeToFit() {
-	objc.Send[objc.ID](t.ID, objc.Sel("sizeToFit"))
+	objc.Send[struct{}](t.ID, objc.Sel("sizeToFit"))
 }
 
 // Scrolls the receiver in its enclosing scroll view so the first characters
@@ -958,7 +958,7 @@ func (t NSText) SizeToFit() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/scrollRangeToVisible(_:)
 func (t NSText) ScrollRangeToVisible(range_ foundation.NSRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("scrollRangeToVisible:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("scrollRangeToVisible:"), range_)
 }
 
 // Replaces the selected word in the receiver with a corrected version from
@@ -974,7 +974,7 @@ func (t NSText) ScrollRangeToVisible(range_ foundation.NSRange) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSChangeSpelling/changeSpelling(_:)
 func (t NSText) ChangeSpelling(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("changeSpelling:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("changeSpelling:"), sender)
 }
 
 // # Discussion
@@ -987,7 +987,7 @@ func (t NSText) ChangeSpelling(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSIgnoreMisspelledWords/ignoreSpelling(_:)
 func (t NSText) IgnoreSpelling(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("ignoreSpelling:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("ignoreSpelling:"), sender)
 }
 
 // The receiver’s background color to a given color.
@@ -1155,11 +1155,11 @@ func (t NSText) IsRulerVisible() bool {
 // The receiver’s characters within `aRange`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSText/selectedRange
-func (t NSText) SelectedRange() foundation.NSRange {
+func (t NSText) SelectedRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("selectedRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (t NSText) SetSelectedRange(value foundation.NSRange) {
+func (t NSText) SetSelectedRange(value foundation.Range) {
 	objc.Send[struct{}](t.ID, objc.Sel("setSelectedRange:"), value)
 }
 

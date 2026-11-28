@@ -118,7 +118,7 @@ func NewDVTQueueBasedTimer() DVTQueueBasedTimer {
 }
 
 func (d DVTQueueBasedTimer) _runBlock() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_runBlock"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_runBlock"))
 }
 
 // RunBlock is an exported wrapper for the private method _runBlock.
@@ -136,16 +136,16 @@ func (d DVTQueueBasedTimer) CanRunBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_runBlock"))
 }
 func (d DVTQueueBasedTimer) Pause() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("pause"))
 }
 func (d DVTQueueBasedTimer) Resume() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resume"))
 }
 func (d DVTQueueBasedTimer) Start() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("start"))
 }
 func (d DVTQueueBasedTimer) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DVTQueueBasedTimer) InitWithIntervalBlock(interval float64, block VoidHandler) DVTQueueBasedTimer {
 	_block1, _ := NewVoidBlock(block)

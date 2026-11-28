@@ -176,7 +176,7 @@ func (g GCColor) InitWithCoder(coder foundation.INSCoder) GCColor {
 	return rv
 }
 func (g GCColor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The normalized value of the red component ranging from 0 to 1.

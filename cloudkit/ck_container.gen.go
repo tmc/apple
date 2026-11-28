@@ -337,7 +337,7 @@ func (c CKContainer) DatabaseWithDatabaseScope(databaseScope CKDatabaseScope) IC
 // [CKAccountChanged]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/CKAccountChanged
 func (c CKContainer) AccountStatusWithCompletionHandler(completionHandler CKAccountStatusErrorHandler) {
 	_block0, _ := NewCKAccountStatusErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("accountStatusWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("accountStatusWithCompletionHandler:"), _block0)
 }
 
 // Adds an operation to the container’s queue.
@@ -355,7 +355,7 @@ func (c CKContainer) AccountStatusWithCompletionHandler(completionHandler CKAcco
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKContainer/add(_:)
 func (c CKContainer) AddOperation(operation ICKOperation) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addOperation:"), operation)
+	objc.Send[struct{}](c.ID, objc.Sel("addOperation:"), operation)
 }
 
 // Fetches the share participant with the specified email address.
@@ -386,7 +386,7 @@ func (c CKContainer) AddOperation(operation ICKOperation) {
 // See: https://developer.apple.com/documentation/CloudKit/CKContainer/fetchShareParticipant(withEmailAddress:completionHandler:)
 func (c CKContainer) FetchShareParticipantWithEmailAddressCompletionHandler(emailAddress string, completionHandler CKShareParticipantErrorHandler) {
 	_block1, _ := NewCKShareParticipantErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchShareParticipantWithEmailAddress:completionHandler:"), objc.String(emailAddress), _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchShareParticipantWithEmailAddress:completionHandler:"), objc.String(emailAddress), _block1)
 }
 
 // Fetches the share participant with the specified phone number.
@@ -417,7 +417,7 @@ func (c CKContainer) FetchShareParticipantWithEmailAddressCompletionHandler(emai
 // See: https://developer.apple.com/documentation/CloudKit/CKContainer/fetchShareParticipant(withPhoneNumber:completionHandler:)
 func (c CKContainer) FetchShareParticipantWithPhoneNumberCompletionHandler(phoneNumber string, completionHandler CKShareParticipantErrorHandler) {
 	_block1, _ := NewCKShareParticipantErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchShareParticipantWithPhoneNumber:completionHandler:"), objc.String(phoneNumber), _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchShareParticipantWithPhoneNumber:completionHandler:"), objc.String(phoneNumber), _block1)
 }
 
 // Fetches the share participant with the specified user record ID.
@@ -442,7 +442,7 @@ func (c CKContainer) FetchShareParticipantWithPhoneNumberCompletionHandler(phone
 // See: https://developer.apple.com/documentation/CloudKit/CKContainer/fetchShareParticipant(withUserRecordID:completionHandler:)
 func (c CKContainer) FetchShareParticipantWithUserRecordIDCompletionHandler(userRecordID ICKRecordID, completionHandler CKShareParticipantErrorHandler) {
 	_block1, _ := NewCKShareParticipantErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchShareParticipantWithUserRecordID:completionHandler:"), userRecordID, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchShareParticipantWithUserRecordID:completionHandler:"), userRecordID, _block1)
 }
 
 // Fetches the user record ID of the current user.
@@ -469,7 +469,7 @@ func (c CKContainer) FetchShareParticipantWithUserRecordIDCompletionHandler(user
 // [CKError.Code.notAuthenticated]: https://developer.apple.com/documentation/CloudKit/CKError/Code/notAuthenticated
 func (c CKContainer) FetchUserRecordIDWithCompletionHandler(completionHandler CKRecordIDErrorHandler) {
 	_block0, _ := NewCKRecordIDErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchUserRecordIDWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchUserRecordIDWithCompletionHandler:"), _block0)
 }
 
 // Fetches the share metadata for the specified share URL.
@@ -489,7 +489,7 @@ func (c CKContainer) FetchUserRecordIDWithCompletionHandler(completionHandler CK
 // See: https://developer.apple.com/documentation/CloudKit/CKContainer/fetchShareMetadata(with:completionHandler:)
 func (c CKContainer) FetchShareMetadataWithURLCompletionHandler(url foundation.NSURL, completionHandler CKShareMetadataErrorHandler) {
 	_block1, _ := NewCKShareMetadataErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchShareMetadataWithURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchShareMetadataWithURL:completionHandler:"), url, _block1)
 }
 
 // Accepts the specified share metadata.
@@ -509,7 +509,7 @@ func (c CKContainer) FetchShareMetadataWithURLCompletionHandler(url foundation.N
 // See: https://developer.apple.com/documentation/CloudKit/CKContainer/accept(_:completionHandler:)-949ea
 func (c CKContainer) AcceptShareMetadataCompletionHandler(metadata ICKShareMetadata, completionHandler CKShareErrorHandler) {
 	_block1, _ := NewCKShareErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("acceptShareMetadata:completionHandler:"), metadata, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("acceptShareMetadata:completionHandler:"), metadata, _block1)
 }
 
 // Returns the app’s default container.

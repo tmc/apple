@@ -122,7 +122,7 @@ func (d DvtVMUAnalyzerBase) AnalysisSummaryWithError() (objectivec.IObject, erro
 }
 func (d DvtVMUAnalyzerBase) FullAnalysisWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fullAnalysisWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fullAnalysisWithBlock:"), _block0)
 }
 func (d DvtVMUAnalyzerBase) InitWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAnalyzerBase {
 	rv := objc.SendIfResponds[DvtVMUAnalyzerBase](d.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)

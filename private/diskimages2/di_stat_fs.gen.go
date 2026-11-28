@@ -133,10 +133,10 @@ func NewDIStatFSWithFileDescriptorError(descriptor int32) (DIStatFS, error) {
 }
 
 func (d DIStatFS) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DIStatFS) LogWithHeader(header objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("logWithHeader:"), header)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("logWithHeader:"), header)
 }
 func (d DIStatFS) InitWithCoder(coder foundation.INSCoder) DIStatFS {
 	rv := objc.SendIfResponds[DIStatFS](d.ID, objc.Sel("initWithCoder:"), coder)

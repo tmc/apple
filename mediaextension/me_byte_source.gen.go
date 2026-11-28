@@ -195,7 +195,7 @@ func (m MEByteSource) ByteSourceForRelatedFileNameError(fileName string) (IMEByt
 // See: https://developer.apple.com/documentation/MediaExtension/MEByteSource/read(length:from:completionHandler:)
 func (m MEByteSource) ReadDataOfLengthFromOffsetCompletionHandler(length uintptr, offset int64, completionHandler DataErrorHandler) {
 	_block2, _ := NewDataErrorBlock(completionHandler)
-	objc.Send[objc.ID](m.ID, objc.Sel("readDataOfLength:fromOffset:completionHandler:"), length, offset, _block2)
+	objc.Send[struct{}](m.ID, objc.Sel("readDataOfLength:fromOffset:completionHandler:"), length, offset, _block2)
 }
 
 // The name of the file for the byte source.

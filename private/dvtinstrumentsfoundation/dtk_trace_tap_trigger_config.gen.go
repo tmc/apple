@@ -78,6 +78,8 @@ func (dc DTKTraceTapTriggerConfigClass) Alloc() DTKTraceTapTriggerConfig {
 //   - [DTKTraceTapTriggerConfig.SetRecountConfiguration]
 //   - [DTKTraceTapTriggerConfig.SampleInterval]
 //   - [DTKTraceTapTriggerConfig.SetSampleInterval]
+//   - [DTKTraceTapTriggerConfig.SetHasThreadStateFilter]
+//   - [DTKTraceTapTriggerConfig.SetUuid]
 //   - [DTKTraceTapTriggerConfig.Uuid]
 //   - [DTKTraceTapTriggerConfig.InitWithPlist]
 //   - [DTKTraceTapTriggerConfig.InitWithUUIDString]
@@ -129,6 +131,8 @@ var _ IDTKTraceTapTriggerConfig = DTKTraceTapTriggerConfig{}
 //   - [IDTKTraceTapTriggerConfig.SetRecountConfiguration]
 //   - [IDTKTraceTapTriggerConfig.SampleInterval]
 //   - [IDTKTraceTapTriggerConfig.SetSampleInterval]
+//   - [IDTKTraceTapTriggerConfig.SetHasThreadStateFilter]
+//   - [IDTKTraceTapTriggerConfig.SetUuid]
 //   - [IDTKTraceTapTriggerConfig.Uuid]
 //   - [IDTKTraceTapTriggerConfig.InitWithPlist]
 //   - [IDTKTraceTapTriggerConfig.InitWithUUIDString]
@@ -169,6 +173,8 @@ type IDTKTraceTapTriggerConfig interface {
 	SetRecountConfiguration(value IXRRecountConfiguration)
 	SampleInterval() uint64
 	SetSampleInterval(value uint64)
+	SetHasThreadStateFilter(filter bool)
+	SetUuid(uuid objectivec.IObject)
 	Uuid() string
 	InitWithPlist(plist objectivec.IObject) DTKTraceTapTriggerConfig
 	InitWithUUIDString(uUIDString objectivec.IObject) DTKTraceTapTriggerConfig
@@ -224,7 +230,7 @@ func (d DTKTraceTapTriggerConfig) CanGetTriggerDict() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_GetTriggerDict"))
 }
 func (d DTKTraceTapTriggerConfig) _SetTriggerDict(dict objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_SetTriggerDict:"), dict)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_SetTriggerDict:"), dict)
 }
 
 // SetTriggerDict is an exported wrapper for the private method _SetTriggerDict.
@@ -242,29 +248,35 @@ func (d DTKTraceTapTriggerConfig) CanSetTriggerDict() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_SetTriggerDict:"))
 }
 func (d DTKTraceTapTriggerConfig) AddAction(action int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addAction:"), action)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addAction:"), action)
 }
 func (d DTKTraceTapTriggerConfig) EnumerateActions(actions VoidHandler) {
 	_block0, _ := NewVoidBlock(actions)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateActions:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateActions:"), _block0)
 }
 func (d DTKTraceTapTriggerConfig) EnumeratePIDsInFilter(filter VoidHandler) {
 	_block0, _ := NewVoidBlock(filter)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumeratePIDsInFilter:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumeratePIDsInFilter:"), _block0)
 }
 func (d DTKTraceTapTriggerConfig) EnumerateThreadStatesToInclude(include VoidHandler) {
 	_block0, _ := NewVoidBlock(include)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateThreadStatesToInclude:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateThreadStatesToInclude:"), _block0)
 }
 func (d DTKTraceTapTriggerConfig) IncludePID(pid int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("includePID:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("includePID:"), pid)
 }
 func (d DTKTraceTapTriggerConfig) IncludeThreadState(state uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("includeThreadState:"), state)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("includeThreadState:"), state)
 }
 func (d DTKTraceTapTriggerConfig) Plist() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("plist"))
 	return objectivec.Object{ID: rv}
+}
+func (d DTKTraceTapTriggerConfig) SetHasThreadStateFilter(filter bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHasThreadStateFilter:"), filter)
+}
+func (d DTKTraceTapTriggerConfig) SetUuid(uuid objectivec.IObject) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setUuid:"), uuid)
 }
 func (d DTKTraceTapTriggerConfig) InitWithPlist(plist objectivec.IObject) DTKTraceTapTriggerConfig {
 	rv := objc.SendIfResponds[DTKTraceTapTriggerConfig](d.ID, objc.Sel("initWithPlist:"), plist)

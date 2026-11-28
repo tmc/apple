@@ -119,7 +119,7 @@ func NewAVAudioSharedBufferTokenWithSurfaceTaskToken(surface iosurface.IOSurface
 }
 
 func (a AVAudioSharedBufferToken) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (a AVAudioSharedBufferToken) SurfaceXPCType() XPCTypeSRef {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("surfaceXPCType"))

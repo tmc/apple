@@ -144,12 +144,12 @@ func NewODAttributeMapWithValue(value string) ODAttributeMap {
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODAttributeMap/setStaticValue(_:)
 func (o ODAttributeMap) SetStaticValue(staticValue string) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setStaticValue:"), objc.String(staticValue))
+	objc.Send[struct{}](o.ID, objc.Sel("setStaticValue:"), objc.String(staticValue))
 }
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODAttributeMap/setVariableSubstitution(_:)
 func (o ODAttributeMap) SetVariableSubstitution(variableSubstitution string) {
-	objc.Send[objc.ID](o.ID, objc.Sel("setVariableSubstitution:"), objc.String(variableSubstitution))
+	objc.Send[struct{}](o.ID, objc.Sel("setVariableSubstitution:"), objc.String(variableSubstitution))
 }
 
 // See: https://developer.apple.com/documentation/OpenDirectory/ODAttributeMap/customAttributes-swift.property

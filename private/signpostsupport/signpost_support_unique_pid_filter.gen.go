@@ -109,10 +109,10 @@ func NewSignpostSupportUniquePIDFilter() SignpostSupportUniquePIDFilter {
 }
 
 func (s SignpostSupportUniquePIDFilter) AddUniquePIDNumber(pIDNumber objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addUniquePIDNumber:"), pIDNumber)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addUniquePIDNumber:"), pIDNumber)
 }
 func (s SignpostSupportUniquePIDFilter) AddUniquePIDNumberSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addUniquePIDNumberSet:"), set)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addUniquePIDNumberSet:"), set)
 }
 func (s SignpostSupportUniquePIDFilter) PassesUniquePIDNumber(pIDNumber objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesUniquePIDNumber:"), pIDNumber)

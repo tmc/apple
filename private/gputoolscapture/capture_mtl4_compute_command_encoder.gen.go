@@ -324,45 +324,45 @@ func NewCaptureMTL4ComputeCommandEncoderWithBaseObjectCaptureCommandBuffer(objec
 }
 
 func (c CaptureMTL4ComputeCommandEncoder) BarrierAfterEncoderStagesBeforeEncoderStagesVisibilityOptions(stages uint64, stages2 uint64, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterEncoderStages:beforeEncoderStages:visibilityOptions:"), stages, stages2, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterEncoderStages:beforeEncoderStages:visibilityOptions:"), stages, stages2, options)
 }
 func (c CaptureMTL4ComputeCommandEncoder) BarrierAfterQueueStagesBeforeStagesVisibilityOptions(stages uint64, stages2 uint64, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:visibilityOptions:"), stages, stages2, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:visibilityOptions:"), stages, stages2, options)
 }
 func (c CaptureMTL4ComputeCommandEncoder) BarrierAfterStagesBeforeQueueStagesVisibilityOptions(stages uint64, stages2 uint64, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterStages:beforeQueueStages:visibilityOptions:"), stages, stages2, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterStages:beforeQueueStages:visibilityOptions:"), stages, stages2, options)
 }
 func (c CaptureMTL4ComputeCommandEncoder) BuildAccelerationStructureDescriptorScratchBuffer(structure objectivec.IObject, descriptor objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("buildAccelerationStructure:descriptor:scratchBuffer:"), structure, descriptor, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("buildAccelerationStructure:descriptor:scratchBuffer:"), structure, descriptor, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CommandBatchIdOffset() uint32 {
 	rv := objc.SendIfResponds[uint32](c.ID, objc.Sel("commandBatchIdOffset"))
 	return rv
 }
 func (c CaptureMTL4ComputeCommandEncoder) CommandBatchIdRangeMinMax(min *uint32, max *uint32) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("commandBatchIdRangeMin:max:"), min, max)
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("commandBatchIdRangeMin:max:"), unsafe.Pointer(min), unsafe.Pointer(max))
 	return rv
 }
 func (c CaptureMTL4ComputeCommandEncoder) CopyAccelerationStructureToAccelerationStructure(structure objectivec.IObject, structure2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyAccelerationStructure:toAccelerationStructure:"), structure, structure2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyAccelerationStructure:toAccelerationStructure:"), structure, structure2)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CopyAndCompactAccelerationStructureToAccelerationStructure(structure objectivec.IObject, structure2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyAndCompactAccelerationStructure:toAccelerationStructure:"), structure, structure2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyAndCompactAccelerationStructure:toAccelerationStructure:"), structure, structure2)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CopyFromBufferSourceOffsetToBufferDestinationOffsetSize(buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, size uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:toTensor:destinationOrigin:destinationDimensions:"), tensor, origin, dimensions, tensor2, origin2, dimensions2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:toTensor:destinationOrigin:destinationDimensions:"), tensor, origin, dimensions, tensor2, origin2, dimensions2)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount(texture objectivec.IObject, slice uint64, level uint64, texture2 objectivec.IObject, slice2 uint64, level2 uint64, count uint64, count2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTexture:sourceSlice:sourceLevel:toTexture:destinationSlice:destinationLevel:sliceCount:levelCount:"), texture, slice, level, texture2, slice2, level2, count, count2)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CopyFromTextureToTexture(texture objectivec.IObject, texture2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTexture:toTexture:"), texture, texture2)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex(buffer objectivec.IObject, range_ foundation.NSRange, destination objectivec.IObject, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
 }
 func (c CaptureMTL4ComputeCommandEncoder) CurrentState(state AprPoolTRef) GTMTLSMCommandEncoder {
 	rv := objc.SendIfResponds[GTMTLSMCommandEncoder](c.ID, objc.Sel("currentState:"), state)
@@ -373,109 +373,109 @@ func (c CaptureMTL4ComputeCommandEncoder) DescriptorDownloader() GTAccelerationS
 	return GTAccelerationStructureDescriptorDownloaderMTL4Ref(rv)
 }
 func (c CaptureMTL4ComputeCommandEncoder) DeserializeInstanceAccelerationStructureReferencedAccelerationStructuresFromBuffer(structure objectivec.IObject, structures objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:referencedAccelerationStructures:fromBuffer:"), structure, structures, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializeInstanceAccelerationStructure:referencedAccelerationStructures:fromBuffer:"), structure, structures, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) DeserializePrimitiveAccelerationStructureFromBuffer(structure objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBuffer:"), structure, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deserializePrimitiveAccelerationStructure:fromBuffer:"), structure, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) DispatchThreadsWithIndirectBuffer(buffer uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dispatchThreadsWithIndirectBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dispatchThreadsWithIndirectBuffer:"), buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) DispatchWithDevicePipelineStateArgumentTable(state objectivec.IObject, table objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("dispatchWithDevicePipelineState:argumentTable:"), state, table)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("dispatchWithDevicePipelineState:argumentTable:"), state, table)
 }
 func (c CaptureMTL4ComputeCommandEncoder) EncodeICBRangeSnapshotEncoderSrcDst(snapshot objectivec.IObject, encoder objectivec.IObject, src uint64, dst objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeICBRangeSnapshot:encoder:src:dst:"), snapshot, encoder, src, dst)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeICBRangeSnapshot:encoder:src:dst:"), snapshot, encoder, src, dst)
 }
 func (c CaptureMTL4ComputeCommandEncoder) EncodeICBSnapshotEncoderSrcDst(iCBSnapshot objectivec.IObject, encoder objectivec.IObject, src objectivec.IObject, dst objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeICBSnapshot:encoder:src:dst:"), iCBSnapshot, encoder, src, dst)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeICBSnapshot:encoder:src:dst:"), iCBSnapshot, encoder, src, dst)
 }
 func (c CaptureMTL4ComputeCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTL4ComputeCommandEncoder) EndEncodingAndRetrieveProgramAddressTable() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncodingAndRetrieveProgramAddressTable"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4ComputeCommandEncoder) ExecuteCommandsInBufferIndirectBuffer(buffer objectivec.IObject, buffer2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:"), buffer, buffer2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("executeCommandsInBuffer:indirectBuffer:"), buffer, buffer2)
 }
 func (c CaptureMTL4ComputeCommandEncoder) ExecuteCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("executeCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (c CaptureMTL4ComputeCommandEncoder) FillBufferRangePattern4(buffer objectivec.IObject, range_ foundation.NSRange, pattern4 uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("fillBuffer:range:pattern4:"), buffer, range_, pattern4)
 }
 func (c CaptureMTL4ComputeCommandEncoder) FillBufferRangeValue(buffer objectivec.IObject, range_ foundation.NSRange, value byte) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("fillBuffer:range:value:"), buffer, range_, value)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("fillBuffer:range:value:"), buffer, range_, value)
 }
 func (c CaptureMTL4ComputeCommandEncoder) FilterCounterRangeWithFirstBatchLastBatchFilterIndex(batch uint32, batch2 uint32, index uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("filterCounterRangeWithFirstBatch:lastBatch:filterIndex:"), batch, batch2, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("filterCounterRangeWithFirstBatch:lastBatch:filterIndex:"), batch, batch2, index)
 }
 func (c CaptureMTL4ComputeCommandEncoder) GenerateMipmapsForTexture(texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("generateMipmapsForTexture:"), texture)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("generateMipmapsForTexture:"), texture)
 }
 func (c CaptureMTL4ComputeCommandEncoder) IcbSnapshotResidencySet() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("icbSnapshotResidencySet"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4ComputeCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTL4ComputeCommandEncoder) OptimizeContentsForCPUAccess(cPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForCPUAccess:"), cPUAccess)
 }
 func (c CaptureMTL4ComputeCommandEncoder) OptimizeContentsForCPUAccessSliceLevel(cPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForCPUAccess:slice:level:"), cPUAccess, slice, level)
 }
 func (c CaptureMTL4ComputeCommandEncoder) OptimizeContentsForGPUAccess(gPUAccess objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForGPUAccess:"), gPUAccess)
 }
 func (c CaptureMTL4ComputeCommandEncoder) OptimizeContentsForGPUAccessSliceLevel(gPUAccess objectivec.IObject, slice uint64, level uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeContentsForGPUAccess:slice:level:"), gPUAccess, slice, level)
 }
 func (c CaptureMTL4ComputeCommandEncoder) OptimizeIndirectCommandBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("optimizeIndirectCommandBuffer:withRange:"), buffer, range_)
 }
 func (c CaptureMTL4ComputeCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4ComputeCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTL4ComputeCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTL4ComputeCommandEncoder) RefitAccelerationStructureDescriptorDestinationScratchBuffer(structure objectivec.IObject, descriptor objectivec.IObject, destination objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:"), structure, descriptor, destination, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:"), structure, descriptor, destination, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) RefitAccelerationStructureDescriptorDestinationScratchBufferOptions(structure objectivec.IObject, descriptor objectivec.IObject, destination objectivec.IObject, buffer metal.MTL4BufferRange, options uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:options:"), structure, descriptor, destination, buffer, options)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("refitAccelerationStructure:descriptor:destination:scratchBuffer:options:"), structure, descriptor, destination, buffer, options)
 }
 func (c CaptureMTL4ComputeCommandEncoder) ResetCommandsInBufferWithRange(buffer objectivec.IObject, range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("resetCommandsInBuffer:withRange:"), buffer, range_)
 }
 func (c CaptureMTL4ComputeCommandEncoder) SerializeInstanceAccelerationStructureReferencedAccelerationStructuresToBuffer(structure objectivec.IObject, structures objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("serializeInstanceAccelerationStructure:referencedAccelerationStructures:toBuffer:"), structure, structures, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("serializeInstanceAccelerationStructure:referencedAccelerationStructures:toBuffer:"), structure, structures, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) SerializePrimitiveAccelerationStructureToBuffer(structure objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("serializePrimitiveAccelerationStructure:toBuffer:"), structure, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("serializePrimitiveAccelerationStructure:toBuffer:"), structure, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) SetArgumentTable(table objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setArgumentTable:"), table)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setArgumentTable:"), table)
 }
 func (c CaptureMTL4ComputeCommandEncoder) SetComputePipelineState(state objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setComputePipelineState:"), state)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setComputePipelineState:"), state)
 }
 func (c CaptureMTL4ComputeCommandEncoder) SetImageblockWidthHeight(width uint64, height uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setImageblockWidth:height:"), width, height)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setImageblockWidth:height:"), width, height)
 }
 func (c CaptureMTL4ComputeCommandEncoder) SetThreadgroupMemoryLengthAtIndex(length uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setThreadgroupMemoryLength:atIndex:"), length, index)
 }
 func (c CaptureMTL4ComputeCommandEncoder) SetToolsDispatchBufferSPIAtIndex(spi uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setToolsDispatchBufferSPI:atIndex:"), spi, index)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setToolsDispatchBufferSPI:atIndex:"), spi, index)
 }
 func (c CaptureMTL4ComputeCommandEncoder) Stages() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("stages"))
@@ -490,25 +490,25 @@ func (c CaptureMTL4ComputeCommandEncoder) TakeICBSnapshotTraceEncoder(iCBSnapsho
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4ComputeCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4ComputeCommandEncoder) UpdateFenceAfterEncoderStages(fence objectivec.IObject, stages uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateFence:afterEncoderStages:"), fence, stages)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateFence:afterEncoderStages:"), fence, stages)
 }
 func (c CaptureMTL4ComputeCommandEncoder) WaitForFenceBeforeEncoderStages(fence objectivec.IObject, stages uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForFence:beforeEncoderStages:"), fence, stages)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForFence:beforeEncoderStages:"), fence, stages)
 }
 func (c CaptureMTL4ComputeCommandEncoder) WriteAccelerationStructureSerializationDataToBuffer(data objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeAccelerationStructureSerializationData:toBuffer:"), data, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeAccelerationStructureSerializationData:toBuffer:"), data, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) WriteAccelerationStructureTraversalDepthToBuffer(depth objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeAccelerationStructureTraversalDepth:toBuffer:"), depth, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeAccelerationStructureTraversalDepth:toBuffer:"), depth, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) WriteCompactedAccelerationStructureSizeToBuffer(size objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeCompactedAccelerationStructureSize:toBuffer:"), size, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeCompactedAccelerationStructureSize:toBuffer:"), size, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) WriteDeserializedAccelerationStructureSizeToBuffer(size metal.MTL4BufferRange, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeDeserializedAccelerationStructureSize:toBuffer:"), size, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeDeserializedAccelerationStructureSize:toBuffer:"), size, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) WriteGenericBVHStructureOfAccelerationStructureInto(structure objectivec.IObject, into objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("writeGenericBVHStructureOfAccelerationStructure:into:"), structure, into)
@@ -519,10 +519,10 @@ func (c CaptureMTL4ComputeCommandEncoder) WriteGenericBVHStructureSizesOfAcceler
 	return rv
 }
 func (c CaptureMTL4ComputeCommandEncoder) WriteGenericBVHStructureSizesOfAccelerationStructureToBuffer(structure objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeGenericBVHStructureSizesOfAccelerationStructure:toBuffer:"), structure, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeGenericBVHStructureSizesOfAccelerationStructure:toBuffer:"), structure, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) WriteSerializedAccelerationStructureSizeToBuffer(size objectivec.IObject, buffer metal.MTL4BufferRange) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("writeSerializedAccelerationStructureSize:toBuffer:"), size, buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("writeSerializedAccelerationStructureSize:toBuffer:"), size, buffer)
 }
 func (c CaptureMTL4ComputeCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTL4ComputeCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTL4ComputeCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

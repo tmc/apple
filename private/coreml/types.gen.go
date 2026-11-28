@@ -58,10 +58,6 @@ type ModelCStruct struct {
 type MultiArrayBufferLayoutCStruct struct {
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // OpaqueVTPixelTransferSession
 type OpaqueVTPixelTransferSession struct {
 }

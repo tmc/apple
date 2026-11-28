@@ -292,7 +292,7 @@ func NewAssetWithURL(URL foundation.NSURL) AVAsset {
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadTrack(withTrackID:completionHandler:)
 func (a AVAsset) LoadTrackWithTrackIDCompletionHandler(trackID coremedia.CMPersistentTrackID, completionHandler AVAssetTrackErrorHandler) {
 	_block1, _ := NewAVAssetTrackErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadTrackWithTrackID:completionHandler:"), trackID, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadTrackWithTrackID:completionHandler:"), trackID, _block1)
 }
 
 // Loads tracks that contain media of a specified type.
@@ -309,7 +309,7 @@ func (a AVAsset) LoadTrackWithTrackIDCompletionHandler(trackID coremedia.CMPersi
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadTracks(withMediaType:completionHandler:)
 func (a AVAsset) LoadTracksWithMediaTypeCompletionHandler(mediaType AVMediaType, completionHandler AVAssetTrackArrayErrorHandler) {
 	_block1, _ := NewAVAssetTrackArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadTracksWithMediaType:completionHandler:"), mediaType, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadTracksWithMediaType:completionHandler:"), mediaType, _block1)
 }
 
 // Loads tracks that contain media of a specified characteristic.
@@ -326,7 +326,7 @@ func (a AVAsset) LoadTracksWithMediaTypeCompletionHandler(mediaType AVMediaType,
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadTracks(withMediaCharacteristic:completionHandler:)
 func (a AVAsset) LoadTracksWithMediaCharacteristicCompletionHandler(mediaCharacteristic AVMediaCharacteristic, completionHandler AVAssetTrackArrayErrorHandler) {
 	_block1, _ := NewAVAssetTrackArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadTracksWithMediaCharacteristic:completionHandler:"), mediaCharacteristic, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadTracksWithMediaCharacteristic:completionHandler:"), mediaCharacteristic, _block1)
 }
 
 // Loads an identifier that no other track in the asset uses.
@@ -336,7 +336,7 @@ func (a AVAsset) LoadTracksWithMediaCharacteristicCompletionHandler(mediaCharact
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/findUnusedTrackID(completionHandler:)
 func (a AVAsset) FindUnusedTrackIDWithCompletionHandler(completionHandler CMPersistentTrackIDErrorHandler) {
 	_block0, _ := NewCMPersistentTrackIDErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("findUnusedTrackIDWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("findUnusedTrackIDWithCompletionHandler:"), _block0)
 }
 
 // Loads an array of metadata items that the asset contains for the specified
@@ -354,7 +354,7 @@ func (a AVAsset) FindUnusedTrackIDWithCompletionHandler(completionHandler CMPers
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/loadMetadata(for:completionHandler:)
 func (a AVAsset) LoadMetadataForFormatCompletionHandler(format AVMetadataFormat, completionHandler AVMetadataItemArrayErrorHandler) {
 	_block1, _ := NewAVMetadataItemArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadMetadataForFormat:completionHandler:"), format, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadMetadataForFormat:completionHandler:"), format, _block1)
 }
 
 // Loads a media selection group that contains one or more options with the
@@ -383,7 +383,7 @@ func (a AVAsset) LoadMetadataForFormatCompletionHandler(format AVMetadataFormat,
 // [visual]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/visual
 func (a AVAsset) LoadMediaSelectionGroupForMediaCharacteristicCompletionHandler(mediaCharacteristic AVMediaCharacteristic, completionHandler AVMediaSelectionGroupErrorHandler) {
 	_block1, _ := NewAVMediaSelectionGroupErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadMediaSelectionGroupForMediaCharacteristic:completionHandler:"), mediaCharacteristic, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadMediaSelectionGroupForMediaCharacteristic:completionHandler:"), mediaCharacteristic, _block1)
 }
 
 // Loads chapter metadata with a locale that best matches the list of
@@ -427,7 +427,7 @@ func (a AVAsset) LoadMediaSelectionGroupForMediaCharacteristicCompletionHandler(
 // [commonKeyArtwork]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/commonKeyArtwork
 func (a AVAsset) LoadChapterMetadataGroupsBestMatchingPreferredLanguagesCompletionHandler(preferredLanguages []string, completionHandler AVTimedMetadataGroupArrayErrorHandler) {
 	_block1, _ := NewAVTimedMetadataGroupArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler:"), preferredLanguages, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("loadChapterMetadataGroupsBestMatchingPreferredLanguages:completionHandler:"), preferredLanguages, _block1)
 }
 
 // Cancels all pending requests to asynchronously load property values.
@@ -441,7 +441,7 @@ func (a AVAsset) LoadChapterMetadataGroupsBestMatchingPreferredLanguagesCompleti
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAsset/cancelLoading()
 func (a AVAsset) CancelLoading() {
-	objc.Send[objc.ID](a.ID, objc.Sel("cancelLoading"))
+	objc.Send[struct{}](a.ID, objc.Sel("cancelLoading"))
 }
 
 // Loads chapter metadata that contains the specified title locale and common
@@ -464,7 +464,7 @@ func (a AVAsset) CancelLoading() {
 // [commonKeyArtwork]: https://developer.apple.com/documentation/AVFoundation/AVMetadataKey/commonKeyArtwork
 func (a AVAsset) LoadChapterMetadataGroupsWithTitleLocaleContainingItemsWithCommonKeysCompletionHandler(locale foundation.NSLocale, commonKeys []string, completionHandler AVTimedMetadataGroupArrayErrorHandler) {
 	_block2, _ := NewAVTimedMetadataGroupArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler:"), locale, commonKeys, _block2)
+	objc.Send[struct{}](a.ID, objc.Sel("loadChapterMetadataGroupsWithTitleLocale:containingItemsWithCommonKeys:completionHandler:"), locale, commonKeys, _block2)
 }
 
 // The restrictions that an asset places on how it resolves references to

@@ -123,7 +123,7 @@ var _gtbufferedsendoperationcapture_setreplyblock_p0_key byte
 
 func (g GTBufferedSendOperationCapture) SetReplyBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setReplyBlock:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplyBlock:"), _block0)
 }
 
 func (g GTBufferedSendOperationCapture) Message() IGTTransportMessageCapture {

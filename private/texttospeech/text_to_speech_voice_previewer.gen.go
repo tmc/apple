@@ -91,5 +91,5 @@ func NewTextToSpeechVoicePreviewer() TextToSpeechVoicePreviewer {
 }
 
 func (t TextToSpeechVoicePreviewer) AudioPlayerDidFinishPlayingSuccessfully(playing objectivec.IObject, successfully bool) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("audioPlayerDidFinishPlaying:successfully:"), playing, successfully)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("audioPlayerDidFinishPlaying:successfully:"), playing, successfully)
 }

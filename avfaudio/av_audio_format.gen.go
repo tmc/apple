@@ -677,7 +677,7 @@ func (a AVAudioFormat) InitWithCoder(coder foundation.INSCoder) AVAudioFormat {
 	return rv
 }
 func (a AVAudioFormat) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The audio format properties of a stream of audio data.

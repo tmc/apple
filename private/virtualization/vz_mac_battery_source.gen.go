@@ -113,10 +113,10 @@ func (v VZMacBatterySource) _init() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VZMacBatterySource) RegisterObserver(observer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("registerObserver:"), observer)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("registerObserver:"), observer)
 }
 func (v VZMacBatterySource) UnregisterObserver(observer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("unregisterObserver:"), observer)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("unregisterObserver:"), observer)
 }
 
 func (v VZMacBatterySource) DebugDescription() string {

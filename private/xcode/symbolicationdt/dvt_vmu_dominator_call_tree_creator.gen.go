@@ -150,10 +150,10 @@ func NewDvtVMUDominatorCallTreeCreator() DvtVMUDominatorCallTreeCreator {
 
 func (d DvtVMUDominatorCallTreeCreator) BuildCallTreeWithNodeNameCallTreeParentNodeParentNodeNameParentNodeTypeReferenceRootNodeFilter(name uint32, node objectivec.IObject, name2 uint32, type_ uint32, reference unsafe.Pointer, filter VoidHandler) {
 	_block5, _ := NewVoidBlock(filter)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildCallTreeWithNodeName:callTreeParentNode:parentNodeName:parentNodeType:reference:rootNodeFilter:"), name, node, name2, type_, reference, _block5)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("buildCallTreeWithNodeName:callTreeParentNode:parentNodeName:parentNodeType:reference:rootNodeFilter:"), name, node, name2, type_, reference, _block5)
 }
 func (d DvtVMUDominatorCallTreeCreator) BuildCallTreeWithRootNodeNames(names objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("buildCallTreeWithRootNodeNames:"), names)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("buildCallTreeWithRootNodeNames:"), names)
 }
 func (d DvtVMUDominatorCallTreeCreator) CallTreeWithGraphGroupByTypeShowRegionVirtualSizeDebugTimer(graph objectivec.IObject, type_ bool, size bool, timer objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("callTreeWithGraph:groupByType:showRegionVirtualSize:debugTimer:"), graph, type_, size, timer)
@@ -172,7 +172,7 @@ func (d DvtVMUDominatorCallTreeCreator) RemainingNodeNames() objectivec.IObject 
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUDominatorCallTreeCreator) RemoveJunkEdges() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("removeJunkEdges"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("removeJunkEdges"))
 }
 func (d DvtVMUDominatorCallTreeCreator) RemoveJunkNodes() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("removeJunkNodes"))

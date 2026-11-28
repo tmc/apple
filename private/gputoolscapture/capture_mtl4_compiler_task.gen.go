@@ -141,10 +141,10 @@ func (c CaptureMTL4CompilerTask) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4CompilerTask) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4CompilerTask) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitUntilCompleted"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilCompleted"))
 }
 func (c CaptureMTL4CompilerTask) InitWithBaseObjectCaptureContextCaptureCompiler(object objectivec.IObject, context GTTraceContextRef, compiler objectivec.IObject) CaptureMTL4CompilerTask {
 	rv := objc.SendIfResponds[CaptureMTL4CompilerTask](c.ID, objc.Sel("initWithBaseObject:captureContext:captureCompiler:"), object, context, compiler)

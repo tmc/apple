@@ -192,9 +192,9 @@ type IAVAudioNode interface {
 	// An audio unit object that wraps or underlies the implementation’s audio unit.
 	AUAudioUnit() audiotoolbox.AUAudioUnit
 	// The processing latency of the node, in seconds.
-	Latency() foundation.NSTimeInterval
+	Latency() foundation.TimeInterval
 	// The maximum render pipeline latency downstream of the node, in seconds.
-	OutputPresentationLatency() foundation.NSTimeInterval
+	OutputPresentationLatency() foundation.TimeInterval
 
 	// Topic: Resetting the Audio Node
 
@@ -310,7 +310,7 @@ func (a AVAudioNode) NameForOutputBus(bus AVAudioNodeBus) string {
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioNode/installTap(onBus:bufferSize:format:block:)
 func (a AVAudioNode) InstallTapOnBusBufferSizeFormatBlock(bus AVAudioNodeBus, bufferSize AVAudioFrameCount, format IAVAudioFormat, tapBlock AVAudioPCMBufferAVAudioTimeHandler) {
 	_block3, _ := NewAVAudioPCMBufferAVAudioTimeBlock(tapBlock)
-	objc.Send[objc.ID](a.ID, objc.Sel("installTapOnBus:bufferSize:format:block:"), bus, bufferSize, format, _block3)
+	objc.Send[struct{}](a.ID, objc.Sel("installTapOnBus:bufferSize:format:block:"), bus, bufferSize, format, _block3)
 }
 
 // Removes an audio tap on a bus you specify.
@@ -319,14 +319,14 @@ func (a AVAudioNode) InstallTapOnBusBufferSizeFormatBlock(bus AVAudioNodeBus, bu
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioNode/removeTap(onBus:)
 func (a AVAudioNode) RemoveTapOnBus(bus AVAudioNodeBus) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeTapOnBus:"), bus)
+	objc.Send[struct{}](a.ID, objc.Sel("removeTapOnBus:"), bus)
 }
 
 // Clears a unit’s previous processing state.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioNode/reset()
 func (a AVAudioNode) Reset() {
-	objc.Send[objc.ID](a.ID, objc.Sel("reset"))
+	objc.Send[struct{}](a.ID, objc.Sel("reset"))
 }
 
 // The number of input busses for the node.
@@ -397,9 +397,9 @@ func (a AVAudioNode) AUAudioUnit() audiotoolbox.AUAudioUnit {
 // indicates either no latency or an unknown latency.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioNode/latency
-func (a AVAudioNode) Latency() foundation.NSTimeInterval {
+func (a AVAudioNode) Latency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("latency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The maximum render pipeline latency downstream of the node, in seconds.
@@ -410,7 +410,7 @@ func (a AVAudioNode) Latency() foundation.NSTimeInterval {
 // the output of a node.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioNode/outputPresentationLatency
-func (a AVAudioNode) OutputPresentationLatency() foundation.NSTimeInterval {
+func (a AVAudioNode) OutputPresentationLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("outputPresentationLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

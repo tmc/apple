@@ -102,13 +102,13 @@ func NewPLCoreService() PLCoreService {
 }
 
 func (p PLCoreService) StartPreUnlockServices() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startPreUnlockServices"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startPreUnlockServices"))
 }
 func (p PLCoreService) StartServices() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startServices"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startServices"))
 }
 func (p PLCoreService) StopServices() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopServices"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopServices"))
 }
 
 func (p PLCoreService) Services() foundation.INSDictionary {

@@ -124,7 +124,7 @@ func NewDTGPUPerformanceStateControlAGXKernelWithDevice(device objectivec.IObjec
 }
 
 func (d DTGPUPerformanceStateControlAGXKernel) Close() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("close"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("close"))
 }
 func (d DTGPUPerformanceStateControlAGXKernel) CurrentState() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("currentState"))

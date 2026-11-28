@@ -112,7 +112,7 @@ func (d DTSysmonTapServiceDelegate) CreateConfigWithPlist(plist objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (d DTSysmonTapServiceDelegate) DidStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("didStop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("didStop"))
 }
 func (d DTSysmonTapServiceDelegate) RequiresExpiredPIDCacheForConfig(config objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("requiresExpiredPIDCacheForConfig:"), config)
@@ -128,5 +128,5 @@ func (d DTSysmonTapServiceDelegate) InitWithMessageSender(sender objectivec.IObj
 }
 
 func (_DTSysmonTapServiceDelegateClass DTSysmonTapServiceDelegateClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTSysmonTapServiceDelegateClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTSysmonTapServiceDelegateClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }

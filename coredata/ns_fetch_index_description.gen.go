@@ -176,7 +176,7 @@ func (f NSFetchIndexDescription) InitWithNameElements(name string, elements []NS
 	return rv
 }
 func (f NSFetchIndexDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // An array of fetch index element descriptions.

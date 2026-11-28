@@ -1888,7 +1888,7 @@ func (a NSAttributedString) AttributeAtIndexLongestEffectiveRangeInRange(attrNam
 func (a NSAttributedString) EnumerateAttributeInRangeOptionsUsingBlock(attrName NSAttributedStringKey, enumerationRange NSRange, opts NSAttributedStringEnumerationOptions, block IObjectNSRangeBoolHandler) {
 	_block3, _cleanup3 := NewIObjectNSRangeBoolBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](a.ID, objc.Sel("enumerateAttribute:inRange:options:usingBlock:"), objc.String(string(attrName)), enumerationRange, opts, _block3)
+	objc.Send[struct{}](a.ID, objc.Sel("enumerateAttribute:inRange:options:usingBlock:"), objc.String(string(attrName)), enumerationRange, opts, _block3)
 }
 
 // Returns a Boolean value that indicates whether the attributed string is
@@ -2154,7 +2154,7 @@ func (a NSAttributedString) RangeOfTextTableAtIndex(table objectivec.IObject, lo
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/draw(at:)
 func (a NSAttributedString) DrawAtPoint(point corefoundation.CGPoint) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawAtPoint:"), point)
+	objc.Send[struct{}](a.ID, objc.Sel("drawAtPoint:"), point)
 }
 
 // Draws the attributed string inside the specified bounding rectangle in the
@@ -2191,7 +2191,7 @@ func (a NSAttributedString) DrawAtPoint(point corefoundation.CGPoint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/draw(in:)
 func (a NSAttributedString) DrawInRect(rect corefoundation.CGRect) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawInRect:"), rect)
+	objc.Send[struct{}](a.ID, objc.Sel("drawInRect:"), rect)
 }
 
 // Draws the attributed string in the specified bounding rectangle using the
@@ -2241,7 +2241,7 @@ func (a NSAttributedString) DrawInRect(rect corefoundation.CGRect) {
 // [NSStringDrawingOptions]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions
 // [usesLineFragmentOrigin]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions/usesLineFragmentOrigin
 func (a NSAttributedString) DrawWithRectOptionsContext(rect corefoundation.CGRect, options NSStringDrawingOptions, context objectivec.IObject) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawWithRect:options:context:"), rect, options, context)
+	objc.Send[struct{}](a.ID, objc.Sel("drawWithRect:options:context:"), rect, options, context)
 }
 
 // Returns the size necessary to draw the string.
@@ -2392,7 +2392,7 @@ func (a NSAttributedString) BoundingRectWithSizeOptions(size NSSize, options NSS
 //
 // [NSStringDrawingOptions]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions
 func (a NSAttributedString) DrawWithRectOptions(rect NSRect, options NSStringDrawingOptions) {
-	objc.Send[objc.ID](a.ID, objc.Sel("drawWithRect:options:"), rect, options)
+	objc.Send[struct{}](a.ID, objc.Sel("drawWithRect:options:"), rect, options)
 }
 
 // Encodes the receiver using a given archiver.
@@ -2401,7 +2401,7 @@ func (a NSAttributedString) DrawWithRectOptions(rect NSRect, options NSStringDra
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSAttributedString) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a new attributed string from the contents of another attributed
@@ -3013,7 +3013,7 @@ func (a NSAttributedString) WritableTypeIdentifiersForItemProvider() []string {
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithDataOptionsCompletionHandler(data INSData, options INSDictionary, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithData:options:completionHandler:"), data, options, _block2)
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithData:options:completionHandler:"), data, options, _block2)
 }
 
 // Creates an attributed string by converting the content of a local HTML file
@@ -3031,7 +3031,7 @@ func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithDataOpti
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithFileURLOptionsCompletionHandler(fileURL INSURL, options INSDictionary, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithFileURL:options:completionHandler:"), fileURL, options, _block2)
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithFileURL:options:completionHandler:"), fileURL, options, _block2)
 }
 
 // Creates an attributed string by converting the contents of the specified
@@ -3049,7 +3049,7 @@ func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithFileURLO
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithRequestOptionsCompletionHandler(request INSURLRequest, options INSDictionary, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithRequest:options:completionHandler:"), request, options, _block2)
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithRequest:options:completionHandler:"), request, options, _block2)
 }
 
 // Creates an attributed string from the specified HTML string.
@@ -3066,7 +3066,7 @@ func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithRequestO
 // [NSAttributedStringDocumentReadingOptionKey]: https://developer.apple.com/documentation/UIKit/NSAttributedStringDocumentReadingOptionKey
 func (_NSAttributedStringClass NSAttributedStringClass) LoadFromHTMLWithStringOptionsCompletionHandler(string_ string, options INSDictionary, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithString:options:completionHandler:"), objc.String(string_), options, _block2)
+	objc.Send[struct{}](objc.ID(_NSAttributedStringClass.class), objc.Sel("loadFromHTMLWithString:options:completionHandler:"), objc.String(string_), options, _block2)
 }
 
 // Creates an attributed string by substituting arguments into a specially

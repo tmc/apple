@@ -5,6 +5,7 @@ package symbolication
 import (
 	"context"
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -135,7 +136,7 @@ type IVMUStackLogReaderBase interface {
 
 	// Topic: Methods
 
-	_allocationTypeNameForStackIDReturnedBinaryPath(id uint64, path []objectivec.IObject) objectivec.IObject
+	_allocationTypeNameForStackIDReturnedBinaryPath(id uint64, path *objc.ID) objectivec.IObject
 	BinaryImagePathForPCaddress(pCaddress uint64) objectivec.IObject
 	BinaryImageRangeForPCaddress(pCaddress uint64) VMURange
 	ColdestFrameIsNotThreadId() bool
@@ -190,13 +191,13 @@ func NewVMUStackLogReaderBase() VMUStackLogReaderBase {
 	return rv
 }
 
-func (v VMUStackLogReaderBase) _allocationTypeNameForStackIDReturnedBinaryPath(id uint64, path []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_allocationTypeNameForStackID:returnedBinaryPath:"), id, objectivec.IObjectSliceToNSArray(path))
+func (v VMUStackLogReaderBase) _allocationTypeNameForStackIDReturnedBinaryPath(id uint64, path *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_allocationTypeNameForStackID:returnedBinaryPath:"), id, unsafe.Pointer(path))
 	return objectivec.Object{ID: rv}
 }
 
 // AllocationTypeNameForStackIDReturnedBinaryPath is an exported wrapper for the private method _allocationTypeNameForStackIDReturnedBinaryPath.
-func (v VMUStackLogReaderBase) AllocationTypeNameForStackIDReturnedBinaryPath(id uint64, path []objectivec.IObject) (objectivec.IObject, error) {
+func (v VMUStackLogReaderBase) AllocationTypeNameForStackIDReturnedBinaryPath(id uint64, path *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(v.ID, objc.Sel("_allocationTypeNameForStackID:returnedBinaryPath:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_allocationTypeNameForStackID:returnedBinaryPath:"}
 		return nil, err
@@ -230,15 +231,15 @@ func (v VMUStackLogReaderBase) FunctionRangeContainingPCaddress(pCaddress uint64
 	return VMURange(rv)
 }
 func (v VMUStackLogReaderBase) GetFramesForAddressSizeInLiteZoneStackFramesBuffer(address uint64, size uint64, zone bool, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("getFramesForAddress:size:inLiteZone:stackFramesBuffer:"), address, size, zone, buffer)
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("getFramesForAddress:size:inLiteZone:stackFramesBuffer:"), address, size, zone, unsafe.Pointer(buffer))
 	return rv
 }
 func (v VMUStackLogReaderBase) GetFramesForNodeInLiteZoneStackFramesBuffer(node uint32, zone bool, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("getFramesForNode:inLiteZone:stackFramesBuffer:"), node, zone, buffer)
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("getFramesForNode:inLiteZone:stackFramesBuffer:"), node, zone, unsafe.Pointer(buffer))
 	return rv
 }
 func (v VMUStackLogReaderBase) GetFramesForStackIDStackFramesBuffer(id uint64, buffer *uint64) int64 {
-	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("getFramesForStackID:stackFramesBuffer:"), id, buffer)
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("getFramesForStackID:stackFramesBuffer:"), id, unsafe.Pointer(buffer))
 	return rv
 }
 func (v VMUStackLogReaderBase) IdentifierForBinaryImagePath(path objectivec.IObject) objectivec.IObject {
@@ -247,7 +248,7 @@ func (v VMUStackLogReaderBase) IdentifierForBinaryImagePath(path objectivec.IObj
 }
 func (v VMUStackLogReaderBase) IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces objectivec.IObject, map_ objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("identifyNonObjectsUsingStackBacktraces:classInfoMap:classInfoSetterBlock:"), backtraces, map_, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("identifyNonObjectsUsingStackBacktraces:classInfoMap:classInfoSetterBlock:"), backtraces, map_, _block2)
 }
 func (v VMUStackLogReaderBase) ShouldIgnoreSymbolWithNameBinaryPath(name objectivec.IObject, path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("shouldIgnoreSymbolWithName:binaryPath:"), name, path)
@@ -270,7 +271,7 @@ func (v VMUStackLogReaderBase) SourcePathForPCaddress(pCaddress uint64) objectiv
 	return objectivec.Object{ID: rv}
 }
 func (v VMUStackLogReaderBase) SymbolicatedBacktraceForFramesFrameCountOptions(frames *uint64, count int64, options uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("symbolicatedBacktraceForFrames:frameCount:options:"), frames, count, options)
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("symbolicatedBacktraceForFrames:frameCount:options:"), unsafe.Pointer(frames), count, options)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUStackLogReaderBase) SymbolicatedBacktraceForStackIDOptions(id uint64, options uint64) objectivec.IObject {

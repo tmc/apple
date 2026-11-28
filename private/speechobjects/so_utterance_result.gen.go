@@ -196,7 +196,7 @@ func (s SOUtteranceResult) CanInitWithDictionary() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initWithDictionary:"))
 }
 func (s SOUtteranceResult) _normalizeTimesAgainstTimeInterval(interval float64) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_normalizeTimesAgainstTimeInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_normalizeTimesAgainstTimeInterval:"), interval)
 }
 
 // NormalizeTimesAgainstTimeInterval is an exported wrapper for the private method _normalizeTimesAgainstTimeInterval.

@@ -110,9 +110,9 @@ type INSXPCCoder interface {
 	// Topic: Encoding and Decoding
 
 	// Encodes an object to send over an XPC connection.
-	EncodeXPCObjectForKey(xpcObject xpc.Xpc_object_t, key string)
+	EncodeXPCObjectForKey(xpcObject objectivec.NSObject, key string)
 	// Decodes an object and validates that its type matches the type a service provides over XPC.
-	DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) xpc.Xpc_object_t
+	DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) objectivec.Object
 }
 
 // Init initializes the instance.
@@ -148,8 +148,8 @@ func NewXPCCoder() NSXPCCoder {
 // key: A string that your app uses to reference the encoded object.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSXPCCoder/encodeXPCObject(_:forKey:)
-func (x NSXPCCoder) EncodeXPCObjectForKey(xpcObject xpc.Xpc_object_t, key string) {
-	objc.Send[objc.ID](x.ID, objc.Sel("encodeXPCObject:forKey:"), xpcObject, objc.String(key))
+func (x NSXPCCoder) EncodeXPCObjectForKey(xpcObject objectivec.NSObject, key string) {
+	objc.Send[struct{}](x.ID, objc.Sel("encodeXPCObject:forKey:"), xpcObject, objc.String(key))
 }
 
 // Decodes an object and validates that its type matches the type a service
@@ -177,9 +177,9 @@ func (x NSXPCCoder) EncodeXPCObjectForKey(xpcObject xpc.Xpc_object_t, key string
 // See: https://developer.apple.com/documentation/Foundation/NSXPCCoder/decodeXPCObject(ofType:forKey:)
 //
 // [XPC]: https://developer.apple.com/documentation/XPC
-func (x NSXPCCoder) DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) xpc.Xpc_object_t {
-	rv := objc.Send[xpc.Xpc_object_t](x.ID, objc.Sel("decodeXPCObjectOfType:forKey:"), type_, objc.String(key))
-	return xpc.Xpc_object_t(rv)
+func (x NSXPCCoder) DecodeXPCObjectOfTypeForKey(type_ xpc.Xpc_type_t, key string) objectivec.Object {
+	rv := objc.Send[objc.ID](x.ID, objc.Sel("decodeXPCObjectOfType:forKey:"), type_, objc.String(key))
+	return objectivec.ObjectFromID(rv)
 }
 
 // The connection currently performing encoding or decoding.

@@ -549,7 +549,7 @@ func (c NSCoder) ContainsValueForKey(key string) bool {
 //
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
 func (c NSCoder) EncodeArrayOfObjCTypeCountAt(type_ []string, count uint, array unsafe.Pointer) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeArrayOfObjCType:count:at:"), objc.CArray(type_), count, array)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeArrayOfObjCType:count:at:"), objc.CArray(type_), count, array)
 }
 
 // Encodes a Boolean value and associates it with the string `key`.
@@ -560,7 +560,7 @@ func (c NSCoder) EncodeArrayOfObjCTypeCountAt(type_ []string, count uint, array 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-7o6mu
 func (c NSCoder) EncodeBoolForKey(value bool, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBool:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBool:forKey:"), value, objc.String(key))
 }
 
 // An encoding method for subclasses to override such that it creates a copy,
@@ -575,7 +575,7 @@ func (c NSCoder) EncodeBoolForKey(value bool, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeBycopyObject(_:)
 func (c NSCoder) EncodeBycopyObject(anObject objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBycopyObject:"), anObject)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBycopyObject:"), anObject)
 }
 
 // An encoding method for subclasses to override such that it creates a proxy,
@@ -590,7 +590,7 @@ func (c NSCoder) EncodeBycopyObject(anObject objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeByrefObject(_:)
 func (c NSCoder) EncodeByrefObject(anObject objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeByrefObject:"), anObject)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeByrefObject:"), anObject)
 }
 
 // Encodes a buffer of data of an unspecified type.
@@ -605,7 +605,7 @@ func (c NSCoder) EncodeByrefObject(anObject objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeBytes(_:length:)
 func (c NSCoder) EncodeBytesLength(byteaddr unsafe.Pointer, length uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBytes:length:"), byteaddr, length)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBytes:length:"), byteaddr, length)
 }
 
 // Encodes a buffer of data, given its length and a pointer, and associates it
@@ -617,7 +617,7 @@ func (c NSCoder) EncodeBytesLength(byteaddr unsafe.Pointer, length uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeBytes(_:length:forKey:)
 func (c NSCoder) EncodeBytesLengthForKey(bytes []byte, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBytes:length:forKey:"), objc.BytesPointer(bytes), uint(len(bytes)), objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBytes:length:forKey:"), objc.BytesPointer(bytes), uint(len(bytes)), objc.String(key))
 }
 
 // An encoding method for subclasses to override to conditionally encode an
@@ -638,7 +638,7 @@ func (c NSCoder) EncodeBytesLengthForKey(bytes []byte, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeConditionalObject(_:)
 func (c NSCoder) EncodeConditionalObject(object objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeConditionalObject:"), object)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeConditionalObject:"), object)
 }
 
 // An encoding method for subclasses to override to conditionally encode an
@@ -655,7 +655,7 @@ func (c NSCoder) EncodeConditionalObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeConditionalObject(_:forKey:)
 func (c NSCoder) EncodeConditionalObjectForKey(object objectivec.IObject, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeConditionalObject:forKey:"), object, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeConditionalObject:forKey:"), object, objc.String(key))
 }
 
 // Encodes a given data object.
@@ -669,7 +669,7 @@ func (c NSCoder) EncodeConditionalObjectForKey(object objectivec.IObject, key st
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:)-1qd1e
 func (c NSCoder) EncodeDataObject(data INSData) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeDataObject:"), data)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeDataObject:"), data)
 }
 
 // Encodes a double-precision floating point value and associates it with the
@@ -681,7 +681,7 @@ func (c NSCoder) EncodeDataObject(data INSData) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-9xiiu
 func (c NSCoder) EncodeDoubleForKey(value float64, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeDouble:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeDouble:forKey:"), value, objc.String(key))
 }
 
 // Encodes a floating point value and associates it with the string key.
@@ -692,7 +692,7 @@ func (c NSCoder) EncodeDoubleForKey(value float64, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-84cez
 func (c NSCoder) EncodeFloatForKey(value float32, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeFloat:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeFloat:forKey:"), value, objc.String(key))
 }
 
 // Encodes a C integer value and associates it with the string key.
@@ -703,7 +703,7 @@ func (c NSCoder) EncodeFloatForKey(value float32, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeCInt(_:forKey:)
 func (c NSCoder) EncodeIntForKey(value int32, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeInt:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeInt:forKey:"), value, objc.String(key))
 }
 
 // Encodes an integer value and associates it with the string key.
@@ -714,7 +714,7 @@ func (c NSCoder) EncodeIntForKey(value int32, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-2dprz
 func (c NSCoder) EncodeIntegerForKey(value int, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeInteger:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeInteger:forKey:"), value, objc.String(key))
 }
 
 // Encodes a 32-bit integer value and associates it with the string key.
@@ -725,7 +725,7 @@ func (c NSCoder) EncodeIntegerForKey(value int, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-5sk4z
 func (c NSCoder) EncodeInt32ForKey(value int32, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeInt32:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeInt32:forKey:"), value, objc.String(key))
 }
 
 // Encodes a 64-bit integer value and associates it with the string key.
@@ -736,7 +736,7 @@ func (c NSCoder) EncodeInt32ForKey(value int32, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-dixg
 func (c NSCoder) EncodeInt64ForKey(value int64, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeInt64:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeInt64:forKey:"), value, objc.String(key))
 }
 
 // Encodes an object.
@@ -753,7 +753,7 @@ func (c NSCoder) EncodeInt64ForKey(value int64, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:)-9648d
 func (c NSCoder) EncodeObject(object objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeObject:"), object)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeObject:"), object)
 }
 
 // Encodes an object and associates it with the string key.
@@ -767,7 +767,7 @@ func (c NSCoder) EncodeObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-1mlmu
 func (c NSCoder) EncodeObjectForKey(object objectivec.IObject, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeObject:forKey:"), object, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeObject:forKey:"), object, objc.String(key))
 }
 
 // Encodes a point.
@@ -781,14 +781,14 @@ func (c NSCoder) EncodeObjectForKey(object objectivec.IObject, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:)-75jv4
 func (c NSCoder) EncodePoint(point NSPoint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodePoint:"), point)
+	objc.Send[struct{}](c.ID, objc.Sel("encodePoint:"), point)
 }
 
 // Encodes a point and associates it with the string key.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-27lif
 func (c NSCoder) EncodePointForKey(point NSPoint, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodePoint:forKey:"), point, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodePoint:forKey:"), point, objc.String(key))
 }
 
 // Encodes a property list.
@@ -803,7 +803,7 @@ func (c NSCoder) EncodePointForKey(point NSPoint, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodePropertyList(_:)
 func (c NSCoder) EncodePropertyList(aPropertyList objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodePropertyList:"), aPropertyList)
+	objc.Send[struct{}](c.ID, objc.Sel("encodePropertyList:"), aPropertyList)
 }
 
 // Encodes a rectangle structure.
@@ -817,14 +817,14 @@ func (c NSCoder) EncodePropertyList(aPropertyList objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:)-3c1wz
 func (c NSCoder) EncodeRect(rect NSRect) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeRect:"), rect)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeRect:"), rect)
 }
 
 // Encodes a rectangle structure and associates it with the string key.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-2knxx
 func (c NSCoder) EncodeRectForKey(rect NSRect, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeRect:forKey:"), rect, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeRect:forKey:"), rect, objc.String(key))
 }
 
 // An encoding method for subclasses to override to encode an interconnected
@@ -838,7 +838,7 @@ func (c NSCoder) EncodeRectForKey(rect NSRect, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeRootObject(_:)
 func (c NSCoder) EncodeRootObject(rootObject objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeRootObject:"), rootObject)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeRootObject:"), rootObject)
 }
 
 // Encodes a size structure.
@@ -852,14 +852,14 @@ func (c NSCoder) EncodeRootObject(rootObject objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:)-82i7c
 func (c NSCoder) EncodeSize(size NSSize) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeSize:"), size)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeSize:"), size)
 }
 
 // Encodes a size structure and associates it with the given string key.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-9imtu
 func (c NSCoder) EncodeSizeForKey(size NSSize, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeSize:forKey:"), size, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeSize:forKey:"), size, objc.String(key))
 }
 
 // Encodes a value of the given type at the given address.
@@ -884,7 +884,7 @@ func (c NSCoder) EncodeSizeForKey(size NSSize, key string) {
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
 // [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) EncodeValueOfObjCTypeAt(type_ string, addr unsafe.Pointer) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeValueOfObjCType:at:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), addr)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeValueOfObjCType:at:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), addr)
 }
 
 // Encodes a given Core Media time structure and associates it with a
@@ -898,7 +898,7 @@ func (c NSCoder) EncodeValueOfObjCTypeAt(type_ string, addr unsafe.Pointer) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-6wbby
 func (c NSCoder) EncodeCMTimeForKey(time unsafe.Pointer, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCMTime:forKey:"), time, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCMTime:forKey:"), time, objc.String(key))
 }
 
 // Encodes a given Core Media time range structure and associates it with a
@@ -912,7 +912,7 @@ func (c NSCoder) EncodeCMTimeForKey(time unsafe.Pointer, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-46lo8
 func (c NSCoder) EncodeCMTimeRangeForKey(timeRange unsafe.Pointer, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCMTimeRange:forKey:"), timeRange, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCMTimeRange:forKey:"), timeRange, objc.String(key))
 }
 
 // Encodes a given Core Media time mapping structure and associates it with a
@@ -926,7 +926,7 @@ func (c NSCoder) EncodeCMTimeRangeForKey(timeRange unsafe.Pointer, key string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encode(_:forKey:)-8tefb
 func (c NSCoder) EncodeCMTimeMappingForKey(timeMapping unsafe.Pointer, key string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeCMTimeMapping:forKey:"), timeMapping, objc.String(key))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeCMTimeMapping:forKey:"), timeMapping, objc.String(key))
 }
 
 // Decodes an array of `count` items, whose Objective-C type is given by
@@ -957,7 +957,7 @@ func (c NSCoder) EncodeCMTimeMappingForKey(timeMapping unsafe.Pointer, key strin
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
 // [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeArrayOfObjCTypeCountAt(itemType []string, count uint, array unsafe.Pointer) {
-	objc.Send[objc.ID](c.ID, objc.Sel("decodeArrayOfObjCType:count:at:"), objc.CArray(itemType), count, array)
+	objc.Send[struct{}](c.ID, objc.Sel("decodeArrayOfObjCType:count:at:"), objc.CArray(itemType), count, array)
 }
 
 // Decodes and returns a boolean value that was previously encoded with
@@ -984,7 +984,7 @@ func (c NSCoder) DecodeBoolForKey(key string) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeBytes(forKey:returnedLength:)
 func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesForKey:returnedLength:"), objc.String(key), lengthp)
+	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesForKey:returnedLength:"), objc.String(key), unsafe.Pointer(lengthp))
 	return rv
 }
 
@@ -1005,7 +1005,7 @@ func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsa
 //
 // [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeBytesWithReturnedLength(lengthp *uint) unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesWithReturnedLength:"), lengthp)
+	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesWithReturnedLength:"), unsafe.Pointer(lengthp))
 	return rv
 }
 
@@ -1247,7 +1247,7 @@ func (c NSCoder) DecodeSizeForKey(key string) NSSize {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:size:)
 func (c NSCoder) DecodeValueOfObjCTypeAtSize(type_ string, data unsafe.Pointer, size uint) {
-	objc.Send[objc.ID](c.ID, objc.Sel("decodeValueOfObjCType:at:size:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), data, size)
+	objc.Send[struct{}](c.ID, objc.Sel("decodeValueOfObjCType:at:size:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), data, size)
 }
 
 // Returns a decoded property list for the specified key.
@@ -1336,7 +1336,7 @@ func (c NSCoder) DecodeCMTimeMappingForKey(key string) unsafe.Pointer {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/failWithError(_:)
 func (c NSCoder) FailWithError(error_ INSError) {
-	objc.Send[objc.ID](c.ID, objc.Sel("failWithError:"), error_)
+	objc.Send[struct{}](c.ID, objc.Sel("failWithError:"), error_)
 }
 
 // This method is present for historical reasons and is not used with keyed
@@ -1655,7 +1655,7 @@ func (c NSCoder) DecodeTopLevelObjectOfClassesForKeyError(classes INSSet, key st
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
 // [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeValuesOfObjCTypes(types string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("decodeValuesOfObjCTypes:"), unsafe.Pointer(unsafe.StringData(types+"\x00")))
+	objc.Send[struct{}](c.ID, objc.Sel("decodeValuesOfObjCTypes:"), unsafe.Pointer(unsafe.StringData(types+"\x00")))
 }
 
 // Encodes a series of values of potentially differing Objective-C types.
@@ -1690,7 +1690,7 @@ func (c NSCoder) DecodeValuesOfObjCTypes(types string) {
 //
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
 func (c NSCoder) EncodeValuesOfObjCTypes(types string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeValuesOfObjCTypes:"), unsafe.Pointer(unsafe.StringData(types+"\x00")))
+	objc.Send[struct{}](c.ID, objc.Sel("encodeValuesOfObjCTypes:"), unsafe.Pointer(unsafe.StringData(types+"\x00")))
 }
 
 // This method is present for historical reasons and has no effect.
@@ -1712,7 +1712,7 @@ func (c NSCoder) ObjectZone() unsafe.Pointer {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/setObjectZone:
 func (c NSCoder) SetObjectZone(zone unsafe.Pointer) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setObjectZone:"), zone)
+	objc.Send[struct{}](c.ID, objc.Sel("setObjectZone:"), zone)
 }
 
 // A Boolean value that indicates whether the receiver supports keyed coding

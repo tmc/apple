@@ -113,7 +113,7 @@ func (g GTShaderProfilerStringCache) AddString(string_ objectivec.IObject) uint6
 	return rv
 }
 func (g GTShaderProfilerStringCache) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTShaderProfilerStringCache) StringFromIndex(index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stringFromIndex:"), index)

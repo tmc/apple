@@ -124,7 +124,7 @@ func NewGTMTLResourceUsageItemWithCoder(coder objectivec.IObject) GTMTLResourceU
 }
 
 func (g GTMTLResourceUsageItem) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTMTLResourceUsageItem) InitWithCoder(coder foundation.INSCoder) GTMTLResourceUsageItem {
 	rv := objc.SendIfResponds[GTMTLResourceUsageItem](g.ID, objc.Sel("initWithCoder:"), coder)

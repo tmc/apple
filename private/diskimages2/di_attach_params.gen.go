@@ -275,7 +275,7 @@ func (d DIAttachParams) NewAttachWithError() (IDIDeviceHandle, error) {
 
 }
 func (d DIAttachParams) SetupDefaults() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setupDefaults"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setupDefaults"))
 }
 func (d DIAttachParams) IsDeviceHighThroughputWithRegistryEntryID(id uint64) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDeviceHighThroughputWithRegistryEntryID:"), id)

@@ -234,7 +234,7 @@ func NewPopoverTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) N
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem/showPopover(_:)
 func (p NSPopoverTouchBarItem) ShowPopover(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("showPopover:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("showPopover:"), sender)
 }
 
 // Restores the previously visible main bar.
@@ -246,7 +246,7 @@ func (p NSPopoverTouchBarItem) ShowPopover(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPopoverTouchBarItem/dismissPopover(_:)
 func (p NSPopoverTouchBarItem) DismissPopover(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("dismissPopover:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("dismissPopover:"), sender)
 }
 
 // Returns a gesture recognizer, configured to invoke the

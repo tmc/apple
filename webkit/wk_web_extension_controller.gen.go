@@ -295,7 +295,7 @@ func (w WKWebExtensionController) InitWithConfiguration(configuration IWKWebExte
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didChangeTabProperties(_:for:)
 func (w WKWebExtensionController) DidChangeTabPropertiesForTab(properties WKWebExtensionTabChangedProperties, changedTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didChangeTabProperties:forTab:"), properties, changedTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didChangeTabProperties:forTab:"), properties, changedTab)
 }
 
 // Should be called by the app when a window is closed to fire appropriate
@@ -313,7 +313,7 @@ func (w WKWebExtensionController) DidChangeTabPropertiesForTab(properties WKWebE
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didCloseWindow(_:)
 func (w WKWebExtensionController) DidCloseWindow(closedWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didCloseWindow:"), closedWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didCloseWindow:"), closedWindow)
 }
 
 // Should be called by the app when tabs are deselected to fire appropriate
@@ -331,7 +331,7 @@ func (w WKWebExtensionController) DidCloseWindow(closedWindow WKWebExtensionWind
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didDeselectTabs(_:)
 func (w WKWebExtensionController) DidDeselectTabs(deselectedTabs []objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didDeselectTabs:"), objectivec.IObjectSliceToNSArray(deselectedTabs))
+	objc.Send[struct{}](w.ID, objc.Sel("didDeselectTabs:"), objectivec.IObjectSliceToNSArray(deselectedTabs))
 }
 
 // Should be called by the app when a window gains focus to fire appropriate
@@ -350,7 +350,7 @@ func (w WKWebExtensionController) DidDeselectTabs(deselectedTabs []objectivec.IO
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didFocusWindow(_:)
 func (w WKWebExtensionController) DidFocusWindow(focusedWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didFocusWindow:"), focusedWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didFocusWindow:"), focusedWindow)
 }
 
 // Should be called by the app when a new tab is opened to fire appropriate
@@ -368,7 +368,7 @@ func (w WKWebExtensionController) DidFocusWindow(focusedWindow WKWebExtensionWin
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didOpenTab(_:)
 func (w WKWebExtensionController) DidOpenTab(newTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didOpenTab:"), newTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didOpenTab:"), newTab)
 }
 
 // Should be called by the app when a new window is opened to fire appropriate
@@ -386,7 +386,7 @@ func (w WKWebExtensionController) DidOpenTab(newTab WKWebExtensionTab) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didOpenWindow(_:)
 func (w WKWebExtensionController) DidOpenWindow(newWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didOpenWindow:"), newWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didOpenWindow:"), newWindow)
 }
 
 // Should be called by the app when a tab is replaced by another tab to fire
@@ -406,7 +406,7 @@ func (w WKWebExtensionController) DidOpenWindow(newWindow WKWebExtensionWindow) 
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didReplaceTab(_:with:)
 func (w WKWebExtensionController) DidReplaceTabWithTab(oldTab WKWebExtensionTab, newTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didReplaceTab:withTab:"), oldTab, newTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didReplaceTab:withTab:"), oldTab, newTab)
 }
 
 // Should be called by the app when tabs are selected to fire appropriate
@@ -424,7 +424,7 @@ func (w WKWebExtensionController) DidReplaceTabWithTab(oldTab WKWebExtensionTab,
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didSelectTabs(_:)
 func (w WKWebExtensionController) DidSelectTabs(selectedTabs []objectivec.IObject) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didSelectTabs:"), objectivec.IObjectSliceToNSArray(selectedTabs))
+	objc.Send[struct{}](w.ID, objc.Sel("didSelectTabs:"), objectivec.IObjectSliceToNSArray(selectedTabs))
 }
 
 // Returns a loaded extension context matching the specified URL.
@@ -477,7 +477,7 @@ func (w WKWebExtensionController) ExtensionContextForExtension(extension IWKWebE
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/fetchDataRecord(ofTypes:for:completionHandler:)
 func (w WKWebExtensionController) FetchDataRecordOfTypesForExtensionContextCompletionHandler(dataTypes foundation.INSSet, extensionContext IWKWebExtensionContext, completionHandler WKWebExtensionDataRecordHandler) {
 	_block2, _ := NewWKWebExtensionDataRecordBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("fetchDataRecordOfTypes:forExtensionContext:completionHandler:"), dataTypes, extensionContext, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("fetchDataRecordOfTypes:forExtensionContext:completionHandler:"), dataTypes, extensionContext, _block2)
 }
 
 // Fetches data records containing the given extension data types for all
@@ -492,7 +492,7 @@ func (w WKWebExtensionController) FetchDataRecordOfTypesForExtensionContextCompl
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/fetchDataRecords(ofTypes:completionHandler:)
 func (w WKWebExtensionController) FetchDataRecordsOfTypesCompletionHandler(dataTypes foundation.INSSet, completionHandler WKWebExtensionDataRecordArrayHandler) {
 	_block1, _ := NewWKWebExtensionDataRecordArrayBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("fetchDataRecordsOfTypes:completionHandler:"), dataTypes, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("fetchDataRecordsOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
 // Loads the specified extension context.
@@ -528,7 +528,7 @@ func (w WKWebExtensionController) LoadExtensionContextError(extensionContext IWK
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/removeData(ofTypes:from:completionHandler:)
 func (w WKWebExtensionController) RemoveDataOfTypesFromDataRecordsCompletionHandler(dataTypes foundation.INSSet, dataRecords []WKWebExtensionDataRecord, completionHandler VoidHandler) {
 	_block2, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("removeDataOfTypes:fromDataRecords:completionHandler:"), dataTypes, dataRecords, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("removeDataOfTypes:fromDataRecords:completionHandler:"), dataTypes, dataRecords, _block2)
 }
 
 // Unloads the specified extension context.
@@ -570,7 +570,7 @@ func (w WKWebExtensionController) UnloadExtensionContextError(extensionContext I
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didActivateTab:previousActiveTab:
 func (w WKWebExtensionController) DidActivateTabPreviousActiveTab(activatedTab WKWebExtensionTab, previousTab WKWebExtensionTab) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didActivateTab:previousActiveTab:"), activatedTab, previousTab)
+	objc.Send[struct{}](w.ID, objc.Sel("didActivateTab:previousActiveTab:"), activatedTab, previousTab)
 }
 
 // Should be called by the app when a tab is closed to fire appropriate events
@@ -591,7 +591,7 @@ func (w WKWebExtensionController) DidActivateTabPreviousActiveTab(activatedTab W
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didCloseTab:windowIsClosing:
 func (w WKWebExtensionController) DidCloseTabWindowIsClosing(closedTab WKWebExtensionTab, windowIsClosing bool) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didCloseTab:windowIsClosing:"), closedTab, windowIsClosing)
+	objc.Send[struct{}](w.ID, objc.Sel("didCloseTab:windowIsClosing:"), closedTab, windowIsClosing)
 }
 
 // Should be called by the app when a tab is moved to fire appropriate events
@@ -615,7 +615,7 @@ func (w WKWebExtensionController) DidCloseTabWindowIsClosing(closedTab WKWebExte
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/didMoveTab:fromIndex:inWindow:
 func (w WKWebExtensionController) DidMoveTabFromIndexInWindow(movedTab WKWebExtensionTab, index uint, oldWindow WKWebExtensionWindow) {
-	objc.Send[objc.ID](w.ID, objc.Sel("didMoveTab:fromIndex:inWindow:"), movedTab, index, oldWindow)
+	objc.Send[struct{}](w.ID, objc.Sel("didMoveTab:fromIndex:inWindow:"), movedTab, index, oldWindow)
 }
 
 // A copy of the configuration with which the web extension controller was

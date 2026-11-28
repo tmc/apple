@@ -388,14 +388,14 @@ func (g NSGridView) InsertRowAtIndexWithViews(index int, views []NSView) INSGrid
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/removeRow(at:)
 func (g NSGridView) RemoveRowAtIndex(index int) {
-	objc.Send[objc.ID](g.ID, objc.Sel("removeRowAtIndex:"), index)
+	objc.Send[struct{}](g.ID, objc.Sel("removeRowAtIndex:"), index)
 }
 
 // Moves the specified row to the new row location.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/moveRow(at:to:)
 func (g NSGridView) MoveRowAtIndexToIndex(fromIndex int, toIndex int) {
-	objc.Send[objc.ID](g.ID, objc.Sel("moveRowAtIndex:toIndex:"), fromIndex, toIndex)
+	objc.Send[struct{}](g.ID, objc.Sel("moveRowAtIndex:toIndex:"), fromIndex, toIndex)
 }
 
 // Adds a new column containing the array of views.
@@ -422,14 +422,14 @@ func (g NSGridView) InsertColumnAtIndexWithViews(index int, views []NSView) INSG
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/removeColumn(at:)
 func (g NSGridView) RemoveColumnAtIndex(index int) {
-	objc.Send[objc.ID](g.ID, objc.Sel("removeColumnAtIndex:"), index)
+	objc.Send[struct{}](g.ID, objc.Sel("removeColumnAtIndex:"), index)
 }
 
 // Moves the specified column to a new column location.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/moveColumn(at:to:)
 func (g NSGridView) MoveColumnAtIndexToIndex(fromIndex int, toIndex int) {
-	objc.Send[objc.ID](g.ID, objc.Sel("moveColumnAtIndex:toIndex:"), fromIndex, toIndex)
+	objc.Send[struct{}](g.ID, objc.Sel("moveColumnAtIndex:toIndex:"), fromIndex, toIndex)
 }
 
 // Returns the grid cell object at the specified column and row index.
@@ -465,7 +465,7 @@ func (g NSGridView) CellForView(view INSView) INSGridCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSGridView/mergeCells(inHorizontalRange:verticalRange:)
 func (g NSGridView) MergeCellsInHorizontalRangeVerticalRange(hRange foundation.NSRange, vRange foundation.NSRange) {
-	objc.Send[objc.ID](g.ID, objc.Sel("mergeCellsInHorizontalRange:verticalRange:"), hRange, vRange)
+	objc.Send[struct{}](g.ID, objc.Sel("mergeCellsInHorizontalRange:verticalRange:"), hRange, vRange)
 }
 
 // The number of rows in the grid view.

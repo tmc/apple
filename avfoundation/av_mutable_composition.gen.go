@@ -257,7 +257,7 @@ func (m AVMutableComposition) AddMutableTrackWithMediaTypePreferredTrackID(media
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/removeTrack(_:)
 func (m AVMutableComposition) RemoveTrack(track IAVCompositionTrack) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTrack:"), track)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTrack:"), track)
 }
 
 // Removes a specified time range from all tracks of the composition.
@@ -275,7 +275,7 @@ func (m AVMutableComposition) RemoveTrack(track IAVCompositionTrack) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/removeTimeRange(_:)
 func (m AVMutableComposition) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
 }
 
 // Changes the duration of all tracks in a given time range.
@@ -292,7 +292,7 @@ func (m AVMutableComposition) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/scaleTimeRange(_:toDuration:)
 func (m AVMutableComposition) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
-	objc.Send[objc.ID](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
 }
 
 // Adds or extends an empty time range within all tracks of the composition.
@@ -307,7 +307,7 @@ func (m AVMutableComposition) ScaleTimeRangeToDuration(timeRange coremedia.CMTim
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableComposition/insertEmptyTimeRange(_:)
 func (m AVMutableComposition) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
 }
 
 // Adds a group of empty tracks associated with a cinematic asset to a mutable

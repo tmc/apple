@@ -100,7 +100,7 @@ func NewDTProcessControlEventWithCoder(coder objectivec.IObject) DTProcessContro
 }
 
 func (d DTProcessControlEvent) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DTProcessControlEvent) InitWithCoder(coder foundation.INSCoder) DTProcessControlEvent {
 	rv := objc.SendIfResponds[DTProcessControlEvent](d.ID, objc.Sel("initWithCoder:"), coder)

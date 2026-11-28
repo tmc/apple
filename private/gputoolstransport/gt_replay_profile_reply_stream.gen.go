@@ -99,7 +99,7 @@ func NewGTReplayProfileReplyStream() GTReplayProfileReplyStream {
 }
 
 func (g GTReplayProfileReplyStream) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTReplayProfileReplyStream) InitWithCallbackBulkDataProxyAndToken(callback VoidHandler, proxy objectivec.IObject, token objectivec.IObject) GTReplayProfileReplyStream {
 	_block0, _ := NewVoidBlock(callback)

@@ -148,7 +148,7 @@ func (p PLAggregateEntry) Query() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLAggregateEntry) UpdateWithValue(value float64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateWithValue:"), value)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateWithValue:"), value)
 }
 
 func (p PLAggregateEntry) AggregateFunction() int16 {

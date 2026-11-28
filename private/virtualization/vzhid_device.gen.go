@@ -90,5 +90,5 @@ func NewVZHIDDevice() VZHIDDevice {
 }
 
 func (v VZHIDDevice) SendIOHIDEvents(iOHIDEvents objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendIOHIDEvents:"), iOHIDEvents)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendIOHIDEvents:"), iOHIDEvents)
 }

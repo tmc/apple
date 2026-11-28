@@ -170,7 +170,7 @@ func NewPlayerItemIntegratedTimeline() AVPlayerItemIntegratedTimeline {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/seek(to:toleranceBefore:toleranceAfter:completionHandler:)
 func (p AVPlayerItemIntegratedTimeline) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler) {
 	_block3, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
 }
 
 // Seeks to a particular date in the integrated time domain.
@@ -183,7 +183,7 @@ func (p AVPlayerItemIntegratedTimeline) SeekToTimeToleranceBeforeToleranceAfterC
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/seek(to:completionHandler:)
 func (p AVPlayerItemIntegratedTimeline) SeekToDateCompletionHandler(date foundation.NSDate, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToDate:completionHandler:"), date, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToDate:completionHandler:"), date, _block1)
 }
 
 // Requests invocation of a block when traversing an offset in a segment
@@ -200,7 +200,7 @@ func (p AVPlayerItemIntegratedTimeline) AddBoundaryTimeObserverForSegmentOffsets
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimeline/removeTimeObserver:
 func (p AVPlayerItemIntegratedTimeline) RemoveTimeObserver(observer AVPlayerItemIntegratedTimelineObserver) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeTimeObserver:"), observer)
+	objc.Send[struct{}](p.ID, objc.Sel("removeTimeObserver:"), observer)
 }
 
 // An immutable representation of the timeline state at time of request.

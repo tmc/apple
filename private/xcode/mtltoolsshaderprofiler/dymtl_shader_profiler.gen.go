@@ -86,17 +86,12 @@ func (dc DYMTLShaderProfilerClass) Alloc() DYMTLShaderProfiler {
 //   - [DYMTLShaderProfiler._updateDrawCallTimingCountersForShaderProfilerResultWithDrawCallDataWithBottleNeckAnalysisDrawCallsDataWithCounterIndices]
 //   - [DYMTLShaderProfiler._updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer]
 //   - [DYMTLShaderProfiler._visitAllShaderInfosInResultUsingBlock]
-//   - [DYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResult]
 //   - [DYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResultGT]
 //   - [DYMTLShaderProfiler.ComputeFromFrameInfoResultForFuture]
 //   - [DYMTLShaderProfiler.ComputeFromShaderInfoResultForPayloadForFuture]
 //   - [DYMTLShaderProfiler.EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock]
 //   - [DYMTLShaderProfiler.HandleCaptureSessionTearDown]
-//   - [DYMTLShaderProfiler.InitializeShaderAnalyzer]
 //   - [DYMTLShaderProfiler.MergeLegacyAndNewShadersInShaderInfoDictionary]
-//   - [DYMTLShaderProfiler.ProfileFrameAtConsistentState]
-//   - [DYMTLShaderProfiler.ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled]
-//   - [DYMTLShaderProfiler.InitWithDelegate]
 type DYMTLShaderProfiler struct {
 	objectivec.Object
 }
@@ -106,9 +101,8 @@ func DYMTLShaderProfilerFromID(id objc.ID) DYMTLShaderProfiler {
 	return DYMTLShaderProfiler{objectivec.Object{ID: id}}
 }
 
-// NOTE: DYMTLShaderProfiler embeds objectivec.Object because the parent type is
-// unavailable, but IDYMTLShaderProfiler embeds IDYShaderProfiler, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DYMTLShaderProfiler implements IDYMTLShaderProfiler.
+var _ IDYMTLShaderProfiler = DYMTLShaderProfiler{}
 
 // An interface definition for the [DYMTLShaderProfiler] class.
 //
@@ -154,19 +148,14 @@ func DYMTLShaderProfilerFromID(id objc.ID) DYMTLShaderProfiler {
 //   - [IDYMTLShaderProfiler._updateDrawCallTimingCountersForShaderProfilerResultWithDrawCallDataWithBottleNeckAnalysisDrawCallsDataWithCounterIndices]
 //   - [IDYMTLShaderProfiler._updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer]
 //   - [IDYMTLShaderProfiler._visitAllShaderInfosInResultUsingBlock]
-//   - [IDYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResult]
 //   - [IDYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResultGT]
 //   - [IDYMTLShaderProfiler.ComputeFromFrameInfoResultForFuture]
 //   - [IDYMTLShaderProfiler.ComputeFromShaderInfoResultForPayloadForFuture]
 //   - [IDYMTLShaderProfiler.EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock]
 //   - [IDYMTLShaderProfiler.HandleCaptureSessionTearDown]
-//   - [IDYMTLShaderProfiler.InitializeShaderAnalyzer]
 //   - [IDYMTLShaderProfiler.MergeLegacyAndNewShadersInShaderInfoDictionary]
-//   - [IDYMTLShaderProfiler.ProfileFrameAtConsistentState]
-//   - [IDYMTLShaderProfiler.ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled]
-//   - [IDYMTLShaderProfiler.InitWithDelegate]
 type IDYMTLShaderProfiler interface {
-	IDYShaderProfiler
+	objectivec.IObject
 
 	// Topic: Methods
 
@@ -210,17 +199,12 @@ type IDYMTLShaderProfiler interface {
 	_updateDrawCallTimingCountersForShaderProfilerResultWithDrawCallDataWithBottleNeckAnalysisDrawCallsDataWithCounterIndices(counters uint32, result objectivec.IObject, data objectivec.IObject, data2 objectivec.IObject, indices *CounterIndexInfo) objectivec.IObject
 	_updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer(info objectivec.IObject, ex objectivec.IObject, info2 objectivec.IObject, mapping unsafe.Pointer, buffer uint32)
 	_visitAllShaderInfosInResultUsingBlock(result objectivec.IObject, block VoidHandler)
-	CollectBatchFilteredDataForShaderProfilerResult(result objectivec.IObject)
 	CollectBatchFilteredDataForShaderProfilerResultGT(gt objectivec.IObject)
 	ComputeFromFrameInfoResultForFuture(result objectivec.IObject, future objectivec.IObject) objectivec.IObject
 	ComputeFromShaderInfoResultForPayloadForFuture(result objectivec.IObject, payload objectivec.IObject, future objectivec.IObject) objectivec.IObject
 	EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock(result objectivec.IObject, dictionary objectivec.IObject, block VoidHandler)
 	HandleCaptureSessionTearDown()
-	InitializeShaderAnalyzer()
 	MergeLegacyAndNewShadersInShaderInfoDictionary(dictionary objectivec.IObject) objectivec.IObject
-	ProfileFrameAtConsistentState(state uint32) objectivec.IObject
-	ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled(shader objectivec.IObject, gather objectivec.IObject, state uint32, enabled bool) objectivec.IObject
-	InitWithDelegate(delegate objectivec.IObject) DYMTLShaderProfiler
 }
 
 // Init initializes the instance.
@@ -249,7 +233,7 @@ func NewDYMTLShaderProfilerWithDelegate(delegate objectivec.IObject) DYMTLShader
 }
 
 func (d DYMTLShaderProfiler) _addBlitTimesToEffectiveKickTimes(times objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_addBlitTimesToEffectiveKickTimes:"), times)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_addBlitTimesToEffectiveKickTimes:"), times)
 }
 
 // AddBlitTimesToEffectiveKickTimes is an exported wrapper for the private method _addBlitTimesToEffectiveKickTimes.
@@ -267,7 +251,7 @@ func (d DYMTLShaderProfiler) CanAddBlitTimesToEffectiveKickTimes() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_addBlitTimesToEffectiveKickTimes:"))
 }
 func (d DYMTLShaderProfiler) _addDerivedCounterDataToTimelineInfoUsingShaderProfilerResultForWorkloadInfo(info objectivec.IObject, result objectivec.IObject, info2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_addDerivedCounterDataToTimelineInfo:usingShaderProfilerResult:forWorkloadInfo:"), info, result, info2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_addDerivedCounterDataToTimelineInfo:usingShaderProfilerResult:forWorkloadInfo:"), info, result, info2)
 }
 
 // AddDerivedCounterDataToTimelineInfoUsingShaderProfilerResultForWorkloadInfo is an exported wrapper for the private method _addDerivedCounterDataToTimelineInfoUsingShaderProfilerResultForWorkloadInfo.
@@ -285,7 +269,7 @@ func (d DYMTLShaderProfiler) CanAddDerivedCounterDataToTimelineInfoUsingShaderPr
 	return objc.RespondsToSelector(d.ID, objc.Sel("_addDerivedCounterDataToTimelineInfo:usingShaderProfilerResult:forWorkloadInfo:"))
 }
 func (d DYMTLShaderProfiler) _analyzeShaderBinarySamplesForResultForShaderKeyToSourcePath(result objectivec.IObject, path objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_analyzeShaderBinarySamplesForResult:forShaderKeyToSourcePath:"), result, path)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_analyzeShaderBinarySamplesForResult:forShaderKeyToSourcePath:"), result, path)
 }
 
 // AnalyzeShaderBinarySamplesForResultForShaderKeyToSourcePath is an exported wrapper for the private method _analyzeShaderBinarySamplesForResultForShaderKeyToSourcePath.
@@ -303,7 +287,7 @@ func (d DYMTLShaderProfiler) CanAnalyzeShaderBinarySamplesForResultForShaderKeyT
 	return objc.RespondsToSelector(d.ID, objc.Sel("_analyzeShaderBinarySamplesForResult:forShaderKeyToSourcePath:"))
 }
 func (d DYMTLShaderProfiler) _calculatePerDrawCosts(costs objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_calculatePerDrawCosts:"), costs)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_calculatePerDrawCosts:"), costs)
 }
 
 // CalculatePerDrawCosts is an exported wrapper for the private method _calculatePerDrawCosts.
@@ -321,7 +305,7 @@ func (d DYMTLShaderProfiler) CanCalculatePerDrawCosts() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_calculatePerDrawCosts:"))
 }
 func (d DYMTLShaderProfiler) _calculatePerSampleActiveShadersWithShaderProfilerResultForWorkloadInfo(shaders objectivec.IObject, result objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_calculatePerSampleActiveShaders:withShaderProfilerResult:forWorkloadInfo:"), shaders, result, info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_calculatePerSampleActiveShaders:withShaderProfilerResult:forWorkloadInfo:"), shaders, result, info)
 }
 
 // CalculatePerSampleActiveShadersWithShaderProfilerResultForWorkloadInfo is an exported wrapper for the private method _calculatePerSampleActiveShadersWithShaderProfilerResultForWorkloadInfo.
@@ -339,7 +323,7 @@ func (d DYMTLShaderProfiler) CanCalculatePerSampleActiveShadersWithShaderProfile
 	return objc.RespondsToSelector(d.ID, objc.Sel("_calculatePerSampleActiveShaders:withShaderProfilerResult:forWorkloadInfo:"))
 }
 func (d DYMTLShaderProfiler) _calculatePerSampleAggregatedActiveShadersWithShaderProfilerResultForWorkloadInfo(shaders objectivec.IObject, result objectivec.IObject, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_calculatePerSampleAggregatedActiveShaders:withShaderProfilerResult:forWorkloadInfo:"), shaders, result, info)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_calculatePerSampleAggregatedActiveShaders:withShaderProfilerResult:forWorkloadInfo:"), shaders, result, info)
 }
 
 // CalculatePerSampleAggregatedActiveShadersWithShaderProfilerResultForWorkloadInfo is an exported wrapper for the private method _calculatePerSampleAggregatedActiveShadersWithShaderProfilerResultForWorkloadInfo.
@@ -357,7 +341,7 @@ func (d DYMTLShaderProfiler) CanCalculatePerSampleAggregatedActiveShadersWithSha
 	return objc.RespondsToSelector(d.ID, objc.Sel("_calculatePerSampleAggregatedActiveShaders:withShaderProfilerResult:forWorkloadInfo:"))
 }
 func (d DYMTLShaderProfiler) _collectBatchFilteredDataForShaderProfilerResultOverrideGT(gt objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_collectBatchFilteredDataForShaderProfilerResultOverrideGT:"), gt)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_collectBatchFilteredDataForShaderProfilerResultOverrideGT:"), gt)
 }
 
 // CollectBatchFilteredDataForShaderProfilerResultOverrideGT is an exported wrapper for the private method _collectBatchFilteredDataForShaderProfilerResultOverrideGT.
@@ -411,7 +395,7 @@ func (d DYMTLShaderProfiler) CanCreatePerCounterCommandDataWithPerCommandData() 
 	return objc.RespondsToSelector(d.ID, objc.Sel("_createPerCounterCommandData:withPerCommandData:"))
 }
 func (d DYMTLShaderProfiler) _dumpTraceProfileDataForResult(result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_dumpTraceProfileDataForResult:"), result)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_dumpTraceProfileDataForResult:"), result)
 }
 
 // DumpTraceProfileDataForResult is an exported wrapper for the private method _dumpTraceProfileDataForResult.
@@ -465,7 +449,7 @@ func (d DYMTLShaderProfiler) CanGatherStaticInformation() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_gatherStaticInformation"))
 }
 func (d DYMTLShaderProfiler) _generateSamplesForResultWithProgramAddressLUTWithBatchIndexMinAndBatchIndexMaxAndMinIndexWithProgramAddressListWithUSCSampleListWithUSCSampleNumWithBatchIDToEncoderIndexAndEncoderIndexToBatchIdMap(result objectivec.IObject, lut unsafe.Pointer, min uint32, max uint32, index uint32, list *DYMTLShaderProfilerProgramAddress, list2 *DYMTLShaderProfilerUSCSample, num uint32, index2 unsafe.Pointer, map_ unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_generateSamplesForResult:withProgramAddressLUT:withBatchIndexMin:andBatchIndexMax:andMinIndex:withProgramAddressList:withUSCSampleList:withUSCSampleNum:withBatchIDToEncoderIndex:andEncoderIndexToBatchIdMap:"), result, lut, min, max, index, unsafe.Pointer(list), unsafe.Pointer(list2), num, index2, map_)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_generateSamplesForResult:withProgramAddressLUT:withBatchIndexMin:andBatchIndexMax:andMinIndex:withProgramAddressList:withUSCSampleList:withUSCSampleNum:withBatchIDToEncoderIndex:andEncoderIndexToBatchIdMap:"), result, lut, min, max, index, unsafe.Pointer(list), unsafe.Pointer(list2), num, index2, map_)
 }
 
 // GenerateSamplesForResultWithProgramAddressLUTWithBatchIndexMinAndBatchIndexMaxAndMinIndexWithProgramAddressListWithUSCSampleListWithUSCSampleNumWithBatchIDToEncoderIndexAndEncoderIndexToBatchIdMap is an exported wrapper for the private method _generateSamplesForResultWithProgramAddressLUTWithBatchIndexMinAndBatchIndexMaxAndMinIndexWithProgramAddressListWithUSCSampleListWithUSCSampleNumWithBatchIDToEncoderIndexAndEncoderIndexToBatchIdMap.
@@ -501,7 +485,7 @@ func (d DYMTLShaderProfiler) CanGetLegacyProgramType() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_getLegacyProgramType:"))
 }
 func (d DYMTLShaderProfiler) _preProcessStreamingUSCSampleDataResult(data objectivec.IObject, result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:"), data, result)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:"), data, result)
 }
 
 // PreProcessStreamingUSCSampleDataResult is an exported wrapper for the private method _preProcessStreamingUSCSampleDataResult.
@@ -519,7 +503,7 @@ func (d DYMTLShaderProfiler) CanPreProcessStreamingUSCSampleDataResult() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:"))
 }
 func (d DYMTLShaderProfiler) _preProcessStreamingUSCSampleDataResultWithAddressDataSampleDataFrameIndexRingBufferIdxTargetIndex(data objectivec.IObject, result objectivec.IObject, data2 objectivec.IObject, data3 objectivec.IObject, index uint32, idx uint32, index2 int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:withAddressData:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, result, data2, data3, index, idx, index2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:withAddressData:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, result, data2, data3, index, idx, index2)
 }
 
 // PreProcessStreamingUSCSampleDataResultWithAddressDataSampleDataFrameIndexRingBufferIdxTargetIndex is an exported wrapper for the private method _preProcessStreamingUSCSampleDataResultWithAddressDataSampleDataFrameIndexRingBufferIdxTargetIndex.
@@ -537,7 +521,7 @@ func (d DYMTLShaderProfiler) CanPreProcessStreamingUSCSampleDataResultWithAddres
 	return objc.RespondsToSelector(d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:withAddressData:sampleData:frameIndex:ringBufferIdx:targetIndex:"))
 }
 func (d DYMTLShaderProfiler) _preProcessStreamingUSCSampleDataResultWithAddressMappingsSampleDataFrameIndexRingBufferIdxTargetIndex(data objectivec.IObject, result objectivec.IObject, mappings objectivec.IObject, data2 objectivec.IObject, index uint32, idx uint32, index2 int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:withAddressMappings:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, result, mappings, data2, index, idx, index2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:withAddressMappings:sampleData:frameIndex:ringBufferIdx:targetIndex:"), data, result, mappings, data2, index, idx, index2)
 }
 
 // PreProcessStreamingUSCSampleDataResultWithAddressMappingsSampleDataFrameIndexRingBufferIdxTargetIndex is an exported wrapper for the private method _preProcessStreamingUSCSampleDataResultWithAddressMappingsSampleDataFrameIndexRingBufferIdxTargetIndex.
@@ -555,7 +539,7 @@ func (d DYMTLShaderProfiler) CanPreProcessStreamingUSCSampleDataResultWithAddres
 	return objc.RespondsToSelector(d.ID, objc.Sel("_preProcessStreamingUSCSampleData:result:withAddressMappings:sampleData:frameIndex:ringBufferIdx:targetIndex:"))
 }
 func (d DYMTLShaderProfiler) _preProcessUSCSampleDataResultTargetIndex(data objectivec.IObject, result objectivec.IObject, index int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_preProcessUSCSampleData:result:targetIndex:"), data, result, index)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_preProcessUSCSampleData:result:targetIndex:"), data, result, index)
 }
 
 // PreProcessUSCSampleDataResultTargetIndex is an exported wrapper for the private method _preProcessUSCSampleDataResultTargetIndex.
@@ -573,7 +557,7 @@ func (d DYMTLShaderProfiler) CanPreProcessUSCSampleDataResultTargetIndex() bool 
 	return objc.RespondsToSelector(d.ID, objc.Sel("_preProcessUSCSampleData:result:targetIndex:"))
 }
 func (d DYMTLShaderProfiler) _preparePrioritizedPerEncoderDrawListFromShaderProfilerResultAndGetMaxDrawsPerEncoderAndGetEncoderBatchIndexToDrawIndexMapAndGetDrawCallIndexToEncoderBatchIndexMap(result objectivec.IObject, encoder *uint64, map_ unsafe.Pointer, map_2 unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_preparePrioritizedPerEncoderDrawListFromShaderProfilerResult:andGetMaxDrawsPerEncoder:andGetEncoderBatchIndexToDrawIndexMap:andGetDrawCallIndexToEncoderBatchIndexMap:"), result, encoder, map_, map_2)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_preparePrioritizedPerEncoderDrawListFromShaderProfilerResult:andGetMaxDrawsPerEncoder:andGetEncoderBatchIndexToDrawIndexMap:andGetDrawCallIndexToEncoderBatchIndexMap:"), result, unsafe.Pointer(encoder), map_, map_2)
 	return objectivec.Object{ID: rv}
 }
 
@@ -591,7 +575,7 @@ func (d DYMTLShaderProfiler) CanPreparePrioritizedPerEncoderDrawListFromShaderPr
 	return objc.RespondsToSelector(d.ID, objc.Sel("_preparePrioritizedPerEncoderDrawListFromShaderProfilerResult:andGetMaxDrawsPerEncoder:andGetEncoderBatchIndexToDrawIndexMap:andGetDrawCallIndexToEncoderBatchIndexMap:"))
 }
 func (d DYMTLShaderProfiler) _processDerivedEncoderCounterDataForDerivedEncoderData(data objectivec.IObject, data2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_processDerivedEncoderCounterData:forDerivedEncoderData:"), data, data2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_processDerivedEncoderCounterData:forDerivedEncoderData:"), data, data2)
 }
 
 // ProcessDerivedEncoderCounterDataForDerivedEncoderData is an exported wrapper for the private method _processDerivedEncoderCounterDataForDerivedEncoderData.
@@ -627,7 +611,7 @@ func (d DYMTLShaderProfiler) CanProcessEncoderTimeDataWithKickTimeDataForPayload
 	return objc.RespondsToSelector(d.ID, objc.Sel("_processEncoderTimeData:withKickTimeData:forPayload:withGPUTime:"))
 }
 func (d DYMTLShaderProfiler) _processFrameTimeDataForProcessedFrameTimeData(data objectivec.IObject, data2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_processFrameTimeData:forProcessedFrameTimeData:"), data, data2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_processFrameTimeData:forProcessedFrameTimeData:"), data, data2)
 }
 
 // ProcessFrameTimeDataForProcessedFrameTimeData is an exported wrapper for the private method _processFrameTimeDataForProcessedFrameTimeData.
@@ -789,7 +773,7 @@ func (d DYMTLShaderProfiler) CanQueryStreamingProfilerDataOverrideGTForDelegateF
 	return objc.RespondsToSelector(d.ID, objc.Sel("_queryStreamingProfilerDataOverrideGT:forDelegate:forFuture:forGPUTimelineFuture:"))
 }
 func (d DYMTLShaderProfiler) _saveAddressListSizeFilename(list *DYMTLShaderProfilerProgramAddress, size uint32, filename string) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_saveAddressList:size:filename:"), unsafe.Pointer(list), size, unsafe.Pointer(unsafe.StringData(filename+"\x00")))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_saveAddressList:size:filename:"), unsafe.Pointer(list), size, unsafe.Pointer(unsafe.StringData(filename+"\x00")))
 }
 
 // SaveAddressListSizeFilename is an exported wrapper for the private method _saveAddressListSizeFilename.
@@ -807,7 +791,7 @@ func (d DYMTLShaderProfiler) CanSaveAddressListSizeFilename() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_saveAddressList:size:filename:"))
 }
 func (d DYMTLShaderProfiler) _saveAddressMappingsFilename(mappings objectivec.IObject, filename string) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_saveAddressMappings:filename:"), mappings, unsafe.Pointer(unsafe.StringData(filename+"\x00")))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_saveAddressMappings:filename:"), mappings, unsafe.Pointer(unsafe.StringData(filename+"\x00")))
 }
 
 // SaveAddressMappingsFilename is an exported wrapper for the private method _saveAddressMappingsFilename.
@@ -825,7 +809,7 @@ func (d DYMTLShaderProfiler) CanSaveAddressMappingsFilename() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_saveAddressMappings:filename:"))
 }
 func (d DYMTLShaderProfiler) _saveSampleDataFromGPURawCountersSizeFilenameWithTimeStamps(counters *uint64, size uint32, filename string, stamps *uint64) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_saveSampleDataFromGPURawCounters:size:filename:withTimeStamps:"), counters, size, unsafe.Pointer(unsafe.StringData(filename+"\x00")), stamps)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_saveSampleDataFromGPURawCounters:size:filename:withTimeStamps:"), unsafe.Pointer(counters), size, unsafe.Pointer(unsafe.StringData(filename+"\x00")), unsafe.Pointer(stamps))
 }
 
 // SaveSampleDataFromGPURawCountersSizeFilenameWithTimeStamps is an exported wrapper for the private method _saveSampleDataFromGPURawCountersSizeFilenameWithTimeStamps.
@@ -843,7 +827,7 @@ func (d DYMTLShaderProfiler) CanSaveSampleDataFromGPURawCountersSizeFilenameWith
 	return objc.RespondsToSelector(d.ID, objc.Sel("_saveSampleDataFromGPURawCounters:size:filename:withTimeStamps:"))
 }
 func (d DYMTLShaderProfiler) _setupFragmentEncoderCountersPerDrawCall(call objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setupFragmentEncoderCountersPerDrawCall:"), call)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setupFragmentEncoderCountersPerDrawCall:"), call)
 }
 
 // SetupFragmentEncoderCountersPerDrawCall is an exported wrapper for the private method _setupFragmentEncoderCountersPerDrawCall.
@@ -897,7 +881,7 @@ func (d DYMTLShaderProfiler) CanShouldUseProgramAddressMappings() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_shouldUseProgramAddressMappings:"))
 }
 func (d DYMTLShaderProfiler) _showDrawCallDataforResult(result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_showDrawCallDataforResult:"), result)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_showDrawCallDataforResult:"), result)
 }
 
 // ShowDrawCallDataforResult is an exported wrapper for the private method _showDrawCallDataforResult.
@@ -933,7 +917,7 @@ func (d DYMTLShaderProfiler) CanUpdateDrawCallTimingCountersForShaderProfilerRes
 	return objc.RespondsToSelector(d.ID, objc.Sel("_updateDrawCallTimingCounters:forShaderProfilerResult:withDrawCallData:withBottleNeckAnalysisDrawCallsData:withCounterIndices:"))
 }
 func (d DYMTLShaderProfiler) _updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer(info objectivec.IObject, ex objectivec.IObject, info2 objectivec.IObject, mapping unsafe.Pointer, buffer uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_updateShaderTimelineInfo:withShaderTimelineDataEx:forGPUTimelineInfo:withEncoderGlobalTraceIdToStateMirrorIdMapping:forRingBuffer:"), info, ex, info2, mapping, buffer)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_updateShaderTimelineInfo:withShaderTimelineDataEx:forGPUTimelineInfo:withEncoderGlobalTraceIdToStateMirrorIdMapping:forRingBuffer:"), info, ex, info2, mapping, buffer)
 }
 
 // UpdateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer is an exported wrapper for the private method _updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer.
@@ -952,7 +936,7 @@ func (d DYMTLShaderProfiler) CanUpdateShaderTimelineInfoWithShaderTimelineDataEx
 }
 func (d DYMTLShaderProfiler) _visitAllShaderInfosInResultUsingBlock(result objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_visitAllShaderInfosInResult:usingBlock:"), result, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_visitAllShaderInfosInResult:usingBlock:"), result, _block1)
 }
 
 // VisitAllShaderInfosInResultUsingBlock is an exported wrapper for the private method _visitAllShaderInfosInResultUsingBlock.
@@ -969,11 +953,8 @@ func (d DYMTLShaderProfiler) VisitAllShaderInfosInResultUsingBlock(result object
 func (d DYMTLShaderProfiler) CanVisitAllShaderInfosInResultUsingBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_visitAllShaderInfosInResult:usingBlock:"))
 }
-func (d DYMTLShaderProfiler) CollectBatchFilteredDataForShaderProfilerResult(result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResult:"), result)
-}
 func (d DYMTLShaderProfiler) CollectBatchFilteredDataForShaderProfilerResultGT(gt objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResultGT:"), gt)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResultGT:"), gt)
 }
 func (d DYMTLShaderProfiler) ComputeFromFrameInfoResultForFuture(result objectivec.IObject, future objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("computeFromFrameInfoResult:forFuture:"), result, future)
@@ -985,37 +966,13 @@ func (d DYMTLShaderProfiler) ComputeFromShaderInfoResultForPayloadForFuture(resu
 }
 func (d DYMTLShaderProfiler) EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock(result objectivec.IObject, dictionary objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateFragmentShadersForResult:andShaderInfoDictionary:usingBlock:"), result, dictionary, _block2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateFragmentShadersForResult:andShaderInfoDictionary:usingBlock:"), result, dictionary, _block2)
 }
 func (d DYMTLShaderProfiler) HandleCaptureSessionTearDown() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("handleCaptureSessionTearDown"))
-}
-func (d DYMTLShaderProfiler) InitializeShaderAnalyzer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initializeShaderAnalyzer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleCaptureSessionTearDown"))
 }
 func (d DYMTLShaderProfiler) MergeLegacyAndNewShadersInShaderInfoDictionary(dictionary objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeLegacyAndNewShadersInShaderInfoDictionary:"), dictionary)
-	return objectivec.Object{ID: rv}
-}
-func (d DYMTLShaderProfiler) ProfileFrameAtConsistentState(state uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profileFrameAtConsistentState:"), state)
-	return objectivec.Object{ID: rv}
-}
-func (d DYMTLShaderProfiler) ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled(shader objectivec.IObject, gather objectivec.IObject, state uint32, enabled bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profileShader:afterGPUTimelineGather:atConsistentState:withOverlappingEnabled:"), shader, gather, state, enabled)
-	return objectivec.Object{ID: rv}
-}
-func (d DYMTLShaderProfiler) InitWithDelegate(delegate objectivec.IObject) DYMTLShaderProfiler {
-	rv := objc.SendIfResponds[DYMTLShaderProfiler](d.ID, objc.Sel("initWithDelegate:"), delegate)
-	return rv
-}
-
-func (_DYMTLShaderProfilerClass DYMTLShaderProfilerClass) IsDisassemblerAvailable() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_DYMTLShaderProfilerClass.class), objc.Sel("isDisassemblerAvailable"))
-	return rv
-}
-func (_DYMTLShaderProfilerClass DYMTLShaderProfilerClass) NewShaderProfilerWithDelegate(delegate objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYMTLShaderProfilerClass.class), objc.Sel("newShaderProfilerWithDelegate:"), delegate)
 	return objectivec.Object{ID: rv}
 }
 

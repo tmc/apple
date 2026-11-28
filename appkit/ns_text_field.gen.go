@@ -589,7 +589,7 @@ func NewTextFieldWrappingLabelWithString(stringValue string) NSTextField {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextField/selectText(_:)
 func (t NSTextField) SelectText(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("selectText:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("selectText:"), sender)
 }
 
 // Requests permission to begin editing a text object.
@@ -631,7 +631,7 @@ func (t NSTextField) TextShouldBeginEditing(textObject INSText) bool {
 // [textDidBeginEditingNotification]: https://developer.apple.com/documentation/AppKit/NSControl/textDidBeginEditingNotification
 // [controlTextDidBeginEditing:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/controlTextDidBeginEditing:
 func (t NSTextField) TextDidBeginEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textDidBeginEditing:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textDidBeginEditing:"), notification)
 }
 
 // Posts a notification when the text changes, and forwards the message to the
@@ -651,7 +651,7 @@ func (t NSTextField) TextDidBeginEditing(notification foundation.NSNotification)
 // [textDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSControl/textDidChangeNotification
 // [controlTextDidChange:]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/controlTextDidChange:
 func (t NSTextField) TextDidChange(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textDidChange:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textDidChange:"), notification)
 }
 
 // Performs validation on the text field’s new value.
@@ -711,7 +711,7 @@ func (t NSTextField) TextShouldEndEditing(textObject INSText) bool {
 //
 // [textDidEndEditingNotification]: https://developer.apple.com/documentation/AppKit/NSControl/textDidEndEditingNotification
 func (t NSTextField) TextDidEndEditing(notification foundation.NSNotification) {
-	objc.Send[objc.ID](t.ID, objc.Sel("textDidEndEditing:"), notification)
+	objc.Send[struct{}](t.ID, objc.Sel("textDidEndEditing:"), notification)
 }
 
 // The semantic meaning for a text input area.

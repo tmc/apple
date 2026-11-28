@@ -86,6 +86,6 @@ func NewWSGestureEventProcessorWithSession(session *CGXSession) WSGestureEventPr
 }
 
 func (_WSGestureEventProcessorClass WSGestureEventProcessorClass) Annotate_scroll_zoom_eventWindowConnEventRegionIDIsCapturedAnnotationParams(annotate_scroll_zoom_event *SLSEventRecord, conn uint32, id *uint64, captured bool, params objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](objc.ID(_WSGestureEventProcessorClass.class), objc.Sel("annotate_scroll_zoom_event:windowConn:eventRegionID:isCaptured:annotationParams:"), unsafe.Pointer(annotate_scroll_zoom_event), conn, id, captured, params)
+	rv := objc.SendIfResponds[int32](objc.ID(_WSGestureEventProcessorClass.class), objc.Sel("annotate_scroll_zoom_event:windowConn:eventRegionID:isCaptured:annotationParams:"), unsafe.Pointer(annotate_scroll_zoom_event), conn, unsafe.Pointer(id), captured, params)
 	return rv
 }

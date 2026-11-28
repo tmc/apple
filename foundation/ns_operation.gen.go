@@ -553,7 +553,7 @@ func NewOperation() Operation {
 //
 // [Key-Value Observing Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueObserving/KeyValueObserving.html#//apple_ref/doc/uid/10000177i
 func (o Operation) Start() {
-	objc.Send[objc.ID](o.ID, objc.Sel("start"))
+	objc.Send[struct{}](o.ID, objc.Sel("start"))
 }
 
 // Performs the receiver’s non-concurrent task.
@@ -572,7 +572,7 @@ func (o Operation) Start() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Operation/main()
 func (o Operation) Main() {
-	objc.Send[objc.ID](o.ID, objc.Sel("main"))
+	objc.Send[struct{}](o.ID, objc.Sel("main"))
 }
 
 // Advises the operation object that it should stop executing its task.
@@ -606,7 +606,7 @@ func (o Operation) Main() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Operation/cancel()
 func (o Operation) Cancel() {
-	objc.Send[objc.ID](o.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](o.ID, objc.Sel("cancel"))
 }
 
 // Makes the receiver dependent on the completion of the specified operation.
@@ -628,7 +628,7 @@ func (o Operation) Cancel() {
 //
 // See: https://developer.apple.com/documentation/Foundation/Operation/addDependency(_:)
 func (o Operation) AddDependency(op INSOperation) {
-	objc.Send[objc.ID](o.ID, objc.Sel("addDependency:"), op)
+	objc.Send[struct{}](o.ID, objc.Sel("addDependency:"), op)
 }
 
 // Removes the receiver’s dependence on the specified operation.
@@ -642,7 +642,7 @@ func (o Operation) AddDependency(op INSOperation) {
 //
 // See: https://developer.apple.com/documentation/Foundation/Operation/removeDependency(_:)
 func (o Operation) RemoveDependency(op INSOperation) {
-	objc.Send[objc.ID](o.ID, objc.Sel("removeDependency:"), op)
+	objc.Send[struct{}](o.ID, objc.Sel("removeDependency:"), op)
 }
 
 // Blocks execution of the current thread until the operation object finishes
@@ -666,7 +666,7 @@ func (o Operation) RemoveDependency(op INSOperation) {
 //
 // See: https://developer.apple.com/documentation/Foundation/Operation/waitUntilFinished()
 func (o Operation) WaitUntilFinished() {
-	objc.Send[objc.ID](o.ID, objc.Sel("waitUntilFinished"))
+	objc.Send[struct{}](o.ID, objc.Sel("waitUntilFinished"))
 }
 
 // The block to execute after the operation’s main task is completed.

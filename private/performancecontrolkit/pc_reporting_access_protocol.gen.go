@@ -3,6 +3,8 @@
 package performancecontrolkit
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -18,10 +20,10 @@ type CLPCReportingAccess interface {
 	EnabledStats() objectivec.IObject
 
 	// ReadDeltaStats protocol.
-	ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject
+	ReadDeltaStats(stats *objc.ID) objectivec.IObject
 
 	// ReadStats protocol.
-	ReadStats(stats []objectivec.IObject) objectivec.IObject
+	ReadStats(stats *objc.ID) objectivec.IObject
 
 	// SchemaIDForStatIDError protocol.
 	SchemaIDForStatIDError(id uint64) (uint64, error)
@@ -67,12 +69,12 @@ func (o CLPCReportingAccessObject) EnabledStats() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("enabledStats"))
 	return objectivec.Object{ID: rv}
 }
-func (o CLPCReportingAccessObject) ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("readDeltaStats:"), objectivec.IObjectSliceToNSArray(stats))
+func (o CLPCReportingAccessObject) ReadDeltaStats(stats *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("readDeltaStats:"), unsafe.Pointer(stats))
 	return objectivec.Object{ID: rv}
 }
-func (o CLPCReportingAccessObject) ReadStats(stats []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("readStats:"), objectivec.IObjectSliceToNSArray(stats))
+func (o CLPCReportingAccessObject) ReadStats(stats *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("readStats:"), unsafe.Pointer(stats))
 	return objectivec.Object{ID: rv}
 }
 func (o CLPCReportingAccessObject) SchemaIDForStatIDError(id uint64) (uint64, error) {

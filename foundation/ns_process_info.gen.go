@@ -452,7 +452,7 @@ func NewProcessInfo() ProcessInfo {
 //
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/disableSuddenTermination()
 func (p ProcessInfo) DisableSuddenTermination() {
-	objc.Send[objc.ID](p.ID, objc.Sel("disableSuddenTermination"))
+	objc.Send[struct{}](p.ID, objc.Sel("disableSuddenTermination"))
 }
 
 // Enables the application for quick killing using sudden termination.
@@ -468,7 +468,7 @@ func (p ProcessInfo) DisableSuddenTermination() {
 //
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/enableSuddenTermination()
 func (p ProcessInfo) EnableSuddenTermination() {
-	objc.Send[objc.ID](p.ID, objc.Sel("enableSuddenTermination"))
+	objc.Send[struct{}](p.ID, objc.Sel("enableSuddenTermination"))
 }
 
 // Disables automatic termination for the application.
@@ -497,7 +497,7 @@ func (p ProcessInfo) EnableSuddenTermination() {
 //
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/disableAutomaticTermination(_:)
 func (p ProcessInfo) DisableAutomaticTermination(reason string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("disableAutomaticTermination:"), objc.String(reason))
+	objc.Send[struct{}](p.ID, objc.Sel("disableAutomaticTermination:"), objc.String(reason))
 }
 
 // Enables automatic termination for the application.
@@ -522,7 +522,7 @@ func (p ProcessInfo) DisableAutomaticTermination(reason string) {
 //
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/enableAutomaticTermination(_:)
 func (p ProcessInfo) EnableAutomaticTermination(reason string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("enableAutomaticTermination:"), objc.String(reason))
+	objc.Send[struct{}](p.ID, objc.Sel("enableAutomaticTermination:"), objc.String(reason))
 }
 
 // Returns a Boolean value indicating whether the version of the operating
@@ -616,7 +616,7 @@ func (p ProcessInfo) BeginActivityWithOptionsReason(options NSActivityOptions, r
 //
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/endActivity(_:)
 func (p ProcessInfo) EndActivity(activity objectivec.NSObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("endActivity:"), activity)
+	objc.Send[struct{}](p.ID, objc.Sel("endActivity:"), activity)
 }
 
 // Synchronously perform an activity defined by a given block using the given
@@ -638,7 +638,7 @@ func (p ProcessInfo) EndActivity(activity objectivec.NSObject) {
 // [ProcessInfo.ActivityOptions]: https://developer.apple.com/documentation/Foundation/ProcessInfo/ActivityOptions
 func (p ProcessInfo) PerformActivityWithOptionsReasonUsingBlock(options NSActivityOptions, reason string, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](p.ID, objc.Sel("performActivityWithOptions:reason:usingBlock:"), options, objc.String(reason), _block2)
+	objc.Send[struct{}](p.ID, objc.Sel("performActivityWithOptions:reason:usingBlock:"), options, objc.String(reason), _block2)
 }
 
 // Array of strings with the command-line arguments for the process.

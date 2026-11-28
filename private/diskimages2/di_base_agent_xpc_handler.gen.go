@@ -89,5 +89,5 @@ func NewDIBaseAgentXPCHandler() DIBaseAgentXPCHandler {
 }
 
 func (d DIBaseAgentXPCHandler) SetConnectionMode() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setConnectionMode"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setConnectionMode"))
 }

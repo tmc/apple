@@ -172,7 +172,7 @@ func NewAppProxyFlow() NEAppProxyFlow {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a NEAppProxyFlow) CloseReadWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](a.ID, objc.Sel("closeReadWithError:"), error_)
+	objc.Send[struct{}](a.ID, objc.Sel("closeReadWithError:"), error_)
 }
 
 // Close the flow for further write operations.
@@ -184,7 +184,7 @@ func (a NEAppProxyFlow) CloseReadWithError(error_ foundation.NSError) {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyFlow/closeWriteWithError(_:)
 func (a NEAppProxyFlow) CloseWriteWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](a.ID, objc.Sel("closeWriteWithError:"), error_)
+	objc.Send[struct{}](a.ID, objc.Sel("closeWriteWithError:"), error_)
 }
 
 // Sets the flow’s metadata for use by proxy providers.
@@ -202,13 +202,13 @@ func (a NEAppProxyFlow) CloseWriteWithError(error_ foundation.NSError) {
 //
 // [nw_parameters_t]: https://developer.apple.com/documentation/Network/nw_parameters_t
 func (a NEAppProxyFlow) SetMetadata(parameters network.NWParameters) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setMetadata:"), parameters)
+	objc.Send[struct{}](a.ID, objc.Sel("setMetadata:"), parameters)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyFlow/openWithLocalFlowEndpoint:completionHandler:
 func (a NEAppProxyFlow) OpenWithLocalFlowEndpointCompletionHandler(localEndpoint network.NWEndpoint, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](a.ID, objc.Sel("openWithLocalFlowEndpoint:completionHandler:"), localEndpoint, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("openWithLocalFlowEndpoint:completionHandler:"), localEndpoint, _block1)
 }
 
 // A metadata object containing information about the source app of the flow.

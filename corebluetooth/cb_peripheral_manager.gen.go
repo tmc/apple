@@ -358,7 +358,7 @@ func (c CBPeripheralManager) InitWithDelegateQueueOptions(delegate CBPeripheralM
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManager/add(_:)
 func (c CBPeripheralManager) AddService(service ICBMutableService) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addService:"), service)
+	objc.Send[struct{}](c.ID, objc.Sel("addService:"), service)
 }
 
 // Removes a specified published service from the local GATT database.
@@ -375,7 +375,7 @@ func (c CBPeripheralManager) AddService(service ICBMutableService) {
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManager/remove(_:)
 func (c CBPeripheralManager) RemoveService(service ICBMutableService) {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeService:"), service)
+	objc.Send[struct{}](c.ID, objc.Sel("removeService:"), service)
 }
 
 // Removes all published services from the local GATT database.
@@ -393,7 +393,7 @@ func (c CBPeripheralManager) RemoveService(service ICBMutableService) {
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManager/removeAllServices()
 func (c CBPeripheralManager) RemoveAllServices() {
-	objc.Send[objc.ID](c.ID, objc.Sel("removeAllServices"))
+	objc.Send[struct{}](c.ID, objc.Sel("removeAllServices"))
 }
 
 // Advertises peripheral manager data.
@@ -437,7 +437,7 @@ func (c CBPeripheralManager) RemoveAllServices() {
 // [CBAdvertisementDataLocalNameKey]: https://developer.apple.com/documentation/CoreBluetooth/CBAdvertisementDataLocalNameKey
 // [CBAdvertisementDataServiceUUIDsKey]: https://developer.apple.com/documentation/CoreBluetooth/CBAdvertisementDataServiceUUIDsKey
 func (c CBPeripheralManager) StartAdvertising(advertisementData foundation.INSDictionary) {
-	objc.Send[objc.ID](c.ID, objc.Sel("startAdvertising:"), advertisementData)
+	objc.Send[struct{}](c.ID, objc.Sel("startAdvertising:"), advertisementData)
 }
 
 // Stops advertising peripheral manager data.
@@ -449,7 +449,7 @@ func (c CBPeripheralManager) StartAdvertising(advertisementData foundation.INSDi
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManager/stopAdvertising()
 func (c CBPeripheralManager) StopAdvertising() {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopAdvertising"))
+	objc.Send[struct{}](c.ID, objc.Sel("stopAdvertising"))
 }
 
 // Send an updated characteristic value to one or more subscribed centrals,
@@ -511,7 +511,7 @@ func (c CBPeripheralManager) UpdateValueForCharacteristicOnSubscribedCentrals(va
 //
 // [Deprecated Constants]: https://developer.apple.com/documentation/CoreBluetooth/deprecated-constants
 func (c CBPeripheralManager) RespondToRequestWithResult(request ICBATTRequest, result CBATTError) {
-	objc.Send[objc.ID](c.ID, objc.Sel("respondToRequest:withResult:"), request, result)
+	objc.Send[struct{}](c.ID, objc.Sel("respondToRequest:withResult:"), request, result)
 }
 
 // Sets the desired connection latency for an existing connection to a central
@@ -540,7 +540,7 @@ func (c CBPeripheralManager) RespondToRequestWithResult(request ICBATTRequest, r
 //
 // [CBPeripheralManagerConnectionLatency]: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManagerConnectionLatency
 func (c CBPeripheralManager) SetDesiredConnectionLatencyForCentral(latency CBPeripheralManagerConnectionLatency, central ICBCentral) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setDesiredConnectionLatency:forCentral:"), latency, central)
+	objc.Send[struct{}](c.ID, objc.Sel("setDesiredConnectionLatency:forCentral:"), latency, central)
 }
 
 // Creates a listener for incoming L2CAP channel connections.
@@ -558,7 +558,7 @@ func (c CBPeripheralManager) SetDesiredConnectionLatencyForCentral(latency CBPer
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManager/publishL2CAPChannel(withEncryption:)
 func (c CBPeripheralManager) PublishL2CAPChannelWithEncryption(encryptionRequired bool) {
-	objc.Send[objc.ID](c.ID, objc.Sel("publishL2CAPChannelWithEncryption:"), encryptionRequired)
+	objc.Send[struct{}](c.ID, objc.Sel("publishL2CAPChannelWithEncryption:"), encryptionRequired)
 }
 
 // Removes a published service from the local system.
@@ -572,7 +572,7 @@ func (c CBPeripheralManager) PublishL2CAPChannelWithEncryption(encryptionRequire
 //
 // See: https://developer.apple.com/documentation/CoreBluetooth/CBPeripheralManager/unpublishL2CAPChannel(_:)
 func (c CBPeripheralManager) UnpublishL2CAPChannel(PSM CBL2CAPPSM) {
-	objc.Send[objc.ID](c.ID, objc.Sel("unpublishL2CAPChannel:"), PSM)
+	objc.Send[struct{}](c.ID, objc.Sel("unpublishL2CAPChannel:"), PSM)
 }
 
 // The delegate object specified to receive peripheral events.

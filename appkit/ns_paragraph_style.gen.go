@@ -274,7 +274,7 @@ func (p NSParagraphStyle) InitWithCoder(coder foundation.INSCoder) NSParagraphSt
 	return rv
 }
 func (p NSParagraphStyle) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the default writing direction for the specified language.

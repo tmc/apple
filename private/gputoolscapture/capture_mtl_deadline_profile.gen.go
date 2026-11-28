@@ -132,7 +132,7 @@ func (c CaptureMTLDeadlineProfile) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLDeadlineProfile) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLDeadlineProfile) InitWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLDeadlineProfile {
 	rv := objc.SendIfResponds[CaptureMTLDeadlineProfile](c.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)

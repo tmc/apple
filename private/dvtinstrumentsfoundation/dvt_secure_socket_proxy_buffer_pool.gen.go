@@ -119,7 +119,7 @@ func (d DVTSecureSocketProxyBufferPool) BlockingAcquireBuffer() objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (d DVTSecureSocketProxyBufferPool) ReleaseBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("releaseBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("releaseBuffer:"), buffer)
 }
 func (d DVTSecureSocketProxyBufferPool) InitWithCountBufferSize(count int32, size uint64) DVTSecureSocketProxyBufferPool {
 	rv := objc.SendIfResponds[DVTSecureSocketProxyBufferPool](d.ID, objc.Sel("initWithCount:bufferSize:"), count, size)

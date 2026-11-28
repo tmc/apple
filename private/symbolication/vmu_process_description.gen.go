@@ -363,7 +363,7 @@ func (v VMUProcessDescription) CanExtractInfoPlistFromSymbolOwnerWithMemory() bo
 	return objc.RespondsToSelector(v.ID, objc.Sel("_extractInfoPlistFromSymbolOwner:withMemory:"))
 }
 func (v VMUProcessDescription) _libraryLoaded(loaded CSTypeRef) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_libraryLoaded:"), loaded)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_libraryLoaded:"), loaded)
 }
 
 // LibraryLoaded is an exported wrapper for the private method _libraryLoaded.
@@ -491,10 +491,10 @@ func (v VMUProcessDescription) BinaryImagesDescriptionForBacktraces(backtraces o
 	return objectivec.Object{ID: rv}
 }
 func (v VMUProcessDescription) CleansePathsIncludingBinaryImageList(list bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("cleansePathsIncludingBinaryImageList:"), list)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("cleansePathsIncludingBinaryImageList:"), list)
 }
 func (v VMUProcessDescription) ClearCrashReporterInfo() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("clearCrashReporterInfo"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("clearCrashReporterInfo"))
 }
 func (v VMUProcessDescription) CpuType() int32 {
 	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("cpuType"))
@@ -569,7 +569,7 @@ func (v VMUProcessDescription) ProcessVersionDictionary() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VMUProcessDescription) SetCrashReporterInfo() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setCrashReporterInfo"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setCrashReporterInfo"))
 }
 func (v VMUProcessDescription) TargetUsesExtraPointerBits(bits uint32) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("targetUsesExtraPointerBits:"), bits)
@@ -592,7 +592,7 @@ func (v VMUProcessDescription) InitFromCorpseOrCore() bool {
 	return rv
 }
 func (v VMUProcessDescription) InitFromLiveProcess() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initFromLiveProcess"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("initFromLiveProcess"))
 }
 func (v VMUProcessDescription) InitWithPidOrTask(pid int32, task uint32) VMUProcessDescription {
 	rv := objc.SendIfResponds[VMUProcessDescription](v.ID, objc.Sel("initWithPid:orTask:"), pid, task)

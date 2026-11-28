@@ -447,33 +447,33 @@ func NewPLCoreStorage() PLCoreStorage {
 
 func (p PLCoreStorage) _updateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("_updateEntry:withBlock:"), entry, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_updateEntry:withBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) AddAggdModeKeys() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addAggdModeKeys"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addAggdModeKeys"))
 }
 func (p PLCoreStorage) AggregateEntriesForKeyWithBucketLengthInTimeIntervalRange(key objectivec.IObject, length float64, range_ PLTimeIntervalRange) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("aggregateEntriesForKey:withBucketLength:inTimeIntervalRange:"), key, length, range_)
 	return objectivec.Object{ID: rv}
 }
 func (p PLCoreStorage) ApplyContainerPOSIXPermissions() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("applyContainerPOSIXPermissions"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("applyContainerPOSIXPermissions"))
 }
 func (p PLCoreStorage) AttemptToSendTaskingStartNotification() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("attemptToSendTaskingStartNotification"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("attemptToSendTaskingStartNotification"))
 }
 func (p PLCoreStorage) BlockingFlushCachesWithReason(reason objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("blockingFlushCachesWithReason:"), reason)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("blockingFlushCachesWithReason:"), reason)
 }
 func (p PLCoreStorage) BlockingFlushCachesWithReasonTimeout(reason objectivec.IObject, timeout int32) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("blockingFlushCachesWithReason:timeout:"), reason, timeout)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("blockingFlushCachesWithReason:timeout:"), reason, timeout)
 }
 func (p PLCoreStorage) BlockingFlushQueuesWithTimeout(queues objectivec.IObject, timeout int32) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("blockingFlushQueues:withTimeout:"), queues, timeout)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("blockingFlushQueues:withTimeout:"), queues, timeout)
 }
 func (p PLCoreStorage) BlockingUpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("blockingUpdateEntry:withBlock:"), entry, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("blockingUpdateEntry:withBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) BlockingWriteEntryWithCompletionBlock(entry objectivec.IObject, block VoidHandler) int64 {
 	_block1, _ := NewVoidBlock(block)
@@ -481,49 +481,49 @@ func (p PLCoreStorage) BlockingWriteEntryWithCompletionBlock(entry objectivec.IO
 	return rv
 }
 func (p PLCoreStorage) CheckCacheSizeForFlush() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("checkCacheSizeForFlush"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("checkCacheSizeForFlush"))
 }
 func (p PLCoreStorage) CleanupQuarantine() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanupQuarantine"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cleanupQuarantine"))
 }
 func (p PLCoreStorage) CleanupTmp() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cleanupTmp"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("cleanupTmp"))
 }
 func (p PLCoreStorage) ConfigureCacheFlush() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("configureCacheFlush"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("configureCacheFlush"))
 }
 func (p PLCoreStorage) CountOfEntriesForKey(key objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("countOfEntriesForKey:"), key)
 	return rv
 }
 func (p PLCoreStorage) DailyTasks() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dailyTasks"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dailyTasks"))
 }
 func (p PLCoreStorage) DeleteAllEntriesForKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteAllEntriesForKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteAllEntriesForKey:"), key)
 }
 func (p PLCoreStorage) DeleteAllEntriesForKeyBeforeTimestamp(key objectivec.IObject, timestamp objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteAllEntriesForKey:beforeTimestamp:"), key, timestamp)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteAllEntriesForKey:beforeTimestamp:"), key, timestamp)
 }
 func (p PLCoreStorage) DeleteAllEntriesForKeyBeforeTimestampWithFilters(key objectivec.IObject, timestamp objectivec.IObject, filters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteAllEntriesForKey:beforeTimestamp:withFilters:"), key, timestamp, filters)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteAllEntriesForKey:beforeTimestamp:withFilters:"), key, timestamp, filters)
 }
 func (p PLCoreStorage) DeleteAllEntriesForKeyWithFilters(key objectivec.IObject, filters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteAllEntriesForKey:withFilters:"), key, filters)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteAllEntriesForKey:withFilters:"), key, filters)
 }
 func (p PLCoreStorage) DeleteEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteEntry:"), entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteEntry:"), entry)
 }
 func (p PLCoreStorage) DeleteEntryForKeyWithRowID(key objectivec.IObject, id int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("deleteEntryForKey:WithRowID:"), key, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteEntryForKey:WithRowID:"), key, id)
 }
 func (p PLCoreStorage) DispatchAsyncForEntryKeyWithBlock(key objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dispatchAsyncForEntryKey:withBlock:"), key, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dispatchAsyncForEntryKey:withBlock:"), key, _block1)
 }
 func (p PLCoreStorage) DispatchSyncForEntryKeyWithBlock(key objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dispatchSyncForEntryKey:withBlock:"), key, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dispatchSyncForEntryKey:withBlock:"), key, _block1)
 }
 func (p PLCoreStorage) EntriesForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("entriesForKey:"), key)
@@ -570,14 +570,14 @@ func (p PLCoreStorage) FlushCachesIfRequiredForEntryKey(key objectivec.IObject) 
 	return rv
 }
 func (p PLCoreStorage) FlushCachesWithReason(reason objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flushCachesWithReason:"), reason)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("flushCachesWithReason:"), reason)
 }
 func (p PLCoreStorage) GeneralEntryCacheSizeLimit() int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("generalEntryCacheSizeLimit"))
 	return rv
 }
 func (p PLCoreStorage) HandleSchemaMismatchForTableExpectedVersionSchemaMatch(table objectivec.IObject, version float64, match int16) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("handleSchemaMismatchForTable:expectedVersion:schemaMatch:"), table, version, match)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("handleSchemaMismatchForTable:expectedVersion:schemaMatch:"), table, version, match)
 }
 func (p PLCoreStorage) LastEntriesForKeyCountWithFilters(key objectivec.IObject, count int64, filters objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastEntriesForKey:count:withFilters:"), key, count, filters)
@@ -604,14 +604,14 @@ func (p PLCoreStorage) LastEntryForKeyWithSubEntryKey(key objectivec.IObject, ke
 	return objectivec.Object{ID: rv}
 }
 func (p PLCoreStorage) LoadDynamicValuesIntoEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("loadDynamicValuesIntoEntry:"), entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("loadDynamicValuesIntoEntry:"), entry)
 }
 func (p PLCoreStorage) LogPreUnlockState(state bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logPreUnlockState:"), state)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logPreUnlockState:"), state)
 }
 func (p PLCoreStorage) ProcessEntriesForKeyWithPropertiesWithBlock(key objectivec.IObject, properties objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("processEntriesForKey:withProperties:withBlock:"), key, properties, _block2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("processEntriesForKey:withProperties:withBlock:"), key, properties, _block2)
 }
 func (p PLCoreStorage) ProcessIDEntryForPid(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("processIDEntryForPid:"), pid)
@@ -626,64 +626,64 @@ func (p PLCoreStorage) RegisterDailyTasks_XPCActivity() bool {
 	return rv
 }
 func (p PLCoreStorage) RemoveOldPowerlogFiles() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeOldPowerlogFiles"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeOldPowerlogFiles"))
 }
 func (p PLCoreStorage) RemoveStorageForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("removeStorageForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("removeStorageForEntryKey:"), key)
 }
 func (p PLCoreStorage) ReportPerfStats() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("reportPerfStats"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("reportPerfStats"))
 }
 func (p PLCoreStorage) SetAllNullValuesForEntryKeyForKeyToValueWithFilters(key objectivec.IObject, key2 objectivec.IObject, value objectivec.IObject, filters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setAllNullValuesForEntryKey:forKey:toValue:withFilters:"), key, key2, value, filters)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setAllNullValuesForEntryKey:forKey:toValue:withFilters:"), key, key2, value, filters)
 }
 func (p PLCoreStorage) SetupArrayForTableNameForColumnNamedWithValueTypeWithShouldIndexFKID(name objectivec.IObject, named objectivec.IObject, type_ int16, fkid bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupArrayForTableName:forColumnNamed:withValueType:withShouldIndexFKID:"), name, named, type_, fkid)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupArrayForTableName:forColumnNamed:withValueType:withShouldIndexFKID:"), name, named, type_, fkid)
 }
 func (p PLCoreStorage) SetupCompositeIndexOnTableWithColumns(table objectivec.IObject, columns objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupCompositeIndexOnTable:withColumns:"), table, columns)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupCompositeIndexOnTable:withColumns:"), table, columns)
 }
 func (p PLCoreStorage) SetupStorageForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorageForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupStorageForEntryKey:"), key)
 }
 func (p PLCoreStorage) SetupStorageForOperator(operator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorageForOperator:"), operator)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupStorageForOperator:"), operator)
 }
 func (p PLCoreStorage) SetupStorageForOperatorClass(class objc.Class) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorageForOperatorClass:"), class)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupStorageForOperatorClass:"), class)
 }
 func (p PLCoreStorage) SetupStorageForOperatorName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorageForOperatorName:"), name)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupStorageForOperatorName:"), name)
 }
 func (p PLCoreStorage) SetupStorageVersions() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupStorageVersions"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupStorageVersions"))
 }
 func (p PLCoreStorage) SetupTableNameWithEntryKeyConfigWithKeyOrderIsDynamicWithShouldIndexFKID(name objectivec.IObject, config objectivec.IObject, order objectivec.IObject, dynamic bool, fkid bool) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setupTableName:withEntryKeyConfig:withKeyOrder:isDynamic:withShouldIndexFKID:"), name, config, order, dynamic, fkid)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupTableName:withEntryKeyConfig:withKeyOrder:isDynamic:withShouldIndexFKID:"), name, config, order, dynamic, fkid)
 }
 func (p PLCoreStorage) StartStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("startStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("startStorage"))
 }
 func (p PLCoreStorage) StopStorage() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopStorage"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopStorage"))
 }
 func (p PLCoreStorage) UpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateEntry:withBlock:"), entry, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateEntry:withBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) VerifySchemaVersionOfTableMatchesExpectedVersion(table objectivec.IObject, version float64) int16 {
 	rv := objc.SendIfResponds[int16](p.ID, objc.Sel("verifySchemaVersionOfTable:matchesExpectedVersion:"), table, version)
 	return rv
 }
 func (p PLCoreStorage) WillSwitchUser() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("willSwitchUser"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("willSwitchUser"))
 }
 func (p PLCoreStorage) WriteAggregateEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeAggregateEntry:"), entry)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeAggregateEntry:"), entry)
 }
 func (p PLCoreStorage) WriteEntriesWithCompletionBlock(entries objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeEntries:withCompletionBlock:"), entries, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeEntries:withCompletionBlock:"), entries, _block1)
 }
 func (p PLCoreStorage) WriteEntry(entry objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("writeEntry:"), entry)
@@ -691,13 +691,13 @@ func (p PLCoreStorage) WriteEntry(entry objectivec.IObject) int64 {
 }
 func (p PLCoreStorage) WriteEntryWithCompletionBlock(entry objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeEntry:withCompletionBlock:"), entry, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeEntry:withCompletionBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) WriteProportionateAggregateEntryWithStartDateWithEndDate(entry objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("writeProportionateAggregateEntry:withStartDate:withEndDate:"), entry, date, date2)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeProportionateAggregateEntry:withStartDate:withEndDate:"), entry, date, date2)
 }
 func (p PLCoreStorage) InitOperatorDependancies() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initOperatorDependancies"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initOperatorDependancies"))
 }
 
 func (_PLCoreStorageClass PLCoreStorageClass) AdditionalTables() objectivec.IObject {
@@ -709,7 +709,7 @@ func (_PLCoreStorageClass PLCoreStorageClass) AllOperatorTablesToTrimConditionsF
 	return objectivec.Object{ID: rv}
 }
 func (_PLCoreStorageClass PLCoreStorageClass) LogMessageFromFileFromFunctionFromLineNumber(message objectivec.IObject, file objectivec.IObject, function objectivec.IObject, number int64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLCoreStorageClass.class), objc.Sel("logMessage:fromFile:fromFunction:fromLineNumber:"), message, file, function, number)
+	objc.SendIfResponds[struct{}](objc.ID(_PLCoreStorageClass.class), objc.Sel("logMessage:fromFile:fromFunction:fromLineNumber:"), message, file, function, number)
 }
 func (_PLCoreStorageClass PLCoreStorageClass) StorageQueueNameForClass(class objc.Class) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLCoreStorageClass.class), objc.Sel("storageQueueNameForClass:"), class)

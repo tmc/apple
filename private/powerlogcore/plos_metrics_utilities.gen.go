@@ -79,10 +79,10 @@ func NewPLOSMetricsUtilities() PLOSMetricsUtilities {
 }
 
 func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) AddCounterWithValue(counter objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("addCounter:withValue:"), counter, value)
+	objc.SendIfResponds[struct{}](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("addCounter:withValue:"), counter, value)
 }
 func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) AddDimensionsWithKeyWithValue(dimensions objectivec.IObject, key objectivec.IObject, value objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("addDimensions:withKey:withValue:"), dimensions, key, value)
+	objc.SendIfResponds[struct{}](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("addDimensions:withKey:withValue:"), dimensions, key, value)
 }
 func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) CreateCounterWithLabel(counter objectivec.IObject, label objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("createCounter:withLabel:"), counter, label)
@@ -117,14 +117,14 @@ func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) CreateMetricGroupWit
 	return objectivec.Object{ID: rv}
 }
 func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) ResetCounter(counter objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("resetCounter:"), counter)
+	objc.SendIfResponds[struct{}](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("resetCounter:"), counter)
 }
 func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) SetGaugeWithValue(gauge objectivec.IObject, value float64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("setGauge:withValue:"), gauge, value)
+	objc.SendIfResponds[struct{}](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("setGauge:withValue:"), gauge, value)
 }
 func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) SetHistogramWithValue(histogram objectivec.IObject, value float64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("setHistogram:withValue:"), histogram, value)
+	objc.SendIfResponds[struct{}](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("setHistogram:withValue:"), histogram, value)
 }
 func (_PLOSMetricsUtilitiesClass PLOSMetricsUtilitiesClass) SubtractCounterWithValue(counter objectivec.IObject, value uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("subtractCounter:withValue:"), counter, value)
+	objc.SendIfResponds[struct{}](objc.ID(_PLOSMetricsUtilitiesClass.class), objc.Sel("subtractCounter:withValue:"), counter, value)
 }

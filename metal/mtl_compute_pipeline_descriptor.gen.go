@@ -308,7 +308,7 @@ func NewComputePipelineDescriptor() MTLComputePipelineDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLComputePipelineDescriptor/reset()
 func (c MTLComputePipelineDescriptor) Reset() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reset"))
+	objc.Send[struct{}](c.ID, objc.Sel("reset"))
 }
 
 // The compute kernel the pipeline calls.

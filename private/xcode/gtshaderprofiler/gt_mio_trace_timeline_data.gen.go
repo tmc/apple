@@ -284,7 +284,7 @@ type IGTMioTraceTimelineData interface {
 
 	_cacheExeuctionHistory(history objectivec.IObject)
 	_waitPendingExecutionHistory(history objectivec.IObject) objectivec.IObject
-	ArchivedData(data []objectivec.IObject) objectivec.IObject
+	ArchivedData(data *objc.ID) objectivec.IObject
 	ArchivedDataWithCompressionOriginalSizeError(compression int64, size *uint64) (objectivec.IObject, error)
 	Binaries() foundation.INSArray
 	BinaryForDrawProgramType(draw uint32, type_ uint16) objectivec.IObject
@@ -435,7 +435,7 @@ func NewGTMioTraceTimelineDataWithSerializedDataStreamDataParentData(data object
 }
 
 func (g GTMioTraceTimelineData) _cacheExeuctionHistory(history objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_cacheExeuctionHistory:"), history)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_cacheExeuctionHistory:"), history)
 }
 
 // CacheExeuctionHistory is an exported wrapper for the private method _cacheExeuctionHistory.
@@ -470,13 +470,13 @@ func (g GTMioTraceTimelineData) WaitPendingExecutionHistory(history objectivec.I
 func (g GTMioTraceTimelineData) CanWaitPendingExecutionHistory() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_waitPendingExecutionHistory:"))
 }
-func (g GTMioTraceTimelineData) ArchivedData(data []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedData:"), objectivec.IObjectSliceToNSArray(data))
+func (g GTMioTraceTimelineData) ArchivedData(data *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedData:"), unsafe.Pointer(data))
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioTraceTimelineData) ArchivedDataWithCompressionOriginalSizeError(compression int64, size *uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedDataWithCompression:originalSize:error:"), compression, size, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedDataWithCompression:originalSize:error:"), compression, unsafe.Pointer(size), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -531,7 +531,7 @@ func (g GTMioTraceTimelineData) EncodeError(encode bool) (objectivec.IObject, er
 
 }
 func (g GTMioTraceTimelineData) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTMioTraceTimelineData) EncoderFromFunctionIndex(index uint32) *GTMioEncoderMetadata {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("encoderFromFunctionIndex:"), index)
@@ -539,81 +539,81 @@ func (g GTMioTraceTimelineData) EncoderFromFunctionIndex(index uint32) *GTMioEnc
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForDrawEnumerator(draw uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBinariesForDraw:enumerator:"), draw, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForDraw:enumerator:"), draw, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForEncoderEnumerator(encoder uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBinariesForEncoder:enumerator:"), encoder, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForEncoder:enumerator:"), encoder, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBinariesForForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForPipelineStateEnumerator(state uint64, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBinariesForPipelineState:enumerator:"), state, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForPipelineState:enumerator:"), state, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateBinaryRangesForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBinaryRangesForClique:uscData:enumerator:"), clique, data, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForClique:uscData:enumerator:"), clique, data, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateBinaryRangesForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateDrawsForEncoderEnumerator(encoder uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateDrawsForEncoder:enumerator:"), encoder, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsForEncoder:enumerator:"), encoder, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateDrawsForPipelineStateEnumerator(state uint64, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateDrawsForPipelineState:enumerator:"), state, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsForPipelineState:enumerator:"), state, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateEncoders(encoders VoidHandler) {
 	_block0, _ := NewVoidBlock(encoders)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateEncoders:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateEncoders:"), _block0)
 }
 func (g GTMioTraceTimelineData) EnumerateInstructionsForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateInstructionsForClique:uscData:enumerator:"), clique, data, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForClique:uscData:enumerator:"), clique, data, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
 	_block2, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateInstructionsForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateKickAtFunctionIndexEnumerator(index uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, _block1)
 }
 func (g GTMioTraceTimelineData) EnumeratePipelineStates(states VoidHandler) {
 	_block0, _ := NewVoidBlock(states)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumeratePipelineStates:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePipelineStates:"), _block0)
 }
 func (g GTMioTraceTimelineData) EnumerateUniqueTracesForBinaryEnumerator(binary uint32, enumerator VoidHandler) {
 	_block1, _ := NewVoidBlock(enumerator)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("enumerateUniqueTracesForBinary:enumerator:"), binary, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUniqueTracesForBinary:enumerator:"), binary, _block1)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForCliqueUscDelegate(clique *GTMioUSCCliqueMetadata, usc unsafe.Pointer, delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryForClique:usc:delegate:"), unsafe.Pointer(clique), usc, delegate)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForClique:usc:delegate:"), unsafe.Pointer(clique), usc, delegate)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForCliqueUscDelegateRequiresTimestampCount(clique *GTMioUSCCliqueMetadata, usc unsafe.Pointer, delegate objectivec.IObject, timestamp bool, count uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryForClique:usc:delegate:requiresTimestamp:count:"), objc.CArray(clique), objc.CArray(usc), delegate, timestamp, count)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForClique:usc:delegate:requiresTimestamp:count:"), objc.CArray(clique), objc.CArray(usc), delegate, timestamp, count)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForCliqueUscIndexDelegate(clique uint32, index uint32, delegate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryForClique:uscIndex:delegate:"), clique, index, delegate)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForClique:uscIndex:delegate:"), clique, index, delegate)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForDrawProgramTypeDelegateProgressController(draw uint32, type_ uint16, delegate objectivec.IObject, controller objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryForDraw:programType:delegate:progressController:"), draw, type_, delegate, controller)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForDraw:programType:delegate:progressController:"), draw, type_, delegate, controller)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilter(state uint64, delegate objectivec.IObject, controller objectivec.IObject, filter VoidHandler) {
 	_block3, _ := NewVoidBlock(filter)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryForPipelineState:delegate:progressController:cliqueFilter:"), state, delegate, controller, _block3)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForPipelineState:delegate:progressController:cliqueFilter:"), state, delegate, controller, _block3)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForPipelineStateProgramTypeDelegateProgressController(state uint64, type_ uint16, delegate objectivec.IObject, controller objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("executionHistoryForPipelineState:programType:delegate:progressController:"), state, type_, delegate, controller)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForPipelineState:programType:delegate:progressController:"), state, type_, delegate, controller)
 }
 func (g GTMioTraceTimelineData) InitializeFromDatabase() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initializeFromDatabase"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("initializeFromDatabase"))
 }
 func (g GTMioTraceTimelineData) InstructionCountForScopeScopeIdentifierDataMaster(scope uint16, identifier uint64, master uint16) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("instructionCountForScope:scopeIdentifier:dataMaster:"), scope, identifier, master)

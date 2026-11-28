@@ -310,7 +310,7 @@ type IJSValue interface {
 	// Converts the value to a point structure.
 	ToPoint() corefoundation.CGPoint
 	// Converts the value to a range.
-	ToRange() foundation.NSRange
+	ToRange() foundation.Range
 	// Converts the value to a rectangle structure.
 	ToRect() corefoundation.CGRect
 	// Converts the value to a size.
@@ -1150,9 +1150,9 @@ func (j JSValue) ToPoint() corefoundation.CGPoint {
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/toRange()
 //
 // [NSRange]: https://developer.apple.com/documentation/Foundation/NSRange-c.struct
-func (j JSValue) ToRange() foundation.NSRange {
+func (j JSValue) ToRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](j.ID, objc.Sel("toRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Converts the value to a rectangle structure.
@@ -1371,7 +1371,7 @@ func (j JSValue) InvokeMethodWithArguments(method string, arguments foundation.I
 //
 // [Property Descriptor Keys]: https://developer.apple.com/documentation/JavaScriptCore/property-descriptor-keys
 func (j JSValue) DefinePropertyDescriptor(property JSValueProperty, descriptor objectivec.IObject) {
-	objc.Send[objc.ID](j.ID, objc.Sel("defineProperty:descriptor:"), property, descriptor)
+	objc.Send[struct{}](j.ID, objc.Sel("defineProperty:descriptor:"), property, descriptor)
 }
 
 // Returns a Boolean value indicating whether the JavaScript value has a
@@ -1450,7 +1450,7 @@ func (j JSValue) ValueAtIndex(index uint) IJSValue {
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/setValue(_:at:)
 func (j JSValue) SetValueAtIndex(value objectivec.IObject, index uint) {
-	objc.Send[objc.ID](j.ID, objc.Sel("setValue:atIndex:"), value, index)
+	objc.Send[struct{}](j.ID, objc.Sel("setValue:atIndex:"), value, index)
 }
 
 // Returns the value of the named property in the JavaScript object value.
@@ -1488,7 +1488,7 @@ func (j JSValue) ValueForProperty(property JSValueProperty) IJSValue {
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/setValue(_:forProperty:)
 func (j JSValue) SetValueForProperty(value objectivec.IObject, property JSValueProperty) {
-	objc.Send[objc.ID](j.ID, objc.Sel("setValue:forProperty:"), value, property)
+	objc.Send[struct{}](j.ID, objc.Sel("setValue:forProperty:"), value, property)
 }
 
 // Returns the value’s JavaScript property at the specified index, allowing
@@ -1526,7 +1526,7 @@ func (j JSValue) ObjectAtIndexedSubscript(index uint) IJSValue {
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/setObject(_:atIndexedSubscript:)
 func (j JSValue) SetObjectAtIndexedSubscript(object objectivec.IObject, index uint) {
-	objc.Send[objc.ID](j.ID, objc.Sel("setObject:atIndexedSubscript:"), object, index)
+	objc.Send[struct{}](j.ID, objc.Sel("setObject:atIndexedSubscript:"), object, index)
 }
 
 // Returns the value’s JavaScript property named with the specified key,
@@ -1564,7 +1564,7 @@ func (j JSValue) ObjectForKeyedSubscript(key objectivec.IObject) IJSValue {
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSValue/setObject(_:forKeyedSubscript:)
 func (j JSValue) SetObjectForKeyedSubscript(object objectivec.IObject, key objectivec.IObject) {
-	objc.Send[objc.ID](j.ID, objc.Sel("setObject:forKeyedSubscript:"), object, key)
+	objc.Send[struct{}](j.ID, objc.Sel("setObject:forKeyedSubscript:"), object, key)
 }
 
 // # Return Value

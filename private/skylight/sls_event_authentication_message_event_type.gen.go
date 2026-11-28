@@ -134,10 +134,10 @@ func NewSLSEventAuthenticationMessageEventTypeWithHIDTypeCgTypeCgSubType(hIDType
 }
 
 func (s SLSEventAuthenticationMessageEventType) AddToSigningContext(context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addToSigningContext:"), context)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addToSigningContext:"), context)
 }
 func (s SLSEventAuthenticationMessageEventType) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s SLSEventAuthenticationMessageEventType) InitWithCoder(coder foundation.INSCoder) SLSEventAuthenticationMessageEventType {
 	rv := objc.SendIfResponds[SLSEventAuthenticationMessageEventType](s.ID, objc.Sel("initWithCoder:"), coder)

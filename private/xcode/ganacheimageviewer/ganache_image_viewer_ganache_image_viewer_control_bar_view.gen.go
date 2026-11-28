@@ -341,52 +341,52 @@ func NewGanacheImageViewerGanacheImageViewerControlBarViewWithFrame(frame corefo
 }
 
 func (g GanacheImageViewerGanacheImageViewerControlBarView) AddImageButtonClicked(clicked objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addImageButtonClicked:"), clicked)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addImageButtonClicked:"), clicked)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) AwakeFromNib() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("awakeFromNib"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("awakeFromNib"))
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) CaptureGPUFrame(gPUFrame objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("captureGPUFrame:"), gPUFrame)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("captureGPUFrame:"), gPUFrame)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) ControlTextDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("controlTextDidChange:"), change)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("controlTextDidChange:"), change)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) DebugSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("debugSelection:"), selection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("debugSelection:"), selection)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) JumpToSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("jumpToSelection:"), selection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("jumpToSelection:"), selection)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) StepIndex(index objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stepIndex:"), index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stepIndex:"), index)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) StepMip(mip objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stepMip:"), mip)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stepMip:"), mip)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) StepSample(sample objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stepSample:"), sample)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stepSample:"), sample)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) StepSlice(slice objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stepSlice:"), slice)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stepSlice:"), slice)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) StepX(x objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stepX:"), x)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stepX:"), x)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) StepY(y objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stepY:"), y)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stepY:"), y)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) StepZ(z objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("stepZ:"), z)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("stepZ:"), z)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) UpdateSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateSelection:"), selection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateSelection:"), selection)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) UpdateSlice(slice objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("updateSlice:"), slice)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("updateSlice:"), slice)
 }
 func (g GanacheImageViewerGanacheImageViewerControlBarView) ZoomToSender(sender objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("zoomToSender:"), sender)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("zoomToSender:"), sender)
 }
 
 func (g GanacheImageViewerGanacheImageViewerControlBarView) AddButton() appkit.NSButton {

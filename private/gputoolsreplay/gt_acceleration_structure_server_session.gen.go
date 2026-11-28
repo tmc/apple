@@ -106,16 +106,16 @@ func NewGTAccelerationStructureServerSession() GTAccelerationStructureServerSess
 }
 
 func (g GTAccelerationStructureServerSession) NextSample(sample uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nextSample:"), sample)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("nextSample:"), sample)
 }
 func (g GTAccelerationStructureServerSession) ReceiveData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("receiveData:"), data)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("receiveData:"), data)
 }
 
 func (_GTAccelerationStructureServerSessionClass GTAccelerationStructureServerSessionClass) SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client *GTMTLReplayClient, index uint64, id objectivec.IObject, transport objectivec.IObject, handler ErrorHandler, key uint64, handler2 ErrorHandler) {
 	_block4, _ := NewErrorBlock(handler)
 	_block6, _ := NewErrorBlock(handler2)
-	objc.SendIfResponds[objc.ID](objc.ID(_GTAccelerationStructureServerSessionClass.class), objc.Sel("sessionWithReplayClient:functionIndex:requestID:transport:dataHandler:accelerationStructureKey:completionHandler:"), client, index, id, transport, _block4, key, _block6)
+	objc.SendIfResponds[struct{}](objc.ID(_GTAccelerationStructureServerSessionClass.class), objc.Sel("sessionWithReplayClient:functionIndex:requestID:transport:dataHandler:accelerationStructureKey:completionHandler:"), client, index, id, transport, _block4, key, _block6)
 }
 
 func (g GTAccelerationStructureServerSession) RequestID() uint64 {

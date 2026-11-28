@@ -95,10 +95,10 @@ type IDTKPKTraceFileAggregator interface {
 	Pause() objectivec.IObject
 	Resume() objectivec.IObject
 	Start() objectivec.IObject
-	StartKtraceSessionUseExistingOutputFileURL(session string, existing bool, url []objectivec.IObject) int32
+	StartKtraceSessionUseExistingOutputFileURL(session string, existing bool, url *objc.ID) int32
 	Stop() objectivec.IObject
 	StopKtraceSessionWithError() (bool, error)
-	SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject
+	SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject
 	InitWithConfig(config objectivec.IObject) DTKPKTraceFileAggregator
 	DebugDescription() string
 	Description() string
@@ -143,8 +143,8 @@ func (d DTKPKTraceFileAggregator) Start() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("start"))
 	return objectivec.Object{ID: rv}
 }
-func (d DTKPKTraceFileAggregator) StartKtraceSessionUseExistingOutputFileURL(session string, existing bool, url []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("startKtraceSession:useExisting:outputFileURL:"), unsafe.Pointer(unsafe.StringData(session+"\x00")), existing, objectivec.IObjectSliceToNSArray(url))
+func (d DTKPKTraceFileAggregator) StartKtraceSessionUseExistingOutputFileURL(session string, existing bool, url *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("startKtraceSession:useExisting:outputFileURL:"), unsafe.Pointer(unsafe.StringData(session+"\x00")), existing, unsafe.Pointer(url))
 	return rv
 }
 func (d DTKPKTraceFileAggregator) Stop() objectivec.IObject {
@@ -164,8 +164,8 @@ func (d DTKPKTraceFileAggregator) StopKtraceSessionWithError() (bool, error) {
 	return rv, nil
 
 }
-func (d DTKPKTraceFileAggregator) SwapOutCurrentDatastream(datastream []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swapOutCurrentDatastream:"), objectivec.IObjectSliceToNSArray(datastream))
+func (d DTKPKTraceFileAggregator) SwapOutCurrentDatastream(datastream *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("swapOutCurrentDatastream:"), unsafe.Pointer(datastream))
 	return objectivec.Object{ID: rv}
 }
 func (d DTKPKTraceFileAggregator) InitWithConfig(config objectivec.IObject) DTKPKTraceFileAggregator {

@@ -185,7 +185,7 @@ func (c MPSCNNGradientKernel) EncodeToCommandBufferSourceGradientSourceImageGrad
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/encode(commandBuffer:sourceGradient:sourceImage:gradientState:destinationGradient:)
 func (c MPSCNNGradientKernel) EncodeToCommandBufferSourceGradientSourceImageGradientStateDestinationGradient(commandBuffer metal.MTLCommandBuffer, sourceGradient IMPSImage, sourceImage IMPSImage, gradientState IMPSState, destinationGradient IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:sourceGradient:sourceImage:gradientState:destinationGradient:"), commandBuffer, sourceGradient, sourceImage, gradientState, destinationGradient)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:sourceGradient:sourceImage:gradientState:destinationGradient:"), commandBuffer, sourceGradient, sourceImage, gradientState, destinationGradient)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/encodeBatch(commandBuffer:sourceGradients:sourceImages:gradientStates:)
@@ -196,7 +196,7 @@ func (c MPSCNNGradientKernel) EncodeBatchToCommandBufferSourceGradientsSourceIma
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/encodeBatch(commandBuffer:sourceGradients:sourceImages:gradientStates:destinationGradients:)
 func (c MPSCNNGradientKernel) EncodeBatchToCommandBufferSourceGradientsSourceImagesGradientStatesDestinationGradients(commandBuffer metal.MTLCommandBuffer, sourceGradients MPSImageBatch, sourceImages MPSImageBatch, gradientStates MPSStateBatch, destinationGradients MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceGradients:sourceImages:gradientStates:destinationGradients:"), commandBuffer, sourceGradients, sourceImages, gradientStates, destinationGradients)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:sourceGradients:sourceImages:gradientStates:destinationGradients:"), commandBuffer, sourceGradients, sourceImages, gradientStates, destinationGradients)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNGradientKernel/kernelOffsetX

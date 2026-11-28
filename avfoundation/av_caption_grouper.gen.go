@@ -127,7 +127,7 @@ func NewCaptionGrouper() AVCaptionGrouper {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionGrouper/add(_:)
 func (c AVCaptionGrouper) AddCaption(input IAVCaption) {
-	objc.Send[objc.ID](c.ID, objc.Sel("addCaption:"), input)
+	objc.Send[struct{}](c.ID, objc.Sel("addCaption:"), input)
 }
 
 // Creates caption groups for the captions you enqueue up to the time.

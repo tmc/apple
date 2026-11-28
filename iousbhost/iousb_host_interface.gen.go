@@ -123,7 +123,7 @@ type IIOUSBHostInterface interface {
 	// Topic: Enabling Power Savings
 
 	// The current idle suspend timeout.
-	IdleTimeout() foundation.NSTimeInterval
+	IdleTimeout() foundation.TimeInterval
 	// Sets the desired idle suspend timeout for the interface.
 	SetIdleTimeoutError(idleTimeout foundation.NSTimeInterval) (bool, error)
 }
@@ -262,7 +262,7 @@ func (u IOUSBHostInterface) InterfaceDescriptor() *kernel.IOUSBInterfaceDescript
 // device.
 //
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostInterface/idleTimeout
-func (u IOUSBHostInterface) IdleTimeout() foundation.NSTimeInterval {
+func (u IOUSBHostInterface) IdleTimeout() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](u.ID, objc.Sel("idleTimeout"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

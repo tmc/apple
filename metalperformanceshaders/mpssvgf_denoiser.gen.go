@@ -4,6 +4,7 @@ package metalperformanceshaders
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
@@ -115,7 +116,7 @@ type IMPSSVGFDenoiser interface {
 	// Topic: Instance Methods
 
 	ClearTemporalHistory()
-	EncodeToCommandBufferSourceTextureDestinationTextureSourceTexture2DestinationTexture2MotionVectorTextureDepthNormalTexturePreviousDepthNormalTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture metal.MTLTexture, sourceTexture2 metal.MTLTexture, destinationTexture2 metal.MTLTexture, motionVectorTexture metal.MTLTexture, depthNormalTexture metal.MTLTexture, previousDepthNormalTexture metal.MTLTexture)
+	EncodeToCommandBufferSourceTextureDestinationTextureSourceTexture2DestinationTexture2MotionVectorTextureDepthNormalTexturePreviousDepthNormalTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture *objc.ID, sourceTexture2 metal.MTLTexture, destinationTexture2 *objc.ID, motionVectorTexture metal.MTLTexture, depthNormalTexture metal.MTLTexture, previousDepthNormalTexture metal.MTLTexture)
 	EncodeToCommandBufferSourceTextureMotionVectorTextureDepthNormalTexturePreviousDepthNormalTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, motionVectorTexture metal.MTLTexture, depthNormalTexture metal.MTLTexture, previousDepthNormalTexture metal.MTLTexture) metal.MTLTexture
 	ReleaseTemporaryTextures()
 }
@@ -188,12 +189,12 @@ func (s MPSSVGFDenoiser) InitWithDevice(device metal.MTLDevice) MPSSVGFDenoiser 
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/clearTemporalHistory()
 func (s MPSSVGFDenoiser) ClearTemporalHistory() {
-	objc.Send[objc.ID](s.ID, objc.Sel("clearTemporalHistory"))
+	objc.Send[struct{}](s.ID, objc.Sel("clearTemporalHistory"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/encode(commandBuffer:sourceTexture:destinationTexture:sourceTexture2:destinationTexture2:motionVectorTexture:depthNormalTexture:previousDepthNormalTexture:)
-func (s MPSSVGFDenoiser) EncodeToCommandBufferSourceTextureDestinationTextureSourceTexture2DestinationTexture2MotionVectorTextureDepthNormalTexturePreviousDepthNormalTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture metal.MTLTexture, sourceTexture2 metal.MTLTexture, destinationTexture2 metal.MTLTexture, motionVectorTexture metal.MTLTexture, depthNormalTexture metal.MTLTexture, previousDepthNormalTexture metal.MTLTexture) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:sourceTexture2:destinationTexture2:motionVectorTexture:depthNormalTexture:previousDepthNormalTexture:"), commandBuffer, sourceTexture, destinationTexture, sourceTexture2, destinationTexture2, motionVectorTexture, depthNormalTexture, previousDepthNormalTexture)
+func (s MPSSVGFDenoiser) EncodeToCommandBufferSourceTextureDestinationTextureSourceTexture2DestinationTexture2MotionVectorTextureDepthNormalTexturePreviousDepthNormalTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture *objc.ID, sourceTexture2 metal.MTLTexture, destinationTexture2 *objc.ID, motionVectorTexture metal.MTLTexture, depthNormalTexture metal.MTLTexture, previousDepthNormalTexture metal.MTLTexture) {
+	objc.Send[struct{}](s.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:sourceTexture2:destinationTexture2:motionVectorTexture:depthNormalTexture:previousDepthNormalTexture:"), commandBuffer, sourceTexture, unsafe.Pointer(destinationTexture), sourceTexture2, unsafe.Pointer(destinationTexture2), motionVectorTexture, depthNormalTexture, previousDepthNormalTexture)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/encode(commandBuffer:sourceTexture:motionVectorTexture:depthNormalTexture:previousDepthNormalTexture:)
@@ -204,7 +205,7 @@ func (s MPSSVGFDenoiser) EncodeToCommandBufferSourceTextureMotionVectorTextureDe
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/releaseTemporaryTextures()
 func (s MPSSVGFDenoiser) ReleaseTemporaryTextures() {
-	objc.Send[objc.ID](s.ID, objc.Sel("releaseTemporaryTextures"))
+	objc.Send[struct{}](s.ID, objc.Sel("releaseTemporaryTextures"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSSVGFDenoiser/bilateralFilterIterations

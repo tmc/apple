@@ -124,7 +124,7 @@ func NewMetadataItemValueRequest() AVMetadataItemValueRequest {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItemValueRequest/respond(value:)
 func (m AVMetadataItemValueRequest) RespondWithValue(value objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("respondWithValue:"), value)
+	objc.Send[struct{}](m.ID, objc.Sel("respondWithValue:"), value)
 }
 
 // Returns an error when the system fails to load the value.
@@ -133,7 +133,7 @@ func (m AVMetadataItemValueRequest) RespondWithValue(value objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetadataItemValueRequest/respond(error:)
 func (m AVMetadataItemValueRequest) RespondWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](m.ID, objc.Sel("respondWithError:"), error_)
+	objc.Send[struct{}](m.ID, objc.Sel("respondWithError:"), error_)
 }
 
 // The metadata item to request a value for.

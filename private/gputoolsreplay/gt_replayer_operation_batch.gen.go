@@ -108,13 +108,13 @@ func NewGTReplayerOperationBatchWithRequestID(id uint64) GTReplayerOperationBatc
 }
 
 func (g GTReplayerOperationBatch) AddOperation(operation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addOperation:"), operation)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addOperation:"), operation)
 }
 func (g GTReplayerOperationBatch) Finish(finish objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finish:"), finish)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finish:"), finish)
 }
 func (g GTReplayerOperationBatch) Flush(flush objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flush:"), flush)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("flush:"), flush)
 }
 func (g GTReplayerOperationBatch) InitWithRequestID(id uint64) GTReplayerOperationBatch {
 	rv := objc.SendIfResponds[GTReplayerOperationBatch](g.ID, objc.Sel("initWithRequestID:"), id)

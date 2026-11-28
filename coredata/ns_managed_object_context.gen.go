@@ -494,8 +494,8 @@ type INSManagedObjectContext interface {
 	// Topic: Managing the staleness interval
 
 	// The maximum length of time that may have elapsed since the store previously fetched data before fulfilling a fault issues a new fetch.
-	StalenessInterval() foundation.NSTimeInterval
-	SetStalenessInterval(value foundation.NSTimeInterval)
+	StalenessInterval() foundation.TimeInterval
+	SetStalenessInterval(value foundation.TimeInterval)
 
 	// Topic: Performing block operations
 
@@ -701,7 +701,7 @@ func (m NSManagedObjectContext) ExecuteRequestError(request INSPersistentStoreRe
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/refreshAllObjects()
 func (m NSManagedObjectContext) RefreshAllObjects() {
-	objc.Send[objc.ID](m.ID, objc.Sel("refreshAllObjects"))
+	objc.Send[struct{}](m.ID, objc.Sel("refreshAllObjects"))
 }
 
 // Creates a log of the inaccessible fault.
@@ -727,7 +727,7 @@ func (m NSManagedObjectContext) ShouldHandleInaccessibleFaultForObjectIDTriggere
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/insert(_:)
 func (m NSManagedObjectContext) InsertObject(object INSManagedObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("insertObject:"), object)
 }
 
 // Specifies an object that should be removed from its persistent store when
@@ -743,7 +743,7 @@ func (m NSManagedObjectContext) InsertObject(object INSManagedObject) {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/delete(_:)
 func (m NSManagedObjectContext) DeleteObject(object INSManagedObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("deleteObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("deleteObject:"), object)
 }
 
 // Specifies the store in which a newly inserted object will be saved.
@@ -769,7 +769,7 @@ func (m NSManagedObjectContext) DeleteObject(object INSManagedObject) {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/assign(_:to:)
 func (m NSManagedObjectContext) AssignObjectToPersistentStore(object objectivec.IObject, store INSPersistentStore) {
-	objc.Send[objc.ID](m.ID, objc.Sel("assignObject:toPersistentStore:"), object, store)
+	objc.Send[struct{}](m.ID, objc.Sel("assignObject:toPersistentStore:"), object, store)
 }
 
 // Converts to permanent IDs the object IDs of the objects in a given array.
@@ -831,7 +831,7 @@ func (m NSManagedObjectContext) ObtainPermanentIDsForObjectsError(objects []NSMa
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/detectConflicts(for:)
 func (m NSManagedObjectContext) DetectConflictsForObject(object INSManagedObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("detectConflictsForObject:"), object)
+	objc.Send[struct{}](m.ID, objc.Sel("detectConflictsForObject:"), object)
 }
 
 // Updates the persistent properties of a managed object to use the latest
@@ -868,7 +868,7 @@ func (m NSManagedObjectContext) DetectConflictsForObject(object INSManagedObject
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/refresh(_:mergeChanges:)
 func (m NSManagedObjectContext) RefreshObjectMergeChanges(object INSManagedObject, flag bool) {
-	objc.Send[objc.ID](m.ID, objc.Sel("refreshObject:mergeChanges:"), object, flag)
+	objc.Send[struct{}](m.ID, objc.Sel("refreshObject:mergeChanges:"), object, flag)
 }
 
 // Forces the context to process changes to the object graph.
@@ -886,7 +886,7 @@ func (m NSManagedObjectContext) RefreshObjectMergeChanges(object INSManagedObjec
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/processPendingChanges()
 func (m NSManagedObjectContext) ProcessPendingChanges() {
-	objc.Send[objc.ID](m.ID, objc.Sel("processPendingChanges"))
+	objc.Send[struct{}](m.ID, objc.Sel("processPendingChanges"))
 }
 
 // Merges the changes specified in a given notification.
@@ -911,7 +911,7 @@ func (m NSManagedObjectContext) ProcessPendingChanges() {
 //
 // [NSManagedObjectContextDidSave]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/NSManagedObjectContextDidSave
 func (m NSManagedObjectContext) MergeChangesFromContextDidSaveNotification(notification foundation.NSNotification) {
-	objc.Send[objc.ID](m.ID, objc.Sel("mergeChangesFromContextDidSaveNotification:"), notification)
+	objc.Send[struct{}](m.ID, objc.Sel("mergeChangesFromContextDidSaveNotification:"), notification)
 }
 
 // Sets the query generation this context should use.
@@ -969,7 +969,7 @@ func (m NSManagedObjectContext) Save() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/undo()
 func (m NSManagedObjectContext) Undo() {
-	objc.Send[objc.ID](m.ID, objc.Sel("undo"))
+	objc.Send[struct{}](m.ID, objc.Sel("undo"))
 }
 
 // Sends a redo message to the context’s undo manager, asking it to reverse
@@ -977,7 +977,7 @@ func (m NSManagedObjectContext) Undo() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/redo()
 func (m NSManagedObjectContext) Redo() {
-	objc.Send[objc.ID](m.ID, objc.Sel("redo"))
+	objc.Send[struct{}](m.ID, objc.Sel("redo"))
 }
 
 // Returns the context to its base state.
@@ -990,7 +990,7 @@ func (m NSManagedObjectContext) Redo() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/reset()
 func (m NSManagedObjectContext) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // Removes everything from the undo stack, discards all insertions and
@@ -1002,7 +1002,7 @@ func (m NSManagedObjectContext) Reset() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/rollback()
 func (m NSManagedObjectContext) Rollback() {
-	objc.Send[objc.ID](m.ID, objc.Sel("rollback"))
+	objc.Send[struct{}](m.ID, objc.Sel("rollback"))
 }
 
 // Asynchronously performs the specified closure on the context’s queue.
@@ -1017,7 +1017,7 @@ func (m NSManagedObjectContext) Rollback() {
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/perform(_:)
 func (m NSManagedObjectContext) PerformBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](m.ID, objc.Sel("performBlock:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("performBlock:"), _block0)
 }
 
 // Synchronously performs the specified closure on the context’s queue.
@@ -1033,10 +1033,10 @@ func (m NSManagedObjectContext) PerformBlock(block VoidHandler) {
 func (m NSManagedObjectContext) PerformBlockAndWait(block VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](m.ID, objc.Sel("performBlockAndWait:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("performBlockAndWait:"), _block0)
 }
 func (m NSManagedObjectContext) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Handles changes from other processes or from a serialized state.
@@ -1059,7 +1059,7 @@ func (m NSManagedObjectContext) EncodeWithCoder(coder foundation.INSCoder) {
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 // [NSUpdatedObjectsKey]: https://developer.apple.com/documentation/CoreData/NSUpdatedObjectsKey
 func (_NSManagedObjectContextClass NSManagedObjectContextClass) MergeChangesFromRemoteContextSaveIntoContexts(changeNotificationData foundation.INSDictionary, contexts []NSManagedObjectContext) {
-	objc.Send[objc.ID](objc.ID(_NSManagedObjectContextClass.class), objc.Sel("mergeChangesFromRemoteContextSave:intoContexts:"), changeNotificationData, objectivec.IObjectSliceToNSArray(contexts))
+	objc.Send[struct{}](objc.ID(_NSManagedObjectContextClass.class), objc.Sel("mergeChangesFromRemoteContextSave:intoContexts:"), changeNotificationData, objectivec.IObjectSliceToNSArray(contexts))
 }
 
 // The persistent store coordinator of the context.
@@ -1439,11 +1439,11 @@ func (m NSManagedObjectContext) SetPropagatesDeletesAtEndOfEvent(value bool) {
 // allowed. `0.0` represents “no staleness acceptable”.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/stalenessInterval
-func (m NSManagedObjectContext) StalenessInterval() foundation.NSTimeInterval {
+func (m NSManagedObjectContext) StalenessInterval() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("stalenessInterval"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (m NSManagedObjectContext) SetStalenessInterval(value foundation.NSTimeInterval) {
+func (m NSManagedObjectContext) SetStalenessInterval(value foundation.TimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setStalenessInterval:"), value)
 }
 

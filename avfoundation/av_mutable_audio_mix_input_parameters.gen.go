@@ -171,7 +171,7 @@ func NewMutableAudioMixInputParametersWithTrack(track IAVAssetTrack) AVMutableAu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters/setVolume(_:at:)
 func (m AVMutableAudioMixInputParameters) SetVolumeAtTime(volume float32, time coremedia.CMTime) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setVolume:atTime:"), volume, time)
+	objc.Send[struct{}](m.ID, objc.Sel("setVolume:atTime:"), volume, time)
 }
 
 // Sets a volume ramp to apply during a specified time range.
@@ -184,7 +184,7 @@ func (m AVMutableAudioMixInputParameters) SetVolumeAtTime(volume float32, time c
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableAudioMixInputParameters/setVolumeRamp(fromStartVolume:toEndVolume:timeRange:)
 func (m AVMutableAudioMixInputParameters) SetVolumeRampFromStartVolumeToEndVolumeTimeRange(startVolume float32, endVolume float32, timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("setVolumeRampFromStartVolume:toEndVolume:timeRange:"), startVolume, endVolume, timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("setVolumeRampFromStartVolume:toEndVolume:timeRange:"), startVolume, endVolume, timeRange)
 }
 
 // Creates a mutable input parameters object.

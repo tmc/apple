@@ -1941,7 +1941,7 @@ func TryNWConnectionSetPathChangedHandler(connection NWConnection, handler NWCon
 	if _nWConnectionSetPathChangedHandler == nil {
 		return symbolCallError("nw_connection_set_path_changed_handler", "10.14", _nWConnectionSetPathChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { handler(blockArg0) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { handler(NWPathFromID(blockArg0)) })
 	retainNetworkAsyncBlock(connection.ID, "nw_connection_set_path_changed_handler:0", _block0Value)
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWConnectionSetPathChangedHandler(connection, _block0)
@@ -3457,8 +3457,8 @@ func TryNWEstablishmentReportEnumerateResolutions(report NWEstablishmentReport, 
 	if _nWEstablishmentReportEnumerateResolutions == nil {
 		return symbolCallError("nw_establishment_report_enumerate_resolutions", "10.15", _nWEstablishmentReportEnumerateResolutionsErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWReportResolutionSource, blockArg1 uint64, blockArg2 uint32, blockArg3 NWEndpoint, blockArg4 NWEndpoint) bool {
-		return enumerate_block(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWReportResolutionSource, blockArg1 uint64, blockArg2 uint32, blockArg3 objc.ID, blockArg4 objc.ID) bool {
+		return enumerate_block(blockArg0, blockArg1, blockArg2, NWEndpointFromID(blockArg3), NWEndpointFromID(blockArg4))
 	})
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
@@ -4813,7 +4813,7 @@ func TryNWGroupDescriptorEnumerateEndpoints(descriptor NWGroupDescriptor, enumer
 	if _nWGroupDescriptorEnumerateEndpoints == nil {
 		return symbolCallError("nw_group_descriptor_enumerate_endpoints", "11.0", _nWGroupDescriptorEnumerateEndpointsErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint) bool { return enumerate_block(blockArg0) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) bool { return enumerate_block(NWEndpointFromID(blockArg0)) })
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWGroupDescriptorEnumerateEndpoints(descriptor, _block0)
@@ -5454,7 +5454,7 @@ func TryNWListenerSetAdvertisedEndpointChangedHandler(listener NWListener, handl
 	if _nWListenerSetAdvertisedEndpointChangedHandler == nil {
 		return symbolCallError("nw_listener_set_advertised_endpoint_changed_handler", "10.14", _nWListenerSetAdvertisedEndpointChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint, blockArg1 bool) { handler(blockArg0, blockArg1) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 bool) { handler(NWEndpointFromID(blockArg0), blockArg1) })
 	retainNetworkAsyncBlock(listener.ID, "nw_listener_set_advertised_endpoint_changed_handler:0", _block0Value)
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWListenerSetAdvertisedEndpointChangedHandler(listener, _block0)
@@ -7034,7 +7034,7 @@ func TryNWPathEnumerateGateways(path NWPath, enumerate_block NWPathEnumerateGate
 	if _nWPathEnumerateGateways == nil {
 		return symbolCallError("nw_path_enumerate_gateways", "10.15", _nWPathEnumerateGatewaysErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWEndpoint) bool { return enumerate_block(blockArg0) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) bool { return enumerate_block(NWEndpointFromID(blockArg0)) })
 	defer _block0Value.Release()
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWPathEnumerateGateways(path, _block0)
@@ -7531,7 +7531,7 @@ func TryNWPathMonitorSetUpdateHandler(monitor NWPathMonitor, update_handler NWPa
 	if _nWPathMonitorSetUpdateHandler == nil {
 		return symbolCallError("nw_path_monitor_set_update_handler", "10.14", _nWPathMonitorSetUpdateHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWPath) { update_handler(blockArg0) })
+	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { update_handler(NWPathFromID(blockArg0)) })
 	retainNetworkAsyncBlock(monitor.ID, "nw_path_monitor_set_update_handler:0", _block0Value)
 	_block0 := unsafe.Pointer(_block0Value)
 	_nWPathMonitorSetUpdateHandler(monitor, _block0)

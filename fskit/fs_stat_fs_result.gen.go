@@ -271,7 +271,7 @@ func (s FSStatFSResult) InitWithFileSystemTypeName(fileSystemTypeName string) FS
 	return rv
 }
 func (s FSStatFSResult) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A property for the number of free blocks available to a non-superuser on

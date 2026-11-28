@@ -127,16 +127,16 @@ func NewTTSRuleset() TTSRuleset {
 }
 
 func (t TTSRuleset) AddRuleReplacement(replacement objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("addRuleReplacement:"), replacement)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("addRuleReplacement:"), replacement)
 }
 func (t TTSRuleset) AddRuleString(string_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("addRuleString:"), string_)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("addRuleString:"), string_)
 }
 func (t TTSRuleset) AddRules(rules objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("addRules:"), rules)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("addRules:"), rules)
 }
 func (t TTSRuleset) AddRulesFromData(data objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("addRulesFromData:"), data)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("addRulesFromData:"), data)
 }
 
 func (_TTSRulesetClass TTSRulesetClass) ProcessReplacementStringForSpecialCharacters(characters objectivec.IObject) objectivec.IObject {

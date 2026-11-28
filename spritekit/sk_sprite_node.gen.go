@@ -697,7 +697,7 @@ func (s SKSpriteNode) InitWithColorSize(color appkit.NSColor, size corefoundatio
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKSpriteNode/scale(to:)
 func (s SKSpriteNode) ScaleToSize(size corefoundation.CGSize) {
-	objc.Send[objc.ID](s.ID, objc.Sel("scaleToSize:"), size)
+	objc.Send[struct{}](s.ID, objc.Sel("scaleToSize:"), size)
 }
 
 // Sets an attribute value for an attached shader.
@@ -709,7 +709,7 @@ func (s SKSpriteNode) ScaleToSize(size corefoundation.CGSize) {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKSpriteNode/setValue(_:forAttribute:)
 func (s SKSpriteNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
+	objc.Send[struct{}](s.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
 }
 
 // Sets the value of a shader attribute.

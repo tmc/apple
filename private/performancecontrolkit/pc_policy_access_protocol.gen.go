@@ -3,6 +3,8 @@
 package performancecontrolkit
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -12,28 +14,28 @@ type CLPCPolicyAccess interface {
 	objectivec.IObject
 
 	// IsInContextualPowerMode protocol.
-	IsInContextualPowerMode(mode []objectivec.IObject) uint64
+	IsInContextualPowerMode(mode *objc.ID) uint64
 
 	// IsInDockMode protocol.
-	IsInDockMode(mode []objectivec.IObject) uint64
+	IsInDockMode(mode *objc.ID) uint64
 
 	// IsInGameMode protocol.
-	IsInGameMode(mode []objectivec.IObject) uint64
+	IsInGameMode(mode *objc.ID) uint64
 
 	// IsInHotInPocketMode protocol.
-	IsInHotInPocketMode(mode []objectivec.IObject) uint64
+	IsInHotInPocketMode(mode *objc.ID) uint64
 
 	// IsInIntelligentBatteryLifeMode protocol.
-	IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64
+	IsInIntelligentBatteryLifeMode(mode *objc.ID) uint64
 
 	// IsInLowPowerMode protocol.
-	IsInLowPowerMode(mode []objectivec.IObject) uint64
+	IsInLowPowerMode(mode *objc.ID) uint64
 
 	// IsInSustainableMode protocol.
-	IsInSustainableMode(mode []objectivec.IObject) uint64
+	IsInSustainableMode(mode *objc.ID) uint64
 
 	// IsInTaskingMode protocol.
-	IsInTaskingMode(mode []objectivec.IObject) uint64
+	IsInTaskingMode(mode *objc.ID) uint64
 
 	// IsLowPowerModeCandidateError protocol.
 	IsLowPowerModeCandidateError(candidate uint64) (bool, error)
@@ -92,36 +94,36 @@ func CLPCPolicyAccessObjectFromID(id objc.ID) CLPCPolicyAccessObject {
 	}
 }
 
-func (o CLPCPolicyAccessObject) IsInContextualPowerMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInContextualPowerMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInContextualPowerMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInContextualPowerMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (o CLPCPolicyAccessObject) IsInDockMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInDockMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInDockMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInDockMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (o CLPCPolicyAccessObject) IsInGameMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInGameMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInGameMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInGameMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (o CLPCPolicyAccessObject) IsInHotInPocketMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInHotInPocketMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInHotInPocketMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInHotInPocketMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (o CLPCPolicyAccessObject) IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInIntelligentBatteryLifeMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (o CLPCPolicyAccessObject) IsInLowPowerMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInLowPowerMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInLowPowerMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInLowPowerMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (o CLPCPolicyAccessObject) IsInSustainableMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInSustainableMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInSustainableMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInSustainableMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (o CLPCPolicyAccessObject) IsInTaskingMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInTaskingMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (o CLPCPolicyAccessObject) IsInTaskingMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInTaskingMode:"), unsafe.Pointer(mode))
 	return rv
 }
 func (o CLPCPolicyAccessObject) IsLowPowerModeCandidateError(candidate uint64) (bool, error) {

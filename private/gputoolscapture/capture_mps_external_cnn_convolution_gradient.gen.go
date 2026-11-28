@@ -122,13 +122,13 @@ func (c CaptureMPSExternalCNNConvolutionGradient) EncodeBatchToCommandBufferComp
 	return rv
 }
 func (c CaptureMPSExternalCNNConvolutionGradient) ReloadWeights(weights *MPSPluginCNNConvolutionData) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reloadWeights:"), unsafe.Pointer(weights))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reloadWeights:"), unsafe.Pointer(weights))
 }
 func (c CaptureMPSExternalCNNConvolutionGradient) ReloadWeightsWithCommandBufferEncoderWeightsPredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, weights objectivec.IObject, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reloadWeightsWithCommandBuffer:encoder:weights:predicationBuffer:predicationOffset:"), buffer, encoder, weights, buffer2, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reloadWeightsWithCommandBuffer:encoder:weights:predicationBuffer:predicationOffset:"), buffer, encoder, weights, buffer2, offset)
 }
 func (c CaptureMPSExternalCNNConvolutionGradient) ReloadWeightsWithCommandBufferEncoderWeightsWeightsDataTypePredicationBufferPredicationOffset(buffer objectivec.IObject, encoder objectivec.IObject, weights objectivec.IObject, type_ uint32, buffer2 objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reloadWeightsWithCommandBuffer:encoder:weights:weightsDataType:predicationBuffer:predicationOffset:"), buffer, encoder, weights, type_, buffer2, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reloadWeightsWithCommandBuffer:encoder:weights:weightsDataType:predicationBuffer:predicationOffset:"), buffer, encoder, weights, type_, buffer2, offset)
 }
 
 func (c CaptureMPSExternalCNNConvolutionGradient) OutputFeatureChannels() uint64 {

@@ -234,7 +234,7 @@ func NewPlayerLayerWithPlayer(player IAVPlayer) AVPlayerLayer {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLayer/setCaptionPreviewProfileID(_:position:text:)
 func (p AVPlayerLayer) SetCaptionPreviewProfileIDPositionText(profileID string, position corefoundation.CGPoint, text string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setCaptionPreviewProfileID:position:text:"), objc.String(profileID), position, objc.String(text))
+	objc.Send[struct{}](p.ID, objc.Sel("setCaptionPreviewProfileID:position:text:"), objc.String(profileID), position, objc.String(text))
 }
 
 // SetCaptionPreviewProfileIDPositionTextChecked calls SetCaptionPreviewProfileIDPositionText if the receiver responds to setCaptionPreviewProfileID:position:text:.
@@ -257,7 +257,7 @@ func (p AVPlayerLayer) SetCaptionPreviewProfileIDPositionTextChecked(profileID s
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerLayer/stopShowingCaptionPreview()
 func (p AVPlayerLayer) StopShowingCaptionPreview() {
-	objc.Send[objc.ID](p.ID, objc.Sel("stopShowingCaptionPreview"))
+	objc.Send[struct{}](p.ID, objc.Sel("stopShowingCaptionPreview"))
 }
 
 // StopShowingCaptionPreviewChecked calls StopShowingCaptionPreview if the receiver responds to stopShowingCaptionPreview.

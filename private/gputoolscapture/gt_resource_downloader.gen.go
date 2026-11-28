@@ -133,7 +133,7 @@ func NewGTResourceDownloaderWithDevice(device objectivec.IObject) GTResourceDown
 }
 
 func (g GTResourceDownloader) _downloadRequestAtPointDispatchGroup(request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:"), unsafe.Pointer(request), point, group)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:"), unsafe.Pointer(request), point, group)
 }
 
 // DownloadRequestAtPointDispatchGroup is an exported wrapper for the private method _downloadRequestAtPointDispatchGroup.
@@ -151,7 +151,7 @@ func (g GTResourceDownloader) CanDownloadRequestAtPointDispatchGroup() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:"))
 }
 func (g GTResourceDownloader) _downloadRequestOldAtPointDispatchGroup(old *AprArrayHeader, point objectivec.IObject, group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_downloadRequestOld:atPoint:dispatchGroup:"), unsafe.Pointer(old), point, group)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_downloadRequestOld:atPoint:dispatchGroup:"), unsafe.Pointer(old), point, group)
 }
 
 // DownloadRequestOldAtPointDispatchGroup is an exported wrapper for the private method _downloadRequestOldAtPointDispatchGroup.
@@ -177,13 +177,13 @@ func (g GTResourceDownloader) DownloadQueue() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTResourceDownloader) DownloadRequest(request *AprArrayHeader) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadRequest:"), unsafe.Pointer(request))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadRequest:"), unsafe.Pointer(request))
 }
 func (g GTResourceDownloader) DownloadRequestAtPoint(request *AprArrayHeader, point objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadRequest:atPoint:"), unsafe.Pointer(request), point)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadRequest:atPoint:"), unsafe.Pointer(request), point)
 }
 func (g GTResourceDownloader) FillGPUBufferSizeContext(gPUBuffer objectivec.IObject, size uint64, context objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("fillGPUBuffer:size:context:"), gPUBuffer, size, context)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("fillGPUBuffer:size:context:"), gPUBuffer, size, context)
 }
 func (g GTResourceDownloader) GetFramebufferPipeline(pipeline uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("getFramebufferPipeline:"), pipeline)

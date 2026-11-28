@@ -147,7 +147,7 @@ var _pliohidoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLIOHIDOperatorComposition) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLIOHIDOperatorComposition) InitWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition {
 	rv := objc.SendIfResponds[PLIOHIDOperatorComposition](p.ID, objc.Sel("initWithOperator:forService:"), operator, service)

@@ -109,7 +109,7 @@ type IMPSUnaryImageKernel interface {
 	// Topic: Methods
 
 	// This method attempts to apply a kernel in place on a texture.
-	EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, texture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool
+	EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, texture *objc.ID, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool
 	EncodeToCommandBufferSourceImageDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, destinationImage IMPSImage)
 	// Encodes a kernel into a command buffer, out of place.
 	EncodeToCommandBufferSourceTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture metal.MTLTexture)
@@ -253,7 +253,7 @@ func NewUnaryImageKernelWithDevice(device metal.MTLDevice) MPSUnaryImageKernel {
 // Listing 1. In-Place Operation Example
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/encode(commandBuffer:inPlaceTexture:fallbackCopyAllocator:)
-func (u MPSUnaryImageKernel) EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, texture metal.MTLTexture, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool {
+func (u MPSUnaryImageKernel) EncodeToCommandBufferInPlaceTextureFallbackCopyAllocator(commandBuffer metal.MTLCommandBuffer, texture *objc.ID, copyAllocator MTLTextureMPSKernelMTLCommandBufferMTLTextureHandler) bool {
 	_block2, _ := NewMTLTextureMPSKernelMTLCommandBufferMTLTextureBlock(copyAllocator)
 	rv := objc.Send[bool](u.ID, objc.Sel("encodeToCommandBuffer:inPlaceTexture:fallbackCopyAllocator:"), commandBuffer, texture, _block2)
 	return rv
@@ -261,7 +261,7 @@ func (u MPSUnaryImageKernel) EncodeToCommandBufferInPlaceTextureFallbackCopyAllo
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/encode(commandBuffer:sourceImage:destinationImage:)
 func (u MPSUnaryImageKernel) EncodeToCommandBufferSourceImageDestinationImage(commandBuffer metal.MTLCommandBuffer, sourceImage IMPSImage, destinationImage IMPSImage) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeToCommandBuffer:sourceImage:destinationImage:"), commandBuffer, sourceImage, destinationImage)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeToCommandBuffer:sourceImage:destinationImage:"), commandBuffer, sourceImage, destinationImage)
 }
 
 // Encodes a kernel into a command buffer, out of place.
@@ -275,7 +275,7 @@ func (u MPSUnaryImageKernel) EncodeToCommandBufferSourceImageDestinationImage(co
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSUnaryImageKernel/encode(commandBuffer:sourceTexture:destinationTexture:)
 func (u MPSUnaryImageKernel) EncodeToCommandBufferSourceTextureDestinationTexture(commandBuffer metal.MTLCommandBuffer, sourceTexture metal.MTLTexture, destinationTexture metal.MTLTexture) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:"), commandBuffer, sourceTexture, destinationTexture)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:destinationTexture:"), commandBuffer, sourceTexture, destinationTexture)
 }
 
 // Determines the region of the source texture that will be read for an encode

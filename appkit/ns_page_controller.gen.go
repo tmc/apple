@@ -445,7 +445,7 @@ func NewPageControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil f
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageController/navigateForward(to:)
 func (p NSPageController) NavigateForwardToObject(object objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("navigateForwardToObject:"), object)
+	objc.Send[struct{}](p.ID, objc.Sel("navigateForwardToObject:"), object)
 }
 
 // Navigates backwards in the page controller’s arranged objects array.
@@ -463,7 +463,7 @@ func (p NSPageController) NavigateForwardToObject(object objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageController/navigateBack(_:)
 func (p NSPageController) NavigateBack(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("navigateBack:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("navigateBack:"), sender)
 }
 
 // Navigates to the next object in the page controller’s arranged objects
@@ -482,7 +482,7 @@ func (p NSPageController) NavigateBack(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageController/navigateForward(_:)
 func (p NSPageController) NavigateForward(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("navigateForward:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("navigateForward:"), sender)
 }
 
 // Navigates to the selected index, which is taken from the sender.
@@ -500,7 +500,7 @@ func (p NSPageController) NavigateForward(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageController/takeSelectedIndexFrom(_:)
 func (p NSPageController) TakeSelectedIndexFrom(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("takeSelectedIndexFrom:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("takeSelectedIndexFrom:"), sender)
 }
 
 // Invoked when the page transition is completed.
@@ -511,7 +511,7 @@ func (p NSPageController) TakeSelectedIndexFrom(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageController/completeTransition()
 func (p NSPageController) CompleteTransition() {
-	objc.Send[objc.ID](p.ID, objc.Sel("completeTransition"))
+	objc.Send[struct{}](p.ID, objc.Sel("completeTransition"))
 }
 
 // Returns the animation that should be performed for the specified key.

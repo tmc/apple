@@ -362,7 +362,7 @@ func (c AVCaptureDeviceInput) IsMultichannelAudioModeSupported(multichannelAudio
 //
 // [runtimeErrorNotification]: https://developer.apple.com/documentation/AVFoundation/AVCaptureSession/runtimeErrorNotification
 func (c AVCaptureDeviceInput) FollowExternalSyncDeviceVideoFrameDurationDelegate(externalSyncDevice IAVExternalSyncDevice, frameDuration coremedia.CMTime, delegate AVExternalSyncDeviceDelegate) {
-	objc.Send[objc.ID](c.ID, objc.Sel("followExternalSyncDevice:videoFrameDuration:delegate:"), externalSyncDevice, frameDuration, delegate)
+	objc.Send[struct{}](c.ID, objc.Sel("followExternalSyncDevice:videoFrameDuration:delegate:"), externalSyncDevice, frameDuration, delegate)
 }
 
 // Discontinues external sync.
@@ -375,7 +375,7 @@ func (c AVCaptureDeviceInput) FollowExternalSyncDeviceVideoFrameDurationDelegate
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeviceInput/unfollowExternalSyncDevice()
 func (c AVCaptureDeviceInput) UnfollowExternalSyncDevice() {
-	objc.Send[objc.ID](c.ID, objc.Sel("unfollowExternalSyncDevice"))
+	objc.Send[struct{}](c.ID, objc.Sel("unfollowExternalSyncDevice"))
 }
 
 // Returns a new input for the specified capture device.

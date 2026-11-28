@@ -175,7 +175,7 @@ func (s NSSymbolEffectOptions) OptionsWithRepeatBehaviorWithBehavior(behavior IN
 	return NSSymbolEffectOptionsFromID(rv)
 }
 func (s NSSymbolEffectOptions) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The default set of effect options.

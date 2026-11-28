@@ -165,7 +165,7 @@ func NewDTProcessControlServiceWithChannel(channel objectivec.IObject) DTProcess
 }
 
 func (d DTProcessControlService) _performMemoryWarningForPid(pid int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_performMemoryWarningForPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_performMemoryWarningForPid:"), pid)
 }
 
 // PerformMemoryWarningForPid is an exported wrapper for the private method _performMemoryWarningForPid.
@@ -187,7 +187,7 @@ func (d DTProcessControlService) CleanupPid(pid int32) int32 {
 	return rv
 }
 func (d DTProcessControlService) HandleRedirectionIterationForFileDescriptorForPidWithDispatchSource(descriptor int32, pid int32, source objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("handleRedirectionIterationForFileDescriptor:forPid:withDispatchSource:"), descriptor, pid, source)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleRedirectionIterationForFileDescriptor:forPid:withDispatchSource:"), descriptor, pid, source)
 }
 func (d DTProcessControlService) InsertViewDebuggingLibrariesForPid(pid int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("insertViewDebuggingLibrariesForPid:"), pid)
@@ -198,7 +198,7 @@ func (d DTProcessControlService) IsPidDebuggable(debuggable objectivec.IObject) 
 	return objectivec.Object{ID: rv}
 }
 func (d DTProcessControlService) KillPid(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("killPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("killPid:"), pid)
 }
 func (d DTProcessControlService) LaunchSuspendedProcessWithDevicePathBundleIdentifierEnvironmentArguments(path objectivec.IObject, identifier objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("launchSuspendedProcessWithDevicePath:bundleIdentifier:environment:arguments:"), path, identifier, environment, arguments)
@@ -217,28 +217,28 @@ func (d DTProcessControlService) RequestDisableMemoryLimitsForPid(pid int32) obj
 	return objectivec.Object{ID: rv}
 }
 func (d DTProcessControlService) ResumePid(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("resumePid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resumePid:"), pid)
 }
 func (d DTProcessControlService) SendProcessControlEventToPid(event objectivec.IObject, pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendProcessControlEvent:toPid:"), event, pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendProcessControlEvent:toPid:"), event, pid)
 }
 func (d DTProcessControlService) SendSignalToPid(signal objectivec.IObject, pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendSignal:toPid:"), signal, pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendSignal:toPid:"), signal, pid)
 }
 func (d DTProcessControlService) StartObservingPid(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startObservingPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startObservingPid:"), pid)
 }
 func (d DTProcessControlService) StopObservingPid(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopObservingPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopObservingPid:"), pid)
 }
 func (d DTProcessControlService) SuspendPid(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("suspendPid:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("suspendPid:"), pid)
 }
 func (d DTProcessControlService) WatchOutputFileDescriptorForPid(descriptor int32, pid int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("watchOutputFileDescriptor:forPid:"), descriptor, pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("watchOutputFileDescriptor:forPid:"), descriptor, pid)
 }
 func (d DTProcessControlService) WatchOutputFileNameDirectoryForPid(name objectivec.IObject, directory objectivec.IObject, pid int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("watchOutputFileName:directory:forPid:"), name, directory, pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("watchOutputFileName:directory:forPid:"), name, directory, pid)
 }
 func (d DTProcessControlService) InitWithChannel(channel objectivec.IObject) DTProcessControlService {
 	rv := objc.SendIfResponds[DTProcessControlService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -246,7 +246,7 @@ func (d DTProcessControlService) InitWithChannel(channel objectivec.IObject) DTP
 }
 
 func (_DTProcessControlServiceClass DTProcessControlServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTProcessControlServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTProcessControlServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTProcessControlService) DebugDescription() string {

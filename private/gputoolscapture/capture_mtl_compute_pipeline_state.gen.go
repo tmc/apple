@@ -196,7 +196,7 @@ type ICaptureMTLComputePipelineState interface {
 	NewComputePipelineStateWithAdditionalBinaryFunctionsError(functions objectivec.IObject) (objectivec.IObject, error)
 	NewComputePipelineStateWithAdditionalBinaryFunctionsResourceIndicesError(functions objectivec.IObject, indices *uint64) (objectivec.IObject, error)
 	NewComputePipelineStateWithBinaryFunctionsError(functions objectivec.IObject) (objectivec.IObject, error)
-	NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle []objectivec.IObject, handle2 objectivec.IObject, function objectivec.IObject) bool
+	NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle *objc.ID, handle2 objectivec.IObject, function objectivec.IObject) bool
 	NewIntersectionFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	NewVisibleFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	OriginalObject() objectivec.IObject
@@ -288,7 +288,7 @@ func NewCaptureMTLComputePipelineStateWithBaseObjectDescriptorDynamicLinkingDesc
 }
 
 func (c CaptureMTLComputePipelineState) CommonInitCaptureDevice(init_ objectivec.IObject, device objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("commonInit:captureDevice:"), init_, device)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commonInit:captureDevice:"), init_, device)
 }
 func (c CaptureMTLComputePipelineState) FunctionHandleMap() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("functionHandleMap"))
@@ -326,7 +326,7 @@ func (c CaptureMTLComputePipelineState) NewComputePipelineStateWithAdditionalBin
 }
 func (c CaptureMTLComputePipelineState) NewComputePipelineStateWithAdditionalBinaryFunctionsResourceIndicesError(functions objectivec.IObject, indices *uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:"), functions, indices, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:"), functions, unsafe.Pointer(indices), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -344,8 +344,8 @@ func (c CaptureMTLComputePipelineState) NewComputePipelineStateWithBinaryFunctio
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (c CaptureMTLComputePipelineState) NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle []objectivec.IObject, handle2 objectivec.IObject, function objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newFunctionHandle:associatedWithBaseFunctionHandle:captureFunction:"), objectivec.IObjectSliceToNSArray(handle), handle2, function)
+func (c CaptureMTLComputePipelineState) NewFunctionHandleAssociatedWithBaseFunctionHandleCaptureFunction(handle *objc.ID, handle2 objectivec.IObject, function objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("newFunctionHandle:associatedWithBaseFunctionHandle:captureFunction:"), unsafe.Pointer(handle), handle2, function)
 	return rv
 }
 func (c CaptureMTLComputePipelineState) NewIntersectionFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
@@ -361,7 +361,7 @@ func (c CaptureMTLComputePipelineState) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLComputePipelineState) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLComputePipelineState) InitWithBaseObjectCaptureComputePipelineStateAdditionalBinaryFunctions(object objectivec.IObject, state objectivec.IObject, functions objectivec.IObject) CaptureMTLComputePipelineState {
 	rv := objc.SendIfResponds[CaptureMTLComputePipelineState](c.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:additionalBinaryFunctions:"), object, state, functions)

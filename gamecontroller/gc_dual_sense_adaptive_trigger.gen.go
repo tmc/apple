@@ -171,7 +171,7 @@ func NewGCDualSenseAdaptiveTrigger() GCDualSenseAdaptiveTrigger {
 //
 // See: https://developer.apple.com/documentation/GameController/GCDualSenseAdaptiveTrigger/setModeOff()
 func (g GCDualSenseAdaptiveTrigger) SetModeOff() {
-	objc.Send[objc.ID](g.ID, objc.Sel("setModeOff"))
+	objc.Send[struct{}](g.ID, objc.Sel("setModeOff"))
 }
 
 // Sets the mode to provide feedback when the user depresses the trigger at
@@ -185,7 +185,7 @@ func (g GCDualSenseAdaptiveTrigger) SetModeOff() {
 //
 // See: https://developer.apple.com/documentation/GameController/GCDualSenseAdaptiveTrigger/setModeFeedbackWithStartPosition(_:resistiveStrength:)
 func (g GCDualSenseAdaptiveTrigger) SetModeFeedbackWithStartPositionResistiveStrength(startPosition float32, resistiveStrength float32) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setModeFeedbackWithStartPosition:resistiveStrength:"), startPosition, resistiveStrength)
+	objc.Send[struct{}](g.ID, objc.Sel("setModeFeedbackWithStartPosition:resistiveStrength:"), startPosition, resistiveStrength)
 }
 
 // Sets the mode to provide feedback with the specified strengths for each
@@ -195,7 +195,7 @@ func (g GCDualSenseAdaptiveTrigger) SetModeFeedbackWithStartPositionResistiveStr
 //
 // See: https://developer.apple.com/documentation/GameController/GCDualSenseAdaptiveTrigger/setModeFeedback(resistiveStrengths:)
 func (g GCDualSenseAdaptiveTrigger) SetModeFeedbackWithResistiveStrengths(positionalResistiveStrengths GCDualSenseAdaptiveTriggerPositionalResistiveStrengths) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setModeFeedbackWithResistiveStrengths:"), positionalResistiveStrengths)
+	objc.Send[struct{}](g.ID, objc.Sel("setModeFeedbackWithResistiveStrengths:"), positionalResistiveStrengths)
 }
 
 // Sets the mode to provide feedback when the user depresses the trigger
@@ -219,7 +219,7 @@ func (g GCDualSenseAdaptiveTrigger) SetModeFeedbackWithResistiveStrengths(positi
 //
 // See: https://developer.apple.com/documentation/GameController/GCDualSenseAdaptiveTrigger/setModeWeaponWithStartPosition(_:endPosition:resistiveStrength:)
 func (g GCDualSenseAdaptiveTrigger) SetModeWeaponWithStartPositionEndPositionResistiveStrength(startPosition float32, endPosition float32, resistiveStrength float32) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setModeWeaponWithStartPosition:endPosition:resistiveStrength:"), startPosition, endPosition, resistiveStrength)
+	objc.Send[struct{}](g.ID, objc.Sel("setModeWeaponWithStartPosition:endPosition:resistiveStrength:"), startPosition, endPosition, resistiveStrength)
 }
 
 // Sets the mode to vibrate when the user depresses the trigger at the start
@@ -236,7 +236,7 @@ func (g GCDualSenseAdaptiveTrigger) SetModeWeaponWithStartPositionEndPositionRes
 //
 // See: https://developer.apple.com/documentation/GameController/GCDualSenseAdaptiveTrigger/setModeVibrationWithStartPosition(_:amplitude:frequency:)
 func (g GCDualSenseAdaptiveTrigger) SetModeVibrationWithStartPositionAmplitudeFrequency(startPosition float32, amplitude float32, frequency float32) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setModeVibrationWithStartPosition:amplitude:frequency:"), startPosition, amplitude, frequency)
+	objc.Send[struct{}](g.ID, objc.Sel("setModeVibrationWithStartPosition:amplitude:frequency:"), startPosition, amplitude, frequency)
 }
 
 // Sets the mode to vibrate with the specified amplitudes for each possible
@@ -249,7 +249,7 @@ func (g GCDualSenseAdaptiveTrigger) SetModeVibrationWithStartPositionAmplitudeFr
 //
 // See: https://developer.apple.com/documentation/GameController/GCDualSenseAdaptiveTrigger/setModeVibration(amplitudes:frequency:)
 func (g GCDualSenseAdaptiveTrigger) SetModeVibrationWithAmplitudesFrequency(positionalAmplitudes GCDualSenseAdaptiveTriggerPositionalAmplitudes, frequency float32) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setModeVibrationWithAmplitudes:frequency:"), positionalAmplitudes, frequency)
+	objc.Send[struct{}](g.ID, objc.Sel("setModeVibrationWithAmplitudes:frequency:"), positionalAmplitudes, frequency)
 }
 
 // Sets the mode to provide feedback when the user tilts the trigger between
@@ -270,7 +270,7 @@ func (g GCDualSenseAdaptiveTrigger) SetModeVibrationWithAmplitudesFrequency(posi
 //
 // See: https://developer.apple.com/documentation/GameController/GCDualSenseAdaptiveTrigger/setModeSlopeFeedback(startPosition:endPosition:startStrength:endStrength:)
 func (g GCDualSenseAdaptiveTrigger) SetModeSlopeFeedbackWithStartPositionEndPositionStartStrengthEndStrength(startPosition float32, endPosition float32, startStrength float32, endStrength float32) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setModeSlopeFeedbackWithStartPosition:endPosition:startStrength:endStrength:"), startPosition, endPosition, startStrength, endStrength)
+	objc.Send[struct{}](g.ID, objc.Sel("setModeSlopeFeedbackWithStartPosition:endPosition:startStrength:endStrength:"), startPosition, endPosition, startStrength, endStrength)
 }
 
 // The current configuration of the adaptive trigger.

@@ -219,7 +219,7 @@ func (r VNRequest) InitWithCompletionHandler(completionHandler VNRequestErrorHan
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/cancel()
 func (r VNRequest) Cancel() {
-	objc.Send[objc.ID](r.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](r.ID, objc.Sel("cancel"))
 }
 
 // Returns the compute device for a compute stage.
@@ -255,7 +255,7 @@ func (r VNRequest) ComputeDeviceForComputeStage(computeStage VNComputeStage) cor
 //
 // See: https://developer.apple.com/documentation/Vision/VNRequest/setComputeDevice:forComputeStage:
 func (r VNRequest) SetComputeDeviceForComputeStage(computeDevice coreml.MLComputeDeviceProtocol, computeStage VNComputeStage) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setComputeDevice:forComputeStage:"), computeDevice, objc.String(string(computeStage)))
+	objc.Send[struct{}](r.ID, objc.Sel("setComputeDevice:forComputeStage:"), computeDevice, objc.String(string(computeStage)))
 }
 
 // The collection of compute devices per stage that a request supports.

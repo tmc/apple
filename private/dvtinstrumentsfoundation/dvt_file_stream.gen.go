@@ -99,7 +99,7 @@ type IDVTFileStream interface {
 	HasData() bool
 	PeekError(peek uint64) (objectivec.IObject, error)
 	ReadError(read uint64) (objectivec.IObject, error)
-	ReadToEnd(end []objectivec.IObject) objectivec.IObject
+	ReadToEnd(end *objc.ID) objectivec.IObject
 	SupportsPeek() bool
 	InitWithURL(url foundation.NSURL) DVTFileStream
 	DebugDescription() string
@@ -134,7 +134,7 @@ func NewDVTFileStreamWithURL(url foundation.NSURL) DVTFileStream {
 }
 
 func (d DVTFileStream) _updateFileSize() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_updateFileSize"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_updateFileSize"))
 }
 
 // UpdateFileSize is an exported wrapper for the private method _updateFileSize.
@@ -175,8 +175,8 @@ func (d DVTFileStream) ReadError(read uint64) (objectivec.IObject, error) {
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (d DVTFileStream) ReadToEnd(end []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readToEnd:"), objectivec.IObjectSliceToNSArray(end))
+func (d DVTFileStream) ReadToEnd(end *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readToEnd:"), unsafe.Pointer(end))
 	return objectivec.Object{ID: rv}
 }
 func (d DVTFileStream) InitWithURL(url foundation.NSURL) DVTFileStream {
@@ -193,8 +193,8 @@ func (d DVTFileStream) Description() string {
 	return foundation.NSStringFromID(rv).String()
 }
 func (d DVTFileStream) File() foundation.FileHandle {
-	rv := objc.SendIfResponds[foundation.NSFileHandle](d.ID, objc.Sel("file"))
-	return foundation.FileHandle(rv)
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("file"))
+	return foundation.FileHandleFromID(objc.ID(rv))
 }
 func (d DVTFileStream) FileURL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fileURL"))

@@ -100,7 +100,7 @@ func NewGTLoopbackReplyStream() GTLoopbackReplyStream {
 }
 
 func (g GTLoopbackReplyStream) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTLoopbackReplyStream) InitWithCallback(callback VoidHandler) GTLoopbackReplyStream {
 	_block0, _ := NewVoidBlock(callback)

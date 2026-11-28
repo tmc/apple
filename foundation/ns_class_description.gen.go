@@ -237,7 +237,7 @@ func (c NSClassDescription) InverseForRelationshipKey(relationshipKey objectivec
 //
 // See: https://developer.apple.com/documentation/Foundation/NSClassDescription/invalidateClassDescriptionCache()
 func (_NSClassDescriptionClass NSClassDescriptionClass) InvalidateClassDescriptionCache() {
-	objc.Send[objc.ID](objc.ID(_NSClassDescriptionClass.class), objc.Sel("invalidateClassDescriptionCache"))
+	objc.Send[struct{}](objc.ID(_NSClassDescriptionClass.class), objc.Sel("invalidateClassDescriptionCache"))
 }
 
 // Registers an [NSClassDescription] object for a given class in the
@@ -253,7 +253,7 @@ func (_NSClassDescriptionClass NSClassDescriptionClass) InvalidateClassDescripti
 //
 // See: https://developer.apple.com/documentation/Foundation/NSClassDescription/register(_:for:)
 func (_NSClassDescriptionClass NSClassDescriptionClass) RegisterClassDescriptionForClass(description INSClassDescription, aClass objc.Class) {
-	objc.Send[objc.ID](objc.ID(_NSClassDescriptionClass.class), objc.Sel("registerClassDescription:forClass:"), description, aClass)
+	objc.Send[struct{}](objc.ID(_NSClassDescriptionClass.class), objc.Sel("registerClassDescription:forClass:"), description, aClass)
 }
 
 // Overridden by subclasses to return the names of attributes of instances of

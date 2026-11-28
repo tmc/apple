@@ -218,7 +218,7 @@ func NewCollectionViewLayoutInvalidationContext() NSCollectionViewLayoutInvalida
 //
 // [NSIndexPath]: https://developer.apple.com/documentation/Foundation/NSIndexPath
 func (c NSCollectionViewLayoutInvalidationContext) InvalidateItemsAtIndexPaths(indexPaths foundation.INSSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("invalidateItemsAtIndexPaths:"), indexPaths)
+	objc.Send[struct{}](c.ID, objc.Sel("invalidateItemsAtIndexPaths:"), indexPaths)
 }
 
 // Marks the specified supplementary views as invalid so that their layout
@@ -244,7 +244,7 @@ func (c NSCollectionViewLayoutInvalidationContext) InvalidateItemsAtIndexPaths(i
 //
 // [NSIndexPath]: https://developer.apple.com/documentation/Foundation/NSIndexPath
 func (c NSCollectionViewLayoutInvalidationContext) InvalidateSupplementaryElementsOfKindAtIndexPaths(elementKind NSCollectionViewSupplementaryElementKind, indexPaths foundation.INSSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("invalidateSupplementaryElementsOfKind:atIndexPaths:"), objc.String(string(elementKind)), indexPaths)
+	objc.Send[struct{}](c.ID, objc.Sel("invalidateSupplementaryElementsOfKind:atIndexPaths:"), objc.String(string(elementKind)), indexPaths)
 }
 
 // Marks the specified decoration views as invalid so that their layout
@@ -270,7 +270,7 @@ func (c NSCollectionViewLayoutInvalidationContext) InvalidateSupplementaryElemen
 //
 // [NSIndexPath]: https://developer.apple.com/documentation/Foundation/NSIndexPath
 func (c NSCollectionViewLayoutInvalidationContext) InvalidateDecorationElementsOfKindAtIndexPaths(elementKind NSCollectionViewDecorationElementKind, indexPaths foundation.INSSet) {
-	objc.Send[objc.ID](c.ID, objc.Sel("invalidateDecorationElementsOfKind:atIndexPaths:"), objc.String(string(elementKind)), indexPaths)
+	objc.Send[struct{}](c.ID, objc.Sel("invalidateDecorationElementsOfKind:atIndexPaths:"), objc.String(string(elementKind)), indexPaths)
 }
 
 // A Boolean that indicates whether all layout data should be marked as

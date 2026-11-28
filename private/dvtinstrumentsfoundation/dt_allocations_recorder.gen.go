@@ -145,7 +145,7 @@ func NewDTAllocationsRecorder() DTAllocationsRecorder {
 }
 
 func (d DTAllocationsRecorder) _endAndTossResources(resources bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_endAndTossResources:"), resources)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_endAndTossResources:"), resources)
 }
 
 // EndAndTossResources is an exported wrapper for the private method _endAndTossResources.
@@ -163,7 +163,7 @@ func (d DTAllocationsRecorder) CanEndAndTossResources() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_endAndTossResources:"))
 }
 func (d DTAllocationsRecorder) _processIncomingData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_processIncomingData"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_processIncomingData"))
 }
 
 // ProcessIncomingData is an exported wrapper for the private method _processIncomingData.
@@ -226,28 +226,28 @@ func (d DTAllocationsRecorder) CanStartWithError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_startWithError:"))
 }
 func (d DTAllocationsRecorder) AddKeyFrame(frame unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addKeyFrame:"), frame)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addKeyFrame:"), frame)
 }
 func (d DTAllocationsRecorder) Cancel() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("cancel"))
 }
 func (d DTAllocationsRecorder) CreateFullEventFromDeltaWithEvent(delta unsafe.Pointer, event unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createFullEventFromDelta:withEvent:"), delta, event)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("createFullEventFromDelta:withEvent:"), delta, event)
 }
 func (d DTAllocationsRecorder) ProcessBufferMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("processBufferMessage:"), message)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("processBufferMessage:"), message)
 }
 func (d DTAllocationsRecorder) SetBufferHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setBufferHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBufferHandler:"), _block0)
 }
 func (d DTAllocationsRecorder) SetEventHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setEventHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setEventHandler:"), _block0)
 }
 func (d DTAllocationsRecorder) StartAttachingToTaskRecordedEventsMaskErrorHandler(task uint32, mask uint32, handler VoidHandler) {
 	_block2, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startAttachingToTask:recordedEventsMask:errorHandler:"), task, mask, _block2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startAttachingToTask:recordedEventsMask:errorHandler:"), task, mask, _block2)
 }
 func (d DTAllocationsRecorder) StartForProcessingBuffersWithError() (bool, error) {
 	var errorPtr objc.ID
@@ -263,7 +263,7 @@ func (d DTAllocationsRecorder) StartForProcessingBuffersWithError() (bool, error
 
 }
 func (d DTAllocationsRecorder) Stop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 
 func (_DTAllocationsRecorderClass DTAllocationsRecorderClass) _libraryPath() objectivec.IObject {

@@ -725,7 +725,7 @@ func NewBrowserWithFrame(frameRect corefoundation.CGRect) NSBrowser {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/tile()
 func (b NSBrowser) Tile() {
-	objc.Send[objc.ID](b.ID, objc.Sel("tile"))
+	objc.Send[struct{}](b.ID, objc.Sel("tile"))
 }
 
 // Provides the indexes of the selected rows in a given column of the browser.
@@ -750,7 +750,7 @@ func (b NSBrowser) SelectedRowIndexesInColumn(column int) foundation.NSIndexSet 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/selectRowIndexes(_:inColumn:)
 func (b NSBrowser) SelectRowIndexesInColumn(indexes foundation.NSIndexSet, column int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("selectRowIndexes:inColumn:"), indexes, column)
+	objc.Send[struct{}](b.ID, objc.Sel("selectRowIndexes:inColumn:"), indexes, column)
 }
 
 // Returns the last (lowest) cell selected in the given column.
@@ -791,7 +791,7 @@ func (b NSBrowser) SelectedRowInColumn(column int) int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/selectRow(_:inColumn:)
 func (b NSBrowser) SelectRowInColumn(row int, column int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("selectRow:inColumn:"), row, column)
+	objc.Send[struct{}](b.ID, objc.Sel("selectRow:inColumn:"), row, column)
 }
 
 // Loads, if necessary, and returns the cell at the specified row and column
@@ -818,7 +818,7 @@ func (b NSBrowser) LoadedCellAtRowColumn(row int, col int) objectivec.IObject {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/editItem(at:with:select:)
 func (b NSBrowser) EditItemAtIndexPathWithEventSelect(indexPath foundation.NSIndexPath, event INSEvent, select_ bool) {
-	objc.Send[objc.ID](b.ID, objc.Sel("editItemAtIndexPath:withEvent:select:"), indexPath, event, select_)
+	objc.Send[struct{}](b.ID, objc.Sel("editItemAtIndexPath:withEvent:select:"), indexPath, event, select_)
 }
 
 // Returns the item at the specified index path.
@@ -979,7 +979,7 @@ func (b NSBrowser) PathToColumn(column int) string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/addColumn()
 func (b NSBrowser) AddColumn() {
-	objc.Send[objc.ID](b.ID, objc.Sel("addColumn"))
+	objc.Send[struct{}](b.ID, objc.Sel("addColumn"))
 }
 
 // Validates the browser’s visible columns.
@@ -990,14 +990,14 @@ func (b NSBrowser) AddColumn() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/validateVisibleColumns()
 func (b NSBrowser) ValidateVisibleColumns() {
-	objc.Send[objc.ID](b.ID, objc.Sel("validateVisibleColumns"))
+	objc.Send[struct{}](b.ID, objc.Sel("validateVisibleColumns"))
 }
 
 // Loads column 0; unloads previously loaded columns.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/loadColumnZero()
 func (b NSBrowser) LoadColumnZero() {
-	objc.Send[objc.ID](b.ID, objc.Sel("loadColumnZero"))
+	objc.Send[struct{}](b.ID, objc.Sel("loadColumnZero"))
 }
 
 // Reloads the given column.
@@ -1011,7 +1011,7 @@ func (b NSBrowser) LoadColumnZero() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/reloadColumn(_:)
 func (b NSBrowser) ReloadColumn(column int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("reloadColumn:"), column)
+	objc.Send[struct{}](b.ID, objc.Sel("reloadColumn:"), column)
 }
 
 // Returns the title displayed for the given column.
@@ -1036,7 +1036,7 @@ func (b NSBrowser) TitleOfColumn(column int) string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/setTitle(_:ofColumn:)
 func (b NSBrowser) SetTitleOfColumn(string_ string, column int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setTitle:ofColumn:"), objc.String(string_), column)
+	objc.Send[struct{}](b.ID, objc.Sel("setTitle:ofColumn:"), objc.String(string_), column)
 }
 
 // Draws the title for the specified column within the given rectangle.
@@ -1047,7 +1047,7 @@ func (b NSBrowser) SetTitleOfColumn(string_ string, column int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/drawTitle(ofColumn:in:)
 func (b NSBrowser) DrawTitleOfColumnInRect(column int, rect corefoundation.CGRect) {
-	objc.Send[objc.ID](b.ID, objc.Sel("drawTitleOfColumn:inRect:"), column, rect)
+	objc.Send[struct{}](b.ID, objc.Sel("drawTitleOfColumn:inRect:"), column, rect)
 }
 
 // Returns the bounds of the title frame for the specified column.
@@ -1077,7 +1077,7 @@ func (b NSBrowser) TitleFrameOfColumn(column int) corefoundation.CGRect {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/noteHeightOfRowsWithIndexesChanged(_:inColumn:)
 func (b NSBrowser) NoteHeightOfRowsWithIndexesChangedInColumn(indexSet foundation.NSIndexSet, columnIndex int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("noteHeightOfRowsWithIndexesChanged:inColumn:"), indexSet, columnIndex)
+	objc.Send[struct{}](b.ID, objc.Sel("noteHeightOfRowsWithIndexesChanged:inColumn:"), indexSet, columnIndex)
 }
 
 // Updates the rows in the column with the specified column index with indexes
@@ -1089,7 +1089,7 @@ func (b NSBrowser) NoteHeightOfRowsWithIndexesChangedInColumn(indexSet foundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/reloadData(forRowIndexes:inColumn:)
 func (b NSBrowser) ReloadDataForRowIndexesInColumn(rowIndexes foundation.NSIndexSet, column int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("reloadDataForRowIndexes:inColumn:"), rowIndexes, column)
+	objc.Send[struct{}](b.ID, objc.Sel("reloadDataForRowIndexes:inColumn:"), rowIndexes, column)
 }
 
 // Scrolls to make the specified column visible.
@@ -1098,7 +1098,7 @@ func (b NSBrowser) ReloadDataForRowIndexesInColumn(rowIndexes foundation.NSIndex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/scrollColumnToVisible(_:)
 func (b NSBrowser) ScrollColumnToVisible(column int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("scrollColumnToVisible:"), column)
+	objc.Send[struct{}](b.ID, objc.Sel("scrollColumnToVisible:"), column)
 }
 
 // Scrolls columns left by the specified number of columns.
@@ -1107,7 +1107,7 @@ func (b NSBrowser) ScrollColumnToVisible(column int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/scrollColumnsLeft(by:)
 func (b NSBrowser) ScrollColumnsLeftBy(shiftAmount int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("scrollColumnsLeftBy:"), shiftAmount)
+	objc.Send[struct{}](b.ID, objc.Sel("scrollColumnsLeftBy:"), shiftAmount)
 }
 
 // Scrolls columns right by the specified number of columns.
@@ -1116,7 +1116,7 @@ func (b NSBrowser) ScrollColumnsLeftBy(shiftAmount int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/scrollColumnsRight(by:)
 func (b NSBrowser) ScrollColumnsRightBy(shiftAmount int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("scrollColumnsRightBy:"), shiftAmount)
+	objc.Send[struct{}](b.ID, objc.Sel("scrollColumnsRightBy:"), shiftAmount)
 }
 
 // Scrolls the specified row to be visible within the specified column.
@@ -1132,7 +1132,7 @@ func (b NSBrowser) ScrollColumnsRightBy(shiftAmount int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/scrollRowToVisible(_:inColumn:)
 func (b NSBrowser) ScrollRowToVisibleInColumn(row int, column int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("scrollRowToVisible:inColumn:"), row, column)
+	objc.Send[struct{}](b.ID, objc.Sel("scrollRowToVisible:inColumn:"), row, column)
 }
 
 // Specifies the drag-operation mask for dragging operations with local or
@@ -1149,7 +1149,7 @@ func (b NSBrowser) ScrollRowToVisibleInColumn(row int, column int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/setDraggingSourceOperationMask(_:forLocal:)
 func (b NSBrowser) SetDraggingSourceOperationMaskForLocal(mask NSDragOperation, isLocal bool) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), mask, isLocal)
+	objc.Send[struct{}](b.ID, objc.Sel("setDraggingSourceOperationMask:forLocal:"), mask, isLocal)
 }
 
 // Indicates whether the browser can attempt to initiate a drag of the given
@@ -1287,14 +1287,14 @@ func (b NSBrowser) SendAction() bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/doClick(_:)
 func (b NSBrowser) DoClick(sender objectivec.IObject) {
-	objc.Send[objc.ID](b.ID, objc.Sel("doClick:"), sender)
+	objc.Send[struct{}](b.ID, objc.Sel("doClick:"), sender)
 }
 
 // Responds to double clicks in a column of the browser.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/doDoubleClick(_:)
 func (b NSBrowser) DoDoubleClick(sender objectivec.IObject) {
-	objc.Send[objc.ID](b.ID, objc.Sel("doDoubleClick:"), sender)
+	objc.Send[struct{}](b.ID, objc.Sel("doDoubleClick:"), sender)
 }
 
 // Returns the content width for a given column width.
@@ -1368,7 +1368,7 @@ func (b NSBrowser) WidthOfColumn(column int) float64 {
 //
 // [columnConfigurationDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSBrowser/columnConfigurationDidChangeNotification
 func (b NSBrowser) SetWidthOfColumn(columnWidth float64, columnIndex int) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setWidth:ofColumn:"), columnWidth, columnIndex)
+	objc.Send[struct{}](b.ID, objc.Sel("setWidth:ofColumn:"), columnWidth, columnIndex)
 }
 
 // Returns the default column width of the browser’s columns.
@@ -1390,7 +1390,7 @@ func (b NSBrowser) DefaultColumnWidth() float64 {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/setDefaultColumnWidth(_:)
 func (b NSBrowser) SetDefaultColumnWidth(columnWidth float64) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setDefaultColumnWidth:"), columnWidth)
+	objc.Send[struct{}](b.ID, objc.Sel("setDefaultColumnWidth:"), columnWidth)
 }
 
 // Removes the column configuration data stored under the given name from the
@@ -1400,7 +1400,7 @@ func (b NSBrowser) SetDefaultColumnWidth(columnWidth float64) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowser/removeSavedColumns(withAutosaveName:)
 func (_NSBrowserClass NSBrowserClass) RemoveSavedColumnsWithAutosaveName(name NSBrowserColumnsAutosaveName) {
-	objc.Send[objc.ID](objc.ID(_NSBrowserClass.class), objc.Sel("removeSavedColumnsWithAutosaveName:"), objc.String(string(name)))
+	objc.Send[struct{}](objc.ID(_NSBrowserClass.class), objc.Sel("removeSavedColumnsWithAutosaveName:"), objc.String(string(name)))
 }
 
 // A Boolean that indicates whether the browser reuses matrix objects after

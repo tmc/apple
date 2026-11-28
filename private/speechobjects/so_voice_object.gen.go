@@ -470,7 +470,7 @@ func (_SOVoiceObjectClass SOVoiceObjectClass) AssetForVoiceID(id objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (_SOVoiceObjectClass SOVoiceObjectClass) InvalidateAssetMaps() {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoiceObjectClass.class), objc.Sel("invalidateAssetMaps"))
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoiceObjectClass.class), objc.Sel("invalidateAssetMaps"))
 }
 func (_SOVoiceObjectClass SOVoiceObjectClass) IsSameLanguageFromLocaleIdentifierSecondLocaleIdentifier(identifier objectivec.IObject, identifier2 objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_SOVoiceObjectClass.class), objc.Sel("isSameLanguageFromLocaleIdentifier:secondLocaleIdentifier:"), identifier, identifier2)
@@ -485,10 +485,10 @@ func (_SOVoiceObjectClass SOVoiceObjectClass) NormalizedVoiceIdentifier(identifi
 	return objectivec.Object{ID: rv}
 }
 func (_SOVoiceObjectClass SOVoiceObjectClass) RebuildAssetMaps() {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoiceObjectClass.class), objc.Sel("rebuildAssetMaps"))
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoiceObjectClass.class), objc.Sel("rebuildAssetMaps"))
 }
 func (_SOVoiceObjectClass SOVoiceObjectClass) SetVisibleVoicesTable(table objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SOVoiceObjectClass.class), objc.Sel("setVisibleVoicesTable:"), table)
+	objc.SendIfResponds[struct{}](objc.ID(_SOVoiceObjectClass.class), objc.Sel("setVisibleVoicesTable:"), table)
 }
 func (_SOVoiceObjectClass SOVoiceObjectClass) SystemLocaleIdentifier() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SOVoiceObjectClass.class), objc.Sel("systemLocaleIdentifier"))

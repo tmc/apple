@@ -396,7 +396,7 @@ func (t NSTextLayoutManager) InitWithCoder(coder foundation.INSCoder) NSTextLayo
 func (t NSTextLayoutManager) EnumerateTextSegmentsInRangeTypeOptionsUsingBlock(textRange INSTextRange, type_ NSTextLayoutManagerSegmentType, options NSTextLayoutManagerSegmentOptions, block BoolTextRangeCGRectFloat64TextContainerHandler) {
 	_block3, _cleanup3 := NewBoolTextRangeCGRectFloat64TextContainerBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](t.ID, objc.Sel("enumerateTextSegmentsInRange:type:options:usingBlock:"), textRange, type_, options, _block3)
+	objc.Send[struct{}](t.ID, objc.Sel("enumerateTextSegmentsInRange:type:options:usingBlock:"), textRange, type_, options, _block3)
 }
 
 // Replaces the current text content manager with a new one you provide.
@@ -412,7 +412,7 @@ func (t NSTextLayoutManager) EnumerateTextSegmentsInRangeTypeOptionsUsingBlock(t
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/replace(_:)
 func (t NSTextLayoutManager) ReplaceTextContentManager(textContentManager INSTextContentManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceTextContentManager:"), textContentManager)
+	objc.Send[struct{}](t.ID, objc.Sel("replaceTextContentManager:"), textContentManager)
 }
 
 // Replaces content at the location you specify with an attributed string you
@@ -424,7 +424,7 @@ func (t NSTextLayoutManager) ReplaceTextContentManager(textContentManager INSTex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/replaceContents(in:with:)-2elb
 func (t NSTextLayoutManager) ReplaceContentsInRangeWithAttributedString(range_ INSTextRange, attributedString foundation.NSAttributedString) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceContentsInRange:withAttributedString:"), range_, attributedString)
+	objc.Send[struct{}](t.ID, objc.Sel("replaceContentsInRange:withAttributedString:"), range_, attributedString)
 }
 
 // Replaces content at the location you specify with the text elements string
@@ -436,7 +436,7 @@ func (t NSTextLayoutManager) ReplaceContentsInRangeWithAttributedString(range_ I
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/replaceContents(in:with:)-80j0b
 func (t NSTextLayoutManager) ReplaceContentsInRangeWithTextElements(range_ INSTextRange, textElements []NSTextElement) {
-	objc.Send[objc.ID](t.ID, objc.Sel("replaceContentsInRange:withTextElements:"), range_, objectivec.IObjectSliceToNSArray(textElements))
+	objc.Send[struct{}](t.ID, objc.Sel("replaceContentsInRange:withTextElements:"), range_, objectivec.IObjectSliceToNSArray(textElements))
 }
 
 // Sets the rendering attribute for the value and range you specify.
@@ -458,7 +458,7 @@ func (t NSTextLayoutManager) ReplaceContentsInRangeWithTextElements(range_ INSTe
 //
 // [NSAttributedString.Key]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key
 func (t NSTextLayoutManager) AddRenderingAttributeValueForTextRange(renderingAttribute foundation.NSAttributedStringKey, value objectivec.IObject, textRange INSTextRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("addRenderingAttribute:value:forTextRange:"), objc.String(string(renderingAttribute)), value, textRange)
+	objc.Send[struct{}](t.ID, objc.Sel("addRenderingAttribute:value:forTextRange:"), objc.String(string(renderingAttribute)), value, textRange)
 }
 
 // Enumerates the rendering attributes from a location you specify.
@@ -478,7 +478,7 @@ func (t NSTextLayoutManager) AddRenderingAttributeValueForTextRange(renderingAtt
 func (t NSTextLayoutManager) EnumerateRenderingAttributesFromLocationReverseUsingBlock(location NSTextLocation, reverse bool, block BoolVoidHandler) {
 	_block2, _cleanup2 := NewBoolVoidBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](t.ID, objc.Sel("enumerateRenderingAttributesFromLocation:reverse:usingBlock:"), location, reverse, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("enumerateRenderingAttributesFromLocation:reverse:usingBlock:"), location, reverse, _block2)
 }
 
 // Returns a dictionary of rendering attributes for rendering a link.
@@ -511,7 +511,7 @@ func (t NSTextLayoutManager) RenderingAttributesForLinkAtLocation(link objective
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/invalidateRenderingAttributes(for:)
 func (t NSTextLayoutManager) InvalidateRenderingAttributesForTextRange(textRange INSTextRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidateRenderingAttributesForTextRange:"), textRange)
+	objc.Send[struct{}](t.ID, objc.Sel("invalidateRenderingAttributesForTextRange:"), textRange)
 }
 
 // Removes the rendering attribute from the specified text range.
@@ -524,7 +524,7 @@ func (t NSTextLayoutManager) InvalidateRenderingAttributesForTextRange(textRange
 //
 // [NSAttributedString.Key]: https://developer.apple.com/documentation/Foundation/NSAttributedString/Key
 func (t NSTextLayoutManager) RemoveRenderingAttributeForTextRange(renderingAttribute foundation.NSAttributedStringKey, textRange INSTextRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeRenderingAttribute:forTextRange:"), objc.String(string(renderingAttribute)), textRange)
+	objc.Send[struct{}](t.ID, objc.Sel("removeRenderingAttribute:forTextRange:"), objc.String(string(renderingAttribute)), textRange)
 }
 
 // Sets the rendering attributes for the range you specify.
@@ -535,7 +535,7 @@ func (t NSTextLayoutManager) RemoveRenderingAttributeForTextRange(renderingAttri
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/setRenderingAttributes(_:for:)
 func (t NSTextLayoutManager) SetRenderingAttributesForTextRange(renderingAttributes foundation.INSDictionary, textRange INSTextRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setRenderingAttributes:forTextRange:"), renderingAttributes, textRange)
+	objc.Send[struct{}](t.ID, objc.Sel("setRenderingAttributes:forTextRange:"), renderingAttributes, textRange)
 }
 
 // Invalidates the layout information for specified text range.
@@ -544,7 +544,7 @@ func (t NSTextLayoutManager) SetRenderingAttributesForTextRange(renderingAttribu
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/invalidateLayout(for:)
 func (t NSTextLayoutManager) InvalidateLayoutForRange(range_ INSTextRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("invalidateLayoutForRange:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("invalidateLayoutForRange:"), range_)
 }
 
 // Returns the text layout fragment from the document at the specified
@@ -589,7 +589,7 @@ func (t NSTextLayoutManager) TextLayoutFragmentForPosition(position corefoundati
 //
 // [CGRect]: https://developer.apple.com/documentation/CoreFoundation/CGRect
 func (t NSTextLayoutManager) EnsureLayoutForBounds(bounds corefoundation.CGRect) {
-	objc.Send[objc.ID](t.ID, objc.Sel("ensureLayoutForBounds:"), bounds)
+	objc.Send[struct{}](t.ID, objc.Sel("ensureLayoutForBounds:"), bounds)
 }
 
 // Performs the layout for specified text range.
@@ -598,7 +598,7 @@ func (t NSTextLayoutManager) EnsureLayoutForBounds(bounds corefoundation.CGRect)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLayoutManager/ensureLayout(for:)-3duae
 func (t NSTextLayoutManager) EnsureLayoutForRange(range_ INSTextRange) {
-	objc.Send[objc.ID](t.ID, objc.Sel("ensureLayoutForRange:"), range_)
+	objc.Send[struct{}](t.ID, objc.Sel("ensureLayoutForRange:"), range_)
 }
 
 // Enumerates the text layout fragments starting at the specified location.
@@ -684,7 +684,7 @@ func (t NSTextLayoutManager) DocumentRange() INSTextRange {
 func (t NSTextLayoutManager) EnumerateCaretOffsetsInLineFragmentAtLocationUsingBlock(location NSTextLocation, block Float64NSTextLocationBoolBoolHandler) {
 	_block1, _cleanup1 := NewFloat64NSTextLocationBoolBoolBlock(block)
 	defer _cleanup1()
-	objc.Send[objc.ID](t.ID, objc.Sel("enumerateCaretOffsetsInLineFragmentAtLocation:usingBlock:"), location, _block1)
+	objc.Send[struct{}](t.ID, objc.Sel("enumerateCaretOffsetsInLineFragmentAtLocation:usingBlock:"), location, _block1)
 }
 
 // Enumerates all the container boundaries starting from the location you
@@ -708,7 +708,7 @@ func (t NSTextLayoutManager) EnumerateCaretOffsetsInLineFragmentAtLocationUsingB
 func (t NSTextLayoutManager) EnumerateContainerBoundariesFromLocationReverseUsingBlock(location NSTextLocation, reverse bool, block NSTextLocationBoolHandler) {
 	_block2, _cleanup2 := NewNSTextLocationBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](t.ID, objc.Sel("enumerateContainerBoundariesFromLocation:reverse:usingBlock:"), location, reverse, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("enumerateContainerBoundariesFromLocation:reverse:usingBlock:"), location, reverse, _block2)
 }
 
 // Enumerates the textual segment boundaries starting at the location you
@@ -729,7 +729,7 @@ func (t NSTextLayoutManager) EnumerateContainerBoundariesFromLocationReverseUsin
 func (t NSTextLayoutManager) EnumerateSubstringsFromLocationOptionsUsingBlock(location NSTextLocation, options foundation.NSStringEnumerationOptions, block StringTextRangeTextRangeBoolHandler) {
 	_block2, _cleanup2 := NewStringTextRangeTextRangeBoolBlock(block)
 	defer _cleanup2()
-	objc.Send[objc.ID](t.ID, objc.Sel("enumerateSubstringsFromLocation:options:usingBlock:"), location, options, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("enumerateSubstringsFromLocation:options:usingBlock:"), location, options, _block2)
 }
 
 // Returns the range of the line fragment that contains the point you specify.
@@ -821,7 +821,7 @@ func (t NSTextLayoutManager) TextRangeForSelectionGranularityEnclosingLocation(s
 	return NSTextRangeFromID(rv)
 }
 func (t NSTextLayoutManager) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The queue that the framework dispatches layout operations on.

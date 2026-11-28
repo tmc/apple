@@ -158,14 +158,14 @@ func NewGanacheBufferViewerStyle() GanacheBufferViewerStyle {
 }
 
 func (g GanacheBufferViewerStyle) CellSizeForFieldTypeTitleSubtitleDesiredWidthOutWidthOutHeightOutMinWidthOutMaxWidth(field objectivec.IObject, type_ uint64, title objectivec.IObject, subtitle objectivec.IObject, width int64, width2 *int64, height *int64, width3 *int64, width4 *int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cellSizeForField:type:title:subtitle:desiredWidth:outWidth:outHeight:outMinWidth:outMaxWidth:"), field, type_, title, subtitle, width, width2, height, width3, width4)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cellSizeForField:type:title:subtitle:desiredWidth:outWidth:outHeight:outMinWidth:outMaxWidth:"), field, type_, title, subtitle, width, width2, height, width3, width4)
 }
 func (g GanacheBufferViewerStyle) CellWidthForComponentsComponentWidth(components uint64, width float64) int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("cellWidthForComponents:componentWidth:"), components, width)
 	return rv
 }
 func (g GanacheBufferViewerStyle) DefaultLengthForTypeOutDefaultLengthOutMinLengthOutMaxLength(type_ uint64, length *int64, length2 *int64, length3 *int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("defaultLengthForType:outDefaultLength:outMinLength:outMaxLength:"), type_, length, length2, length3)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("defaultLengthForType:outDefaultLength:outMinLength:outMaxLength:"), type_, length, length2, length3)
 }
 func (g GanacheBufferViewerStyle) DisplayNameForTypeRowsComponentsDecorative(type_ uint64, rows uint64, components uint64, decorative bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("displayNameForType:rows:components:decorative:"), type_, rows, components, decorative)

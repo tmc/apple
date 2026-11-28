@@ -181,7 +181,7 @@ func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, erro
 // See: https://developer.apple.com/documentation/Foundation/NSUserAppleScriptTask/execute(withAppleEvent:completionHandler:)
 func (u NSUserAppleScriptTask) ExecuteWithAppleEventCompletionHandler(event INSAppleEventDescriptor, handler AppleEventDescriptorErrorHandler) {
 	_block1, _ := NewAppleEventDescriptorErrorBlock(handler)
-	objc.Send[objc.ID](u.ID, objc.Sel("executeWithAppleEvent:completionHandler:"), event, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("executeWithAppleEvent:completionHandler:"), event, _block1)
 }
 
 // ExecuteWithAppleEvent is a synchronous wrapper around [NSUserAppleScriptTask.ExecuteWithAppleEventCompletionHandler].

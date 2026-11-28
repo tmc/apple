@@ -361,7 +361,7 @@ func (j JSContext) ObjectForKeyedSubscript(key objectivec.IObject) IJSValue {
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSContext/setObject(_:forKeyedSubscript:)
 func (j JSContext) SetObjectForKeyedSubscript(object objectivec.IObject, key objectivec.NSObject) {
-	objc.Send[objc.ID](j.ID, objc.Sel("setObject:forKeyedSubscript:"), object, key)
+	objc.Send[struct{}](j.ID, objc.Sel("setObject:forKeyedSubscript:"), object, key)
 }
 
 // Returns the context currently executing JavaScript code.

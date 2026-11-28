@@ -211,8 +211,8 @@ type INSAnimation interface {
 	AnimationCurve() NSAnimationCurve
 	SetAnimationCurve(value NSAnimationCurve)
 	// The duration of the animation, in seconds.
-	Duration() foundation.NSTimeInterval
-	SetDuration(value foundation.NSTimeInterval)
+	Duration() foundation.TimeInterval
+	SetDuration(value foundation.TimeInterval)
 	// The number of frame updates per second to generate for the animation.
 	FrameRate() float32
 	SetFrameRate(value float32)
@@ -382,7 +382,7 @@ func (a NSAnimation) InitWithDurationAnimationCurve(duration foundation.NSTimeIn
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/start()
 func (a NSAnimation) StartAnimation() {
-	objc.Send[objc.ID](a.ID, objc.Sel("startAnimation"))
+	objc.Send[struct{}](a.ID, objc.Sel("startAnimation"))
 }
 
 // Stops the animation represented by the receiver.
@@ -395,7 +395,7 @@ func (a NSAnimation) StartAnimation() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/stop()
 func (a NSAnimation) StopAnimation() {
-	objc.Send[objc.ID](a.ID, objc.Sel("stopAnimation"))
+	objc.Send[struct{}](a.ID, objc.Sel("stopAnimation"))
 }
 
 // Adds the progress mark to the receiver.
@@ -415,7 +415,7 @@ func (a NSAnimation) StopAnimation() {
 //
 // [progressMarkNotification]: https://developer.apple.com/documentation/AppKit/NSAnimation/progressMarkNotification
 func (a NSAnimation) AddProgressMark(progressMark NSAnimationProgress) {
-	objc.Send[objc.ID](a.ID, objc.Sel("addProgressMark:"), progressMark)
+	objc.Send[struct{}](a.ID, objc.Sel("addProgressMark:"), progressMark)
 }
 
 // Removes progress mark from the receiver.
@@ -426,7 +426,7 @@ func (a NSAnimation) AddProgressMark(progressMark NSAnimationProgress) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/removeProgressMark(_:)
 func (a NSAnimation) RemoveProgressMark(progressMark NSAnimationProgress) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeProgressMark:"), progressMark)
+	objc.Send[struct{}](a.ID, objc.Sel("removeProgressMark:"), progressMark)
 }
 
 // Starts running the animation represented by the receiver when another
@@ -446,7 +446,7 @@ func (a NSAnimation) RemoveProgressMark(progressMark NSAnimationProgress) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/start(when:reachesProgress:)
 func (a NSAnimation) StartWhenAnimationReachesProgress(animation INSAnimation, startProgress NSAnimationProgress) {
-	objc.Send[objc.ID](a.ID, objc.Sel("startWhenAnimation:reachesProgress:"), animation, startProgress)
+	objc.Send[struct{}](a.ID, objc.Sel("startWhenAnimation:reachesProgress:"), animation, startProgress)
 }
 
 // Stops running the animation represented by the receiver when another
@@ -466,7 +466,7 @@ func (a NSAnimation) StartWhenAnimationReachesProgress(animation INSAnimation, s
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/stop(when:reachesProgress:)
 func (a NSAnimation) StopWhenAnimationReachesProgress(animation INSAnimation, stopProgress NSAnimationProgress) {
-	objc.Send[objc.ID](a.ID, objc.Sel("stopWhenAnimation:reachesProgress:"), animation, stopProgress)
+	objc.Send[struct{}](a.ID, objc.Sel("stopWhenAnimation:reachesProgress:"), animation, stopProgress)
 }
 
 // Clears linkage to another animation that causes the receiver to start.
@@ -478,7 +478,7 @@ func (a NSAnimation) StopWhenAnimationReachesProgress(animation INSAnimation, st
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/clearStart()
 func (a NSAnimation) ClearStartAnimation() {
-	objc.Send[objc.ID](a.ID, objc.Sel("clearStartAnimation"))
+	objc.Send[struct{}](a.ID, objc.Sel("clearStartAnimation"))
 }
 
 // Clears linkage to another animation that causes the receiver to stop.
@@ -490,7 +490,7 @@ func (a NSAnimation) ClearStartAnimation() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/clearStop()
 func (a NSAnimation) ClearStopAnimation() {
-	objc.Send[objc.ID](a.ID, objc.Sel("clearStopAnimation"))
+	objc.Send[struct{}](a.ID, objc.Sel("clearStopAnimation"))
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/init(coder:)
@@ -499,7 +499,7 @@ func (a NSAnimation) InitWithCoder(coder foundation.INSCoder) NSAnimation {
 	return rv
 }
 func (a NSAnimation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The blocking mode of the animation.
@@ -585,11 +585,11 @@ func (a NSAnimation) SetAnimationCurve(value NSAnimationCurve) {
 // an in-progress animation.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/duration
-func (a NSAnimation) Duration() foundation.NSTimeInterval {
+func (a NSAnimation) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a NSAnimation) SetDuration(value foundation.NSTimeInterval) {
+func (a NSAnimation) SetDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 

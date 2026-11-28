@@ -886,24 +886,6 @@ func NewClipBrickWithParameters(parameters objectivec.IObject) MLClipBrick {
 	return NewMLClipBrickWithParameters(parameters)
 }
 
-// NewCompilerNeuralNetworkOutputWithEspressoNetwork is the pre-v0.6.19 name of NewMLCompilerNeuralNetworkOutputWithEspressoNetwork.
-//
-// Deprecated: use NewMLCompilerNeuralNetworkOutputWithEspressoNetwork.
-//
-//go:fix inline
-func NewCompilerNeuralNetworkOutputWithEspressoNetwork(network unsafe.Pointer) MLCompilerNeuralNetworkOutput {
-	return NewMLCompilerNeuralNetworkOutputWithEspressoNetwork(network)
-}
-
-// NewCompilerNeuralNetworkOutputWithMILProgram is the pre-v0.6.19 name of NewMLCompilerNeuralNetworkOutputWithMILProgram.
-//
-// Deprecated: use NewMLCompilerNeuralNetworkOutputWithMILProgram.
-//
-//go:fix inline
-func NewCompilerNeuralNetworkOutputWithMILProgram(mILProgram unsafe.Pointer) MLCompilerNeuralNetworkOutput {
-	return NewMLCompilerNeuralNetworkOutputWithMILProgram(mILProgram)
-}
-
 // NewComputeBatchDataSourceWithBatchProviderBatchSizeForPredictionNeuralNetworkEngineError is the pre-v0.6.19 name of NewMLComputeBatchDataSourceWithBatchProviderBatchSizeForPredictionNeuralNetworkEngineError.
 //
 // Deprecated: use NewMLComputeBatchDataSourceWithBatchProviderBatchSizeForPredictionNeuralNetworkEngineError.
@@ -2767,15 +2749,6 @@ func NewMultiArrayViewWithArrayDataType(array objectivec.IObject, type_ int64) M
 	return NewMLMultiArrayViewWithArrayDataType(array, type_)
 }
 
-// NewMultiArrayViewWithMultiArrayBuffer is the pre-v0.6.19 name of NewMLMultiArrayViewWithMultiArrayBuffer.
-//
-// Deprecated: use NewMLMultiArrayViewWithMultiArrayBuffer.
-//
-//go:fix inline
-func NewMultiArrayViewWithMultiArrayBuffer(buffer unsafe.Pointer) MLMultiArrayView {
-	return NewMLMultiArrayViewWithMultiArrayBuffer(buffer)
-}
-
 // NewMultiArrayViewWithPixelBufferShapeStrides is the pre-v0.6.19 name of NewMLMultiArrayViewWithPixelBufferShapeStrides.
 //
 // Deprecated: use NewMLMultiArrayViewWithPixelBufferShapeStrides.
@@ -2819,15 +2792,6 @@ func NewMultiArrayViewWithShapeDataTypeStorageOrderError(shape objectivec.IObjec
 //go:fix inline
 func NewMultiArrayWithArrayDataType(array objectivec.IObject, type_ int64) MLMultiArray {
 	return NewMLMultiArrayWithArrayDataType(array, type_)
-}
-
-// NewMultiArrayWithMultiArrayBuffer is the pre-v0.6.19 name of NewMLMultiArrayWithMultiArrayBuffer.
-//
-// Deprecated: use NewMLMultiArrayWithMultiArrayBuffer.
-//
-//go:fix inline
-func NewMultiArrayWithMultiArrayBuffer(buffer unsafe.Pointer) MLMultiArray {
-	return NewMLMultiArrayWithMultiArrayBuffer(buffer)
 }
 
 // NewMultiArrayWithPixelBufferShapeStrides is the pre-v0.6.19 name of NewMLMultiArrayWithPixelBufferShapeStrides.
@@ -2945,15 +2909,6 @@ func NewMultiplyBroadcastableBrickWithParameters(parameters objectivec.IObject) 
 //go:fix inline
 func NewNearestNeighborsLinearIndexWithCoder(coder objectivec.IObject) MLNearestNeighborsLinearIndex {
 	return NewMLNearestNeighborsLinearIndexWithCoder(coder)
-}
-
-// NewNearestNeighborsLinearIndexWithDatasetNumberOfDimensions is the pre-v0.6.19 name of NewMLNearestNeighborsLinearIndexWithDatasetNumberOfDimensions.
-//
-// Deprecated: use NewMLNearestNeighborsLinearIndexWithDatasetNumberOfDimensions.
-//
-//go:fix inline
-func NewNearestNeighborsLinearIndexWithDatasetNumberOfDimensions(dataset unsafe.Pointer, dimensions uint64) MLNearestNeighborsLinearIndex {
-	return NewMLNearestNeighborsLinearIndexWithDatasetNumberOfDimensions(dataset, dimensions)
 }
 
 // NewNearestNeighborsSingleKdTreeIndexWithCoder is the pre-v0.6.19 name of NewMLNearestNeighborsSingleKdTreeIndexWithCoder.
@@ -4063,15 +4018,6 @@ func NewTransposeBrickWithParameters(parameters objectivec.IObject) MLTransposeB
 	return NewMLTransposeBrickWithParameters(parameters)
 }
 
-// NewTreeEnsembleXGBoostClassifierWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError is the pre-v0.6.19 name of NewMLTreeEnsembleXGBoostClassifierWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError.
-//
-// Deprecated: use NewMLTreeEnsembleXGBoostClassifierWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError.
-//
-//go:fix inline
-func NewTreeEnsembleXGBoostClassifierWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError(description objectivec.IObject, configuration objectivec.IObject, array unsafe.Pointer, array2 unsafe.Pointer, url foundation.NSURL) (MLTreeEnsembleXGBoostClassifier, error) {
-	return NewMLTreeEnsembleXGBoostClassifierWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError(description, configuration, array, array2, url)
-}
-
 // NewTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError is the pre-v0.6.19 name of NewMLTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError.
 //
 // Deprecated: use NewMLTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError.
@@ -4079,15 +4025,6 @@ func NewTreeEnsembleXGBoostClassifierWithDescriptionConfigurationIndexToStringLa
 //go:fix inline
 func NewTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError(archive unsafe.Pointer, configuration objectivec.IObject) (MLTreeEnsembleXGBoostUpdateEngine, error) {
 	return NewMLTreeEnsembleXGBoostUpdateEngineWithCompiledArchiveConfigurationError(archive, configuration)
-}
-
-// NewTreeEnsembleXGBoostUpdateEngineWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError is the pre-v0.6.19 name of NewMLTreeEnsembleXGBoostUpdateEngineWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError.
-//
-// Deprecated: use NewMLTreeEnsembleXGBoostUpdateEngineWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError.
-//
-//go:fix inline
-func NewTreeEnsembleXGBoostUpdateEngineWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError(description objectivec.IObject, configuration objectivec.IObject, array unsafe.Pointer, array2 unsafe.Pointer, url foundation.NSURL) (MLTreeEnsembleXGBoostUpdateEngine, error) {
-	return NewMLTreeEnsembleXGBoostUpdateEngineWithDescriptionConfigurationIndexToStringLabelArrayIndexToIntLabelArrayModelURLError(description, configuration, array, array2, url)
 }
 
 // NewUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError is the pre-v0.6.19 name of NewMLUpdateTaskWithModelAtURLTrainingDataConfigurationProgressHandlersError.

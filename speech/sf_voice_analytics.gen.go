@@ -134,7 +134,7 @@ func NewVoiceAnalytics() SFVoiceAnalytics {
 }
 
 func (v SFVoiceAnalytics) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The likelihood of a voice in each frame of a transcription segment.

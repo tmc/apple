@@ -298,8 +298,8 @@ type ISignpostSupportObjectExtractor interface {
 	ProcessIntervalIsAnimation(interval objectivec.IObject, animation bool) bool
 	ProcessNameFilter() ISignpostSupportExactProcessNameFilter
 	SetProcessNameFilter(value ISignpostSupportExactProcessNameFilter)
-	ProcessSerializedObjectsFromDataErrorOut(data objectivec.IObject, out []objectivec.IObject) bool
-	ProcessSerializedObjectsFromSignpostFileErrorOut(file objectivec.IObject, out []objectivec.IObject) bool
+	ProcessSerializedObjectsFromDataErrorOut(data objectivec.IObject, out *objc.ID) bool
+	ProcessSerializedObjectsFromSignpostFileErrorOut(file objectivec.IObject, out *objc.ID) bool
 	ProcessSynthesizedIntervalSplitEvent(event objectivec.IObject)
 	ProcessedEventCount() uint64
 	SetProcessedEventCount(value uint64)
@@ -627,7 +627,7 @@ func (s SignpostSupportObjectExtractor) CanProcessSignpostSupportLogMessage() bo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processSignpostSupportLogMessage:"))
 }
 func (s SignpostSupportObjectExtractor) _processingCompleted(completed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processingCompleted:"), completed)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processingCompleted:"), completed)
 }
 
 // ProcessingCompleted is an exported wrapper for the private method _processingCompleted.
@@ -703,120 +703,120 @@ func (s SignpostSupportObjectExtractor) CanStartDeserializationProcessing() bool
 	return objc.RespondsToSelector(s.ID, objc.Sel("_startDeserializationProcessing"))
 }
 func (s SignpostSupportObjectExtractor) FinishProcessingSerializedData() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("finishProcessingSerializedData"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("finishProcessingSerializedData"))
 }
 func (s SignpostSupportObjectExtractor) ProcessIntervalIsAnimation(interval objectivec.IObject, animation bool) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("processInterval:isAnimation:"), interval, animation)
 	return rv
 }
-func (s SignpostSupportObjectExtractor) ProcessSerializedObjectsFromDataErrorOut(data objectivec.IObject, out []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("processSerializedObjectsFromData:errorOut:"), data, objectivec.IObjectSliceToNSArray(out))
+func (s SignpostSupportObjectExtractor) ProcessSerializedObjectsFromDataErrorOut(data objectivec.IObject, out *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("processSerializedObjectsFromData:errorOut:"), data, unsafe.Pointer(out))
 	return rv
 }
-func (s SignpostSupportObjectExtractor) ProcessSerializedObjectsFromSignpostFileErrorOut(file objectivec.IObject, out []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("processSerializedObjectsFromSignpostFile:errorOut:"), file, objectivec.IObjectSliceToNSArray(out))
+func (s SignpostSupportObjectExtractor) ProcessSerializedObjectsFromSignpostFileErrorOut(file objectivec.IObject, out *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("processSerializedObjectsFromSignpostFile:errorOut:"), file, unsafe.Pointer(out))
 	return rv
 }
 func (s SignpostSupportObjectExtractor) ProcessSynthesizedIntervalSplitEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processSynthesizedIntervalSplitEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("processSynthesizedIntervalSplitEvent:"), event)
 }
 
 var _signpostsupportobjectextractor_setanimationintervalcompletionprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetAnimationIntervalCompletionProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setAnimationIntervalCompletionProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnimationIntervalCompletionProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setbegineventprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetBeginEventProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setBeginEventProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setBeginEventProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setdevicerebootprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetDeviceRebootProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setDeviceRebootProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDeviceRebootProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setemiteventprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetEmitEventProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setEmitEventProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEmitEventProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setendeventprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetEndEventProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setEndEventProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setEndEventProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setintervalcompletionprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetIntervalCompletionProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setIntervalCompletionProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIntervalCompletionProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setintervalreconstructionprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetIntervalReconstructionProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setIntervalReconstructionProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIntervalReconstructionProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setlogmessageprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetLogMessageProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setLogMessageProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLogMessageProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setprocessingcompletionblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetProcessingCompletionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setProcessingCompletionBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setProcessingCompletionBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setrepeatedbegineventprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetRepeatedBeginEventProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setRepeatedBeginEventProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRepeatedBeginEventProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_settimedoutbegineventprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetTimedOutBeginEventProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setTimedOutBeginEventProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTimedOutBeginEventProcessingBlock:"), _block0)
 }
 
 var _signpostsupportobjectextractor_setunmatchedendeventprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) SetUnmatchedEndEventProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setUnmatchedEndEventProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUnmatchedEndEventProcessingBlock:"), _block0)
 }
 func (s SignpostSupportObjectExtractor) Set_intervalEndHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("set_intervalEndHandler:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_intervalEndHandler:"), _block0)
 }
 
 var _signpostsupportobjectextractor_set_stopprocessingblock_p0_key byte
 
 func (s SignpostSupportObjectExtractor) Set_stopProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("set_stopProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_stopProcessingBlock:"), _block0)
 }
 func (s SignpostSupportObjectExtractor) StopProcessing() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stopProcessing"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("stopProcessing"))
 }
 
 func (_SignpostSupportObjectExtractorClass SignpostSupportObjectExtractorClass) _checkDateRangeEndDate(range_ objectivec.IObject, date objectivec.IObject) objectivec.IObject {

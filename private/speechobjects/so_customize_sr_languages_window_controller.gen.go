@@ -149,7 +149,7 @@ func NewSOCustomizeSRLanguagesWindowController() SOCustomizeSRLanguagesWindowCon
 }
 
 func (s SOCustomizeSRLanguagesWindowController) _propagateCheckboxSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_propagateCheckboxSelection:"), selection)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_propagateCheckboxSelection:"), selection)
 }
 
 // PropagateCheckboxSelection is an exported wrapper for the private method _propagateCheckboxSelection.
@@ -167,7 +167,7 @@ func (s SOCustomizeSRLanguagesWindowController) CanPropagateCheckboxSelection() 
 	return objc.RespondsToSelector(s.ID, objc.Sel("_propagateCheckboxSelection:"))
 }
 func (s SOCustomizeSRLanguagesWindowController) _propagateDownloadVariantSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_propagateDownloadVariantSelection:"), selection)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_propagateDownloadVariantSelection:"), selection)
 }
 
 // PropagateDownloadVariantSelection is an exported wrapper for the private method _propagateDownloadVariantSelection.
@@ -185,7 +185,7 @@ func (s SOCustomizeSRLanguagesWindowController) CanPropagateDownloadVariantSelec
 	return objc.RespondsToSelector(s.ID, objc.Sel("_propagateDownloadVariantSelection:"))
 }
 func (s SOCustomizeSRLanguagesWindowController) _rebuildList() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_rebuildList"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_rebuildList"))
 }
 
 // RebuildList is an exported wrapper for the private method _rebuildList.
@@ -203,7 +203,7 @@ func (s SOCustomizeSRLanguagesWindowController) CanRebuildList() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_rebuildList"))
 }
 func (s SOCustomizeSRLanguagesWindowController) _setRowStatusFieldViewVariantPopUpButtonSpeechItemIsSelected(view objectivec.IObject, button objectivec.IObject, item objectivec.IObject, selected bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_setRowStatusFieldView:variantPopUpButton:speechItem:isSelected:"), view, button, item, selected)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_setRowStatusFieldView:variantPopUpButton:speechItem:isSelected:"), view, button, item, selected)
 }
 
 // SetRowStatusFieldViewVariantPopUpButtonSpeechItemIsSelected is an exported wrapper for the private method _setRowStatusFieldViewVariantPopUpButtonSpeechItemIsSelected.
@@ -221,7 +221,7 @@ func (s SOCustomizeSRLanguagesWindowController) CanSetRowStatusFieldViewVariantP
 	return objc.RespondsToSelector(s.ID, objc.Sel("_setRowStatusFieldView:variantPopUpButton:speechItem:isSelected:"))
 }
 func (s SOCustomizeSRLanguagesWindowController) _updateButtonStatesOnlyIfDownloadRequired(required bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateButtonStatesOnlyIfDownloadRequired:"), required)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateButtonStatesOnlyIfDownloadRequired:"), required)
 }
 
 // UpdateButtonStatesOnlyIfDownloadRequired is an exported wrapper for the private method _updateButtonStatesOnlyIfDownloadRequired.
@@ -239,7 +239,7 @@ func (s SOCustomizeSRLanguagesWindowController) CanUpdateButtonStatesOnlyIfDownl
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateButtonStatesOnlyIfDownloadRequired:"))
 }
 func (s SOCustomizeSRLanguagesWindowController) _updateDisplayUsingFilterString(string_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateDisplayUsingFilterString:"), string_)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateDisplayUsingFilterString:"), string_)
 }
 
 // UpdateDisplayUsingFilterString is an exported wrapper for the private method _updateDisplayUsingFilterString.
@@ -257,7 +257,7 @@ func (s SOCustomizeSRLanguagesWindowController) CanUpdateDisplayUsingFilterStrin
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateDisplayUsingFilterString:"))
 }
 func (s SOCustomizeSRLanguagesWindowController) _updateRowDownloadStatus() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_updateRowDownloadStatus"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateRowDownloadStatus"))
 }
 
 // UpdateRowDownloadStatus is an exported wrapper for the private method _updateRowDownloadStatus.
@@ -275,20 +275,20 @@ func (s SOCustomizeSRLanguagesWindowController) CanUpdateRowDownloadStatus() boo
 	return objc.RespondsToSelector(s.ID, objc.Sel("_updateRowDownloadStatus"))
 }
 func (s SOCustomizeSRLanguagesWindowController) AcceptSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("acceptSelection:"), selection)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("acceptSelection:"), selection)
 }
 func (s SOCustomizeSRLanguagesWindowController) CancelSelection(selection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cancelSelection:"), selection)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("cancelSelection:"), selection)
 }
 func (s SOCustomizeSRLanguagesWindowController) NumberOfRowsInTableView(view objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](s.ID, objc.Sel("numberOfRowsInTableView:"), view)
 	return rv
 }
 func (s SOCustomizeSRLanguagesWindowController) SearchFieldChanged(changed objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("searchFieldChanged:"), changed)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("searchFieldChanged:"), changed)
 }
 func (s SOCustomizeSRLanguagesWindowController) ShowSheetForWindowNetworkSupportedLocaleIdentifiersRequiredLocaleIdentifierSupportDownloadsShowOnlyNetworkSupportedItems(window objectivec.IObject, identifiers objectivec.IObject, identifier objectivec.IObject, downloads bool, items bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("showSheetForWindow:networkSupportedLocaleIdentifiers:requiredLocaleIdentifier:supportDownloads:showOnlyNetworkSupportedItems:"), window, identifiers, identifier, downloads, items)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("showSheetForWindow:networkSupportedLocaleIdentifiers:requiredLocaleIdentifier:supportDownloads:showOnlyNetworkSupportedItems:"), window, identifiers, identifier, downloads, items)
 }
 func (s SOCustomizeSRLanguagesWindowController) TableViewIsGroupRow(view objectivec.IObject, row int32) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("tableView:isGroupRow:"), view, row)
@@ -303,7 +303,7 @@ func (s SOCustomizeSRLanguagesWindowController) TableViewViewForTableColumnRow(v
 	return objectivec.Object{ID: rv}
 }
 func (s SOCustomizeSRLanguagesWindowController) TableViewSelectionDidChange(change objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("tableViewSelectionDidChange:"), change)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("tableViewSelectionDidChange:"), change)
 }
 
 func (s SOCustomizeSRLanguagesWindowController) DebugDescription() string {

@@ -168,7 +168,7 @@ func (f NSFetchIndexElementDescription) InitWithPropertyCollationType(property I
 	return rv
 }
 func (f NSFetchIndexElementDescription) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The type of collation that the index element uses, either binary or R-tree.

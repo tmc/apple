@@ -144,7 +144,7 @@ func (t TextToSpeechCoreSynthesisVoiceShim) InternalVoiceWithIdentifier(identifi
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) InternalVoiceWithIdentifierCompletionHandler(identifier string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("internalVoiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("internalVoiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) InternalVoicesIncludingSiri(siri bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("internalVoicesIncludingSiri:"), siri)
@@ -152,7 +152,7 @@ func (t TextToSpeechCoreSynthesisVoiceShim) InternalVoicesIncludingSiri(siri boo
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) InternalVoicesIncludingSiriCompletionHandler(siri bool, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("internalVoicesIncludingSiri:completionHandler:"), siri, _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("internalVoicesIncludingSiri:completionHandler:"), siri, _block1)
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) PublicVoices() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("publicVoices"))
@@ -160,10 +160,10 @@ func (t TextToSpeechCoreSynthesisVoiceShim) PublicVoices() objectivec.IObject {
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) PublicVoicesWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("publicVoicesWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("publicVoicesWithCompletionHandler:"), _block0)
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) ReloadPublicResolver() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("reloadPublicResolver"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("reloadPublicResolver"))
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) ResourceVoiceWithIdentifier(identifier objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("resourceVoiceWithIdentifier:"), identifier)
@@ -171,7 +171,7 @@ func (t TextToSpeechCoreSynthesisVoiceShim) ResourceVoiceWithIdentifier(identifi
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) ResourceVoiceWithIdentifierCompletionHandler(identifier string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("resourceVoiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("resourceVoiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) ResourceVoicesWithOnlyInstalled(installed bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("resourceVoicesWithOnlyInstalled:"), installed)
@@ -179,7 +179,7 @@ func (t TextToSpeechCoreSynthesisVoiceShim) ResourceVoicesWithOnlyInstalled(inst
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) ResourceVoicesWithOnlyInstalledCompletionHandler(installed bool, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("resourceVoicesWithOnlyInstalled:completionHandler:"), installed, _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("resourceVoicesWithOnlyInstalled:completionHandler:"), installed, _block1)
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) ResourcesWithLanguageCode(code objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("resourcesWithLanguageCode:"), code)
@@ -187,7 +187,7 @@ func (t TextToSpeechCoreSynthesisVoiceShim) ResourcesWithLanguageCode(code objec
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) ResourcesWithLanguageCodeCompletionHandler(code string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("resourcesWithLanguageCode:completionHandler:"), objc.String(code), _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("resourcesWithLanguageCode:completionHandler:"), objc.String(code), _block1)
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) VoiceWithIdentifier(identifier objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceWithIdentifier:"), identifier)
@@ -195,7 +195,7 @@ func (t TextToSpeechCoreSynthesisVoiceShim) VoiceWithIdentifier(identifier objec
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) VoiceWithIdentifierCompletionHandler(identifier string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("voiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) VoiceWithLanguageCode(code objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceWithLanguageCode:"), code)
@@ -203,11 +203,11 @@ func (t TextToSpeechCoreSynthesisVoiceShim) VoiceWithLanguageCode(code objective
 }
 func (t TextToSpeechCoreSynthesisVoiceShim) VoiceWithLanguageCodeCompletionHandler(code string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceWithLanguageCode:completionHandler:"), objc.String(code), _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("voiceWithLanguageCode:completionHandler:"), objc.String(code), _block1)
 }
 
 func (_TextToSpeechCoreSynthesisVoiceShimClass TextToSpeechCoreSynthesisVoiceShimClass) SetShared(shared objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TextToSpeechCoreSynthesisVoiceShimClass.class), objc.Sel("setShared:"), shared)
+	objc.SendIfResponds[struct{}](objc.ID(_TextToSpeechCoreSynthesisVoiceShimClass.class), objc.Sel("setShared:"), shared)
 }
 
 // InternalVoiceWithIdentifierSync is a synchronous wrapper around [TextToSpeechCoreSynthesisVoiceShim.InternalVoiceWithIdentifierCompletionHandler].

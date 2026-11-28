@@ -282,7 +282,7 @@ func (n NotificationCenter) AddObserverForNameObjectQueueUsingBlock(name NSNotif
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationCenter/addObserver(_:selector:name:object:)
 func (n NotificationCenter) AddObserverSelectorNameObject(observer objectivec.IObject, aSelector objc.SEL, aName NSNotificationName, anObject objectivec.IObject) {
-	objc.Send[objc.ID](n.ID, objc.Sel("addObserver:selector:name:object:"), observer, aSelector, objc.String(string(aName)), anObject)
+	objc.Send[struct{}](n.ID, objc.Sel("addObserver:selector:name:object:"), observer, aSelector, objc.String(string(aName)), anObject)
 }
 
 // Removes matching entries from the notification center’s dispatch table.
@@ -321,7 +321,7 @@ func (n NotificationCenter) AddObserverSelectorNameObject(observer objectivec.IO
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationCenter/removeObserver(_:name:object:)
 func (n NotificationCenter) RemoveObserverNameObject(observer objectivec.IObject, aName NSNotificationName, anObject objectivec.IObject) {
-	objc.Send[objc.ID](n.ID, objc.Sel("removeObserver:name:object:"), observer, objc.String(string(aName)), anObject)
+	objc.Send[struct{}](n.ID, objc.Sel("removeObserver:name:object:"), observer, objc.String(string(aName)), anObject)
 }
 
 // Removes all entries specifying an observer from the notification center’s
@@ -359,7 +359,7 @@ func (n NotificationCenter) RemoveObserverNameObject(observer objectivec.IObject
 //
 // [dealloc]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/dealloc
 func (n NotificationCenter) RemoveObserver(observer objectivec.IObject) {
-	objc.Send[objc.ID](n.ID, objc.Sel("removeObserver:"), observer)
+	objc.Send[struct{}](n.ID, objc.Sel("removeObserver:"), observer)
 }
 
 // Posts a given notification to the notification center.
@@ -368,7 +368,7 @@ func (n NotificationCenter) RemoveObserver(observer objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationCenter/post(_:)-3x2st
 func (n NotificationCenter) PostNotification(notification INSNotification) {
-	objc.Send[objc.ID](n.ID, objc.Sel("postNotification:"), notification)
+	objc.Send[struct{}](n.ID, objc.Sel("postNotification:"), notification)
 }
 
 // Creates a notification with a given name, sender, and information and posts
@@ -382,7 +382,7 @@ func (n NotificationCenter) PostNotification(notification INSNotification) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationCenter/post(name:object:userInfo:)
 func (n NotificationCenter) PostNotificationNameObjectUserInfo(aName NSNotificationName, anObject objectivec.IObject, aUserInfo INSDictionary) {
-	objc.Send[objc.ID](n.ID, objc.Sel("postNotificationName:object:userInfo:"), objc.String(string(aName)), anObject, aUserInfo)
+	objc.Send[struct{}](n.ID, objc.Sel("postNotificationName:object:userInfo:"), objc.String(string(aName)), anObject, aUserInfo)
 }
 
 // Creates a notification with a given name and sender and posts it to the
@@ -400,7 +400,7 @@ func (n NotificationCenter) PostNotificationNameObjectUserInfo(aName NSNotificat
 //
 // See: https://developer.apple.com/documentation/Foundation/NotificationCenter/post(name:object:)
 func (n NotificationCenter) PostNotificationNameObject(aName NSNotificationName, anObject objectivec.IObject) {
-	objc.Send[objc.ID](n.ID, objc.Sel("postNotificationName:object:"), objc.String(string(aName)), anObject)
+	objc.Send[struct{}](n.ID, objc.Sel("postNotificationName:object:"), objc.String(string(aName)), anObject)
 }
 
 // The app’s default notification center.

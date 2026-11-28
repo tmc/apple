@@ -163,7 +163,7 @@ func (v VZVirtioQueueElement) ReadBytesIntoLengthError(into unsafe.Pointer, leng
 
 }
 func (v VZVirtioQueueElement) ReturnToQueue() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("returnToQueue"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("returnToQueue"))
 }
 func (v VZVirtioQueueElement) WriteError(write objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID

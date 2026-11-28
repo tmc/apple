@@ -124,7 +124,7 @@ func NewVoiceTableRowWithTitleVoiceObject(title objectivec.IObject, object objec
 }
 
 func (v VoiceTableRow) SetSelectedUsingLanguageCodeOnlyToSelectVoices(voices bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setSelectedUsingLanguageCodeOnlyToSelectVoices:"), voices)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSelectedUsingLanguageCodeOnlyToSelectVoices:"), voices)
 }
 func (v VoiceTableRow) InitWithTitleVoiceObject(title objectivec.IObject, object objectivec.IObject) VoiceTableRow {
 	rv := objc.SendIfResponds[VoiceTableRow](v.ID, objc.Sel("initWithTitle:voiceObject:"), title, object)

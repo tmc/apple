@@ -436,9 +436,9 @@ type INSCalendar interface {
 	// Returns the range of absolute time values that a smaller calendar unit (such as a day) can take on in a larger calendar unit (such as a month) that includes a specified absolute time.
 	RangeOfUnitInUnitForDate(smaller NSCalendarUnit, larger NSCalendarUnit, date INSDate) NSRange
 	// Returns by reference the starting time and duration of a given calendar unit that contains a given date.
-	RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep *NSDate, tip float64, date INSDate) bool
+	RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep *objc.ID, tip float64, date INSDate) bool
 	// Returns whether a given date falls within a weekend period, and if so, returns by reference the start date and time interval of the weekend range.
-	RangeOfWeekendStartDateIntervalContainingDate(datep *NSDate, tip float64, date INSDate) bool
+	RangeOfWeekendStartDateIntervalContainingDate(datep *objc.ID, tip float64, date INSDate) bool
 
 	// Topic: Scanning Dates
 
@@ -470,7 +470,7 @@ type INSCalendar interface {
 	// Returns a new date created with the given components base on a week-of-year value.
 	DateWithEraYearForWeekOfYearWeekOfYearWeekdayHourMinuteSecondNanosecond(eraValue int, yearValue int, weekValue int, weekdayValue int, hourValue int, minuteValue int, secondValue int, nanosecondValue int) INSDate
 	// Returns by reference the starting date and time interval range of the next weekend period after a given date.
-	NextWeekendStartDateIntervalOptionsAfterDate(datep *NSDate, tip float64, options NSCalendarOptions, date INSDate) bool
+	NextWeekendStartDateIntervalOptionsAfterDate(datep *objc.ID, tip float64, options NSCalendarOptions, date INSDate) bool
 
 	// Topic: Comparing Dates
 
@@ -864,7 +864,7 @@ func (c NSCalendar) ComponentsInTimeZoneFromDate(timezone INSTimeZone, date INSD
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/getEra(_:year:month:day:from:)
 func (c NSCalendar) GetEraYearMonthDayFromDate(eraValuePointer *int, yearValuePointer *int, monthValuePointer *int, dayValuePointer *int, date INSDate) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getEra:year:month:day:fromDate:"), eraValuePointer, yearValuePointer, monthValuePointer, dayValuePointer, date)
+	objc.Send[struct{}](c.ID, objc.Sel("getEra:year:month:day:fromDate:"), eraValuePointer, yearValuePointer, monthValuePointer, dayValuePointer, date)
 }
 
 // Returns by reference the era, year, week of year, and weekday component
@@ -889,7 +889,7 @@ func (c NSCalendar) GetEraYearMonthDayFromDate(eraValuePointer *int, yearValuePo
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/getEra(_:yearForWeekOfYear:weekOfYear:weekday:from:)
 func (c NSCalendar) GetEraYearForWeekOfYearWeekOfYearWeekdayFromDate(eraValuePointer *int, yearValuePointer *int, weekValuePointer *int, weekdayValuePointer *int, date INSDate) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getEra:yearForWeekOfYear:weekOfYear:weekday:fromDate:"), eraValuePointer, yearValuePointer, weekValuePointer, weekdayValuePointer, date)
+	objc.Send[struct{}](c.ID, objc.Sel("getEra:yearForWeekOfYear:weekOfYear:weekday:fromDate:"), eraValuePointer, yearValuePointer, weekValuePointer, weekdayValuePointer, date)
 }
 
 // Returns by reference the hour, minute, second, and nanosecond component
@@ -914,7 +914,7 @@ func (c NSCalendar) GetEraYearForWeekOfYearWeekOfYearWeekdayFromDate(eraValuePoi
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/getHour(_:minute:second:nanosecond:from:)
 func (c NSCalendar) GetHourMinuteSecondNanosecondFromDate(hourValuePointer *int, minuteValuePointer *int, secondValuePointer *int, nanosecondValuePointer *int, date INSDate) {
-	objc.Send[objc.ID](c.ID, objc.Sel("getHour:minute:second:nanosecond:fromDate:"), hourValuePointer, minuteValuePointer, secondValuePointer, nanosecondValuePointer, date)
+	objc.Send[struct{}](c.ID, objc.Sel("getHour:minute:second:nanosecond:fromDate:"), hourValuePointer, minuteValuePointer, secondValuePointer, nanosecondValuePointer, date)
 }
 
 // Returns the maximum range limits of the values that a given unit can take
@@ -1043,7 +1043,7 @@ func (c NSCalendar) RangeOfUnitInUnitForDate(smaller NSCalendarUnit, larger NSCa
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/range(of:start:interval:for:)
 //
 // [NSCalendar.Unit]: https://developer.apple.com/documentation/Foundation/NSCalendar/Unit
-func (c NSCalendar) RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep *NSDate, tip float64, date INSDate) bool {
+func (c NSCalendar) RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, datep *objc.ID, tip float64, date INSDate) bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("rangeOfUnit:startDate:interval:forDate:"), unit, unsafe.Pointer(datep), tip, date)
 	return rv
 }
@@ -1068,7 +1068,7 @@ func (c NSCalendar) RangeOfUnitStartDateIntervalForDate(unit NSCalendarUnit, dat
 // some calendars and locales.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/range(ofWeekendStart:interval:containing:)
-func (c NSCalendar) RangeOfWeekendStartDateIntervalContainingDate(datep *NSDate, tip float64, date INSDate) bool {
+func (c NSCalendar) RangeOfWeekendStartDateIntervalContainingDate(datep *objc.ID, tip float64, date INSDate) bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("rangeOfWeekendStartDate:interval:containingDate:"), unsafe.Pointer(datep), tip, date)
 	return rv
 }
@@ -1224,7 +1224,7 @@ func (c NSCalendar) StartOfDayForDate(date INSDate) INSDate {
 func (c NSCalendar) EnumerateDatesStartingAfterDateMatchingComponentsOptionsUsingBlock(start INSDate, comps INSDateComponents, opts NSCalendarOptions, block DateBoolBoolHandler) {
 	_block3, _cleanup3 := NewDateBoolBoolBlock(block)
 	defer _cleanup3()
-	objc.Send[objc.ID](c.ID, objc.Sel("enumerateDatesStartingAfterDate:matchingComponents:options:usingBlock:"), start, comps, opts, _block3)
+	objc.Send[struct{}](c.ID, objc.Sel("enumerateDatesStartingAfterDate:matchingComponents:options:usingBlock:"), start, comps, opts, _block3)
 }
 
 // Returns the next date after a given date matching the given components.
@@ -1564,7 +1564,7 @@ func (c NSCalendar) DateWithEraYearForWeekOfYearWeekOfYearWeekdayHourMinuteSecon
 // some calendars and locales.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/nextWeekendStart(_:interval:options:after:)
-func (c NSCalendar) NextWeekendStartDateIntervalOptionsAfterDate(datep *NSDate, tip float64, options NSCalendarOptions, date INSDate) bool {
+func (c NSCalendar) NextWeekendStartDateIntervalOptionsAfterDate(datep *objc.ID, tip float64, options NSCalendarOptions, date INSDate) bool {
 	rv := objc.Send[bool](c.ID, objc.Sel("nextWeekendStartDate:interval:options:afterDate:"), unsafe.Pointer(datep), tip, options, date)
 	return rv
 }
@@ -1702,7 +1702,7 @@ func (c NSCalendar) IsDateInYesterday(date INSDate) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (c NSCalendar) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSCalendar/init(coder:)

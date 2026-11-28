@@ -354,7 +354,7 @@ func (c AVCaption) TextCombineAtIndexRange(index int, outRange *foundation.NSRan
 	return AVCaptionTextCombine(rv)
 }
 func (c AVCaption) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The caption text.

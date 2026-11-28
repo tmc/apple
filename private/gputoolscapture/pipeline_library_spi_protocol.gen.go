@@ -3,6 +3,8 @@
 package gputoolscapture
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -30,13 +32,13 @@ type MTLPipelineLibrarySPI interface {
 	NewComputePipelineDescriptorWithNameError(name objectivec.IObject) (objectivec.IObject, error)
 
 	// NewComputePipelineStateWithNameOptionsReflectionError protocol.
-	NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 
 	// NewRenderPipelineDescriptorWithNameError protocol.
 	NewRenderPipelineDescriptorWithNameError(name objectivec.IObject) (objectivec.IObject, error)
 
 	// NewRenderPipelineStateWithNameOptionsReflectionError protocol.
-	NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 
 	// PipelineCache protocol.
 	PipelineCache() objectivec.IObject
@@ -95,8 +97,8 @@ func (o MTLPipelineLibrarySPIObject) NewComputePipelineDescriptorWithNameError(n
 	}
 	return objectivec.Object{ID: rv}, nil
 }
-func (o MTLPipelineLibrarySPIObject) NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
-	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithName:options:reflection:error:"), name, options, objectivec.IObjectSliceToNSArray(reflection))
+func (o MTLPipelineLibrarySPIObject) NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
+	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection))
 	if err != nil {
 		return nil, err
 	}
@@ -109,8 +111,8 @@ func (o MTLPipelineLibrarySPIObject) NewRenderPipelineDescriptorWithNameError(na
 	}
 	return objectivec.Object{ID: rv}, nil
 }
-func (o MTLPipelineLibrarySPIObject) NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
-	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithName:options:reflection:error:"), name, options, objectivec.IObjectSliceToNSArray(reflection))
+func (o MTLPipelineLibrarySPIObject) NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
+	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection))
 	if err != nil {
 		return nil, err
 	}

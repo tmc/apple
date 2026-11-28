@@ -124,7 +124,7 @@ func NewGTCallstackFrameWithCoder(coder objectivec.IObject) GTCallstackFrame {
 }
 
 func (g GTCallstackFrame) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTCallstackFrame) InitWithCoder(coder foundation.INSCoder) GTCallstackFrame {
 	rv := objc.SendIfResponds[GTCallstackFrame](g.ID, objc.Sel("initWithCoder:"), coder)

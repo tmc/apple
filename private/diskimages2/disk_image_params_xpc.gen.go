@@ -190,7 +190,7 @@ func (d DiskImageParamsXPC) AllowOnDiskCacheWithSinkDiskImage(image unsafe.Point
 	return rv
 }
 func (d DiskImageParamsXPC) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DiskImageParamsXPC) LockBackendsWithError() (bool, error) {
 	var errorPtr objc.ID

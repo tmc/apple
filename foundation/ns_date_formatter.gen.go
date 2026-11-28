@@ -632,7 +632,7 @@ func (d DateFormatter) StringFromDate(date INSDate) string {
 // [Date and Time Programming Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DatesAndTimes/DatesAndTimes.html#//apple_ref/doc/uid/10000039i
 // [Data Formatting Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i
 func (d DateFormatter) SetLocalizedDateFormatFromTemplate(dateFormatTemplate string) {
-	objc.Send[objc.ID](d.ID, objc.Sel("setLocalizedDateFormatFromTemplate:"), objc.String(dateFormatTemplate))
+	objc.Send[struct{}](d.ID, objc.Sel("setLocalizedDateFormatFromTemplate:"), objc.String(dateFormatTemplate))
 }
 
 // Returns a string representation of a specified date, that the system

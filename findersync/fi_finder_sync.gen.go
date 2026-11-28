@@ -135,7 +135,7 @@ func NewFIFinderSync() FIFinderSync {
 //
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncProtocol/beginObservingDirectory(at:)
 func (f FIFinderSync) BeginObservingDirectoryAtURL(url foundation.NSURL) {
-	objc.Send[objc.ID](f.ID, objc.Sel("beginObservingDirectoryAtURL:"), url)
+	objc.Send[struct{}](f.ID, objc.Sel("beginObservingDirectoryAtURL:"), url)
 }
 
 // Tells the extension that the user has stopped looking at a monitored
@@ -152,7 +152,7 @@ func (f FIFinderSync) BeginObservingDirectoryAtURL(url foundation.NSURL) {
 //
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncProtocol/endObservingDirectory(at:)
 func (f FIFinderSync) EndObservingDirectoryAtURL(url foundation.NSURL) {
-	objc.Send[objc.ID](f.ID, objc.Sel("endObservingDirectoryAtURL:"), url)
+	objc.Send[struct{}](f.ID, objc.Sel("endObservingDirectoryAtURL:"), url)
 }
 
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncProtocol/makeListenerEndpoint(forServiceName:itemURL:)
@@ -211,7 +211,7 @@ func (f FIFinderSync) MenuForMenuKind(menu FIMenuKind) appkit.NSMenu {
 //
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncProtocol/requestBadgeIdentifier(for:)
 func (f FIFinderSync) RequestBadgeIdentifierForURL(url foundation.NSURL) {
-	objc.Send[objc.ID](f.ID, objc.Sel("requestBadgeIdentifierForURL:"), url)
+	objc.Send[struct{}](f.ID, objc.Sel("requestBadgeIdentifierForURL:"), url)
 }
 
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncProtocol/supportedServiceNamesForItem(with:)

@@ -4,7 +4,6 @@ package diskimages2
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -93,12 +92,6 @@ func NewDiskImageParamsUDIFXPCWithBackendXPC(xpc objectivec.IObject) DiskImagePa
 func NewDiskImageParamsUDIFXPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsUDIFXPC {
 	instance := getDiskImageParamsUDIFXPCClass().Alloc()
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:blockSize:"), xpc, size)
-	return DiskImageParamsUDIFXPCFromID(rv)
-}
-
-func NewDiskImageParamsUDIFXPCWithBackendXPCHeader(xpc objectivec.IObject, header unsafe.Pointer) DiskImageParamsUDIFXPC {
-	instance := getDiskImageParamsUDIFXPCClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:header:"), xpc, header)
 	return DiskImageParamsUDIFXPCFromID(rv)
 }
 

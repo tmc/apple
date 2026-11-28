@@ -150,7 +150,7 @@ func (c CaptureMTL4BinaryFunction) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4BinaryFunction) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4BinaryFunction) InitWithBaseObjectCaptureArchive(object objectivec.IObject, archive objectivec.IObject) CaptureMTL4BinaryFunction {
 	rv := objc.SendIfResponds[CaptureMTL4BinaryFunction](c.ID, objc.Sel("initWithBaseObject:captureArchive:"), object, archive)

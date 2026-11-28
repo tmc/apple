@@ -623,7 +623,7 @@ type MTLDeviceSPI interface {
 	NewRenderPipelineStateWithMeshDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
 
 	// NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError protocol.
-	NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 
 	// NewRenderPipelineStateWithTileDescriptorError protocol.
 	NewRenderPipelineStateWithTileDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
@@ -1693,7 +1693,7 @@ func (o MTLDeviceSPIObject) GetShaderCacheKeys() unsafe.Pointer {
 	return rv
 }
 func (o MTLDeviceSPIObject) GetSurfaceModeWidthHeightForId(mode *uint64, width *uint32, height *uint32, id uint32) int32 {
-	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("getSurfaceMode:width:height:forId:"), mode, width, height, id)
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("getSurfaceMode:width:height:forId:"), unsafe.Pointer(mode), unsafe.Pointer(width), unsafe.Pointer(height), id)
 	return rv
 }
 func (o MTLDeviceSPIObject) HalfFPConfig() uint64 {
@@ -2093,7 +2093,7 @@ func (o MTLDeviceSPIObject) MinLinearTextureBaseAddressAlignmentForDescriptor(de
 	return rv
 }
 func (o MTLDeviceSPIObject) MinLinearTexturePitchAlignmentForDescriptorMustMatchExactly(descriptor objectivec.IObject, exactly *uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("minLinearTexturePitchAlignmentForDescriptor:mustMatchExactly:"), descriptor, exactly)
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("minLinearTexturePitchAlignmentForDescriptor:mustMatchExactly:"), descriptor, unsafe.Pointer(exactly))
 	return rv
 }
 func (o MTLDeviceSPIObject) MinTilePixels() uint64 {
@@ -2407,8 +2407,8 @@ func (o MTLDeviceSPIObject) NewRenderPipelineStateWithMeshDescriptorError(descri
 	}
 	return objectivec.Object{ID: rv}, nil
 }
-func (o MTLDeviceSPIObject) NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
-	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:"), descriptor, options, objectivec.IObjectSliceToNSArray(reflection))
+func (o MTLDeviceSPIObject) NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
+	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:"), descriptor, options, unsafe.Pointer(reflection))
 	if err != nil {
 		return nil, err
 	}
@@ -2518,7 +2518,7 @@ func (o MTLDeviceSPIObject) ReserveGPUAddressRange(range_ foundation.NSRange) bo
 	return rv
 }
 func (o MTLDeviceSPIObject) ReserveResourceIndicesForResourceTypeIndicesIndexCount(type_ uint64, indices *uint64, count uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("reserveResourceIndicesForResourceType:indices:indexCount:"), type_, indices, count)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("reserveResourceIndicesForResourceType:indices:indexCount:"), type_, unsafe.Pointer(indices), count)
 }
 func (o MTLDeviceSPIObject) ResourcePatchingTypeForResourceType(type_ uint64) uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("resourcePatchingTypeForResourceType:"), type_)

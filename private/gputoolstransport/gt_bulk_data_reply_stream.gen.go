@@ -100,7 +100,7 @@ func NewGTBulkDataReplyStream() GTBulkDataReplyStream {
 }
 
 func (g GTBulkDataReplyStream) DispatchMessageReplyConnection(message objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTBulkDataReplyStream) InitWithCallback(callback VoidHandler) GTBulkDataReplyStream {
 	_block0, _ := NewVoidBlock(callback)

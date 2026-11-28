@@ -152,7 +152,7 @@ func NewAudioRoutingArbiter() AVAudioRoutingArbiter {
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRoutingArbiter/begin(category:completionHandler:)
 func (a AVAudioRoutingArbiter) BeginArbitrationWithCategoryCompletionHandler(category AVAudioRoutingArbitrationCategory, handler BoolErrorHandler) {
 	_block1, _ := NewBoolErrorBlock(handler)
-	objc.Send[objc.ID](a.ID, objc.Sel("beginArbitrationWithCategory:completionHandler:"), category, _block1)
+	objc.Send[struct{}](a.ID, objc.Sel("beginArbitrationWithCategory:completionHandler:"), category, _block1)
 }
 
 // Stops an app’s participation in audio routing arbitration.
@@ -167,7 +167,7 @@ func (a AVAudioRoutingArbiter) BeginArbitrationWithCategoryCompletionHandler(cat
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioRoutingArbiter/leave()
 func (a AVAudioRoutingArbiter) LeaveArbitration() {
-	objc.Send[objc.ID](a.ID, objc.Sel("leaveArbitration"))
+	objc.Send[struct{}](a.ID, objc.Sel("leaveArbitration"))
 }
 
 // The shared routing arbiter object.

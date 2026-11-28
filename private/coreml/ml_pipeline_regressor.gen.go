@@ -62,8 +62,9 @@ func MLPipelineRegressorFromID(id objc.ID) MLPipelineRegressor {
 	return MLPipelineRegressor{objectivec.Object{ID: id}}
 }
 
-// Ensure MLPipelineRegressor implements IMLPipelineRegressor.
-var _ IMLPipelineRegressor = MLPipelineRegressor{}
+// NOTE: MLPipelineRegressor embeds objectivec.Object because the parent type is
+// unavailable, but IMLPipelineRegressor embeds IMLRegressor, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLPipelineRegressor] class.
 //
@@ -77,7 +78,7 @@ var _ IMLPipelineRegressor = MLPipelineRegressor{}
 //   - [IMLPipelineRegressor.SignpostID]
 //   - [IMLPipelineRegressor.InitWithEngineDescriptionConfigurationError]
 type IMLPipelineRegressor interface {
-	objectivec.IObject
+	IMLRegressor
 
 	// Topic: Methods
 

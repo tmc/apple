@@ -135,7 +135,7 @@ func NewPacketTunnelFlow() NEPacketTunnelFlow {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelFlow/readPacketObjects(completionHandler:)
 func (p NEPacketTunnelFlow) ReadPacketObjectsWithCompletionHandler(completionHandler NEPacketArrayHandler) {
 	_block0, _ := NewNEPacketArrayBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("readPacketObjectsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("readPacketObjectsWithCompletionHandler:"), _block0)
 }
 
 // Write multiple IP packets to the TUN interface.
@@ -165,7 +165,7 @@ func (p NEPacketTunnelFlow) WritePacketObjects(packets []NEPacket) bool {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelFlow/readPackets(completionHandler:)
 func (p NEPacketTunnelFlow) ReadPacketsWithCompletionHandler(completionHandler NSDataArrayNSNumberArrayHandler) {
 	_block0, _ := NewNSDataArrayNSNumberArrayBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("readPacketsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("readPacketsWithCompletionHandler:"), _block0)
 }
 
 // Writes IP packets to the TUN interface.

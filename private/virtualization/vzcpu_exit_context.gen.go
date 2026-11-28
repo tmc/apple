@@ -87,7 +87,7 @@ type IVZCPUExitContext interface {
 	CPUIndex() uint64
 	GetPhysicalAddressForVirtualAddressError(address2 uint64) (uint64, error)
 	GetRegisterValueError(register uint32) (uint64, error)
-	GetSIMDRegisterValueError(sIMDRegister uint32, value []objectivec.IObject) (bool, error)
+	GetSIMDRegisterValueError(sIMDRegister uint32, value *objc.ID) (bool, error)
 	GetSystemRegisterValueError(register uint16) (uint64, error)
 	GuestMemoryAtPhysicalAddressLengthError(address uint64, length uint64) (objectivec.IObject, error)
 	SetRegisterValueError(register uint32, value uint64) (bool, error)
@@ -139,9 +139,9 @@ func (v VZCPUExitContext) GetRegisterValueError(register uint32) (uint64, error)
 	}
 	return value, nil
 }
-func (v VZCPUExitContext) GetSIMDRegisterValueError(sIMDRegister uint32, value []objectivec.IObject) (bool, error) {
+func (v VZCPUExitContext) GetSIMDRegisterValueError(sIMDRegister uint32, value *objc.ID) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("getSIMDRegister:value:error:"), sIMDRegister, objectivec.IObjectSliceToNSArray(value), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("getSIMDRegister:value:error:"), sIMDRegister, unsafe.Pointer(value), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

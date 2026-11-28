@@ -195,14 +195,14 @@ func NewBrowserCellWithCoder(coder foundation.INSCoder) NSBrowserCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/reset()
 func (b NSBrowserCell) Reset() {
-	objc.Send[objc.ID](b.ID, objc.Sel("reset"))
+	objc.Send[struct{}](b.ID, objc.Sel("reset"))
 }
 
 // Highlights the receiver and sets its state.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/set()
 func (b NSBrowserCell) Set() {
-	objc.Send[objc.ID](b.ID, objc.Sel("set"))
+	objc.Send[struct{}](b.ID, objc.Sel("set"))
 }
 
 // Returns the highlight color that the receiver wants to display.

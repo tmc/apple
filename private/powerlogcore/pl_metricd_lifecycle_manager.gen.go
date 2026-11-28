@@ -102,13 +102,13 @@ func NewPLMetricdLifecycleManager() PLMetricdLifecycleManager {
 }
 
 func (p PLMetricdLifecycleManager) SignalActive() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalActive"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("signalActive"))
 }
 func (p PLMetricdLifecycleManager) SignalInactive() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalInactive"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("signalInactive"))
 }
 func (p PLMetricdLifecycleManager) StopMetricd() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stopMetricd"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopMetricd"))
 }
 
 func (_PLMetricdLifecycleManagerClass PLMetricdLifecycleManagerClass) SharedManager() PLMetricdLifecycleManager {

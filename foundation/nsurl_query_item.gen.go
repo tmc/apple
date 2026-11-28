@@ -218,7 +218,7 @@ func (u NSURLQueryItem) InitWithNameValue(name string, value string) NSURLQueryI
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (u NSURLQueryItem) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSURLQueryItem/init(coder:)

@@ -667,7 +667,7 @@ func (d NSDate) InitWithTimeIntervalSinceDate(secsToBeAdded float64, date INSDat
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSDate) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns a new date object set to the current date and time.

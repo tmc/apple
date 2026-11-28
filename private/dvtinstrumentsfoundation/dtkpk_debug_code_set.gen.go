@@ -143,19 +143,19 @@ func NewDTKPKDebugCodeSetWithLegacyCodes(codes objectivec.IObject) DTKPKDebugCod
 }
 
 func (d DTKPKDebugCodeSet) AddClass(class uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addClass:"), class)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addClass:"), class)
 }
 func (d DTKPKDebugCodeSet) AddClassSubclassID(class uint32, id uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addClass:subclassID:"), class, id)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addClass:subclassID:"), class, id)
 }
 func (d DTKPKDebugCodeSet) AddClassSubclassIDCode(class uint32, id uint32, code uint32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addClass:subclassID:code:"), class, id, code)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addClass:subclassID:code:"), class, id, code)
 }
 func (d DTKPKDebugCodeSet) AddCodeSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addCodeSet:"), set)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addCodeSet:"), set)
 }
 func (d DTKPKDebugCodeSet) AddCodes(codes objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addCodes:"), codes)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addCodes:"), codes)
 }
 func (d DTKPKDebugCodeSet) ContainsClass(class uint32) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("containsClass:"), class)
@@ -166,7 +166,7 @@ func (d DTKPKDebugCodeSet) ContainsClassSubclassID(class uint32, id uint32) bool
 	return rv
 }
 func (d DTKPKDebugCodeSet) ConvertLegacyCodes() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("convertLegacyCodes"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("convertLegacyCodes"))
 }
 func (d DTKPKDebugCodeSet) CreateFilterMask(mask bool) string {
 	rv := objc.SendIfResponds[*byte](d.ID, objc.Sel("createFilterMask:"), mask)
@@ -190,10 +190,10 @@ func (d DTKPKDebugCodeSet) InitWithLegacyCodes(codes objectivec.IObject) DTKPKDe
 }
 
 func (_DTKPKDebugCodeSetClass DTKPKDebugCodeSetClass) ReleaseFilterMask(mask string) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTKPKDebugCodeSetClass.class), objc.Sel("releaseFilterMask:"), unsafe.Pointer(unsafe.StringData(mask+"\x00")))
+	objc.SendIfResponds[struct{}](objc.ID(_DTKPKDebugCodeSetClass.class), objc.Sel("releaseFilterMask:"), unsafe.Pointer(unsafe.StringData(mask+"\x00")))
 }
 func (_DTKPKDebugCodeSetClass DTKPKDebugCodeSetClass) ReleaseKperfFilter(filter KperfKdebugFilterRef) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTKPKDebugCodeSetClass.class), objc.Sel("releaseKperfFilter:"), filter)
+	objc.SendIfResponds[struct{}](objc.ID(_DTKPKDebugCodeSetClass.class), objc.Sel("releaseKperfFilter:"), filter)
 }
 
 func (d DTKPKDebugCodeSet) KdebugCodes() foundation.INSSet {

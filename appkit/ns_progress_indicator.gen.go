@@ -293,7 +293,7 @@ func NewProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgressIn
 //
 // See: https://developer.apple.com/documentation/AppKit/NSProgressIndicator/startAnimation(_:)
 func (p NSProgressIndicator) StartAnimation(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("startAnimation:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("startAnimation:"), sender)
 }
 
 // Stops the animation of an indeterminate progress indicator.
@@ -306,7 +306,7 @@ func (p NSProgressIndicator) StartAnimation(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSProgressIndicator/stopAnimation(_:)
 func (p NSProgressIndicator) StopAnimation(sender objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("stopAnimation:"), sender)
+	objc.Send[struct{}](p.ID, objc.Sel("stopAnimation:"), sender)
 }
 
 // Advances the progress bar of a determinate progress indicator by the
@@ -318,7 +318,7 @@ func (p NSProgressIndicator) StopAnimation(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSProgressIndicator/increment(by:)
 func (p NSProgressIndicator) IncrementBy(delta float64) {
-	objc.Send[objc.ID](p.ID, objc.Sel("incrementBy:"), delta)
+	objc.Send[struct{}](p.ID, objc.Sel("incrementBy:"), delta)
 }
 
 // This action method resizes the progress indicator to an appropriate size
@@ -331,7 +331,7 @@ func (p NSProgressIndicator) IncrementBy(delta float64) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSProgressIndicator/sizeToFit()
 func (p NSProgressIndicator) SizeToFit() {
-	objc.Send[objc.ID](p.ID, objc.Sel("sizeToFit"))
+	objc.Send[struct{}](p.ID, objc.Sel("sizeToFit"))
 }
 
 // A Boolean that indicates whether the progress indicator implements

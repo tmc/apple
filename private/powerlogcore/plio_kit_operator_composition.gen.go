@@ -211,14 +211,14 @@ var _pliokitoperatorcomposition_setmatchblock_p0_key byte
 
 func (p PLIOKitOperatorComposition) SetMatchBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setMatchBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMatchBlock:"), _block0)
 }
 
 var _pliokitoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLIOKitOperatorComposition) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLIOKitOperatorComposition) InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlock(operator objectivec.IObject, class objectivec.IObject, type_ unsafe.Pointer, block VoidHandler) PLIOKitOperatorComposition {
 	_block3, _ := NewVoidBlock(block)

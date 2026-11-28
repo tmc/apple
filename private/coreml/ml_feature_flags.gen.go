@@ -165,6 +165,6 @@ func (m MLFeatureFlags) OverrideOriginalValues() foundation.INSDictionary {
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
 func (m MLFeatureFlags) UserDefaults() foundation.UserDefaults {
-	rv := objc.SendIfResponds[foundation.NSUserDefaults](m.ID, objc.Sel("userDefaults"))
-	return foundation.UserDefaults(rv)
+	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("userDefaults"))
+	return foundation.UserDefaultsFromID(objc.ID(rv))
 }

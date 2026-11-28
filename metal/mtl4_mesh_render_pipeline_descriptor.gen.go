@@ -291,7 +291,7 @@ func NewMTL4MeshRenderPipelineDescriptor() MTL4MeshRenderPipelineDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTL4MeshRenderPipelineDescriptor/reset()
 func (m MTL4MeshRenderPipelineDescriptor) Reset() {
-	objc.Send[objc.ID](m.ID, objc.Sel("reset"))
+	objc.Send[struct{}](m.ID, objc.Sel("reset"))
 }
 
 // Indicates whether to read and use the alpha channel fragment output of

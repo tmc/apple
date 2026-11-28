@@ -131,7 +131,7 @@ func NewVZMacGraphicsDeviceConfiguration() VZMacGraphicsDeviceConfiguration {
 }
 
 func (v VZMacGraphicsDeviceConfiguration) _setDeviceFeatureLevel(level int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDeviceFeatureLevel:"), level)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDeviceFeatureLevel:"), level)
 }
 
 // SetDeviceFeatureLevel is an exported wrapper for the private method _setDeviceFeatureLevel.
@@ -149,7 +149,7 @@ func (v VZMacGraphicsDeviceConfiguration) CanSetDeviceFeatureLevel() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDeviceFeatureLevel:"))
 }
 func (v VZMacGraphicsDeviceConfiguration) _setDisplayPortCount(count uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setDisplayPortCount:"), count)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setDisplayPortCount:"), count)
 }
 
 // SetDisplayPortCount is an exported wrapper for the private method _setDisplayPortCount.
@@ -167,7 +167,7 @@ func (v VZMacGraphicsDeviceConfiguration) CanSetDisplayPortCount() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setDisplayPortCount:"))
 }
 func (v VZMacGraphicsDeviceConfiguration) _setEnableProcessIsolation(isolation bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setEnableProcessIsolation:"), isolation)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setEnableProcessIsolation:"), isolation)
 }
 
 // SetEnableProcessIsolation is an exported wrapper for the private method _setEnableProcessIsolation.
@@ -185,7 +185,7 @@ func (v VZMacGraphicsDeviceConfiguration) CanSetEnableProcessIsolation() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setEnableProcessIsolation:"))
 }
 func (v VZMacGraphicsDeviceConfiguration) _setImplicitlyAddsVideoToolboxDevice(device bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:"), device)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:"), device)
 }
 
 // SetImplicitlyAddsVideoToolboxDevice is an exported wrapper for the private method _setImplicitlyAddsVideoToolboxDevice.
@@ -203,7 +203,7 @@ func (v VZMacGraphicsDeviceConfiguration) CanSetImplicitlyAddsVideoToolboxDevice
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setImplicitlyAddsVideoToolboxDevice:"))
 }
 func (v VZMacGraphicsDeviceConfiguration) _setPrefersLowPower(power bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setPrefersLowPower:"), power)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setPrefersLowPower:"), power)
 }
 
 // SetPrefersLowPower is an exported wrapper for the private method _setPrefersLowPower.

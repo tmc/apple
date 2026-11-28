@@ -397,7 +397,7 @@ func NewColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefou
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPanel/setAction(_:)
 func (c NSColorPanel) SetAction(selector objc.SEL) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setAction:"), selector)
+	objc.Send[struct{}](c.ID, objc.Sel("setAction:"), selector)
 }
 
 // Sets the target of the receiver.
@@ -408,7 +408,7 @@ func (c NSColorPanel) SetAction(selector objc.SEL) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPanel/setTarget(_:)
 func (c NSColorPanel) SetTarget(target objectivec.IObject) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setTarget:"), target)
+	objc.Send[struct{}](c.ID, objc.Sel("setTarget:"), target)
 }
 
 // Adds the list of [NSColor] objects specified to all the color pickers in
@@ -425,7 +425,7 @@ func (c NSColorPanel) SetTarget(target objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPanel/attachColorList(_:)
 func (c NSColorPanel) AttachColorList(colorList INSColorList) {
-	objc.Send[objc.ID](c.ID, objc.Sel("attachColorList:"), colorList)
+	objc.Send[struct{}](c.ID, objc.Sel("attachColorList:"), colorList)
 }
 
 // Removes the list of colors from all the color pickers in the receiver that
@@ -443,7 +443,7 @@ func (c NSColorPanel) AttachColorList(colorList INSColorList) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPanel/detachColorList(_:)
 func (c NSColorPanel) DetachColorList(colorList INSColorList) {
-	objc.Send[objc.ID](c.ID, objc.Sel("detachColorList:"), colorList)
+	objc.Send[struct{}](c.ID, objc.Sel("detachColorList:"), colorList)
 }
 
 // Specifies the color panel’s initial picker.
@@ -458,7 +458,7 @@ func (c NSColorPanel) DetachColorList(colorList INSColorList) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPanel/setPickerMode(_:)
 func (_NSColorPanelClass NSColorPanelClass) SetPickerMode(mode NSColorPanelMode) {
-	objc.Send[objc.ID](objc.ID(_NSColorPanelClass.class), objc.Sel("setPickerMode:"), mode)
+	objc.Send[struct{}](objc.ID(_NSColorPanelClass.class), objc.Sel("setPickerMode:"), mode)
 }
 
 // Determines which color selection modes are available in an application’s
@@ -481,7 +481,7 @@ func (_NSColorPanelClass NSColorPanelClass) SetPickerMode(mode NSColorPanelMode)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorPanel/setPickerMask(_:)
 func (_NSColorPanelClass NSColorPanelClass) SetPickerMask(mask NSColorPanelOptions) {
-	objc.Send[objc.ID](objc.ID(_NSColorPanelClass.class), objc.Sel("setPickerMask:"), mask)
+	objc.Send[struct{}](objc.ID(_NSColorPanelClass.class), objc.Sel("setPickerMask:"), mask)
 }
 
 // Drags a color into a destination view from the specified source view.

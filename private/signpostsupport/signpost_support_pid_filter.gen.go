@@ -130,10 +130,10 @@ func (s SignpostSupportPIDFilter) CanWantsNotSubsystem() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_wantsNotSubsystem"))
 }
 func (s SignpostSupportPIDFilter) AddPIDNumber(pIDNumber objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addPIDNumber:"), pIDNumber)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addPIDNumber:"), pIDNumber)
 }
 func (s SignpostSupportPIDFilter) AddPIDNumberSet(set objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addPIDNumberSet:"), set)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addPIDNumberSet:"), set)
 }
 func (s SignpostSupportPIDFilter) PassesPIDNumber(pIDNumber objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("passesPIDNumber:"), pIDNumber)

@@ -184,10 +184,10 @@ func NewGTAGX2ShaderProfilerGPUCommandWithCoder(coder objectivec.IObject) GTAGX2
 }
 
 func (g GTAGX2ShaderProfilerGPUCommand) AddBinaryKeyForType(key objectivec.IObject, type_ uint32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addBinaryKey:forType:"), key, type_)
 }
 func (g GTAGX2ShaderProfilerGPUCommand) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTAGX2ShaderProfilerGPUCommand) MioData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mioData"))

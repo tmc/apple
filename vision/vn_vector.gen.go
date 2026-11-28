@@ -327,7 +327,7 @@ func (v VNVector) InitWithCoder(coder foundation.INSCoder) VNVector {
 	return rv
 }
 func (v VNVector) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Caclulates the dot product of two vectors.

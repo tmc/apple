@@ -196,7 +196,7 @@ func (m NSMorphology) InitWithCoder(coder INSCoder) NSMorphology {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMorphology) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether this instance specifies no

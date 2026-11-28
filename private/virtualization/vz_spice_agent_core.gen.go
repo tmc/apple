@@ -132,26 +132,26 @@ func NewVZSpiceAgentCoreWithPasteboardQueueCapabilitiesInputOutput(pasteboard ob
 }
 
 func (v VZSpiceAgentCore) DidClosePort() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("didClosePort"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("didClosePort"))
 }
 func (v VZSpiceAgentCore) DidOpenPort() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("didOpenPort"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("didOpenPort"))
 }
 func (v VZSpiceAgentCore) IsValid() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isValid"))
 	return rv
 }
 func (v VZSpiceAgentCore) PasteboardItemProvideDataForType(pasteboard objectivec.IObject, item objectivec.IObject, type_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("pasteboard:item:provideDataForType:"), pasteboard, item, type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("pasteboard:item:provideDataForType:"), pasteboard, item, type_)
 }
 func (v VZSpiceAgentCore) Pause() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("pause"))
 }
 func (v VZSpiceAgentCore) Resume() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resume"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("resume"))
 }
 func (v VZSpiceAgentCore) Stop() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("stop"))
 }
 func (v VZSpiceAgentCore) InitWithPasteboardQueueCapabilitiesInputOutput(pasteboard objectivec.IObject, queue dispatch.Queue, capabilities objectivec.IObject, input *FileDescriptor, output *FileDescriptor) VZSpiceAgentCore {
 	rv := objc.SendIfResponds[VZSpiceAgentCore](v.ID, objc.Sel("initWithPasteboard:queue:capabilities:input:output:"), pasteboard, uintptr(queue.Handle()), capabilities, unsafe.Pointer(input), unsafe.Pointer(output))

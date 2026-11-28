@@ -306,7 +306,7 @@ func (o NSOrthography) InitWithCoder(coder INSCoder) NSOrthography {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (o NSOrthography) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns an orthography object with the default language map for

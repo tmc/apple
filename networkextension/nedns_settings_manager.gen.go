@@ -179,7 +179,7 @@ func NewDNSSettingsManager() NEDNSSettingsManager {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (d NEDNSSettingsManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Save your DNS settings configuration to the system networking preferences.
@@ -200,7 +200,7 @@ func (d NEDNSSettingsManager) LoadFromPreferencesWithCompletionHandler(completio
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (d NEDNSSettingsManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Remove your DNS settings configuration from the system networking
@@ -223,7 +223,7 @@ func (d NEDNSSettingsManager) SaveToPreferencesWithCompletionHandler(completionH
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (d NEDNSSettingsManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](d.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Access the single instance of a DNS settings manager.

@@ -112,8 +112,8 @@ type IDvtVMUCallTreeRoot interface {
 	DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion(address uint64, time uint64, frame bool, recursion bool) objectivec.IObject
 	SetStackLogReader(reader objectivec.IObject)
 	SetVMRegions(vMRegions objectivec.IObject)
-	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) DvtVMUCallTreeRoot
-	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (DvtVMUCallTreeRoot, error)
+	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) DvtVMUCallTreeRoot
+	InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) (DvtVMUCallTreeRoot, error)
 	InitWithSymbolicatorSamplerOptions(symbolicator CSTypeRef, sampler objectivec.IObject, options uint64) DvtVMUCallTreeRoot
 }
 
@@ -136,16 +136,16 @@ func NewDvtVMUCallTreeRoot() DvtVMUCallTreeRoot {
 	return rv
 }
 
-func NewDvtVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) DvtVMUCallTreeRoot {
+func NewDvtVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) DvtVMUCallTreeRoot {
 	instance := getDvtVMUCallTreeRootClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2))
 	return DvtVMUCallTreeRootFromID(rv)
 }
 
-func NewDvtVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (DvtVMUCallTreeRoot, error) {
+func NewDvtVMUCallTreeRootWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) (DvtVMUCallTreeRoot, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUCallTreeRootClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUCallTreeRoot{}, foundation.NSErrorFrom(errorPtr)
@@ -177,7 +177,7 @@ func (d DvtVMUCallTreeRoot) AddBacktraceCountNumBytes(backtrace objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUCallTreeRoot) AddChildCountsIntoNode() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addChildCountsIntoNode"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addChildCountsIntoNode"))
 }
 func (d DvtVMUCallTreeRoot) AddChildWithNameAddressCountNumBytesToNode(name objectivec.IObject, address []uint64, count uint32, bytes uint64, node objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addChildWithName:address:count:numBytes:toNode:"), name, objc.CArray(address), count, bytes, node)
@@ -192,25 +192,25 @@ func (d DvtVMUCallTreeRoot) AddUniqueChildWithNameAddressCountNumBytesToNodeIsLe
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUCallTreeRoot) AllBacktracesHaveBeenAdded() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("allBacktracesHaveBeenAdded"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("allBacktracesHaveBeenAdded"))
 }
 func (d DvtVMUCallTreeRoot) DescriptionStringForAddressAtTimeLeafFrameStartOfRecursion(address uint64, time uint64, frame bool, recursion bool) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("descriptionStringForAddress:atTime:leafFrame:startOfRecursion:"), address, time, frame, recursion)
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUCallTreeRoot) SetStackLogReader(reader objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setStackLogReader:"), reader)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStackLogReader:"), reader)
 }
 func (d DvtVMUCallTreeRoot) SetVMRegions(vMRegions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setVMRegions:"), vMRegions)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setVMRegions:"), vMRegions)
 }
-func (d DvtVMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) DvtVMUCallTreeRoot {
-	rv := objc.SendIfResponds[DvtVMUCallTreeRoot](d.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2))
+func (d DvtVMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesList(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) DvtVMUCallTreeRoot {
+	rv := objc.SendIfResponds[DvtVMUCallTreeRoot](d.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2))
 	return rv
 }
-func (d DvtVMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header []objectivec.IObject, list []objectivec.IObject, list2 []objectivec.IObject) (DvtVMUCallTreeRoot, error) {
+func (d DvtVMUCallTreeRoot) InitWithCallGraphFileFileHeaderTopFunctionsListBinaryImagesListError(file objectivec.IObject, header *objc.ID, list *objc.ID, list2 *objc.ID) (DvtVMUCallTreeRoot, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, objectivec.IObjectSliceToNSArray(header), objectivec.IObjectSliceToNSArray(list), objectivec.IObjectSliceToNSArray(list2), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUCallTreeRoot), foundation.NSErrorFrom(errorPtr)

@@ -110,15 +110,15 @@ type ICLPCUserClient interface {
 
 	// Topic: Methods
 
-	IsInContextualPowerMode(mode []objectivec.IObject) uint64
-	IsInDockMode(mode []objectivec.IObject) uint64
-	IsInGameMode(mode []objectivec.IObject) uint64
-	IsInHotInPocketMode(mode []objectivec.IObject) uint64
-	IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64
-	IsInLowPowerMode(mode []objectivec.IObject) uint64
-	IsInSustainableMode(mode []objectivec.IObject) uint64
-	IsInTaskingMode(mode []objectivec.IObject) uint64
-	ReportingObfuscationData(data []objectivec.IObject) objectivec.IObject
+	IsInContextualPowerMode(mode *objc.ID) uint64
+	IsInDockMode(mode *objc.ID) uint64
+	IsInGameMode(mode *objc.ID) uint64
+	IsInHotInPocketMode(mode *objc.ID) uint64
+	IsInIntelligentBatteryLifeMode(mode *objc.ID) uint64
+	IsInLowPowerMode(mode *objc.ID) uint64
+	IsInSustainableMode(mode *objc.ID) uint64
+	IsInTaskingMode(mode *objc.ID) uint64
+	ReportingObfuscationData(data *objc.ID) objectivec.IObject
 	SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error)
 	SetDockModeOptionsError(mode bool, options uint64) (bool, error)
 	SetGameModeOptionsError(mode bool, options uint64) (bool, error)
@@ -130,7 +130,7 @@ type ICLPCUserClient interface {
 	SetSustainableModeOptionsError(mode bool, options uint64) (bool, error)
 	SetTaskingModeOptionsError(mode bool, options uint64) (bool, error)
 	SetWorkloadPowerBudgetOptionsError(budget float32, options uint64) (bool, error)
-	InitWithValue(init_ []objectivec.IObject) CLPCUserClient
+	InitWithValue(init_ *objc.ID) CLPCUserClient
 }
 
 // Init initializes the instance.
@@ -152,46 +152,46 @@ func NewCLPCUserClient() CLPCUserClient {
 	return rv
 }
 
-func NewCLPCUserClientWithValue(init_ []objectivec.IObject) CLPCUserClient {
+func NewCLPCUserClientWithValue(init_ *objc.ID) CLPCUserClient {
 	instance := getCLPCUserClientClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), objectivec.IObjectSliceToNSArray(init_))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), unsafe.Pointer(init_))
 	return CLPCUserClientFromID(rv)
 }
 
-func (c CLPCUserClient) IsInContextualPowerMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInContextualPowerMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInContextualPowerMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInContextualPowerMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) IsInDockMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInDockMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInDockMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInDockMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) IsInGameMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInGameMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInGameMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInGameMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) IsInHotInPocketMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInHotInPocketMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInHotInPocketMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInHotInPocketMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) IsInIntelligentBatteryLifeMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInIntelligentBatteryLifeMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInIntelligentBatteryLifeMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) IsInLowPowerMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInLowPowerMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInLowPowerMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInLowPowerMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) IsInSustainableMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInSustainableMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInSustainableMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInSustainableMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) IsInTaskingMode(mode []objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInTaskingMode:"), objectivec.IObjectSliceToNSArray(mode))
+func (c CLPCUserClient) IsInTaskingMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInTaskingMode:"), unsafe.Pointer(mode))
 	return rv
 }
-func (c CLPCUserClient) ReportingObfuscationData(data []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reportingObfuscationData:"), objectivec.IObjectSliceToNSArray(data))
+func (c CLPCUserClient) ReportingObfuscationData(data *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reportingObfuscationData:"), unsafe.Pointer(data))
 	return objectivec.Object{ID: rv}
 }
 func (c CLPCUserClient) SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error) {
@@ -337,7 +337,7 @@ func (c CLPCUserClient) SetWorkloadPowerBudgetOptionsError(budget float32, optio
 	return rv, nil
 
 }
-func (c CLPCUserClient) InitWithValue(init_ []objectivec.IObject) CLPCUserClient {
-	rv := objc.SendIfResponds[CLPCUserClient](c.ID, objc.Sel("init:"), objectivec.IObjectSliceToNSArray(init_))
+func (c CLPCUserClient) InitWithValue(init_ *objc.ID) CLPCUserClient {
+	rv := objc.SendIfResponds[CLPCUserClient](c.ID, objc.Sel("init:"), unsafe.Pointer(init_))
 	return rv
 }

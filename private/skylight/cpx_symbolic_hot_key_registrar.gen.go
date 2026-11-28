@@ -111,7 +111,7 @@ func NewCPXSymbolicHotKeyRegistrar() CPXSymbolicHotKeyRegistrar {
 }
 
 func (c CPXSymbolicHotKeyRegistrar) GetSymbolicHotKeyValueOutTriggerOutKeyCharOutVirtualKeyOutModifiers(value uint32, trigger *uint32, char *uint16, key *uint16, modifiers *uint32) int32 {
-	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("getSymbolicHotKeyValue:outTrigger:outKeyChar:outVirtualKey:outModifiers:"), value, trigger, char, key, modifiers)
+	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("getSymbolicHotKeyValue:outTrigger:outKeyChar:outVirtualKey:outModifiers:"), value, unsafe.Pointer(trigger), unsafe.Pointer(char), unsafe.Pointer(key), unsafe.Pointer(modifiers))
 	return rv
 }
 func (c CPXSymbolicHotKeyRegistrar) RegisterSymbolicHotKeyConnectionHotKeyIDSymbolicHotKeyOptionCallbackFunc(connection *CGXConnection, id uint64, key uint32, option uint32, func_ VoidHandler) int32 {

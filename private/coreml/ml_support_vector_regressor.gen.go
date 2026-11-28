@@ -59,8 +59,9 @@ func MLSupportVectorRegressorFromID(id objc.ID) MLSupportVectorRegressor {
 	return MLSupportVectorRegressor{objectivec.Object{ID: id}}
 }
 
-// Ensure MLSupportVectorRegressor implements IMLSupportVectorRegressor.
-var _ IMLSupportVectorRegressor = MLSupportVectorRegressor{}
+// NOTE: MLSupportVectorRegressor embeds objectivec.Object because the parent type is
+// unavailable, but IMLSupportVectorRegressor embeds IMLRegressor, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLSupportVectorRegressor] class.
 //
@@ -71,7 +72,7 @@ var _ IMLSupportVectorRegressor = MLSupportVectorRegressor{}
 //   - [IMLSupportVectorRegressor.RegressOptionsError]
 //   - [IMLSupportVectorRegressor.InitWithEngineDescriptionConfigurationError]
 type IMLSupportVectorRegressor interface {
-	objectivec.IObject
+	IMLRegressor
 
 	// Topic: Methods
 

@@ -287,7 +287,7 @@ func (a NSAffineTransform) InitWithTransform(transform INSAffineTransform) NSAff
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/rotate(byDegrees:)
 func (a NSAffineTransform) RotateByDegrees(angle float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("rotateByDegrees:"), angle)
+	objc.Send[struct{}](a.ID, objc.Sel("rotateByDegrees:"), angle)
 }
 
 // Applies a rotation factor (measured in radians) to the receiver’s
@@ -303,7 +303,7 @@ func (a NSAffineTransform) RotateByDegrees(angle float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/rotate(byRadians:)
 func (a NSAffineTransform) RotateByRadians(angle float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("rotateByRadians:"), angle)
+	objc.Send[struct{}](a.ID, objc.Sel("rotateByRadians:"), angle)
 }
 
 // Applies the specified scaling factor along both x and y axes to the
@@ -321,7 +321,7 @@ func (a NSAffineTransform) RotateByRadians(angle float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/scale(by:)
 func (a NSAffineTransform) ScaleBy(scale float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("scaleBy:"), scale)
+	objc.Send[struct{}](a.ID, objc.Sel("scaleBy:"), scale)
 }
 
 // Applies scaling factors to each axis of the receiver’s transformation
@@ -341,7 +341,7 @@ func (a NSAffineTransform) ScaleBy(scale float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/scaleX(by:yBy:)
 func (a NSAffineTransform) ScaleXByYBy(scaleX float64, scaleY float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("scaleXBy:yBy:"), scaleX, scaleY)
+	objc.Send[struct{}](a.ID, objc.Sel("scaleXBy:yBy:"), scaleX, scaleY)
 }
 
 // Applies the specified translation factors to the receiver’s
@@ -360,7 +360,7 @@ func (a NSAffineTransform) ScaleXByYBy(scaleX float64, scaleY float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/translateX(by:yBy:)
 func (a NSAffineTransform) TranslateXByYBy(deltaX float64, deltaY float64) {
-	objc.Send[objc.ID](a.ID, objc.Sel("translateXBy:yBy:"), deltaX, deltaY)
+	objc.Send[struct{}](a.ID, objc.Sel("translateXBy:yBy:"), deltaX, deltaY)
 }
 
 // Appends the specified matrix to the receiver’s matrix.
@@ -376,7 +376,7 @@ func (a NSAffineTransform) TranslateXByYBy(deltaX float64, deltaY float64) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/append(_:)
 func (a NSAffineTransform) AppendTransform(transform INSAffineTransform) {
-	objc.Send[objc.ID](a.ID, objc.Sel("appendTransform:"), transform)
+	objc.Send[struct{}](a.ID, objc.Sel("appendTransform:"), transform)
 }
 
 // Prepends the specified matrix to the receiver’s matrix.
@@ -392,7 +392,7 @@ func (a NSAffineTransform) AppendTransform(transform INSAffineTransform) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/prepend(_:)
 func (a NSAffineTransform) PrependTransform(transform INSAffineTransform) {
-	objc.Send[objc.ID](a.ID, objc.Sel("prependTransform:"), transform)
+	objc.Send[struct{}](a.ID, objc.Sel("prependTransform:"), transform)
 }
 
 // Replaces the receiver’s matrix with its inverse matrix.
@@ -410,7 +410,7 @@ func (a NSAffineTransform) PrependTransform(transform INSAffineTransform) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/invert()
 func (a NSAffineTransform) Invert() {
-	objc.Send[objc.ID](a.ID, objc.Sel("invert"))
+	objc.Send[struct{}](a.ID, objc.Sel("invert"))
 }
 
 // Applies the receiver’s transform to the specified point and returns the
@@ -487,7 +487,7 @@ func (a NSAffineTransform) TransformBezierPath(path objectivec.IObject) objectiv
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/set()
 func (a NSAffineTransform) Set() {
-	objc.Send[objc.ID](a.ID, objc.Sel("set"))
+	objc.Send[struct{}](a.ID, objc.Sel("set"))
 }
 
 // Appends the receiver’s matrix to the current transformation matrix stored
@@ -511,7 +511,7 @@ func (a NSAffineTransform) Set() {
 //
 // [draw(_:)]: https://developer.apple.com/documentation/AppKit/NSView/draw(_:)
 func (a NSAffineTransform) Concat() {
-	objc.Send[objc.ID](a.ID, objc.Sel("concat"))
+	objc.Send[struct{}](a.ID, objc.Sel("concat"))
 }
 
 // Encodes the receiver using a given archiver.
@@ -520,7 +520,7 @@ func (a NSAffineTransform) Concat() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (a NSAffineTransform) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSAffineTransform/init(coder:)

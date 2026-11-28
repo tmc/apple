@@ -241,7 +241,7 @@ func (c CaptureMTLLibrary) NewExternFunctionWithName(name objectivec.IObject) ob
 }
 func (c CaptureMTLLibrary) NewFunctionWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLLibrary) NewFunctionWithDescriptorDestinationArchiveError(descriptor objectivec.IObject, archive objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -269,7 +269,7 @@ func (c CaptureMTLLibrary) NewFunctionWithName(name objectivec.IObject) objectiv
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesCompletionHandler(name objectivec.IObject, values objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithName:constantValues:completionHandler:"), name, values, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newFunctionWithName:constantValues:completionHandler:"), name, values, _block2)
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesError(name objectivec.IObject, values objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -293,7 +293,7 @@ func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesFunctionCacheError(n
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesPipelineLibraryCompletionHandler(name objectivec.IObject, values objectivec.IObject, library objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithName:constantValues:pipelineLibrary:completionHandler:"), name, values, library, _block3)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newFunctionWithName:constantValues:pipelineLibrary:completionHandler:"), name, values, library, _block3)
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesPipelineLibraryError(name objectivec.IObject, values objectivec.IObject, library objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -307,7 +307,7 @@ func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesPipelineLibraryError
 }
 func (c CaptureMTLLibrary) NewIntersectionFunctionWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newIntersectionFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newIntersectionFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLLibrary) NewIntersectionFunctionWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
@@ -341,7 +341,7 @@ func (c CaptureMTLLibrary) SerializeToURLError(url foundation.NSURL) (bool, erro
 
 }
 func (c CaptureMTLLibrary) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLLibrary) InitWithBaseObjectCaptureCompiler(object objectivec.IObject, compiler objectivec.IObject) CaptureMTLLibrary {
 	rv := objc.SendIfResponds[CaptureMTLLibrary](c.ID, objc.Sel("initWithBaseObject:captureCompiler:"), object, compiler)

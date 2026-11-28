@@ -163,7 +163,7 @@ func NewProvider() NEProvider {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEProvider/sleep(completionHandler:)
 func (p NEProvider) SleepWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("sleepWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](p.ID, objc.Sel("sleepWithCompletionHandler:"), _block0)
 }
 
 // Handle a wake event.
@@ -179,7 +179,7 @@ func (p NEProvider) SleepWithCompletionHandler(completionHandler VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEProvider/wake()
 func (p NEProvider) Wake() {
-	objc.Send[objc.ID](p.ID, objc.Sel("wake"))
+	objc.Send[struct{}](p.ID, objc.Sel("wake"))
 }
 
 // Starts the Network Extension machinery from inside a System Extension.
@@ -197,7 +197,7 @@ func (p NEProvider) Wake() {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEProvider/startSystemExtensionMode()
 func (_NEProviderClass NEProviderClass) StartSystemExtensionMode() {
-	objc.Send[objc.ID](objc.ID(_NEProviderClass.class), objc.Sel("startSystemExtensionMode"))
+	objc.Send[struct{}](objc.ID(_NEProviderClass.class), objc.Sel("startSystemExtensionMode"))
 }
 
 // The current default network path used for connections created by the

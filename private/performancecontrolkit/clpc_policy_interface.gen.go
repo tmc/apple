@@ -4,6 +4,7 @@ package performancecontrolkit
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -78,7 +79,7 @@ func NewCLPCPolicyInterface() CLPCPolicyInterface {
 	return rv
 }
 
-func (_CLPCPolicyInterfaceClass CLPCPolicyInterfaceClass) CreateClient(client []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_CLPCPolicyInterfaceClass.class), objc.Sel("createClient:"), objectivec.IObjectSliceToNSArray(client))
+func (_CLPCPolicyInterfaceClass CLPCPolicyInterfaceClass) CreateClient(client *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_CLPCPolicyInterfaceClass.class), objc.Sel("createClient:"), unsafe.Pointer(client))
 	return objectivec.Object{ID: rv}
 }

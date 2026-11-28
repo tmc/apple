@@ -122,16 +122,16 @@ func NewDTNetworkingServiceWithChannel(channel objectivec.IObject) DTNetworkingS
 }
 
 func (d DTNetworkingService) MessageReceived(received objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("messageReceived:"), received)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("messageReceived:"), received)
 }
 func (d DTNetworkingService) SetTargetPID(pid objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setTargetPID:"), pid)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTargetPID:"), pid)
 }
 func (d DTNetworkingService) StartMonitoring() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startMonitoring"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startMonitoring"))
 }
 func (d DTNetworkingService) StopMonitoring() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopMonitoring"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopMonitoring"))
 }
 func (d DTNetworkingService) InitWithChannel(channel objectivec.IObject) DTNetworkingService {
 	rv := objc.SendIfResponds[DTNetworkingService](d.ID, objc.Sel("initWithChannel:"), channel)
@@ -139,7 +139,7 @@ func (d DTNetworkingService) InitWithChannel(channel objectivec.IObject) DTNetwo
 }
 
 func (_DTNetworkingServiceClass DTNetworkingServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTNetworkingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTNetworkingServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 func (_DTNetworkingServiceClass DTNetworkingServiceClass) ServiceName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTNetworkingServiceClass.class), objc.Sel("serviceName"))

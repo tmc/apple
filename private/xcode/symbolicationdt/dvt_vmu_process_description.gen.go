@@ -368,7 +368,7 @@ func (d DvtVMUProcessDescription) CanExtractInfoPlistFromSymbolOwnerWithMemory()
 	return objc.RespondsToSelector(d.ID, objc.Sel("_extractInfoPlistFromSymbolOwner:withMemory:"))
 }
 func (d DvtVMUProcessDescription) _libraryLoaded(loaded CSTypeRef) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_libraryLoaded:"), loaded)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_libraryLoaded:"), loaded)
 }
 
 // LibraryLoaded is an exported wrapper for the private method _libraryLoaded.
@@ -496,10 +496,10 @@ func (d DvtVMUProcessDescription) BinaryImagesDescriptionForBacktraces(backtrace
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUProcessDescription) CleansePathsIncludingBinaryImageList(list bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("cleansePathsIncludingBinaryImageList:"), list)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("cleansePathsIncludingBinaryImageList:"), list)
 }
 func (d DvtVMUProcessDescription) ClearCrashReporterInfo() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("clearCrashReporterInfo"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("clearCrashReporterInfo"))
 }
 func (d DvtVMUProcessDescription) CpuType() int32 {
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("cpuType"))
@@ -574,7 +574,7 @@ func (d DvtVMUProcessDescription) ProcessVersionDictionary() objectivec.IObject 
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUProcessDescription) SetCrashReporterInfo() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setCrashReporterInfo"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCrashReporterInfo"))
 }
 func (d DvtVMUProcessDescription) TargetUsesExtraPointerBits(bits uint32) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("targetUsesExtraPointerBits:"), bits)
@@ -597,7 +597,7 @@ func (d DvtVMUProcessDescription) InitFromCorpseOrCore() bool {
 	return rv
 }
 func (d DvtVMUProcessDescription) InitFromLiveProcess() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initFromLiveProcess"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("initFromLiveProcess"))
 }
 func (d DvtVMUProcessDescription) InitWithPidOrTask(pid int32, task uint32) DvtVMUProcessDescription {
 	rv := objc.SendIfResponds[DvtVMUProcessDescription](d.ID, objc.Sel("initWithPid:orTask:"), pid, task)

@@ -308,7 +308,7 @@ type INSWorkspace interface {
 	// Returns an array of URLs to all available applications that can open the specified bundle identifier.
 	URLsForApplicationsWithBundleIdentifier(bundleIdentifier string) []foundation.NSURL
 	// Returns information about the file system at the specified path.
-	GetFileSystemInfoForPathIsRemovableIsWritableIsUnmountableDescriptionType(fullPath string, description *foundation.NSString, fileSystemType *foundation.NSString) (bool, bool, bool, bool)
+	GetFileSystemInfoForPathIsRemovableIsWritableIsUnmountableDescriptionType(fullPath string, description *objc.ID, fileSystemType *objc.ID) (bool, bool, bool, bool)
 	// Determines whether the specified path is a file package.
 	IsFilePackageAtPath(fullPath string) bool
 	// Returns the frontmost app, which is the app that receives key events.
@@ -452,7 +452,7 @@ func NewWorkspace() NSWorkspace {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (w NSWorkspace) OpenURLConfigurationCompletionHandler(url foundation.NSURL, configuration INSWorkspaceOpenConfiguration, completionHandler RunningApplicationErrorHandler) {
 	_block2, _ := NewRunningApplicationErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("openURL:configuration:completionHandler:"), url, configuration, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("openURL:configuration:completionHandler:"), url, configuration, _block2)
 }
 
 // Opens one or more URLs asynchronously in the specified app using the
@@ -483,7 +483,7 @@ func (w NSWorkspace) OpenURLConfigurationCompletionHandler(url foundation.NSURL,
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (w NSWorkspace) OpenURLsWithApplicationAtURLConfigurationCompletionHandler(urls []foundation.NSURL, applicationURL foundation.NSURL, configuration INSWorkspaceOpenConfiguration, completionHandler RunningApplicationErrorHandler) {
 	_block3, _ := NewRunningApplicationErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("openURLs:withApplicationAtURL:configuration:completionHandler:"), urls, applicationURL, configuration, _block3)
+	objc.Send[struct{}](w.ID, objc.Sel("openURLs:withApplicationAtURL:configuration:completionHandler:"), urls, applicationURL, configuration, _block3)
 }
 
 // Opens the location at the specified URL.
@@ -527,7 +527,7 @@ func (w NSWorkspace) OpenURL(url foundation.NSURL) bool {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (w NSWorkspace) OpenApplicationAtURLConfigurationCompletionHandler(applicationURL foundation.NSURL, configuration INSWorkspaceOpenConfiguration, completionHandler RunningApplicationErrorHandler) {
 	_block2, _ := NewRunningApplicationErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("openApplicationAtURL:configuration:completionHandler:"), applicationURL, configuration, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("openApplicationAtURL:configuration:completionHandler:"), applicationURL, configuration, _block2)
 }
 
 // Hides all applications other than the sender.
@@ -541,7 +541,7 @@ func (w NSWorkspace) OpenApplicationAtURLConfigurationCompletionHandler(applicat
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/hideOtherApplications()
 func (w NSWorkspace) HideOtherApplications() {
-	objc.Send[objc.ID](w.ID, objc.Sel("hideOtherApplications"))
+	objc.Send[struct{}](w.ID, objc.Sel("hideOtherApplications"))
 }
 
 // Activates the Finder, and opens one or more windows selecting the specified
@@ -555,7 +555,7 @@ func (w NSWorkspace) HideOtherApplications() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/activateFileViewerSelecting(_:)
 func (w NSWorkspace) ActivateFileViewerSelectingURLs(fileURLs []foundation.NSURL) {
-	objc.Send[objc.ID](w.ID, objc.Sel("activateFileViewerSelectingURLs:"), objectivec.IObjectSliceToNSArray(fileURLs))
+	objc.Send[struct{}](w.ID, objc.Sel("activateFileViewerSelectingURLs:"), objectivec.IObjectSliceToNSArray(fileURLs))
 }
 
 // Selects the file at the specified path.
@@ -749,11 +749,11 @@ func (w NSWorkspace) URLsForApplicationsWithBundleIdentifier(bundleIdentifier st
 // You can safely call this method from any thread of your app.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/getFileSystemInfo(forPath:isRemovable:isWritable:isUnmountable:description:type:)
-func (w NSWorkspace) GetFileSystemInfoForPathIsRemovableIsWritableIsUnmountableDescriptionType(fullPath string, description *foundation.NSString, fileSystemType *foundation.NSString) (bool, bool, bool, bool) {
+func (w NSWorkspace) GetFileSystemInfoForPathIsRemovableIsWritableIsUnmountableDescriptionType(fullPath string, description *objc.ID, fileSystemType *objc.ID) (bool, bool, bool, bool) {
 	var removableFlag bool
 	var writableFlag bool
 	var unmountableFlag bool
-	rv := objc.Send[bool](w.ID, objc.Sel("getFileSystemInfoForPath:isRemovable:isWritable:isUnmountable:description:type:"), objc.String(fullPath), unsafe.Pointer(&removableFlag), unsafe.Pointer(&writableFlag), unsafe.Pointer(&unmountableFlag), description, fileSystemType)
+	rv := objc.Send[bool](w.ID, objc.Sel("getFileSystemInfoForPath:isRemovable:isWritable:isUnmountable:description:type:"), objc.String(fullPath), unsafe.Pointer(&removableFlag), unsafe.Pointer(&writableFlag), unsafe.Pointer(&unmountableFlag), unsafe.Pointer(description), unsafe.Pointer(fileSystemType))
 	return removableFlag, writableFlag, unmountableFlag, rv
 }
 
@@ -798,7 +798,7 @@ func (w NSWorkspace) IsFilePackageAtPath(fullPath string) bool {
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpenFileAt:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenFileAtURLCompletionHandler(applicationURL foundation.NSURL, url foundation.NSURL, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenFileAtURL:completionHandler:"), applicationURL, url, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenFileAtURL:completionHandler:"), applicationURL, url, _block2)
 }
 
 // Sets the default app to use when opening files of a specific content type.
@@ -818,7 +818,7 @@ func (w NSWorkspace) SetDefaultApplicationAtURLToOpenFileAtURLCompletionHandler(
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpen:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeCompletionHandler(applicationURL foundation.NSURL, contentType uniformtypeidentifiers.UTType, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenContentType:completionHandler:"), applicationURL, contentType, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenContentType:completionHandler:"), applicationURL, contentType, _block2)
 }
 
 // Sets the default app to use when opening files of a specific content type
@@ -839,7 +839,7 @@ func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeCompletionHandle
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpenContentTypeOfFileAt:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURLCompletionHandler(applicationURL foundation.NSURL, url foundation.NSURL, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenContentTypeOfFileAtURL:completionHandler:"), applicationURL, url, _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenContentTypeOfFileAtURL:completionHandler:"), applicationURL, url, _block2)
 }
 
 // Sets the default app to use when opening files of a specific scheme.
@@ -859,7 +859,7 @@ func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURLCompl
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/setDefaultApplication(at:toOpenURLsWithScheme:completion:)
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenURLsWithSchemeCompletionHandler(applicationURL foundation.NSURL, urlScheme string, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenURLsWithScheme:completionHandler:"), applicationURL, objc.String(urlScheme), _block2)
+	objc.Send[struct{}](w.ID, objc.Sel("setDefaultApplicationAtURL:toOpenURLsWithScheme:completionHandler:"), applicationURL, objc.String(urlScheme), _block2)
 }
 
 // Returns an image containing the icon for the specified file.
@@ -1119,7 +1119,7 @@ func (w NSWorkspace) ShowSearchResultsForQueryString(queryString string) bool {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/noteFileSystemChanged(_:)
 func (w NSWorkspace) NoteFileSystemChanged(path string) {
-	objc.Send[objc.ID](w.ID, objc.Sel("noteFileSystemChanged:"), objc.String(path))
+	objc.Send[struct{}](w.ID, objc.Sel("noteFileSystemChanged:"), objc.String(path))
 }
 
 // Requests the system wait for the specified amount of time before turning
@@ -1163,7 +1163,7 @@ func (w NSWorkspace) ExtendPowerOffBy(requested int) int {
 // [init(authorization:)]: https://developer.apple.com/documentation/Foundation/FileManager/init(authorization:)
 func (w NSWorkspace) RequestAuthorizationOfTypeCompletionHandler(type_ NSWorkspaceAuthorizationType, completionHandler WorkspaceAuthorizationErrorHandler) {
 	_block1, _ := NewWorkspaceAuthorizationErrorBlock(completionHandler)
-	objc.Send[objc.ID](w.ID, objc.Sel("requestAuthorizationOfType:completionHandler:"), type_, _block1)
+	objc.Send[struct{}](w.ID, objc.Sel("requestAuthorizationOfType:completionHandler:"), type_, _block1)
 }
 
 // The notification center for workspace notifications.

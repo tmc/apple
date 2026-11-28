@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -182,8 +183,8 @@ type ISSCAMetalLayerClientSession interface {
 	SetBundleShortVersion(value string)
 	BundleVersion() string
 	SetBundleVersion(value string)
-	ClientSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) objectivec.IObject
-	ClientSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out []objectivec.IObject) objectivec.IObject
+	ClientSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out *objc.ID) objectivec.IObject
+	ClientSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out *objc.ID) objectivec.IObject
 	CoreAnalyticsEvent() foundation.INSDictionary
 	DictionaryRepresentation() objectivec.IObject
 	DurationMachContinuousTime() uint64
@@ -275,7 +276,7 @@ func (s SSCAMetalLayerClientSession) _dictionaryRepresentation(representation bo
 	return objectivec.Object{ID: rv}
 }
 func (s SSCAMetalLayerClientSession) _handleResourceSnapshot(snapshot objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_handleResourceSnapshot:"), snapshot)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_handleResourceSnapshot:"), snapshot)
 }
 
 // HandleResourceSnapshot is an exported wrapper for the private method _handleResourceSnapshot.
@@ -310,12 +311,12 @@ func (s SSCAMetalLayerClientSession) MetalLayerSessionForIDTimebaseRatio(id uint
 func (s SSCAMetalLayerClientSession) CanMetalLayerSessionForIDTimebaseRatio() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_metalLayerSessionForID:timebaseRatio:"))
 }
-func (s SSCAMetalLayerClientSession) ClientSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clientSessionFilteredToStartDate:endDate:errorOut:"), date, date2, objectivec.IObjectSliceToNSArray(out))
+func (s SSCAMetalLayerClientSession) ClientSessionFilteredToStartDateEndDateErrorOut(date objectivec.IObject, date2 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clientSessionFilteredToStartDate:endDate:errorOut:"), date, date2, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
-func (s SSCAMetalLayerClientSession) ClientSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clientSessionFilteredToStartMCT:endMCT:errorOut:"), mct, mct2, objectivec.IObjectSliceToNSArray(out))
+func (s SSCAMetalLayerClientSession) ClientSessionFilteredToStartMCTEndMCTErrorOut(mct uint64, mct2 uint64, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("clientSessionFilteredToStartMCT:endMCT:errorOut:"), mct, mct2, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 func (s SSCAMetalLayerClientSession) DictionaryRepresentation() objectivec.IObject {

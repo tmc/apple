@@ -237,7 +237,7 @@ func (d AVDelegatingPlaybackCoordinator) InitWithPlaybackControlDelegate(playbac
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinator/coordinateRateChange(to:options:)
 func (d AVDelegatingPlaybackCoordinator) CoordinateRateChangeToRateOptions(rate float32, options AVDelegatingPlaybackCoordinatorRateChangeOptions) {
-	objc.Send[objc.ID](d.ID, objc.Sel("coordinateRateChangeToRate:options:"), rate, options)
+	objc.Send[struct{}](d.ID, objc.Sel("coordinateRateChangeToRate:options:"), rate, options)
 }
 
 // Coordinates a seek to the specified time for all connected participants.
@@ -253,7 +253,7 @@ func (d AVDelegatingPlaybackCoordinator) CoordinateRateChangeToRateOptions(rate 
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinator/coordinateSeek(to:options:)
 func (d AVDelegatingPlaybackCoordinator) CoordinateSeekToTimeOptions(time coremedia.CMTime, options AVDelegatingPlaybackCoordinatorSeekOptions) {
-	objc.Send[objc.ID](d.ID, objc.Sel("coordinateSeekToTime:options:"), time, options)
+	objc.Send[struct{}](d.ID, objc.Sel("coordinateSeekToTime:options:"), time, options)
 }
 
 // Tells the coordinator to transition to a new item.
@@ -276,7 +276,7 @@ func (d AVDelegatingPlaybackCoordinator) CoordinateSeekToTimeOptions(time coreme
 // [CMTimebaseCreateWithSourceClock(allocator:sourceClock:timebaseOut:)]: https://developer.apple.com/documentation/CoreMedia/CMTimebaseCreateWithSourceClock(allocator:sourceClock:timebaseOut:)
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
 func (d AVDelegatingPlaybackCoordinator) TransitionToItemWithIdentifierProposingInitialTimingBasedOnTimebase(itemIdentifier string, snapshotTimebase coremedia.CMTimebaseRef) {
-	objc.Send[objc.ID](d.ID, objc.Sel("transitionToItemWithIdentifier:proposingInitialTimingBasedOnTimebase:"), objc.String(itemIdentifier), snapshotTimebase)
+	objc.Send[struct{}](d.ID, objc.Sel("transitionToItemWithIdentifier:proposingInitialTimingBasedOnTimebase:"), objc.String(itemIdentifier), snapshotTimebase)
 }
 
 // Tells the coordinator to reissue current play state commands to synchronize
@@ -284,7 +284,7 @@ func (d AVDelegatingPlaybackCoordinator) TransitionToItemWithIdentifierProposing
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVDelegatingPlaybackCoordinator/reapplyCurrentItemStateToPlaybackControlDelegate()
 func (d AVDelegatingPlaybackCoordinator) ReapplyCurrentItemStateToPlaybackControlDelegate() {
-	objc.Send[objc.ID](d.ID, objc.Sel("reapplyCurrentItemStateToPlaybackControlDelegate"))
+	objc.Send[struct{}](d.ID, objc.Sel("reapplyCurrentItemStateToPlaybackControlDelegate"))
 }
 
 // An identifier of the current item.

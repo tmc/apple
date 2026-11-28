@@ -261,7 +261,7 @@ func NewTextBlockWithCoder(coder foundation.INSCoder) NSTextBlock {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/setValue(_:type:for:)
 func (t NSTextBlock) SetValueTypeForDimension(val float64, type_ NSTextBlockValueType, dimension NSTextBlockDimension) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setValue:type:forDimension:"), val, type_, dimension)
+	objc.Send[struct{}](t.ID, objc.Sel("setValue:type:forDimension:"), val, type_, dimension)
 }
 
 // Returns the value of the specified text block dimension.
@@ -299,7 +299,7 @@ func (t NSTextBlock) ValueTypeForDimension(dimension NSTextBlockDimension) NSTex
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/setContentWidth(_:type:)
 func (t NSTextBlock) SetContentWidthType(val float64, type_ NSTextBlockValueType) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setContentWidth:type:"), val, type_)
+	objc.Send[struct{}](t.ID, objc.Sel("setContentWidth:type:"), val, type_)
 }
 
 // Sets the width of a specified edge of a specified layer of the text block.
@@ -314,7 +314,7 @@ func (t NSTextBlock) SetContentWidthType(val float64, type_ NSTextBlockValueType
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/setWidth(_:type:for:edge:)
 func (t NSTextBlock) SetWidthTypeForLayerEdge(val float64, type_ NSTextBlockValueType, layer NSTextBlockLayer, edge foundation.NSRectEdge) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setWidth:type:forLayer:edge:"), val, type_, layer, edge)
+	objc.Send[struct{}](t.ID, objc.Sel("setWidth:type:forLayer:edge:"), val, type_, layer, edge)
 }
 
 // Sets the width of all edges of a specified layer of the text block.
@@ -327,7 +327,7 @@ func (t NSTextBlock) SetWidthTypeForLayerEdge(val float64, type_ NSTextBlockValu
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/setWidth(_:type:for:)
 func (t NSTextBlock) SetWidthTypeForLayer(val float64, type_ NSTextBlockValueType, layer NSTextBlockLayer) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setWidth:type:forLayer:"), val, type_, layer)
+	objc.Send[struct{}](t.ID, objc.Sel("setWidth:type:forLayer:"), val, type_, layer)
 }
 
 // Returns the width of an edge of a specified layer of the text block.
@@ -378,7 +378,7 @@ func (t NSTextBlock) WidthValueTypeForLayerEdge(layer NSTextBlockLayer, edge fou
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/setBorderColor(_:for:)
 func (t NSTextBlock) SetBorderColorForEdge(color INSColor, edge foundation.NSRectEdge) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setBorderColor:forEdge:"), color, edge)
+	objc.Send[struct{}](t.ID, objc.Sel("setBorderColor:forEdge:"), color, edge)
 }
 
 // Sets the color of all borders of the text block.
@@ -392,7 +392,7 @@ func (t NSTextBlock) SetBorderColorForEdge(color INSColor, edge foundation.NSRec
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/setBorderColor(_:)
 func (t NSTextBlock) SetBorderColor(color INSColor) {
-	objc.Send[objc.ID](t.ID, objc.Sel("setBorderColor:"), color)
+	objc.Send[struct{}](t.ID, objc.Sel("setBorderColor:"), color)
 }
 
 // Returns the border color of the specified text block edge.
@@ -482,7 +482,7 @@ func (t NSTextBlock) BoundsRectForContentRectInRectTextContainerCharacterRange(c
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/drawBackground(withFrame:in:characterRange:layoutManager:)
 func (t NSTextBlock) DrawBackgroundWithFrameInViewCharacterRangeLayoutManager(frameRect corefoundation.CGRect, controlView INSView, charRange foundation.NSRange, layoutManager INSLayoutManager) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawBackgroundWithFrame:inView:characterRange:layoutManager:"), frameRect, controlView, charRange, layoutManager)
+	objc.Send[struct{}](t.ID, objc.Sel("drawBackgroundWithFrame:inView:characterRange:layoutManager:"), frameRect, controlView, charRange, layoutManager)
 }
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/init(coder:)
@@ -491,7 +491,7 @@ func (t NSTextBlock) InitWithCoder(coder foundation.INSCoder) NSTextBlock {
 	return rv
 }
 func (t NSTextBlock) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The width of the text block.

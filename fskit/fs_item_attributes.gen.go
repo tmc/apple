@@ -285,10 +285,10 @@ func (i FSItemAttributes) IsValid(attribute FSItemAttribute) bool {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSItem/Attributes/invalidateAllProperties()
 func (i FSItemAttributes) InvalidateAllProperties() {
-	objc.Send[objc.ID](i.ID, objc.Sel("invalidateAllProperties"))
+	objc.Send[struct{}](i.ID, objc.Sel("invalidateAllProperties"))
 }
 func (i FSItemAttributes) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The item’s file identifier.

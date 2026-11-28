@@ -390,7 +390,7 @@ func NewTTSSpeechManager() TTSSpeechManager {
 }
 
 func (t TTSSpeechManager) __speechJobFinished(finished objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("__speechJobFinished:"), finished)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("__speechJobFinished:"), finished)
 }
 
 // SpeechJobFinished is an exported wrapper for the private method __speechJobFinished.
@@ -408,13 +408,13 @@ func (t TTSSpeechManager) CanSpeechJobFinished() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("__speechJobFinished:"))
 }
 func (t TTSSpeechManager) _clearSpeechQueue() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_clearSpeechQueue"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_clearSpeechQueue"))
 }
 func (t TTSSpeechManager) _continueSpeaking() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_continueSpeaking"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_continueSpeaking"))
 }
 func (t TTSSpeechManager) _didBeginInterruption() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_didBeginInterruption"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_didBeginInterruption"))
 }
 
 // DidBeginInterruption is an exported wrapper for the private method _didBeginInterruption.
@@ -432,7 +432,7 @@ func (t TTSSpeechManager) CanDidBeginInterruption() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_didBeginInterruption"))
 }
 func (t TTSSpeechManager) _didEndInterruption() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_didEndInterruption"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_didEndInterruption"))
 }
 
 // DidEndInterruption is an exported wrapper for the private method _didEndInterruption.
@@ -450,7 +450,7 @@ func (t TTSSpeechManager) CanDidEndInterruption() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_didEndInterruption"))
 }
 func (t TTSSpeechManager) _dispatchSpeechAction(action objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_dispatchSpeechAction:"), action)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_dispatchSpeechAction:"), action)
 }
 func (t TTSSpeechManager) _enqueueSelectorOnSpeechThreadObjectWaitUntilDone(thread objc.SEL, object objectivec.IObject, done bool) bool {
 	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("_enqueueSelectorOnSpeechThread:object:waitUntilDone:"), thread, object, done)
@@ -471,16 +471,16 @@ func (t TTSSpeechManager) CanEnqueueSelectorOnSpeechThreadObjectWaitUntilDone() 
 	return objc.RespondsToSelector(t.ID, objc.Sel("_enqueueSelectorOnSpeechThread:object:waitUntilDone:"))
 }
 func (t TTSSpeechManager) _handleAudioInterruption(interruption objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_handleAudioInterruption:"), interruption)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_handleAudioInterruption:"), interruption)
 }
 func (t TTSSpeechManager) _handleMediaServicesWereLost(lost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_handleMediaServicesWereLost:"), lost)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_handleMediaServicesWereLost:"), lost)
 }
 func (t TTSSpeechManager) _handleMediaServicesWereReset(reset objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_handleMediaServicesWereReset:"), reset)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_handleMediaServicesWereReset:"), reset)
 }
 func (t TTSSpeechManager) _initialize() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_initialize"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_initialize"))
 }
 
 // Initialize is an exported wrapper for the private method _initialize.
@@ -498,10 +498,10 @@ func (t TTSSpeechManager) CanInitialize() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_initialize"))
 }
 func (t TTSSpeechManager) _isSpeaking(speaking objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_isSpeaking:"), speaking)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_isSpeaking:"), speaking)
 }
 func (t TTSSpeechManager) _pauseSpeaking(speaking objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_pauseSpeaking:"), speaking)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_pauseSpeaking:"), speaking)
 }
 func (t TTSSpeechManager) _phonemeSubstitutionsForAction(action objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_phonemeSubstitutionsForAction:"), action)
@@ -522,7 +522,7 @@ func (t TTSSpeechManager) CanPhonemeSubstitutionsForAction() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_phonemeSubstitutionsForAction:"))
 }
 func (t TTSSpeechManager) _processAudioBufferCallback(callback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_processAudioBufferCallback:"), callback)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_processAudioBufferCallback:"), callback)
 }
 
 // ProcessAudioBufferCallback is an exported wrapper for the private method _processAudioBufferCallback.
@@ -540,7 +540,7 @@ func (t TTSSpeechManager) CanProcessAudioBufferCallback() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_processAudioBufferCallback:"))
 }
 func (t TTSSpeechManager) _processDidContinueCallback(callback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_processDidContinueCallback:"), callback)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_processDidContinueCallback:"), callback)
 }
 
 // ProcessDidContinueCallback is an exported wrapper for the private method _processDidContinueCallback.
@@ -558,7 +558,7 @@ func (t TTSSpeechManager) CanProcessDidContinueCallback() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_processDidContinueCallback:"))
 }
 func (t TTSSpeechManager) _processDidEncounterMarker(marker objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_processDidEncounterMarker:"), marker)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_processDidEncounterMarker:"), marker)
 }
 
 // ProcessDidEncounterMarker is an exported wrapper for the private method _processDidEncounterMarker.
@@ -576,7 +576,7 @@ func (t TTSSpeechManager) CanProcessDidEncounterMarker() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_processDidEncounterMarker:"))
 }
 func (t TTSSpeechManager) _processDidPauseCallback(callback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_processDidPauseCallback:"), callback)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_processDidPauseCallback:"), callback)
 }
 
 // ProcessDidPauseCallback is an exported wrapper for the private method _processDidPauseCallback.
@@ -594,7 +594,7 @@ func (t TTSSpeechManager) CanProcessDidPauseCallback() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_processDidPauseCallback:"))
 }
 func (t TTSSpeechManager) _processDidStartCallback(callback objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_processDidStartCallback:"), callback)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_processDidStartCallback:"), callback)
 }
 
 // ProcessDidStartCallback is an exported wrapper for the private method _processDidStartCallback.
@@ -612,7 +612,7 @@ func (t TTSSpeechManager) CanProcessDidStartCallback() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_processDidStartCallback:"))
 }
 func (t TTSSpeechManager) _processWillSpeechRange(range_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_processWillSpeechRange:"), range_)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_processWillSpeechRange:"), range_)
 }
 
 // ProcessWillSpeechRange is an exported wrapper for the private method _processWillSpeechRange.
@@ -630,7 +630,7 @@ func (t TTSSpeechManager) CanProcessWillSpeechRange() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_processWillSpeechRange:"))
 }
 func (t TTSSpeechManager) _resetInterruptionTracking() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_resetInterruptionTracking"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_resetInterruptionTracking"))
 }
 
 // ResetInterruptionTracking is an exported wrapper for the private method _resetInterruptionTracking.
@@ -648,7 +648,7 @@ func (t TTSSpeechManager) CanResetInterruptionTracking() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_resetInterruptionTracking"))
 }
 func (t TTSSpeechManager) _setVoiceForActionSnippet(action objectivec.IObject, snippet objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_setVoiceForAction:snippet:"), action, snippet)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_setVoiceForAction:snippet:"), action, snippet)
 }
 
 // SetVoiceForActionSnippet is an exported wrapper for the private method _setVoiceForActionSnippet.
@@ -666,7 +666,7 @@ func (t TTSSpeechManager) CanSetVoiceForActionSnippet() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_setVoiceForAction:snippet:"))
 }
 func (t TTSSpeechManager) _speechJobFinishedAction(finished bool, action objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_speechJobFinished:action:"), finished, action)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_speechJobFinished:action:"), finished, action)
 }
 
 // SpeechJobFinishedAction is an exported wrapper for the private method _speechJobFinishedAction.
@@ -684,7 +684,7 @@ func (t TTSSpeechManager) CanSpeechJobFinishedAction() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_speechJobFinished:action:"))
 }
 func (t TTSSpeechManager) _startNextSpeechJob() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_startNextSpeechJob"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_startNextSpeechJob"))
 }
 
 // StartNextSpeechJob is an exported wrapper for the private method _startNextSpeechJob.
@@ -702,13 +702,13 @@ func (t TTSSpeechManager) CanStartNextSpeechJob() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_startNextSpeechJob"))
 }
 func (t TTSSpeechManager) _stopSpeaking(speaking objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_stopSpeaking:"), speaking)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_stopSpeaking:"), speaking)
 }
 func (t TTSSpeechManager) _tearDown() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_tearDown"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_tearDown"))
 }
 func (t TTSSpeechManager) _updateAudioSessionProperties() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_updateAudioSessionProperties"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_updateAudioSessionProperties"))
 }
 
 // UpdateAudioSessionProperties is an exported wrapper for the private method _updateAudioSessionProperties.
@@ -726,7 +726,7 @@ func (t TTSSpeechManager) CanUpdateAudioSessionProperties() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_updateAudioSessionProperties"))
 }
 func (t TTSSpeechManager) _updateAuxiliarySession() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_updateAuxiliarySession"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_updateAuxiliarySession"))
 }
 
 // UpdateAuxiliarySession is an exported wrapper for the private method _updateAuxiliarySession.
@@ -744,7 +744,7 @@ func (t TTSSpeechManager) CanUpdateAuxiliarySession() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_updateAuxiliarySession"))
 }
 func (t TTSSpeechManager) _updateUserSubstitutions() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_updateUserSubstitutions"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_updateUserSubstitutions"))
 }
 
 // UpdateUserSubstitutions is an exported wrapper for the private method _updateUserSubstitutions.
@@ -762,60 +762,60 @@ func (t TTSSpeechManager) CanUpdateUserSubstitutions() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_updateUserSubstitutions"))
 }
 func (t TTSSpeechManager) ClearSpeechQueue() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("clearSpeechQueue"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("clearSpeechQueue"))
 }
 func (t TTSSpeechManager) ContinueSpeaking() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("continueSpeaking"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("continueSpeaking"))
 }
 func (t TTSSpeechManager) DispatchSpeechAction(action objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("dispatchSpeechAction:"), action)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("dispatchSpeechAction:"), action)
 }
 func (t TTSSpeechManager) ExternalVoiceIdentifierUsedForLanguage(language objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("externalVoiceIdentifierUsedForLanguage:"), language)
 	return objectivec.Object{ID: rv}
 }
 func (t TTSSpeechManager) HandleAudioInterruption(interruption objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("handleAudioInterruption:"), interruption)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleAudioInterruption:"), interruption)
 }
 func (t TTSSpeechManager) HandleAudioSessionObservers(observers bool) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("handleAudioSessionObservers:"), observers)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleAudioSessionObservers:"), observers)
 }
 func (t TTSSpeechManager) HandleMediaServicesWereLost(lost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("handleMediaServicesWereLost:"), lost)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleMediaServicesWereLost:"), lost)
 }
 func (t TTSSpeechManager) HandleMediaServicesWereReset(reset objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("handleMediaServicesWereReset:"), reset)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleMediaServicesWereReset:"), reset)
 }
 func (t TTSSpeechManager) PauseSpeaking(speaking int64) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("pauseSpeaking:"), speaking)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("pauseSpeaking:"), speaking)
 }
 func (t TTSSpeechManager) SetRequestWillStart(start VoidHandler) {
 	_block0, _ := NewVoidBlock(start)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setRequestWillStart:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setRequestWillStart:"), _block0)
 }
 func (t TTSSpeechManager) SpeechSynthesizerDidContinueSpeakingRequest(synthesizer objectivec.IObject, request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("speechSynthesizer:didContinueSpeakingRequest:"), synthesizer, request)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speechSynthesizer:didContinueSpeakingRequest:"), synthesizer, request)
 }
 func (t TTSSpeechManager) SpeechSynthesizerDidEncounterMarkerForRequest(synthesizer objectivec.IObject, marker objectivec.IObject, request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("speechSynthesizer:didEncounterMarker:forRequest:"), synthesizer, marker, request)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speechSynthesizer:didEncounterMarker:forRequest:"), synthesizer, marker, request)
 }
 func (t TTSSpeechManager) SpeechSynthesizerDidFinishSpeakingRequestSuccessfullyWithError(synthesizer objectivec.IObject, request objectivec.IObject, successfully bool, error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("speechSynthesizer:didFinishSpeakingRequest:successfully:withError:"), synthesizer, request, successfully, error_)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speechSynthesizer:didFinishSpeakingRequest:successfully:withError:"), synthesizer, request, successfully, error_)
 }
 func (t TTSSpeechManager) SpeechSynthesizerDidPauseSpeakingRequest(synthesizer objectivec.IObject, request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("speechSynthesizer:didPauseSpeakingRequest:"), synthesizer, request)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speechSynthesizer:didPauseSpeakingRequest:"), synthesizer, request)
 }
 func (t TTSSpeechManager) SpeechSynthesizerDidStartSpeakingRequest(synthesizer objectivec.IObject, request objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("speechSynthesizer:didStartSpeakingRequest:"), synthesizer, request)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speechSynthesizer:didStartSpeakingRequest:"), synthesizer, request)
 }
 func (t TTSSpeechManager) StopSpeaking() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stopSpeaking"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stopSpeaking"))
 }
 func (t TTSSpeechManager) StopSpeakingWithSpeaking(speaking int64) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stopSpeaking:"), speaking)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stopSpeaking:"), speaking)
 }
 func (t TTSSpeechManager) TearDown() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("tearDown"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("tearDown"))
 }
 func (t TTSSpeechManager) VoiceIdentifierUsedForLanguage(language objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceIdentifierUsedForLanguage:"), language)
@@ -942,13 +942,13 @@ func (_TTSSpeechManagerClass TTSSpeechManagerClass) SpellOutMarkupStringString(s
 }
 func (_TTSSpeechManagerClass TTSSpeechManagerClass) Test_actionStartTap(tap VoidHandler) {
 	_block0, _ := NewVoidBlock(tap)
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSpeechManagerClass.class), objc.Sel("test_actionStartTap:"), _block0)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSpeechManagerClass.class), objc.Sel("test_actionStartTap:"), _block0)
 }
 func (_TTSSpeechManagerClass TTSSpeechManagerClass) Test_setAvailableVoices(voices objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSpeechManagerClass.class), objc.Sel("test_setAvailableVoices:"), voices)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSpeechManagerClass.class), objc.Sel("test_setAvailableVoices:"), voices)
 }
 func (_TTSSpeechManagerClass TTSSpeechManagerClass) Test_setUnitTestMode(mode bool) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSSpeechManagerClass.class), objc.Sel("test_setUnitTestMode:"), mode)
+	objc.SendIfResponds[struct{}](objc.ID(_TTSSpeechManagerClass.class), objc.Sel("test_setUnitTestMode:"), mode)
 }
 
 func (t TTSSpeechManager) AudioDeactivatorTimer() unsafe.Pointer {

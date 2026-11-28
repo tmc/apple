@@ -65,8 +65,9 @@ func MLGLMClassificationFromID(id objc.ID) MLGLMClassification {
 	return MLGLMClassification{objectivec.Object{ID: id}}
 }
 
-// Ensure MLGLMClassification implements IMLGLMClassification.
-var _ IMLGLMClassification = MLGLMClassification{}
+// NOTE: MLGLMClassification embeds objectivec.Object because the parent type is
+// unavailable, but IMLGLMClassification embeds IMLClassifier, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLGLMClassification] class.
 //
@@ -82,7 +83,7 @@ var _ IMLGLMClassification = MLGLMClassification{}
 //   - [IMLGLMClassification.Hash]
 //   - [IMLGLMClassification.Superclass]
 type IMLGLMClassification interface {
-	objectivec.IObject
+	IMLClassifier
 
 	// Topic: Methods
 

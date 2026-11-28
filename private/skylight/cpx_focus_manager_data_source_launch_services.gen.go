@@ -54,6 +54,7 @@ func (cc CPXFocusManagerDataSourceLaunchServicesClass) Alloc() CPXFocusManagerDa
 //   - [CPXFocusManagerDataSourceLaunchServices.IsProcessToBringForwardAtNextCheckin]
 //   - [CPXFocusManagerDataSourceLaunchServices.KeyThiefConnectionID]
 //   - [CPXFocusManagerDataSourceLaunchServices.RemoveFromPermittedFrontList]
+//   - [CPXFocusManagerDataSourceLaunchServices.SetFrontmostProcess]
 //   - [CPXFocusManagerDataSourceLaunchServices.SetKeyThiefConnectionID]
 //   - [CPXFocusManagerDataSourceLaunchServices.SetProcessToBringForwardAtNextCheckin]
 //   - [CPXFocusManagerDataSourceLaunchServices.InitWithLaunchServicesProviderProcessManager]
@@ -85,6 +86,7 @@ var _ ICPXFocusManagerDataSourceLaunchServices = CPXFocusManagerDataSourceLaunch
 //   - [ICPXFocusManagerDataSourceLaunchServices.IsProcessToBringForwardAtNextCheckin]
 //   - [ICPXFocusManagerDataSourceLaunchServices.KeyThiefConnectionID]
 //   - [ICPXFocusManagerDataSourceLaunchServices.RemoveFromPermittedFrontList]
+//   - [ICPXFocusManagerDataSourceLaunchServices.SetFrontmostProcess]
 //   - [ICPXFocusManagerDataSourceLaunchServices.SetKeyThiefConnectionID]
 //   - [ICPXFocusManagerDataSourceLaunchServices.SetProcessToBringForwardAtNextCheckin]
 //   - [ICPXFocusManagerDataSourceLaunchServices.InitWithLaunchServicesProviderProcessManager]
@@ -105,6 +107,7 @@ type ICPXFocusManagerDataSourceLaunchServices interface {
 	IsProcessToBringForwardAtNextCheckin(checkin CPSProcessSerNum) bool
 	KeyThiefConnectionID() uint32
 	RemoveFromPermittedFrontList(list CPSProcessSerNum) int16
+	SetFrontmostProcess(process *CPSProcessRec) int16
 	SetKeyThiefConnectionID(id uint32)
 	SetProcessToBringForwardAtNextCheckin(checkin CPSProcessSerNum) int32
 	InitWithLaunchServicesProviderProcessManager(provider objectivec.IObject, manager objectivec.IObject) CPXFocusManagerDataSourceLaunchServices
@@ -144,7 +147,7 @@ func (c CPXFocusManagerDataSourceLaunchServices) AddToPermittedFrontList(list CP
 	return rv
 }
 func (c CPXFocusManagerDataSourceLaunchServices) AppendDescriptionToStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("appendDescriptionToStream:"), stream)
 }
 func (c CPXFocusManagerDataSourceLaunchServices) GetProcessToBringForwardAtNextCheckin(checkin *CPSProcessSerNum) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("getProcessToBringForwardAtNextCheckin:"), unsafe.Pointer(checkin))
@@ -166,8 +169,12 @@ func (c CPXFocusManagerDataSourceLaunchServices) RemoveFromPermittedFrontList(li
 	rv := objc.SendIfResponds[int16](c.ID, objc.Sel("removeFromPermittedFrontList:"), list)
 	return rv
 }
+func (c CPXFocusManagerDataSourceLaunchServices) SetFrontmostProcess(process *CPSProcessRec) int16 {
+	rv := objc.SendIfResponds[int16](c.ID, objc.Sel("setFrontmostProcess:"), unsafe.Pointer(process))
+	return rv
+}
 func (c CPXFocusManagerDataSourceLaunchServices) SetKeyThiefConnectionID(id uint32) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setKeyThiefConnectionID:"), id)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setKeyThiefConnectionID:"), id)
 }
 func (c CPXFocusManagerDataSourceLaunchServices) SetProcessToBringForwardAtNextCheckin(checkin CPSProcessSerNum) int32 {
 	rv := objc.SendIfResponds[int32](c.ID, objc.Sel("setProcessToBringForwardAtNextCheckin:"), checkin)

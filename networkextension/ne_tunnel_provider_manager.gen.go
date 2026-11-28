@@ -370,7 +370,7 @@ func (t NETunnelProviderManager) CopyAppRules() []NEAppRule {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (_NETunnelProviderManagerClass NETunnelProviderManagerClass) LoadAllFromPreferencesWithCompletionHandler(completionHandler NETunnelProviderManagerArrayErrorHandler) {
 	_block0, _ := NewNETunnelProviderManagerArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NETunnelProviderManagerClass.class), objc.Sel("loadAllFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_NETunnelProviderManagerClass.class), objc.Sel("loadAllFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Returns a tunnel provider manager for managing a per-app VPN configuration.

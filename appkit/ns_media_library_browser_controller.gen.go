@@ -220,7 +220,7 @@ func NewMediaLibraryBrowserController() NSMediaLibraryBrowserController {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMediaLibraryBrowserController/togglePanel(_:)
 func (m NSMediaLibraryBrowserController) TogglePanel(sender objectivec.IObject) {
-	objc.Send[objc.ID](m.ID, objc.Sel("togglePanel:"), sender)
+	objc.Send[struct{}](m.ID, objc.Sel("togglePanel:"), sender)
 }
 
 // The frame, in global coordinates, used to display the Media Library Browser

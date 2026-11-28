@@ -297,7 +297,7 @@ func (r SKReferenceNode) InitWithFileNamed(fileName string) SKReferenceNode {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKReferenceNode/resolve()
 func (r SKReferenceNode) ResolveReferenceNode() {
-	objc.Send[objc.ID](r.ID, objc.Sel("resolveReferenceNode"))
+	objc.Send[struct{}](r.ID, objc.Sel("resolveReferenceNode"))
 }
 
 // A method called by SpriteKit after the reference node’s contents are
@@ -313,7 +313,7 @@ func (r SKReferenceNode) ResolveReferenceNode() {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKReferenceNode/didLoad(_:)
 func (r SKReferenceNode) DidLoadReferenceNode(node ISKNode) {
-	objc.Send[objc.ID](r.ID, objc.Sel("didLoadReferenceNode:"), node)
+	objc.Send[struct{}](r.ID, objc.Sel("didLoadReferenceNode:"), node)
 }
 
 // Creates a reference node from a URL.

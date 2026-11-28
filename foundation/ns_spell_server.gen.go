@@ -186,7 +186,7 @@ func (s NSSpellServer) RegisterLanguageByVendor(language string, vendor string) 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSSpellServer/run()
 func (s NSSpellServer) Run() {
-	objc.Send[objc.ID](s.ID, objc.Sel("run"))
+	objc.Send[struct{}](s.ID, objc.Sel("run"))
 }
 
 // Indicates whether a given word is in the user’s list of learned words or

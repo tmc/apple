@@ -372,7 +372,7 @@ func NewAudioEngine() AVAudioEngine {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/attach(_:)
 func (a AVAudioEngine) AttachNode(node IAVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("attachNode:"), node)
+	objc.Send[struct{}](a.ID, objc.Sel("attachNode:"), node)
 }
 
 // Detaches an audio node from the audio engine.
@@ -386,7 +386,7 @@ func (a AVAudioEngine) AttachNode(node IAVAudioNode) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/detach(_:)
 func (a AVAudioEngine) DetachNode(node IAVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("detachNode:"), node)
+	objc.Send[struct{}](a.ID, objc.Sel("detachNode:"), node)
 }
 
 // Establishes a connection between two nodes.
@@ -409,7 +409,7 @@ func (a AVAudioEngine) DetachNode(node IAVAudioNode) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/connect(_:to:format:)
 func (a AVAudioEngine) ConnectToFormat(node1 IAVAudioNode, node2 IAVAudioNode, format IAVAudioFormat) {
-	objc.Send[objc.ID](a.ID, objc.Sel("connect:to:format:"), node1, node2, format)
+	objc.Send[struct{}](a.ID, objc.Sel("connect:to:format:"), node1, node2, format)
 }
 
 // Establishes a connection between two nodes, specifying the input and output
@@ -436,7 +436,7 @@ func (a AVAudioEngine) ConnectToFormat(node1 IAVAudioNode, node2 IAVAudioNode, f
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/connect(_:to:fromBus:toBus:format:)
 func (a AVAudioEngine) ConnectToFromBusToBusFormat(node1 IAVAudioNode, node2 IAVAudioNode, bus1 AVAudioNodeBus, bus2 AVAudioNodeBus, format IAVAudioFormat) {
-	objc.Send[objc.ID](a.ID, objc.Sel("connect:to:fromBus:toBus:format:"), node1, node2, bus1, bus2, format)
+	objc.Send[struct{}](a.ID, objc.Sel("connect:to:fromBus:toBus:format:"), node1, node2, bus1, bus2, format)
 }
 
 // Removes all input connections of the node.
@@ -449,7 +449,7 @@ func (a AVAudioEngine) ConnectToFromBusToBusFormat(node1 IAVAudioNode, node2 IAV
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectNodeInput(_:)
 func (a AVAudioEngine) DisconnectNodeInput(node IAVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectNodeInput:"), node)
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectNodeInput:"), node)
 }
 
 // Removes the input connection of a node on the specified bus.
@@ -460,7 +460,7 @@ func (a AVAudioEngine) DisconnectNodeInput(node IAVAudioNode) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectNodeInput(_:bus:)
 func (a AVAudioEngine) DisconnectNodeInputBus(node IAVAudioNode, bus AVAudioNodeBus) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectNodeInput:bus:"), node, bus)
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectNodeInput:bus:"), node, bus)
 }
 
 // Removes all output connections of a node.
@@ -469,7 +469,7 @@ func (a AVAudioEngine) DisconnectNodeInputBus(node IAVAudioNode, bus AVAudioNode
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectNodeOutput(_:)
 func (a AVAudioEngine) DisconnectNodeOutput(node IAVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectNodeOutput:"), node)
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectNodeOutput:"), node)
 }
 
 // Removes the output connection of a node on the specified bus.
@@ -480,7 +480,7 @@ func (a AVAudioEngine) DisconnectNodeOutput(node IAVAudioNode) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectNodeOutput(_:bus:)
 func (a AVAudioEngine) DisconnectNodeOutputBus(node IAVAudioNode, bus AVAudioNodeBus) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectNodeOutput:bus:"), node, bus)
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectNodeOutput:bus:"), node, bus)
 }
 
 // Establishes a MIDI connection between two nodes.
@@ -517,7 +517,7 @@ func (a AVAudioEngine) DisconnectNodeOutputBus(node IAVAudioNode, bus AVAudioNod
 // [kAudioUnitType_MusicEffect]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitType_MusicEffect
 func (a AVAudioEngine) ConnectMIDIToFormatEventListBlock(sourceNode IAVAudioNode, destinationNode IAVAudioNode, format IAVAudioFormat, tapBlock ErrorHandler) {
 	_block3, _ := NewErrorBlock(tapBlock)
-	objc.Send[objc.ID](a.ID, objc.Sel("connectMIDI:to:format:eventListBlock:"), sourceNode, destinationNode, format, _block3)
+	objc.Send[struct{}](a.ID, objc.Sel("connectMIDI:to:format:eventListBlock:"), sourceNode, destinationNode, format, _block3)
 }
 
 // Establishes a MIDI connection between a source node and multiple
@@ -559,7 +559,7 @@ func (a AVAudioEngine) ConnectMIDIToFormatEventListBlock(sourceNode IAVAudioNode
 // [kAudioUnitType_MusicEffect]: https://developer.apple.com/documentation/AudioToolbox/kAudioUnitType_MusicEffect
 func (a AVAudioEngine) ConnectMIDIToNodesFormatEventListBlock(sourceNode IAVAudioNode, destinationNodes []AVAudioNode, format IAVAudioFormat, tapBlock ErrorHandler) {
 	_block3, _ := NewErrorBlock(tapBlock)
-	objc.Send[objc.ID](a.ID, objc.Sel("connectMIDI:toNodes:format:eventListBlock:"), sourceNode, destinationNodes, format, _block3)
+	objc.Send[struct{}](a.ID, objc.Sel("connectMIDI:toNodes:format:eventListBlock:"), sourceNode, destinationNodes, format, _block3)
 }
 
 // Removes a MIDI connection between two nodes.
@@ -570,7 +570,7 @@ func (a AVAudioEngine) ConnectMIDIToNodesFormatEventListBlock(sourceNode IAVAudi
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectMIDI(_:from:)-1kssy
 func (a AVAudioEngine) DisconnectMIDIFrom(sourceNode IAVAudioNode, destinationNode IAVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectMIDI:from:"), sourceNode, destinationNode)
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectMIDI:from:"), sourceNode, destinationNode)
 }
 
 // Removes a MIDI connection between one source node and multiple destination
@@ -582,7 +582,7 @@ func (a AVAudioEngine) DisconnectMIDIFrom(sourceNode IAVAudioNode, destinationNo
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectMIDI(_:from:)-7oaab
 func (a AVAudioEngine) DisconnectMIDIFromNodes(sourceNode IAVAudioNode, destinationNodes []AVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectMIDI:fromNodes:"), sourceNode, objectivec.IObjectSliceToNSArray(destinationNodes))
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectMIDI:fromNodes:"), sourceNode, objectivec.IObjectSliceToNSArray(destinationNodes))
 }
 
 // Disconnects all input MIDI connections from a node.
@@ -591,7 +591,7 @@ func (a AVAudioEngine) DisconnectMIDIFromNodes(sourceNode IAVAudioNode, destinat
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectMIDIInput(_:)
 func (a AVAudioEngine) DisconnectMIDIInput(node IAVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectMIDIInput:"), node)
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectMIDIInput:"), node)
 }
 
 // Disconnects all output MIDI connections from a node.
@@ -600,7 +600,7 @@ func (a AVAudioEngine) DisconnectMIDIInput(node IAVAudioNode) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disconnectMIDIOutput(_:)
 func (a AVAudioEngine) DisconnectMIDIOutput(node IAVAudioNode) {
-	objc.Send[objc.ID](a.ID, objc.Sel("disconnectMIDIOutput:"), node)
+	objc.Send[struct{}](a.ID, objc.Sel("disconnectMIDIOutput:"), node)
 }
 
 // Prepares the audio engine for starting.
@@ -612,7 +612,7 @@ func (a AVAudioEngine) DisconnectMIDIOutput(node IAVAudioNode) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/prepare()
 func (a AVAudioEngine) Prepare() {
-	objc.Send[objc.ID](a.ID, objc.Sel("prepare"))
+	objc.Send[struct{}](a.ID, objc.Sel("prepare"))
 }
 
 // Starts the audio engine.
@@ -659,7 +659,7 @@ func (a AVAudioEngine) StartAndReturnError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/pause()
 func (a AVAudioEngine) Pause() {
-	objc.Send[objc.ID](a.ID, objc.Sel("pause"))
+	objc.Send[struct{}](a.ID, objc.Sel("pause"))
 }
 
 // Stops the audio engine and releases any previously prepared resources.
@@ -673,7 +673,7 @@ func (a AVAudioEngine) Pause() {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/stop()
 func (a AVAudioEngine) Stop() {
-	objc.Send[objc.ID](a.ID, objc.Sel("stop"))
+	objc.Send[struct{}](a.ID, objc.Sel("stop"))
 }
 
 // Resets all audio nodes in the audio engine.
@@ -685,7 +685,7 @@ func (a AVAudioEngine) Stop() {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/reset()
 func (a AVAudioEngine) Reset() {
-	objc.Send[objc.ID](a.ID, objc.Sel("reset"))
+	objc.Send[struct{}](a.ID, objc.Sel("reset"))
 }
 
 // Sets the engine to operate in manual rendering mode with the render format
@@ -727,7 +727,7 @@ func (a AVAudioEngine) EnableManualRenderingModeFormatMaximumFrameCountError(mod
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/disableManualRenderingMode()
 func (a AVAudioEngine) DisableManualRenderingMode() {
-	objc.Send[objc.ID](a.ID, objc.Sel("disableManualRenderingMode"))
+	objc.Send[struct{}](a.ID, objc.Sel("disableManualRenderingMode"))
 }
 
 // Makes a render call to the engine operating in the offline manual rendering
@@ -779,7 +779,7 @@ func (a AVAudioEngine) RenderOfflineToBufferError(numberOfFrames AVAudioFrameCou
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioEngine/connect(_:to:fromBus:format:)
 func (a AVAudioEngine) ConnectToConnectionPointsFromBusFormat(sourceNode IAVAudioNode, destNodes []AVAudioConnectionPoint, sourceBus AVAudioNodeBus, format IAVAudioFormat) {
-	objc.Send[objc.ID](a.ID, objc.Sel("connect:toConnectionPoints:fromBus:format:"), sourceNode, objectivec.IObjectSliceToNSArray(destNodes), sourceBus, format)
+	objc.Send[struct{}](a.ID, objc.Sel("connect:toConnectionPoints:fromBus:format:"), sourceNode, objectivec.IObjectSliceToNSArray(destNodes), sourceBus, format)
 }
 
 // Returns connection information about a node’s input bus.

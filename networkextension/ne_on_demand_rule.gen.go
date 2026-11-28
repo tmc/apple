@@ -168,7 +168,7 @@ func NewOnDemandRule() NEOnDemandRule {
 }
 
 func (o NEOnDemandRule) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](o.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](o.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // DNS search domains that identify a network.

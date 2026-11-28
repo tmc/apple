@@ -127,7 +127,7 @@ func NewHTTPBackendXPCWithURL(url foundation.NSURL) HTTPBackendXPC {
 }
 
 func (h HTTPBackendXPC) AddToURLWithUserPassword(user objectivec.IObject, password objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](h.ID, objc.Sel("addToURLWithUser:password:"), user, password)
+	objc.SendIfResponds[struct{}](h.ID, objc.Sel("addToURLWithUser:password:"), user, password)
 }
 func (h HTTPBackendXPC) AskForPasswordUsingGUI() bool {
 	rv := objc.SendIfResponds[bool](h.ID, objc.Sel("askForPasswordUsingGUI"))
@@ -138,10 +138,10 @@ func (h HTTPBackendXPC) AskForPasswordUsingTTY() bool {
 	return rv
 }
 func (h HTTPBackendXPC) CreateBackend() {
-	objc.SendIfResponds[objc.ID](h.ID, objc.Sel("createBackend"))
+	objc.SendIfResponds[struct{}](h.ID, objc.Sel("createBackend"))
 }
 func (h HTTPBackendXPC) CreateBackendWithSize(size uint64) {
-	objc.SendIfResponds[objc.ID](h.ID, objc.Sel("createBackendWithSize:"), size)
+	objc.SendIfResponds[struct{}](h.ID, objc.Sel("createBackendWithSize:"), size)
 }
 func (h HTTPBackendXPC) LookupPasswordInKeychainWithRealm(realm objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](h.ID, objc.Sel("lookupPasswordInKeychainWithRealm:"), realm)

@@ -112,12 +112,12 @@ func NewStateResourceList() MPSStateResourceList {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateResourceList/appendBuffer(_:)
 func (s MPSStateResourceList) AppendBuffer(size uint) {
-	objc.Send[objc.ID](s.ID, objc.Sel("appendBuffer:"), size)
+	objc.Send[struct{}](s.ID, objc.Sel("appendBuffer:"), size)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateResourceList/appendTexture(_:)
 func (s MPSStateResourceList) AppendTexture(descriptor metal.MTLTextureDescriptor) {
-	objc.Send[objc.ID](s.ID, objc.Sel("appendTexture:"), descriptor)
+	objc.Send[struct{}](s.ID, objc.Sel("appendTexture:"), descriptor)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSStateResourceList/resourceList

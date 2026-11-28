@@ -178,7 +178,7 @@ func NewMonitoringEvent() CLMonitoringEvent {
 }
 
 func (m CLMonitoringEvent) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether the app receives accuracy-limited

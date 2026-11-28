@@ -223,7 +223,7 @@ func (i MPSImageNormalizedHistogram) InitWithDeviceHistogramInfo(device metal.MT
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/encode(to:sourceTexture:minmaxTexture:histogram:histogramOffset:)
 func (i MPSImageNormalizedHistogram) EncodeToCommandBufferSourceTextureMinmaxTextureHistogramHistogramOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, minmaxTexture metal.MTLTexture, histogram metal.MTLBuffer, histogramOffset uint) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:minmaxTexture:histogram:histogramOffset:"), commandBuffer, source, minmaxTexture, histogram, histogramOffset)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:minmaxTexture:histogram:histogramOffset:"), commandBuffer, source, minmaxTexture, histogram, histogramOffset)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageNormalizedHistogram/histogramSize(forSourceFormat:)

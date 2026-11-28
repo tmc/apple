@@ -187,7 +187,7 @@ func NewAVSpeechSynthesizer() AVSpeechSynthesizer {
 }
 
 func (a AVSpeechSynthesizer) _applyWebKitBehaviors() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("_applyWebKitBehaviors"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_applyWebKitBehaviors"))
 }
 
 // ApplyWebKitBehaviors is an exported wrapper for the private method _applyWebKitBehaviors.
@@ -223,7 +223,7 @@ func (a AVSpeechSynthesizer) CanConvertBoundary() bool {
 	return objc.RespondsToSelector(a.ID, objc.Sel("_convertBoundary:"))
 }
 func (a AVSpeechSynthesizer) _enqueueNextJob() {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("_enqueueNextJob"))
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_enqueueNextJob"))
 }
 
 // EnqueueNextJob is an exported wrapper for the private method _enqueueNextJob.
@@ -241,7 +241,7 @@ func (a AVSpeechSynthesizer) CanEnqueueNextJob() bool {
 	return objc.RespondsToSelector(a.ID, objc.Sel("_enqueueNextJob"))
 }
 func (a AVSpeechSynthesizer) _handleSpeechDoneSuccessful(done objectivec.IObject, successful bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("_handleSpeechDone:successful:"), done, successful)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_handleSpeechDone:successful:"), done, successful)
 }
 
 // HandleSpeechDoneSuccessful is an exported wrapper for the private method _handleSpeechDoneSuccessful.
@@ -259,7 +259,7 @@ func (a AVSpeechSynthesizer) CanHandleSpeechDoneSuccessful() bool {
 	return objc.RespondsToSelector(a.ID, objc.Sel("_handleSpeechDone:successful:"))
 }
 func (a AVSpeechSynthesizer) _speakUtterance(utterance objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("_speakUtterance:"), utterance)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_speakUtterance:"), utterance)
 }
 
 // SpeakUtterance is an exported wrapper for the private method _speakUtterance.
@@ -289,26 +289,26 @@ func (a AVSpeechSynthesizer) IsInAudioInterruption() bool {
 	return rv
 }
 func (a AVSpeechSynthesizer) ProcessSpeechJobFinishedSuccessful(finished objectivec.IObject, successful bool) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("processSpeechJobFinished:successful:"), finished, successful)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("processSpeechJobFinished:successful:"), finished, successful)
 }
 func (a AVSpeechSynthesizer) SetActiveOptions() uint64 {
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("setActiveOptions"))
 	return rv
 }
 func (a AVSpeechSynthesizer) SetAudioQueueFlags(flags uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAudioQueueFlags:"), flags)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAudioQueueFlags:"), flags)
 }
 func (a AVSpeechSynthesizer) SetAudioSessionInactiveTimeout(timeout float64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setAudioSessionInactiveTimeout:"), timeout)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setAudioSessionInactiveTimeout:"), timeout)
 }
 func (a AVSpeechSynthesizer) SetSetActiveOptions(options uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSetActiveOptions:"), options)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSetActiveOptions:"), options)
 }
 func (a AVSpeechSynthesizer) SetSkipLuthorRules(rules objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSkipLuthorRules:"), rules)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSkipLuthorRules:"), rules)
 }
 func (a AVSpeechSynthesizer) SetSupportsAccurateWordCallbacks(callbacks objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setSupportsAccurateWordCallbacks:"), callbacks)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setSupportsAccurateWordCallbacks:"), callbacks)
 }
 func (a AVSpeechSynthesizer) SkipLuthorRules() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("skipLuthorRules"))

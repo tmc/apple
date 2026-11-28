@@ -302,7 +302,7 @@ func (f CIFilterGenerator) InitWithContentsOfURL(aURL foundation.NSURL) CIFilter
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 func (f CIFilterGenerator) ConnectObjectWithKeyToObjectWithKey(sourceObject objectivec.IObject, sourceKey string, targetObject objectivec.IObject, targetKey string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("connectObject:withKey:toObject:withKey:"), sourceObject, objc.String(sourceKey), targetObject, objc.String(targetKey))
+	objc.Send[struct{}](f.ID, objc.Sel("connectObject:withKey:toObject:withKey:"), sourceObject, objc.String(sourceKey), targetObject, objc.String(targetKey))
 }
 
 // Removes the connection between two objects in the filter chain.
@@ -323,7 +323,7 @@ func (f CIFilterGenerator) ConnectObjectWithKeyToObjectWithKey(sourceObject obje
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 func (f CIFilterGenerator) DisconnectObjectWithKeyToObjectWithKey(sourceObject objectivec.IObject, sourceKey string, targetObject objectivec.IObject, targetKey string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("disconnectObject:withKey:toObject:withKey:"), sourceObject, objc.String(sourceKey), targetObject, objc.String(targetKey))
+	objc.Send[struct{}](f.ID, objc.Sel("disconnectObject:withKey:toObject:withKey:"), sourceObject, objc.String(sourceKey), targetObject, objc.String(targetKey))
 }
 
 // Exports an input or output key of an object in the filter chain.
@@ -347,7 +347,7 @@ func (f CIFilterGenerator) DisconnectObjectWithKeyToObjectWithKey(sourceObject o
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIFilterGenerator/exportKey(_:from:withName:)
 func (f CIFilterGenerator) ExportKeyFromObjectWithName(key string, targetObject objectivec.IObject, exportedKeyName string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("exportKey:fromObject:withName:"), objc.String(key), targetObject, objc.String(exportedKeyName))
+	objc.Send[struct{}](f.ID, objc.Sel("exportKey:fromObject:withName:"), objc.String(key), targetObject, objc.String(exportedKeyName))
 }
 
 // Removes a key that was previously exported.
@@ -356,7 +356,7 @@ func (f CIFilterGenerator) ExportKeyFromObjectWithName(key string, targetObject 
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIFilterGenerator/removeExportedKey(_:)
 func (f CIFilterGenerator) RemoveExportedKey(exportedKeyName string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("removeExportedKey:"), objc.String(exportedKeyName))
+	objc.Send[struct{}](f.ID, objc.Sel("removeExportedKey:"), objc.String(exportedKeyName))
 }
 
 // Sets a dictionary of attributes for an exported key.
@@ -378,7 +378,7 @@ func (f CIFilterGenerator) RemoveExportedKey(exportedKeyName string) {
 //
 // [Core Image Programming Guide]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/CoreImaging/ci_intro/ci_intro.html#//apple_ref/doc/uid/TP30001185
 func (f CIFilterGenerator) SetAttributesForExportedKey(attributes foundation.INSDictionary, key string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setAttributes:forExportedKey:"), attributes, objc.String(key))
+	objc.Send[struct{}](f.ID, objc.Sel("setAttributes:forExportedKey:"), attributes, objc.String(key))
 }
 
 // Archives a filter generator object to a filter generator file.
@@ -415,7 +415,7 @@ func (f CIFilterGenerator) WriteToURLAtomically(aURL foundation.NSURL, flag bool
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIFilterGenerator/registerFilterName(_:)
 func (f CIFilterGenerator) RegisterFilterName(name string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("registerFilterName:"), objc.String(name))
+	objc.Send[struct{}](f.ID, objc.Sel("registerFilterName:"), objc.String(name))
 }
 
 // Creates a filter object based on the filter chain.
@@ -463,7 +463,7 @@ func (f CIFilterGenerator) InitWithCoder(coder foundation.INSCoder) CIFilterGene
 	return rv
 }
 func (f CIFilterGenerator) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns an empty filter generator object.

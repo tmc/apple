@@ -203,12 +203,12 @@ func NewCNNArithmeticWithDevice(device metal.MTLDevice) MPSCNNArithmetic {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNArithmetic/encode(commandBuffer:primaryImage:secondaryImage:destinationState:destinationImage:)
 func (c MPSCNNArithmetic) EncodeToCommandBufferPrimaryImageSecondaryImageDestinationStateDestinationImage(commandBuffer metal.MTLCommandBuffer, primaryImage IMPSImage, secondaryImage IMPSImage, destinationState IMPSCNNArithmeticGradientState, destinationImage IMPSImage) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationState:destinationImage:"), commandBuffer, primaryImage, secondaryImage, destinationState, destinationImage)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:primaryImage:secondaryImage:destinationState:destinationImage:"), commandBuffer, primaryImage, secondaryImage, destinationState, destinationImage)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNArithmetic/encodeBatch(commandBuffer:primaryImages:secondaryImages:destinationStates:destinationImages:)
 func (c MPSCNNArithmetic) EncodeBatchToCommandBufferPrimaryImagesSecondaryImagesDestinationStatesDestinationImages(commandBuffer metal.MTLCommandBuffer, primaryImages MPSImageBatch, secondaryImages MPSImageBatch, destinationStates MPSCNNArithmeticGradientStateBatch, destinationImages MPSImageBatch) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeBatchToCommandBuffer:primaryImages:secondaryImages:destinationStates:destinationImages:"), commandBuffer, primaryImages, secondaryImages, destinationStates, destinationImages)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeBatchToCommandBuffer:primaryImages:secondaryImages:destinationStates:destinationImages:"), commandBuffer, primaryImages, secondaryImages, destinationStates, destinationImages)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNArithmetic/bias

@@ -195,7 +195,7 @@ func NewAppleEventManager() NSAppleEventManager {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventManager/removeEventHandler(forEventClass:andEventID:)
 func (a NSAppleEventManager) RemoveEventHandlerForEventClassAndEventID(eventClass uint32, eventID uint32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeEventHandlerForEventClass:andEventID:"), eventClass, eventID)
+	objc.Send[struct{}](a.ID, objc.Sel("removeEventHandlerForEventClass:andEventID:"), eventClass, eventID)
 }
 
 // Registers the Apple event handler specified by `handler` for the event
@@ -209,7 +209,7 @@ func (a NSAppleEventManager) RemoveEventHandlerForEventClassAndEventID(eventClas
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventManager/setEventHandler(_:andSelector:forEventClass:andEventID:)
 func (a NSAppleEventManager) SetEventHandlerAndSelectorForEventClassAndEventID(handler objectivec.IObject, handleEventSelector objc.SEL, eventClass uint32, eventID uint32) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setEventHandler:andSelector:forEventClass:andEventID:"), handler, handleEventSelector, eventClass, eventID)
+	objc.Send[struct{}](a.ID, objc.Sel("setEventHandler:andSelector:forEventClass:andEventID:"), handler, handleEventSelector, eventClass, eventID)
 }
 
 // Causes the Apple event specified by `theAppleEvent` to be dispatched to the
@@ -298,7 +298,7 @@ func (a NSAppleEventManager) ReplyAppleEventForSuspensionID(suspensionID NSApple
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventManager/resume(withSuspensionID:)
 func (a NSAppleEventManager) ResumeWithSuspensionID(suspensionID NSAppleEventManagerSuspensionID) {
-	objc.Send[objc.ID](a.ID, objc.Sel("resumeWithSuspensionID:"), suspensionID)
+	objc.Send[struct{}](a.ID, objc.Sel("resumeWithSuspensionID:"), suspensionID)
 }
 
 // Given a nonzero `suspensionID` returned by an invocation of
@@ -316,7 +316,7 @@ func (a NSAppleEventManager) ResumeWithSuspensionID(suspensionID NSAppleEventMan
 //
 // See: https://developer.apple.com/documentation/Foundation/NSAppleEventManager/setCurrentAppleEventAndReplyEventWithSuspensionID(_:)
 func (a NSAppleEventManager) SetCurrentAppleEventAndReplyEventWithSuspensionID(suspensionID NSAppleEventManagerSuspensionID) {
-	objc.Send[objc.ID](a.ID, objc.Sel("setCurrentAppleEventAndReplyEventWithSuspensionID:"), suspensionID)
+	objc.Send[struct{}](a.ID, objc.Sel("setCurrentAppleEventAndReplyEventWithSuspensionID:"), suspensionID)
 }
 
 // Suspends the handling of the current event and returns an ID that must be

@@ -343,7 +343,7 @@ func NewWebViewConfigurationWithCoder(coder foundation.INSCoder) WKWebViewConfig
 //
 // [invalidArgumentException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/invalidArgumentException
 func (w WKWebViewConfiguration) SetURLSchemeHandlerForURLScheme(urlSchemeHandler WKURLSchemeHandler, urlScheme string) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setURLSchemeHandler:forURLScheme:"), urlSchemeHandler, objc.String(urlScheme))
+	objc.Send[struct{}](w.ID, objc.Sel("setURLSchemeHandler:forURLScheme:"), urlSchemeHandler, objc.String(urlScheme))
 }
 
 // Returns the currently registered handler object for the specified URL
@@ -372,7 +372,7 @@ func (w WKWebViewConfiguration) InitWithCoder(coder foundation.INSCoder) WKWebVi
 	return rv
 }
 func (w WKWebViewConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](w.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](w.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The object you use to get and set the site’s cookies and to track the

@@ -113,7 +113,7 @@ func NewOSSystemExtensionManager() OSSystemExtensionManager {
 //
 // See: https://developer.apple.com/documentation/SystemExtensions/OSSystemExtensionManager/submitRequest(_:)
 func (o OSSystemExtensionManager) SubmitRequest(request IOSSystemExtensionRequest) {
-	objc.Send[objc.ID](o.ID, objc.Sel("submitRequest:"), request)
+	objc.Send[struct{}](o.ID, objc.Sel("submitRequest:"), request)
 }
 
 // The shared instance of the extension manager.

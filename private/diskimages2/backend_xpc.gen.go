@@ -53,7 +53,6 @@ func (bc BackendXPCClass) Alloc() BackendXPC {
 //   - [BackendXPC.Lock]
 //   - [BackendXPC.NewWithCryptoFormatError]
 //   - [BackendXPC.ReplaceWithBackendXPC]
-//   - [BackendXPC.SetBackend]
 //   - [BackendXPC.TryCreatingCryptoHeader]
 //   - [BackendXPC.InitWithCoder]
 type BackendXPC struct {
@@ -79,7 +78,6 @@ var _ IBackendXPC = BackendXPC{}
 //   - [IBackendXPC.Lock]
 //   - [IBackendXPC.NewWithCryptoFormatError]
 //   - [IBackendXPC.ReplaceWithBackendXPC]
-//   - [IBackendXPC.SetBackend]
 //   - [IBackendXPC.TryCreatingCryptoHeader]
 //   - [IBackendXPC.InitWithCoder]
 type IBackendXPC interface {
@@ -94,7 +92,6 @@ type IBackendXPC interface {
 	Lock() int32
 	NewWithCryptoFormatError(format unsafe.Pointer) (objectivec.IObject, error)
 	ReplaceWithBackendXPC(xpc objectivec.IObject)
-	SetBackend(backend unsafe.Pointer)
 	TryCreatingCryptoHeader() bool
 	InitWithCoder(coder foundation.INSCoder) BackendXPC
 }
@@ -125,7 +122,7 @@ func NewBackendXPCWithCoder(coder objectivec.IObject) BackendXPC {
 }
 
 func (b BackendXPC) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](b.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](b.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (b BackendXPC) IsUnlocked() bool {
 	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("isUnlocked"))
@@ -146,10 +143,7 @@ func (b BackendXPC) NewWithCryptoFormatError(format unsafe.Pointer) (objectivec.
 
 }
 func (b BackendXPC) ReplaceWithBackendXPC(xpc objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](b.ID, objc.Sel("replaceWithBackendXPC:"), xpc)
-}
-func (b BackendXPC) SetBackend(backend unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](b.ID, objc.Sel("setBackend:"), backend)
+	objc.SendIfResponds[struct{}](b.ID, objc.Sel("replaceWithBackendXPC:"), xpc)
 }
 func (b BackendXPC) TryCreatingCryptoHeader() bool {
 	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("tryCreatingCryptoHeader"))

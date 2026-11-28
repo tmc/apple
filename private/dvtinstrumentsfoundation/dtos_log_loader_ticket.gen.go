@@ -99,15 +99,15 @@ func NewDTOSLogLoaderTicket() DTOSLogLoaderTicket {
 }
 
 func (d DTOSLogLoaderTicket) EscortAgentLoader(agent objectivec.IObject, loader objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("escortAgent:loader:"), agent, loader)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("escortAgent:loader:"), agent, loader)
 }
 func (d DTOSLogLoaderTicket) HoldAgentLoader(agent objectivec.IObject, loader objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("holdAgent:loader:"), agent, loader)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("holdAgent:loader:"), agent, loader)
 }
 func (d DTOSLogLoaderTicket) NeedsHold() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("needsHold"))
 	return rv
 }
 func (d DTOSLogLoaderTicket) PrepareAgentLoader(agent objectivec.IObject, loader objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("prepareAgent:loader:"), agent, loader)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("prepareAgent:loader:"), agent, loader)
 }

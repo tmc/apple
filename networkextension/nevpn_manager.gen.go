@@ -211,7 +211,7 @@ func NewVPNManager() NEVPNManager {
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](v.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](v.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Save the VPN configuration in the Network Extension preferences.
@@ -235,12 +235,12 @@ func (v NEVPNManager) LoadFromPreferencesWithCompletionHandler(completionHandler
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](v.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](v.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEVPNManager/setAuthorization(_:)
 func (v NEVPNManager) SetAuthorization(authorization security.AuthorizationRef) {
-	objc.Send[objc.ID](v.ID, objc.Sel("setAuthorization:"), authorization)
+	objc.Send[struct{}](v.ID, objc.Sel("setAuthorization:"), authorization)
 }
 
 // Remove the VPN configuration from the Network Extension preferences.
@@ -265,7 +265,7 @@ func (v NEVPNManager) SetAuthorization(authorization security.AuthorizationRef) 
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](v.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](v.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // Access the single instance of [NEVPNManager].

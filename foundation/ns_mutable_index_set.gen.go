@@ -274,7 +274,7 @@ func NewMutableIndexSetWithIndexesInRange(range_ NSRange) NSMutableIndexSet {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableIndexSet/add(_:)-6dtkj
 func (m NSMutableIndexSet) AddIndex(value uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addIndex:"), value)
+	objc.Send[struct{}](m.ID, objc.Sel("addIndex:"), value)
 }
 
 // Adds the indexes in an index set to the receiver.
@@ -283,7 +283,7 @@ func (m NSMutableIndexSet) AddIndex(value uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableIndexSet/add(_:)-6zmti
 func (m NSMutableIndexSet) AddIndexes(indexSet INSIndexSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addIndexes:"), indexSet)
+	objc.Send[struct{}](m.ID, objc.Sel("addIndexes:"), indexSet)
 }
 
 // Adds the indexes in an index range to the receiver.
@@ -299,7 +299,7 @@ func (m NSMutableIndexSet) AddIndexes(indexSet INSIndexSet) {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (m NSMutableIndexSet) AddIndexesInRange(range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addIndexesInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("addIndexesInRange:"), range_)
 }
 
 // Removes an index from the receiver.
@@ -308,7 +308,7 @@ func (m NSMutableIndexSet) AddIndexesInRange(range_ NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableIndexSet/remove(_:)-5li0r
 func (m NSMutableIndexSet) RemoveIndex(value uint) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeIndex:"), value)
+	objc.Send[struct{}](m.ID, objc.Sel("removeIndex:"), value)
 }
 
 // Removes the indexes in an index set from the receiver.
@@ -317,14 +317,14 @@ func (m NSMutableIndexSet) RemoveIndex(value uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableIndexSet/remove(_:)-196u2
 func (m NSMutableIndexSet) RemoveIndexes(indexSet INSIndexSet) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeIndexes:"), indexSet)
+	objc.Send[struct{}](m.ID, objc.Sel("removeIndexes:"), indexSet)
 }
 
 // Removes the receiver’s indexes.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableIndexSet/removeAllIndexes()
 func (m NSMutableIndexSet) RemoveAllIndexes() {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeAllIndexes"))
+	objc.Send[struct{}](m.ID, objc.Sel("removeAllIndexes"))
 }
 
 // Removes the indexes in an index range from the receiver.
@@ -333,7 +333,7 @@ func (m NSMutableIndexSet) RemoveAllIndexes() {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableIndexSet/remove(in:)
 func (m NSMutableIndexSet) RemoveIndexesInRange(range_ NSRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeIndexesInRange:"), range_)
+	objc.Send[struct{}](m.ID, objc.Sel("removeIndexesInRange:"), range_)
 }
 
 // Shifts a group of indexes to the left or the right within the receiver.
@@ -358,5 +358,5 @@ func (m NSMutableIndexSet) RemoveIndexesInRange(range_ NSRange) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMutableIndexSet/shiftIndexesStarting(at:by:)
 func (m NSMutableIndexSet) ShiftIndexesStartingAtIndexBy(index uint, delta int) {
-	objc.Send[objc.ID](m.ID, objc.Sel("shiftIndexesStartingAtIndex:by:"), index, delta)
+	objc.Send[struct{}](m.ID, objc.Sel("shiftIndexesStartingAtIndex:by:"), index, delta)
 }

@@ -93,10 +93,12 @@ type BNNSConvolutionLayerParameters struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/BNNSFilterParameters
 type BNNSFilterParameters struct {
-	Flags        uint32    // A logical OR of zero or more values from BNNS flags.
-	N_threads    uintptr   // The number of worker threads to execute.
-	Alloc_memory BNNSAlloc // The function called to allocate memory.
-	Free_memory  BNNSFree  // The function called to deallocate memory.
+	Flags     uint32  // A logical OR of zero or more values from BNNS flags.
+	N_threads uintptr // The number of worker threads to execute.
+	// C: BNNSAlloc (int (*)(void **, unsigned long, unsigned long))
+	Alloc_memory uintptr // The function called to allocate memory.
+	// C: BNNSFree (void (*)(void *))
+	Free_memory uintptr // The function called to deallocate memory.
 
 }
 
@@ -1001,11 +1003,13 @@ func (s *SparseAttributes_t) Set_allocatedBySparse(v uint32) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseCGOptions
 type SparseCGOptions struct {
-	ReportError   func(*byte) // An optional error-reporting routine.
-	MaxIterations int32       // The maximum number of iterations to perform.
-	Atol          float64     // The absolute convergence tolerance.
-	Rtol          float64     // The relative convergence tolerance.
-	ReportStatus  func(*byte) // The function to report status.
+	// C: void (*)(const char *)
+	ReportError   uintptr // An optional error-reporting routine.
+	MaxIterations int32   // The maximum number of iterations to perform.
+	Atol          float64 // The absolute convergence tolerance.
+	Rtol          float64 // The relative convergence tolerance.
+	// C: void (*)(const char *)
+	ReportStatus uintptr // The function to report status.
 
 }
 
@@ -1014,13 +1018,15 @@ type SparseCGOptions struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseGMRESOptions
 type SparseGMRESOptions struct {
-	ReportError   func(*byte)          // An optional error-reporting routine.
+	// C: void (*)(const char *)
+	ReportError   uintptr              // An optional error-reporting routine.
 	Variant       SparseGMRESVariant_t // The exact variant of GMRES to implement.
 	Nvec          int32                // The number of orthogonal vectors the operation maintains.
 	MaxIterations int32                // The maximum number of iterations to perform.
 	Atol          float64              // The absolute convergence tolerance.
 	Rtol          float64              // The relative convergence tolerance.
-	ReportStatus  func(*byte)          // The function to report status.
+	// C: void (*)(const char *)
+	ReportStatus uintptr // The function to report status.
 
 }
 
@@ -1039,7 +1045,8 @@ type SparseIterativeMethod struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseLSMROptions
 type SparseLSMROptions struct {
-	ReportError     func(*byte)                 // An optional error-reporting routine.
+	// C: void (*)(const char *)
+	ReportError     uintptr                     // An optional error-reporting routine.
 	Lambda          float64                     // The damping parameter lambda for regularized least squares.
 	Nvec            int32                       // The number of vectors to use for local reorthogonalization.
 	ConvergenceTest SparseLSMRConvergenceTest_t // The convergence test to use for iterative solve methods.
@@ -1048,7 +1055,8 @@ type SparseLSMROptions struct {
 	Btol            float64                     // The B tolerance (Fong-Saunders test only).
 	ConditionLimit  float64                     // The condition number limit (Fong-Saunders test only).
 	MaxIterations   int32                       // The maximum number of iterations.
-	ReportStatus    func(*byte)                 // An optional status-reporting routine.
+	// C: void (*)(const char *)
+	ReportStatus uintptr // An optional status-reporting routine.
 
 }
 
@@ -1193,9 +1201,10 @@ type SparseOpaqueFactorization_Float struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseOpaquePreconditioner_Complex_Double
 type SparseOpaquePreconditioner_Complex_Double struct {
-	Type  SparsePreconditioner_t // Types of preconditioner.
-	Mem   unsafe.Pointer
-	Apply func(unsafe.Pointer, CBLAS_TRANSPOSE, DenseMatrix_Complex_Double, DenseMatrix_Complex_Double)
+	Type SparsePreconditioner_t // Types of preconditioner.
+	Mem  unsafe.Pointer
+	// C: void (*)(void *, enum CBLAS_TRANSPOSE, DenseMatrix_Complex_Double, DenseMatrix_Complex_Double)
+	Apply uintptr
 }
 
 // SparseOpaquePreconditioner_Complex_Float - Represents a preconditioner for matrices of complex float values .
@@ -1203,9 +1212,10 @@ type SparseOpaquePreconditioner_Complex_Double struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseOpaquePreconditioner_Complex_Float
 type SparseOpaquePreconditioner_Complex_Float struct {
-	Type  SparsePreconditioner_t // Types of preconditioner.
-	Mem   unsafe.Pointer
-	Apply func(unsafe.Pointer, CBLAS_TRANSPOSE, DenseMatrix_Complex_Float, DenseMatrix_Complex_Float)
+	Type SparsePreconditioner_t // Types of preconditioner.
+	Mem  unsafe.Pointer
+	// C: void (*)(void *, enum CBLAS_TRANSPOSE, DenseMatrix_Complex_Float, DenseMatrix_Complex_Float)
+	Apply uintptr
 }
 
 // SparseOpaquePreconditioner_Double - A structure that represents a double-precision preconditioner.
@@ -1213,9 +1223,10 @@ type SparseOpaquePreconditioner_Complex_Float struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseOpaquePreconditioner_Double
 type SparseOpaquePreconditioner_Double struct {
-	Type  SparsePreconditioner_t                                                        // The preconditioner type.
-	Mem   unsafe.Pointer                                                                // The unaltered memory pointer that passes as the first parameter of the apply function.
-	Apply func(unsafe.Pointer, CBLAS_TRANSPOSE, DenseMatrix_Double, DenseMatrix_Double) // A function that calculates Y = PX, where P is the preconditioner.
+	Type SparsePreconditioner_t // The preconditioner type.
+	Mem  unsafe.Pointer         // The unaltered memory pointer that passes as the first parameter of the apply function.
+	// C: void (*)(void *, enum CBLAS_TRANSPOSE, DenseMatrix_Double, DenseMatrix_Double)
+	Apply uintptr // A function that calculates Y = PX, where P is the preconditioner.
 
 }
 
@@ -1224,9 +1235,10 @@ type SparseOpaquePreconditioner_Double struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseOpaquePreconditioner_Float
 type SparseOpaquePreconditioner_Float struct {
-	Type  SparsePreconditioner_t                                                      // The preconditioner type.
-	Mem   unsafe.Pointer                                                              // The unaltered memory pointer that passes as the first parameter of the apply function.
-	Apply func(unsafe.Pointer, CBLAS_TRANSPOSE, DenseMatrix_Float, DenseMatrix_Float) // A function that calculates Y = PX, where P is the preconditioner.
+	Type SparsePreconditioner_t // The preconditioner type.
+	Mem  unsafe.Pointer         // The unaltered memory pointer that passes as the first parameter of the apply function.
+	// C: void (*)(void *, enum CBLAS_TRANSPOSE, DenseMatrix_Float, DenseMatrix_Float)
+	Apply uintptr // A function that calculates Y = PX, where P is the preconditioner.
 
 }
 
@@ -1302,13 +1314,16 @@ type SparseOpaqueSymbolicFactorization struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/SparseSymbolicFactorOptions
 type SparseSymbolicFactorOptions struct {
-	Control              SparseControl_t           // The flags that control the computation.
-	OrderMethod          SparseOrder_t             // The ordering algorithm.
-	Order                *int32                    // The user-supplied array for ordering.
-	IgnoreRowsAndColumns *int32                    // An array that contains row and column indices to ignore.
-	Malloc               func(uint) unsafe.Pointer // The function for allocating any necessary storage.
-	Free                 func(unsafe.Pointer)      // The function for freeing allocated storage.
-	ReportError          func(*byte)               // The function for reporting parameter errors.
+	Control              SparseControl_t // The flags that control the computation.
+	OrderMethod          SparseOrder_t   // The ordering algorithm.
+	Order                *int32          // The user-supplied array for ordering.
+	IgnoreRowsAndColumns *int32          // An array that contains row and column indices to ignore.
+	// C: void *(*)(unsigned long)
+	Malloc uintptr // The function for allocating any necessary storage.
+	// C: void (*)(void *)
+	Free uintptr // The function for freeing allocated storage.
+	// C: void (*)(const char *)
+	ReportError uintptr // The function for reporting parameter errors.
 
 }
 
@@ -1377,7 +1392,8 @@ type Bnns_user_message_data_t struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/Accelerate/quadrature_integrate_function
 type Quadrature_integrate_function struct {
-	Fun     Quadrature_function_array
+	// C: quadrature_function_array (void (*)(void *, unsigned long, const double *, double *))
+	Fun     uintptr
 	Fun_arg unsafe.Pointer
 }
 

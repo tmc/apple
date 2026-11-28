@@ -361,7 +361,7 @@ func (t NSTextSelection) TextSelectionWithTextRanges(textRanges []NSTextRange) I
 	return NSTextSelectionFromID(rv)
 }
 func (t NSTextSelection) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the selection affinity of the text selection.

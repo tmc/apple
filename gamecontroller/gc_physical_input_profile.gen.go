@@ -157,7 +157,7 @@ type IGCPhysicalInputProfile interface {
 	// Topic: Getting change information
 
 	// The time of the most recent change to an element’s value.
-	LastEventTimestamp() foundation.NSTimeInterval
+	LastEventTimestamp() foundation.TimeInterval
 	// The block that the profile calls when an element’s value changes.
 	ValueDidChangeHandler() GCPhysicalInputProfileGCControllerElementHandler
 	SetValueDidChangeHandler(value GCPhysicalInputProfileGCControllerElementHandler)
@@ -275,7 +275,7 @@ func (g GCPhysicalInputProfile) Capture() IGCPhysicalInputProfile {
 //
 // See: https://developer.apple.com/documentation/GameController/GCPhysicalInputProfile/setStateFromPhysicalInput(_:)
 func (g GCPhysicalInputProfile) SetStateFromPhysicalInput(physicalInput IGCPhysicalInputProfile) {
-	objc.Send[objc.ID](g.ID, objc.Sel("setStateFromPhysicalInput:"), physicalInput)
+	objc.Send[struct{}](g.ID, objc.Sel("setStateFromPhysicalInput:"), physicalInput)
 }
 
 // Returns the name of the input element to which the user remaps the given
@@ -344,9 +344,9 @@ func (g GCPhysicalInputProfile) Device() GCDevice {
 // The time of the most recent change to an element’s value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCPhysicalInputProfile/lastEventTimestamp
-func (g GCPhysicalInputProfile) LastEventTimestamp() foundation.NSTimeInterval {
+func (g GCPhysicalInputProfile) LastEventTimestamp() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](g.ID, objc.Sel("lastEventTimestamp"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The block that the profile calls when an element’s value changes.

@@ -153,21 +153,21 @@ func NewGCFGameServicesClient() GCFGameServicesClient {
 }
 
 func (g GCFGameServicesClient) DisconnectServiceConnection() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("disconnectServiceConnection"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("disconnectServiceConnection"))
 }
 func (g GCFGameServicesClient) GameServicesRemoteCallCompletionHandler(call objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("gameServicesRemoteCall:completionHandler:"), call, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("gameServicesRemoteCall:completionHandler:"), call, _block1)
 }
 func (g GCFGameServicesClient) RefreshContentsForDataTypeUserInfo(type_ uint32, info objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("refreshContentsForDataType:userInfo:"), type_, info)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("refreshContentsForDataType:userInfo:"), type_, info)
 }
 func (g GCFGameServicesClient) RefreshServiceConnection() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("refreshServiceConnection"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("refreshServiceConnection"))
 }
 func (g GCFGameServicesClient) SetDebugModeBundleIDReply(mode bool, id objectivec.IObject, reply VoidHandler) {
 	_block2, _ := NewVoidBlock(reply)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setDebugMode:bundleID:reply:"), mode, id, _block2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDebugMode:bundleID:reply:"), mode, id, _block2)
 }
 
 func (_GCFGameServicesClientClass GCFGameServicesClientClass) DaemonProxy() objectivec.IObject {

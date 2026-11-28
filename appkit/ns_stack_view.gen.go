@@ -486,7 +486,7 @@ func NewStackViewWithViews(views []NSView) NSStackView {
 //
 // [NSStackView.Gravity]: https://developer.apple.com/documentation/AppKit/NSStackView/Gravity
 func (s NSStackView) AddViewInGravity(view INSView, gravity NSStackViewGravity) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addView:inGravity:"), view, gravity)
+	objc.Send[struct{}](s.ID, objc.Sel("addView:inGravity:"), view, gravity)
 }
 
 // Adds a view to a stack view gravity area at a specified index position.
@@ -525,7 +525,7 @@ func (s NSStackView) AddViewInGravity(view INSView, gravity NSStackViewGravity) 
 //
 // [NSStackView.Gravity]: https://developer.apple.com/documentation/AppKit/NSStackView/Gravity
 func (s NSStackView) InsertViewAtIndexInGravity(view INSView, index uint, gravity NSStackViewGravity) {
-	objc.Send[objc.ID](s.ID, objc.Sel("insertView:atIndex:inGravity:"), view, index, gravity)
+	objc.Send[struct{}](s.ID, objc.Sel("insertView:atIndex:inGravity:"), view, index, gravity)
 }
 
 // Specifies an array of views for a specified gravity area in the stack view,
@@ -553,7 +553,7 @@ func (s NSStackView) InsertViewAtIndexInGravity(view INSView, index uint, gravit
 //
 // [NSStackView.Gravity]: https://developer.apple.com/documentation/AppKit/NSStackView/Gravity
 func (s NSStackView) SetViewsInGravity(views []NSView, gravity NSStackViewGravity) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setViews:inGravity:"), objectivec.IObjectSliceToNSArray(views), gravity)
+	objc.Send[struct{}](s.ID, objc.Sel("setViews:inGravity:"), objectivec.IObjectSliceToNSArray(views), gravity)
 }
 
 // Removes a specified view from the stack view.
@@ -570,7 +570,7 @@ func (s NSStackView) SetViewsInGravity(views []NSView, gravity NSStackViewGravit
 //
 // [removeFromSuperview()]: https://developer.apple.com/documentation/UIKit/UIView/removeFromSuperview()
 func (s NSStackView) RemoveView(view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeView:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("removeView:"), view)
 }
 
 // Adds the specified view to the end of the arranged subviews list.
@@ -587,7 +587,7 @@ func (s NSStackView) RemoveView(view INSView) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStackView/addArrangedSubview(_:)
 func (s NSStackView) AddArrangedSubview(view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addArrangedSubview:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("addArrangedSubview:"), view)
 }
 
 // Adds the provided view to the array of arranged subviews at the specified
@@ -619,7 +619,7 @@ func (s NSStackView) AddArrangedSubview(view INSView) {
 //
 // [internalInconsistencyException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/internalInconsistencyException
 func (s NSStackView) InsertArrangedSubviewAtIndex(view INSView, index int) {
-	objc.Send[objc.ID](s.ID, objc.Sel("insertArrangedSubview:atIndex:"), view, index)
+	objc.Send[struct{}](s.ID, objc.Sel("insertArrangedSubview:atIndex:"), view, index)
 }
 
 // Removes the provided view from the stack’s array of arranged subviews.
@@ -640,7 +640,7 @@ func (s NSStackView) InsertArrangedSubviewAtIndex(view INSView, index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSStackView/removeArrangedSubview(_:)
 func (s NSStackView) RemoveArrangedSubview(view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeArrangedSubview:"), view)
+	objc.Send[struct{}](s.ID, objc.Sel("removeArrangedSubview:"), view)
 }
 
 // Returns the array of views in the specified gravity area in the stack view.
@@ -772,7 +772,7 @@ func (s NSStackView) CustomSpacingAfterView(view INSView) float64 {
 //
 // [useDefaultSpacing]: https://developer.apple.com/documentation/AppKit/NSStackView/useDefaultSpacing
 func (s NSStackView) SetCustomSpacingAfterView(spacing float64, view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setCustomSpacing:afterView:"), spacing, view)
+	objc.Send[struct{}](s.ID, objc.Sel("setCustomSpacing:afterView:"), spacing, view)
 }
 
 // Returns the visibility priority for a specified view in the stack view.
@@ -832,7 +832,7 @@ func (s NSStackView) VisibilityPriorityForView(view INSView) NSStackViewVisibili
 // [mustHold]: https://developer.apple.com/documentation/AppKit/NSStackView/VisibilityPriority/mustHold
 // [notVisible]: https://developer.apple.com/documentation/AppKit/NSStackView/VisibilityPriority/notVisible
 func (s NSStackView) SetVisibilityPriorityForView(priority NSStackViewVisibilityPriority, view INSView) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setVisibilityPriority:forView:"), priority, view)
+	objc.Send[struct{}](s.ID, objc.Sel("setVisibilityPriority:forView:"), priority, view)
 }
 
 // Sets the Auto Layout priority for resisting clipping of views in the stack
@@ -879,7 +879,7 @@ func (s NSStackView) SetVisibilityPriorityForView(priority NSStackViewVisibility
 //
 // [required]: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct/required
 func (s NSStackView) SetClippingResistancePriorityForOrientation(clippingResistancePriority NSLayoutPriority, orientation NSLayoutConstraintOrientation) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setClippingResistancePriority:forOrientation:"), clippingResistancePriority, orientation)
+	objc.Send[struct{}](s.ID, objc.Sel("setClippingResistancePriority:forOrientation:"), clippingResistancePriority, orientation)
 }
 
 // Sets the Auto Layout priority for the stack view to minimize its size, for
@@ -928,7 +928,7 @@ func (s NSStackView) SetClippingResistancePriorityForOrientation(clippingResista
 //
 // [defaultLow]: https://developer.apple.com/documentation/AppKit/NSLayoutConstraint/Priority-swift.struct/defaultLow
 func (s NSStackView) SetHuggingPriorityForOrientation(huggingPriority NSLayoutPriority, orientation NSLayoutConstraintOrientation) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setHuggingPriority:forOrientation:"), huggingPriority, orientation)
+	objc.Send[struct{}](s.ID, objc.Sel("setHuggingPriority:forOrientation:"), huggingPriority, orientation)
 }
 
 // The delegate object for the stack view.

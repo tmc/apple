@@ -124,16 +124,16 @@ func NewHIRunLoopSemaphoreWithMode(mode corefoundation.CFStringRef) HIRunLoopSem
 
 func (h HIRunLoopSemaphore) InvokeLoopInModeForDurationWithBlock(duration float64, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](h.ID, objc.Sel("invokeLoopInModeForDuration:withBlock:"), duration, _block1)
+	objc.SendIfResponds[struct{}](h.ID, objc.Sel("invokeLoopInModeForDuration:withBlock:"), duration, _block1)
 }
 func (h HIRunLoopSemaphore) SetLegacyWake() {
-	objc.SendIfResponds[objc.ID](h.ID, objc.Sel("setLegacyWake"))
+	objc.SendIfResponds[struct{}](h.ID, objc.Sel("setLegacyWake"))
 }
 func (h HIRunLoopSemaphore) Signal() {
-	objc.SendIfResponds[objc.ID](h.ID, objc.Sel("signal"))
+	objc.SendIfResponds[struct{}](h.ID, objc.Sel("signal"))
 }
 func (h HIRunLoopSemaphore) Wait() {
-	objc.SendIfResponds[objc.ID](h.ID, objc.Sel("wait"))
+	objc.SendIfResponds[struct{}](h.ID, objc.Sel("wait"))
 }
 func (h HIRunLoopSemaphore) WaitWithWait(wait float64) bool {
 	rv := objc.SendIfResponds[bool](h.ID, objc.Sel("wait:"), wait)
@@ -164,7 +164,7 @@ func (_HIRunLoopSemaphoreClass HIRunLoopSemaphoreClass) CanInvocations() bool {
 }
 func (_HIRunLoopSemaphoreClass HIRunLoopSemaphoreClass) _observeWhilePerforming(_observe corefoundation.CFStringRef, performing VoidHandler) {
 	_block1, _ := NewVoidBlock(performing)
-	objc.SendIfResponds[objc.ID](objc.ID(_HIRunLoopSemaphoreClass.class), objc.Sel("_observe:whilePerforming:"), _observe, _block1)
+	objc.SendIfResponds[struct{}](objc.ID(_HIRunLoopSemaphoreClass.class), objc.Sel("_observe:whilePerforming:"), _observe, _block1)
 }
 
 // ObserveWhilePerforming is an exported wrapper for the private method _observeWhilePerforming.

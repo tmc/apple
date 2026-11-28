@@ -130,7 +130,7 @@ func (v VMUWiredMemoryInfo) GetTagNameForSite(site uint64) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VMUWiredMemoryInfo) ResetMachInfo() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resetMachInfo"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("resetMachInfo"))
 }
 func (v VMUWiredMemoryInfo) Sample() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("sample"))

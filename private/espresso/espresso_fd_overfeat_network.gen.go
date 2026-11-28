@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/appleneuralengine"
 )
 
 // The class instance for the [EspressoFDOverfeatNetwork] class.
@@ -165,7 +164,7 @@ type IEspressoFDOverfeatNetwork interface {
 	NeedRetiling(retiling int32) bool
 	ProcessBlobTex(blob unsafe.Pointer, tex objectivec.IObject)
 	ProcessBlobNoRotationTexDoBGRA2RGBA(rotation unsafe.Pointer, tex objectivec.IObject, bgra2rgba bool)
-	ProcessVimageNoRotationTexDoBGRA2RGBA(rotation appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool)
+	ProcessVimageNoRotationTexDoBGRA2RGBA(rotation *VImageBuffer, tex objectivec.IObject, bgra2rgba bool)
 	Reset()
 	ResizerCount() int32
 	Retile_and_forward_espresso_gpu_network_at_indexNetPyr(retile_and_forward_espresso_gpu_network_at_index int32, net unsafe.Pointer, pyr unsafe.Pointer)
@@ -241,8 +240,8 @@ func (e EspressoFDOverfeatNetwork) ProcessBlobTex(blob unsafe.Pointer, tex objec
 func (e EspressoFDOverfeatNetwork) ProcessBlobNoRotationTexDoBGRA2RGBA(rotation unsafe.Pointer, tex objectivec.IObject, bgra2rgba bool) {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("processBlobNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
 }
-func (e EspressoFDOverfeatNetwork) ProcessVimageNoRotationTexDoBGRA2RGBA(rotation appleneuralengine.VImageBuffer, tex objectivec.IObject, bgra2rgba bool) {
-	objc.SendIfResponds[struct{}](e.ID, objc.Sel("processVimageNoRotation:tex:doBGRA2RGBA:"), rotation, tex, bgra2rgba)
+func (e EspressoFDOverfeatNetwork) ProcessVimageNoRotationTexDoBGRA2RGBA(rotation *VImageBuffer, tex objectivec.IObject, bgra2rgba bool) {
+	objc.SendIfResponds[struct{}](e.ID, objc.Sel("processVimageNoRotation:tex:doBGRA2RGBA:"), unsafe.Pointer(rotation), tex, bgra2rgba)
 }
 func (e EspressoFDOverfeatNetwork) Reset() {
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("reset"))

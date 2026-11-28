@@ -405,12 +405,12 @@ type IFileManager interface {
 	// Removes the file or directory at the specified path.
 	RemoveItemAtPathError(path string) (bool, error)
 	// Moves an item to the trash.
-	TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL *NSURL) (bool, error)
+	TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL *objc.ID) (bool, error)
 
 	// Topic: Replacing items
 
 	// Replaces the contents of the item at the specified URL in a manner that ensures no data loss occurs.
-	ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL *NSURL) (bool, error)
+	ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL *objc.ID) (bool, error)
 
 	// Topic: Moving and copying items
 
@@ -438,7 +438,7 @@ type IFileManager interface {
 	// Removes the local copy of the specified item that’s stored in iCloud.
 	EvictUbiquitousItemAtURLError(url INSURL) (bool, error)
 	// Returns a URL that can be emailed to users to allow them to download a copy of a flat file item from iCloud.
-	URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate *NSDate) (INSURL, error)
+	URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate *objc.ID) (INSURL, error)
 
 	// Topic: Controlling file provider synchronization
 
@@ -1231,7 +1231,7 @@ func (f FileManager) RemoveItemAtPathError(path string) (bool, error) {
 // `nil` for this parameter if you do not want the information.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/trashItem(at:resultingItemURL:)
-func (f FileManager) TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL *NSURL) (bool, error) {
+func (f FileManager) TrashItemAtURLResultingItemURLError(url INSURL, outResultingURL *objc.ID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("trashItemAtURL:resultingItemURL:error:"), url, unsafe.Pointer(outResultingURL), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -1305,7 +1305,7 @@ func (f FileManager) TrashItemAtURLResultingItemURLError(url INSURL, outResultin
 //
 // [FileManager.ItemReplacementOptions]: https://developer.apple.com/documentation/Foundation/FileManager/ItemReplacementOptions
 // [NSError Codes]: https://developer.apple.com/documentation/Foundation/1448136-nserror-codes
-func (f FileManager) ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL *NSURL) (bool, error) {
+func (f FileManager) ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResultingItemURLError(originalItemURL INSURL, newItemURL INSURL, backupItemName string, options NSFileManagerItemReplacementOptions, resultingURL *objc.ID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:"), originalItemURL, newItemURL, objc.String(backupItemName), options, unsafe.Pointer(resultingURL), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -1764,7 +1764,7 @@ func (f FileManager) EvictUbiquitousItemAtURLError(url INSURL) (bool, error) {
 // call this method until the upload has finished.
 //
 // See: https://developer.apple.com/documentation/Foundation/FileManager/url(forPublishingUbiquitousItemAt:expiration:)
-func (f FileManager) URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate *NSDate) (INSURL, error) {
+func (f FileManager) URLForPublishingUbiquitousItemAtURLExpirationDateError(url INSURL, outDate *objc.ID) (INSURL, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("URLForPublishingUbiquitousItemAtURL:expirationDate:error:"), url, unsafe.Pointer(outDate), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
@@ -1816,7 +1816,7 @@ func (f FileManager) URLForPublishingUbiquitousItemAtURLExpirationDateError(url 
 // [featureUnsupported]: https://developer.apple.com/documentation/Foundation/CocoaError/featureUnsupported
 func (f FileManager) PauseSyncForUbiquitousItemAtURLCompletionHandler(url INSURL, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("pauseSyncForUbiquitousItemAtURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("pauseSyncForUbiquitousItemAtURL:completionHandler:"), url, _block1)
 }
 
 // Asynchronously resumes the sync on a paused item using the given resume
@@ -1854,7 +1854,7 @@ func (f FileManager) PauseSyncForUbiquitousItemAtURLCompletionHandler(url INSURL
 // [serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/serverUnreachable
 func (f FileManager) ResumeSyncForUbiquitousItemAtURLWithBehaviorCompletionHandler(url INSURL, behavior NSFileManagerResumeSyncBehavior, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("resumeSyncForUbiquitousItemAtURL:withBehavior:completionHandler:"), url, behavior, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("resumeSyncForUbiquitousItemAtURL:withBehavior:completionHandler:"), url, behavior, _block2)
 }
 
 // Asynchronously fetches the latest remote version of a given item from the
@@ -1895,7 +1895,7 @@ func (f FileManager) ResumeSyncForUbiquitousItemAtURLWithBehaviorCompletionHandl
 // [serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/serverUnreachable
 func (f FileManager) FetchLatestRemoteVersionOfItemAtURLCompletionHandler(url INSURL, completionHandler FileVersionErrorHandler) {
 	_block1, _ := NewFileVersionErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("fetchLatestRemoteVersionOfItemAtURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("fetchLatestRemoteVersionOfItemAtURL:completionHandler:"), url, _block1)
 }
 
 // Asynchronously uploads the local version of the item using the provided
@@ -1935,7 +1935,7 @@ func (f FileManager) FetchLatestRemoteVersionOfItemAtURLCompletionHandler(url IN
 // [serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/serverUnreachable
 func (f FileManager) UploadLocalVersionOfUbiquitousItemAtURLWithConflictResolutionPolicyCompletionHandler(url INSURL, conflictResolutionPolicy NSFileManagerUploadLocalVersionConflictPolicy, completionHandler FileVersionErrorHandler) {
 	_block2, _ := NewFileVersionErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("uploadLocalVersionOfUbiquitousItemAtURL:withConflictResolutionPolicy:completionHandler:"), url, conflictResolutionPolicy, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("uploadLocalVersionOfUbiquitousItemAtURL:withConflictResolutionPolicy:completionHandler:"), url, conflictResolutionPolicy, _block2)
 }
 
 // Creates a symbolic link at the specified URL that points to an item at the
@@ -2680,7 +2680,7 @@ func (f FileManager) ChangeCurrentDirectoryPath(path string) bool {
 // [FileManager.UnmountOptions]: https://developer.apple.com/documentation/Foundation/FileManager/UnmountOptions
 func (f FileManager) UnmountVolumeAtURLOptionsCompletionHandler(url INSURL, mask NSFileManagerUnmountOptions, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("unmountVolumeAtURL:options:completionHandler:"), url, mask, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("unmountVolumeAtURL:options:completionHandler:"), url, mask, _block2)
 }
 
 // Returns a directory enumerator object that can be used to perform a deep

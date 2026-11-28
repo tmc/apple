@@ -123,28 +123,28 @@ type IDTKPCPUCounterAllocator interface {
 	_counterIndexForEventAbsoluteError(event objectivec.IObject, absolute bool) (uint64, error)
 	_counterNameForEventError(event objectivec.IObject) (objectivec.IObject, error)
 	_enumerateAllocatedPMCsWithIndex(index VoidHandler)
-	_eventExistsEventOut(exists objectivec.IObject, out []objectivec.IObject) bool
-	_getCurrentClasses(classes []objectivec.IObject) uint32
+	_eventExistsEventOut(exists objectivec.IObject, out *objc.ID) bool
+	_getCurrentClasses(classes *objc.ID) uint32
 	_hardwareEventCount() uint64
 	_matchesPMIEvent(pMIEvent objectivec.IObject) bool
 	_setErrorFromKpepErrorEventNameError(kpepError int32, name objectivec.IObject) (int32, error)
 	AddPMCEventNameError(name objectivec.IObject) (int32, error)
 	AllocatedPMIRecord() IDTKPCPUCounterAllocatorRecord
-	ConfigureHardwareCounters(counters []objectivec.IObject) int32
-	ConfigureHardwarePMIPeriods(pMIPeriods []objectivec.IObject) int32
+	ConfigureHardwareCounters(counters *objc.ID) int32
+	ConfigureHardwarePMIPeriods(pMIPeriods *objc.ID) int32
 	ConfigurePMIActionIDError(id uint32) (int32, error)
 	Cpu() IDTKPCPU
 	EnumerateAllocatedPMCs(pMCs VoidHandler)
-	ForceCounters(counters []objectivec.IObject) int32
+	ForceCounters(counters *objc.ID) int32
 	KpcClasses() uint32
 	PmcEventCount() uint64
 	PmiEnabled() bool
 	PmiThreshold() uint64
 	RecordConfigWordsIntoBuffer(buffer *uint64) uint64
 	SetPMIEventNamePmiThresholdError(name objectivec.IObject, threshold uint64) (int32, error)
-	StartHardwareCounters(counters []objectivec.IObject) int32
-	StopHardwareCounters(counters []objectivec.IObject) int32
-	UnforceCounters(counters []objectivec.IObject) int32
+	StartHardwareCounters(counters *objc.ID) int32
+	StopHardwareCounters(counters *objc.ID) int32
+	UnforceCounters(counters *objc.ID) int32
 	InitWithCPUError(cpu objectivec.IObject) (DTKPCPUCounterAllocator, error)
 }
 
@@ -231,7 +231,7 @@ func (d DTKPCPUCounterAllocator) CanCounterNameForEventError() bool {
 }
 func (d DTKPCPUCounterAllocator) _enumerateAllocatedPMCsWithIndex(index VoidHandler) {
 	_block0, _ := NewVoidBlock(index)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_enumerateAllocatedPMCsWithIndex:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_enumerateAllocatedPMCsWithIndex:"), _block0)
 }
 
 // EnumerateAllocatedPMCsWithIndex is an exported wrapper for the private method _enumerateAllocatedPMCsWithIndex.
@@ -248,13 +248,13 @@ func (d DTKPCPUCounterAllocator) EnumerateAllocatedPMCsWithIndex(index VoidHandl
 func (d DTKPCPUCounterAllocator) CanEnumerateAllocatedPMCsWithIndex() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_enumerateAllocatedPMCsWithIndex:"))
 }
-func (d DTKPCPUCounterAllocator) _eventExistsEventOut(exists objectivec.IObject, out []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_eventExists:eventOut:"), exists, objectivec.IObjectSliceToNSArray(out))
+func (d DTKPCPUCounterAllocator) _eventExistsEventOut(exists objectivec.IObject, out *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_eventExists:eventOut:"), exists, unsafe.Pointer(out))
 	return rv
 }
 
 // EventExistsEventOut is an exported wrapper for the private method _eventExistsEventOut.
-func (d DTKPCPUCounterAllocator) EventExistsEventOut(exists objectivec.IObject, out []objectivec.IObject) (bool, error) {
+func (d DTKPCPUCounterAllocator) EventExistsEventOut(exists objectivec.IObject, out *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_eventExists:eventOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_eventExists:eventOut:"}
 		return false, err
@@ -266,13 +266,13 @@ func (d DTKPCPUCounterAllocator) EventExistsEventOut(exists objectivec.IObject, 
 func (d DTKPCPUCounterAllocator) CanEventExistsEventOut() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_eventExists:eventOut:"))
 }
-func (d DTKPCPUCounterAllocator) _getCurrentClasses(classes []objectivec.IObject) uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("_getCurrentClasses:"), objectivec.IObjectSliceToNSArray(classes))
+func (d DTKPCPUCounterAllocator) _getCurrentClasses(classes *objc.ID) uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("_getCurrentClasses:"), unsafe.Pointer(classes))
 	return rv
 }
 
 // GetCurrentClasses is an exported wrapper for the private method _getCurrentClasses.
-func (d DTKPCPUCounterAllocator) GetCurrentClasses(classes []objectivec.IObject) (uint32, error) {
+func (d DTKPCPUCounterAllocator) GetCurrentClasses(classes *objc.ID) (uint32, error) {
 	if !objc.RespondsToSelector(d.ID, objc.Sel("_getCurrentClasses:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_getCurrentClasses:"}
 		return 0, err
@@ -354,12 +354,12 @@ func (d DTKPCPUCounterAllocator) AddPMCEventNameError(name objectivec.IObject) (
 	return rv, nil
 
 }
-func (d DTKPCPUCounterAllocator) ConfigureHardwareCounters(counters []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("configureHardwareCounters:"), objectivec.IObjectSliceToNSArray(counters))
+func (d DTKPCPUCounterAllocator) ConfigureHardwareCounters(counters *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("configureHardwareCounters:"), unsafe.Pointer(counters))
 	return rv
 }
-func (d DTKPCPUCounterAllocator) ConfigureHardwarePMIPeriods(pMIPeriods []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("configureHardwarePMIPeriods:"), objectivec.IObjectSliceToNSArray(pMIPeriods))
+func (d DTKPCPUCounterAllocator) ConfigureHardwarePMIPeriods(pMIPeriods *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("configureHardwarePMIPeriods:"), unsafe.Pointer(pMIPeriods))
 	return rv
 }
 func (d DTKPCPUCounterAllocator) ConfigurePMIActionIDError(id uint32) (int32, error) {
@@ -374,14 +374,14 @@ func (d DTKPCPUCounterAllocator) ConfigurePMIActionIDError(id uint32) (int32, er
 }
 func (d DTKPCPUCounterAllocator) EnumerateAllocatedPMCs(pMCs VoidHandler) {
 	_block0, _ := NewVoidBlock(pMCs)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enumerateAllocatedPMCs:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateAllocatedPMCs:"), _block0)
 }
-func (d DTKPCPUCounterAllocator) ForceCounters(counters []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("forceCounters:"), objectivec.IObjectSliceToNSArray(counters))
+func (d DTKPCPUCounterAllocator) ForceCounters(counters *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("forceCounters:"), unsafe.Pointer(counters))
 	return rv
 }
 func (d DTKPCPUCounterAllocator) RecordConfigWordsIntoBuffer(buffer *uint64) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("recordConfigWordsIntoBuffer:"), buffer)
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("recordConfigWordsIntoBuffer:"), unsafe.Pointer(buffer))
 	return rv
 }
 func (d DTKPCPUCounterAllocator) SetPMIEventNamePmiThresholdError(name objectivec.IObject, threshold uint64) (int32, error) {
@@ -394,16 +394,16 @@ func (d DTKPCPUCounterAllocator) SetPMIEventNamePmiThresholdError(name objective
 	return rv, nil
 
 }
-func (d DTKPCPUCounterAllocator) StartHardwareCounters(counters []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("startHardwareCounters:"), objectivec.IObjectSliceToNSArray(counters))
+func (d DTKPCPUCounterAllocator) StartHardwareCounters(counters *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("startHardwareCounters:"), unsafe.Pointer(counters))
 	return rv
 }
-func (d DTKPCPUCounterAllocator) StopHardwareCounters(counters []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("stopHardwareCounters:"), objectivec.IObjectSliceToNSArray(counters))
+func (d DTKPCPUCounterAllocator) StopHardwareCounters(counters *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("stopHardwareCounters:"), unsafe.Pointer(counters))
 	return rv
 }
-func (d DTKPCPUCounterAllocator) UnforceCounters(counters []objectivec.IObject) int32 {
-	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("unforceCounters:"), objectivec.IObjectSliceToNSArray(counters))
+func (d DTKPCPUCounterAllocator) UnforceCounters(counters *objc.ID) int32 {
+	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("unforceCounters:"), unsafe.Pointer(counters))
 	return rv
 }
 func (d DTKPCPUCounterAllocator) InitWithCPUError(cpu objectivec.IObject) (DTKPCPUCounterAllocator, error) {

@@ -308,7 +308,7 @@ func (b IOBluetoothOBEXSession) IsSessionTargetAMac() bool {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSession/restartTransmission()
 func (b IOBluetoothOBEXSession) RestartTransmission() {
-	objc.Send[objc.ID](b.ID, objc.Sel("restartTransmission"))
+	objc.Send[struct{}](b.ID, objc.Sel("restartTransmission"))
 }
 
 // Sends the next block of data through the rfcomm channel.
@@ -335,7 +335,7 @@ func (b IOBluetoothOBEXSession) SendBufferTroughChannel() kernel.IOReturn {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSession/setOBEXSessionOpenConnectionCallback(_:refCon:)
 func (b IOBluetoothOBEXSession) SetOBEXSessionOpenConnectionCallbackRefCon(inCallback IOBluetoothOBEXSessionOpenConnectionCallback, inUserRefCon uintptr) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setOBEXSessionOpenConnectionCallback:refCon:"), inCallback, inUserRefCon)
+	objc.Send[struct{}](b.ID, objc.Sel("setOBEXSessionOpenConnectionCallback:refCon:"), inCallback, inUserRefCon)
 }
 
 // Allows you to set the selector to be used when a transport connection is
@@ -357,47 +357,47 @@ func (b IOBluetoothOBEXSession) SetOBEXSessionOpenConnectionCallbackRefCon(inCal
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothOBEXSession/setOpenTransportConnectionAsyncSelector(_:target:refCon:)
 func (b IOBluetoothOBEXSession) SetOpenTransportConnectionAsyncSelectorTargetRefCon(inSelector objc.SEL, inSelectorTarget objectivec.IObject, inUserRefCon uintptr) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setOpenTransportConnectionAsyncSelector:target:refCon:"), inSelector, inSelectorTarget, inUserRefCon)
+	objc.Send[struct{}](b.ID, objc.Sel("setOpenTransportConnectionAsyncSelector:target:refCon:"), inSelector, inSelectorTarget, inUserRefCon)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelClosed(_:)
 func (b IOBluetoothOBEXSession) RfcommChannelClosed(rfcommChannel IIOBluetoothRFCOMMChannel) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelClosed:"), rfcommChannel)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelClosed:"), rfcommChannel)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelControlSignalsChanged(_:)
 func (b IOBluetoothOBEXSession) RfcommChannelControlSignalsChanged(rfcommChannel IIOBluetoothRFCOMMChannel) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelControlSignalsChanged:"), rfcommChannel)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelControlSignalsChanged:"), rfcommChannel)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelData(_:data:length:)
 func (b IOBluetoothOBEXSession) RfcommChannelDataDataLength(rfcommChannel IIOBluetoothRFCOMMChannel, dataPointer unsafe.Pointer, dataLength uintptr) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelData:data:length:"), rfcommChannel, dataPointer, dataLength)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelData:data:length:"), rfcommChannel, dataPointer, dataLength)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelFlowControlChanged(_:)
 func (b IOBluetoothOBEXSession) RfcommChannelFlowControlChanged(rfcommChannel IIOBluetoothRFCOMMChannel) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelFlowControlChanged:"), rfcommChannel)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelFlowControlChanged:"), rfcommChannel)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelOpenComplete(_:status:)
 func (b IOBluetoothOBEXSession) RfcommChannelOpenCompleteStatus(rfcommChannel IIOBluetoothRFCOMMChannel, error_ kernel.IOReturn) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelOpenComplete:status:"), rfcommChannel, error_)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelOpenComplete:status:"), rfcommChannel, error_)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelQueueSpaceAvailable(_:)
 func (b IOBluetoothOBEXSession) RfcommChannelQueueSpaceAvailable(rfcommChannel IIOBluetoothRFCOMMChannel) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelQueueSpaceAvailable:"), rfcommChannel)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelQueueSpaceAvailable:"), rfcommChannel)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelWriteComplete(_:refcon:status:)
 func (b IOBluetoothOBEXSession) RfcommChannelWriteCompleteRefconStatus(rfcommChannel IIOBluetoothRFCOMMChannel, refcon uintptr, error_ kernel.IOReturn) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelWriteComplete:refcon:status:"), rfcommChannel, refcon, error_)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelWriteComplete:refcon:status:"), rfcommChannel, refcon, error_)
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothRFCOMMChannelDelegate/rfcommChannelWriteComplete(_:refcon:status:bytesWritten:)
 func (b IOBluetoothOBEXSession) RfcommChannelWriteCompleteRefconStatusBytesWritten(rfcommChannel IIOBluetoothRFCOMMChannel, refcon uintptr, error_ kernel.IOReturn, length uintptr) {
-	objc.Send[objc.ID](b.ID, objc.Sel("rfcommChannelWriteComplete:refcon:status:bytesWritten:"), rfcommChannel, refcon, error_, length)
+	objc.Send[struct{}](b.ID, objc.Sel("rfcommChannelWriteComplete:refcon:status:bytesWritten:"), rfcommChannel, refcon, error_, length)
 }
 
 // Creates a Bluetooth-based OBEX Session using a Bluetooth device and a

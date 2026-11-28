@@ -483,7 +483,7 @@ func NewFilterWithNameWithInputParameters(name string, params foundation.INSDict
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIFilter-swift.class/setDefaults()
 func (f CIFilter) SetDefaults() {
-	objc.Send[objc.ID](f.ID, objc.Sel("setDefaults"))
+	objc.Send[struct{}](f.ID, objc.Sel("setDefaults"))
 }
 
 // Produces a [CIImage] object by applying arguments to a kernel function and
@@ -602,12 +602,12 @@ func (f CIFilter) InitWithCoder(coder foundation.INSCoder) CIFilter {
 	return rv
 }
 func (f CIFilter) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Sets the value of the property identified by the given key. [Full Topic]
 func (f CIFilter) SetValueForKey(value objectivec.IObject, key string) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](f.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
 }
 
 // Returns the value of the property identified by the given key. [Full Topic]
@@ -699,7 +699,7 @@ func (_CIFilterClass CIFilterClass) FilterNamesInCategory(category string) []str
 // [kCICategoryStillImage]: https://developer.apple.com/documentation/CoreImage/kCICategoryStillImage
 // [Core Image Programming Guide]: https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/CoreImaging/ci_intro/ci_intro.html#//apple_ref/doc/uid/TP30001185
 func (_CIFilterClass CIFilterClass) RegisterFilterNameConstructorClassAttributes(name string, anObject CIFilterConstructor, attributes foundation.INSDictionary) {
-	objc.Send[objc.ID](objc.ID(_CIFilterClass.class), objc.Sel("registerFilterName:constructor:classAttributes:"), objc.String(name), anObject, attributes)
+	objc.Send[struct{}](objc.ID(_CIFilterClass.class), objc.Sel("registerFilterName:constructor:classAttributes:"), objc.String(name), anObject, attributes)
 }
 
 // Returns the localized name for the specified filter name.

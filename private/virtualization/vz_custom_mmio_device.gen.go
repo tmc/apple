@@ -120,13 +120,13 @@ func (v VZCustomMMIODevice) GuestRAMRegions() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (v VZCustomMMIODevice) PulseIRQ(irq uint64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("pulseIRQ:"), irq)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("pulseIRQ:"), irq)
 }
 func (v VZCustomMMIODevice) SetIRQValue(irq uint64, value bool) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setIRQ:value:"), irq, value)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setIRQ:value:"), irq, value)
 }
 func (v VZCustomMMIODevice) SharedInitializationWithDeviceQueueFromConfiguration(queue objectivec.IObject, configuration objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sharedInitializationWithDeviceQueue:fromConfiguration:"), queue, configuration)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sharedInitializationWithDeviceQueue:fromConfiguration:"), queue, configuration)
 }
 
 func (v VZCustomMMIODevice) Delegate() unsafe.Pointer {

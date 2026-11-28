@@ -138,13 +138,13 @@ func (g GTMioTraceTrack) LaneIdForStartEnd(start uint64, end uint64) int32 {
 	return rv
 }
 func (g GTMioTraceTrack) TakeEndIndex(take uint64, end uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("take:end:index:"), take, end, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("take:end:index:"), take, end, index)
 }
 func (g GTMioTraceTrack) TakeEndIndexLaneId(take uint64, end uint64, index uint64, id int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("take:end:index:laneId:"), take, end, index, id)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("take:end:index:laneId:"), take, end, index, id)
 }
 func (g GTMioTraceTrack) TakeEndIndexesBeginIndexesEndLaneId(take uint64, end uint64, begin uint64, end2 uint64, id int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("take:end:indexesBegin:indexesEnd:laneId:"), take, end, begin, end2, id)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("take:end:indexesBegin:indexesEnd:laneId:"), take, end, begin, end2, id)
 }
 func (g GTMioTraceTrack) InitWithIdScopeScopeIdentifierLevelLevelIdentifier(id int32, scope uint16, identifier uint64, level uint16, identifier2 uint32) GTMioTraceTrack {
 	rv := objc.SendIfResponds[GTMioTraceTrack](g.ID, objc.Sel("initWithId:scope:scopeIdentifier:level:levelIdentifier:"), id, scope, identifier, level, identifier2)

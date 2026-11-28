@@ -602,7 +602,7 @@ func NewShapeNodeWithSplinePointsCount(points []corefoundation.CGPoint, numPoint
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShapeNode/setValue(_:forAttribute:)
 func (s SKShapeNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
+	objc.Send[struct{}](s.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
 }
 
 // The value of a shader attribute.

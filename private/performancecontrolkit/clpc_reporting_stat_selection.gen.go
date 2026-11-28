@@ -115,7 +115,7 @@ func NewCLPCReportingStatSelection() CLPCReportingStatSelection {
 }
 
 func (c CLPCReportingStatSelection) DeselectAll() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("deselectAll"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("deselectAll"))
 }
 func (c CLPCReportingStatSelection) DeselectStatError(stat uint64) (bool, error) {
 	var errorPtr objc.ID
@@ -145,7 +145,7 @@ func (c CLPCReportingStatSelection) DeselectStatsOfSchemaError(schema uint64) (b
 }
 func (c CLPCReportingStatSelection) Enumerate(enumerate VoidHandler) {
 	_block0, _ := NewVoidBlock(enumerate)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enumerate:"), _block0)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enumerate:"), _block0)
 }
 func (c CLPCReportingStatSelection) IsSelectedError(selected uint64) (uint64, error) {
 	var errorPtr objc.ID
@@ -158,7 +158,7 @@ func (c CLPCReportingStatSelection) IsSelectedError(selected uint64) (uint64, er
 
 }
 func (c CLPCReportingStatSelection) SelectAll() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("selectAll"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("selectAll"))
 }
 func (c CLPCReportingStatSelection) SelectStatError(stat uint64) (bool, error) {
 	var errorPtr objc.ID

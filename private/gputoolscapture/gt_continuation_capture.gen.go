@@ -99,7 +99,7 @@ func NewGTContinuationCapture() GTContinuationCapture {
 }
 
 func (g GTContinuationCapture) Dispatch() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dispatch"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatch"))
 }
 func (g GTContinuationCapture) InitWithQueueBlock(queue objectivec.IObject, block VoidHandler) GTContinuationCapture {
 	_block1, _ := NewVoidBlock(block)

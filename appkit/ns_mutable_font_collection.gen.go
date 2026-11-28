@@ -234,7 +234,7 @@ func NewMutableFontCollectionWithNameVisibility(name NSFontCollectionName, visib
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMutableFontCollection/addQuery(for:)
 func (m NSMutableFontCollection) AddQueryForDescriptors(descriptors []NSFontDescriptor) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addQueryForDescriptors:"), objectivec.IObjectSliceToNSArray(descriptors))
+	objc.Send[struct{}](m.ID, objc.Sel("addQueryForDescriptors:"), objectivec.IObjectSliceToNSArray(descriptors))
 }
 
 // Edits the query and exclusion arrays by removing the specified font
@@ -244,7 +244,7 @@ func (m NSMutableFontCollection) AddQueryForDescriptors(descriptors []NSFontDesc
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMutableFontCollection/removeQuery(for:)
 func (m NSMutableFontCollection) RemoveQueryForDescriptors(descriptors []NSFontDescriptor) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeQueryForDescriptors:"), objectivec.IObjectSliceToNSArray(descriptors))
+	objc.Send[struct{}](m.ID, objc.Sel("removeQueryForDescriptors:"), objectivec.IObjectSliceToNSArray(descriptors))
 }
 
 // SetQueryDescriptors sets the queryDescriptors property. The superclass provides its getter.

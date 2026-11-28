@@ -134,25 +134,25 @@ func NewClient() FSClient {
 // See: https://developer.apple.com/documentation/FSKit/FSClient/fetchInstalledExtensions(completionHandler:)
 func (c FSClient) FetchInstalledExtensionsWithCompletionHandler(completionHandler FSModuleIdentityArrayErrorHandler) {
 	_block0, _ := NewFSModuleIdentityArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("fetchInstalledExtensionsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("fetchInstalledExtensionsWithCompletionHandler:"), _block0)
 }
 
 // Fetches installed FSKit modules using the FSClient XPC method. [Full Topic]
 func (c FSClient) InstalledExtensions(handler FSModuleIdentityArrayErrorHandler) {
 	_block0, _ := NewFSModuleIdentityArrayErrorBlock(handler)
-	objc.Send[objc.ID](c.ID, objc.Sel("installedExtensions:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("installedExtensions:"), _block0)
 }
 
 // Fetches installed FSKit modules using the FSClient synchronous XPC method. [Full Topic]
 func (c FSClient) InstalledExtensionsSync(handler FSModuleIdentityArrayErrorHandler) {
 	_block0, _ := NewFSModuleIdentityArrayErrorBlock(handler)
-	objc.Send[objc.ID](c.ID, objc.Sel("installedExtensionsSync:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("installedExtensionsSync:"), _block0)
 }
 
 // Sets the enabled state for an FSKit module. [Full Topic]
 func (c FSClient) SetEnabledStateForIdentifier(identifier string, enabled bool, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](c.ID, objc.Sel("setEnabledStateForIdentifier:newState:replyHandler:"), objc.String(identifier), enabled, _block2)
+	objc.Send[struct{}](c.ID, objc.Sel("setEnabledStateForIdentifier:newState:replyHandler:"), objc.String(identifier), enabled, _block2)
 }
 
 // The shared instance of the FSKit client class.

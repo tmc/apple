@@ -144,7 +144,7 @@ func NewDTOSLogLoader() DTOSLogLoader {
 }
 
 func (d DTOSLogLoader) _escortAgentToExitWithTicket(exit objectivec.IObject, ticket objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_escortAgentToExit:withTicket:"), exit, ticket)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_escortAgentToExit:withTicket:"), exit, ticket)
 }
 
 // EscortAgentToExitWithTicket is an exported wrapper for the private method _escortAgentToExitWithTicket.
@@ -162,7 +162,7 @@ func (d DTOSLogLoader) CanEscortAgentToExitWithTicket() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_escortAgentToExit:withTicket:"))
 }
 func (d DTOSLogLoader) _handleRecord(record objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_handleRecord:"), record)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_handleRecord:"), record)
 }
 
 // HandleRecord is an exported wrapper for the private method _handleRecord.
@@ -198,7 +198,7 @@ func (d DTOSLogLoader) CanHoldReceivedAgentTicket() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_holdReceivedAgent:ticket:"))
 }
 func (d DTOSLogLoader) _performResetOnOutputStream() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_performResetOnOutputStream"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_performResetOnOutputStream"))
 }
 
 // PerformResetOnOutputStream is an exported wrapper for the private method _performResetOnOutputStream.
@@ -216,7 +216,7 @@ func (d DTOSLogLoader) CanPerformResetOnOutputStream() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_performResetOnOutputStream"))
 }
 func (d DTOSLogLoader) _prepareAgentToExecuteWithTicket(execute objectivec.IObject, ticket objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_prepareAgentToExecute:withTicket:"), execute, ticket)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_prepareAgentToExecute:withTicket:"), execute, ticket)
 }
 
 // PrepareAgentToExecuteWithTicket is an exported wrapper for the private method _prepareAgentToExecuteWithTicket.
@@ -234,7 +234,7 @@ func (d DTOSLogLoader) CanPrepareAgentToExecuteWithTicket() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_prepareAgentToExecute:withTicket:"))
 }
 func (d DTOSLogLoader) _setupCommonStreamParameters(parameters objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setupCommonStreamParameters:"), parameters)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setupCommonStreamParameters:"), parameters)
 }
 
 // SetupCommonStreamParameters is an exported wrapper for the private method _setupCommonStreamParameters.
@@ -252,7 +252,7 @@ func (d DTOSLogLoader) CanSetupCommonStreamParameters() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_setupCommonStreamParameters:"))
 }
 func (d DTOSLogLoader) _setupLiveStream(stream objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setupLiveStream:"), stream)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setupLiveStream:"), stream)
 }
 
 // SetupLiveStream is an exported wrapper for the private method _setupLiveStream.
@@ -324,7 +324,7 @@ func (d DTOSLogLoader) CanStackReferenceForRepeatedUUID() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_stackReferenceForRepeatedUUID:"))
 }
 func (d DTOSLogLoader) Invalidate() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("invalidate"))
 }
 func (d DTOSLogLoader) TicketToFetchDataWindowFetchStartTime(data objectivec.IObject, window float64, time float64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("ticketToFetchData:window:fetchStartTime:"), data, window, time)
@@ -344,7 +344,7 @@ func (d DTOSLogLoader) TicketToStopStream(stream objectivec.IObject) objectivec.
 }
 
 func (_DTOSLogLoaderClass DTOSLogLoaderClass) Heartbeat() {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTOSLogLoaderClass.class), objc.Sel("heartbeat"))
+	objc.SendIfResponds[struct{}](objc.ID(_DTOSLogLoaderClass.class), objc.Sel("heartbeat"))
 }
 func (_DTOSLogLoaderClass DTOSLogLoaderClass) HeartbeatPredicate() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTOSLogLoaderClass.class), objc.Sel("heartbeatPredicate"))

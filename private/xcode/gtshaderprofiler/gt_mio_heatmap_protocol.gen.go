@@ -5,6 +5,7 @@ package gtshaderprofiler
 import (
 	"unsafe"
 
+	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -20,7 +21,7 @@ type GTMioHeatmap interface {
 	EncoderInfo() *GTMioEncoderMetadata
 
 	// GenerateImage protocol.
-	GenerateImage(image uint64) CGImage
+	GenerateImage(image uint64) coregraphics.CGImageRef
 
 	// GenerateTexture protocol.
 	GenerateTexture(texture uint64) objectivec.IObject
@@ -111,8 +112,8 @@ func (o GTMioHeatmapObject) EncoderInfo() *GTMioEncoderMetadata {
 	rv := objc.SendIfResponds[unsafe.Pointer](o.ID, objc.Sel("encoderInfo"))
 	return (*GTMioEncoderMetadata)(rv)
 }
-func (o GTMioHeatmapObject) GenerateImage(image uint64) CGImage {
-	rv := objc.SendIfResponds[CGImage](o.ID, objc.Sel("generateImage:"), image)
+func (o GTMioHeatmapObject) GenerateImage(image uint64) coregraphics.CGImageRef {
+	rv := objc.SendIfResponds[coregraphics.CGImageRef](o.ID, objc.Sel("generateImage:"), image)
 	return rv
 }
 func (o GTMioHeatmapObject) GenerateTexture(texture uint64) objectivec.IObject {
@@ -172,11 +173,11 @@ func (o GTMioHeatmapObject) QuadLocationForPixelXPixelYSlice(x uint64, y uint64,
 	return rv
 }
 func (o GTMioHeatmapObject) ThreadPositionForPixelXPixelYSliceXYZ(x uint64, y uint64, slice uint64, x2 *uint32, y2 *uint32, z *uint32) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("threadPositionForPixelX:pixelY:slice:x:y:z:"), x, y, slice, x2, y2, z)
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("threadPositionForPixelX:pixelY:slice:x:y:z:"), x, y, slice, unsafe.Pointer(x2), unsafe.Pointer(y2), unsafe.Pointer(z))
 	return rv
 }
 func (o GTMioHeatmapObject) ThreadRangeForPixelXPixelYSliceMinXMaxXMinYMaxYMinZMaxZ(x uint64, y uint64, slice uint64, x2 *uint32, x3 *uint32, y2 *uint32, y3 *uint32, z *uint32, z2 *uint32) bool {
-	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("threadRangeForPixelX:pixelY:slice:minX:maxX:minY:maxY:minZ:maxZ:"), x, y, slice, x2, x3, y2, y3, z, z2)
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("threadRangeForPixelX:pixelY:slice:minX:maxX:minY:maxY:minZ:maxZ:"), x, y, slice, unsafe.Pointer(x2), unsafe.Pointer(x3), unsafe.Pointer(y2), unsafe.Pointer(y3), unsafe.Pointer(z), unsafe.Pointer(z2))
 	return rv
 }
 func (o GTMioHeatmapObject) Type() uint64 {

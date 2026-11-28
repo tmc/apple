@@ -103,7 +103,7 @@ type IIOUSBHostStream interface {
 	// Topic: Sending I/O
 
 	// Enqueues an input/output request on the stream.
-	EnqueueIORequestWithDataErrorCompletionHandler(data foundation.NSMutableData, error_ foundation.NSError, completionHandler Int32Uint64Handler) bool
+	EnqueueIORequestWithDataErrorCompletionHandler(data foundation.NSMutableData, error_ *objc.ID, completionHandler Int32Uint64Handler) bool
 	// Aborts pending input/output requests.
 	AbortWithOptionError(option IOUSBHostAbortOption) (bool, error)
 	// Aborts pending input/output requests synchronously.
@@ -160,7 +160,7 @@ func NewUSBHostStream() IOUSBHostStream {
 // See: https://developer.apple.com/documentation/IOUSBHost/IOUSBHostStream/enqueueIORequest(with:completionHandler:)
 //
 // [NSMutableData]: https://developer.apple.com/documentation/Foundation/NSMutableData
-func (u IOUSBHostStream) EnqueueIORequestWithDataErrorCompletionHandler(data foundation.NSMutableData, error_ foundation.NSError, completionHandler Int32Uint64Handler) bool {
+func (u IOUSBHostStream) EnqueueIORequestWithDataErrorCompletionHandler(data foundation.NSMutableData, error_ *objc.ID, completionHandler Int32Uint64Handler) bool {
 	_block2, _ := NewInt32Uint64Block(completionHandler)
 	rv := objc.Send[bool](u.ID, objc.Sel("enqueueIORequestWithData:error:completionHandler:"), data, error_, _block2)
 	return rv

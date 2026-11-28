@@ -124,7 +124,7 @@ func NewSignpostReaderHelper() SignpostReaderHelper {
 }
 
 func (s SignpostReaderHelper) CloseXPCConnection() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("closeXPCConnection"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("closeXPCConnection"))
 }
 func (s SignpostReaderHelper) CreateXPCConnection() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createXPCConnection"))

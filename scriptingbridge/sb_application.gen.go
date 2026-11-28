@@ -513,7 +513,7 @@ func (s SBApplication) ClassForScriptingClass(className string) objc.Class {
 //
 // See: https://developer.apple.com/documentation/ScriptingBridge/SBApplication/activate()
 func (s SBApplication) Activate() {
-	objc.Send[objc.ID](s.ID, objc.Sel("activate"))
+	objc.Send[struct{}](s.ID, objc.Sel("activate"))
 }
 
 // A Boolean that indicates whether the target application represented by the

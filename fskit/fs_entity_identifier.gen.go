@@ -274,7 +274,7 @@ func (e FSEntityIdentifier) InitWithCoder(coder foundation.INSCoder) FSEntityIde
 	return rv
 }
 func (e FSEntityIdentifier) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](e.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](e.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A UUID to uniquely identify this entity.

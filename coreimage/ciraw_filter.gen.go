@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/imageio"
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [CIRAWFilter] class.
@@ -237,7 +236,7 @@ func CIRAWFilterFromID(id objc.ID) CIRAWFilter {
 //
 // See: https://developer.apple.com/documentation/CoreImage/CIRAWFilter
 type ICIRAWFilter interface {
-	objectivec.IObject
+	ICIFilter
 
 	// Topic: Inspecting supported camera models, decoders, and filters
 

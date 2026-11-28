@@ -3,6 +3,8 @@
 package dvtinstrumentsfoundation
 
 import (
+	"unsafe"
+
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -12,7 +14,7 @@ type DVTOutputStream interface {
 	objectivec.IObject
 
 	// CreateNextStream protocol.
-	CreateNextStream(stream []objectivec.IObject) objectivec.IObject
+	CreateNextStream(stream *objc.ID) objectivec.IObject
 
 	// HasSpace protocol.
 	HasSpace() bool
@@ -38,8 +40,8 @@ func DVTOutputStreamObjectFromID(id objc.ID) DVTOutputStreamObject {
 	}
 }
 
-func (o DVTOutputStreamObject) CreateNextStream(stream []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("createNextStream:"), objectivec.IObjectSliceToNSArray(stream))
+func (o DVTOutputStreamObject) CreateNextStream(stream *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("createNextStream:"), unsafe.Pointer(stream))
 	return objectivec.Object{ID: rv}
 }
 func (o DVTOutputStreamObject) HasSpace() bool {

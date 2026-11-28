@@ -172,7 +172,7 @@ func NewDVTSecureSocketProxy() DVTSecureSocketProxy {
 }
 
 func (d DVTSecureSocketProxy) _onIOQueue_cancelProxy() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_onIOQueue_cancelProxy"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_onIOQueue_cancelProxy"))
 }
 
 // OnIOQueue_cancelProxy is an exported wrapper for the private method _onIOQueue_cancelProxy.
@@ -190,7 +190,7 @@ func (d DVTSecureSocketProxy) CanOnIOQueue_cancelProxy() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_onIOQueue_cancelProxy"))
 }
 func (d DVTSecureSocketProxy) _onIOQueue_finishCleanup() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_onIOQueue_finishCleanup"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_onIOQueue_finishCleanup"))
 }
 
 // OnIOQueue_finishCleanup is an exported wrapper for the private method _onIOQueue_finishCleanup.
@@ -208,7 +208,7 @@ func (d DVTSecureSocketProxy) CanOnIOQueue_finishCleanup() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_onIOQueue_finishCleanup"))
 }
 func (d DVTSecureSocketProxy) _onIOQueue_sendDataToConnection(connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_onIOQueue_sendDataToConnection:"), connection)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_onIOQueue_sendDataToConnection:"), connection)
 }
 
 // OnIOQueue_sendDataToConnection is an exported wrapper for the private method _onIOQueue_sendDataToConnection.
@@ -226,22 +226,22 @@ func (d DVTSecureSocketProxy) CanOnIOQueue_sendDataToConnection() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_onIOQueue_sendDataToConnection:"))
 }
 func (d DVTSecureSocketProxy) ReadDataFromSocketAndSendToConnection() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("readDataFromSocketAndSendToConnection"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("readDataFromSocketAndSendToConnection"))
 }
 func (d DVTSecureSocketProxy) ReceiveDataFromConnectionAndWriteToSocket() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("receiveDataFromConnectionAndWriteToSocket"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("receiveDataFromConnectionAndWriteToSocket"))
 }
 func (d DVTSecureSocketProxy) SetCleanupConnection(connection VoidHandler) {
 	_block0, _ := NewVoidBlock(connection)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setCleanupConnection:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCleanupConnection:"), _block0)
 }
 func (d DVTSecureSocketProxy) SetReceiveDataFromConnection(connection VoidHandler) {
 	_block0, _ := NewVoidBlock(connection)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setReceiveDataFromConnection:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setReceiveDataFromConnection:"), _block0)
 }
 func (d DVTSecureSocketProxy) SetSendDataToConnection(connection VoidHandler) {
 	_block0, _ := NewVoidBlock(connection)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSendDataToConnection:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSendDataToConnection:"), _block0)
 }
 
 func (d DVTSecureSocketProxy) CanReceiveFromConnection() objectivec.Object {

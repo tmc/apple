@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -351,13 +352,13 @@ func (s SignpostAggregationGroupDuration) Total() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 
-func (_SignpostAggregationGroupDurationClass SignpostAggregationGroupDurationClass) _sumOfDuration0Duration1ErrorOut(duration0 objectivec.IObject, duration1 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationGroupDurationClass.class), objc.Sel("_sumOfDuration0:duration1:errorOut:"), duration0, duration1, objectivec.IObjectSliceToNSArray(out))
+func (_SignpostAggregationGroupDurationClass SignpostAggregationGroupDurationClass) _sumOfDuration0Duration1ErrorOut(duration0 objectivec.IObject, duration1 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationGroupDurationClass.class), objc.Sel("_sumOfDuration0:duration1:errorOut:"), duration0, duration1, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 
 // SumOfDuration0Duration1ErrorOut is an exported wrapper for the private method _sumOfDuration0Duration1ErrorOut.
-func (_SignpostAggregationGroupDurationClass SignpostAggregationGroupDurationClass) SumOfDuration0Duration1ErrorOut(duration0 objectivec.IObject, duration1 objectivec.IObject, out []objectivec.IObject) (objectivec.IObject, error) {
+func (_SignpostAggregationGroupDurationClass SignpostAggregationGroupDurationClass) SumOfDuration0Duration1ErrorOut(duration0 objectivec.IObject, duration1 objectivec.IObject, out *objc.ID) (objectivec.IObject, error) {
 	if !objc.RespondsToSelector(objc.ID(_SignpostAggregationGroupDurationClass.class), objc.Sel("_sumOfDuration0:duration1:errorOut:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_sumOfDuration0:duration1:errorOut:"}
 		return nil, err

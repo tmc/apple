@@ -139,19 +139,19 @@ func (g GTMTLReplaySharedResourcePool) NewTextureWithDescriptorError(descriptor 
 
 }
 func (g GTMTLReplaySharedResourcePool) ReclaimAllocatedSize(size uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reclaimAllocatedSize:"), size)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("reclaimAllocatedSize:"), size)
 }
 func (g GTMTLReplaySharedResourcePool) ReclaimBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("reclaimBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("reclaimBuffer:"), buffer)
 }
 func (g GTMTLReplaySharedResourcePool) ReleasePooledBuffers() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releasePooledBuffers"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("releasePooledBuffers"))
 }
 func (g GTMTLReplaySharedResourcePool) SetMaxPooledBuffers(buffers uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setMaxPooledBuffers:"), buffers)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMaxPooledBuffers:"), buffers)
 }
 func (g GTMTLReplaySharedResourcePool) WaitUntilCapacity() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCapacity"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilCapacity"))
 }
 func (g GTMTLReplaySharedResourcePool) InitWithDeviceBufferCapacity(device objectivec.IObject, capacity uint64) GTMTLReplaySharedResourcePool {
 	rv := objc.SendIfResponds[GTMTLReplaySharedResourcePool](g.ID, objc.Sel("initWithDevice:bufferCapacity:"), device, capacity)

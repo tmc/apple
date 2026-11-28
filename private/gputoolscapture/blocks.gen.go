@@ -184,7 +184,6 @@ type MTLCommandBufferDataUint64Handler = func(*unsafe.Pointer, *foundation.NSDat
 // Used by:
 //   - [MTLCommandBufferSPI.__waitUntilCompletedAsync]
 //   - [MTLCommandBufferSPI.__waitUntilScheduledAsync]
-type MTLCommandBufferHandler = func(*unsafe.Pointer)
 
 // MTLComputePipelineStateErrorHandler is the signature for a completion handler block.
 //

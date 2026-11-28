@@ -117,7 +117,7 @@ func NewGTReplayShaderDebugRequestWithCoder(coder objectivec.IObject) GTReplaySh
 
 func (g GTReplayShaderDebugRequest) SetCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 
 func (g GTReplayShaderDebugRequest) ProgramData() foundation.NSData {

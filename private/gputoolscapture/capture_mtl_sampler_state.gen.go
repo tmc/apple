@@ -178,7 +178,7 @@ func (c CaptureMTLSamplerState) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLSamplerState) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLSamplerState) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLSamplerState {
 	rv := objc.SendIfResponds[CaptureMTLSamplerState](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

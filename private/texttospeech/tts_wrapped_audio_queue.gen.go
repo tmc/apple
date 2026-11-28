@@ -285,7 +285,7 @@ func (t TTSWrappedAudioQueue) CanAttemptQueueStart() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_attemptQueueStart"))
 }
 func (t TTSWrappedAudioQueue) _buildAudioQueue() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_buildAudioQueue"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_buildAudioQueue"))
 }
 
 // BuildAudioQueue is an exported wrapper for the private method _buildAudioQueue.
@@ -303,7 +303,7 @@ func (t TTSWrappedAudioQueue) CanBuildAudioQueue() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_buildAudioQueue"))
 }
 func (t TTSWrappedAudioQueue) _configureEffects() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_configureEffects"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_configureEffects"))
 }
 
 // ConfigureEffects is an exported wrapper for the private method _configureEffects.
@@ -321,7 +321,7 @@ func (t TTSWrappedAudioQueue) CanConfigureEffects() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_configureEffects"))
 }
 func (t TTSWrappedAudioQueue) _initializeDSPGraphAU() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_initializeDSPGraphAU"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_initializeDSPGraphAU"))
 }
 
 // InitializeDSPGraphAU is an exported wrapper for the private method _initializeDSPGraphAU.
@@ -357,7 +357,7 @@ func (t TTSWrappedAudioQueue) CanMinimumBufferByteSize() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_minimumBufferByteSize"))
 }
 func (t TTSWrappedAudioQueue) _rebuildAudioQueue() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_rebuildAudioQueue"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_rebuildAudioQueue"))
 }
 
 // RebuildAudioQueue is an exported wrapper for the private method _rebuildAudioQueue.
@@ -375,7 +375,7 @@ func (t TTSWrappedAudioQueue) CanRebuildAudioQueue() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_rebuildAudioQueue"))
 }
 func (t TTSWrappedAudioQueue) _reconfigureQueueFormatForMultiChannelOutputIfNecessary() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_reconfigureQueueFormatForMultiChannelOutputIfNecessary"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_reconfigureQueueFormatForMultiChannelOutputIfNecessary"))
 }
 
 // ReconfigureQueueFormatForMultiChannelOutputIfNecessary is an exported wrapper for the private method _reconfigureQueueFormatForMultiChannelOutputIfNecessary.
@@ -411,7 +411,7 @@ func (t TTSWrappedAudioQueue) CanStartQueueWithRetry() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_startQueueWithRetry"))
 }
 func (t TTSWrappedAudioQueue) _syncGraphParameters() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_syncGraphParameters"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_syncGraphParameters"))
 }
 
 // SyncGraphParameters is an exported wrapper for the private method _syncGraphParameters.
@@ -429,7 +429,7 @@ func (t TTSWrappedAudioQueue) CanSyncGraphParameters() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_syncGraphParameters"))
 }
 func (t TTSWrappedAudioQueue) _syncGraphProperties() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_syncGraphProperties"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_syncGraphProperties"))
 }
 
 // SyncGraphProperties is an exported wrapper for the private method _syncGraphProperties.
@@ -447,7 +447,7 @@ func (t TTSWrappedAudioQueue) CanSyncGraphProperties() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_syncGraphProperties"))
 }
 func (t TTSWrappedAudioQueue) _tearDownAudioQueue() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_tearDownAudioQueue"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_tearDownAudioQueue"))
 }
 
 // TearDownAudioQueue is an exported wrapper for the private method _tearDownAudioQueue.
@@ -465,7 +465,7 @@ func (t TTSWrappedAudioQueue) CanTearDownAudioQueue() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_tearDownAudioQueue"))
 }
 func (t TTSWrappedAudioQueue) _tearDownDSPGraphAU() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_tearDownDSPGraphAU"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_tearDownDSPGraphAU"))
 }
 
 // TearDownDSPGraphAU is an exported wrapper for the private method _tearDownDSPGraphAU.
@@ -483,21 +483,21 @@ func (t TTSWrappedAudioQueue) CanTearDownDSPGraphAU() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_tearDownDSPGraphAU"))
 }
 func (t TTSWrappedAudioQueue) BufferCallback(callback *audiotoolbox.AudioQueueBuffer) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("bufferCallback:"), unsafe.Pointer(callback))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("bufferCallback:"), unsafe.Pointer(callback))
 }
 func (t TTSWrappedAudioQueue) ConvertBufferIfNecessary(necessary objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("convertBufferIfNecessary:"), necessary)
 	return objectivec.Object{ID: rv}
 }
 func (t TTSWrappedAudioQueue) HandleMediaServicesReset() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("handleMediaServicesReset"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleMediaServicesReset"))
 }
 func (t TTSWrappedAudioQueue) IsRunning() bool {
 	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("isRunning"))
 	return rv
 }
 func (t TTSWrappedAudioQueue) Pause() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("pause"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("pause"))
 }
 func (t TTSWrappedAudioQueue) Play() bool {
 	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("play"))
@@ -505,7 +505,7 @@ func (t TTSWrappedAudioQueue) Play() bool {
 }
 func (t TTSWrappedAudioQueue) PlayBufferCompletionHandler(buffer objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("playBuffer:completionHandler:"), buffer, _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("playBuffer:completionHandler:"), buffer, _block1)
 }
 func (t TTSWrappedAudioQueue) QueueStreamDescription() coreaudiotypes.AudioStreamBasicDescription {
 	rv := objc.SendIfResponds[coreaudiotypes.AudioStreamBasicDescription](t.ID, objc.Sel("queueStreamDescription"))
@@ -513,14 +513,14 @@ func (t TTSWrappedAudioQueue) QueueStreamDescription() coreaudiotypes.AudioStrea
 }
 func (t TTSWrappedAudioQueue) ScheduleBufferCompletionHandler(buffer objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("scheduleBuffer:completionHandler:"), buffer, _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("scheduleBuffer:completionHandler:"), buffer, _block1)
 }
 func (t TTSWrappedAudioQueue) ScheduleBufferCompletionHandlerLastBuffer(buffer objectivec.IObject, handler ErrorHandler, buffer2 bool) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("scheduleBuffer:completionHandler:lastBuffer:"), buffer, _block1, buffer2)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("scheduleBuffer:completionHandler:lastBuffer:"), buffer, _block1, buffer2)
 }
 func (t TTSWrappedAudioQueue) Stop() {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stop"))
 }
 
 func (t TTSWrappedAudioQueue) AqRef() OpaqueAudioQueueRef {

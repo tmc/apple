@@ -436,7 +436,7 @@ func (t NSToolbar) InitWithIdentifier(identifier NSToolbarIdentifier) NSToolbar 
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbar/insertItem(withItemIdentifier:at:)
 func (t NSToolbar) InsertItemWithItemIdentifierAtIndex(itemIdentifier NSToolbarItemIdentifier, index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("insertItemWithItemIdentifier:atIndex:"), objc.String(string(itemIdentifier)), index)
+	objc.Send[struct{}](t.ID, objc.Sel("insertItemWithItemIdentifier:atIndex:"), objc.String(string(itemIdentifier)), index)
 }
 
 // Removes the item at the specified index in the toolbar.
@@ -456,7 +456,7 @@ func (t NSToolbar) InsertItemWithItemIdentifierAtIndex(itemIdentifier NSToolbarI
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbar/removeItem(at:)
 func (t NSToolbar) RemoveItemAtIndex(index int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeItemAtIndex:"), index)
+	objc.Send[struct{}](t.ID, objc.Sel("removeItemAtIndex:"), index)
 }
 
 // Displays the toolbar’s customization palette and handles any
@@ -471,7 +471,7 @@ func (t NSToolbar) RemoveItemAtIndex(index int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbar/runCustomizationPalette(_:)
 func (t NSToolbar) RunCustomizationPalette(sender objectivec.IObject) {
-	objc.Send[objc.ID](t.ID, objc.Sel("runCustomizationPalette:"), sender)
+	objc.Send[struct{}](t.ID, objc.Sel("runCustomizationPalette:"), sender)
 }
 
 // Validates the toolbar’s visible items during a window update.
@@ -508,7 +508,7 @@ func (t NSToolbar) RunCustomizationPalette(sender objectivec.IObject) {
 // [NSRightMouseDragged]: https://developer.apple.com/documentation/AppKit/NSRightMouseDragged
 // [NSScrollWheel]: https://developer.apple.com/documentation/AppKit/NSScrollWheel
 func (t NSToolbar) ValidateVisibleItems() {
-	objc.Send[objc.ID](t.ID, objc.Sel("validateVisibleItems"))
+	objc.Send[struct{}](t.ID, objc.Sel("validateVisibleItems"))
 }
 
 // Removes the item with matching `itemIdentifier` in the receiving toolbar.
@@ -523,7 +523,7 @@ func (t NSToolbar) ValidateVisibleItems() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSToolbar/removeItem(identifier:)
 func (t NSToolbar) RemoveItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) {
-	objc.Send[objc.ID](t.ID, objc.Sel("removeItemWithItemIdentifier:"), objc.String(string(itemIdentifier)))
+	objc.Send[struct{}](t.ID, objc.Sel("removeItemWithItemIdentifier:"), objc.String(string(itemIdentifier)))
 }
 
 // The object you use to customize the toolbar contents and configuration.

@@ -8,7 +8,6 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/objc"
-	"github.com/tmc/apple/objectivec"
 )
 
 // The class instance for the [GTBaseStreamTransportReplayer] class.
@@ -107,7 +106,7 @@ type IGTBaseStreamTransportReplayer interface {
 	_unpackAndDispatchMessage()
 	_waitEAGAIN()
 	_writeSize(_write unsafe.Pointer, size uint64) int64
-	_writeBuffers(buffers []objectivec.IObject) int64
+	_writeBuffers(buffers *objc.ID) int64
 }
 
 // Init initializes the instance.
@@ -130,7 +129,7 @@ func NewGTBaseStreamTransportReplayer() GTBaseStreamTransportReplayer {
 }
 
 func (g GTBaseStreamTransportReplayer) _allocateMessageBuffer() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_allocateMessageBuffer"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_allocateMessageBuffer"))
 }
 
 // AllocateMessageBuffer is an exported wrapper for the private method _allocateMessageBuffer.
@@ -148,7 +147,7 @@ func (g GTBaseStreamTransportReplayer) CanAllocateMessageBuffer() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_allocateMessageBuffer"))
 }
 func (g GTBaseStreamTransportReplayer) _clearBuffers() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_clearBuffers"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_clearBuffers"))
 }
 
 // ClearBuffers is an exported wrapper for the private method _clearBuffers.
@@ -275,7 +274,7 @@ func (g GTBaseStreamTransportReplayer) CanSyncTmuToHeaderIoBlock() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_syncTmuToHeader:ioBlock:"))
 }
 func (g GTBaseStreamTransportReplayer) _unpackAndDispatchMessage() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_unpackAndDispatchMessage"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_unpackAndDispatchMessage"))
 }
 
 // UnpackAndDispatchMessage is an exported wrapper for the private method _unpackAndDispatchMessage.
@@ -293,7 +292,7 @@ func (g GTBaseStreamTransportReplayer) CanUnpackAndDispatchMessage() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_unpackAndDispatchMessage"))
 }
 func (g GTBaseStreamTransportReplayer) _waitEAGAIN() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_waitEAGAIN"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_waitEAGAIN"))
 }
 
 // WaitEAGAIN is an exported wrapper for the private method _waitEAGAIN.
@@ -328,13 +327,13 @@ func (g GTBaseStreamTransportReplayer) WriteSize(_write unsafe.Pointer, size uin
 func (g GTBaseStreamTransportReplayer) CanWriteSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_write:size:"))
 }
-func (g GTBaseStreamTransportReplayer) _writeBuffers(buffers []objectivec.IObject) int64 {
-	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("_writeBuffers:"), objectivec.IObjectSliceToNSArray(buffers))
+func (g GTBaseStreamTransportReplayer) _writeBuffers(buffers *objc.ID) int64 {
+	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("_writeBuffers:"), unsafe.Pointer(buffers))
 	return rv
 }
 
 // WriteBuffers is an exported wrapper for the private method _writeBuffers.
-func (g GTBaseStreamTransportReplayer) WriteBuffers(buffers []objectivec.IObject) (int64, error) {
+func (g GTBaseStreamTransportReplayer) WriteBuffers(buffers *objc.ID) (int64, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_writeBuffers:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_writeBuffers:"}
 		return 0, err

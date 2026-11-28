@@ -633,7 +633,7 @@ func (v CIVector) InitWithCoder(coder foundation.INSCoder) CIVector {
 	return rv
 }
 func (v CIVector) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Create a Core Image vector object that is initialized with six values

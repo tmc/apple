@@ -166,7 +166,7 @@ func NewDYGTDeviceInfoWithCoder(coder objectivec.IObject) DYGTDeviceInfo {
 }
 
 func (d DYGTDeviceInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGTDeviceInfo) InitWithCoder(coder foundation.INSCoder) DYGTDeviceInfo {
 	rv := objc.SendIfResponds[DYGTDeviceInfo](d.ID, objc.Sel("initWithCoder:"), coder)

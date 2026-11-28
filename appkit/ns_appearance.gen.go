@@ -325,10 +325,10 @@ func (a NSAppearance) BestMatchFromAppearancesWithNames(appearances []string) NS
 func (a NSAppearance) PerformAsCurrentDrawingAppearance(block VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](a.ID, objc.Sel("performAsCurrentDrawingAppearance:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("performAsCurrentDrawingAppearance:"), _block0)
 }
 func (a NSAppearance) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of the appearance.

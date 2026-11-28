@@ -185,12 +185,12 @@ func NewMatrixFullyConnectedGradientWithDevice(device metal.MTLDevice) MPSMatrix
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/encodeForData(to:gradientMatrix:weightMatrix:resultGradientForDataMatrix:)
 func (m MPSMatrixFullyConnectedGradient) EncodeGradientForDataToCommandBufferGradientMatrixWeightMatrixResultGradientForDataMatrix(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, weightMatrix IMPSMatrix, resultGradientForDataMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeGradientForDataToCommandBuffer:gradientMatrix:weightMatrix:resultGradientForDataMatrix:"), commandBuffer, gradientMatrix, weightMatrix, resultGradientForDataMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeGradientForDataToCommandBuffer:gradientMatrix:weightMatrix:resultGradientForDataMatrix:"), commandBuffer, gradientMatrix, weightMatrix, resultGradientForDataMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/encodeForWeightsAndBias(to:gradientMatrix:inputMatrix:resultGradientForWeightMatrix:resultGradientForBiasVector:)
 func (m MPSMatrixFullyConnectedGradient) EncodeGradientForWeightsAndBiasToCommandBufferGradientMatrixInputMatrixResultGradientForWeightMatrixResultGradientForBiasVector(commandBuffer metal.MTLCommandBuffer, gradientMatrix IMPSMatrix, inputMatrix IMPSMatrix, resultGradientForWeightMatrix IMPSMatrix, resultGradientForBiasVector IMPSVector) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeGradientForWeightsAndBiasToCommandBuffer:gradientMatrix:inputMatrix:resultGradientForWeightMatrix:resultGradientForBiasVector:"), commandBuffer, gradientMatrix, inputMatrix, resultGradientForWeightMatrix, resultGradientForBiasVector)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeGradientForWeightsAndBiasToCommandBuffer:gradientMatrix:inputMatrix:resultGradientForWeightMatrix:resultGradientForBiasVector:"), commandBuffer, gradientMatrix, inputMatrix, resultGradientForWeightMatrix, resultGradientForBiasVector)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixFullyConnectedGradient/alpha

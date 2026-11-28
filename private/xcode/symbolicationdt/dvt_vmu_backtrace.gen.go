@@ -203,10 +203,10 @@ func (d DvtVMUBacktrace) DispatchQueueSerialNumber() uint64 {
 	return rv
 }
 func (d DvtVMUBacktrace) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMUBacktrace) FixupStackWithSamplingContextSymbolicator(context SamplingContextTRef, symbolicator CSTypeRef) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fixupStackWithSamplingContext:symbolicator:"), context, symbolicator)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fixupStackWithSamplingContext:symbolicator:"), context, symbolicator)
 }
 func (d DvtVMUBacktrace) OriginalLength() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("originalLength"))
@@ -217,7 +217,7 @@ func (d DvtVMUBacktrace) RecursionInfoArray() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUBacktrace) SetThreadState(state int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setThreadState:"), state)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setThreadState:"), state)
 }
 func (d DvtVMUBacktrace) StackFramePointers() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("stackFramePointers"))

@@ -187,7 +187,7 @@ func NewBluetoothHandsFreeAudioGatewayWithDeviceDelegate(device IIOBluetoothDevi
 // [IOBluetoothHandsFreeIndicatorService]: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeIndicatorService
 // [IOBluetoothHandsFreeIndicatorSignal]: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeIndicatorSignal
 func (b IOBluetoothHandsFreeAudioGateway) CreateIndicatorMinMaxCurrentValue(indicatorName string, minValue int32, maxValue int32, currentValue int32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("createIndicator:min:max:currentValue:"), objc.String(indicatorName), minValue, maxValue, currentValue)
+	objc.Send[struct{}](b.ID, objc.Sel("createIndicator:min:max:currentValue:"), objc.String(indicatorName), minValue, maxValue, currentValue)
 }
 
 // Sends data followed by a success message to a connected Bluetooth
@@ -202,7 +202,7 @@ func (b IOBluetoothHandsFreeAudioGateway) CreateIndicatorMinMaxCurrentValue(indi
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeAudioGateway/sendResponse(_:)
 func (b IOBluetoothHandsFreeAudioGateway) SendResponse(response string) {
-	objc.Send[objc.ID](b.ID, objc.Sel("sendResponse:"), objc.String(response))
+	objc.Send[struct{}](b.ID, objc.Sel("sendResponse:"), objc.String(response))
 }
 
 // Sends data followed by an optional success message to a connected Bluetooth
@@ -214,7 +214,7 @@ func (b IOBluetoothHandsFreeAudioGateway) SendResponse(response string) {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeAudioGateway/sendResponse(_:withOK:)
 func (b IOBluetoothHandsFreeAudioGateway) SendResponseWithOK(response string, withOK bool) {
-	objc.Send[objc.ID](b.ID, objc.Sel("sendResponse:withOK:"), objc.String(response), withOK)
+	objc.Send[struct{}](b.ID, objc.Sel("sendResponse:withOK:"), objc.String(response), withOK)
 }
 
 // Sends a success message to a connected Bluetooth hands-free phone or
@@ -222,7 +222,7 @@ func (b IOBluetoothHandsFreeAudioGateway) SendResponseWithOK(response string, wi
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeAudioGateway/sendOKResponse()
 func (b IOBluetoothHandsFreeAudioGateway) SendOKResponse() {
-	objc.Send[objc.ID](b.ID, objc.Sel("sendOKResponse"))
+	objc.Send[struct{}](b.ID, objc.Sel("sendOKResponse"))
 }
 
 // Processes a command from a connected Bluetooth hands-free phone or headset.
@@ -232,5 +232,5 @@ func (b IOBluetoothHandsFreeAudioGateway) SendOKResponse() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFreeAudioGateway/process(atCommand:)
 func (b IOBluetoothHandsFreeAudioGateway) ProcessATCommand(atCommand string) {
-	objc.Send[objc.ID](b.ID, objc.Sel("processATCommand:"), objc.String(atCommand))
+	objc.Send[struct{}](b.ID, objc.Sel("processATCommand:"), objc.String(atCommand))
 }

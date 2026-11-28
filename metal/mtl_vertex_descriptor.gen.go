@@ -150,7 +150,7 @@ func NewVertexDescriptor() MTLVertexDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLVertexDescriptor/reset()
 func (v MTLVertexDescriptor) Reset() {
-	objc.Send[objc.ID](v.ID, objc.Sel("reset"))
+	objc.Send[struct{}](v.ID, objc.Sel("reset"))
 }
 
 // Creates and returns a new vertex descriptor.

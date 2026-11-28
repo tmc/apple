@@ -387,14 +387,14 @@ func (v SKVideoNode) InitWithURL(url foundation.NSURL) SKVideoNode {
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKVideoNode/play()
 func (v SKVideoNode) Play() {
-	objc.Send[objc.ID](v.ID, objc.Sel("play"))
+	objc.Send[struct{}](v.ID, objc.Sel("play"))
 }
 
 // Pauses video playback.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKVideoNode/pause()
 func (v SKVideoNode) Pause() {
-	objc.Send[objc.ID](v.ID, objc.Sel("pause"))
+	objc.Send[struct{}](v.ID, objc.Sel("pause"))
 }
 
 // The point in the sprite that corresponds to the node’s position.

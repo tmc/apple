@@ -162,7 +162,7 @@ func NewDeviceBrowser() ICDeviceBrowser {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceBrowser/start()
 func (d ICDeviceBrowser) Start() {
-	objc.Send[objc.ID](d.ID, objc.Sel("start"))
+	objc.Send[struct{}](d.ID, objc.Sel("start"))
 }
 
 // Tells the delegate to stop looking for devices.
@@ -173,7 +173,7 @@ func (d ICDeviceBrowser) Start() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDeviceBrowser/stop()
 func (d ICDeviceBrowser) Stop() {
-	objc.Send[objc.ID](d.ID, objc.Sel("stop"))
+	objc.Send[struct{}](d.ID, objc.Sel("stop"))
 }
 
 // The object that acts as the delegate of the device browser.

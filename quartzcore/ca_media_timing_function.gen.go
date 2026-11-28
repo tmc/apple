@@ -4,7 +4,6 @@ package quartzcore
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -259,7 +258,7 @@ func (m CAMediaTimingFunction) InitWithControlPoints(c1x float32, c1y float32, c
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CAMediaTimingFunction/getControlPoint(at:values:)
 func (m CAMediaTimingFunction) GetControlPointAtIndexValues(idx uintptr, ptr *[2]float32) {
-	objc.Send[objc.ID](m.ID, objc.Sel("getControlPointAtIndex:values:"), idx, unsafe.Pointer(ptr))
+	objc.Send[struct{}](m.ID, objc.Sel("getControlPointAtIndex:values:"), idx, ptr)
 }
 
 // See: https://developer.apple.com/documentation/QuartzCore/CAMediaTimingFunction/init(coder:)
@@ -268,7 +267,7 @@ func (m CAMediaTimingFunction) InitWithCoder(coder foundation.INSCoder) CAMediaT
 	return rv
 }
 func (m CAMediaTimingFunction) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns a new instance of [CAMediaTimingFunction] timing

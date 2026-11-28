@@ -130,7 +130,7 @@ type INSTextLineFragment interface {
 	// The source attributed string.
 	AttributedString() foundation.NSAttributedString
 	// The string range for the source attributed string that corresponds to this line fragment.
-	CharacterRange() foundation.NSRange
+	CharacterRange() foundation.Range
 	// Rendering origin for the left-most glyph in the line fragment coordinate system.
 	GlyphOrigin() corefoundation.CGPoint
 	// The typographic bounds that specifies the dimensions of the line fragment for laying out line fragments to each other.
@@ -350,10 +350,10 @@ func (t NSTextLineFragment) LocationForCharacterAtIndex(index int) corefoundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/draw(at:in:)
 func (t NSTextLineFragment) DrawAtPointInContext(point corefoundation.CGPoint, context coregraphics.CGContextRef) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawAtPoint:inContext:"), point, context)
+	objc.Send[struct{}](t.ID, objc.Sel("drawAtPoint:inContext:"), point, context)
 }
 func (t NSTextLineFragment) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The source attributed string.
@@ -368,9 +368,9 @@ func (t NSTextLineFragment) AttributedString() foundation.NSAttributedString {
 // line fragment.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextLineFragment/characterRange
-func (t NSTextLineFragment) CharacterRange() foundation.NSRange {
+func (t NSTextLineFragment) CharacterRange() foundation.Range {
 	rv := objc.Send[foundation.NSRange](t.ID, objc.Sel("characterRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
 
 // Rendering origin for the left-most glyph in the line fragment coordinate

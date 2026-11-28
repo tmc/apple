@@ -349,11 +349,15 @@ type CTParagraphStyleSetting struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/CoreText/CTRunDelegateCallbacks
 type CTRunDelegateCallbacks struct {
-	Version    int                             // The version number of the callbacks being passed in as a parameter to [CTRunDelegateCreate(_:_:)](<https://developer.apple.com/documentation/CoreText/CTRunDelegateCreate(_:_:)>). The initial version is [kCTRunDelegateVersion1](<https://developer.apple.com/documentation/CoreText/kCTRunDelegateVersion1>).
-	Dealloc    CTRunDelegateDeallocateCallback // The callback invoked when the retain count of a CTRunDelegate reaches 0 and the CTRunDelegate is deallocated. This callback may be [NULL].
-	GetAscent  CTRunDelegateGetAscentCallback  // The callback invoked to request the run delegate to determine and return the typographic ascent of glyphs in the run. This callback may be [NULL], which is equivalent to a `getAscent` callback that always returns 0.
-	GetDescent CTRunDelegateGetDescentCallback // The callback invoked to request the run delegate to determine and return the typographic descent of glyphs in the run. This callback may be [NULL], which is equivalent to a `getDescent` callback that always returns 0.
-	GetWidth   CTRunDelegateGetWidthCallback   // The callback invoked to request the run delegate to determine and return the typographic width of glyphs in the run. This callback may be [NULL], which is equivalent to a `getWidth` callback that always returns 0.
+	Version int // The version number of the callbacks being passed in as a parameter to [CTRunDelegateCreate(_:_:)](<https://developer.apple.com/documentation/CoreText/CTRunDelegateCreate(_:_:)>). The initial version is [kCTRunDelegateVersion1](<https://developer.apple.com/documentation/CoreText/kCTRunDelegateVersion1>).
+	// C: CTRunDelegateDeallocateCallback (void (*)(void *))
+	Dealloc uintptr // The callback invoked when the retain count of a CTRunDelegate reaches 0 and the CTRunDelegate is deallocated. This callback may be [NULL].
+	// C: CTRunDelegateGetAscentCallback (double (*)(void *))
+	GetAscent uintptr // The callback invoked to request the run delegate to determine and return the typographic ascent of glyphs in the run. This callback may be [NULL], which is equivalent to a `getAscent` callback that always returns 0.
+	// C: CTRunDelegateGetDescentCallback (double (*)(void *))
+	GetDescent uintptr // The callback invoked to request the run delegate to determine and return the typographic descent of glyphs in the run. This callback may be [NULL], which is equivalent to a `getDescent` callback that always returns 0.
+	// C: CTRunDelegateGetWidthCallback (double (*)(void *))
+	GetWidth uintptr // The callback invoked to request the run delegate to determine and return the typographic width of glyphs in the run. This callback may be [NULL], which is equivalent to a `getWidth` callback that always returns 0.
 
 }
 

@@ -206,7 +206,7 @@ func (b IOBluetoothDevicePair) Device() IIOBluetoothDevice {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevicePair/replyPINCode(_:pinCode:)
 func (b IOBluetoothDevicePair) ReplyPINCodePINCode(PINCodeSize uint, PINCode *BluetoothPINCode) {
-	objc.Send[objc.ID](b.ID, objc.Sel("replyPINCode:PINCode:"), PINCodeSize, unsafe.Pointer(PINCode))
+	objc.Send[struct{}](b.ID, objc.Sel("replyPINCode:PINCode:"), PINCodeSize, unsafe.Pointer(PINCode))
 }
 
 // This is the required reply to the devicePairingUserConfirmationRequest
@@ -216,7 +216,7 @@ func (b IOBluetoothDevicePair) ReplyPINCodePINCode(PINCodeSize uint, PINCode *Bl
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevicePair/replyUserConfirmation(_:)
 func (b IOBluetoothDevicePair) ReplyUserConfirmation(reply bool) {
-	objc.Send[objc.ID](b.ID, objc.Sel("replyUserConfirmation:"), reply)
+	objc.Send[struct{}](b.ID, objc.Sel("replyUserConfirmation:"), reply)
 }
 
 // Set the device object to pair with. It is retained by the object.
@@ -226,7 +226,7 @@ func (b IOBluetoothDevicePair) ReplyUserConfirmation(reply bool) {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevicePair/setDevice(_:)
 func (b IOBluetoothDevicePair) SetDevice(inDevice IIOBluetoothDevice) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setDevice:"), inDevice)
+	objc.Send[struct{}](b.ID, objc.Sel("setDevice:"), inDevice)
 }
 
 // Kicks off the pairing with the device.
@@ -247,7 +247,7 @@ func (b IOBluetoothDevicePair) Start() kernel.IOReturn {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevicePair/stop()
 func (b IOBluetoothDevicePair) Stop() {
-	objc.Send[objc.ID](b.ID, objc.Sel("stop"))
+	objc.Send[struct{}](b.ID, objc.Sel("stop"))
 }
 
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothDevicePair/delegate

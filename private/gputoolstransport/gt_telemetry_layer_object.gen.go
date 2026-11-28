@@ -118,7 +118,7 @@ func NewGTTelemetryLayerObjectWithCoder(coder objectivec.IObject) GTTelemetryLay
 }
 
 func (g GTTelemetryLayerObject) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTTelemetryLayerObject) InitWithCoder(coder foundation.INSCoder) GTTelemetryLayerObject {
 	rv := objc.SendIfResponds[GTTelemetryLayerObject](g.ID, objc.Sel("initWithCoder:"), coder)

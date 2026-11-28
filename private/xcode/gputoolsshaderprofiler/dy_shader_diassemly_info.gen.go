@@ -148,7 +148,7 @@ func NewDYShaderDiassemlyInfoWithCoder(coder objectivec.IObject) DYShaderDiassem
 }
 
 func (d DYShaderDiassemlyInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYShaderDiassemlyInfo) InitWithCoder(coder foundation.INSCoder) DYShaderDiassemlyInfo {
 	rv := objc.SendIfResponds[DYShaderDiassemlyInfo](d.ID, objc.Sel("initWithCoder:"), coder)

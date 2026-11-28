@@ -133,10 +133,10 @@ func NewDIBaseServiceDelegate() DIBaseServiceDelegate {
 }
 
 func (d DIBaseServiceDelegate) CreateListener() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createListener"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("createListener"))
 }
 func (d DIBaseServiceDelegate) EnterSandbox() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enterSandbox"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enterSandbox"))
 }
 func (d DIBaseServiceDelegate) ListenerShouldAcceptNewConnection(listener objectivec.IObject, connection objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("listener:shouldAcceptNewConnection:"), listener, connection)
@@ -155,10 +155,10 @@ func (d DIBaseServiceDelegate) SetupNewConnection(connection objectivec.IObject)
 	return rv
 }
 func (d DIBaseServiceDelegate) StartXPClistener() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startXPClistener"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startXPClistener"))
 }
 func (d DIBaseServiceDelegate) ValidateConnection() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("validateConnection"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("validateConnection"))
 }
 
 func (d DIBaseServiceDelegate) DebugDescription() string {

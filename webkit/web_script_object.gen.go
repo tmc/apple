@@ -129,7 +129,7 @@ func NewWebScriptObject() WebScriptObject {
 
 // Sets the value of the property identified by the given key. [Full Topic]
 func (w WebScriptObject) SetValueForKey(value objectivec.IObject, key string) {
-	objc.Send[objc.ID](w.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
+	objc.Send[struct{}](w.ID, objc.Sel("setValue:forKey:"), value, objc.String(key))
 }
 
 // Returns the value of the property identified by the given key. [Full Topic]

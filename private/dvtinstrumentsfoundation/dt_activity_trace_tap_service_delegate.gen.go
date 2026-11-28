@@ -115,7 +115,7 @@ func (d DTActivityTraceTapServiceDelegate) CreateConfigWithPlist(plist objective
 	return objectivec.Object{ID: rv}
 }
 func (d DTActivityTraceTapServiceDelegate) DidStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("didStop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("didStop"))
 }
 func (d DTActivityTraceTapServiceDelegate) RequiresExpiredPIDCacheForConfig(config objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("requiresExpiredPIDCacheForConfig:"), config)
@@ -135,5 +135,5 @@ func (d DTActivityTraceTapServiceDelegate) InitWithMessageSender(sender objectiv
 }
 
 func (_DTActivityTraceTapServiceDelegateClass DTActivityTraceTapServiceDelegateClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTActivityTraceTapServiceDelegateClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTActivityTraceTapServiceDelegateClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }

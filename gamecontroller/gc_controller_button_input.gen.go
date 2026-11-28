@@ -63,6 +63,10 @@ func (gc GCControllerButtonInputClass) Alloc() GCControllerButtonInput {
 //   - [GCControllerButtonInput.ValueChangedHandler]: The block that the element calls when the user changes the level of pressure on the button.
 //   - [GCControllerButtonInput.SetValueChangedHandler]
 //
+// # Setting snapshot values
+//
+//   - [GCControllerButtonInput.SetValue]: Sets the pressure value of a snapshot of a button.
+//
 // See: https://developer.apple.com/documentation/GameController/GCControllerButtonInput
 type GCControllerButtonInput struct {
 	GCControllerElement
@@ -95,6 +99,10 @@ func GCControllerButtonInputFromID(id objc.ID) GCControllerButtonInput {
 //   - [IGCControllerButtonInput.ValueChangedHandler]: The block that the element calls when the user changes the level of pressure on the button.
 //   - [IGCControllerButtonInput.SetValueChangedHandler]
 //
+// # Setting snapshot values
+//
+//   - [IGCControllerButtonInput.SetValue]: Sets the pressure value of a snapshot of a button.
+//
 // See: https://developer.apple.com/documentation/GameController/GCControllerButtonInput
 type IGCControllerButtonInput interface {
 	IGCControllerElement
@@ -119,6 +127,11 @@ type IGCControllerButtonInput interface {
 	// The block that the element calls when the user changes the level of pressure on the button.
 	ValueChangedHandler() GCControllerButtonInputFloat32BoolHandler
 	SetValueChangedHandler(value GCControllerButtonInputFloat32BoolHandler)
+
+	// Topic: Setting snapshot values
+
+	// Sets the pressure value of a snapshot of a button.
+	SetValue(value float32)
 }
 
 // Init initializes the instance.
@@ -138,6 +151,21 @@ func NewGCControllerButtonInput() GCControllerButtonInput {
 	class := getGCControllerButtonInputClass()
 	rv := objc.Send[GCControllerButtonInput](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+// Sets the pressure value of a snapshot of a button.
+//
+// value: A normalized number between `0.0` (minimum pressure) and `1.0` (maximum
+// pressure).
+//
+// # Discussion
+//
+// This method does nothing if the associated controller isn’t a snapshot
+// (its [GCController.Snapshot] property is false`)`.
+//
+// See: https://developer.apple.com/documentation/GameController/GCControllerButtonInput/setValue(_:)
+func (g GCControllerButtonInput) SetValue(value float32) {
+	objc.Send[struct{}](g.ID, objc.Sel("setValue:"), value)
 }
 
 // A Boolean value that indicates whether the user is touching the button.

@@ -97,7 +97,7 @@ func NewAXRequest() AXRequest {
 }
 
 func (a AXRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Accessibility/AccessibilityRequest/technology

@@ -345,7 +345,7 @@ func (f FSFileName) InitWithCString(name string) FSFileName {
 	return rv
 }
 func (f FSFileName) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](f.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](f.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates a filename by copying a character sequence from a byte array.

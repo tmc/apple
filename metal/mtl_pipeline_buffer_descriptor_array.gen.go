@@ -130,5 +130,5 @@ func (p MTLPipelineBufferDescriptorArray) ObjectAtIndexedSubscript(bufferIndex u
 //
 // See: https://developer.apple.com/documentation/Metal/MTLPipelineBufferDescriptorArray/setObject:atIndexedSubscript:
 func (p MTLPipelineBufferDescriptorArray) SetObjectAtIndexedSubscript(buffer IMTLPipelineBufferDescriptor, bufferIndex uint) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setObject:atIndexedSubscript:"), buffer, bufferIndex)
+	objc.Send[struct{}](p.ID, objc.Sel("setObject:atIndexedSubscript:"), buffer, bufferIndex)
 }

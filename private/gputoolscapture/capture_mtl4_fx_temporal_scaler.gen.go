@@ -315,7 +315,7 @@ func (c CaptureMTL4FXTemporalScaler) DilatedMotionVectors() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4FXTemporalScaler) EncodeToCommandBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("encodeToCommandBuffer:"), buffer)
 }
 func (c CaptureMTL4FXTemporalScaler) ExecutionMode() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("executionMode"))
@@ -334,16 +334,16 @@ func (c CaptureMTL4FXTemporalScaler) PreviousJitterOffset() corefoundation.CGPoi
 	return corefoundation.CGPoint(rv)
 }
 func (c CaptureMTL4FXTemporalScaler) SetColorTextureBarrierStages(stages uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setColorTextureBarrierStages:"), stages)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setColorTextureBarrierStages:"), stages)
 }
 func (c CaptureMTL4FXTemporalScaler) SetDebugTexture(texture objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setDebugTexture:"), texture)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDebugTexture:"), texture)
 }
 func (c CaptureMTL4FXTemporalScaler) SetPreviousJitterOffset(offset corefoundation.CGPoint) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setPreviousJitterOffset:"), offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setPreviousJitterOffset:"), offset)
 }
 func (c CaptureMTL4FXTemporalScaler) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTL4FXTemporalScaler) InitWithBaseObjectCaptureDeviceCaptureCompiler(object objectivec.IObject, device objectivec.IObject, compiler objectivec.IObject) CaptureMTL4FXTemporalScaler {
 	rv := objc.SendIfResponds[CaptureMTL4FXTemporalScaler](c.ID, objc.Sel("initWithBaseObject:captureDevice:captureCompiler:"), object, device, compiler)

@@ -227,7 +227,7 @@ func (g GPURawCounterSource) DrainRingBufferAtIndexDataSizeError(index uint32, s
 
 }
 func (g GPURawCounterSource) FlushRingBuffers() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("flushRingBuffers"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("flushRingBuffers"))
 }
 func (g GPURawCounterSource) IsEnabled() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isEnabled"))
@@ -350,15 +350,15 @@ func (g GPURawCounterSource) RequestTriggersFirstErrorIndexError(triggers object
 	return index, nil
 }
 func (g GPURawCounterSource) ResetRawDataPostProcessor() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resetRawDataPostProcessor"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resetRawDataPostProcessor"))
 }
 func (g GPURawCounterSource) RingBufferInfoAtIndexBaseSizeDataOffsetDataSize(index uint32, base *int8, size *uint32, offset *uint32, size2 *uint32) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:"), index, base, size, offset, size2)
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2))
 	return rv
 }
 func (g GPURawCounterSource) RingBufferInfoAtIndexBaseSizeDataOffsetDataSizeError(index uint32, base *int8, size *uint32, offset *uint32, size2 *uint32) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, size, offset, size2, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

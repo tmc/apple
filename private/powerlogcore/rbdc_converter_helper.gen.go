@@ -109,7 +109,7 @@ func NewRbdcConverterHelper() RbdcConverterHelper {
 }
 
 func (r RbdcConverterHelper) CloseXPCConnection() {
-	objc.SendIfResponds[objc.ID](r.ID, objc.Sel("closeXPCConnection"))
+	objc.SendIfResponds[struct{}](r.ID, objc.Sel("closeXPCConnection"))
 }
 func (r RbdcConverterHelper) CopyRBDCLogsToPathWithServiceType(path objectivec.IObject, type_ int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](r.ID, objc.Sel("copyRBDCLogsToPath:withServiceType:"), path, type_)

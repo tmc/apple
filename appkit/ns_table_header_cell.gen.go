@@ -214,7 +214,7 @@ func NewTableHeaderCellWithCoder(coder foundation.INSCoder) NSTableHeaderCell {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableHeaderCell/drawSortIndicator(withFrame:in:ascending:priority:)
 func (t NSTableHeaderCell) DrawSortIndicatorWithFrameInViewAscendingPriority(cellFrame corefoundation.CGRect, controlView INSView, ascending bool, priority int) {
-	objc.Send[objc.ID](t.ID, objc.Sel("drawSortIndicatorWithFrame:inView:ascending:priority:"), cellFrame, controlView, ascending, priority)
+	objc.Send[struct{}](t.ID, objc.Sel("drawSortIndicatorWithFrame:inView:ascending:priority:"), cellFrame, controlView, ascending, priority)
 }
 
 // Returns the location to display the sorting indicator given `theRect`.

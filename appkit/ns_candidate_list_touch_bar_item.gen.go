@@ -264,7 +264,7 @@ func NewCandidateListTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentif
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 // [NSTextCheckingResult]: https://developer.apple.com/documentation/Foundation/NSTextCheckingResult
 func (c NSCandidateListTouchBarItem) SetCandidatesForSelectedRangeInString(candidates []objectivec.IObject, selectedRange foundation.NSRange, originalString string) {
-	objc.Send[objc.ID](c.ID, objc.Sel("setCandidates:forSelectedRange:inString:"), objectivec.IObjectSliceToNSArray(candidates), selectedRange, objc.String(originalString))
+	objc.Send[struct{}](c.ID, objc.Sel("setCandidates:forSelectedRange:inString:"), objectivec.IObjectSliceToNSArray(candidates), selectedRange, objc.String(originalString))
 }
 
 // Updates the candidate list visibility configuration based on the client’s
@@ -272,7 +272,7 @@ func (c NSCandidateListTouchBarItem) SetCandidatesForSelectedRangeInString(candi
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCandidateListTouchBarItem/update(withInsertionPointVisibility:)
 func (c NSCandidateListTouchBarItem) UpdateWithInsertionPointVisibility(isVisible bool) {
-	objc.Send[objc.ID](c.ID, objc.Sel("updateWithInsertionPointVisibility:"), isVisible)
+	objc.Send[struct{}](c.ID, objc.Sel("updateWithInsertionPointVisibility:"), isVisible)
 }
 
 // The client object for the candidate list item.

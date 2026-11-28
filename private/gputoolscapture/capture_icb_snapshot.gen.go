@@ -113,17 +113,17 @@ func NewCaptureICBSnapshot() CaptureICBSnapshot {
 
 func (c CaptureICBSnapshot) AddRangeShapshot4EncodeRangeCopy(shapshot4 uint64, copy_ VoidHandler) {
 	_block1, _ := NewVoidBlock(copy_)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addRangeShapshot4:encodeRangeCopy:"), shapshot4, _block1)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addRangeShapshot4:encodeRangeCopy:"), shapshot4, _block1)
 }
 func (c CaptureICBSnapshot) AddRangeShapshotOffsetEncodeRangeCopy(shapshot objectivec.IObject, offset uint64, copy_ VoidHandler) {
 	_block2, _ := NewVoidBlock(copy_)
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("addRangeShapshot:offset:encodeRangeCopy:"), shapshot, offset, _block2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addRangeShapshot:offset:encodeRangeCopy:"), shapshot, offset, _block2)
 }
 func (c CaptureICBSnapshot) AllocateRangeSnapshot() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("allocateRangeSnapshot"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("allocateRangeSnapshot"))
 }
 func (c CaptureICBSnapshot) Serialize() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("serialize"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("serialize"))
 }
 func (c CaptureICBSnapshot) InitWithICBMapTraceEncoderEncodeCopy(icb objectivec.IObject, map_ objectivec.IObject, encoder *GTTraceEncoder, copy_ VoidHandler) CaptureICBSnapshot {
 	_block3, _ := NewVoidBlock(copy_)

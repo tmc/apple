@@ -225,7 +225,7 @@ func (p NSPrintPanel) DefaultButtonTitle() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintPanel/setDefaultButtonTitle(_:)
 func (p NSPrintPanel) SetDefaultButtonTitle(defaultButtonTitle string) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setDefaultButtonTitle:"), objc.String(defaultButtonTitle))
+	objc.Send[struct{}](p.ID, objc.Sel("setDefaultButtonTitle:"), objc.String(defaultButtonTitle))
 }
 
 // Adds a custom controller to the Print panel to manage an accessory view.
@@ -242,7 +242,7 @@ func (p NSPrintPanel) SetDefaultButtonTitle(defaultButtonTitle string) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintPanel/addAccessoryController(_:)
 func (p NSPrintPanel) AddAccessoryController(accessoryController INSViewController) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addAccessoryController:"), accessoryController)
+	objc.Send[struct{}](p.ID, objc.Sel("addAccessoryController:"), accessoryController)
 }
 
 // Removes the specified controller and accessory view from the Print panel.
@@ -256,7 +256,7 @@ func (p NSPrintPanel) AddAccessoryController(accessoryController INSViewControll
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPrintPanel/removeAccessoryController(_:)
 func (p NSPrintPanel) RemoveAccessoryController(accessoryController INSViewController) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeAccessoryController:"), accessoryController)
+	objc.Send[struct{}](p.ID, objc.Sel("removeAccessoryController:"), accessoryController)
 }
 
 // # Discussion
@@ -264,7 +264,7 @@ func (p NSPrintPanel) RemoveAccessoryController(accessoryController INSViewContr
 // See: https://developer.apple.com/documentation/AppKit/NSPrintPanel/beginSheet(using:on:completionHandler:)
 func (p NSPrintPanel) BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo INSPrintInfo, parentWindow INSWindow, handler PrintPanelResultHandler) {
 	_block2, _ := NewPrintPanelResultBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("beginSheetUsingPrintInfo:onWindow:completionHandler:"), printInfo, parentWindow, _block2)
+	objc.Send[struct{}](p.ID, objc.Sel("beginSheetUsingPrintInfo:onWindow:completionHandler:"), printInfo, parentWindow, _block2)
 }
 
 // Displays the Print panel and begins the modal loop.

@@ -118,7 +118,7 @@ func NewGTFaultingEncoderWithCoder(coder objectivec.IObject) GTFaultingEncoder {
 }
 
 func (g GTFaultingEncoder) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTFaultingEncoder) InitWithCoder(coder foundation.INSCoder) GTFaultingEncoder {
 	rv := objc.SendIfResponds[GTFaultingEncoder](g.ID, objc.Sel("initWithCoder:"), coder)

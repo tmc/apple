@@ -230,7 +230,7 @@ func NewVZVirtualMachine() VZVirtualMachine {
 
 func (v VZVirtualMachine) _createCoreWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createCoreWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_createCoreWithCompletionHandler:"), _block0)
 }
 
 // CreateCoreWithCompletionHandler is an exported wrapper for the private method _createCoreWithCompletionHandler.
@@ -249,7 +249,7 @@ func (v VZVirtualMachine) CanCreateCoreWithCompletionHandler() bool {
 }
 func (v VZVirtualMachine) _createCoresWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createCoresWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_createCoresWithCompletionHandler:"), _block0)
 }
 
 // CreateCoresWithCompletionHandler is an exported wrapper for the private method _createCoresWithCompletionHandler.
@@ -268,7 +268,7 @@ func (v VZVirtualMachine) CanCreateCoresWithCompletionHandler() bool {
 }
 func (v VZVirtualMachine) _createSharedMemoryCoresWithOptionsCompletionHandler(options unsafe.Pointer, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_createSharedMemoryCoresWithOptions:completionHandler:"), options, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_createSharedMemoryCoresWithOptions:completionHandler:"), options, _block1)
 }
 
 // CreateSharedMemoryCoresWithOptionsCompletionHandler is an exported wrapper for the private method _createSharedMemoryCoresWithOptionsCompletionHandler.
@@ -305,7 +305,7 @@ func (v VZVirtualMachine) CanCreateViewEndpointWithOptions() bool {
 }
 func (v VZVirtualMachine) _enterRestrictedModeWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_enterRestrictedModeWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_enterRestrictedModeWithCompletionHandler:"), _block0)
 }
 
 // EnterRestrictedModeWithCompletionHandler is an exported wrapper for the private method _enterRestrictedModeWithCompletionHandler.
@@ -324,7 +324,7 @@ func (v VZVirtualMachine) CanEnterRestrictedModeWithCompletionHandler() bool {
 }
 func (v VZVirtualMachine) _getUSBControllerLocationIDWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:"), _block0)
 }
 
 // GetUSBControllerLocationIDWithCompletionHandler is an exported wrapper for the private method _getUSBControllerLocationIDWithCompletionHandler.
@@ -342,7 +342,7 @@ func (v VZVirtualMachine) CanGetUSBControllerLocationIDWithCompletionHandler() b
 	return objc.RespondsToSelector(v.ID, objc.Sel("_getUSBControllerLocationIDWithCompletionHandler:"))
 }
 func (v VZVirtualMachine) _overrideConnectionForTesting(testing objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_overrideConnectionForTesting:"), testing)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_overrideConnectionForTesting:"), testing)
 }
 
 // OverrideConnectionForTesting is an exported wrapper for the private method _overrideConnectionForTesting.
@@ -360,7 +360,7 @@ func (v VZVirtualMachine) CanOverrideConnectionForTesting() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_overrideConnectionForTesting:"))
 }
 func (v VZVirtualMachine) _processHIDReportsForDeviceDeviceType(hIDReports VZOpaqueHIDReports, device uint32, type_ int32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_processHIDReports:forDevice:deviceType:"), hIDReports.UnsafePointer(), device, type_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_processHIDReports:forDevice:deviceType:"), hIDReports.UnsafePointer(), device, type_)
 }
 
 // ProcessHIDReportsForDeviceDeviceType is an exported wrapper for the private method _processHIDReportsForDeviceDeviceType.
@@ -379,7 +379,7 @@ func (v VZVirtualMachine) CanProcessHIDReportsForDeviceDeviceType() bool {
 }
 func (v VZVirtualMachine) _resetWithTypeCompletionHandler(type_ int64, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_resetWithType:completionHandler:"), type_, _block1)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_resetWithType:completionHandler:"), type_, _block1)
 }
 
 // ResetWithTypeCompletionHandler is an exported wrapper for the private method _resetWithTypeCompletionHandler.
@@ -398,7 +398,7 @@ func (v VZVirtualMachine) CanResetWithTypeCompletionHandler() bool {
 }
 func (v VZVirtualMachine) _saveMachineStateToURLOptionsCompletionHandler(url foundation.NSURL, options objectivec.IObject, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_saveMachineStateToURL:options:completionHandler:"), url, options, _block2)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_saveMachineStateToURL:options:completionHandler:"), url, options, _block2)
 }
 
 // SaveMachineStateToURLOptionsCompletionHandler is an exported wrapper for the private method _saveMachineStateToURLOptionsCompletionHandler.
@@ -416,7 +416,7 @@ func (v VZVirtualMachine) CanSaveMachineStateToURLOptionsCompletionHandler() boo
 	return objc.RespondsToSelector(v.ID, objc.Sel("_saveMachineStateToURL:options:completionHandler:"))
 }
 func (v VZVirtualMachine) _setCrashContextMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setCrashContextMessage:"), message)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setCrashContextMessage:"), message)
 }
 
 // SetCrashContextMessage is an exported wrapper for the private method _setCrashContextMessage.
@@ -434,7 +434,7 @@ func (v VZVirtualMachine) CanSetCrashContextMessage() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_setCrashContextMessage:"))
 }
 func (v VZVirtualMachine) _setName(name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setName:"), name)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setName:"), name)
 }
 
 // SetName is an exported wrapper for the private method _setName.
@@ -497,37 +497,37 @@ func (v VZVirtualMachine) CanValidateRestrictedModeSupportWithError() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_validateRestrictedModeSupportWithError:"))
 }
 func (v VZVirtualMachine) SendDigitizerEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendDigitizerEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendDigitizerEvents:pointingDeviceIndex:"), events, index)
 }
 func (v VZVirtualMachine) SendIOHIDEventsHidDeviceIndex(iOHIDEvents VZOpaqueIOHIDEvents, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendIOHIDEvents:hidDeviceIndex:"), iOHIDEvents.UnsafePointer(), index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendIOHIDEvents:hidDeviceIndex:"), iOHIDEvents.UnsafePointer(), index)
 }
 func (v VZVirtualMachine) SendKeyboardEventsKeyboardID(events VZOpaqueKeyboardEvents, id uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendKeyboardEvents:keyboardID:"), events.UnsafePointer(), id)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendKeyboardEvents:keyboardID:"), events.UnsafePointer(), id)
 }
 func (v VZVirtualMachine) SendMagnifyEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMagnifyEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMagnifyEvents:pointingDeviceIndex:"), events, index)
 }
 func (v VZVirtualMachine) SendMouseEventsPointingDeviceIndex(events VZOpaqueMouseEvents, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMouseEvents:pointingDeviceIndex:"), events.UnsafePointer(), index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMouseEvents:pointingDeviceIndex:"), events.UnsafePointer(), index)
 }
 func (v VZVirtualMachine) SendMultiTouchEventsMultiTouchDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendMultiTouchEvents:multiTouchDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendMultiTouchEvents:multiTouchDeviceIndex:"), events, index)
 }
 func (v VZVirtualMachine) SendPointerNSEventPointingDeviceIndex(nSEvent objectivec.IObject, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendPointerNSEvent:pointingDeviceIndex:"), nSEvent, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendPointerNSEvent:pointingDeviceIndex:"), nSEvent, index)
 }
 func (v VZVirtualMachine) SendQuickLookEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendQuickLookEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendQuickLookEvents:pointingDeviceIndex:"), events, index)
 }
 func (v VZVirtualMachine) SendRotationEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendRotationEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendRotationEvents:pointingDeviceIndex:"), events, index)
 }
 func (v VZVirtualMachine) SendScrollWheelEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendScrollWheelEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendScrollWheelEvents:pointingDeviceIndex:"), events, index)
 }
 func (v VZVirtualMachine) SendSmartMagnifyEventsPointingDeviceIndex(events unsafe.Pointer, index uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sendSmartMagnifyEvents:pointingDeviceIndex:"), events, index)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sendSmartMagnifyEvents:pointingDeviceIndex:"), events, index)
 }
 
 func (v VZVirtualMachine) _audioDevices() foundation.INSArray {

@@ -177,7 +177,7 @@ func NewRightStore() LARightStore {
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/right(forIdentifier:completion:)
 func (r LARightStore) RightForIdentifierCompletion(identifier string, handler LAPersistedRightErrorHandler) {
 	_block1, _ := NewLAPersistedRightErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("rightForIdentifier:completion:"), objc.String(identifier), _block1)
+	objc.Send[struct{}](r.ID, objc.Sel("rightForIdentifier:completion:"), objc.String(identifier), _block1)
 }
 
 // Saves a right to a persistent right store.
@@ -197,7 +197,7 @@ func (r LARightStore) RightForIdentifierCompletion(identifier string, handler LA
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/saveRight(_:identifier:completion:)
 func (r LARightStore) SaveRightIdentifierCompletion(right ILARight, identifier string, handler LAPersistedRightErrorHandler) {
 	_block2, _ := NewLAPersistedRightErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("saveRight:identifier:completion:"), right, objc.String(identifier), _block2)
+	objc.Send[struct{}](r.ID, objc.Sel("saveRight:identifier:completion:"), right, objc.String(identifier), _block2)
 }
 
 // Saves a right to a persistent store along with secret data you supply.
@@ -219,7 +219,7 @@ func (r LARightStore) SaveRightIdentifierCompletion(right ILARight, identifier s
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/saveRight(_:identifier:secret:completion:)
 func (r LARightStore) SaveRightIdentifierSecretCompletion(right ILARight, identifier string, secret foundation.NSData, handler LAPersistedRightErrorHandler) {
 	_block3, _ := NewLAPersistedRightErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("saveRight:identifier:secret:completion:"), right, objc.String(identifier), secret, _block3)
+	objc.Send[struct{}](r.ID, objc.Sel("saveRight:identifier:secret:completion:"), right, objc.String(identifier), secret, _block3)
 }
 
 // Removes a right from the right store given an instance of that right.
@@ -239,7 +239,7 @@ func (r LARightStore) SaveRightIdentifierSecretCompletion(right ILARight, identi
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/removeRight(_:completion:)
 func (r LARightStore) RemoveRightCompletion(right ILAPersistedRight, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("removeRight:completion:"), right, _block1)
+	objc.Send[struct{}](r.ID, objc.Sel("removeRight:completion:"), right, _block1)
 }
 
 // Removes a right from the right store given its unique identifier.
@@ -259,7 +259,7 @@ func (r LARightStore) RemoveRightCompletion(right ILAPersistedRight, handler Err
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/removeRight(forIdentifier:completion:)
 func (r LARightStore) RemoveRightForIdentifierCompletion(identifier string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("removeRightForIdentifier:completion:"), objc.String(identifier), _block1)
+	objc.Send[struct{}](r.ID, objc.Sel("removeRightForIdentifier:completion:"), objc.String(identifier), _block1)
 }
 
 // Removes all rights associated with this client from the right store.
@@ -277,7 +277,7 @@ func (r LARightStore) RemoveRightForIdentifierCompletion(identifier string, hand
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/removeAllRights(completion:)
 func (r LARightStore) RemoveAllRightsWithCompletion(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.Send[objc.ID](r.ID, objc.Sel("removeAllRightsWithCompletion:"), _block0)
+	objc.Send[struct{}](r.ID, objc.Sel("removeAllRightsWithCompletion:"), _block0)
 }
 
 // A shared object that stores rights.

@@ -178,7 +178,7 @@ func (i NEIPv6Route) InitWithDestinationAddressNetworkPrefixLength(address strin
 	return rv
 }
 func (i NEIPv6Route) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A convenience method for creating the default IPv4 route.

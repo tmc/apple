@@ -141,7 +141,7 @@ func NewSLDataTimelineConfig() SLDataTimelineConfig {
 }
 
 func (s SLDataTimelineConfig) AddInfoOption(option objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addInfoOption:"), option)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addInfoOption:"), option)
 }
 func (s SLDataTimelineConfig) CreateCancellableMachRecvSourceWithQueueCancelActionError(queue objectivec.IObject, action func()) (objectivec.IObject, error) {
 	_block1, _cleanup1 := NewVoidBlock(action)
@@ -167,16 +167,16 @@ func (s SLDataTimelineConfig) CreateXPCObject() objectivec.IObject {
 }
 func (s SLDataTimelineConfig) EstablishConnectionWithResultBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("establishConnectionWithResultBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("establishConnectionWithResultBlock:"), _block0)
 }
 func (s SLDataTimelineConfig) RequestReportIntervalValueForKey(value uint16, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("requestReportIntervalValue:forKey:"), value, key)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("requestReportIntervalValue:forKey:"), value, key)
 }
 func (s SLDataTimelineConfig) RequestSampleIntervalValueForKey(value uint16, key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("requestSampleIntervalValue:forKey:"), value, key)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("requestSampleIntervalValue:forKey:"), value, key)
 }
 func (s SLDataTimelineConfig) SetTargetQueue(queue objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setTargetQueue:"), queue)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTargetQueue:"), queue)
 }
 func (s SLDataTimelineConfig) InitWithNameAndUpdateBlock(name objectivec.IObject, block VoidHandler) SLDataTimelineConfig {
 	_block1, _ := NewVoidBlock(block)

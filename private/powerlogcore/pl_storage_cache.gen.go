@@ -254,13 +254,13 @@ func NewPLStorageCache() PLStorageCache {
 }
 
 func (p PLStorageCache) AddToLastEntryCache(cache objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addToLastEntryCache:"), cache)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addToLastEntryCache:"), cache)
 }
 func (p PLStorageCache) AddToLastEntryCacheSubKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addToLastEntryCacheSubKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addToLastEntryCacheSubKey:"), key)
 }
 func (p PLStorageCache) AddToStagingAggregateEntryCache(cache objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("addToStagingAggregateEntryCache:"), cache)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addToStagingAggregateEntryCache:"), cache)
 }
 func (p PLStorageCache) AddToStagingEntryCache(cache objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("addToStagingEntryCache:"), cache)
@@ -271,20 +271,20 @@ func (p PLStorageCache) CachedEntryForEntryKeyWithEntryID(key objectivec.IObject
 	return objectivec.Object{ID: rv}
 }
 func (p PLStorageCache) ClearLastEntryCacheForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("clearLastEntryCacheForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("clearLastEntryCacheForEntryKey:"), key)
 }
 func (p PLStorageCache) ConnectionForKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("connectionForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
 func (p PLStorageCache) DumpEntryCache(cache objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dumpEntryCache:"), cache)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dumpEntryCache:"), cache)
 }
 func (p PLStorageCache) DumpLastEntryCache() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dumpLastEntryCache"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dumpLastEntryCache"))
 }
 func (p PLStorageCache) DumpStagingEntryCache() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("dumpStagingEntryCache"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dumpStagingEntryCache"))
 }
 func (p PLStorageCache) EntryIDForNewEntry(entry objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("entryIDForNewEntry:"), entry)
@@ -292,21 +292,21 @@ func (p PLStorageCache) EntryIDForNewEntry(entry objectivec.IObject) int64 {
 }
 func (p PLStorageCache) EnumerateEntryCacheWithBlock(cache objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enumerateEntryCache:withBlock:"), cache, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateEntryCache:withBlock:"), cache, _block1)
 }
 func (p PLStorageCache) EnumerateStagingEntryCacheForEntryKeyWithBlock(key objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enumerateStagingEntryCacheForEntryKey:withBlock:"), key, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateStagingEntryCacheForEntryKey:withBlock:"), key, _block1)
 }
 func (p PLStorageCache) EnumerateStagingEntryCacheWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enumerateStagingEntryCacheWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateStagingEntryCacheWithBlock:"), _block0)
 }
 func (p PLStorageCache) FlushStagingAggregateEntryCacheToDatabase() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flushStagingAggregateEntryCacheToDatabase"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("flushStagingAggregateEntryCacheToDatabase"))
 }
 func (p PLStorageCache) FlushStagingEntryCacheToDatabase() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("flushStagingEntryCacheToDatabase"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("flushStagingEntryCacheToDatabase"))
 }
 func (p PLStorageCache) GetEntryFromDBForEntryKeyWithMatchingKeyToValue(key objectivec.IObject, value objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getEntryFromDBForEntryKey:withMatchingKeyToValue:"), key, value)
@@ -317,7 +317,7 @@ func (p PLStorageCache) GetQueryForAggregateEntryKeyWithMatchingKeyToValue(key o
 	return objectivec.Object{ID: rv}
 }
 func (p PLStorageCache) InsertIntoStagingEntryCache(cache objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("insertIntoStagingEntryCache:"), cache)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("insertIntoStagingEntryCache:"), cache)
 }
 func (p PLStorageCache) LastEntryCacheForEntryKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastEntryCacheForEntryKey:"), key)
@@ -328,33 +328,33 @@ func (p PLStorageCache) LastEntryCacheForEntryKeyWithSubEntryKey(key objectivec.
 	return objectivec.Object{ID: rv}
 }
 func (p PLStorageCache) LastEntryCachePruneToDate(date objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lastEntryCachePruneToDate:"), date)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("lastEntryCachePruneToDate:"), date)
 }
 func (p PLStorageCache) LimitOfTypeForEntryKey(type_ objectivec.IObject, key objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("limitOfType:forEntryKey:"), type_, key)
 	return rv
 }
 func (p PLStorageCache) LogFullLastEntryCacheForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logFullLastEntryCacheForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logFullLastEntryCacheForEntryKey:"), key)
 }
 func (p PLStorageCache) LogSizeOfEntryCache(cache objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logSizeOfEntryCache:"), cache)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logSizeOfEntryCache:"), cache)
 }
 func (p PLStorageCache) LogSizeOfLastEntryCache() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logSizeOfLastEntryCache"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logSizeOfLastEntryCache"))
 }
 func (p PLStorageCache) LogSizeOfStagingEntryCache() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logSizeOfStagingEntryCache"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logSizeOfStagingEntryCache"))
 }
 func (p PLStorageCache) LogStagingEntryCacheForEntryKey(key objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logStagingEntryCacheForEntryKey:"), key)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logStagingEntryCacheForEntryKey:"), key)
 }
 func (p PLStorageCache) MatchingPairs(pairs objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("matchingPairs:"), pairs)
 	return objectivec.Object{ID: rv}
 }
 func (p PLStorageCache) SetNextEntryIDForEntryKeyToEntryID(key objectivec.IObject, id int64) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setNextEntryIDForEntryKey:toEntryID:"), key, id)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setNextEntryIDForEntryKey:toEntryID:"), key, id)
 }
 func (p PLStorageCache) StagingEntryCacheForEntryKey(key objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stagingEntryCacheForEntryKey:"), key)
@@ -382,7 +382,7 @@ func (p PLStorageCache) StagingEntryCacheSizeForEntryKey(key objectivec.IObject)
 }
 func (p PLStorageCache) UpdateStagingEntryCacheWithEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
 	_block1, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateStagingEntryCacheWithEntry:withBlock:"), entry, _block1)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateStagingEntryCacheWithEntry:withBlock:"), entry, _block1)
 }
 
 func (_PLStorageCacheClass PLStorageCacheClass) SharedStorageCache() PLStorageCache {
@@ -391,7 +391,7 @@ func (_PLStorageCacheClass PLStorageCacheClass) SharedStorageCache() PLStorageCa
 }
 func (_PLStorageCacheClass PLStorageCacheClass) SyncAndDispatchForEntryCacheForEntryKeyWithBlock(cache objectivec.IObject, key objectivec.IObject, block VoidHandler) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](objc.ID(_PLStorageCacheClass.class), objc.Sel("syncAndDispatchForEntryCache:forEntryKey:withBlock:"), cache, key, _block2)
+	objc.SendIfResponds[struct{}](objc.ID(_PLStorageCacheClass.class), objc.Sel("syncAndDispatchForEntryCache:forEntryKey:withBlock:"), cache, key, _block2)
 }
 
 func (p PLStorageCache) CacheContent() foundation.INSDictionary {

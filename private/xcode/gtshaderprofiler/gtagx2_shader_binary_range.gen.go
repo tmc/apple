@@ -57,6 +57,7 @@ func (gc GTAGX2ShaderBinaryRangeClass) Alloc() GTAGX2ShaderBinaryRange {
 //   - [GTAGX2ShaderBinaryRange.Location]
 //   - [GTAGX2ShaderBinaryRange.NumSamples]
 //   - [GTAGX2ShaderBinaryRange.SetNumSamples]
+//   - [GTAGX2ShaderBinaryRange.SetCallStack]
 //   - [GTAGX2ShaderBinaryRange.SetParent]
 //   - [GTAGX2ShaderBinaryRange.TotalCost]
 //   - [GTAGX2ShaderBinaryRange.InitWithCoder]
@@ -92,6 +93,7 @@ var _ IGTAGX2ShaderBinaryRange = GTAGX2ShaderBinaryRange{}
 //   - [IGTAGX2ShaderBinaryRange.Location]
 //   - [IGTAGX2ShaderBinaryRange.NumSamples]
 //   - [IGTAGX2ShaderBinaryRange.SetNumSamples]
+//   - [IGTAGX2ShaderBinaryRange.SetCallStack]
 //   - [IGTAGX2ShaderBinaryRange.SetParent]
 //   - [IGTAGX2ShaderBinaryRange.TotalCost]
 //   - [IGTAGX2ShaderBinaryRange.InitWithCoder]
@@ -116,6 +118,7 @@ type IGTAGX2ShaderBinaryRange interface {
 	Location() unsafe.Pointer
 	NumSamples() uint64
 	SetNumSamples(value uint64)
+	SetCallStack(stack objectivec.IObject)
 	SetParent(parent objectivec.IObject)
 	TotalCost() float64
 	InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderBinaryRange
@@ -162,10 +165,13 @@ func (g GTAGX2ShaderBinaryRange) CostForAddress(address uint32) float64 {
 	return rv
 }
 func (g GTAGX2ShaderBinaryRange) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+func (g GTAGX2ShaderBinaryRange) SetCallStack(stack objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCallStack:"), stack)
 }
 func (g GTAGX2ShaderBinaryRange) SetParent(parent objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setParent:"), parent)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setParent:"), parent)
 }
 func (g GTAGX2ShaderBinaryRange) InitWithCoder(coder foundation.INSCoder) GTAGX2ShaderBinaryRange {
 	rv := objc.SendIfResponds[GTAGX2ShaderBinaryRange](g.ID, objc.Sel("initWithCoder:"), coder)

@@ -158,7 +158,7 @@ func (s SpeexEndpointer) GetStatusCount(status []float32, count uint32) int32 {
 	return rv
 }
 func (s SpeexEndpointer) Reset() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("reset"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("reset"))
 }
 
 func (s SpeexEndpointer) DebugDescription() string {

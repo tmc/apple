@@ -105,10 +105,10 @@ func NewGTCaptureRequestTokenWithCaptureServiceAndTokenId(service objectivec.IOb
 }
 
 func (g GTCaptureRequestToken) Completed() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("completed"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("completed"))
 }
 func (g GTCaptureRequestToken) WaitUntilCompleted() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilCompleted"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilCompleted"))
 }
 func (g GTCaptureRequestToken) InitWithCaptureServiceAndTokenId(service objectivec.IObject, id uint64) GTCaptureRequestToken {
 	rv := objc.SendIfResponds[GTCaptureRequestToken](g.ID, objc.Sel("initWithCaptureService:andTokenId:"), service, id)

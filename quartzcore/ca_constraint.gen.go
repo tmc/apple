@@ -303,7 +303,7 @@ func (c CAConstraint) InitWithCoder(coder foundation.INSCoder) CAConstraint {
 	return rv
 }
 func (c CAConstraint) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns an [CAConstraint] object with the specified parameters.

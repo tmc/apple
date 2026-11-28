@@ -123,7 +123,7 @@ func NewContentKey() AVContentKey {
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVContentKey/revoke()
 func (c AVContentKey) Revoke() {
-	objc.Send[objc.ID](c.ID, objc.Sel("revoke"))
+	objc.Send[struct{}](c.ID, objc.Sel("revoke"))
 }
 
 // The content key’s unique identifier.

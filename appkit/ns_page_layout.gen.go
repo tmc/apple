@@ -166,7 +166,7 @@ func NewPageLayout() NSPageLayout {
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout/beginSheet(using:on:completionHandler:)
 func (p NSPageLayout) BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo INSPrintInfo, parentWindow INSWindow, handler PageLayoutResultHandler) {
 	_block2, _ := NewPageLayoutResultBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("beginSheetUsingPrintInfo:onWindow:completionHandler:"), printInfo, parentWindow, _block2)
+	objc.Send[struct{}](p.ID, objc.Sel("beginSheetUsingPrintInfo:onWindow:completionHandler:"), printInfo, parentWindow, _block2)
 }
 
 // Displays the page layout panel and begins the modal loop using the shared
@@ -214,7 +214,7 @@ func (p NSPageLayout) RunModalWithPrintInfo(printInfo INSPrintInfo) int {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout/addAccessoryController(_:)
 func (p NSPageLayout) AddAccessoryController(accessoryController INSViewController) {
-	objc.Send[objc.ID](p.ID, objc.Sel("addAccessoryController:"), accessoryController)
+	objc.Send[struct{}](p.ID, objc.Sel("addAccessoryController:"), accessoryController)
 }
 
 // Removes the specified controller of an accessory view.
@@ -223,7 +223,7 @@ func (p NSPageLayout) AddAccessoryController(accessoryController INSViewControll
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout/removeAccessoryController(_:)
 func (p NSPageLayout) RemoveAccessoryController(accessoryController INSViewController) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeAccessoryController:"), accessoryController)
+	objc.Send[struct{}](p.ID, objc.Sel("removeAccessoryController:"), accessoryController)
 }
 
 // Returns a newly created page layout object.

@@ -342,7 +342,7 @@ func NewFontPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoun
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontPanel/reloadDefaultFontFamilies()
 func (f NSFontPanel) ReloadDefaultFontFamilies() {
-	objc.Send[objc.ID](f.ID, objc.Sel("reloadDefaultFontFamilies"))
+	objc.Send[struct{}](f.ID, objc.Sel("reloadDefaultFontFamilies"))
 }
 
 // Sets the selected font in the receiver to the specified font.
@@ -361,7 +361,7 @@ func (f NSFontPanel) ReloadDefaultFontFamilies() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontPanel/setPanelFont(_:isMultiple:)
 func (f NSFontPanel) SetPanelFontIsMultiple(fontObj INSFont, flag bool) {
-	objc.Send[objc.ID](f.ID, objc.Sel("setPanelFont:isMultiple:"), fontObj, flag)
+	objc.Send[struct{}](f.ID, objc.Sel("setPanelFont:isMultiple:"), fontObj, flag)
 }
 
 // Converts the specified font using the settings in the receiver, with the

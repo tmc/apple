@@ -178,7 +178,7 @@ func (c CKUserIdentity) InitWithCoder(coder foundation.INSCoder) CKUserIdentity 
 	return rv
 }
 func (c CKUserIdentity) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether the user has an iCloud account.

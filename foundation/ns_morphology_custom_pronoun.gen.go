@@ -167,7 +167,7 @@ func (m NSMorphologyCustomPronoun) InitWithCoder(coder INSCoder) NSMorphologyCus
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (m NSMorphologyCustomPronoun) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The subject pronoun form to apply when using this custom pronoun behavior.

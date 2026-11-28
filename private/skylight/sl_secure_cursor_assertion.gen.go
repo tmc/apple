@@ -100,7 +100,7 @@ func NewSLSecureCursorAssertion() SLSecureCursorAssertion {
 }
 
 func (s SLSecureCursorAssertion) Invalidate() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("invalidate"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invalidate"))
 }
 
 func (_SLSecureCursorAssertionClass SLSecureCursorAssertionClass) Assertion() objectivec.IObject {
@@ -108,7 +108,7 @@ func (_SLSecureCursorAssertionClass SLSecureCursorAssertionClass) Assertion() ob
 	return objectivec.Object{ID: rv}
 }
 func (_SLSecureCursorAssertionClass SLSecureCursorAssertionClass) InvalidateAll() {
-	objc.SendIfResponds[objc.ID](objc.ID(_SLSecureCursorAssertionClass.class), objc.Sel("invalidateAll"))
+	objc.SendIfResponds[struct{}](objc.ID(_SLSecureCursorAssertionClass.class), objc.Sel("invalidateAll"))
 }
 
 func (s SLSecureCursorAssertion) Uuid() foundation.NSUUID {

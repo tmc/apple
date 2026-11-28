@@ -167,41 +167,41 @@ func NewCaptureMTLVideoCommandEncoderWithBaseObjectCaptureCommandBuffer(object o
 }
 
 func (c CaptureMTLVideoCommandEncoder) BarrierAfterQueueStagesBeforeStages(stages uint64, stages2 uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("barrierAfterQueueStages:beforeStages:"), stages, stages2)
 }
 func (c CaptureMTLVideoCommandEncoder) EndEncoding() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("endEncoding"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("endEncoding"))
 }
 func (c CaptureMTLVideoCommandEncoder) GenerateMotionVectorsForTexturePreviousTextureResultBufferBufferOffset(texture objectivec.IObject, texture2 objectivec.IObject, buffer objectivec.IObject, offset uint64) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("generateMotionVectorsForTexture:previousTexture:resultBuffer:bufferOffset:"), texture, texture2, buffer, offset)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("generateMotionVectorsForTexture:previousTexture:resultBuffer:bufferOffset:"), texture, texture2, buffer, offset)
 }
 func (c CaptureMTLVideoCommandEncoder) InsertDebugSignpost(signpost objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertDebugSignpost:"), signpost)
 }
 func (c CaptureMTLVideoCommandEncoder) InsertSplit() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("insertSplit"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("insertSplit"))
 }
 func (c CaptureMTLVideoCommandEncoder) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLVideoCommandEncoder) PopDebugGroup() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("popDebugGroup"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("popDebugGroup"))
 }
 func (c CaptureMTLVideoCommandEncoder) PushDebugGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("pushDebugGroup:"), group)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
 func (c CaptureMTLVideoCommandEncoder) SetMotionEstimationPipeline(pipeline objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("setMotionEstimationPipeline:"), pipeline)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMotionEstimationPipeline:"), pipeline)
 }
 func (c CaptureMTLVideoCommandEncoder) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLVideoCommandEncoder) UpdateFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("updateFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("updateFence:"), fence)
 }
 func (c CaptureMTLVideoCommandEncoder) WaitForFence(fence objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("waitForFence:"), fence)
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForFence:"), fence)
 }
 func (c CaptureMTLVideoCommandEncoder) InitWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLVideoCommandEncoder {
 	rv := objc.SendIfResponds[CaptureMTLVideoCommandEncoder](c.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)

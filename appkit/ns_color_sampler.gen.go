@@ -136,7 +136,7 @@ func NewColorSampler() NSColorSampler {
 // See: https://developer.apple.com/documentation/AppKit/NSColorSampler/show(selectionHandler:)
 func (c NSColorSampler) ShowSamplerWithSelectionHandler(selectionHandler ColorHandler) {
 	_block0, _ := NewColorBlock(selectionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("showSamplerWithSelectionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("showSamplerWithSelectionHandler:"), _block0)
 }
 
 // ShowSamplerWithSelectionHandlerSync is a synchronous wrapper around [NSColorSampler.ShowSamplerWithSelectionHandler].

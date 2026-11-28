@@ -80,7 +80,7 @@ func NewGTMTLCaptureScopeInfo() GTMTLCaptureScopeInfo {
 }
 
 func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) AddScope(scope objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("addScope:"), scope)
+	objc.SendIfResponds[struct{}](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("addScope:"), scope)
 }
 func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) AllCaptureScopes() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("allCaptureScopes"))
@@ -95,11 +95,11 @@ func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) GetInfoWithStreamR
 	return objectivec.Object{ID: rv}
 }
 func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) RemoveScope(scope objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("removeScope:"), scope)
+	objc.SendIfResponds[struct{}](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("removeScope:"), scope)
 }
 func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) SendAll(all *OSUnfairLockS) {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("sendAll:"), unsafe.Pointer(all))
+	objc.SendIfResponds[struct{}](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("sendAll:"), unsafe.Pointer(all))
 }
 func (_GTMTLCaptureScopeInfoClass GTMTLCaptureScopeInfoClass) UpdateAll() {
-	objc.SendIfResponds[objc.ID](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("updateAll"))
+	objc.SendIfResponds[struct{}](objc.ID(_GTMTLCaptureScopeInfoClass.class), objc.Sel("updateAll"))
 }

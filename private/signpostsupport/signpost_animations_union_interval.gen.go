@@ -78,8 +78,8 @@ type ISignpostAnimationsUnionInterval interface {
 
 	AnimationIntervals() foundation.INSArray
 	SetAnimationIntervals(value foundation.INSArray)
-	AnimationTimeRange() foundation.NSRange
-	SetAnimationTimeRange(value foundation.NSRange)
+	AnimationTimeRange() foundation.Range
+	SetAnimationTimeRange(value foundation.Range)
 	InitWithAnimation(animation objectivec.IObject) SignpostAnimationsUnionInterval
 }
 
@@ -120,10 +120,10 @@ func (s SignpostAnimationsUnionInterval) AnimationIntervals() foundation.INSArra
 func (s SignpostAnimationsUnionInterval) SetAnimationIntervals(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnimationIntervals:"), value)
 }
-func (s SignpostAnimationsUnionInterval) AnimationTimeRange() foundation.NSRange {
+func (s SignpostAnimationsUnionInterval) AnimationTimeRange() foundation.Range {
 	rv := objc.SendIfResponds[foundation.NSRange](s.ID, objc.Sel("animationTimeRange"))
-	return foundation.NSRange(rv)
+	return foundation.Range(rv)
 }
-func (s SignpostAnimationsUnionInterval) SetAnimationTimeRange(value foundation.NSRange) {
+func (s SignpostAnimationsUnionInterval) SetAnimationTimeRange(value foundation.Range) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAnimationTimeRange:"), value)
 }

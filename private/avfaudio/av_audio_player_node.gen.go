@@ -114,7 +114,7 @@ func NewAVAudioPlayerNodeWithImpl(impl unsafe.Pointer) AVAudioPlayerNode {
 
 func (a AVAudioPlayerNode) CallLegacyCompletionHandlerForTypeLegacyHandler(type_ int64, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("callLegacyCompletionHandlerForType:legacyHandler:"), type_, _block1)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("callLegacyCompletionHandlerForType:legacyHandler:"), type_, _block1)
 }
 
 func (a AVAudioPlayerNode) DebugDescription() string {

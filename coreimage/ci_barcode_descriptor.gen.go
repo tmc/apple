@@ -124,5 +124,5 @@ func (b CIBarcodeDescriptor) InitWithCoder(coder foundation.INSCoder) CIBarcodeD
 	return rv
 }
 func (b CIBarcodeDescriptor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](b.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](b.ID, objc.Sel("encodeWithCoder:"), coder)
 }

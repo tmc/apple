@@ -229,14 +229,14 @@ func (a SNAudioStreamAnalyzer) AddRequestWithObserverError(request SNRequest, ob
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioStreamAnalyzer/remove(_:)
 func (a SNAudioStreamAnalyzer) RemoveRequest(request SNRequest) {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeRequest:"), request)
+	objc.Send[struct{}](a.ID, objc.Sel("removeRequest:"), request)
 }
 
 // Removes all the sound analysis requests from the audio stream analyzer.
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioStreamAnalyzer/removeAllRequests()
 func (a SNAudioStreamAnalyzer) RemoveAllRequests() {
-	objc.Send[objc.ID](a.ID, objc.Sel("removeAllRequests"))
+	objc.Send[struct{}](a.ID, objc.Sel("removeAllRequests"))
 }
 
 // Adds a new audio buffer to the analyzer’s larger stream buffer.
@@ -268,7 +268,7 @@ func (a SNAudioStreamAnalyzer) RemoveAllRequests() {
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioStreamAnalyzer/analyze(_:atAudioFramePosition:)
 func (a SNAudioStreamAnalyzer) AnalyzeAudioBufferAtAudioFramePosition(audioBuffer avfaudio.AVAudioBuffer, audioFramePosition avfaudio.AVAudioFramePosition) {
-	objc.Send[objc.ID](a.ID, objc.Sel("analyzeAudioBuffer:atAudioFramePosition:"), audioBuffer, audioFramePosition)
+	objc.Send[struct{}](a.ID, objc.Sel("analyzeAudioBuffer:atAudioFramePosition:"), audioBuffer, audioFramePosition)
 }
 
 // Notifies the analyzer when it receives the final audio buffer.
@@ -281,5 +281,5 @@ func (a SNAudioStreamAnalyzer) AnalyzeAudioBufferAtAudioFramePosition(audioBuffe
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioStreamAnalyzer/completeAnalysis()
 func (a SNAudioStreamAnalyzer) CompleteAnalysis() {
-	objc.Send[objc.ID](a.ID, objc.Sel("completeAnalysis"))
+	objc.Send[struct{}](a.ID, objc.Sel("completeAnalysis"))
 }

@@ -290,7 +290,7 @@ func (b IOBluetoothHandsFree) InitWithDeviceDelegate(device IIOBluetoothDevice, 
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFree/connect()
 func (b IOBluetoothHandsFree) Connect() {
-	objc.Send[objc.ID](b.ID, objc.Sel("connect"))
+	objc.Send[struct{}](b.ID, objc.Sel("connect"))
 }
 
 // Open a SCO connection with the device
@@ -303,7 +303,7 @@ func (b IOBluetoothHandsFree) Connect() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFree/connectSCO()
 func (b IOBluetoothHandsFree) ConnectSCO() {
-	objc.Send[objc.ID](b.ID, objc.Sel("connectSCO"))
+	objc.Send[struct{}](b.ID, objc.Sel("connectSCO"))
 }
 
 // Disconnect from the device
@@ -316,7 +316,7 @@ func (b IOBluetoothHandsFree) ConnectSCO() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFree/disconnect()
 func (b IOBluetoothHandsFree) Disconnect() {
-	objc.Send[objc.ID](b.ID, objc.Sel("disconnect"))
+	objc.Send[struct{}](b.ID, objc.Sel("disconnect"))
 }
 
 // Disconnect the SCO connection with the device
@@ -328,7 +328,7 @@ func (b IOBluetoothHandsFree) Disconnect() {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFree/disconnectSCO()
 func (b IOBluetoothHandsFree) DisconnectSCO() {
-	objc.Send[objc.ID](b.ID, objc.Sel("disconnectSCO"))
+	objc.Send[struct{}](b.ID, objc.Sel("disconnectSCO"))
 }
 
 // Return an indicator’s value
@@ -374,7 +374,7 @@ func (b IOBluetoothHandsFree) IsSCOConnected() bool {
 //
 // See: https://developer.apple.com/documentation/IOBluetooth/IOBluetoothHandsFree/setIndicator(_:value:)
 func (b IOBluetoothHandsFree) SetIndicatorValue(indicatorName string, indicatorValue int32) {
-	objc.Send[objc.ID](b.ID, objc.Sel("setIndicator:value:"), objc.String(indicatorName), indicatorValue)
+	objc.Send[struct{}](b.ID, objc.Sel("setIndicator:value:"), objc.String(indicatorName), indicatorValue)
 }
 
 // Return the delegate

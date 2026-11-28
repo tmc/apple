@@ -199,23 +199,23 @@ func (p PLActivity) CriteriaString() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLActivity) DidChangeCriterion(criterion objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("didChangeCriterion:"), criterion)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("didChangeCriterion:"), criterion)
 }
 func (p PLActivity) Disable() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("disable"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("disable"))
 }
 func (p PLActivity) Enable() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enable"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enable"))
 }
 func (p PLActivity) EnumerateCriteriaWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enumerateCriteriaWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateCriteriaWithBlock:"), _block0)
 }
 func (p PLActivity) InterruptActivity() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("interruptActivity"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("interruptActivity"))
 }
 func (p PLActivity) LogEntry() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("logEntry"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logEntry"))
 }
 func (p PLActivity) MustRunCriterionSatisfied() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("mustRunCriterionSatisfied"))
@@ -226,24 +226,24 @@ func (p PLActivity) MustRunCriterionString() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (p PLActivity) RunActivity() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("runActivity"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("runActivity"))
 }
 
 var _plactivity_setactivityblock_p0_key byte
 
 func (p PLActivity) SetActivityBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setActivityBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setActivityBlock:"), _block0)
 }
 
 var _plactivity_setinterruptblock_p0_key byte
 
 func (p PLActivity) SetInterruptBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setInterruptBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterruptBlock:"), _block0)
 }
 func (p PLActivity) SyncWithDB() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("syncWithDB"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("syncWithDB"))
 }
 func (p PLActivity) InitWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler, block2 VoidHandler) PLActivity {
 	_block4, _ := NewVoidBlock(block)

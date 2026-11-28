@@ -149,7 +149,7 @@ func NewGTFutureReplayer() GTFutureReplayer {
 }
 
 func (g GTFutureReplayer) _addDependency_REQUIRESLOCK(dependency_REQUIRESLOCK objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_addDependency_REQUIRESLOCK:"), dependency_REQUIRESLOCK)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_addDependency_REQUIRESLOCK:"), dependency_REQUIRESLOCK)
 }
 
 // AddDependency_REQUIRESLOCK is an exported wrapper for the private method _addDependency_REQUIRESLOCK.
@@ -185,7 +185,7 @@ func (g GTFutureReplayer) CanDependencies_NOLOCK() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_dependencies_NOLOCK"))
 }
 func (g GTFutureReplayer) _setResultErrorNotify_NOLOCK(result objectivec.IObject, error_ objectivec.IObject, nolock bool) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_setResult:error:notify_NOLOCK:"), result, error_, nolock)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_setResult:error:notify_NOLOCK:"), result, error_, nolock)
 }
 
 // SetResultErrorNotify_NOLOCK is an exported wrapper for the private method _setResultErrorNotify_NOLOCK.
@@ -203,7 +203,7 @@ func (g GTFutureReplayer) CanSetResultErrorNotify_NOLOCK() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setResult:error:notify_NOLOCK:"))
 }
 func (g GTFutureReplayer) _start_NOLOCK() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_start_NOLOCK"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_start_NOLOCK"))
 }
 
 // Start_NOLOCK is an exported wrapper for the private method _start_NOLOCK.
@@ -240,7 +240,7 @@ func (g GTFutureReplayer) CanWaitForDependencies_REQUIRESLOCK() bool {
 }
 func (g GTFutureReplayer) AddResultHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("addResultHandler:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addResultHandler:"), _block0)
 }
 func (g GTFutureReplayer) BoolResult() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("boolResult"))
@@ -255,38 +255,38 @@ func (g GTFutureReplayer) IntResult() int32 {
 	return rv
 }
 func (g GTFutureReplayer) NotifyGroup(group objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyGroup:"), group)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyGroup:"), group)
 }
 func (g GTFutureReplayer) NotifyOnQueueHandler(queue objectivec.IObject, handler VoidHandler) {
 	_block1, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyOnQueue:handler:"), queue, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyOnQueue:handler:"), queue, _block1)
 }
 func (g GTFutureReplayer) RequestResult(result VoidHandler) {
 	_block0, _ := NewVoidBlock(result)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("requestResult:"), _block0)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("requestResult:"), _block0)
 }
 func (g GTFutureReplayer) ResolveWithFuture(future objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resolveWithFuture:"), future)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resolveWithFuture:"), future)
 }
 func (g GTFutureReplayer) Result() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("result"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTFutureReplayer) SetError(error_ objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setError:"), error_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setError:"), error_)
 }
 func (g GTFutureReplayer) SetResult(result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("setResult:"), result)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResult:"), result)
 }
 func (g GTFutureReplayer) TimeoutAfterLabel(after float64, label objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("timeoutAfter:label:"), after, label)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("timeoutAfter:label:"), after, label)
 }
 func (g GTFutureReplayer) Uint32Result() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("uint32Result"))
 	return rv
 }
 func (g GTFutureReplayer) WaitUntilResolved() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("waitUntilResolved"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitUntilResolved"))
 }
 
 func (_GTFutureReplayerClass GTFutureReplayerClass) AutomaticallyNotifiesObserversForKey(key objectivec.IObject) bool {

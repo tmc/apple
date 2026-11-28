@@ -212,7 +212,7 @@ func NewCKShareMetadata() CKShareMetadata {
 }
 
 func (c CKShareMetadata) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The share that owns the metadata.

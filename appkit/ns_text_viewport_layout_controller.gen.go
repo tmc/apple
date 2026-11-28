@@ -210,14 +210,14 @@ func (t NSTextViewportLayoutController) InitWithTextLayoutManager(textLayoutMana
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewportLayoutController/adjustViewport(byVerticalOffset:)
 func (t NSTextViewportLayoutController) AdjustViewportByVerticalOffset(verticalOffset float64) {
-	objc.Send[objc.ID](t.ID, objc.Sel("adjustViewportByVerticalOffset:"), verticalOffset)
+	objc.Send[struct{}](t.ID, objc.Sel("adjustViewportByVerticalOffset:"), verticalOffset)
 }
 
 // Performs layout in the viewport.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextViewportLayoutController/layoutViewport()
 func (t NSTextViewportLayoutController) LayoutViewport() {
-	objc.Send[objc.ID](t.ID, objc.Sel("layoutViewport"))
+	objc.Send[struct{}](t.ID, objc.Sel("layoutViewport"))
 }
 
 // Relocates the viewport to the location you specify.

@@ -508,10 +508,6 @@ type MTLVRTextureBounds struct {
 	Field4 float32
 }
 
-// NSZone
-type NSZone struct {
-}
-
 // SparsePageTableCopyOpGPU
 type SparsePageTableCopyOpGPU struct {
 	Field1 uint64
@@ -598,12 +594,6 @@ type DyTransportMessageUnpackS struct {
 
 // Dy_transport_message_unpack_s is a type alias for DyTransportMessageUnpackS for use in objc.Send[T] calls.
 type Dy_transport_message_unpack_s = DyTransportMessageUnpackS
-
-// Iovec
-type Iovec struct {
-	Iov_base unsafe.Pointer
-	Iov_len  uint64
-}
 
 // OpaquePthreadMutex
 type OpaquePthreadMutex struct {

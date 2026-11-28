@@ -160,7 +160,7 @@ func NewDYGTMTLCommandQueueInfoWithCoder(coder objectivec.IObject) DYGTMTLComman
 }
 
 func (d DYGTMTLCommandQueueInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYGTMTLCommandQueueInfo) InitWithCoder(coder foundation.INSCoder) DYGTMTLCommandQueueInfo {
 	rv := objc.SendIfResponds[DYGTMTLCommandQueueInfo](d.ID, objc.Sel("initWithCoder:"), coder)

@@ -110,5 +110,5 @@ func (t TextToSpeechSSMLServices) ParseSSMLToPlainTextError(text objectivec.IObj
 }
 
 func (_TextToSpeechSSMLServicesClass TextToSpeechSSMLServicesClass) SetShared(shared objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_TextToSpeechSSMLServicesClass.class), objc.Sel("setShared:"), shared)
+	objc.SendIfResponds[struct{}](objc.ID(_TextToSpeechSSMLServicesClass.class), objc.Sel("setShared:"), shared)
 }

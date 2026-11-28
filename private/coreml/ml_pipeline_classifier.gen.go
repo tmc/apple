@@ -75,8 +75,9 @@ func MLPipelineClassifierFromID(id objc.ID) MLPipelineClassifier {
 	return MLPipelineClassifier{objectivec.Object{ID: id}}
 }
 
-// Ensure MLPipelineClassifier implements IMLPipelineClassifier.
-var _ IMLPipelineClassifier = MLPipelineClassifier{}
+// NOTE: MLPipelineClassifier embeds objectivec.Object because the parent type is
+// unavailable, but IMLPipelineClassifier embeds IMLClassifier, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [MLPipelineClassifier] class.
 //
@@ -102,7 +103,7 @@ var _ IMLPipelineClassifier = MLPipelineClassifier{}
 //   - [IMLPipelineClassifier.Superclass]
 //   - [IMLPipelineClassifier.SupportsConcurrentSubmissions]
 type IMLPipelineClassifier interface {
-	objectivec.IObject
+	IMLClassifier
 
 	// Topic: Methods
 

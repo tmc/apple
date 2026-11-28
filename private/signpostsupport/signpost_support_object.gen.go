@@ -7,6 +7,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -171,8 +172,8 @@ type ISignpostSupportObject interface {
 
 	// Topic: Methods
 
-	_adjustBeginTimeVal(val *Timeval)
-	_adjustEndTimeVal(val *Timeval)
+	_adjustBeginTimeVal(val *kernel.Timeval)
+	_adjustEndTimeVal(val *kernel.Timeval)
 	_containedObjectsFromArray(array objectivec.IObject) objectivec.IObject
 	_containsMCT(mct uint64) bool
 	_containsTimeObject(object objectivec.IObject) bool
@@ -181,11 +182,11 @@ type ISignpostSupportObject interface {
 	_dictionaryRepresentationWithIsHumanReadableShouldRedact(readable bool, redact bool) objectivec.IObject
 	_hasBeginTimeval() bool
 	_hasEndTimeval() bool
-	_populateTimeStructWithTimevalWithTZString(struct_ *Time, timeval *Timeval, tZString objectivec.IObject) bool
+	_populateTimeStructWithTimevalWithTZString(struct_ *Time, timeval *kernel.Timeval, tZString objectivec.IObject) bool
 	_wallTimeStringWithTimeZoneIsBegin(zone objectivec.IObject, begin bool) objectivec.IObject
 	BeginDate() foundation.NSDate
-	BeginTimeval(timeval *Timeval) bool
-	BeginTimezone(timezone *Timezone) bool
+	BeginTimeval(timeval *kernel.Timeval) bool
+	BeginTimezone(timezone *kernel.Timezone) bool
 	BeginWallTimeStringWithTimeZoneName(name objectivec.IObject) objectivec.IObject
 	Category() string
 	SetCategory(value string)
@@ -199,8 +200,8 @@ type ISignpostSupportObject interface {
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
-	EndTimeval(timeval *Timeval) bool
-	EndTimezone(timezone *Timezone) bool
+	EndTimeval(timeval *kernel.Timeval) bool
+	EndTimezone(timezone *kernel.Timezone) bool
 	EndWallTimeStringWithTimeZoneName(name objectivec.IObject) objectivec.IObject
 	HumanReadableDictionaryRepresentation() objectivec.IObject
 	HumanReadableType() objectivec.IObject
@@ -256,12 +257,12 @@ func NewSignpostSupportObjectWithSubsystemCategoryTimebaseRatio(subsystem object
 	return SignpostSupportObjectFromID(rv)
 }
 
-func (s SignpostSupportObject) _adjustBeginTimeVal(val *Timeval) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_adjustBeginTimeVal:"), unsafe.Pointer(val))
+func (s SignpostSupportObject) _adjustBeginTimeVal(val *kernel.Timeval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_adjustBeginTimeVal:"), unsafe.Pointer(val))
 }
 
 // AdjustBeginTimeVal is an exported wrapper for the private method _adjustBeginTimeVal.
-func (s SignpostSupportObject) AdjustBeginTimeVal(val *Timeval) error {
+func (s SignpostSupportObject) AdjustBeginTimeVal(val *kernel.Timeval) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_adjustBeginTimeVal:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_adjustBeginTimeVal:"}
 		return err
@@ -274,12 +275,12 @@ func (s SignpostSupportObject) AdjustBeginTimeVal(val *Timeval) error {
 func (s SignpostSupportObject) CanAdjustBeginTimeVal() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_adjustBeginTimeVal:"))
 }
-func (s SignpostSupportObject) _adjustEndTimeVal(val *Timeval) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_adjustEndTimeVal:"), unsafe.Pointer(val))
+func (s SignpostSupportObject) _adjustEndTimeVal(val *kernel.Timeval) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_adjustEndTimeVal:"), unsafe.Pointer(val))
 }
 
 // AdjustEndTimeVal is an exported wrapper for the private method _adjustEndTimeVal.
-func (s SignpostSupportObject) AdjustEndTimeVal(val *Timeval) error {
+func (s SignpostSupportObject) AdjustEndTimeVal(val *kernel.Timeval) error {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_adjustEndTimeVal:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_adjustEndTimeVal:"}
 		return err
@@ -436,13 +437,13 @@ func (s SignpostSupportObject) HasEndTimeval() (bool, error) {
 func (s SignpostSupportObject) CanHasEndTimeval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_hasEndTimeval"))
 }
-func (s SignpostSupportObject) _populateTimeStructWithTimevalWithTZString(struct_ *Time, timeval *Timeval, tZString objectivec.IObject) bool {
+func (s SignpostSupportObject) _populateTimeStructWithTimevalWithTZString(struct_ *Time, timeval *kernel.Timeval, tZString objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("_populateTimeStruct:withTimeval:withTZString:"), unsafe.Pointer(struct_), unsafe.Pointer(timeval), tZString)
 	return rv
 }
 
 // PopulateTimeStructWithTimevalWithTZString is an exported wrapper for the private method _populateTimeStructWithTimevalWithTZString.
-func (s SignpostSupportObject) PopulateTimeStructWithTimevalWithTZString(struct_ *Time, timeval *Timeval, tZString objectivec.IObject) (bool, error) {
+func (s SignpostSupportObject) PopulateTimeStructWithTimevalWithTZString(struct_ *Time, timeval *kernel.Timeval, tZString objectivec.IObject) (bool, error) {
 	if !objc.RespondsToSelector(s.ID, objc.Sel("_populateTimeStruct:withTimeval:withTZString:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_populateTimeStruct:withTimeval:withTZString:"}
 		return false, err
@@ -472,11 +473,11 @@ func (s SignpostSupportObject) WallTimeStringWithTimeZoneIsBegin(zone objectivec
 func (s SignpostSupportObject) CanWallTimeStringWithTimeZoneIsBegin() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_wallTimeStringWithTimeZone:isBegin:"))
 }
-func (s SignpostSupportObject) BeginTimeval(timeval *Timeval) bool {
+func (s SignpostSupportObject) BeginTimeval(timeval *kernel.Timeval) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("beginTimeval:"), unsafe.Pointer(timeval))
 	return rv
 }
-func (s SignpostSupportObject) BeginTimezone(timezone *Timezone) bool {
+func (s SignpostSupportObject) BeginTimezone(timezone *kernel.Timezone) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("beginTimezone:"), unsafe.Pointer(timezone))
 	return rv
 }
@@ -504,11 +505,11 @@ func (s SignpostSupportObject) EndSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("endSeconds"))
 	return rv
 }
-func (s SignpostSupportObject) EndTimeval(timeval *Timeval) bool {
+func (s SignpostSupportObject) EndTimeval(timeval *kernel.Timeval) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("endTimeval:"), unsafe.Pointer(timeval))
 	return rv
 }
-func (s SignpostSupportObject) EndTimezone(timezone *Timezone) bool {
+func (s SignpostSupportObject) EndTimezone(timezone *kernel.Timezone) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("endTimezone:"), unsafe.Pointer(timezone))
 	return rv
 }

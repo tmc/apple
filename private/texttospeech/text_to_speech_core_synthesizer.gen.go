@@ -204,49 +204,49 @@ func (t TextToSpeechCoreSynthesizer) ContinueSpeaking() bool {
 }
 func (t TextToSpeechCoreSynthesizer) PauseSpeakingAtCompletionHandler(at int64, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("pauseSpeakingAt:completionHandler:"), at, _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("pauseSpeakingAt:completionHandler:"), at, _block1)
 }
 func (t TextToSpeechCoreSynthesizer) SetLegacySubstitutions(substitutions objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("setLegacySubstitutions:"), substitutions)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setLegacySubstitutions:"), substitutions)
 }
 func (t TextToSpeechCoreSynthesizer) SpeakSynthCompletionHandler(speak avfaudio.AVSpeechUtterance, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler) {
 	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("speak:synth:completionHandler:"), speak, synth, _block2)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speak:synth:completionHandler:"), speak, synth, _block2)
 }
 func (t TextToSpeechCoreSynthesizer) SpeakWithRequestLanguageSynthesizerCompletionHandler(request objectivec.IObject, language objectivec.IObject, synthesizer objectivec.IObject, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("speakWithRequest:language:synthesizer:completionHandler:"), request, language, synthesizer, _block3)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speakWithRequest:language:synthesizer:completionHandler:"), request, language, synthesizer, _block3)
 }
 func (t TextToSpeechCoreSynthesizer) StopSpeakingAtCompletionHandler(at int64, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stopSpeakingAt:completionHandler:"), at, _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stopSpeakingAt:completionHandler:"), at, _block1)
 }
 func (t TextToSpeechCoreSynthesizer) StopWithCompletionHandler(handler ErrorHandler) {
 	_block0, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("stopWithCompletionHandler:"), _block0)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stopWithCompletionHandler:"), _block0)
 }
 func (t TextToSpeechCoreSynthesizer) VoiceWithIdentifierCompletionHandler(identifier string, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("voiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 func (t TextToSpeechCoreSynthesizer) VoiceWithLocaleCompletionHandler(locale foundation.NSLocale, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceWithLocale:completionHandler:"), locale, _block1)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("voiceWithLocale:completionHandler:"), locale, _block1)
 }
 func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackSynthCompletionHandler(write avfaudio.AVSpeechUtterance, callback ErrorHandler, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(callback)
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("write:toBufferCallback:synth:completionHandler:"), write, _block1, synth, _block3)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("write:toBufferCallback:synth:completionHandler:"), write, _block1, synth, _block3)
 }
 func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackToMarkerCallbackSynthCompletionHandler(write avfaudio.AVSpeechUtterance, callback ErrorHandler, callback2 ErrorHandler, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(callback)
 	_block2, _ := NewErrorBlock(callback2)
 	_block4, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("write:toBufferCallback:toMarkerCallback:synth:completionHandler:"), write, _block1, _block2, synth, _block4)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("write:toBufferCallback:toMarkerCallback:synth:completionHandler:"), write, _block1, _block2, synth, _block4)
 }
 func (t TextToSpeechCoreSynthesizer) WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler(phrase string, file foundation.NSURL, settings foundation.INSDictionary, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](t.ID, objc.Sel("writeWithSpeechPhrase:toAudioFile:withAudioSettings:completionHandler:"), objc.String(phrase), file, settings, _block3)
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("writeWithSpeechPhrase:toAudioFile:withAudioSettings:completionHandler:"), objc.String(phrase), file, settings, _block3)
 }
 
 func (t TextToSpeechCoreSynthesizer) _audioQueue() ITTSWrappedAudioQueue {

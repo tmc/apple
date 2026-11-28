@@ -218,7 +218,7 @@ func (s NSScrubberLayout) InitWithCoder(coder foundation.INSCoder) NSScrubberLay
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberLayout/invalidateLayout()
 func (s NSScrubberLayout) InvalidateLayout() {
-	objc.Send[objc.ID](s.ID, objc.Sel("invalidateLayout"))
+	objc.Send[struct{}](s.ID, objc.Sel("invalidateLayout"))
 }
 
 // Gives you an opportunity to perform layout calculations when the
@@ -235,7 +235,7 @@ func (s NSScrubberLayout) InvalidateLayout() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberLayout/prepare()
 func (s NSScrubberLayout) PrepareLayout() {
-	objc.Send[objc.ID](s.ID, objc.Sel("prepareLayout"))
+	objc.Send[struct{}](s.ID, objc.Sel("prepareLayout"))
 }
 
 // The layout attributes for the item with the specified index.
@@ -282,7 +282,7 @@ func (s NSScrubberLayout) ShouldInvalidateLayoutForChangeFromVisibleRectToVisibl
 	return rv
 }
 func (s NSScrubberLayout) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The scrubber control that this layout is assigned to.

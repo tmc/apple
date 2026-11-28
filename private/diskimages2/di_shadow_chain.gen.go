@@ -189,10 +189,10 @@ func (d DIShadowChain) AddShadowURLsError(uRLs objectivec.IObject) (bool, error)
 
 }
 func (d DIShadowChain) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DIShadowChain) OpenWritableCreateNonExisting(writable bool, existing bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("openWritable:createNonExisting:"), writable, existing)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("openWritable:createNonExisting:"), writable, existing)
 }
 func (d DIShadowChain) StatWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID

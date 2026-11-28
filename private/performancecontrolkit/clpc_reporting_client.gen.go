@@ -88,8 +88,8 @@ type ICLPCReportingClient interface {
 
 	EnableStatsError(stats objectivec.IObject) (bool, error)
 	EnabledStats() objectivec.IObject
-	ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject
-	ReadStats(stats []objectivec.IObject) objectivec.IObject
+	ReadDeltaStats(stats *objc.ID) objectivec.IObject
+	ReadStats(stats *objc.ID) objectivec.IObject
 	SchemaIDForStatIDError(id uint64) (uint64, error)
 	SetNumberOfThreadGroupsError(groups objectivec.IObject) error
 	SetPreviousTimestampError(timestamp objectivec.IObject) error
@@ -116,9 +116,9 @@ func NewCLPCReportingClient() CLPCReportingClient {
 	return rv
 }
 
-func NewCLPCReportingClientWithValue(init_ []objectivec.IObject) CLPCReportingClient {
+func NewCLPCReportingClientWithValue(init_ *objc.ID) CLPCReportingClient {
 	instance := getCLPCReportingClientClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), objectivec.IObjectSliceToNSArray(init_))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), unsafe.Pointer(init_))
 	return CLPCReportingClientFromID(rv)
 }
 
@@ -139,12 +139,12 @@ func (c CLPCReportingClient) EnabledStats() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("enabledStats"))
 	return objectivec.Object{ID: rv}
 }
-func (c CLPCReportingClient) ReadDeltaStats(stats []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readDeltaStats:"), objectivec.IObjectSliceToNSArray(stats))
+func (c CLPCReportingClient) ReadDeltaStats(stats *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readDeltaStats:"), unsafe.Pointer(stats))
 	return objectivec.Object{ID: rv}
 }
-func (c CLPCReportingClient) ReadStats(stats []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readStats:"), objectivec.IObjectSliceToNSArray(stats))
+func (c CLPCReportingClient) ReadStats(stats *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("readStats:"), unsafe.Pointer(stats))
 	return objectivec.Object{ID: rv}
 }
 func (c CLPCReportingClient) SchemaIDForStatIDError(id uint64) (uint64, error) {

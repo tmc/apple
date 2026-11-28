@@ -301,7 +301,7 @@ func NewVolumeSupportedCapabilities() FSVolumeSupportedCapabilities {
 }
 
 func (v FSVolumeSupportedCapabilities) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean property that indicates whether the volume supports persistent

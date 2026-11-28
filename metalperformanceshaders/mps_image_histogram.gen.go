@@ -285,7 +285,7 @@ func (i MPSImageHistogram) InitWithDeviceHistogramInfo(device metal.MTLDevice, h
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSImageHistogram/encode(to:sourceTexture:histogram:histogramOffset:)
 func (i MPSImageHistogram) EncodeToCommandBufferSourceTextureHistogramHistogramOffset(commandBuffer metal.MTLCommandBuffer, source metal.MTLTexture, histogram metal.MTLBuffer, histogramOffset uint) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:histogram:histogramOffset:"), commandBuffer, source, histogram, histogramOffset)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeToCommandBuffer:sourceTexture:histogram:histogramOffset:"), commandBuffer, source, histogram, histogramOffset)
 }
 
 // The amount of space the histogram will take up in the output buffer.

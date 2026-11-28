@@ -294,7 +294,7 @@ func NewURLSessionTask() URLSessionTask {
 // [NSURLErrorCancelled]: https://developer.apple.com/documentation/Foundation/NSURLErrorCancelled-swift.var
 // [NSURLErrorDomain]: https://developer.apple.com/documentation/Foundation/NSURLErrorDomain
 func (u URLSessionTask) Cancel() {
-	objc.Send[objc.ID](u.ID, objc.Sel("cancel"))
+	objc.Send[struct{}](u.ID, objc.Sel("cancel"))
 }
 
 // Resumes the task, if it is suspended.
@@ -306,7 +306,7 @@ func (u URLSessionTask) Cancel() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionTask/resume()
 func (u URLSessionTask) Resume() {
-	objc.Send[objc.ID](u.ID, objc.Sel("resume"))
+	objc.Send[struct{}](u.ID, objc.Sel("resume"))
 }
 
 // Temporarily suspends a task.
@@ -318,7 +318,7 @@ func (u URLSessionTask) Resume() {
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionTask/suspend()
 func (u URLSessionTask) Suspend() {
-	objc.Send[objc.ID](u.ID, objc.Sel("suspend"))
+	objc.Send[struct{}](u.ID, objc.Sel("suspend"))
 }
 
 // The current state of the task—active, suspended, in the process of being

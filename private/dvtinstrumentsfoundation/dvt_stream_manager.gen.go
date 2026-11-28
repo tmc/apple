@@ -3,6 +3,7 @@
 package dvtinstrumentsfoundation
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
@@ -77,7 +78,7 @@ type IDVTStreamManager interface {
 
 	// Topic: Methods
 
-	CommitBufferSizeErrorDestructor(commit unsafe.Pointer, size uint64, error_ []objectivec.IObject, destructor VoidHandler) int64
+	CommitBufferSizeErrorDestructor(commit unsafe.Pointer, size uint64, error_ *objc.ID, destructor VoidHandler) int64
 	CommitError(commit objectivec.IObject) (int64, error)
 	CurrentStreamSize() uint64
 	Export() objectivec.IObject
@@ -109,7 +110,7 @@ func NewDVTStreamManagerWithStream(stream objectivec.IObject) DVTStreamManager {
 	return DVTStreamManagerFromID(rv)
 }
 
-func (d DVTStreamManager) CommitBufferSizeErrorDestructor(commit unsafe.Pointer, size uint64, error_ []objectivec.IObject, destructor VoidHandler) int64 {
+func (d DVTStreamManager) CommitBufferSizeErrorDestructor(commit unsafe.Pointer, size uint64, error_ *objc.ID, destructor VoidHandler) int64 {
 	_block3, _ := NewVoidBlock(destructor)
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("commit:bufferSize:error:destructor:"), commit, size, error_, _block3)
 	return rv
@@ -136,4 +137,19 @@ func (d DVTStreamManager) InitWithStream(stream objectivec.IObject) DVTStreamMan
 func (d DVTStreamManager) CurrentStreamSize() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("currentStreamSize"))
 	return rv
+}
+
+// CommitBufferSizeErrorDestructorSync is a synchronous wrapper around [DVTStreamManager.CommitBufferSizeErrorDestructor].
+// It blocks until the completion handler fires or the context is cancelled.
+func (d DVTStreamManager) CommitBufferSizeErrorDestructorSync(ctx context.Context, commit unsafe.Pointer, size uint64, error_ *objc.ID) error {
+	done := make(chan struct{}, 1)
+	d.CommitBufferSizeErrorDestructor(commit, size, error_, func() {
+		done <- struct{}{}
+	})
+	select {
+	case <-done:
+		return nil
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }

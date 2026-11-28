@@ -115,13 +115,13 @@ func NewAVAudioMixerNodeWithImpl(impl unsafe.Pointer) AVAudioMixerNode {
 }
 
 func (a AVAudioMixerNode) InputConnected(connected uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("inputConnected:"), connected)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("inputConnected:"), connected)
 }
 func (a AVAudioMixerNode) SetInputPanBus(pan float32, bus uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setInputPan:bus:"), pan, bus)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setInputPan:bus:"), pan, bus)
 }
 func (a AVAudioMixerNode) SetInputVolumeBus(volume float32, bus uint64) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("setInputVolume:bus:"), volume, bus)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("setInputVolume:bus:"), volume, bus)
 }
 
 func (a AVAudioMixerNode) DebugDescription() string {

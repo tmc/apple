@@ -52,7 +52,6 @@ func (sc SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass) Alloc() SLSScree
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZAverage]
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZMax]
 //   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZMin]
-//   - [SLSScreenTelemetryResultsSnapshotZoneDataWrapper.InitWithObject]
 type SLSScreenTelemetryResultsSnapshotZoneDataWrapper struct {
 	objectivec.Object
 }
@@ -76,7 +75,6 @@ var _ ISLSScreenTelemetryResultsSnapshotZoneDataWrapper = SLSScreenTelemetryResu
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZAverage]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZMax]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.ZMin]
-//   - [ISLSScreenTelemetryResultsSnapshotZoneDataWrapper.InitWithObject]
 type ISLSScreenTelemetryResultsSnapshotZoneDataWrapper interface {
 	objectivec.IObject
 
@@ -89,7 +87,6 @@ type ISLSScreenTelemetryResultsSnapshotZoneDataWrapper interface {
 	ZAverage() float32
 	ZMax() float32
 	ZMin() float32
-	InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotZoneDataWrapper
 }
 
 // Init initializes the instance.
@@ -109,12 +106,6 @@ func NewSLSScreenTelemetryResultsSnapshotZoneDataWrapper() SLSScreenTelemetryRes
 	class := getSLSScreenTelemetryResultsSnapshotZoneDataWrapperClass()
 	rv := objc.SendIfResponds[SLSScreenTelemetryResultsSnapshotZoneDataWrapper](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewSLSScreenTelemetryResultsSnapshotZoneDataWrapperWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotZoneDataWrapper {
-	instance := getSLSScreenTelemetryResultsSnapshotZoneDataWrapperClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
-	return SLSScreenTelemetryResultsSnapshotZoneDataWrapperFromID(rv)
 }
 
 func (s SLSScreenTelemetryResultsSnapshotZoneDataWrapper) Column() uint64 {
@@ -144,13 +135,4 @@ func (s SLSScreenTelemetryResultsSnapshotZoneDataWrapper) ZMax() float32 {
 func (s SLSScreenTelemetryResultsSnapshotZoneDataWrapper) ZMin() float32 {
 	rv := objc.SendIfResponds[float32](s.ID, objc.Sel("zMin"))
 	return rv
-}
-func (s SLSScreenTelemetryResultsSnapshotZoneDataWrapper) InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotZoneDataWrapper {
-	rv := objc.SendIfResponds[SLSScreenTelemetryResultsSnapshotZoneDataWrapper](s.ID, objc.Sel("initWithObject:"), object)
-	return rv
-}
-
-func (_SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass) WrapperWithObject(object unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotZoneDataWrapperClass.class), objc.Sel("wrapperWithObject:"), object)
-	return objectivec.Object{ID: rv}
 }

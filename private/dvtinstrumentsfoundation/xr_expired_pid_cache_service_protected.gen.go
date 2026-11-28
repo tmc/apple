@@ -92,7 +92,7 @@ func NewXRExpiredPidCacheServiceProtected() XRExpiredPidCacheServiceProtected {
 
 func (x XRExpiredPidCacheServiceProtected) _performOnCache(cache VoidHandler) {
 	_block0, _ := NewVoidBlock(cache)
-	objc.SendIfResponds[objc.ID](x.ID, objc.Sel("_performOnCache:"), _block0)
+	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_performOnCache:"), _block0)
 }
 
 // PerformOnCache is an exported wrapper for the private method _performOnCache.

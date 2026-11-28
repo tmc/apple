@@ -689,7 +689,7 @@ func (p AVPlayer) InitWithPlayerItem(item IAVPlayerItem) AVPlayer {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/replaceCurrentItem(with:)
 func (p AVPlayer) ReplaceCurrentItemWithPlayerItem(item IAVPlayerItem) {
-	objc.Send[objc.ID](p.ID, objc.Sel("replaceCurrentItemWithPlayerItem:"), item)
+	objc.Send[struct{}](p.ID, objc.Sel("replaceCurrentItemWithPlayerItem:"), item)
 }
 
 // Begins playback of the current item.
@@ -700,7 +700,7 @@ func (p AVPlayer) ReplaceCurrentItemWithPlayerItem(item IAVPlayerItem) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/play()
 func (p AVPlayer) Play() {
-	objc.Send[objc.ID](p.ID, objc.Sel("play"))
+	objc.Send[struct{}](p.ID, objc.Sel("play"))
 }
 
 // Pauses playback of the current item.
@@ -711,7 +711,7 @@ func (p AVPlayer) Play() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/pause()
 func (p AVPlayer) Pause() {
-	objc.Send[objc.ID](p.ID, objc.Sel("pause"))
+	objc.Send[struct{}](p.ID, objc.Sel("pause"))
 }
 
 // Returns the current time of the current player item.
@@ -807,7 +807,7 @@ func (p AVPlayer) AddBoundaryTimeObserverForTimesQueueUsingBlock(times []foundat
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/removeTimeObserver(_:)
 func (p AVPlayer) RemoveTimeObserver(observer objectivec.IObject) {
-	objc.Send[objc.ID](p.ID, objc.Sel("removeTimeObserver:"), observer)
+	objc.Send[struct{}](p.ID, objc.Sel("removeTimeObserver:"), observer)
 }
 
 // Requests that the player seek to a specified time.
@@ -822,7 +822,7 @@ func (p AVPlayer) RemoveTimeObserver(observer objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:)-87h2r
 func (p AVPlayer) SeekToTime(time coremedia.CMTime) {
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToTime:"), time)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:"), time)
 }
 
 // Requests that the player seek to a specified time, and to notify you when
@@ -850,7 +850,7 @@ func (p AVPlayer) SeekToTime(time coremedia.CMTime) {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:completionHandler:)-75bls
 func (p AVPlayer) SeekToTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToTime:completionHandler:"), time, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:completionHandler:"), time, _block1)
 }
 
 // Requests that the player seek to a specified time with the amount of
@@ -876,7 +876,7 @@ func (p AVPlayer) SeekToTimeCompletionHandler(time coremedia.CMTime, completionH
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:toleranceBefore:toleranceAfter:)
 func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfter(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) {
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:"), time, toleranceBefore, toleranceAfter)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:"), time, toleranceBefore, toleranceAfter)
 }
 
 // Requests that the player seek to a specified time with the amount of
@@ -923,7 +923,7 @@ func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfter(time coremedia.CMTime,
 // [positiveInfinity]: https://developer.apple.com/documentation/CoreMedia/CMTime/positiveInfinity
 func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime, completionHandler BoolHandler) {
 	_block3, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToTime:toleranceBefore:toleranceAfter:completionHandler:"), time, toleranceBefore, toleranceAfter, _block3)
 }
 
 // Requests that the player seek to a specified date.
@@ -938,7 +938,7 @@ func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time 
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:)-9h9qr
 func (p AVPlayer) SeekToDate(date foundation.NSDate) {
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToDate:"), date)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToDate:"), date)
 }
 
 // Requests that the player seek to a specified date, and to notify you when
@@ -966,7 +966,7 @@ func (p AVPlayer) SeekToDate(date foundation.NSDate) {
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/seek(to:completionHandler:)-wr1l
 func (p AVPlayer) SeekToDateCompletionHandler(date foundation.NSDate, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("seekToDate:completionHandler:"), date, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("seekToDate:completionHandler:"), date, _block1)
 }
 
 // Plays the available media data immediately, at the specified rate.
@@ -989,7 +989,7 @@ func (p AVPlayer) SeekToDateCompletionHandler(date foundation.NSDate, completion
 //
 // [playbackStalledNotification]: https://developer.apple.com/documentation/AVFoundation/AVPlayerItem/playbackStalledNotification
 func (p AVPlayer) PlayImmediatelyAtRate(rate float32) {
-	objc.Send[objc.ID](p.ID, objc.Sel("playImmediatelyAtRate:"), rate)
+	objc.Send[struct{}](p.ID, objc.Sel("playImmediatelyAtRate:"), rate)
 }
 
 // Returns the automatic selection criteria for media items with the specified
@@ -1045,7 +1045,7 @@ func (p AVPlayer) MediaSelectionCriteriaForMediaCharacteristic(mediaCharacterist
 // [legible]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/legible
 // [visual]: https://developer.apple.com/documentation/AVFoundation/AVMediaCharacteristic/visual
 func (p AVPlayer) SetMediaSelectionCriteriaForMediaCharacteristic(criteria IAVPlayerMediaSelectionCriteria, mediaCharacteristic AVMediaCharacteristic) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setMediaSelectionCriteria:forMediaCharacteristic:"), criteria, objc.String(string(mediaCharacteristic)))
+	objc.Send[struct{}](p.ID, objc.Sel("setMediaSelectionCriteria:forMediaCharacteristic:"), criteria, objc.String(string(mediaCharacteristic)))
 }
 
 // Synchronizes the playback rate and time of the current item with an
@@ -1081,7 +1081,7 @@ func (p AVPlayer) SetMediaSelectionCriteriaForMediaCharacteristic(criteria IAVPl
 //
 // [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
 func (p AVPlayer) SetRateTimeAtHostTime(rate float32, itemTime coremedia.CMTime, hostClockTime coremedia.CMTime) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setRate:time:atHostTime:"), rate, itemTime, hostClockTime)
+	objc.Send[struct{}](p.ID, objc.Sel("setRate:time:atHostTime:"), rate, itemTime, hostClockTime)
 }
 
 // Begins loading media data to prime the media pipelines for playback.
@@ -1106,7 +1106,7 @@ func (p AVPlayer) SetRateTimeAtHostTime(rate float32, itemTime coremedia.CMTime,
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/preroll(atRate:completionHandler:)
 func (p AVPlayer) PrerollAtRateCompletionHandler(rate float32, completionHandler BoolHandler) {
 	_block1, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](p.ID, objc.Sel("prerollAtRate:completionHandler:"), rate, _block1)
+	objc.Send[struct{}](p.ID, objc.Sel("prerollAtRate:completionHandler:"), rate, _block1)
 }
 
 // Cancels any pending preroll requests and invokes the corresponding
@@ -1120,7 +1120,7 @@ func (p AVPlayer) PrerollAtRateCompletionHandler(rate float32, completionHandler
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayer/cancelPendingPrerolls()
 func (p AVPlayer) CancelPendingPrerolls() {
-	objc.Send[objc.ID](p.ID, objc.Sel("cancelPendingPrerolls"))
+	objc.Send[struct{}](p.ID, objc.Sel("cancelPendingPrerolls"))
 }
 
 // Returns a new player initialized to play the specified player item.

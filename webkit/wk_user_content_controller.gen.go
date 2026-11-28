@@ -213,14 +213,14 @@ func NewUserContentControllerWithCoder(coder foundation.INSCoder) WKUserContentC
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/addUserScript(_:)
 func (u WKUserContentController) AddUserScript(userScript IWKUserScript) {
-	objc.Send[objc.ID](u.ID, objc.Sel("addUserScript:"), userScript)
+	objc.Send[struct{}](u.ID, objc.Sel("addUserScript:"), userScript)
 }
 
 // Removes all user scripts from the web view.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/removeAllUserScripts()
 func (u WKUserContentController) RemoveAllUserScripts() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllUserScripts"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllUserScripts"))
 }
 
 // Installs a message handler that you can call from your JavaScript code.
@@ -252,7 +252,7 @@ func (u WKUserContentController) RemoveAllUserScripts() {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/add(_:name:)
 func (u WKUserContentController) AddScriptMessageHandlerName(scriptMessageHandler WKScriptMessageHandler, name string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("addScriptMessageHandler:name:"), scriptMessageHandler, objc.String(name))
+	objc.Send[struct{}](u.ID, objc.Sel("addScriptMessageHandler:name:"), scriptMessageHandler, objc.String(name))
 }
 
 // Installs a message handler that you can call from the specified content
@@ -286,7 +286,7 @@ func (u WKUserContentController) AddScriptMessageHandlerName(scriptMessageHandle
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/add(_:contentWorld:name:)
 func (u WKUserContentController) AddScriptMessageHandlerContentWorldName(scriptMessageHandler WKScriptMessageHandler, world IWKContentWorld, name string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("addScriptMessageHandler:contentWorld:name:"), scriptMessageHandler, world, objc.String(name))
+	objc.Send[struct{}](u.ID, objc.Sel("addScriptMessageHandler:contentWorld:name:"), scriptMessageHandler, world, objc.String(name))
 }
 
 // Installs a message handler that returns a reply to your JavaScript code.
@@ -319,7 +319,7 @@ func (u WKUserContentController) AddScriptMessageHandlerContentWorldName(scriptM
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/addScriptMessageHandler(_:contentWorld:name:)
 func (u WKUserContentController) AddScriptMessageHandlerWithReplyContentWorldName(scriptMessageHandlerWithReply WKScriptMessageHandlerWithReply, contentWorld IWKContentWorld, name string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("addScriptMessageHandlerWithReply:contentWorld:name:"), scriptMessageHandlerWithReply, contentWorld, objc.String(name))
+	objc.Send[struct{}](u.ID, objc.Sel("addScriptMessageHandlerWithReply:contentWorld:name:"), scriptMessageHandlerWithReply, contentWorld, objc.String(name))
 }
 
 // Uninstalls the custom message handler with the specified name from your
@@ -340,7 +340,7 @@ func (u WKUserContentController) AddScriptMessageHandlerWithReplyContentWorldNam
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/removeScriptMessageHandler(forName:)
 func (u WKUserContentController) RemoveScriptMessageHandlerForName(name string) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeScriptMessageHandlerForName:"), objc.String(name))
+	objc.Send[struct{}](u.ID, objc.Sel("removeScriptMessageHandlerForName:"), objc.String(name))
 }
 
 // Uninstalls a custom message handler from the specified content world in
@@ -354,7 +354,7 @@ func (u WKUserContentController) RemoveScriptMessageHandlerForName(name string) 
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/removeScriptMessageHandler(forName:contentWorld:)
 func (u WKUserContentController) RemoveScriptMessageHandlerForNameContentWorld(name string, contentWorld IWKContentWorld) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeScriptMessageHandlerForName:contentWorld:"), objc.String(name), contentWorld)
+	objc.Send[struct{}](u.ID, objc.Sel("removeScriptMessageHandlerForName:contentWorld:"), objc.String(name), contentWorld)
 }
 
 // Uninstalls all custom message handlers from the specified content world in
@@ -370,7 +370,7 @@ func (u WKUserContentController) RemoveScriptMessageHandlerForNameContentWorld(n
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/removeAllScriptMessageHandlers(from:)
 func (u WKUserContentController) RemoveAllScriptMessageHandlersFromContentWorld(contentWorld IWKContentWorld) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllScriptMessageHandlersFromContentWorld:"), contentWorld)
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllScriptMessageHandlersFromContentWorld:"), contentWorld)
 }
 
 // Uninstalls all custom message handlers associated with the user content
@@ -383,7 +383,7 @@ func (u WKUserContentController) RemoveAllScriptMessageHandlersFromContentWorld(
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/removeAllScriptMessageHandlers()
 func (u WKUserContentController) RemoveAllScriptMessageHandlers() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllScriptMessageHandlers"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllScriptMessageHandlers"))
 }
 
 // Adds the specified content rule list to the content controller object.
@@ -398,7 +398,7 @@ func (u WKUserContentController) RemoveAllScriptMessageHandlers() {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/add(_:)
 func (u WKUserContentController) AddContentRuleList(contentRuleList IWKContentRuleList) {
-	objc.Send[objc.ID](u.ID, objc.Sel("addContentRuleList:"), contentRuleList)
+	objc.Send[struct{}](u.ID, objc.Sel("addContentRuleList:"), contentRuleList)
 }
 
 // Removes the specified rule list from the content controller object.
@@ -413,7 +413,7 @@ func (u WKUserContentController) AddContentRuleList(contentRuleList IWKContentRu
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/remove(_:)
 func (u WKUserContentController) RemoveContentRuleList(contentRuleList IWKContentRuleList) {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeContentRuleList:"), contentRuleList)
+	objc.Send[struct{}](u.ID, objc.Sel("removeContentRuleList:"), contentRuleList)
 }
 
 // Removes all rules lists from the content controller.
@@ -426,7 +426,7 @@ func (u WKUserContentController) RemoveContentRuleList(contentRuleList IWKConten
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/removeAllContentRuleLists()
 func (u WKUserContentController) RemoveAllContentRuleLists() {
-	objc.Send[objc.ID](u.ID, objc.Sel("removeAllContentRuleLists"))
+	objc.Send[struct{}](u.ID, objc.Sel("removeAllContentRuleLists"))
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKUserContentController/init(coder:)
@@ -435,7 +435,7 @@ func (u WKUserContentController) InitWithCoder(coder foundation.INSCoder) WKUser
 	return rv
 }
 func (u WKUserContentController) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The user scripts associated with the user content controller.

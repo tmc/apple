@@ -138,7 +138,7 @@ func NewBlockOperation() BlockOperation {
 // See: https://developer.apple.com/documentation/Foundation/BlockOperation/addExecutionBlock(_:)
 func (b BlockOperation) AddExecutionBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.Send[objc.ID](b.ID, objc.Sel("addExecutionBlock:"), _block0)
+	objc.Send[struct{}](b.ID, objc.Sel("addExecutionBlock:"), _block0)
 }
 
 // Creates and returns an [NSBlockOperation] object and adds the specified

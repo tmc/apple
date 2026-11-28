@@ -95,11 +95,11 @@ func NewPKGCoreUIWork() PKGCoreUIWork {
 
 func (p PKGCoreUIWork) SetMainThreadWork(work VoidHandler) {
 	_block0, _ := NewVoidBlock(work)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setMainThreadWork:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMainThreadWork:"), _block0)
 }
 func (p PKGCoreUIWork) SetRendererWork(work VoidHandler) {
 	_block0, _ := NewVoidBlock(work)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("setRendererWork:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRendererWork:"), _block0)
 }
 
 // SetMainThreadWorkSync is a synchronous wrapper around [PKGCoreUIWork.SetMainThreadWork].

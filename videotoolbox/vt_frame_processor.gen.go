@@ -168,7 +168,7 @@ func (v VTFrameProcessor) StartSessionWithConfigurationError(configuration VTFra
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameProcessor/process(parameters:completionHandler:)
 func (v VTFrameProcessor) ProcessWithParametersCompletionHandler(parameters VTFrameProcessorParameters, completionHandler VTFrameProcessorParametersErrorHandler) {
 	_block1, _ := NewVTFrameProcessorParametersErrorBlock(completionHandler)
-	objc.Send[objc.ID](v.ID, objc.Sel("processWithParameters:completionHandler:"), parameters, _block1)
+	objc.Send[struct{}](v.ID, objc.Sel("processWithParameters:completionHandler:"), parameters, _block1)
 }
 
 // Asynchronously performs the video effect specified in the start session
@@ -189,7 +189,7 @@ func (v VTFrameProcessor) ProcessWithParametersCompletionHandler(parameters VTFr
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameProcessor/process(with:parameters:)
 func (v VTFrameProcessor) ProcessWithCommandBufferParameters(commandBuffer metal.MTLCommandBuffer, parameters VTFrameProcessorParameters) {
-	objc.Send[objc.ID](v.ID, objc.Sel("processWithCommandBuffer:parameters:"), commandBuffer, parameters)
+	objc.Send[struct{}](v.ID, objc.Sel("processWithCommandBuffer:parameters:"), commandBuffer, parameters)
 }
 
 // Performs all necessary tasks to end the session.
@@ -201,7 +201,7 @@ func (v VTFrameProcessor) ProcessWithCommandBufferParameters(commandBuffer metal
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameProcessor/endSession()
 func (v VTFrameProcessor) EndSession() {
-	objc.Send[objc.ID](v.ID, objc.Sel("endSession"))
+	objc.Send[struct{}](v.ID, objc.Sel("endSession"))
 }
 
 // Synchronously performs the configured video effect.

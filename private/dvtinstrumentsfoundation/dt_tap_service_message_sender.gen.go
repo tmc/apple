@@ -106,10 +106,10 @@ func NewDTTapServiceMessageSenderWithChannel(channel objectivec.IObject) DTTapSe
 }
 
 func (d DTTapServiceMessageSender) SendBarrierMessage() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendBarrierMessage"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendBarrierMessage"))
 }
 func (d DTTapServiceMessageSender) SendMessage(message objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("sendMessage:"), message)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sendMessage:"), message)
 }
 func (d DTTapServiceMessageSender) InitWithChannel(channel objectivec.IObject) DTTapServiceMessageSender {
 	rv := objc.SendIfResponds[DTTapServiceMessageSender](d.ID, objc.Sel("initWithChannel:"), channel)

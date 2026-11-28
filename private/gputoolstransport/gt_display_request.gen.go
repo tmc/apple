@@ -106,7 +106,7 @@ func NewGTDisplayRequestWithCoder(coder objectivec.IObject) GTDisplayRequest {
 }
 
 func (g GTDisplayRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTDisplayRequest) InitWithCoder(coder foundation.INSCoder) GTDisplayRequest {
 	rv := objc.SendIfResponds[GTDisplayRequest](g.ID, objc.Sel("initWithCoder:"), coder)

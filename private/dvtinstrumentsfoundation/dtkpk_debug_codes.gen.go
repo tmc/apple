@@ -135,8 +135,8 @@ func (_DTKPKDebugCodesClass DTKPKDebugCodesClass) CodesFromURLError(url foundati
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DTKPKDebugCodesClass DTKPKDebugCodesClass) LocalKDebugCodes(codes []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTKPKDebugCodesClass.class), objc.Sel("localKDebugCodes:"), objectivec.IObjectSliceToNSArray(codes))
+func (_DTKPKDebugCodesClass DTKPKDebugCodesClass) LocalKDebugCodes(codes *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTKPKDebugCodesClass.class), objc.Sel("localKDebugCodes:"), unsafe.Pointer(codes))
 	return objectivec.Object{ID: rv}
 }
 

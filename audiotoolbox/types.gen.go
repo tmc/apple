@@ -68,8 +68,9 @@ type AUHostVersionIdentifier struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AUInputSamplesInOutputCallbackStruct
 type AUInputSamplesInOutputCallbackStruct struct {
-	InputToOutputCallback AUInputSamplesInOutputCallback // The callback function that provides input-to-output sample mapping for an audio unit.
-	UserData              unsafe.Pointer                 // Custom data for input-to-output sample mapping for an audio unit.
+	// C: AUInputSamplesInOutputCallback (void (*)(void *, const struct AudioTimeStamp *, double, double))
+	InputToOutputCallback uintptr        // The callback function that provides input-to-output sample mapping for an audio unit.
+	UserData              unsafe.Pointer // Custom data for input-to-output sample mapping for an audio unit.
 
 }
 
@@ -258,8 +259,9 @@ func (s *AUMIDIEventList) SetEventList(v coremidi.MIDIEventList) {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AUMIDIOutputCallbackStruct
 type AUMIDIOutputCallbackStruct struct {
-	MidiOutputCallback AUMIDIOutputCallback // The callback function for an audio unit that provides MIDI output.
-	UserData           unsafe.Pointer       // Custom data for an audio unit that provides MIDI output.
+	// C: AUMIDIOutputCallback (int (*)(void *, const struct AudioTimeStamp *, unsigned int, const struct MIDIPacketList *))
+	MidiOutputCallback uintptr        // The callback function for an audio unit that provides MIDI output.
+	UserData           unsafe.Pointer // Custom data for an audio unit that provides MIDI output.
 
 }
 
@@ -455,7 +457,8 @@ type AURecordedParameterEvent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AURenderCallbackStruct
 type AURenderCallbackStruct struct {
-	InputProc       AURenderCallback
+	// C: AURenderCallback (int (*)(void *, enum AudioUnitRenderActionFlags *, const struct AudioTimeStamp *, unsigned int, unsigned int, struct AudioBufferList *))
+	InputProc       uintptr
 	InputProcRefCon unsafe.Pointer
 }
 
@@ -647,11 +650,12 @@ type AudioComponentDescription struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AudioComponentPlugInInterface
 type AudioComponentPlugInInterface struct {
-	Open  func(unsafe.Pointer, AudioComponentInstance) int32
-	Close func(unsafe.Pointer) int32
-	// Lookup returns a raw C code address, not a Go func value. The address is
-	// not callable directly from Go; invoke it through purego.
-	Lookup   func(int16) uintptr
+	// C: int (*)(void *, struct ComponentInstanceRecord *)
+	Open uintptr
+	// C: int (*)(void *)
+	Close uintptr
+	// C: int (*(*)(short))(void *, ...)
+	Lookup   uintptr
 	Reserved unsafe.Pointer
 }
 
@@ -670,18 +674,29 @@ type AudioConverterPrimeInfo struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AudioFileFDFTable
 type AudioFileFDFTable struct {
-	MComponentStorage   unsafe.Pointer
-	MReadBytesFDF       ReadBytesFDF
-	MWriteBytesFDF      WriteBytesFDF
-	MReadPacketsFDF     ReadPacketsFDF
-	MWritePacketsFDF    WritePacketsFDF
-	MGetPropertyInfoFDF GetPropertyInfoFDF
-	MGetPropertyFDF     GetPropertyFDF
-	MSetPropertyFDF     SetPropertyFDF
-	MCountUserDataFDF   CountUserDataFDF
-	MGetUserDataSizeFDF GetUserDataSizeFDF
-	MGetUserDataFDF     GetUserDataFDF
-	MSetUserDataFDF     SetUserDataFDF
+	MComponentStorage unsafe.Pointer
+	// C: ReadBytesFDF (int (*)(void *, unsigned char, long long, unsigned int *, void *))
+	MReadBytesFDF uintptr
+	// C: WriteBytesFDF (int (*)(void *, unsigned char, long long, unsigned int *, const void *))
+	MWriteBytesFDF uintptr
+	// C: ReadPacketsFDF (int (*)(void *, unsigned char, unsigned int *, struct AudioStreamPacketDescription *, long long, unsigned int *, void *))
+	MReadPacketsFDF uintptr
+	// C: WritePacketsFDF (int (*)(void *, unsigned char, unsigned int, const struct AudioStreamPacketDescription *, long long, unsigned int *, const void *))
+	MWritePacketsFDF uintptr
+	// C: GetPropertyInfoFDF (int (*)(void *, unsigned int, unsigned int *, unsigned int *))
+	MGetPropertyInfoFDF uintptr
+	// C: GetPropertyFDF (int (*)(void *, unsigned int, unsigned int *, void *))
+	MGetPropertyFDF uintptr
+	// C: SetPropertyFDF (int (*)(void *, unsigned int, unsigned int, const void *))
+	MSetPropertyFDF uintptr
+	// C: CountUserDataFDF (int (*)(void *, unsigned int, unsigned int *))
+	MCountUserDataFDF uintptr
+	// C: GetUserDataSizeFDF (int (*)(void *, unsigned int, unsigned int, unsigned int *))
+	MGetUserDataSizeFDF uintptr
+	// C: GetUserDataFDF (int (*)(void *, unsigned int, unsigned int, unsigned int *, void *))
+	MGetUserDataFDF uintptr
+	// C: SetUserDataFDF (int (*)(void *, unsigned int, unsigned int, unsigned int, const void *))
+	MSetUserDataFDF uintptr
 }
 
 // AudioFileFDFTableExtended
@@ -689,19 +704,31 @@ type AudioFileFDFTable struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AudioFileFDFTableExtended
 type AudioFileFDFTableExtended struct {
-	MComponentStorage   unsafe.Pointer
-	MReadBytesFDF       ReadBytesFDF
-	MWriteBytesFDF      WriteBytesFDF
-	MReadPacketsFDF     ReadPacketsFDF
-	MWritePacketsFDF    WritePacketsFDF
-	MGetPropertyInfoFDF GetPropertyInfoFDF
-	MGetPropertyFDF     GetPropertyFDF
-	MSetPropertyFDF     SetPropertyFDF
-	MCountUserDataFDF   CountUserDataFDF
-	MGetUserDataSizeFDF GetUserDataSizeFDF
-	MGetUserDataFDF     GetUserDataFDF
-	MSetUserDataFDF     SetUserDataFDF
-	MReadPacketDataFDF  ReadPacketDataFDF
+	MComponentStorage unsafe.Pointer
+	// C: ReadBytesFDF (int (*)(void *, unsigned char, long long, unsigned int *, void *))
+	MReadBytesFDF uintptr
+	// C: WriteBytesFDF (int (*)(void *, unsigned char, long long, unsigned int *, const void *))
+	MWriteBytesFDF uintptr
+	// C: ReadPacketsFDF (int (*)(void *, unsigned char, unsigned int *, struct AudioStreamPacketDescription *, long long, unsigned int *, void *))
+	MReadPacketsFDF uintptr
+	// C: WritePacketsFDF (int (*)(void *, unsigned char, unsigned int, const struct AudioStreamPacketDescription *, long long, unsigned int *, const void *))
+	MWritePacketsFDF uintptr
+	// C: GetPropertyInfoFDF (int (*)(void *, unsigned int, unsigned int *, unsigned int *))
+	MGetPropertyInfoFDF uintptr
+	// C: GetPropertyFDF (int (*)(void *, unsigned int, unsigned int *, void *))
+	MGetPropertyFDF uintptr
+	// C: SetPropertyFDF (int (*)(void *, unsigned int, unsigned int, const void *))
+	MSetPropertyFDF uintptr
+	// C: CountUserDataFDF (int (*)(void *, unsigned int, unsigned int *))
+	MCountUserDataFDF uintptr
+	// C: GetUserDataSizeFDF (int (*)(void *, unsigned int, unsigned int, unsigned int *))
+	MGetUserDataSizeFDF uintptr
+	// C: GetUserDataFDF (int (*)(void *, unsigned int, unsigned int, unsigned int *, void *))
+	MGetUserDataFDF uintptr
+	// C: SetUserDataFDF (int (*)(void *, unsigned int, unsigned int, unsigned int, const void *))
+	MSetUserDataFDF uintptr
+	// C: ReadPacketDataFDF (int (*)(void *, unsigned char, unsigned int *, struct AudioStreamPacketDescription *, long long, unsigned int *, void *))
+	MReadPacketDataFDF uintptr
 }
 
 // AudioFileMarker - Annotates a position in an audio file.
@@ -833,9 +860,11 @@ type AudioIndependentPacketTranslation struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/AudioOutputUnitMIDICallbacks
 type AudioOutputUnitMIDICallbacks struct {
-	UserData      unsafe.Pointer
-	MIDIEventProc func(unsafe.Pointer, uint32, uint32, uint32, uint32)
-	MIDISysExProc func(unsafe.Pointer, *byte, uint32)
+	UserData unsafe.Pointer
+	// C: void (*)(void *, unsigned int, unsigned int, unsigned int, unsigned int)
+	MIDIEventProc uintptr
+	// C: void (*)(void *, const unsigned char *, unsigned int)
+	MIDISysExProc uintptr
 }
 
 // AudioOutputUnitStartAtTimeParams - A timestamp for scheduled starting of an I/O audio unit.
@@ -2240,11 +2269,15 @@ type ExtendedTempoEvent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/HostCallbackInfo
 type HostCallbackInfo struct {
-	HostUserData            unsafe.Pointer                      // Custom data specified by your application. May be [NULL].
-	BeatAndTempoProc        HostCallback_GetBeatAndTempo        // Your callback function that provides beat and tempo information to an audio unit. May be [NULL].
-	MusicalTimeLocationProc HostCallback_GetMusicalTimeLocation // Your callback function that provides musical timeline information to an audio unit. May be [NULL].
-	TransportStateProc      HostCallback_GetTransportState      // Your callback function that provides audio transport state information (play, rewind, and so on) to an audio unit. May be [NULL].
-	TransportStateProc2     HostCallback_GetTransportState2
+	HostUserData unsafe.Pointer // Custom data specified by your application. May be [NULL].
+	// C: HostCallback_GetBeatAndTempo (int (*)(void *, double *, double *))
+	BeatAndTempoProc uintptr // Your callback function that provides beat and tempo information to an audio unit. May be [NULL].
+	// C: HostCallback_GetMusicalTimeLocation (int (*)(void *, unsigned int *, float *, unsigned int *, double *))
+	MusicalTimeLocationProc uintptr // Your callback function that provides musical timeline information to an audio unit. May be [NULL].
+	// C: HostCallback_GetTransportState (int (*)(void *, unsigned char *, unsigned char *, double *, unsigned char *, double *, double *))
+	TransportStateProc uintptr // Your callback function that provides audio transport state information (play, rewind, and so on) to an audio unit. May be [NULL].
+	// C: HostCallback_GetTransportState2 (int (*)(void *, unsigned char *, unsigned char *, unsigned char *, double *, unsigned char *, double *, double *))
+	TransportStateProc2 uintptr
 }
 
 // MIDIChannelMessage - Describes a MIDI channel message.
@@ -2369,8 +2402,9 @@ type ParameterEvent struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/ScheduledAudioFileRegion
 type ScheduledAudioFileRegion struct {
-	MTimeStamp              coreaudiotypes.AudioTimeStamp
-	MCompletionProc         ScheduledAudioFileRegionCompletionProc // may be [NULL]
+	MTimeStamp coreaudiotypes.AudioTimeStamp
+	// C: ScheduledAudioFileRegionCompletionProc (void (*)(void *, struct ScheduledAudioFileRegion *, int))
+	MCompletionProc         uintptr // may be [NULL]
 	MCompletionProcUserData unsafe.Pointer
 	MAudioFile              *string // Must be a valid and already-open audio file object (of type [AudioFileID]), as declared in `AudioToolbox/AudioFile.h`.
 	MLoopCount              uint32  // `0` = do not loop
@@ -2384,8 +2418,9 @@ type ScheduledAudioFileRegion struct {
 // [Full Topic]
 // [Full Topic]: https://developer.apple.com/documentation/AudioToolbox/ScheduledAudioSlice
 type ScheduledAudioSlice struct {
-	MTimeStamp              coreaudiotypes.AudioTimeStamp
-	MCompletionProc         ScheduledAudioSliceCompletionProc
+	MTimeStamp coreaudiotypes.AudioTimeStamp
+	// C: ScheduledAudioSliceCompletionProc (void (*)(void *, struct ScheduledAudioSlice *))
+	MCompletionProc         uintptr
 	MCompletionProcUserData unsafe.Pointer
 	MFlags                  AUScheduledAudioSliceFlags
 	MReserved               uint32

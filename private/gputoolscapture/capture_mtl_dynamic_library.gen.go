@@ -223,7 +223,7 @@ func (c CaptureMTLDynamicLibrary) SerializeToURLOptionsError(url foundation.NSUR
 
 }
 func (c CaptureMTLDynamicLibrary) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLDynamicLibrary) InitWithBaseObjectCaptureCompiler(object objectivec.IObject, compiler objectivec.IObject) CaptureMTLDynamicLibrary {
 	rv := objc.SendIfResponds[CaptureMTLDynamicLibrary](c.ID, objc.Sel("initWithBaseObject:captureCompiler:"), object, compiler)

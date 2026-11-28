@@ -327,7 +327,7 @@ func (t MTKTextureLoader) NewTextureWithContentsOfURLOptionsError(URL foundation
 // See: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/newTexture(URL:options:completionHandler:)
 func (t MTKTextureLoader) NewTextureWithContentsOfURLOptionsCompletionHandler(URL foundation.NSURL, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
 	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithContentsOfURL:options:completionHandler:"), URL, options, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithContentsOfURL:options:completionHandler:"), URL, options, _block2)
 }
 
 // Synchronously loads image data and creates new Metal textures from the
@@ -383,7 +383,7 @@ func (t MTKTextureLoader) NewTexturesWithContentsOfURLsOptionsError(URLs []found
 // See: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/newTextures(URLs:options:completionHandler:)
 func (t MTKTextureLoader) NewTexturesWithContentsOfURLsOptionsCompletionHandler(URLs []foundation.NSURL, options foundation.INSDictionary, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTexturesWithContentsOfURLs:options:completionHandler:"), URLs, options, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("newTexturesWithContentsOfURLs:options:completionHandler:"), URLs, options, _block2)
 }
 
 // Synchronously loads image data and creates a Metal texture from the named
@@ -467,7 +467,7 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptionsError(name s
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptionsCompletionHandler(name string, scaleFactor float64, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
 	_block4, _ := NewMTLTextureErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithName:scaleFactor:bundle:options:completionHandler:"), objc.String(name), scaleFactor, bundle, options, _block4)
+	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithName:scaleFactor:bundle:options:completionHandler:"), objc.String(name), scaleFactor, bundle, options, _block4)
 }
 
 // Asynchronously loads image data and creates Metal textures from the
@@ -507,7 +507,7 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptionsCompletionHa
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTexturesWithNamesScaleFactorBundleOptionsCompletionHandler(names []string, scaleFactor float64, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler ErrorHandler) {
 	_block4, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTexturesWithNames:scaleFactor:bundle:options:completionHandler:"), names, scaleFactor, bundle, options, _block4)
+	objc.Send[struct{}](t.ID, objc.Sel("newTexturesWithNames:scaleFactor:bundle:options:completionHandler:"), names, scaleFactor, bundle, options, _block4)
 }
 
 // Synchronously loads image data and creates a Metal texture from the named
@@ -602,7 +602,7 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptions
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptionsCompletionHandler(name string, scaleFactor float64, displayGamut appkit.NSDisplayGamut, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
 	_block5, _ := NewMTLTextureErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:"), objc.String(name), scaleFactor, displayGamut, bundle, options, _block5)
+	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:"), objc.String(name), scaleFactor, displayGamut, bundle, options, _block5)
 }
 
 // Asynchronously loads image data and creates Metal textures from the
@@ -648,7 +648,7 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptions
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTexturesWithNamesScaleFactorDisplayGamutBundleOptionsCompletionHandler(names []string, scaleFactor float64, displayGamut appkit.NSDisplayGamut, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler ErrorHandler) {
 	_block5, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:"), names, scaleFactor, displayGamut, bundle, options, _block5)
+	objc.Send[struct{}](t.ID, objc.Sel("newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:"), names, scaleFactor, displayGamut, bundle, options, _block5)
 }
 
 // Synchronously loads image data and creates a new Metal texture from a given
@@ -695,7 +695,7 @@ func (t MTKTextureLoader) NewTextureWithCGImageOptionsError(cgImage coregraphics
 // [CGImage]: https://developer.apple.com/documentation/CoreGraphics/CGImage
 func (t MTKTextureLoader) NewTextureWithCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
 	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithCGImage:options:completionHandler:"), cgImage, options, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithCGImage:options:completionHandler:"), cgImage, options, _block2)
 }
 
 // Synchronously creates a new Metal texture from an in-memory representation
@@ -742,7 +742,7 @@ func (t MTKTextureLoader) NewTextureWithDataOptionsError(data foundation.NSData,
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 func (t MTKTextureLoader) NewTextureWithDataOptionsCompletionHandler(data foundation.NSData, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
 	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithData:options:completionHandler:"), data, options, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithData:options:completionHandler:"), data, options, _block2)
 }
 
 // Synchronously loads image data and creates a Metal texture from the
@@ -787,7 +787,7 @@ func (t MTKTextureLoader) NewTextureWithMDLTextureOptionsError(texture objective
 // See: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/newTexture(texture:options:completionHandler:)
 func (t MTKTextureLoader) NewTextureWithMDLTextureOptionsCompletionHandler(texture objectivec.IObject, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
 	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithMDLTexture:options:completionHandler:"), texture, options, _block2)
+	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithMDLTexture:options:completionHandler:"), texture, options, _block2)
 }
 
 // The device object that the texture loader uses to create textures.

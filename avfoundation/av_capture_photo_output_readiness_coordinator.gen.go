@@ -205,7 +205,7 @@ func (c AVCapturePhotoOutputReadinessCoordinator) InitWithPhotoOutput(photoOutpu
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutputReadinessCoordinator/startTrackingCaptureRequest(using:)
 func (c AVCapturePhotoOutputReadinessCoordinator) StartTrackingCaptureRequestUsingPhotoSettings(settings IAVCapturePhotoSettings) {
-	objc.Send[objc.ID](c.ID, objc.Sel("startTrackingCaptureRequestUsingPhotoSettings:"), settings)
+	objc.Send[struct{}](c.ID, objc.Sel("startTrackingCaptureRequestUsingPhotoSettings:"), settings)
 }
 
 // Stop tracking the capture request represented by the specified photo
@@ -216,7 +216,7 @@ func (c AVCapturePhotoOutputReadinessCoordinator) StartTrackingCaptureRequestUsi
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVCapturePhotoOutputReadinessCoordinator/stopTrackingCaptureRequest(using:)
 func (c AVCapturePhotoOutputReadinessCoordinator) StopTrackingCaptureRequestUsingPhotoSettingsUniqueID(settingsUniqueID int64) {
-	objc.Send[objc.ID](c.ID, objc.Sel("stopTrackingCaptureRequestUsingPhotoSettingsUniqueID:"), settingsUniqueID)
+	objc.Send[struct{}](c.ID, objc.Sel("stopTrackingCaptureRequestUsingPhotoSettingsUniqueID:"), settingsUniqueID)
 }
 
 // The coordinator’s delegate object.

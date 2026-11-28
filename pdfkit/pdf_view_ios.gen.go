@@ -15,7 +15,7 @@ import (
 //
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/usePageViewController(_:withViewOptions:)
 func (p PDFView) UsePageViewControllerWithViewOptions(enable bool, viewOptions foundation.INSDictionary) {
-	objc.Send[objc.ID](p.ID, objc.Sel("usePageViewController:withViewOptions:"), enable, viewOptions)
+	objc.Send[struct{}](p.ID, objc.Sel("usePageViewController:withViewOptions:"), enable, viewOptions)
 }
 
 // See: https://developer.apple.com/documentation/PDFKit/PDFView/findInteraction

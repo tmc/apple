@@ -149,7 +149,7 @@ func NewStageInputOutputDescriptor() MTLStageInputOutputDescriptor {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLStageInputOutputDescriptor/reset()
 func (s MTLStageInputOutputDescriptor) Reset() {
-	objc.Send[objc.ID](s.ID, objc.Sel("reset"))
+	objc.Send[struct{}](s.ID, objc.Sel("reset"))
 }
 
 // See: https://developer.apple.com/documentation/Metal/MTLStageInputOutputDescriptor/stageInputOutputDescriptor

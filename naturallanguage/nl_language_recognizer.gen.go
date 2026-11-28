@@ -171,14 +171,14 @@ func NewLanguageRecognizer() NLLanguageRecognizer {
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLLanguageRecognizer/processString(_:)
 func (l NLLanguageRecognizer) ProcessString(string_ string) {
-	objc.Send[objc.ID](l.ID, objc.Sel("processString:"), objc.String(string_))
+	objc.Send[struct{}](l.ID, objc.Sel("processString:"), objc.String(string_))
 }
 
 // Resets the recognizer to its initial state.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLLanguageRecognizer/reset()
 func (l NLLanguageRecognizer) Reset() {
-	objc.Send[objc.ID](l.ID, objc.Sel("reset"))
+	objc.Send[struct{}](l.ID, objc.Sel("reset"))
 }
 
 // Generates the probabilities of possible languages for the processed text.

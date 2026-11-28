@@ -133,7 +133,7 @@ func (u UNNotificationTrigger) InitWithCoder(coder foundation.INSCoder) UNNotifi
 	return rv
 }
 func (u UNNotificationTrigger) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](u.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](u.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value indicating whether the system reschedules the notification

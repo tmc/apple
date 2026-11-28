@@ -181,10 +181,10 @@ func (g GTMioShaderAnalyzer) BuildPipelineProgramTypeTraceData(pipeline uint64, 
 	return rv
 }
 func (g GTMioShaderAnalyzer) FinalizeBuild() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("finalizeBuild"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("finalizeBuild"))
 }
 func (g GTMioShaderAnalyzer) HandleBinary(binary objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("handleBinary:"), binary)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handleBinary:"), binary)
 }
 func (g GTMioShaderAnalyzer) InitWithDrawIndexProgramTypeUseBaseProgramTypeTraceData(index uint32, type_ uint16, type_2 bool, data objectivec.IObject) GTMioShaderAnalyzer {
 	rv := objc.SendIfResponds[GTMioShaderAnalyzer](g.ID, objc.Sel("initWithDrawIndex:programType:useBaseProgramType:traceData:"), index, type_, type_2, data)

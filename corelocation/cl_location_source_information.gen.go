@@ -202,7 +202,7 @@ func (l CLLocationSourceInformation) InitWithCoder(coder foundation.INSCoder) CL
 	return rv
 }
 func (l CLLocationSourceInformation) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](l.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // A Boolean value that indicates whether the system receives the location

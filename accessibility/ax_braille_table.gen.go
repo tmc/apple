@@ -173,7 +173,7 @@ func (a AXBrailleTable) InitWithIdentifier(identifier string) AXBrailleTable {
 	return rv
 }
 func (a AXBrailleTable) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](a.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The default table that provides translations for the given locale’s

@@ -149,24 +149,24 @@ func NewPLSemaphoreWithKey(key objectivec.IObject) PLSemaphore {
 }
 
 func (p PLSemaphore) SignalDoneByObject(object objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalDoneByObject:"), object)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("signalDoneByObject:"), object)
 }
 func (p PLSemaphore) SignalInterestByObject(object objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalInterestByObject:"), object)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("signalInterestByObject:"), object)
 }
 func (p PLSemaphore) SignalNonInterestByObject(object objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalNonInterestByObject:"), object)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("signalNonInterestByObject:"), object)
 }
 func (p PLSemaphore) SignalStartListening() {
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("signalStartListening"))
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("signalStartListening"))
 }
 func (p PLSemaphore) WaitWithBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("waitWithBlock:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("waitWithBlock:"), _block0)
 }
 func (p PLSemaphore) WaitWithBlockSync(sync VoidHandler) {
 	_block0, _ := NewVoidBlock(sync)
-	objc.SendIfResponds[objc.ID](p.ID, objc.Sel("waitWithBlockSync:"), _block0)
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("waitWithBlockSync:"), _block0)
 }
 func (p PLSemaphore) InitWithKey(key objectivec.IObject) PLSemaphore {
 	rv := objc.SendIfResponds[PLSemaphore](p.ID, objc.Sel("initWithKey:"), key)

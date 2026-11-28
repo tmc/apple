@@ -113,7 +113,7 @@ func NewLogicalToPhysicalColorAttachmentMap() MTLLogicalToPhysicalColorAttachmen
 
 // See: https://developer.apple.com/documentation/Metal/MTLLogicalToPhysicalColorAttachmentMap/reset()
 func (l MTLLogicalToPhysicalColorAttachmentMap) Reset() {
-	objc.Send[objc.ID](l.ID, objc.Sel("reset"))
+	objc.Send[struct{}](l.ID, objc.Sel("reset"))
 }
 
 // Queries the physical color attachment index corresponding to a logical
@@ -133,5 +133,5 @@ func (l MTLLogicalToPhysicalColorAttachmentMap) GetPhysicalIndexForLogicalIndex(
 //
 // See: https://developer.apple.com/documentation/Metal/MTLLogicalToPhysicalColorAttachmentMap/setPhysicalIndex:forLogicalIndex:
 func (l MTLLogicalToPhysicalColorAttachmentMap) SetPhysicalIndexForLogicalIndex(physicalIndex uint, logicalIndex uint) {
-	objc.Send[objc.ID](l.ID, objc.Sel("setPhysicalIndex:forLogicalIndex:"), physicalIndex, logicalIndex)
+	objc.Send[struct{}](l.ID, objc.Sel("setPhysicalIndex:forLogicalIndex:"), physicalIndex, logicalIndex)
 }

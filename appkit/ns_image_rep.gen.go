@@ -575,7 +575,7 @@ func (i NSImageRep) DrawInRectFromRectOperationFractionRespectFlippedHints(dstSp
 	return rv
 }
 func (i NSImageRep) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](i.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](i.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Creates and returns an array of image representation objects initialized
@@ -801,7 +801,7 @@ func (_NSImageRepClass NSImageRepClass) ImageRepClassForData(data foundation.NSD
 //
 // [registryDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSImageRep/registryDidChangeNotification
 func (_NSImageRepClass NSImageRepClass) RegisterImageRepClass(imageRepClass objc.Class) {
-	objc.Send[objc.ID](objc.ID(_NSImageRepClass.class), objc.Sel("registerImageRepClass:"), imageRepClass)
+	objc.Send[struct{}](objc.ID(_NSImageRepClass.class), objc.Sel("registerImageRepClass:"), imageRepClass)
 }
 
 // Removes the specified image representation subclass from the registry of
@@ -818,7 +818,7 @@ func (_NSImageRepClass NSImageRepClass) RegisterImageRepClass(imageRepClass objc
 //
 // [registryDidChangeNotification]: https://developer.apple.com/documentation/AppKit/NSImageRep/registryDidChangeNotification
 func (_NSImageRepClass NSImageRepClass) UnregisterImageRepClass(imageRepClass objc.Class) {
-	objc.Send[objc.ID](objc.ID(_NSImageRepClass.class), objc.Sel("unregisterImageRepClass:"), imageRepClass)
+	objc.Send[struct{}](objc.ID(_NSImageRepClass.class), objc.Sel("unregisterImageRepClass:"), imageRepClass)
 }
 
 // The size of the image representation, measured in points in the user

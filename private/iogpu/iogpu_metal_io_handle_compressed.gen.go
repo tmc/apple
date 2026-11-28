@@ -78,7 +78,7 @@ type IIOGPUMetalIOHandleCompressed interface {
 	GlobalTraceObjectID() uint64
 	SetLabel(label objectivec.IObject)
 	VnioID() uint32
-	InitWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleCompressed
+	InitWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleCompressed
 }
 
 // Init initializes the instance.
@@ -100,9 +100,9 @@ func NewIOGPUMetalIOHandleCompressed() IOGPUMetalIOHandleCompressed {
 	return rv
 }
 
-func NewIOGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleCompressed {
+func NewIOGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleCompressed {
 	instance := getIOGPUMetalIOHandleCompressedClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:path:compressionType:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), type_, objectivec.IObjectSliceToNSArray(error_), uncached)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:path:compressionType:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), type_, unsafe.Pointer(error_), uncached)
 	return IOGPUMetalIOHandleCompressedFromID(rv)
 }
 
@@ -111,10 +111,10 @@ func (i IOGPUMetalIOHandleCompressed) GlobalTraceObjectID() uint64 {
 	return rv
 }
 func (i IOGPUMetalIOHandleCompressed) SetLabel(label objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("setLabel:"), label)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("setLabel:"), label)
 }
-func (i IOGPUMetalIOHandleCompressed) InitWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ []objectivec.IObject, uncached bool) IOGPUMetalIOHandleCompressed {
-	rv := objc.SendIfResponds[IOGPUMetalIOHandleCompressed](i.ID, objc.Sel("initWithDevice:path:compressionType:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), type_, objectivec.IObjectSliceToNSArray(error_), uncached)
+func (i IOGPUMetalIOHandleCompressed) InitWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleCompressed {
+	rv := objc.SendIfResponds[IOGPUMetalIOHandleCompressed](i.ID, objc.Sel("initWithDevice:path:compressionType:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), type_, unsafe.Pointer(error_), uncached)
 	return rv
 }
 

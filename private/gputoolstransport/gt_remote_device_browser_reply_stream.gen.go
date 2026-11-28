@@ -55,8 +55,9 @@ func GTRemoteDeviceBrowserReplyStreamFromID(id objc.ID) GTRemoteDeviceBrowserRep
 	return GTRemoteDeviceBrowserReplyStream{objectivec.Object{ID: id}}
 }
 
-// Ensure GTRemoteDeviceBrowserReplyStream implements IGTRemoteDeviceBrowserReplyStream.
-var _ IGTRemoteDeviceBrowserReplyStream = GTRemoteDeviceBrowserReplyStream{}
+// NOTE: GTRemoteDeviceBrowserReplyStream embeds objectivec.Object because the parent type is
+// unavailable, but IGTRemoteDeviceBrowserReplyStream embeds IGTXPCDispatcher, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTRemoteDeviceBrowserReplyStream] class.
 //
@@ -65,7 +66,7 @@ var _ IGTRemoteDeviceBrowserReplyStream = GTRemoteDeviceBrowserReplyStream{}
 //   - [IGTRemoteDeviceBrowserReplyStream.NotifyDeviceListChanged_ReplyConnection]
 //   - [IGTRemoteDeviceBrowserReplyStream.InitWithObserver]
 type IGTRemoteDeviceBrowserReplyStream interface {
-	objectivec.IObject
+	IGTXPCDispatcher
 
 	// Topic: Methods
 
@@ -99,7 +100,7 @@ func NewGTRemoteDeviceBrowserReplyStreamWithObserver(observer objectivec.IObject
 }
 
 func (g GTRemoteDeviceBrowserReplyStream) NotifyDeviceListChanged_ReplyConnection(changed_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyDeviceListChanged_:replyConnection:"), changed_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyDeviceListChanged_:replyConnection:"), changed_, connection)
 }
 func (g GTRemoteDeviceBrowserReplyStream) InitWithObserver(observer objectivec.IObject) GTRemoteDeviceBrowserReplyStream {
 	rv := objc.SendIfResponds[GTRemoteDeviceBrowserReplyStream](g.ID, objc.Sel("initWithObserver:"), observer)

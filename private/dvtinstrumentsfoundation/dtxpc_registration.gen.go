@@ -117,7 +117,7 @@ func NewDTXPCRegistration() DTXPCRegistration {
 
 func (d DTXPCRegistration) SetOneshotHandler(handler VoidHandler) {
 	_block0, _ := NewVoidBlock(handler)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setOneshotHandler:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOneshotHandler:"), _block0)
 }
 
 func (d DTXPCRegistration) Client() objectivec.IObject {

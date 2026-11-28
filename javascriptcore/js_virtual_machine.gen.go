@@ -160,7 +160,7 @@ func NewJSVirtualMachine() JSVirtualMachine {
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSVirtualMachine/addManagedReference(_:withOwner:)
 func (j JSVirtualMachine) AddManagedReferenceWithOwner(object objectivec.IObject, owner objectivec.IObject) {
-	objc.Send[objc.ID](j.ID, objc.Sel("addManagedReference:withOwner:"), object, owner)
+	objc.Send[struct{}](j.ID, objc.Sel("addManagedReference:withOwner:"), object, owner)
 }
 
 // Notifies the JavaScriptCore virtual machine that a previously registered
@@ -180,5 +180,5 @@ func (j JSVirtualMachine) AddManagedReferenceWithOwner(object objectivec.IObject
 //
 // See: https://developer.apple.com/documentation/JavaScriptCore/JSVirtualMachine/removeManagedReference(_:withOwner:)
 func (j JSVirtualMachine) RemoveManagedReferenceWithOwner(object objectivec.IObject, owner objectivec.IObject) {
-	objc.Send[objc.ID](j.ID, objc.Sel("removeManagedReference:withOwner:"), object, owner)
+	objc.Send[struct{}](j.ID, objc.Sel("removeManagedReference:withOwner:"), object, owner)
 }

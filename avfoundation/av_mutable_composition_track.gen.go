@@ -221,7 +221,7 @@ func NewMutableCompositionTrack() AVMutableCompositionTrack {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/insertEmptyTimeRange(_:)
 func (m AVMutableCompositionTrack) InsertEmptyTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("insertEmptyTimeRange:"), timeRange)
 }
 
 // Inserts a time range of media from a source track into a composition track.
@@ -283,7 +283,7 @@ func (m AVMutableCompositionTrack) InsertTimeRangesOfTracksAtTimeError(timeRange
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/removeTimeRange(_:)
 func (m AVMutableCompositionTrack) RemoveTimeRange(timeRange coremedia.CMTimeRange) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTimeRange:"), timeRange)
+	objc.Send[struct{}](m.ID, objc.Sel("removeTimeRange:"), timeRange)
 }
 
 // Changes the duration of a time range of the track.
@@ -294,7 +294,7 @@ func (m AVMutableCompositionTrack) RemoveTimeRange(timeRange coremedia.CMTimeRan
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/scaleTimeRange(_:toDuration:)
 func (m AVMutableCompositionTrack) ScaleTimeRangeToDuration(timeRange coremedia.CMTimeRange, duration coremedia.CMTime) {
-	objc.Send[objc.ID](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
+	objc.Send[struct{}](m.ID, objc.Sel("scaleTimeRange:toDuration:"), timeRange, duration)
 }
 
 // Establishes a track association of a specific type between two tracks.
@@ -305,7 +305,7 @@ func (m AVMutableCompositionTrack) ScaleTimeRangeToDuration(timeRange coremedia.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/addTrackAssociation(to:type:)
 func (m AVMutableCompositionTrack) AddTrackAssociationToTrackType(compositionTrack IAVCompositionTrack, trackAssociationType AVTrackAssociationType) {
-	objc.Send[objc.ID](m.ID, objc.Sel("addTrackAssociationToTrack:type:"), compositionTrack, objc.String(string(trackAssociationType)))
+	objc.Send[struct{}](m.ID, objc.Sel("addTrackAssociationToTrack:type:"), compositionTrack, objc.String(string(trackAssociationType)))
 }
 
 // Removes an association from a composition track.
@@ -316,7 +316,7 @@ func (m AVMutableCompositionTrack) AddTrackAssociationToTrackType(compositionTra
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/removeTrackAssociation(to:type:)
 func (m AVMutableCompositionTrack) RemoveTrackAssociationToTrackType(compositionTrack IAVCompositionTrack, trackAssociationType AVTrackAssociationType) {
-	objc.Send[objc.ID](m.ID, objc.Sel("removeTrackAssociationToTrack:type:"), compositionTrack, objc.String(string(trackAssociationType)))
+	objc.Send[struct{}](m.ID, objc.Sel("removeTrackAssociationToTrack:type:"), compositionTrack, objc.String(string(trackAssociationType)))
 }
 
 // Replaces a format description with another or cancels a previous
@@ -328,7 +328,7 @@ func (m AVMutableCompositionTrack) RemoveTrackAssociationToTrackType(composition
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableCompositionTrack/replaceFormatDescription(_:with:)
 func (m AVMutableCompositionTrack) ReplaceFormatDescriptionWithFormatDescription(originalFormatDescription coremedia.CMFormatDescriptionRef, replacementFormatDescription coremedia.CMFormatDescriptionRef) {
-	objc.Send[objc.ID](m.ID, objc.Sel("replaceFormatDescription:withFormatDescription:"), originalFormatDescription, replacementFormatDescription)
+	objc.Send[struct{}](m.ID, objc.Sel("replaceFormatDescription:withFormatDescription:"), originalFormatDescription, replacementFormatDescription)
 }
 
 // Returns a Boolean value that indicates whether a given array of track

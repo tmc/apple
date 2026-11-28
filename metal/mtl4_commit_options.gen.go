@@ -115,7 +115,7 @@ func NewMTL4CommitOptions() MTL4CommitOptions {
 // See: https://developer.apple.com/documentation/Metal/MTL4CommitOptions/addFeedbackHandler(_:)
 func (m MTL4CommitOptions) AddFeedbackHandler(block MTL4CommitFeedbackHandler) {
 	_block0, _ := NewMTL4CommitFeedbackBlock(block)
-	objc.Send[objc.ID](m.ID, objc.Sel("addFeedbackHandler:"), _block0)
+	objc.Send[struct{}](m.ID, objc.Sel("addFeedbackHandler:"), _block0)
 }
 
 // AddFeedbackHandlerSync is a synchronous wrapper around [MTL4CommitOptions.AddFeedbackHandler].

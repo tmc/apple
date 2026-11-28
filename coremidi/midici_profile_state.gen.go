@@ -182,7 +182,7 @@ func (m MIDICIProfileState) InitWithEnabledProfilesDisabledProfiles(enabled []MI
 	return rv
 }
 func (m MIDICIProfileState) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The MIDI channel to which this state applies.

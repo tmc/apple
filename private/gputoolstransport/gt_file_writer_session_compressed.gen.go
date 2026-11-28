@@ -87,9 +87,9 @@ type IGTFileWriterSessionCompressed interface {
 
 	// Topic: Methods
 
-	_finalizeCompressedFileData(data []objectivec.IObject) bool
+	_finalizeCompressedFileData(data *objc.ID) bool
 	_writeCompressedFileDataLengthError(data string, length uint64) (bool, error)
-	Finish(finish []objectivec.IObject) bool
+	Finish(finish *objc.ID) bool
 	WriteFileDataCompletionHandler(data objectivec.IObject, handler ErrorHandler)
 	InitWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (GTFileWriterSessionCompressed, error)
 	DebugDescription() string
@@ -131,13 +131,13 @@ func NewGTFileWriterSessionCompressedWithFileEntriesRelativeToURLOptionsError(en
 	return GTFileWriterSessionCompressedFromID(rv), nil
 }
 
-func (g GTFileWriterSessionCompressed) _finalizeCompressedFileData(data []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_finalizeCompressedFileData:"), objectivec.IObjectSliceToNSArray(data))
+func (g GTFileWriterSessionCompressed) _finalizeCompressedFileData(data *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_finalizeCompressedFileData:"), unsafe.Pointer(data))
 	return rv
 }
 
 // FinalizeCompressedFileData is an exported wrapper for the private method _finalizeCompressedFileData.
-func (g GTFileWriterSessionCompressed) FinalizeCompressedFileData(data []objectivec.IObject) (bool, error) {
+func (g GTFileWriterSessionCompressed) FinalizeCompressedFileData(data *objc.ID) (bool, error) {
 	if !objc.RespondsToSelector(g.ID, objc.Sel("_finalizeCompressedFileData:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_finalizeCompressedFileData:"}
 		return false, err
@@ -176,13 +176,13 @@ func (g GTFileWriterSessionCompressed) WriteCompressedFileDataLengthError(data s
 func (g GTFileWriterSessionCompressed) CanWriteCompressedFileDataLengthError() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_writeCompressedFileData:length:error:"))
 }
-func (g GTFileWriterSessionCompressed) Finish(finish []objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("finish:"), objectivec.IObjectSliceToNSArray(finish))
+func (g GTFileWriterSessionCompressed) Finish(finish *objc.ID) bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("finish:"), unsafe.Pointer(finish))
 	return rv
 }
 func (g GTFileWriterSessionCompressed) WriteFileDataCompletionHandler(data objectivec.IObject, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("writeFileData:completionHandler:"), data, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("writeFileData:completionHandler:"), data, _block1)
 }
 func (g GTFileWriterSessionCompressed) InitWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (GTFileWriterSessionCompressed, error) {
 	var errorPtr objc.ID

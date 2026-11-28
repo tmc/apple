@@ -178,7 +178,7 @@ func NewGTReplayConfigurationWithCoder(coder objectivec.IObject) GTReplayConfigu
 }
 
 func (g GTReplayConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTReplayConfiguration) InitWithCoder(coder foundation.INSCoder) GTReplayConfiguration {
 	rv := objc.SendIfResponds[GTReplayConfiguration](g.ID, objc.Sel("initWithCoder:"), coder)

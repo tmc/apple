@@ -103,7 +103,7 @@ var _operatortask_setoperatorblock_p0_key byte
 
 func (o OperatorTask) SetOperatorBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](o.ID, objc.Sel("setOperatorBlock:"), _block0)
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (o OperatorTask) InitWithQueueWithBlock(queue objectivec.IObject, block VoidHandler) OperatorTask {
 	_block1, _ := NewVoidBlock(block)

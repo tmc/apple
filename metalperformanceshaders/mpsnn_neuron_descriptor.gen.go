@@ -135,7 +135,7 @@ func NewNeuronDescriptor() MPSNNNeuronDescriptor {
 }
 
 func (n MPSNNNeuronDescriptor) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSNNNeuronDescriptor/cnnNeuronDescriptor(with:)

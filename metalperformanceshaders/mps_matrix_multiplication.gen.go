@@ -361,7 +361,7 @@ func (m MPSMatrixMultiplication) InitWithDeviceTransposeLeftTransposeRightResult
 //
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/encode(commandBuffer:leftMatrix:rightMatrix:resultMatrix:)
 func (m MPSMatrixMultiplication) EncodeToCommandBufferLeftMatrixRightMatrixResultMatrix(commandBuffer metal.MTLCommandBuffer, leftMatrix IMPSMatrix, rightMatrix IMPSMatrix, resultMatrix IMPSMatrix) {
-	objc.Send[objc.ID](m.ID, objc.Sel("encodeToCommandBuffer:leftMatrix:rightMatrix:resultMatrix:"), commandBuffer, leftMatrix, rightMatrix, resultMatrix)
+	objc.Send[struct{}](m.ID, objc.Sel("encodeToCommandBuffer:leftMatrix:rightMatrix:resultMatrix:"), commandBuffer, leftMatrix, rightMatrix, resultMatrix)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSMatrixMultiplication/init(device:resultRows:resultColumns:interiorColumns:)

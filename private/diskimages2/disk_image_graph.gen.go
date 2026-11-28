@@ -681,9 +681,9 @@ func (_DiskImageGraphClass DiskImageGraphClass) GetImageUUIDWithURLAllowMissingU
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_DiskImageGraphClass DiskImageGraphClass) LoadPlistDictFromFileHandleDictError(handle objectivec.IObject, dict []objectivec.IObject) (bool, error) {
+func (_DiskImageGraphClass DiskImageGraphClass) LoadPlistDictFromFileHandleDictError(handle objectivec.IObject, dict *objc.ID) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("loadPlistDictFromFileHandle:dict:error:"), handle, objectivec.IObjectSliceToNSArray(dict), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphClass.class), objc.Sel("loadPlistDictFromFileHandle:dict:error:"), handle, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)

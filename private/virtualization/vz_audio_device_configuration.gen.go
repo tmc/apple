@@ -137,7 +137,7 @@ func (v VZAudioDeviceConfiguration) CanMakeAudioDeviceForVirtualMachineAudioDevi
 	return objc.RespondsToSelector(v.ID, objc.Sel("_makeAudioDeviceForVirtualMachine:audioDeviceIndex:"))
 }
 func (v VZAudioDeviceConfiguration) _setRole(role int64) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("_setRole:"), role)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_setRole:"), role)
 }
 
 // SetRole is an exported wrapper for the private method _setRole.

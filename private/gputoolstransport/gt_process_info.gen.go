@@ -136,7 +136,7 @@ func NewGTProcessInfoWithCoder(coder objectivec.IObject) GTProcessInfo {
 }
 
 func (g GTProcessInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTProcessInfo) InitWithCoder(coder foundation.INSCoder) GTProcessInfo {
 	rv := objc.SendIfResponds[GTProcessInfo](g.ID, objc.Sel("initWithCoder:"), coder)

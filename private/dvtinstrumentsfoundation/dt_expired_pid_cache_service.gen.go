@@ -100,7 +100,7 @@ func (d DTExpiredPidCacheService) AllExpiredSignatures() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTExpiredPidCacheService) EnableCaching(caching bool) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("enableCaching:"), caching)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableCaching:"), caching)
 }
 func (d DTExpiredPidCacheService) SignatureForExpiredPid(pid objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("signatureForExpiredPid:"), pid)
@@ -112,5 +112,5 @@ func (_DTExpiredPidCacheServiceClass DTExpiredPidCacheServiceClass) DefaultCache
 	return objectivec.Object{ID: rv}
 }
 func (_DTExpiredPidCacheServiceClass DTExpiredPidCacheServiceClass) DisableExpiredPidCaching() {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTExpiredPidCacheServiceClass.class), objc.Sel("disableExpiredPidCaching"))
+	objc.SendIfResponds[struct{}](objc.ID(_DTExpiredPidCacheServiceClass.class), objc.Sel("disableExpiredPidCaching"))
 }

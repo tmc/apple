@@ -150,7 +150,7 @@ func NewDTConditionInducerServiceWithChannel(channel objectivec.IObject) DTCondi
 }
 
 func (d DTConditionInducerService) _disconnectServiceConnection() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_disconnectServiceConnection"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_disconnectServiceConnection"))
 }
 
 // DisconnectServiceConnection is an exported wrapper for the private method _disconnectServiceConnection.
@@ -169,7 +169,7 @@ func (d DTConditionInducerService) CanDisconnectServiceConnection() bool {
 }
 func (d DTConditionInducerService) _requestAvailableConditionInducersWithCompletion(completion VoidHandler) {
 	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_requestAvailableConditionInducersWithCompletion:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestAvailableConditionInducersWithCompletion:"), _block0)
 }
 
 // RequestAvailableConditionInducersWithCompletion is an exported wrapper for the private method _requestAvailableConditionInducersWithCompletion.
@@ -188,7 +188,7 @@ func (d DTConditionInducerService) CanRequestAvailableConditionInducersWithCompl
 }
 func (d DTConditionInducerService) _requestDisableActiveConditionInducerWithCompletion(completion VoidHandler) {
 	_block0, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_requestDisableActiveConditionInducerWithCompletion:"), _block0)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestDisableActiveConditionInducerWithCompletion:"), _block0)
 }
 
 // RequestDisableActiveConditionInducerWithCompletion is an exported wrapper for the private method _requestDisableActiveConditionInducerWithCompletion.
@@ -207,7 +207,7 @@ func (d DTConditionInducerService) CanRequestDisableActiveConditionInducerWithCo
 }
 func (d DTConditionInducerService) _requestDisableConditionInducerWithIdentifierCompletion(identifier objectivec.IObject, completion VoidHandler) {
 	_block1, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_requestDisableConditionInducerWithIdentifier:completion:"), identifier, _block1)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestDisableConditionInducerWithIdentifier:completion:"), identifier, _block1)
 }
 
 // RequestDisableConditionInducerWithIdentifierCompletion is an exported wrapper for the private method _requestDisableConditionInducerWithIdentifierCompletion.
@@ -226,7 +226,7 @@ func (d DTConditionInducerService) CanRequestDisableConditionInducerWithIdentifi
 }
 func (d DTConditionInducerService) _requestEnableConditionInducerWithIdentifierProfileIdentifierCompletion(identifier objectivec.IObject, identifier2 objectivec.IObject, completion VoidHandler) {
 	_block2, _ := NewVoidBlock(completion)
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_requestEnableConditionInducerWithIdentifier:profileIdentifier:completion:"), identifier, identifier2, _block2)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestEnableConditionInducerWithIdentifier:profileIdentifier:completion:"), identifier, identifier2, _block2)
 }
 
 // RequestEnableConditionInducerWithIdentifierProfileIdentifierCompletion is an exported wrapper for the private method _requestEnableConditionInducerWithIdentifierProfileIdentifierCompletion.
@@ -244,10 +244,10 @@ func (d DTConditionInducerService) CanRequestEnableConditionInducerWithIdentifie
 	return objc.RespondsToSelector(d.ID, objc.Sel("_requestEnableConditionInducerWithIdentifier:profileIdentifier:completion:"))
 }
 func (d DTConditionInducerService) ActiveConditionsDidStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeConditionsDidStop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("activeConditionsDidStop"))
 }
 func (d DTConditionInducerService) ActiveConditionsWillStop() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeConditionsWillStop"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("activeConditionsWillStop"))
 }
 func (d DTConditionInducerService) AvailableConditionInducers() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("availableConditionInducers"))
@@ -271,7 +271,7 @@ func (d DTConditionInducerService) InitWithChannel(channel objectivec.IObject) D
 }
 
 func (_DTConditionInducerServiceClass DTConditionInducerServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTConditionInducerServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTConditionInducerServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTConditionInducerService) ConnectionToService() foundation.NSXPCConnection {

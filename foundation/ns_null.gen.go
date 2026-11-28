@@ -127,7 +127,7 @@ func NewNullWithCoder(coder INSCoder) NSNull {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (n NSNull) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](n.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](n.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSNull/init(coder:)

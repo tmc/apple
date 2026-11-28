@@ -118,16 +118,16 @@ func NewDYShaderProfilerWithDelegate(delegate objectivec.IObject) DYShaderProfil
 }
 
 func (d DYShaderProfiler) CalculateFrameTimeResult(time objectivec.IObject, result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateFrameTime:result:"), time, result)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("calculateFrameTime:result:"), time, result)
 }
 func (d DYShaderProfiler) CalculateUtilizationsResult(utilizations objectivec.IObject, result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("calculateUtilizations:result:"), utilizations, result)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("calculateUtilizations:result:"), utilizations, result)
 }
 func (d DYShaderProfiler) CollectBatchFilteredDataForShaderProfilerResult(result objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResult:"), result)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResult:"), result)
 }
 func (d DYShaderProfiler) InitializeShaderAnalyzer() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initializeShaderAnalyzer"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("initializeShaderAnalyzer"))
 }
 func (d DYShaderProfiler) ProfileFrameAtConsistentState(state uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profileFrameAtConsistentState:"), state)
@@ -167,7 +167,7 @@ func (_DYShaderProfilerClass DYShaderProfilerClass) NewShaderProfilerWithDelegat
 	return objectivec.Object{ID: rv}
 }
 func (_DYShaderProfilerClass DYShaderProfilerClass) RemoveTemporaryDirectory() {
-	objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("removeTemporaryDirectory"))
+	objc.SendIfResponds[struct{}](objc.ID(_DYShaderProfilerClass.class), objc.Sel("removeTemporaryDirectory"))
 }
 func (_DYShaderProfilerClass DYShaderProfilerClass) TemporaryDirectory() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYShaderProfilerClass.class), objc.Sel("temporaryDirectory"))

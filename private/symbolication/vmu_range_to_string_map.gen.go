@@ -141,15 +141,15 @@ func (v VMURangeToStringMap) Count() uint32 {
 	return rv
 }
 func (v VMURangeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMURangeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
 	_block0, _ := NewVoidBlock(strings)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
 }
 func (v VMURangeToStringMap) EnumerateRanges(ranges VoidHandler) {
 	_block0, _ := NewVoidBlock(ranges)
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("enumerateRanges:"), _block0)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateRanges:"), _block0)
 }
 func (v VMURangeToStringMap) IndexForStringInsertIfMissing(string_ objectivec.IObject, missing bool) uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("indexForString:insertIfMissing:"), string_, missing)
@@ -164,13 +164,13 @@ func (v VMURangeToStringMap) RangeForStringStartingAtAddress(string_ objectivec.
 	return VMURange(rv)
 }
 func (v VMURangeToStringMap) ResymbolicateStringsWithSymbolicator(symbolicator CSTypeRef) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("resymbolicateStringsWithSymbolicator:"), symbolicator)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("resymbolicateStringsWithSymbolicator:"), symbolicator)
 }
 func (v VMURangeToStringMap) SetStringForRange(string_ objectivec.IObject, range_ VMURange) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("setString:forRange:"), string_, range_)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setString:forRange:"), string_, range_)
 }
 func (v VMURangeToStringMap) Sort() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("sort"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("sort"))
 }
 func (v VMURangeToStringMap) StringForAddress(address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stringForAddress:"), address)

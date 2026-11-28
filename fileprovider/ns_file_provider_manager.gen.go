@@ -310,7 +310,7 @@ func NewFileProviderManagerForDomain(domain INSFileProviderDomain) NSFileProvide
 // [EDEADLK]: https://developer.apple.com/documentation/Foundation/POSIXError/EDEADLK
 func (f NSFileProviderManager) GetUserVisibleURLForItemIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler URLErrorHandler) {
 	_block1, _ := NewURLErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("getUserVisibleURLForItemIdentifier:completionHandler:"), itemIdentifier, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("getUserVisibleURLForItemIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
 // Tells the system to reimport the item and its content recursively.
@@ -359,7 +359,7 @@ func (f NSFileProviderManager) GetUserVisibleURLForItemIdentifierCompletionHandl
 // [NSFileProviderError.Code.syncAnchorExpired]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/syncAnchorExpired
 func (f NSFileProviderManager) ReimportItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("reimportItemsBelowItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("reimportItemsBelowItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
 // Asks the system to remove an item from its cache.
@@ -419,7 +419,7 @@ func (f NSFileProviderManager) ReimportItemsBelowItemWithIdentifierCompletionHan
 // [underlyingErrors]: https://developer.apple.com/documentation/Foundation/NSError/underlyingErrors
 func (f NSFileProviderManager) EvictItemWithIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("evictItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("evictItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
 // # Discussion
@@ -427,7 +427,7 @@ func (f NSFileProviderManager) EvictItemWithIdentifierCompletionHandler(itemIden
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/requestModification(of:forItemWithIdentifier:options:completionHandler:)
 func (f NSFileProviderManager) RequestModificationOfFieldsForItemWithIdentifierOptionsCompletionHandler(fields NSFileProviderItemFields, itemIdentifier NSFileProviderItemIdentifier, options NSFileProviderModifyItemOptions, completionHandler ErrorHandler) {
 	_block3, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("requestModificationOfFields:forItemWithIdentifier:options:completionHandler:"), fields, itemIdentifier, options, _block3)
+	objc.Send[struct{}](f.ID, objc.Sel("requestModificationOfFields:forItemWithIdentifier:options:completionHandler:"), fields, itemIdentifier, options, _block3)
 }
 
 // Returns an enumerator for all the items the system currently stores on
@@ -468,7 +468,7 @@ func (f NSFileProviderManager) EnumeratorForPendingItems() NSFileProviderPending
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/register(_:forItemWithIdentifier:completionHandler:)
 func (f NSFileProviderManager) RegisterURLSessionTaskForItemWithIdentifierCompletionHandler(task foundation.NSURLSessionTask, identifier NSFileProviderItemIdentifier, completion ErrorHandler) {
 	_block2, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](f.ID, objc.Sel("registerURLSessionTask:forItemWithIdentifier:completionHandler:"), task, identifier, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("registerURLSessionTask:forItemWithIdentifier:completionHandler:"), task, identifier, _block2)
 }
 
 // Alerts the system to changes in the specified folder’s content.
@@ -478,7 +478,7 @@ func (f NSFileProviderManager) RegisterURLSessionTaskForItemWithIdentifierComple
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/signalEnumerator(for:completionHandler:)
 func (f NSFileProviderManager) SignalEnumeratorForContainerItemIdentifierCompletionHandler(containerItemIdentifier NSFileProviderItemIdentifier, completion ErrorHandler) {
 	_block1, _ := NewErrorBlock(completion)
-	objc.Send[objc.ID](f.ID, objc.Sel("signalEnumeratorForContainerItemIdentifier:completionHandler:"), containerItemIdentifier, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("signalEnumeratorForContainerItemIdentifier:completionHandler:"), containerItemIdentifier, _block1)
 }
 
 // Requests a notification after the system completes all the specified
@@ -505,7 +505,7 @@ func (f NSFileProviderManager) SignalEnumeratorForContainerItemIdentifierComplet
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/waitForChanges(below:completionHandler:)
 func (f NSFileProviderManager) WaitForChangesOnItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("waitForChangesOnItemsBelowItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("waitForChangesOnItemsBelowItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
 // Returns a progress object that tracks either the uploading or downloading
@@ -577,7 +577,7 @@ func (f NSFileProviderManager) GlobalProgressForKind(kind foundation.NSProgressF
 // [NSFileProviderManager.DisconnectionOptions]: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/DisconnectionOptions
 func (f NSFileProviderManager) DisconnectWithReasonOptionsCompletionHandler(localizedReason string, options NSFileProviderManagerDisconnectionOptions, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("disconnectWithReason:options:completionHandler:"), objc.String(localizedReason), options, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("disconnectWithReason:options:completionHandler:"), objc.String(localizedReason), options, _block2)
 }
 
 // Reconnects the domain with the extension.
@@ -597,7 +597,7 @@ func (f NSFileProviderManager) DisconnectWithReasonOptionsCompletionHandler(loca
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/reconnect(completionHandler:)
 func (f NSFileProviderManager) ReconnectWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("reconnectWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("reconnectWithCompletionHandler:"), _block0)
 }
 
 // Requests a notification after the domain stabilizes.
@@ -621,7 +621,7 @@ func (f NSFileProviderManager) ReconnectWithCompletionHandler(completionHandler 
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/waitForStabilization(completionHandler:)
 func (f NSFileProviderManager) WaitForStabilizationWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("waitForStabilizationWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](f.ID, objc.Sel("waitForStabilizationWithCompletionHandler:"), _block0)
 }
 
 // Returns the URL of a directory that the File Provider extension can use to
@@ -672,7 +672,7 @@ func (f NSFileProviderManager) TemporaryDirectoryURLWithError() (foundation.NSUR
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/claimKnownFolders(_:localizedReason:completionHandler:)
 func (f NSFileProviderManager) ClaimKnownFoldersLocalizedReasonCompletionHandler(knownFolders INSFileProviderKnownFolderLocations, localizedReason string, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("claimKnownFolders:localizedReason:completionHandler:"), knownFolders, objc.String(localizedReason), _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("claimKnownFolders:localizedReason:completionHandler:"), knownFolders, objc.String(localizedReason), _block2)
 }
 
 // Asks the system to stop replicating the specified known folders in the
@@ -686,7 +686,7 @@ func (f NSFileProviderManager) ClaimKnownFoldersLocalizedReasonCompletionHandler
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/releaseKnownFolders(_:localizedReason:completionHandler:)
 func (f NSFileProviderManager) ReleaseKnownFoldersLocalizedReasonCompletionHandler(knownFolders NSFileProviderKnownFolders, localizedReason string, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("releaseKnownFolders:localizedReason:completionHandler:"), knownFolders, objc.String(localizedReason), _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("releaseKnownFolders:localizedReason:completionHandler:"), knownFolders, objc.String(localizedReason), _block2)
 }
 
 // Returns a URL for a directory for storing state information for the domain.
@@ -708,7 +708,7 @@ func (f NSFileProviderManager) StateDirectoryURLWithError() (foundation.NSURL, e
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/getService(named:for:completionHandler:)
 func (f NSFileProviderManager) GetServiceWithNameItemIdentifierCompletionHandler(serviceName foundation.NSFileProviderServiceName, itemIdentifier NSFileProviderItemIdentifier, completionHandler FileProviderServiceErrorHandler) {
 	_block2, _ := NewFileProviderServiceErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("getServiceWithName:itemIdentifier:completionHandler:"), serviceName, itemIdentifier, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("getServiceWithName:itemIdentifier:completionHandler:"), serviceName, itemIdentifier, _block2)
 }
 
 // Lists all the operations that are ready for scheduling.
@@ -784,7 +784,7 @@ func (f NSFileProviderManager) RunTestingOperationsError(operations []objectivec
 // [NSFileProviderError.Code.serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/serverUnreachable
 func (f NSFileProviderManager) SignalErrorResolvedCompletionHandler(error_ foundation.NSError, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("signalErrorResolved:completionHandler:"), error_, _block1)
+	objc.Send[struct{}](f.ID, objc.Sel("signalErrorResolved:completionHandler:"), error_, _block1)
 }
 
 // Requests a diagnostics collection for use when working directly with Apple
@@ -830,7 +830,7 @@ func (f NSFileProviderManager) SignalErrorResolvedCompletionHandler(error_ found
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NSFileProviderManager) RequestDiagnosticCollectionForItemWithIdentifierErrorReasonCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, errorReason foundation.NSError, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](f.ID, objc.Sel("requestDiagnosticCollectionForItemWithIdentifier:errorReason:completionHandler:"), itemIdentifier, errorReason, _block2)
+	objc.Send[struct{}](f.ID, objc.Sel("requestDiagnosticCollectionForItemWithIdentifier:errorReason:completionHandler:"), itemIdentifier, errorReason, _block2)
 }
 
 // Returns the identifier and domain for a user-visible URL.
@@ -854,7 +854,7 @@ func (f NSFileProviderManager) RequestDiagnosticCollectionForItemWithIdentifierE
 // [NSFileNoSuchFileError]: https://developer.apple.com/documentation/Foundation/NSFileNoSuchFileError-swift.var
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetIdentifierForUserVisibleFileAtURLCompletionHandler(url foundation.NSURL, completionHandler StringStringErrorHandler) {
 	_block1, _ := NewStringStringErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("getIdentifierForUserVisibleFileAtURL:completionHandler:"), url, _block1)
+	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("getIdentifierForUserVisibleFileAtURL:completionHandler:"), url, _block1)
 }
 
 // Creates a new domain that takes ownership of on-disk data that your app
@@ -901,7 +901,7 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetIdentifierForUs
 // [NSFileWriteFileExistsError]: https://developer.apple.com/documentation/Foundation/NSFileWriteFileExistsError-swift.var
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) ImportDomainFromDirectoryAtURLCompletionHandler(domain INSFileProviderDomain, url foundation.NSURL, completionHandler ErrorHandler) {
 	_block2, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("importDomain:fromDirectoryAtURL:completionHandler:"), domain, url, _block2)
+	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("importDomain:fromDirectoryAtURL:completionHandler:"), domain, url, _block2)
 }
 
 // Adds a domain to the File Provider extension.
@@ -911,7 +911,7 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) ImportDomainFromDi
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/add(_:completionHandler:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) AddDomainCompletionHandler(domain INSFileProviderDomain, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("addDomain:completionHandler:"), domain, _block1)
+	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("addDomain:completionHandler:"), domain, _block1)
 }
 
 // Returns all of the File Provider extension’s domains.
@@ -921,7 +921,7 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) AddDomainCompletio
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/getDomainsWithCompletionHandler(_:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetDomainsWithCompletionHandler(completionHandler NSFileProviderDomainArrayErrorHandler) {
 	_block0, _ := NewNSFileProviderDomainArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("getDomainsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("getDomainsWithCompletionHandler:"), _block0)
 }
 
 // Removes a domain from the File Provider extension.
@@ -939,7 +939,7 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetDomainsWithComp
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/remove(_:completionHandler:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainCompletionHandler(domain INSFileProviderDomain, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeDomain:completionHandler:"), domain, _block1)
+	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeDomain:completionHandler:"), domain, _block1)
 }
 
 // Removes a domain from the File Provider extension using the specified
@@ -963,7 +963,7 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainComple
 // [NSFileProviderManager.DomainRemovalMode]: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/DomainRemovalMode
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainModeCompletionHandler(domain INSFileProviderDomain, mode NSFileProviderDomainRemovalMode, completionHandler URLErrorHandler) {
 	_block2, _ := NewURLErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeDomain:mode:completionHandler:"), domain, mode, _block2)
+	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeDomain:mode:completionHandler:"), domain, mode, _block2)
 }
 
 // Removes all domains from the File Provider extension.
@@ -979,7 +979,7 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainModeCo
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/removeAllDomains(completionHandler:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveAllDomainsWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeAllDomainsWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeAllDomainsWithCompletionHandler:"), _block0)
 }
 
 // GetUserVisibleURLForItemIdentifier is a synchronous wrapper around [NSFileProviderManager.GetUserVisibleURLForItemIdentifierCompletionHandler].

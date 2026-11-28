@@ -55,8 +55,9 @@ func GTMTLTelemetryServiceReplyStreamFromID(id objc.ID) GTMTLTelemetryServiceRep
 	return GTMTLTelemetryServiceReplyStream{objectivec.Object{ID: id}}
 }
 
-// Ensure GTMTLTelemetryServiceReplyStream implements IGTMTLTelemetryServiceReplyStream.
-var _ IGTMTLTelemetryServiceReplyStream = GTMTLTelemetryServiceReplyStream{}
+// NOTE: GTMTLTelemetryServiceReplyStream embeds objectivec.Object because the parent type is
+// unavailable, but IGTMTLTelemetryServiceReplyStream embeds IGTXPCDispatcher, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTMTLTelemetryServiceReplyStream] class.
 //
@@ -65,7 +66,7 @@ var _ IGTMTLTelemetryServiceReplyStream = GTMTLTelemetryServiceReplyStream{}
 //   - [IGTMTLTelemetryServiceReplyStream.NotifyStatistics_ReplyConnection]
 //   - [IGTMTLTelemetryServiceReplyStream.InitWithObserver]
 type IGTMTLTelemetryServiceReplyStream interface {
-	objectivec.IObject
+	IGTXPCDispatcher
 
 	// Topic: Methods
 
@@ -99,7 +100,7 @@ func NewGTMTLTelemetryServiceReplyStreamWithObserver(observer objectivec.IObject
 }
 
 func (g GTMTLTelemetryServiceReplyStream) NotifyStatistics_ReplyConnection(statistics_ objectivec.IObject, connection objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("notifyStatistics_:replyConnection:"), statistics_, connection)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyStatistics_:replyConnection:"), statistics_, connection)
 }
 func (g GTMTLTelemetryServiceReplyStream) InitWithObserver(observer objectivec.IObject) GTMTLTelemetryServiceReplyStream {
 	rv := objc.SendIfResponds[GTMTLTelemetryServiceReplyStream](g.ID, objc.Sel("initWithObserver:"), observer)

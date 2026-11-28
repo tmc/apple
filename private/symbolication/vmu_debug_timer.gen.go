@@ -106,16 +106,16 @@ func NewVMUDebugTimer() VMUDebugTimer {
 }
 
 func (v VMUDebugTimer) EndEvent(event string) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("endEvent:"), unsafe.Pointer(unsafe.StringData(event+"\x00")))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("endEvent:"), unsafe.Pointer(unsafe.StringData(event+"\x00")))
 }
 func (v VMUDebugTimer) StartWithCategoryMessage(category string, message string) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("startWithCategory:message:"), unsafe.Pointer(unsafe.StringData(category+"\x00")), unsafe.Pointer(unsafe.StringData(message+"\x00")))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("startWithCategory:message:"), unsafe.Pointer(unsafe.StringData(category+"\x00")), unsafe.Pointer(unsafe.StringData(message+"\x00")))
 }
 func (v VMUDebugTimer) StartWithMessage(message string) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("startWithMessage:"), unsafe.Pointer(unsafe.StringData(message+"\x00")))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("startWithMessage:"), unsafe.Pointer(unsafe.StringData(message+"\x00")))
 }
 func (v VMUDebugTimer) Stop() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stop"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("stop"))
 }
 
 func (_VMUDebugTimerClass VMUDebugTimerClass) SharedTimer() VMUDebugTimer {

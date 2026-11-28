@@ -441,7 +441,7 @@ func (i NSIncrementalStore) ReferenceObjectForObjectID(objectID INSManagedObject
 //
 // See: https://developer.apple.com/documentation/CoreData/NSIncrementalStore/managedObjectContextDidRegisterObjects(with:)
 func (i NSIncrementalStore) ManagedObjectContextDidRegisterObjectsWithIDs(objectIDs []NSManagedObjectID) {
-	objc.Send[objc.ID](i.ID, objc.Sel("managedObjectContextDidRegisterObjectsWithIDs:"), objectivec.IObjectSliceToNSArray(objectIDs))
+	objc.Send[struct{}](i.ID, objc.Sel("managedObjectContextDidRegisterObjectsWithIDs:"), objectivec.IObjectSliceToNSArray(objectIDs))
 }
 
 // Indicates that objects identified by a given array of object IDs are no
@@ -471,7 +471,7 @@ func (i NSIncrementalStore) ManagedObjectContextDidRegisterObjectsWithIDs(object
 //
 // See: https://developer.apple.com/documentation/CoreData/NSIncrementalStore/managedObjectContextDidUnregisterObjects(with:)
 func (i NSIncrementalStore) ManagedObjectContextDidUnregisterObjectsWithIDs(objectIDs []NSManagedObjectID) {
-	objc.Send[objc.ID](i.ID, objc.Sel("managedObjectContextDidUnregisterObjectsWithIDs:"), objectivec.IObjectSliceToNSArray(objectIDs))
+	objc.Send[struct{}](i.ID, objc.Sel("managedObjectContextDidUnregisterObjectsWithIDs:"), objectivec.IObjectSliceToNSArray(objectIDs))
 }
 
 // Returns the identifier for the store at a given URL.

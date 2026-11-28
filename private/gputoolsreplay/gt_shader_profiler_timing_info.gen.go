@@ -121,7 +121,7 @@ func NewGTShaderProfilerTimingInfoWithTimeVertexTimeFragmentTimeComputeTime(time
 }
 
 func (g GTShaderProfilerTimingInfo) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTShaderProfilerTimingInfo) InitWithCoder(coder foundation.INSCoder) GTShaderProfilerTimingInfo {
 	rv := objc.SendIfResponds[GTShaderProfilerTimingInfo](g.ID, objc.Sel("initWithCoder:"), coder)

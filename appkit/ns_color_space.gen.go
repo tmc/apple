@@ -341,7 +341,7 @@ func (c NSColorSpace) InitWithCoder(coder foundation.INSCoder) NSColorSpace {
 	return rv
 }
 func (c NSColorSpace) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns the list of color spaces available on the system that are displayed

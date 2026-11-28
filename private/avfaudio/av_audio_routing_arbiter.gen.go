@@ -110,7 +110,7 @@ func NewAVAudioRoutingArbiter() AVAudioRoutingArbiter {
 
 func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptionsCompletionHandler(category objectivec.IObject, mode objectivec.IObject, options uint64, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("beginArbitrationWithAudioSessionCategory:mode:options:completionHandler:"), category, mode, options, _block3)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("beginArbitrationWithAudioSessionCategory:mode:options:completionHandler:"), category, mode, options, _block3)
 }
 func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptionsError(category objectivec.IObject, mode objectivec.IObject, options uint64) (bool, error) {
 	var errorPtr objc.ID
@@ -127,10 +127,10 @@ func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptio
 }
 func (a AVAudioRoutingArbiter) BeginArbitrationWithBTSessionCategoryModeFlagsCompletionHandler(category int32, mode int32, flags uint32, handler ErrorHandler) {
 	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("beginArbitrationWithBTSessionCategory:mode:flags:completionHandler:"), category, mode, flags, _block3)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("beginArbitrationWithBTSessionCategory:mode:flags:completionHandler:"), category, mode, flags, _block3)
 }
 func (a AVAudioRoutingArbiter) CreateBTSessionWithCategoryModeFlags(category int32, mode int32, flags uint32) {
-	objc.SendIfResponds[objc.ID](a.ID, objc.Sel("createBTSessionWithCategory:mode:flags:"), category, mode, flags)
+	objc.SendIfResponds[struct{}](a.ID, objc.Sel("createBTSessionWithCategory:mode:flags:"), category, mode, flags)
 }
 
 func (a AVAudioRoutingArbiter) DispatchQueue() objectivec.Object {

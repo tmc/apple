@@ -192,7 +192,7 @@ func NewSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRenderSynchronizer/addRenderer(_:)
 func (s AVSampleBufferRenderSynchronizer) AddRenderer(renderer AVQueuedSampleBufferRendering) {
-	objc.Send[objc.ID](s.ID, objc.Sel("addRenderer:"), renderer)
+	objc.Send[struct{}](s.ID, objc.Sel("addRenderer:"), renderer)
 }
 
 // Removes a renderer from the synchronizer.
@@ -228,7 +228,7 @@ func (s AVSampleBufferRenderSynchronizer) AddRenderer(renderer AVQueuedSampleBuf
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferRenderSynchronizer/removeRenderer(_:at:completionHandler:)
 func (s AVSampleBufferRenderSynchronizer) RemoveRendererAtTimeCompletionHandler(renderer AVQueuedSampleBufferRendering, time coremedia.CMTime, completionHandler BoolHandler) {
 	_block2, _ := NewBoolBlock(completionHandler)
-	objc.Send[objc.ID](s.ID, objc.Sel("removeRenderer:atTime:completionHandler:"), renderer, time, _block2)
+	objc.Send[struct{}](s.ID, objc.Sel("removeRenderer:atTime:completionHandler:"), renderer, time, _block2)
 }
 
 // Returns the current time of the synchronizer.
@@ -263,7 +263,7 @@ func (s AVSampleBufferRenderSynchronizer) CurrentTime() coremedia.CMTime {
 // [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
 func (s AVSampleBufferRenderSynchronizer) SetRateTime(rate float32, time coremedia.CMTime) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setRate:time:"), rate, time)
+	objc.Send[struct{}](s.ID, objc.Sel("setRate:time:"), rate, time)
 }
 
 // Sets the playback rate and the relationship between the current time and
@@ -285,7 +285,7 @@ func (s AVSampleBufferRenderSynchronizer) SetRateTime(rate float32, time coremed
 // [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
 // [zero]: https://developer.apple.com/documentation/CoreMedia/CMTime/zero
 func (s AVSampleBufferRenderSynchronizer) SetRateTimeAtHostTime(rate float32, time coremedia.CMTime, hostTime coremedia.CMTime) {
-	objc.Send[objc.ID](s.ID, objc.Sel("setRate:time:atHostTime:"), rate, time, hostTime)
+	objc.Send[struct{}](s.ID, objc.Sel("setRate:time:atHostTime:"), rate, time, hostTime)
 }
 
 // Requests invocation of a block when specified times are traversed during
@@ -345,7 +345,7 @@ func (s AVSampleBufferRenderSynchronizer) AddBoundaryTimeObserverForTimesQueueUs
 //
 // [sync(execute:)]: https://developer.apple.com/documentation/Dispatch/DispatchQueue/sync(execute:)-3segw
 func (s AVSampleBufferRenderSynchronizer) RemoveTimeObserver(observer objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("removeTimeObserver:"), observer)
+	objc.Send[struct{}](s.ID, objc.Sel("removeTimeObserver:"), observer)
 }
 
 // An array of queued sample buffer renderers currently attached to the

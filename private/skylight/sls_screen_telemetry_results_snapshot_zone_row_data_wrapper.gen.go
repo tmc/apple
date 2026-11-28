@@ -49,7 +49,6 @@ func (sc SLSScreenTelemetryResultsSnapshotZoneRowDataWrapperClass) Alloc() SLSSc
 //   - [SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.ObjectAtIndexedSubscript]
 //   - [SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.RawData]
 //   - [SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.Row]
-//   - [SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.InitWithObject]
 type SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper struct {
 	objectivec.Object
 }
@@ -70,7 +69,6 @@ var _ ISLSScreenTelemetryResultsSnapshotZoneRowDataWrapper = SLSScreenTelemetryR
 //   - [ISLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.ObjectAtIndexedSubscript]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.RawData]
 //   - [ISLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.Row]
-//   - [ISLSScreenTelemetryResultsSnapshotZoneRowDataWrapper.InitWithObject]
 type ISLSScreenTelemetryResultsSnapshotZoneRowDataWrapper interface {
 	objectivec.IObject
 
@@ -80,7 +78,6 @@ type ISLSScreenTelemetryResultsSnapshotZoneRowDataWrapper interface {
 	ObjectAtIndexedSubscript(subscript uint64) objectivec.IObject
 	RawData() unsafe.Pointer
 	Row() uint64
-	InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper
 }
 
 // Init initializes the instance.
@@ -102,12 +99,6 @@ func NewSLSScreenTelemetryResultsSnapshotZoneRowDataWrapper() SLSScreenTelemetry
 	return rv
 }
 
-func NewSLSScreenTelemetryResultsSnapshotZoneRowDataWrapperWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper {
-	instance := getSLSScreenTelemetryResultsSnapshotZoneRowDataWrapperClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
-	return SLSScreenTelemetryResultsSnapshotZoneRowDataWrapperFromID(rv)
-}
-
 func (s SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper) ColumnCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("columnCount"))
 	return rv
@@ -123,13 +114,4 @@ func (s SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper) RawData() unsafe.Po
 func (s SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper) Row() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("row"))
 	return rv
-}
-func (s SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper) InitWithObject(object unsafe.Pointer) SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper {
-	rv := objc.SendIfResponds[SLSScreenTelemetryResultsSnapshotZoneRowDataWrapper](s.ID, objc.Sel("initWithObject:"), object)
-	return rv
-}
-
-func (_SLSScreenTelemetryResultsSnapshotZoneRowDataWrapperClass SLSScreenTelemetryResultsSnapshotZoneRowDataWrapperClass) WrapperWithObject(object unsafe.Pointer) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSScreenTelemetryResultsSnapshotZoneRowDataWrapperClass.class), objc.Sel("wrapperWithObject:"), object)
-	return objectivec.Object{ID: rv}
 }

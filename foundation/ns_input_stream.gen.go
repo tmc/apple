@@ -341,7 +341,7 @@ func (i InputStream) InitWithURL(url INSURL) InputStream {
 //
 // See: https://developer.apple.com/documentation/Foundation/InputStream/read(_:maxLength:)
 func (i InputStream) ReadMaxLength(buffer *uint8, len_ uint) int {
-	rv := objc.Send[int](i.ID, objc.Sel("read:maxLength:"), buffer, len_)
+	rv := objc.Send[int](i.ID, objc.Sel("read:maxLength:"), unsafe.Pointer(buffer), len_)
 	return rv
 }
 

@@ -216,7 +216,7 @@ type IAVAudioSequencer interface {
 	// Gets the host time the sequence plays at the specified position.
 	HostTimeForBeatsError(inBeats AVMusicTimeStamp) (uint64, error)
 	// Gets the time for the specified beat position (timestamp) in the track, in seconds.
-	SecondsForBeats(beats AVMusicTimeStamp) foundation.NSTimeInterval
+	SecondsForBeats(beats AVMusicTimeStamp) foundation.TimeInterval
 
 	// Topic: Handling Beat Range
 
@@ -240,11 +240,11 @@ type IAVAudioSequencer interface {
 	// An array that contains all the tracks in the sequence.
 	Tracks() []AVMusicTrack
 	// The current playback position, in beats.
-	CurrentPositionInBeats() foundation.NSTimeInterval
-	SetCurrentPositionInBeats(value foundation.NSTimeInterval)
+	CurrentPositionInBeats() foundation.TimeInterval
+	SetCurrentPositionInBeats(value foundation.TimeInterval)
 	// The current playback position, in seconds.
-	CurrentPositionInSeconds() foundation.NSTimeInterval
-	SetCurrentPositionInSeconds(value foundation.NSTimeInterval)
+	CurrentPositionInSeconds() foundation.TimeInterval
+	SetCurrentPositionInSeconds(value foundation.TimeInterval)
 	// The track that contains tempo information about the sequence.
 	TempoTrack() IAVMusicTrack
 	// A dictionary that contains metadata from a sequence.
@@ -360,7 +360,7 @@ func (a AVAudioSequencer) CreateAndAppendTrack() IAVMusicTrack {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencer/reverseEvents()
 func (a AVAudioSequencer) ReverseEvents() {
-	objc.Send[objc.ID](a.ID, objc.Sel("reverseEvents"))
+	objc.Send[struct{}](a.ID, objc.Sel("reverseEvents"))
 }
 
 // Removes the music track from the sequencer.
@@ -432,7 +432,7 @@ func (a AVAudioSequencer) LoadFromURLOptionsError(fileURL foundation.NSURL, opti
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencer/prepareToPlay()
 func (a AVAudioSequencer) PrepareToPlay() {
-	objc.Send[objc.ID](a.ID, objc.Sel("prepareToPlay"))
+	objc.Send[struct{}](a.ID, objc.Sel("prepareToPlay"))
 }
 
 // Starts the sequencer’s player.
@@ -468,7 +468,7 @@ func (a AVAudioSequencer) StartAndReturnError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencer/stop()
 func (a AVAudioSequencer) Stop() {
-	objc.Send[objc.ID](a.ID, objc.Sel("stop"))
+	objc.Send[struct{}](a.ID, objc.Sel("stop"))
 }
 
 // Gets the host time the sequence plays at the specified position.
@@ -502,9 +502,9 @@ func (a AVAudioSequencer) HostTimeForBeatsError(inBeats AVMusicTimeStamp) (uint6
 // beats: The timestamp for the beat position.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencer/seconds(forBeats:)
-func (a AVAudioSequencer) SecondsForBeats(beats AVMusicTimeStamp) foundation.NSTimeInterval {
+func (a AVAudioSequencer) SecondsForBeats(beats AVMusicTimeStamp) foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("secondsForBeats:"), beats)
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // Gets the beat the system plays at the specified host time.
@@ -557,7 +557,7 @@ var _avaudiosequencer_setusercallback_p0_key byte
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencer/setUserCallback(_:)
 func (a AVAudioSequencer) SetUserCallback(userCallback AVMusicTrackDataFloat64Handler) {
 	_block0, _ := NewAVMusicTrackDataFloat64Block(userCallback)
-	objc.Send[objc.ID](a.ID, objc.Sel("setUserCallback:"), _block0)
+	objc.Send[struct{}](a.ID, objc.Sel("setUserCallback:"), _block0)
 }
 
 // Gets a data object that contains the events from the sequence.
@@ -636,11 +636,11 @@ func (a AVAudioSequencer) Tracks() []AVMusicTrack {
 // in which case, playback resumes at the new position.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencer/currentPositionInBeats
-func (a AVAudioSequencer) CurrentPositionInBeats() foundation.NSTimeInterval {
+func (a AVAudioSequencer) CurrentPositionInBeats() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("currentPositionInBeats"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AVAudioSequencer) SetCurrentPositionInBeats(value foundation.NSTimeInterval) {
+func (a AVAudioSequencer) SetCurrentPositionInBeats(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setCurrentPositionInBeats:"), value)
 }
 
@@ -653,11 +653,11 @@ func (a AVAudioSequencer) SetCurrentPositionInBeats(value foundation.NSTimeInter
 // case, playback resumes at the new position.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioSequencer/currentPositionInSeconds
-func (a AVAudioSequencer) CurrentPositionInSeconds() foundation.NSTimeInterval {
+func (a AVAudioSequencer) CurrentPositionInSeconds() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("currentPositionInSeconds"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AVAudioSequencer) SetCurrentPositionInSeconds(value foundation.NSTimeInterval) {
+func (a AVAudioSequencer) SetCurrentPositionInSeconds(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setCurrentPositionInSeconds:"), value)
 }
 

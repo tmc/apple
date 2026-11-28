@@ -163,7 +163,7 @@ func (t NETunnelNetworkSettings) InitWithTunnelRemoteAddress(address string) NET
 	return rv
 }
 func (t NETunnelNetworkSettings) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The IP address of the tunnel server.

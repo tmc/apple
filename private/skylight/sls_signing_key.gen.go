@@ -119,7 +119,7 @@ func (s SLSSigningKey) CreateSignatureForMessage(message objectivec.IObject) obj
 	return objectivec.Object{ID: rv}
 }
 func (s SLSSigningKey) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (s SLSSigningKey) SigningContext() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("signingContext"))

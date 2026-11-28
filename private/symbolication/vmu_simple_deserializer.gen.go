@@ -193,7 +193,7 @@ func (v VMUSimpleDeserializer) Deserialize64WithError() (uint64, error) {
 
 }
 func (v VMUSimpleDeserializer) SkipFields(fields uint32) {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("skipFields:"), fields)
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("skipFields:"), fields)
 }
 func (v VMUSimpleDeserializer) InitWithData(data objectivec.IObject) VMUSimpleDeserializer {
 	rv := objc.SendIfResponds[VMUSimpleDeserializer](v.ID, objc.Sel("initWithData:"), data)

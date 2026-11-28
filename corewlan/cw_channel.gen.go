@@ -166,7 +166,7 @@ func (c CWChannel) InitWithCoder(coder foundation.INSCoder) CWChannel {
 	return rv
 }
 func (c CWChannel) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The channel band.

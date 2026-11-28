@@ -262,14 +262,14 @@ func NewCameraItem() ICCameraItem {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/requestMetadata()
 func (c ICCameraItem) RequestMetadata() {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestMetadata"))
+	objc.Send[struct{}](c.ID, objc.Sel("requestMetadata"))
 }
 
 // Deletes the item’s cached metadata.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/flushMetadataCache()
 func (c ICCameraItem) FlushMetadataCache() {
-	objc.Send[objc.ID](c.ID, objc.Sel("flushMetadataCache"))
+	objc.Send[struct{}](c.ID, objc.Sel("flushMetadataCache"))
 }
 
 // Requests a thumbnail for the item.
@@ -285,14 +285,14 @@ func (c ICCameraItem) FlushMetadataCache() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/requestThumbnail()
 func (c ICCameraItem) RequestThumbnail() {
-	objc.Send[objc.ID](c.ID, objc.Sel("requestThumbnail"))
+	objc.Send[struct{}](c.ID, objc.Sel("requestThumbnail"))
 }
 
 // Deletes the item’s cached thumbnail.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraItem/flushThumbnailCache()
 func (c ICCameraItem) FlushThumbnailCache() {
-	objc.Send[objc.ID](c.ID, objc.Sel("flushThumbnailCache"))
+	objc.Send[struct{}](c.ID, objc.Sel("flushThumbnailCache"))
 }
 
 // The item’s uniform type identifier (UTI) string.

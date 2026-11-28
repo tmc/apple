@@ -220,7 +220,7 @@ func (c CWConfiguration) InitWithCoder(coder foundation.INSCoder) CWConfiguratio
 	return rv
 }
 func (c CWConfiguration) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // An array of remembered CWNetworkProfile objects.

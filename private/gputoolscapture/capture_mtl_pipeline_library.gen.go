@@ -124,9 +124,9 @@ type ICaptureMTLPipelineLibrary interface {
 	SetLabel(value string)
 	MetallibPaths() foundation.INSArray
 	NewComputePipelineDescriptorWithNameError(name objectivec.IObject) (objectivec.IObject, error)
-	NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 	NewRenderPipelineDescriptorWithNameError(name objectivec.IObject) (objectivec.IObject, error)
-	NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error)
+	NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error)
 	OriginalObject() objectivec.IObject
 	PipelineCache() unsafe.Pointer
 	PipelineNames() foundation.INSArray
@@ -176,9 +176,9 @@ func (c CaptureMTLPipelineLibrary) NewComputePipelineDescriptorWithNameError(nam
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (c CaptureMTLPipelineLibrary) NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
+func (c CaptureMTLPipelineLibrary) NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithName:options:reflection:error:"), name, options, objectivec.IObjectSliceToNSArray(reflection), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -196,9 +196,9 @@ func (c CaptureMTLPipelineLibrary) NewRenderPipelineDescriptorWithNameError(name
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (c CaptureMTLPipelineLibrary) NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection []objectivec.IObject) (objectivec.IObject, error) {
+func (c CaptureMTLPipelineLibrary) NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithName:options:reflection:error:"), name, options, objectivec.IObjectSliceToNSArray(reflection), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
@@ -211,7 +211,7 @@ func (c CaptureMTLPipelineLibrary) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLPipelineLibrary) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLPipelineLibrary) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLPipelineLibrary {
 	rv := objc.SendIfResponds[CaptureMTLPipelineLibrary](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)

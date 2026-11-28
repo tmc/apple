@@ -284,7 +284,7 @@ func (c CSCustomAttributeKey) InitWithCoder(coder foundation.INSCoder) CSCustomA
 	return rv
 }
 func (c CSCustomAttributeKey) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The name of the custom attribute key.

@@ -182,7 +182,7 @@ func NewAssetResourceLoadingRequest() AVAssetResourceLoadingRequest {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingRequest/finishLoading()
 func (a AVAssetResourceLoadingRequest) FinishLoading() {
-	objc.Send[objc.ID](a.ID, objc.Sel("finishLoading"))
+	objc.Send[struct{}](a.ID, objc.Sel("finishLoading"))
 }
 
 // Causes the receiver to handle the failure to load a resource for which a
@@ -199,7 +199,7 @@ func (a AVAssetResourceLoadingRequest) FinishLoading() {
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingRequest/finishLoading(with:)
 func (a AVAssetResourceLoadingRequest) FinishLoadingWithError(error_ foundation.NSError) {
-	objc.Send[objc.ID](a.ID, objc.Sel("finishLoadingWithError:"), error_)
+	objc.Send[struct{}](a.ID, objc.Sel("finishLoadingWithError:"), error_)
 }
 
 // The URL request object for the resource.

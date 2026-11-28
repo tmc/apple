@@ -4,6 +4,7 @@ package signpostsupport
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -193,7 +194,7 @@ type ISignpostAggregation interface {
 	SignatureString() string
 	Subsystem() string
 	TelemetryEnabled() bool
-	InitWithIntervalErrorsOut(interval objectivec.IObject, out []objectivec.IObject) SignpostAggregation
+	InitWithIntervalErrorsOut(interval objectivec.IObject, out *objc.ID) SignpostAggregation
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -219,9 +220,9 @@ func NewSignpostAggregation() SignpostAggregation {
 	return rv
 }
 
-func NewSignpostAggregationWithIntervalErrorsOut(interval objectivec.IObject, out []objectivec.IObject) SignpostAggregation {
+func NewSignpostAggregationWithIntervalErrorsOut(interval objectivec.IObject, out *objc.ID) SignpostAggregation {
 	instance := getSignpostAggregationClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:errorsOut:"), interval, objectivec.IObjectSliceToNSArray(out))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:errorsOut:"), interval, unsafe.Pointer(out))
 	return SignpostAggregationFromID(rv)
 }
 
@@ -280,7 +281,7 @@ func (s SignpostAggregation) CanCoreAnalyticsEventPayloadDictionary() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_coreAnalyticsEventPayloadDictionary"))
 }
 func (s SignpostAggregation) _fixupGroupsAndDurationsWithErrors(errors objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_fixupGroupsAndDurationsWithErrors:"), errors)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_fixupGroupsAndDurationsWithErrors:"), errors)
 }
 
 // FixupGroupsAndDurationsWithErrors is an exported wrapper for the private method _fixupGroupsAndDurationsWithErrors.
@@ -406,7 +407,7 @@ func (s SignpostAggregation) CanProcessMetadataSegmentParser() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processMetadataSegment:parser:"))
 }
 func (s SignpostAggregation) _sortRawIntervals() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_sortRawIntervals"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_sortRawIntervals"))
 }
 
 // SortRawIntervals is an exported wrapper for the private method _sortRawIntervals.
@@ -486,14 +487,14 @@ func (s SignpostAggregation) DictionaryRepresentation() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SignpostAggregation) DropRawIntervals() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dropRawIntervals"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("dropRawIntervals"))
 }
 func (s SignpostAggregation) JsonDescription(description uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
 	return objectivec.Object{ID: rv}
 }
-func (s SignpostAggregation) InitWithIntervalErrorsOut(interval objectivec.IObject, out []objectivec.IObject) SignpostAggregation {
-	rv := objc.SendIfResponds[SignpostAggregation](s.ID, objc.Sel("initWithInterval:errorsOut:"), interval, objectivec.IObjectSliceToNSArray(out))
+func (s SignpostAggregation) InitWithIntervalErrorsOut(interval objectivec.IObject, out *objc.ID) SignpostAggregation {
+	rv := objc.SendIfResponds[SignpostAggregation](s.ID, objc.Sel("initWithInterval:errorsOut:"), interval, unsafe.Pointer(out))
 	return rv
 }
 
@@ -551,8 +552,8 @@ func (_SignpostAggregationClass SignpostAggregationClass) TimeRangeDictForInterv
 func (_SignpostAggregationClass SignpostAggregationClass) CanTimeRangeDictForInterval() bool {
 	return objc.RespondsToSelector(objc.ID(_SignpostAggregationClass.class), objc.Sel("_timeRangeDictForInterval:"))
 }
-func (_SignpostAggregationClass SignpostAggregationClass) SumOfAggregation0Aggregation1ErrorOut(aggregation0 objectivec.IObject, aggregation1 objectivec.IObject, out []objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationClass.class), objc.Sel("sumOfAggregation0:aggregation1:errorOut:"), aggregation0, aggregation1, objectivec.IObjectSliceToNSArray(out))
+func (_SignpostAggregationClass SignpostAggregationClass) SumOfAggregation0Aggregation1ErrorOut(aggregation0 objectivec.IObject, aggregation1 objectivec.IObject, out *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostAggregationClass.class), objc.Sel("sumOfAggregation0:aggregation1:errorOut:"), aggregation0, aggregation1, unsafe.Pointer(out))
 	return objectivec.Object{ID: rv}
 }
 

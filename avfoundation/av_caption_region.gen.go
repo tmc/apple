@@ -222,7 +222,7 @@ func NewCaptionRegionWithCoder(coder foundation.INSCoder) AVCaptionRegion {
 // [height]: https://developer.apple.com/documentation/AVFoundation/AVCaptionSize/height
 // [width]: https://developer.apple.com/documentation/AVFoundation/AVCaptionSize/width
 func (c AVCaptionRegion) EncodeWithCoder(encoder foundation.INSCoder) {
-	objc.Send[objc.ID](c.ID, objc.Sel("encodeWithCoder:"), encoder)
+	objc.Send[struct{}](c.ID, objc.Sel("encodeWithCoder:"), encoder)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRegion/init(coder:)

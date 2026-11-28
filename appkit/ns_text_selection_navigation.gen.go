@@ -346,7 +346,7 @@ func (t NSTextSelectionNavigation) DestinationSelectionForTextSelectionDirection
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextSelectionNavigation/flushLayoutCache()
 func (t NSTextSelectionNavigation) FlushLayoutCache() {
-	objc.Send[objc.ID](t.ID, objc.Sel("flushLayoutCache"))
+	objc.Send[struct{}](t.ID, objc.Sel("flushLayoutCache"))
 }
 
 // Returns the location for inserting the next input depending on the state of

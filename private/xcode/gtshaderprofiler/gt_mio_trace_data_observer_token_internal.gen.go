@@ -99,7 +99,7 @@ func NewGTMioTraceDataObserverTokenInternalWithTraceDataIdentifier(data objectiv
 }
 
 func (g GTMioTraceDataObserverTokenInternal) Cancel() {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("cancel"))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("cancel"))
 }
 func (g GTMioTraceDataObserverTokenInternal) InitWithTraceDataIdentifier(data objectivec.IObject, identifier uint64) GTMioTraceDataObserverTokenInternal {
 	rv := objc.SendIfResponds[GTMioTraceDataObserverTokenInternal](g.ID, objc.Sel("initWithTraceData:identifier:"), data, identifier)

@@ -133,7 +133,7 @@ func NewSignpostSupportSubsystemCategoryFilter() SignpostSupportSubsystemCategor
 }
 
 func (s SignpostSupportSubsystemCategoryFilter) _fixupToSupportFramerateCalculation() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_fixupToSupportFramerateCalculation"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_fixupToSupportFramerateCalculation"))
 }
 
 // FixupToSupportFramerateCalculation is an exported wrapper for the private method _fixupToSupportFramerateCalculation.
@@ -151,7 +151,7 @@ func (s SignpostSupportSubsystemCategoryFilter) CanFixupToSupportFramerateCalcul
 	return objc.RespondsToSelector(s.ID, objc.Sel("_fixupToSupportFramerateCalculation"))
 }
 func (s SignpostSupportSubsystemCategoryFilter) _forceInclusionOfSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_forceInclusionOfSubsystem:category:"), subsystem, category)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_forceInclusionOfSubsystem:category:"), subsystem, category)
 }
 
 // ForceInclusionOfSubsystemCategory is an exported wrapper for the private method _forceInclusionOfSubsystemCategory.
@@ -209,13 +209,13 @@ func (s SignpostSupportSubsystemCategoryFilter) CanSubpredicatesForSubsystems() 
 	return objc.RespondsToSelector(s.ID, objc.Sel("_subpredicatesForSubsystems"))
 }
 func (s SignpostSupportSubsystemCategoryFilter) AddEntry(entry objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addEntry:"), entry)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addEntry:"), entry)
 }
 func (s SignpostSupportSubsystemCategoryFilter) AddFilter(filter objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addFilter:"), filter)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addFilter:"), filter)
 }
 func (s SignpostSupportSubsystemCategoryFilter) AddSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("addSubsystem:category:"), subsystem, category)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addSubsystem:category:"), subsystem, category)
 }
 func (s SignpostSupportSubsystemCategoryFilter) LiveStreamingPredicate() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("liveStreamingPredicate"))

@@ -165,7 +165,7 @@ func NewScrubberFlowLayoutWithCoder(coder foundation.INSCoder) NSScrubberFlowLay
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScrubberFlowLayout/invalidateLayoutForItems(at:)
 func (s NSScrubberFlowLayout) InvalidateLayoutForItemsAtIndexes(invalidItemIndexes foundation.NSIndexSet) {
-	objc.Send[objc.ID](s.ID, objc.Sel("invalidateLayoutForItemsAtIndexes:"), invalidItemIndexes)
+	objc.Send[struct{}](s.ID, objc.Sel("invalidateLayoutForItemsAtIndexes:"), invalidItemIndexes)
 }
 
 // The horizontal spacing between items, specified in points.

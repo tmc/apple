@@ -456,52 +456,52 @@ func (m MTLDeserializer) DecodeSegmentWithHeaderWithIteratorWithDecoderInto(head
 	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializer) DecodeSegmentsLengthsCountInto(segments unsafe.Pointer, lengths []uint64, count uint64, into objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("decodeSegments:lengths:count:into:"), objc.CArray(segments), objc.CArray(lengths), count, into)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("decodeSegments:lengths:count:into:"), objc.CArray(segments), objc.CArray(lengths), count, into)
 }
 func (m MTLDeserializer) DeleteArgumentBufferLayoutForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteArgumentBufferLayoutForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteArgumentEncoderForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteArgumentEncoderForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteBufferForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteBufferForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteBufferForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteCommandQueueForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteCommandQueueForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteComputePipelineStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteComputePipelineStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteComputePipelineStateForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteDepthStencilStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteDepthStencilStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteDepthStencilStateForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteEventForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteEventForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteEventForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteFenceForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteFenceForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteFenceForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteFunctionForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteFunctionForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteFunctionForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteHeapForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteHeapForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteHeapForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteObjectWithSerializedDataSerializedDataSize(data string, size uint64) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteObjectWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteObjectWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
 }
 func (m MTLDeserializer) DeleteRenderPipelineStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteRenderPipelineStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteRenderPipelineStateForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteResource(resource uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteResource:"), resource)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteResource:"), resource)
 }
 func (m MTLDeserializer) DeleteSamplerStateForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteSamplerStateForReference:"), reference)
 }
 func (m MTLDeserializer) DeleteTextureForReference(reference uint32) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("deleteTextureForReference:"), reference)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("deleteTextureForReference:"), reference)
 }
 func (m MTLDeserializer) DidModifyRangeSerializedDataSize(range_ unsafe.Pointer, size uint64) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("didModifyRange:serializedDataSize:"), range_, size)
@@ -528,7 +528,7 @@ func (m MTLDeserializer) GetBufferForReference(reference uint32) objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializer) GetBytesDataSizeCommand(bytes unsafe.Pointer, size uint64, command unsafe.Pointer) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getBytes:dataSize:command:"), bytes, size, command)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("getBytes:dataSize:command:"), bytes, size, command)
 }
 func (m MTLDeserializer) GetCommandQueueForReference(reference uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("getCommandQueueForReference:"), reference)
@@ -659,7 +659,7 @@ func (m MTLDeserializer) NewSharedEventAllocator(event unsafe.Pointer, allocator
 	return rv
 }
 func (m MTLDeserializer) NewSharedEventWithEventPortLabelSerializedDataSerializedDataSizeAllocator(port uint32, label objectivec.IObject, data string, size uint64, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedEventWithEventPort:label:serializedData:serializedDataSize:allocator:"), port, label, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("newSharedEventWithEventPort:label:serializedData:serializedDataSize:allocator:"), port, label, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
 }
 func (m MTLDeserializer) NewSharedEventWithOptionsAllocator(options unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newSharedEventWithOptions:allocator:"), options, allocator)
@@ -670,7 +670,7 @@ func (m MTLDeserializer) NewSharedTextureWithDescriptorSerializedDataSerializedD
 	return objectivec.Object{ID: rv}
 }
 func (m MTLDeserializer) NewSharedTextureWithHandleSerializedDataSerializedDataSizeAllocator(handle objectivec.IObject, data string, size uint64, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newSharedTextureWithHandle:serializedData:serializedDataSize:allocator:"), handle, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("newSharedTextureWithHandle:serializedData:serializedDataSize:allocator:"), handle, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
 }
 func (m MTLDeserializer) NewTextureViewWithBufferAllocator(buffer unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newTextureViewWithBuffer:allocator:"), buffer, allocator)
@@ -701,7 +701,7 @@ func (m MTLDeserializer) NewTextureWithHeapAllocator(heap unsafe.Pointer, alloca
 	return rv
 }
 func (m MTLDeserializer) NewTextureWithIOSurfaceSerializedDataSerializedDataSizeAllocator(iOSurface iosurface.IOSurfaceRef, data string, size uint64, allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("newTextureWithIOSurface:serializedData:serializedDataSize:allocator:"), iOSurface, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("newTextureWithIOSurface:serializedData:serializedDataSize:allocator:"), iOSurface, unsafe.Pointer(unsafe.StringData(data+"\x00")), size, allocator)
 }
 func (m MTLDeserializer) NewTiledTextureViewWithBufferAllocator(buffer unsafe.Pointer, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("newTiledTextureViewWithBuffer:allocator:"), buffer, allocator)
@@ -709,7 +709,7 @@ func (m MTLDeserializer) NewTiledTextureViewWithBufferAllocator(buffer unsafe.Po
 }
 func (m MTLDeserializer) NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block VoidHandler, allocator objectivec.IObject) {
 	_block2, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("notifyListenerForEventWithSerializedData:serializedDataSize:block:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, _block2, allocator)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("notifyListenerForEventWithSerializedData:serializedDataSize:block:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, _block2, allocator)
 }
 func (m MTLDeserializer) OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("operationWithSerializedData:serializedDataSize:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size)
@@ -802,7 +802,7 @@ func (m MTLDeserializer) SizeInfoForHeapSerializedDataSizeAllocator(heap unsafe.
 func (m MTLDeserializer) SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths *uint64, count uint64, completed VoidHandler, completed2 VoidHandler, ref uint32) {
 	_block3, _ := NewVoidBlock(completed)
 	_block4, _ := NewVoidBlock(completed2)
-	objc.SendIfResponds[objc.ID](m.ID, objc.Sel("submitCommandSegments:lengths:count:submissionCompleted:commandBufferCompleted:commandQueueRef:"), segments, lengths, count, _block3, _block4, ref)
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("submitCommandSegments:lengths:count:submissionCompleted:commandBufferCompleted:commandQueueRef:"), segments, lengths, count, _block3, _block4, ref)
 }
 func (m MTLDeserializer) UniqueIdentifierSerializedDataSizeAllocator(identifier unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("uniqueIdentifier:serializedDataSize:allocator:"), identifier, size, allocator)

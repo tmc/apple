@@ -1121,7 +1121,7 @@ func (d NSData) Base64EncodedStringWithOptions(options NSDataBase64EncodingOptio
 func (d NSData) EnumerateByteRangesUsingBlock(block UnsafePointerNSRangeBoolHandler) {
 	_block0, _cleanup0 := NewUnsafePointerNSRangeBoolBlock(block)
 	defer _cleanup0()
-	objc.Send[objc.ID](d.ID, objc.Sel("enumerateByteRangesUsingBlock:"), _block0)
+	objc.Send[struct{}](d.ID, objc.Sel("enumerateByteRangesUsingBlock:"), _block0)
 }
 
 // Copies a number of bytes from the start of the data object into a given
@@ -1139,7 +1139,7 @@ func (d NSData) EnumerateByteRangesUsingBlock(block UnsafePointerNSRangeBoolHand
 //
 // See: https://developer.apple.com/documentation/Foundation/NSData/getBytes(_:length:)
 func (d NSData) GetBytesLength(buffer unsafe.Pointer, length uint) {
-	objc.Send[objc.ID](d.ID, objc.Sel("getBytes:length:"), buffer, length)
+	objc.Send[struct{}](d.ID, objc.Sel("getBytes:length:"), buffer, length)
 }
 
 // Copies a range of bytes from the data object into a given buffer.
@@ -1158,7 +1158,7 @@ func (d NSData) GetBytesLength(buffer unsafe.Pointer, length uint) {
 //
 // [rangeException]: https://developer.apple.com/documentation/Foundation/NSExceptionName/rangeException
 func (d NSData) GetBytesRange(buffer unsafe.Pointer, range_ NSRange) {
-	objc.Send[objc.ID](d.ID, objc.Sel("getBytes:range:"), buffer, range_)
+	objc.Send[struct{}](d.ID, objc.Sel("getBytes:range:"), buffer, range_)
 }
 
 // Returns a new data object containing the data object’s bytes that fall
@@ -1329,7 +1329,7 @@ func (d NSData) InitWithContentsOfURLOptionsError(url INSURL, readOptionsMask NS
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (d NSData) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)

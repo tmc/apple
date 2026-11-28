@@ -898,7 +898,7 @@ type INSString interface {
 	// The file-system path components of the receiver.
 	PathComponents() []string
 	// Interprets the receiver as a path in the file system and attempts to perform filename completion, returning a numeric value that indicates whether a match was possible, and by reference the longest path that matches the receiver.
-	CompletePathIntoStringCaseSensitiveMatchesIntoArrayFilterTypes(outputName *NSString, flag bool, outputArray *NSArray, filterTypes []string) uint
+	CompletePathIntoStringCaseSensitiveMatchesIntoArrayFilterTypes(outputName *objc.ID, flag bool, outputArray *objc.ID, filterTypes []string) uint
 	// A file system-specific representation of the receiver.
 	FileSystemRepresentation() string
 	// Interprets the receiver as a system-independent path and fills a buffer with a C-string in a format and encoding suitable for use with file-system calls.
@@ -1346,7 +1346,7 @@ func NewStringWithContentsOfFileEncodingError(path string, enc NSStringEncoding)
 func NewNSStringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSString, error) {
 	var errorPtr objc.ID
 	instance := getNSStringClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSString{}, NSErrorFrom(errorPtr)
@@ -1416,7 +1416,7 @@ func NewStringWithContentsOfURLEncodingError(url INSURL, enc NSStringEncoding) (
 func NewNSStringWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSString, error) {
 	var errorPtr objc.ID
 	instance := getNSStringClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSString{}, NSErrorFrom(errorPtr)
@@ -2039,7 +2039,7 @@ func (s NSString) InitWithContentsOfFileEncodingError(path string, enc NSStringE
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOfFile:usedEncoding:)
 func (s NSString) InitWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSString, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithContentsOfFile:usedEncoding:error:"), objc.String(path), unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSString{}, NSErrorFrom(errorPtr)
@@ -2146,7 +2146,7 @@ func (s NSString) CharacterAtIndex(index uint) Unichar {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/getCharacters(_:range:)
 func (s NSString) GetCharactersRange(buffer Unichar, range_ NSRange) {
-	objc.Send[objc.ID](s.ID, objc.Sel("getCharacters:range:"), buffer, range_)
+	objc.Send[struct{}](s.ID, objc.Sel("getCharacters:range:"), buffer, range_)
 }
 
 // Gets a given range of characters as bytes in a specified encoding.
@@ -3300,7 +3300,7 @@ func (s NSString) LocalizedStandardRangeOfString(str string) NSRange {
 // See: https://developer.apple.com/documentation/Foundation/NSString/enumerateLines(_:)
 func (s NSString) EnumerateLinesUsingBlock(block StringBoolHandler) {
 	_block0, _ := NewStringBoolBlock(block)
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateLinesUsingBlock:"), _block0)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateLinesUsingBlock:"), _block0)
 }
 
 // Enumerates the substrings of the specified type in the specified range of
@@ -3347,7 +3347,7 @@ func (s NSString) EnumerateLinesUsingBlock(block StringBoolHandler) {
 // See: https://developer.apple.com/documentation/Foundation/NSString/enumerateSubstrings(in:options:using:)
 func (s NSString) EnumerateSubstringsInRangeOptionsUsingBlock(range_ NSRange, opts NSStringEnumerationOptions, block StringNSRangeNSRangeBoolHandler) {
 	_block2, _ := NewStringNSRangeNSRangeBoolBlock(block)
-	objc.Send[objc.ID](s.ID, objc.Sel("enumerateSubstringsInRange:options:usingBlock:"), range_, opts, _block2)
+	objc.Send[struct{}](s.ID, objc.Sel("enumerateSubstringsInRange:options:usingBlock:"), range_, opts, _block2)
 }
 
 // Returns a new string in which all occurrences of a target string in the
@@ -3494,7 +3494,7 @@ func (s NSString) CommonPrefixWithStringOptions(str string, mask NSStringCompare
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/getLineStart(_:end:contentsEnd:for:)
 func (s NSString) GetLineStartEndContentsEndForRange(startPtr *uint, lineEndPtr *uint, contentsEndPtr *uint, range_ NSRange) {
-	objc.Send[objc.ID](s.ID, objc.Sel("getLineStart:end:contentsEnd:forRange:"), startPtr, lineEndPtr, contentsEndPtr, range_)
+	objc.Send[struct{}](s.ID, objc.Sel("getLineStart:end:contentsEnd:forRange:"), unsafe.Pointer(startPtr), unsafe.Pointer(lineEndPtr), unsafe.Pointer(contentsEndPtr), range_)
 }
 
 // Returns the range of characters representing the line or lines containing a
@@ -3548,7 +3548,7 @@ func (s NSString) LineRangeForRange(range_ NSRange) NSRange {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/getParagraphStart(_:end:contentsEnd:for:)
 func (s NSString) GetParagraphStartEndContentsEndForRange(startPtr *uint, parEndPtr *uint, contentsEndPtr *uint, range_ NSRange) {
-	objc.Send[objc.ID](s.ID, objc.Sel("getParagraphStart:end:contentsEnd:forRange:"), startPtr, parEndPtr, contentsEndPtr, range_)
+	objc.Send[struct{}](s.ID, objc.Sel("getParagraphStart:end:contentsEnd:forRange:"), unsafe.Pointer(startPtr), unsafe.Pointer(parEndPtr), unsafe.Pointer(contentsEndPtr), range_)
 }
 
 // Returns the range of characters representing the paragraph or paragraphs
@@ -3800,7 +3800,7 @@ func (s NSString) PropertyListFromStringsFileFormat() INSDictionary {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/draw(at:withAttributes:)
 func (s NSString) DrawAtPointWithAttributes(point corefoundation.CGPoint, attrs INSDictionary) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawAtPoint:withAttributes:"), point, attrs)
+	objc.Send[struct{}](s.ID, objc.Sel("drawAtPoint:withAttributes:"), point, attrs)
 }
 
 // Draws the attributed string inside the specified bounding rectangle.
@@ -3830,7 +3830,7 @@ func (s NSString) DrawAtPointWithAttributes(point corefoundation.CGPoint, attrs 
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/draw(in:withAttributes:)
 func (s NSString) DrawInRectWithAttributes(rect corefoundation.CGRect, attrs INSDictionary) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawInRect:withAttributes:"), rect, attrs)
+	objc.Send[struct{}](s.ID, objc.Sel("drawInRect:withAttributes:"), rect, attrs)
 }
 
 // Draws the attributed string in the specified bounding rectangle using the
@@ -3878,7 +3878,7 @@ func (s NSString) DrawInRectWithAttributes(rect corefoundation.CGRect, attrs INS
 // [NSStringDrawingOptions]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions
 // [usesLineFragmentOrigin]: https://developer.apple.com/documentation/UIKit/NSStringDrawingOptions/usesLineFragmentOrigin
 func (s NSString) DrawWithRectOptionsAttributesContext(rect corefoundation.CGRect, options NSStringDrawingOptions, attributes INSDictionary, context objectivec.IObject) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawWithRect:options:attributes:context:"), rect, options, attributes, context)
+	objc.Send[struct{}](s.ID, objc.Sel("drawWithRect:options:attributes:context:"), rect, options, attributes, context)
 }
 
 // Calculates and returns the bounding rect for the receiver drawn using the
@@ -4119,7 +4119,7 @@ func (s NSString) DataUsingEncodingAllowLossyConversion(encoding NSStringEncodin
 // representations of URLs).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/completePath(into:caseSensitive:matchesInto:filterTypes:)
-func (s NSString) CompletePathIntoStringCaseSensitiveMatchesIntoArrayFilterTypes(outputName *NSString, flag bool, outputArray *NSArray, filterTypes []string) uint {
+func (s NSString) CompletePathIntoStringCaseSensitiveMatchesIntoArrayFilterTypes(outputName *objc.ID, flag bool, outputArray *objc.ID, filterTypes []string) uint {
 	rv := objc.Send[uint](s.ID, objc.Sel("completePathIntoString:caseSensitive:matchesIntoArray:filterTypes:"), unsafe.Pointer(outputName), flag, unsafe.Pointer(outputArray), objectivec.StringSliceToNSArray(filterTypes))
 	return rv
 }
@@ -4291,7 +4291,7 @@ func (s NSString) StringByAddingPercentEncodingWithAllowedCharacters(allowedChar
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/getCharacters(_:)
 func (s NSString) GetCharacters(buffer Unichar) {
-	objc.Send[objc.ID](s.ID, objc.Sel("getCharacters:"), buffer)
+	objc.Send[struct{}](s.ID, objc.Sel("getCharacters:"), buffer)
 }
 
 // Draws the receiver with the specified options and other display
@@ -4331,7 +4331,7 @@ func (s NSString) GetCharacters(buffer Unichar) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/draw(with:options:attributes:)
 func (s NSString) DrawWithRectOptionsAttributes(rect NSRect, options NSStringDrawingOptions, attributes INSDictionary) {
-	objc.Send[objc.ID](s.ID, objc.Sel("drawWithRect:options:attributes:"), rect, options, attributes)
+	objc.Send[struct{}](s.ID, objc.Sel("drawWithRect:options:attributes:"), rect, options, attributes)
 }
 
 // Calculates and returns the bounding rect for the receiver drawn using the
@@ -4411,7 +4411,7 @@ func (s NSString) InitWithContentsOfURLEncodingError(url INSURL, enc NSStringEnc
 // See: https://developer.apple.com/documentation/Foundation/NSString/init(contentsOf:usedEncoding:)
 func (s NSString) InitWithContentsOfURLUsedEncodingError(url INSURL, enc *uint) (NSString, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("initWithContentsOfURL:usedEncoding:error:"), url, unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSString{}, NSErrorFrom(errorPtr)
@@ -4444,7 +4444,7 @@ func (s NSString) StringByAppendingPathExtensionForType(contentType objectivec.I
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/encode(with:)
 func (s NSString) EncodeWithCoder(coder INSCoder) {
-	objc.Send[objc.ID](s.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](s.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Returns an [NSString] object initialized by using a given format string as
@@ -4687,7 +4687,7 @@ func (_NSStringClass NSStringClass) LocalizedUserNotificationStringForKeyArgumen
 // determined.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSString/stringEncoding(for:encodingOptions:convertedString:usedLossyConversion:)
-func (_NSStringClass NSStringClass) StringEncodingForDataEncodingOptionsConvertedStringUsedLossyConversion(data INSData, opts INSDictionary, string_ *NSString, usedLossyConversion *bool) NSStringEncoding {
+func (_NSStringClass NSStringClass) StringEncodingForDataEncodingOptionsConvertedStringUsedLossyConversion(data INSData, opts INSDictionary, string_ *objc.ID, usedLossyConversion *bool) NSStringEncoding {
 	rv := objc.Send[NSStringEncoding](objc.ID(_NSStringClass.class), objc.Sel("stringEncodingForData:encodingOptions:convertedString:usedLossyConversion:"), data, opts, unsafe.Pointer(string_), usedLossyConversion)
 	return NSStringEncoding(rv)
 }
@@ -4930,7 +4930,7 @@ func (_NSStringClass NSStringClass) StringWithContentsOfFileEncodingError(path s
 // See: https://developer.apple.com/documentation/Foundation/NSString/stringWithContentsOfFile:usedEncoding:error:
 func (_NSStringClass NSStringClass) StringWithContentsOfFileUsedEncodingError(path string, enc *uint) (NSString, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(_NSStringClass.class), objc.Sel("stringWithContentsOfFile:usedEncoding:error:"), objc.String(path), enc, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](objc.ID(_NSStringClass.class), objc.Sel("stringWithContentsOfFile:usedEncoding:error:"), objc.String(path), unsafe.Pointer(enc), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSString{}, NSErrorFrom(errorPtr)

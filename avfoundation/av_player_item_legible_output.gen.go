@@ -121,8 +121,8 @@ type IAVPlayerItemLegibleOutput interface {
 	// Sets the receiver’s delegate and a dispatch queue on which the delegate is called.
 	SetDelegateQueue(delegate AVPlayerItemLegibleOutputPushDelegate, delegateQueue dispatch.Queue)
 	// The time interval, in seconds, that a player item legible output object messages its delegate earlier than normal.
-	AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval
-	SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval)
+	AdvanceIntervalForDelegateInvocation() foundation.TimeInterval
+	SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval)
 	// The dispatch queue on which the delegate is called.
 	DelegateQueue() dispatch.Queue
 }
@@ -250,7 +250,7 @@ func (p AVPlayerItemLegibleOutput) InitWithMediaSubtypesForNativeRepresentation(
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemLegibleOutput/setDelegate(_:queue:)
 func (p AVPlayerItemLegibleOutput) SetDelegateQueue(delegate AVPlayerItemLegibleOutputPushDelegate, delegateQueue dispatch.Queue) {
-	objc.Send[objc.ID](p.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
+	objc.Send[struct{}](p.ID, objc.Sel("setDelegate:queue:"), delegate, uintptr(delegateQueue.Handle()))
 }
 
 // A string identifier indicating the degree of text styling to be applied to
@@ -307,11 +307,11 @@ func (p AVPlayerItemLegibleOutput) Delegate() AVPlayerItemLegibleOutputPushDeleg
 // possible.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemLegibleOutput/advanceIntervalForDelegateInvocation
-func (p AVPlayerItemLegibleOutput) AdvanceIntervalForDelegateInvocation() foundation.NSTimeInterval {
+func (p AVPlayerItemLegibleOutput) AdvanceIntervalForDelegateInvocation() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](p.ID, objc.Sel("advanceIntervalForDelegateInvocation"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (p AVPlayerItemLegibleOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.NSTimeInterval) {
+func (p AVPlayerItemLegibleOutput) SetAdvanceIntervalForDelegateInvocation(value foundation.TimeInterval) {
 	objc.Send[struct{}](p.ID, objc.Sel("setAdvanceIntervalForDelegateInvocation:"), value)
 }
 

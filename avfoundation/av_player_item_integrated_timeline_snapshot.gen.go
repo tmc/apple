@@ -105,7 +105,7 @@ type IAVPlayerItemIntegratedTimelineSnapshot interface {
 	// The current date on the integrated timeline when the system created the snapshot.
 	CurrentDate() foundation.NSDate
 
-	MapTimeToSegmentAtSegmentOffset(time coremedia.CMTime, timeSegmentOut *AVPlayerItemSegment, segmentOffsetOut *coremedia.CMTime)
+	MapTimeToSegmentAtSegmentOffset(time coremedia.CMTime, timeSegmentOut *objc.ID, segmentOffsetOut *coremedia.CMTime)
 }
 
 // Init initializes the instance.
@@ -135,8 +135,8 @@ func NewPlayerItemIntegratedTimelineSnapshot() AVPlayerItemIntegratedTimelineSna
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVPlayerItemIntegratedTimelineSnapshot/mapTime:toSegment:atSegmentOffset:
-func (p AVPlayerItemIntegratedTimelineSnapshot) MapTimeToSegmentAtSegmentOffset(time coremedia.CMTime, timeSegmentOut *AVPlayerItemSegment, segmentOffsetOut *coremedia.CMTime) {
-	objc.Send[objc.ID](p.ID, objc.Sel("mapTime:toSegment:atSegmentOffset:"), time, unsafe.Pointer(timeSegmentOut), unsafe.Pointer(segmentOffsetOut))
+func (p AVPlayerItemIntegratedTimelineSnapshot) MapTimeToSegmentAtSegmentOffset(time coremedia.CMTime, timeSegmentOut *objc.ID, segmentOffsetOut *coremedia.CMTime) {
+	objc.Send[struct{}](p.ID, objc.Sel("mapTime:toSegment:atSegmentOffset:"), time, unsafe.Pointer(timeSegmentOut), unsafe.Pointer(segmentOffsetOut))
 }
 
 // The total duration of the primary item and scheduled interstitial events.

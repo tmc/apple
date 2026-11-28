@@ -5,6 +5,7 @@ package symbolication
 import (
 	"sync"
 
+	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -161,7 +162,7 @@ type IVMUProcInfo interface {
 	RequestedAppName() objectivec.IObject
 	ShouldAnalyzeWithCorpse() bool
 	Signal(signal int32) bool
-	StartTime() Timeval
+	StartTime() kernel.Timeval
 	Task() uint32
 	Terminate() bool
 	Update()
@@ -315,9 +316,9 @@ func (v VMUProcInfo) Signal(signal int32) bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("signal:"), signal)
 	return rv
 }
-func (v VMUProcInfo) StartTime() Timeval {
-	rv := objc.SendIfResponds[Timeval](v.ID, objc.Sel("startTime"))
-	return Timeval(rv)
+func (v VMUProcInfo) StartTime() kernel.Timeval {
+	rv := objc.SendIfResponds[kernel.Timeval](v.ID, objc.Sel("startTime"))
+	return kernel.Timeval(rv)
 }
 func (v VMUProcInfo) Task() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("task"))
@@ -328,7 +329,7 @@ func (v VMUProcInfo) Terminate() bool {
 	return rv
 }
 func (v VMUProcInfo) Update() {
-	objc.SendIfResponds[objc.ID](v.ID, objc.Sel("update"))
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("update"))
 }
 func (v VMUProcInfo) UserAppName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("userAppName"))

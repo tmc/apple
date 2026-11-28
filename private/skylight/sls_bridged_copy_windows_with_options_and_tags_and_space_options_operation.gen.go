@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -116,22 +115,22 @@ func NewSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationWithCoder
 
 func NewSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationWithOwnerSpaceOptionsOptionsSetTagsClearedTags(owner uint32, options uint32, options2 uint32, tags *[2]uint32, tags2 *[2]uint32) SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation {
 	instance := getSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOwner:spaceOptions:options:setTags:clearedTags:"), owner, options, options2, unsafe.Pointer(tags), unsafe.Pointer(tags2))
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOwner:spaceOptions:options:setTags:clearedTags:"), owner, options, options2, tags, tags2)
 	return SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationFromID(rv)
 }
 
 func (s SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation) GetClearedTags(tags *[2]uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("getClearedTags:"), unsafe.Pointer(tags))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("getClearedTags:"), tags)
 }
 func (s SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation) GetSetTags(tags *[2]uint32) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("getSetTags:"), unsafe.Pointer(tags))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("getSetTags:"), tags)
 }
 func (s SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation) MakeResultWithNumbers(numbers objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("makeResultWithNumbers:"), numbers)
 	return objectivec.Object{ID: rv}
 }
 func (s SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation) InitWithOwnerSpaceOptionsOptionsSetTagsClearedTags(owner uint32, options uint32, options2 uint32, tags *[2]uint32, tags2 *[2]uint32) SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation {
-	rv := objc.SendIfResponds[SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation](s.ID, objc.Sel("initWithOwner:spaceOptions:options:setTags:clearedTags:"), owner, options, options2, unsafe.Pointer(tags), unsafe.Pointer(tags2))
+	rv := objc.SendIfResponds[SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation](s.ID, objc.Sel("initWithOwner:spaceOptions:options:setTags:clearedTags:"), owner, options, options2, tags, tags2)
 	return rv
 }
 

@@ -678,7 +678,7 @@ func (x XMLDocument) RootElement() INSXMLElement {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/setRootElement(_:)
 func (x XMLDocument) SetRootElement(root INSXMLElement) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setRootElement:"), root)
+	objc.Send[struct{}](x.ID, objc.Sel("setRootElement:"), root)
 }
 
 // Adds a child node after the last of the receiver’s existing children.
@@ -687,7 +687,7 @@ func (x XMLDocument) SetRootElement(root INSXMLElement) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/addChild(_:)
 func (x XMLDocument) AddChild(child INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("addChild:"), child)
+	objc.Send[struct{}](x.ID, objc.Sel("addChild:"), child)
 }
 
 // Inserts a node object at specified position in the receiver’s array of
@@ -704,7 +704,7 @@ func (x XMLDocument) AddChild(child INSXMLNode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/insertChild(_:at:)
 func (x XMLDocument) InsertChildAtIndex(child INSXMLNode, index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("insertChild:atIndex:"), child, index)
+	objc.Send[struct{}](x.ID, objc.Sel("insertChild:atIndex:"), child, index)
 }
 
 // Inserts an array of children at a specified position in the receiver’s
@@ -720,7 +720,7 @@ func (x XMLDocument) InsertChildAtIndex(child INSXMLNode, index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/insertChildren(_:at:)
 func (x XMLDocument) InsertChildrenAtIndex(children []NSXMLNode, index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("insertChildren:atIndex:"), objectivec.IObjectSliceToNSArray(children), index)
+	objc.Send[struct{}](x.ID, objc.Sel("insertChildren:atIndex:"), objectivec.IObjectSliceToNSArray(children), index)
 }
 
 // Removes the child node of the receiver located at a specified position in
@@ -737,7 +737,7 @@ func (x XMLDocument) InsertChildrenAtIndex(children []NSXMLNode, index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/removeChild(at:)
 func (x XMLDocument) RemoveChildAtIndex(index uint) {
-	objc.Send[objc.ID](x.ID, objc.Sel("removeChildAtIndex:"), index)
+	objc.Send[struct{}](x.ID, objc.Sel("removeChildAtIndex:"), index)
 }
 
 // Replaces the child node of the receiver located at a specified position in
@@ -756,7 +756,7 @@ func (x XMLDocument) RemoveChildAtIndex(index uint) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/replaceChild(at:with:)
 func (x XMLDocument) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
+	objc.Send[struct{}](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
 }
 
 // Sets the child nodes of the receiver.
@@ -767,7 +767,7 @@ func (x XMLDocument) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
 //
 // See: https://developer.apple.com/documentation/Foundation/XMLDocument/setChildren(_:)
 func (x XMLDocument) SetChildren(children []NSXMLNode) {
-	objc.Send[objc.ID](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
+	objc.Send[struct{}](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
 }
 
 // Applies the XSLT pattern rules and templates (specified as a data object)

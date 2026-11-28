@@ -194,7 +194,7 @@ func (a AVAudioUnit) LoadAudioUnitPresetAtURLError(url foundation.NSURL) (bool, 
 // [requiresAsyncInstantiation]: https://developer.apple.com/documentation/AudioToolbox/AudioComponentFlags/requiresAsyncInstantiation
 func (_AVAudioUnitClass AVAudioUnitClass) InstantiateWithComponentDescriptionOptionsCompletionHandler(audioComponentDescription audiotoolbox.AudioComponentDescription, options uint32, completionHandler AVAudioUnitErrorHandler) {
 	_block2, _ := NewAVAudioUnitErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_AVAudioUnitClass.class), objc.Sel("instantiateWithComponentDescription:options:completionHandler:"), audioComponentDescription, options, _block2)
+	objc.Send[struct{}](objc.ID(_AVAudioUnitClass.class), objc.Sel("instantiateWithComponentDescription:options:completionHandler:"), audioComponentDescription, options, _block2)
 }
 
 // The underlying Core Audio audio unit.

@@ -160,7 +160,7 @@ func NewGTDiagnosticsIssueWithCoder(coder objectivec.IObject) GTDiagnosticsIssue
 }
 
 func (g GTDiagnosticsIssue) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTDiagnosticsIssue) InitWithCoder(coder foundation.INSCoder) GTDiagnosticsIssue {
 	rv := objc.SendIfResponds[GTDiagnosticsIssue](g.ID, objc.Sel("initWithCoder:"), coder)

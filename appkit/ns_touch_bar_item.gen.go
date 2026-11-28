@@ -467,7 +467,7 @@ func (t NSTouchBarItem) InitWithCoder(coder foundation.INSCoder) NSTouchBarItem 
 	return rv
 }
 func (t NSTouchBarItem) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The identifier for this item.

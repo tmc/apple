@@ -124,7 +124,7 @@ func NewSOSRLanguageRowWithTitleSrLanguageItem(title objectivec.IObject, item ob
 }
 
 func (s SOSRLanguageRow) SetSelectedUsingLanguageCodeOnlyToSelectItems(items bool) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setSelectedUsingLanguageCodeOnlyToSelectItems:"), items)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSelectedUsingLanguageCodeOnlyToSelectItems:"), items)
 }
 func (s SOSRLanguageRow) InitWithTitleSrLanguageItem(title objectivec.IObject, item objectivec.IObject) SOSRLanguageRow {
 	rv := objc.SendIfResponds[SOSRLanguageRow](s.ID, objc.Sel("initWithTitle:srLanguageItem:"), title, item)

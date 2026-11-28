@@ -118,7 +118,7 @@ func NewDTTapMessageHandlerArchiverWithConfigArchiveURL(config objectivec.IObjec
 }
 
 func (d DTTapMessageHandlerArchiver) _helperConnectionError() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_helperConnectionError"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_helperConnectionError"))
 }
 
 // HelperConnectionError is an exported wrapper for the private method _helperConnectionError.

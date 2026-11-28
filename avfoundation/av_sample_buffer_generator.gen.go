@@ -283,7 +283,7 @@ func (s AVSampleBufferGenerator) CreateSampleBufferForRequestAddingToBatchError(
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferGenerator/notifyOfDataReady(for:completionHandler:)
 func (_AVSampleBufferGeneratorClass AVSampleBufferGeneratorClass) NotifyOfDataReadyForSampleBufferCompletionHandler(sbuf coremedia.CMSampleBufferRef, completionHandler BoolErrorHandler) {
 	_block1, _ := NewBoolErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_AVSampleBufferGeneratorClass.class), objc.Sel("notifyOfDataReadyForSampleBuffer:completionHandler:"), sbuf, _block1)
+	objc.Send[struct{}](objc.ID(_AVSampleBufferGeneratorClass.class), objc.Sel("notifyOfDataReadyForSampleBuffer:completionHandler:"), sbuf, _block1)
 }
 
 // NotifyOfDataReadyForSampleBuffer is a synchronous wrapper around [AVSampleBufferGenerator.NotifyOfDataReadyForSampleBufferCompletionHandler].

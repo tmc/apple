@@ -142,7 +142,7 @@ func (g GTLaunchServiceXPCProxy) LaunchReplayServiceError(service objectivec.IOb
 }
 func (g GTLaunchServiceXPCProxy) ProcessStateForServiceCompletionHandler(service uint64, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("processStateForService:completionHandler:"), service, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processStateForService:completionHandler:"), service, _block1)
 }
 func (g GTLaunchServiceXPCProxy) ResumeServiceError(service uint64) (bool, error) {
 	var errorPtr objc.ID
@@ -159,7 +159,7 @@ func (g GTLaunchServiceXPCProxy) ResumeServiceError(service uint64) (bool, error
 }
 func (g GTLaunchServiceXPCProxy) SymbolicatorForServiceCompletionHandler(service uint64, handler ErrorHandler) {
 	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, _block1)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, _block1)
 }
 func (g GTLaunchServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLaunchServiceXPCProxy {
 	rv := objc.SendIfResponds[GTLaunchServiceXPCProxy](g.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)

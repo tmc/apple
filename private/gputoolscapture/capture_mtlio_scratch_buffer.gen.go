@@ -135,7 +135,7 @@ func (c CaptureMTLIOScratchBuffer) OriginalObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLIOScratchBuffer) Touch() {
-	objc.SendIfResponds[objc.ID](c.ID, objc.Sel("touch"))
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
 }
 func (c CaptureMTLIOScratchBuffer) InitWithBaseObjectCaptureContextCaptureBuffer(object objectivec.IObject, context GTTraceContextRef, buffer objectivec.IObject) CaptureMTLIOScratchBuffer {
 	rv := objc.SendIfResponds[CaptureMTLIOScratchBuffer](c.ID, objc.Sel("initWithBaseObject:captureContext:captureBuffer:"), object, context, buffer)

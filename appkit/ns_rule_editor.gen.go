@@ -414,7 +414,7 @@ func NewRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/reloadCriteria()
 func (r NSRuleEditor) ReloadCriteria() {
-	objc.Send[objc.ID](r.ID, objc.Sel("reloadCriteria"))
+	objc.Send[struct{}](r.ID, objc.Sel("reloadCriteria"))
 }
 
 // Modifies the row at a given index to contain the given items and values.
@@ -440,7 +440,7 @@ func (r NSRuleEditor) ReloadCriteria() {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/setCriteria(_:andDisplayValues:forRowAt:)
 func (r NSRuleEditor) SetCriteriaAndDisplayValuesForRowAtIndex(criteria foundation.INSArray, values foundation.INSArray, rowIndex int) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setCriteria:andDisplayValues:forRowAtIndex:"), criteria, values, rowIndex)
+	objc.Send[struct{}](r.ID, objc.Sel("setCriteria:andDisplayValues:forRowAtIndex:"), criteria, values, rowIndex)
 }
 
 // Returns the currently chosen items for a given row.
@@ -559,7 +559,7 @@ func (r NSRuleEditor) SubrowIndexesForRow(rowIndex int) foundation.NSIndexSet {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/selectRowIndexes(_:byExtendingSelection:)
 func (r NSRuleEditor) SelectRowIndexesByExtendingSelection(indexes foundation.NSIndexSet, extend bool) {
-	objc.Send[objc.ID](r.ID, objc.Sel("selectRowIndexes:byExtendingSelection:"), indexes, extend)
+	objc.Send[struct{}](r.ID, objc.Sel("selectRowIndexes:byExtendingSelection:"), indexes, extend)
 }
 
 // Adds a row to the receiver.
@@ -568,7 +568,7 @@ func (r NSRuleEditor) SelectRowIndexesByExtendingSelection(indexes foundation.NS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/addRow(_:)
 func (r NSRuleEditor) AddRow(sender objectivec.IObject) {
-	objc.Send[objc.ID](r.ID, objc.Sel("addRow:"), sender)
+	objc.Send[struct{}](r.ID, objc.Sel("addRow:"), sender)
 }
 
 // Adds a new row of a given type at a given location.
@@ -588,7 +588,7 @@ func (r NSRuleEditor) AddRow(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/insertRow(at:with:asSubrowOfRow:animate:)
 func (r NSRuleEditor) InsertRowAtIndexWithTypeAsSubrowOfRowAnimate(rowIndex int, rowType NSRuleEditorRowType, parentRow int, shouldAnimate bool) {
-	objc.Send[objc.ID](r.ID, objc.Sel("insertRowAtIndex:withType:asSubrowOfRow:animate:"), rowIndex, rowType, parentRow, shouldAnimate)
+	objc.Send[struct{}](r.ID, objc.Sel("insertRowAtIndex:withType:asSubrowOfRow:animate:"), rowIndex, rowType, parentRow, shouldAnimate)
 }
 
 // Removes the row at a given index.
@@ -602,7 +602,7 @@ func (r NSRuleEditor) InsertRowAtIndexWithTypeAsSubrowOfRowAnimate(rowIndex int,
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/removeRow(at:)
 func (r NSRuleEditor) RemoveRowAtIndex(rowIndex int) {
-	objc.Send[objc.ID](r.ID, objc.Sel("removeRowAtIndex:"), rowIndex)
+	objc.Send[struct{}](r.ID, objc.Sel("removeRowAtIndex:"), rowIndex)
 }
 
 // Removes the rows at given indexes.
@@ -615,7 +615,7 @@ func (r NSRuleEditor) RemoveRowAtIndex(rowIndex int) {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/removeRows(at:includeSubrows:)
 func (r NSRuleEditor) RemoveRowsAtIndexesIncludeSubrows(rowIndexes foundation.NSIndexSet, includeSubrows bool) {
-	objc.Send[objc.ID](r.ID, objc.Sel("removeRowsAtIndexes:includeSubrows:"), rowIndexes, includeSubrows)
+	objc.Send[struct{}](r.ID, objc.Sel("removeRowsAtIndexes:includeSubrows:"), rowIndexes, includeSubrows)
 }
 
 // Instructs the receiver to regenerate its predicate by invoking the
@@ -628,7 +628,7 @@ func (r NSRuleEditor) RemoveRowsAtIndexesIncludeSubrows(rowIndexes foundation.NS
 //
 // See: https://developer.apple.com/documentation/AppKit/NSRuleEditor/reloadPredicate()
 func (r NSRuleEditor) ReloadPredicate() {
-	objc.Send[objc.ID](r.ID, objc.Sel("reloadPredicate"))
+	objc.Send[struct{}](r.ID, objc.Sel("reloadPredicate"))
 }
 
 // Returns the predicate for a given row.

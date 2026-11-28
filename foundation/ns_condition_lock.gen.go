@@ -254,7 +254,7 @@ func (c NSConditionLock) LockBeforeDate(limit INSDate) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSConditionLock/lock(whenCondition:)
 func (c NSConditionLock) LockWhenCondition(condition int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("lockWhenCondition:"), condition)
+	objc.Send[struct{}](c.ID, objc.Sel("lockWhenCondition:"), condition)
 }
 
 // Attempts to acquire a lock before a specified moment in time.
@@ -321,7 +321,7 @@ func (c NSConditionLock) TryLockWhenCondition(condition int) bool {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSConditionLock/unlock(withCondition:)
 func (c NSConditionLock) UnlockWithCondition(condition int) {
-	objc.Send[objc.ID](c.ID, objc.Sel("unlockWithCondition:"), condition)
+	objc.Send[struct{}](c.ID, objc.Sel("unlockWithCondition:"), condition)
 }
 
 // Attempts to acquire a lock, blocking a thread’s execution until the lock
@@ -335,14 +335,14 @@ func (c NSConditionLock) UnlockWithCondition(condition int) {
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/lock()
 func (c NSConditionLock) Lock() {
-	objc.Send[objc.ID](c.ID, objc.Sel("lock"))
+	objc.Send[struct{}](c.ID, objc.Sel("lock"))
 }
 
 // Relinquishes a previously acquired lock.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSLocking/unlock()
 func (c NSConditionLock) Unlock() {
-	objc.Send[objc.ID](c.ID, objc.Sel("unlock"))
+	objc.Send[struct{}](c.ID, objc.Sel("unlock"))
 }
 
 // The condition associated with the receiver.

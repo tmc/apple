@@ -115,7 +115,7 @@ func NewGTTelemetryRequestWithCoder(coder objectivec.IObject) GTTelemetryRequest
 }
 
 func (g GTTelemetryRequest) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTTelemetryRequest) InitNoRequestID() GTTelemetryRequest {
 	rv := objc.SendIfResponds[GTTelemetryRequest](g.ID, objc.Sel("initNoRequestID"))

@@ -224,7 +224,7 @@ func (v MPSVector) ResourceSize() uint {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/synchronize(on:)
 func (v MPSVector) SynchronizeOnCommandBuffer(commandBuffer metal.MTLCommandBuffer) {
-	objc.Send[objc.ID](v.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
+	objc.Send[struct{}](v.ID, objc.Sel("synchronizeOnCommandBuffer:"), commandBuffer)
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSVector/data

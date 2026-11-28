@@ -138,7 +138,7 @@ func NewCaptureDeskViewApplication() AVCaptureDeskViewApplication {
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeskViewApplication/present(completionHandler:)
 func (c AVCaptureDeskViewApplication) PresentWithCompletionHandler(completionHandler ErrorHandler) {
 	_block0, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("presentWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](c.ID, objc.Sel("presentWithCompletionHandler:"), _block0)
 }
 
 // Launches Desk View with the configuration and completion handler that you
@@ -166,7 +166,7 @@ func (c AVCaptureDeskViewApplication) PresentWithCompletionHandler(completionHan
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptureDeskViewApplication/present(launchConfiguration:completionHandler:)
 func (c AVCaptureDeskViewApplication) PresentWithLaunchConfigurationCompletionHandler(launchConfiguration IAVCaptureDeskViewApplicationLaunchConfiguration, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](c.ID, objc.Sel("presentWithLaunchConfiguration:completionHandler:"), launchConfiguration, _block1)
+	objc.Send[struct{}](c.ID, objc.Sel("presentWithLaunchConfiguration:completionHandler:"), launchConfiguration, _block1)
 }
 
 // Present is a synchronous wrapper around [AVCaptureDeskViewApplication.PresentWithCompletionHandler].

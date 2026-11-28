@@ -342,7 +342,7 @@ func (w NSWritingToolsCoordinator) InitWithDelegate(delegate NSWritingToolsCoord
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/updateRange(_:with:reason:forContextWithIdentifier:)
 func (w NSWritingToolsCoordinator) UpdateRangeWithTextReasonForContextWithIdentifier(range_ foundation.NSRange, replacementText foundation.NSAttributedString, reason NSWritingToolsCoordinatorTextUpdateReason, contextID foundation.NSUUID) {
-	objc.Send[objc.ID](w.ID, objc.Sel("updateRange:withText:reason:forContextWithIdentifier:"), range_, replacementText, reason, contextID)
+	objc.Send[struct{}](w.ID, objc.Sel("updateRange:withText:reason:forContextWithIdentifier:"), range_, replacementText, reason, contextID)
 }
 
 // Informs the coordinator that a change occurred to the view or its text that
@@ -367,7 +367,7 @@ func (w NSWritingToolsCoordinator) UpdateRangeWithTextReasonForContextWithIdenti
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/updateForReflowedTextInContextWithIdentifier(_:)
 func (w NSWritingToolsCoordinator) UpdateForReflowedTextInContextWithIdentifier(contextID foundation.NSUUID) {
-	objc.Send[objc.ID](w.ID, objc.Sel("updateForReflowedTextInContextWithIdentifier:"), contextID)
+	objc.Send[struct{}](w.ID, objc.Sel("updateForReflowedTextInContextWithIdentifier:"), contextID)
 }
 
 // Stops the current Writing Tools operation and dismisses the system UI.
@@ -381,7 +381,7 @@ func (w NSWritingToolsCoordinator) UpdateForReflowedTextInContextWithIdentifier(
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWritingToolsCoordinator/stopWritingTools()
 func (w NSWritingToolsCoordinator) StopWritingTools() {
-	objc.Send[objc.ID](w.ID, objc.Sel("stopWritingTools"))
+	objc.Send[struct{}](w.ID, objc.Sel("stopWritingTools"))
 }
 
 // The object that handles Writing Tools interactions for your view.

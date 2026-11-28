@@ -237,7 +237,7 @@ func (c MPSCNNBatchNormalizationState) Mean() metal.MTLBuffer {
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationState/reset()
 func (c MPSCNNBatchNormalizationState) Reset() {
-	objc.Send[objc.ID](c.ID, objc.Sel("reset"))
+	objc.Send[struct{}](c.ID, objc.Sel("reset"))
 }
 
 // See: https://developer.apple.com/documentation/MetalPerformanceShaders/MPSCNNBatchNormalizationState/variance()

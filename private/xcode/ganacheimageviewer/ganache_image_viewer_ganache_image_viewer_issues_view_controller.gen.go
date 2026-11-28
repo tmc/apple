@@ -115,7 +115,7 @@ func NewGanacheImageViewerGanacheImageViewerIssuesViewControllerWithNibNameBundl
 }
 
 func (g GanacheImageViewerGanacheImageViewerIssuesViewController) JumpToSender(sender objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("jumpToSender:"), sender)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("jumpToSender:"), sender)
 }
 func (g GanacheImageViewerGanacheImageViewerIssuesViewController) NumberOfRowsInTableView(view objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("numberOfRowsInTableView:"), view)

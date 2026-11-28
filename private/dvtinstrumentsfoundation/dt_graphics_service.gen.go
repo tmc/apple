@@ -161,7 +161,7 @@ func NewDTGraphicsServiceWithChannel(channel objectivec.IObject) DTGraphicsServi
 }
 
 func (d DTGraphicsService) _collectData() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_collectData"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_collectData"))
 }
 
 // CollectData is an exported wrapper for the private method _collectData.
@@ -197,7 +197,7 @@ func (d DTGraphicsService) CanCollectSampleForService() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_collectSampleForService"))
 }
 func (d DTGraphicsService) _releaseIOServices() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_releaseIOServices"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_releaseIOServices"))
 }
 
 // ReleaseIOServices is an exported wrapper for the private method _releaseIOServices.
@@ -215,7 +215,7 @@ func (d DTGraphicsService) CanReleaseIOServices() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_releaseIOServices"))
 }
 func (d DTGraphicsService) _setupIOServices() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_setupIOServices"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_setupIOServices"))
 }
 
 // SetupIOServices is an exported wrapper for the private method _setupIOServices.
@@ -237,7 +237,7 @@ func (d DTGraphicsService) AvailableStatistics() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTGraphicsService) Cleanup() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("cleanup"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("cleanup"))
 }
 func (d DTGraphicsService) CurrentFramesPerSecond(second float64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("currentFramesPerSecond:"), second)
@@ -248,7 +248,7 @@ func (d DTGraphicsService) DriverNames() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTGraphicsService) QueryCards() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("queryCards"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("queryCards"))
 }
 func (d DTGraphicsService) QueryGlobalStatistics() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("queryGlobalStatistics"))
@@ -259,19 +259,19 @@ func (d DTGraphicsService) QueryPidStatistics() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DTGraphicsService) SetSamplingRate(rate objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setSamplingRate:"), rate)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSamplingRate:"), rate)
 }
 func (d DTGraphicsService) SetValueForSwitchName(value objectivec.IObject, name objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("setValue:forSwitchName:"), value, name)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setValue:forSwitchName:"), value, name)
 }
 func (d DTGraphicsService) StartSamplingAtTimeInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startSamplingAtTimeInterval:"), interval)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startSamplingAtTimeInterval:"), interval)
 }
 func (d DTGraphicsService) StartSamplingAtTimeIntervalProcessIdentifier(interval objectivec.IObject, identifier objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startSamplingAtTimeInterval:processIdentifier:"), interval, identifier)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startSamplingAtTimeInterval:processIdentifier:"), interval, identifier)
 }
 func (d DTGraphicsService) StopSampling() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("stopSampling"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stopSampling"))
 }
 func (d DTGraphicsService) ValueForSwitch(switch_ objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("valueForSwitch:"), switch_)
@@ -283,7 +283,7 @@ func (d DTGraphicsService) InitWithChannel(channel objectivec.IObject) DTGraphic
 }
 
 func (_DTGraphicsServiceClass DTGraphicsServiceClass) RegisterCapabilities(capabilities objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_DTGraphicsServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
+	objc.SendIfResponds[struct{}](objc.ID(_DTGraphicsServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 
 func (d DTGraphicsService) DebugDescription() string {

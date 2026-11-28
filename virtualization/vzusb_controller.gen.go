@@ -161,7 +161,7 @@ func NewUSBController() VZUSBController {
 // See: https://developer.apple.com/documentation/Virtualization/VZUSBController/attach(device:completionHandler:)
 func (u VZUSBController) AttachDeviceCompletionHandler(device VZUSBDevice, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("attachDevice:completionHandler:"), device, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("attachDevice:completionHandler:"), device, _block1)
 }
 
 // Detaches a USB device from the controller.
@@ -187,7 +187,7 @@ func (u VZUSBController) AttachDeviceCompletionHandler(device VZUSBDevice, compl
 // See: https://developer.apple.com/documentation/Virtualization/VZUSBController/detach(device:completionHandler:)
 func (u VZUSBController) DetachDeviceCompletionHandler(device VZUSBDevice, completionHandler ErrorHandler) {
 	_block1, _ := NewErrorBlock(completionHandler)
-	objc.Send[objc.ID](u.ID, objc.Sel("detachDevice:completionHandler:"), device, _block1)
+	objc.Send[struct{}](u.ID, objc.Sel("detachDevice:completionHandler:"), device, _block1)
 }
 
 // The list of attached USB devices for the controller.

@@ -129,7 +129,7 @@ func NewANEPerformanceStatsWithReconstructedDataHardwareExecutionNS(data objecti
 
 func NewANEPerformanceStatsWithRequestPerformanceBufferStatsBufferSize(buffer unsafe.Pointer, size *uint32) ANEPerformanceStats {
 	instance := getANEPerformanceStatsClass().Alloc()
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestPerformanceBuffer:statsBufferSize:"), buffer, size)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestPerformanceBuffer:statsBufferSize:"), buffer, unsafe.Pointer(size))
 	return ANEPerformanceStatsFromID(rv)
 }
 
@@ -153,7 +153,7 @@ func (a ANEPerformanceStats) InitWithReconstructedDataHardwareExecutionNS(data o
 	return rv
 }
 func (a ANEPerformanceStats) InitWithRequestPerformanceBufferStatsBufferSize(buffer unsafe.Pointer, size *uint32) ANEPerformanceStats {
-	rv := objc.SendIfResponds[ANEPerformanceStats](a.ID, objc.Sel("initWithRequestPerformanceBuffer:statsBufferSize:"), buffer, size)
+	rv := objc.SendIfResponds[ANEPerformanceStats](a.ID, objc.Sel("initWithRequestPerformanceBuffer:statsBufferSize:"), buffer, unsafe.Pointer(size))
 	return rv
 }
 
@@ -170,7 +170,7 @@ func (_ANEPerformanceStatsClass ANEPerformanceStatsClass) StatsWithReconstructed
 	return objectivec.Object{ID: rv}
 }
 func (_ANEPerformanceStatsClass ANEPerformanceStatsClass) StatsWithRequestPerformanceBufferStatsBufferSize(buffer unsafe.Pointer, size *uint32) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEPerformanceStatsClass.class), objc.Sel("statsWithRequestPerformanceBuffer:statsBufferSize:"), buffer, size)
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_ANEPerformanceStatsClass.class), objc.Sel("statsWithRequestPerformanceBuffer:statsBufferSize:"), buffer, unsafe.Pointer(size))
 	return objectivec.Object{ID: rv}
 }
 

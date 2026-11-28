@@ -237,7 +237,7 @@ func (p NSPrinter) InitWithCoder(coder foundation.INSCoder) NSPrinter {
 	return rv
 }
 func (p NSPrinter) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](p.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](p.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // The printer’s name.

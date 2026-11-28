@@ -214,7 +214,7 @@ func (p LAPrivateKey) CanSignUsingSecKeyAlgorithm(algorithm corefoundation.CFStr
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPrivateKey/decrypt(_:algorithm:completion:)
 func (p LAPrivateKey) DecryptDataSecKeyAlgorithmCompletion(data foundation.NSData, algorithm corefoundation.CFStringRef, handler DataErrorHandler) {
 	_block2, _ := NewDataErrorBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("decryptData:secKeyAlgorithm:completion:"), data, algorithm, _block2)
+	objc.Send[struct{}](p.ID, objc.Sel("decryptData:secKeyAlgorithm:completion:"), data, algorithm, _block2)
 }
 
 // Performs a Diffie-Hellman style key exchange operation.
@@ -242,7 +242,7 @@ func (p LAPrivateKey) DecryptDataSecKeyAlgorithmCompletion(data foundation.NSDat
 // [SecKeyKeyExchangeParameter]: https://developer.apple.com/documentation/Security/SecKeyKeyExchangeParameter
 func (p LAPrivateKey) ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion(publicKey foundation.NSData, algorithm corefoundation.CFStringRef, parameters foundation.INSDictionary, handler DataErrorHandler) {
 	_block3, _ := NewDataErrorBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:"), publicKey, algorithm, parameters, _block3)
+	objc.Send[struct{}](p.ID, objc.Sel("exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:"), publicKey, algorithm, parameters, _block3)
 }
 
 // Generates a digital signature for the data you supply.
@@ -263,7 +263,7 @@ func (p LAPrivateKey) ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCo
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPrivateKey/sign(_:algorithm:completion:)
 func (p LAPrivateKey) SignDataSecKeyAlgorithmCompletion(data foundation.NSData, algorithm corefoundation.CFStringRef, handler DataErrorHandler) {
 	_block2, _ := NewDataErrorBlock(handler)
-	objc.Send[objc.ID](p.ID, objc.Sel("signData:secKeyAlgorithm:completion:"), data, algorithm, _block2)
+	objc.Send[struct{}](p.ID, objc.Sel("signData:secKeyAlgorithm:completion:"), data, algorithm, _block2)
 }
 
 // The public key that corresponds with the private key in a key pair.

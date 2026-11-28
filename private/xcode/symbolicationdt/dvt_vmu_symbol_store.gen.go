@@ -192,7 +192,7 @@ func (d DvtVMUSymbolStore) CanCreateSymbolicatorSignature() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_createSymbolicatorSignature"))
 }
 func (d DvtVMUSymbolStore) _extractAddressesFromSymbolicator() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_extractAddressesFromSymbolicator"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_extractAddressesFromSymbolicator"))
 }
 
 // ExtractAddressesFromSymbolicator is an exported wrapper for the private method _extractAddressesFromSymbolicator.
@@ -210,7 +210,7 @@ func (d DvtVMUSymbolStore) CanExtractAddressesFromSymbolicator() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_extractAddressesFromSymbolicator"))
 }
 func (d DvtVMUSymbolStore) _flagSymbolOwnersForResymbolication() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_flagSymbolOwnersForResymbolication"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_flagSymbolOwnersForResymbolication"))
 }
 
 // FlagSymbolOwnersForResymbolication is an exported wrapper for the private method _flagSymbolOwnersForResymbolication.
@@ -246,7 +246,7 @@ func (d DvtVMUSymbolStore) CanGetDsymPathsForUUIDsAndReportProgress() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_getDsymPathsForUUIDs:andReportProgress:"))
 }
 func (d DvtVMUSymbolStore) _groupAddressTrackerByUuid() {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_groupAddressTrackerByUuid"))
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_groupAddressTrackerByUuid"))
 }
 
 // GroupAddressTrackerByUuid is an exported wrapper for the private method _groupAddressTrackerByUuid.
@@ -309,13 +309,13 @@ func (d DvtVMUSymbolStore) CanRefillSymbolOwnersWithDataAndReportProgress() bool
 	return objc.RespondsToSelector(d.ID, objc.Sel("_refillSymbolOwnersWithDataAndReportProgress:"))
 }
 func (d DvtVMUSymbolStore) AddAddressOrigin(address uint64, origin int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addAddress:origin:"), address, origin)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addAddress:origin:"), address, origin)
 }
 func (d DvtVMUSymbolStore) AddBacktraceOrigin(backtrace objectivec.IObject, origin int32) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("addBacktrace:origin:"), backtrace, origin)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addBacktrace:origin:"), backtrace, origin)
 }
 func (d DvtVMUSymbolStore) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.SendIfResponds[objc.ID](d.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMUSymbolStore) ResymbolicateWithDsymPathLibraryNamesAllProgressShowDebugInfoError(path objectivec.IObject, names objectivec.IObject, all bool, progress objectivec.IObject, info bool) (bool, error) {
 	var errorPtr objc.ID

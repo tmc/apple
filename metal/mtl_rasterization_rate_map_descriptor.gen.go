@@ -4,6 +4,7 @@ package metal
 
 import (
 	"sync"
+	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -193,7 +194,7 @@ func (r MTLRasterizationRateMapDescriptor) LayerAtIndex(layerIndex uint) IMTLRas
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateMapDescriptor/setLayer(_:at:)
 func (r MTLRasterizationRateMapDescriptor) SetLayerAtIndex(layer IMTLRasterizationRateLayerDescriptor, layerIndex uint) {
-	objc.Send[objc.ID](r.ID, objc.Sel("setLayer:atIndex:"), layer, layerIndex)
+	objc.Send[struct{}](r.ID, objc.Sel("setLayer:atIndex:"), layer, layerIndex)
 }
 
 // Creates a rate map descriptor with a given size and identifier.
@@ -245,8 +246,8 @@ func (_MTLRasterizationRateMapDescriptorClass MTLRasterizationRateMapDescriptorC
 // provided.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLRasterizationRateMapDescriptor/rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:
-func (_MTLRasterizationRateMapDescriptorClass MTLRasterizationRateMapDescriptorClass) RasterizationRateMapDescriptorWithScreenSizeLayerCountLayers(screenSize MTLSize, layerCount uint, layers IMTLRasterizationRateLayerDescriptor) MTLRasterizationRateMapDescriptor {
-	rv := objc.Send[objc.ID](objc.ID(_MTLRasterizationRateMapDescriptorClass.class), objc.Sel("rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:"), screenSize, layerCount, layers)
+func (_MTLRasterizationRateMapDescriptorClass MTLRasterizationRateMapDescriptorClass) RasterizationRateMapDescriptorWithScreenSizeLayerCountLayers(screenSize MTLSize, layerCount uint, layers *objc.ID) MTLRasterizationRateMapDescriptor {
+	rv := objc.Send[objc.ID](objc.ID(_MTLRasterizationRateMapDescriptorClass.class), objc.Sel("rasterizationRateMapDescriptorWithScreenSize:layerCount:layers:"), screenSize, layerCount, unsafe.Pointer(layers))
 	return MTLRasterizationRateMapDescriptorFromID(rv)
 }
 

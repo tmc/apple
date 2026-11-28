@@ -176,7 +176,7 @@ func NewSSCAMetalLayerClientSessionAccumulatorWithIncludeTimelines(timelines boo
 }
 
 func (s SSCAMetalLayerClientSessionAccumulator) _processFPEvent(fPEvent objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processFPEvent:"), fPEvent)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processFPEvent:"), fPEvent)
 }
 
 // ProcessFPEvent is an exported wrapper for the private method _processFPEvent.
@@ -194,7 +194,7 @@ func (s SSCAMetalLayerClientSessionAccumulator) CanProcessFPEvent() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processFPEvent:"))
 }
 func (s SSCAMetalLayerClientSessionAccumulator) _processFPInterval(fPInterval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processFPInterval:"), fPInterval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processFPInterval:"), fPInterval)
 }
 
 // ProcessFPInterval is an exported wrapper for the private method _processFPInterval.
@@ -212,7 +212,7 @@ func (s SSCAMetalLayerClientSessionAccumulator) CanProcessFPInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processFPInterval:"))
 }
 func (s SSCAMetalLayerClientSessionAccumulator) _processLayerMetadata(metadata objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processLayerMetadata:"), metadata)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processLayerMetadata:"), metadata)
 }
 
 // ProcessLayerMetadata is an exported wrapper for the private method _processLayerMetadata.
@@ -230,7 +230,7 @@ func (s SSCAMetalLayerClientSessionAccumulator) CanProcessLayerMetadata() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processLayerMetadata:"))
 }
 func (s SSCAMetalLayerClientSessionAccumulator) _processOnGlassDrawableInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_processOnGlassDrawableInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processOnGlassDrawableInterval:"), interval)
 }
 
 // ProcessOnGlassDrawableInterval is an exported wrapper for the private method _processOnGlassDrawableInterval.
@@ -264,27 +264,27 @@ func (s SSCAMetalLayerClientSessionAccumulator) JsonDescription(description uint
 	return objectivec.Object{ID: rv}
 }
 func (s SSCAMetalLayerClientSessionAccumulator) ProcessDeviceReboot() {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processDeviceReboot"))
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("processDeviceReboot"))
 }
 func (s SSCAMetalLayerClientSessionAccumulator) ProcessEvent(event objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processEvent:"), event)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("processEvent:"), event)
 }
 func (s SSCAMetalLayerClientSessionAccumulator) ProcessInterval(interval objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processInterval:"), interval)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("processInterval:"), interval)
 }
 
 var _sscametallayerclientsessionaccumulator_setlayerstatsprocessingblock_p0_key byte
 
 func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setLayerStatsProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLayerStatsProcessingBlock:"), _block0)
 }
 
 var _sscametallayerclientsessionaccumulator_setresourceusagestatsprocessingblock_p0_key byte
 
 func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlock(block VoidHandler) {
 	_block0, _ := NewVoidBlock(block)
-	objc.SendIfResponds[objc.ID](s.ID, objc.Sel("setResourceUsageStatsProcessingBlock:"), _block0)
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setResourceUsageStatsProcessingBlock:"), _block0)
 }
 func (s SSCAMetalLayerClientSessionAccumulator) InitWithIncludeTimelines(timelines bool) SSCAMetalLayerClientSessionAccumulator {
 	rv := objc.SendIfResponds[SSCAMetalLayerClientSessionAccumulator](s.ID, objc.Sel("initWithIncludeTimelines:"), timelines)
@@ -292,7 +292,7 @@ func (s SSCAMetalLayerClientSessionAccumulator) InitWithIncludeTimelines(timelin
 }
 
 func (_SSCAMetalLayerClientSessionAccumulatorClass SSCAMetalLayerClientSessionAccumulatorClass) AddNeededSCToAllowlist(allowlist objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerClientSessionAccumulatorClass.class), objc.Sel("addNeededSCToAllowlist:"), allowlist)
+	objc.SendIfResponds[struct{}](objc.ID(_SSCAMetalLayerClientSessionAccumulatorClass.class), objc.Sel("addNeededSCToAllowlist:"), allowlist)
 }
 func (_SSCAMetalLayerClientSessionAccumulatorClass SSCAMetalLayerClientSessionAccumulatorClass) CoreAnalyticsEventName() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SSCAMetalLayerClientSessionAccumulatorClass.class), objc.Sel("coreAnalyticsEventName"))

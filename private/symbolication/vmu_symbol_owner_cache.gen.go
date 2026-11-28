@@ -79,5 +79,5 @@ func NewVMUSymbolOwnerCache() VMUSymbolOwnerCache {
 }
 
 func (_VMUSymbolOwnerCacheClass VMUSymbolOwnerCacheClass) SetMemoryLimit(limit uint64) {
-	objc.SendIfResponds[objc.ID](objc.ID(_VMUSymbolOwnerCacheClass.class), objc.Sel("setMemoryLimit:"), limit)
+	objc.SendIfResponds[struct{}](objc.ID(_VMUSymbolOwnerCacheClass.class), objc.Sel("setMemoryLimit:"), limit)
 }

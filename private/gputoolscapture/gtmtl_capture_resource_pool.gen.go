@@ -116,10 +116,10 @@ func (g GTMTLCaptureResourcePool) AcquireCommandAllocator() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLCaptureResourcePool) ReleaseBuffer(buffer objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseBuffer:"), buffer)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("releaseBuffer:"), buffer)
 }
 func (g GTMTLCaptureResourcePool) ReleaseCommandAllocator(allocator objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("releaseCommandAllocator:"), allocator)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("releaseCommandAllocator:"), allocator)
 }
 func (g GTMTLCaptureResourcePool) InitWithDevice(device objectivec.IObject) GTMTLCaptureResourcePool {
 	rv := objc.SendIfResponds[GTMTLCaptureResourcePool](g.ID, objc.Sel("initWithDevice:"), device)

@@ -82,7 +82,7 @@ type IAVMetricPlayerItemLikelyToKeepUpEvent interface {
 	// Topic: Inspecting the event
 
 	LoadedTimeRanges() []foundation.NSValue
-	TimeTaken() foundation.NSTimeInterval
+	TimeTaken() foundation.TimeInterval
 	Variant() IAVAssetVariant
 }
 
@@ -135,9 +135,9 @@ func (m AVMetricPlayerItemLikelyToKeepUpEvent) LoadedTimeRanges() []foundation.N
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemLikelyToKeepUpEvent/timeTaken
-func (m AVMetricPlayerItemLikelyToKeepUpEvent) TimeTaken() foundation.NSTimeInterval {
+func (m AVMetricPlayerItemLikelyToKeepUpEvent) TimeTaken() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("timeTaken"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemLikelyToKeepUpEvent/variant

@@ -242,7 +242,7 @@ func (g GTResourceBindingProvider) CanIsDeferredStoreAction() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_isDeferredStoreAction:"))
 }
 func (g GTResourceBindingProvider) _loadIndirectCommandFunc(command *IndirectCommand, func_ *GTTraceFunc) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_loadIndirectCommand:func:"), unsafe.Pointer(command), unsafe.Pointer(func_))
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_loadIndirectCommand:func:"), unsafe.Pointer(command), unsafe.Pointer(func_))
 }
 
 // LoadIndirectCommandFunc is an exported wrapper for the private method _loadIndirectCommandFunc.
@@ -260,7 +260,7 @@ func (g GTResourceBindingProvider) CanLoadIndirectCommandFunc() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_loadIndirectCommand:func:"))
 }
 func (g GTResourceBindingProvider) _processBindingsForEncoderRange(range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processBindingsForEncoderRange:"), range_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processBindingsForEncoderRange:"), range_)
 }
 
 // ProcessBindingsForEncoderRange is an exported wrapper for the private method _processBindingsForEncoderRange.
@@ -278,7 +278,7 @@ func (g GTResourceBindingProvider) CanProcessBindingsForEncoderRange() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processBindingsForEncoderRange:"))
 }
 func (g GTResourceBindingProvider) _processBindingsForFunctionIndexSubCommandIndex(index uint64, index2 int64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:"), index, index2)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:"), index, index2)
 }
 
 // ProcessBindingsForFunctionIndexSubCommandIndex is an exported wrapper for the private method _processBindingsForFunctionIndexSubCommandIndex.
@@ -296,7 +296,7 @@ func (g GTResourceBindingProvider) CanProcessBindingsForFunctionIndexSubCommandI
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:"))
 }
 func (g GTResourceBindingProvider) _processCommandBufferResidencySetBindingsEndIndex(bindings uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processCommandBufferResidencySetBindings:endIndex:"), bindings, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processCommandBufferResidencySetBindings:endIndex:"), bindings, index)
 }
 
 // ProcessCommandBufferResidencySetBindingsEndIndex is an exported wrapper for the private method _processCommandBufferResidencySetBindingsEndIndex.
@@ -314,7 +314,7 @@ func (g GTResourceBindingProvider) CanProcessCommandBufferResidencySetBindingsEn
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processCommandBufferResidencySetBindings:endIndex:"))
 }
 func (g GTResourceBindingProvider) _processCommandQueueResidencySetBindingsEndIndex(bindings uint64, index uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processCommandQueueResidencySetBindings:endIndex:"), bindings, index)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processCommandQueueResidencySetBindings:endIndex:"), bindings, index)
 }
 
 // ProcessCommandQueueResidencySetBindingsEndIndex is an exported wrapper for the private method _processCommandQueueResidencySetBindingsEndIndex.
@@ -332,7 +332,7 @@ func (g GTResourceBindingProvider) CanProcessCommandQueueResidencySetBindingsEnd
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processCommandQueueResidencySetBindings:endIndex:"))
 }
 func (g GTResourceBindingProvider) _processIndirectCommandSubCommandIndexBindings(command *IndirectCommand, index int64, bindings AprHashTRef) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processIndirectCommand:subCommandIndex:bindings:"), unsafe.Pointer(command), index, bindings)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processIndirectCommand:subCommandIndex:bindings:"), unsafe.Pointer(command), index, bindings)
 }
 
 // ProcessIndirectCommandSubCommandIndexBindings is an exported wrapper for the private method _processIndirectCommandSubCommandIndexBindings.
@@ -350,7 +350,7 @@ func (g GTResourceBindingProvider) CanProcessIndirectCommandSubCommandIndexBindi
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processIndirectCommand:subCommandIndex:bindings:"))
 }
 func (g GTResourceBindingProvider) _processNonEncoderBindings(bindings uint64) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_processNonEncoderBindings:"), bindings)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processNonEncoderBindings:"), bindings)
 }
 
 // ProcessNonEncoderBindings is an exported wrapper for the private method _processNonEncoderBindings.
@@ -368,7 +368,7 @@ func (g GTResourceBindingProvider) CanProcessNonEncoderBindings() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processNonEncoderBindings:"))
 }
 func (g GTResourceBindingProvider) _residencySetBindings(bindings int32) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_residencySetBindings:"), bindings)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_residencySetBindings:"), bindings)
 }
 
 // ResidencySetBindings is an exported wrapper for the private method _residencySetBindings.
@@ -386,7 +386,7 @@ func (g GTResourceBindingProvider) CanResidencySetBindings() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_residencySetBindings:"))
 }
 func (g GTResourceBindingProvider) _updateParallelEncoderForRange(range_ foundation.NSRange) {
-	objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_updateParallelEncoderForRange:"), range_)
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_updateParallelEncoderForRange:"), range_)
 }
 
 // UpdateParallelEncoderForRange is an exported wrapper for the private method _updateParallelEncoderForRange.

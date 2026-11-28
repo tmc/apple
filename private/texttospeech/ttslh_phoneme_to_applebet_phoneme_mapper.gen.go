@@ -79,7 +79,7 @@ func NewTTSLHPhonemeToApplebetPhonemeMapper() TTSLHPhonemeToApplebetPhonemeMappe
 }
 
 func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMapperClass) _acceptRule() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_acceptRule"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_acceptRule"))
 }
 
 // AcceptRule is an exported wrapper for the private method _acceptRule.
@@ -115,7 +115,7 @@ func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMap
 	return objc.RespondsToSelector(objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_initializeRules"))
 }
 func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMapperClass) _leftRaisingContextRule() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_leftRaisingContextRule"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_leftRaisingContextRule"))
 }
 
 // LeftRaisingContextRule is an exported wrapper for the private method _leftRaisingContextRule.
@@ -223,7 +223,7 @@ func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMap
 	return objc.RespondsToSelector(objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_retrieveRegularExpression:"))
 }
 func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMapperClass) _rightRaisingContextRule() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_rightRaisingContextRule"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_rightRaisingContextRule"))
 }
 
 // RightRaisingContextRule is an exported wrapper for the private method _rightRaisingContextRule.
@@ -241,7 +241,7 @@ func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMap
 	return objc.RespondsToSelector(objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_rightRaisingContextRule"))
 }
 func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMapperClass) _uberLeftRaisingContextRule() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberLeftRaisingContextRule"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberLeftRaisingContextRule"))
 }
 
 // UberLeftRaisingContextRule is an exported wrapper for the private method _uberLeftRaisingContextRule.
@@ -259,7 +259,7 @@ func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMap
 	return objc.RespondsToSelector(objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberLeftRaisingContextRule"))
 }
 func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMapperClass) _uberRightRaisingContextRule() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberRightRaisingContextRule"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberRightRaisingContextRule"))
 }
 
 // UberRightRaisingContextRule is an exported wrapper for the private method _uberRightRaisingContextRule.
@@ -277,7 +277,7 @@ func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMap
 	return objc.RespondsToSelector(objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberRightRaisingContextRule"))
 }
 func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMapperClass) _uberUberRightRaisingContextRule() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberUberRightRaisingContextRule"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberUberRightRaisingContextRule"))
 }
 
 // UberUberRightRaisingContextRule is an exported wrapper for the private method _uberUberRightRaisingContextRule.
@@ -295,7 +295,7 @@ func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMap
 	return objc.RespondsToSelector(objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberUberRightRaisingContextRule"))
 }
 func (_TTSLHPhonemeToApplebetPhonemeMapperClass TTSLHPhonemeToApplebetPhonemeMapperClass) _uberUberUberRightRaisingContextRule() {
-	objc.SendIfResponds[objc.ID](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberUberUberRightRaisingContextRule"))
+	objc.SendIfResponds[struct{}](objc.ID(_TTSLHPhonemeToApplebetPhonemeMapperClass.class), objc.Sel("_uberUberUberRightRaisingContextRule"))
 }
 
 // UberUberUberRightRaisingContextRule is an exported wrapper for the private method _uberUberUberRightRaisingContextRule.

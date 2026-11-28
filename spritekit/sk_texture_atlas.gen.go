@@ -259,10 +259,10 @@ func (t SKTextureAtlas) TextureNamed(name string) ISKTexture {
 // See: https://developer.apple.com/documentation/SpriteKit/SKTextureAtlas/preload(completionHandler:)
 func (t SKTextureAtlas) PreloadWithCompletionHandler(completionHandler VoidHandler) {
 	_block0, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](t.ID, objc.Sel("preloadWithCompletionHandler:"), _block0)
+	objc.Send[struct{}](t.ID, objc.Sel("preloadWithCompletionHandler:"), _block0)
 }
 func (t SKTextureAtlas) EncodeWithCoder(coder foundation.INSCoder) {
-	objc.Send[objc.ID](t.ID, objc.Sel("encodeWithCoder:"), coder)
+	objc.Send[struct{}](t.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 
 // Loads the textures of multiple atlas objects into memory, calling a
@@ -281,7 +281,7 @@ func (t SKTextureAtlas) EncodeWithCoder(coder foundation.INSCoder) {
 // See: https://developer.apple.com/documentation/SpriteKit/SKTextureAtlas/preloadTextureAtlases(_:withCompletionHandler:)
 func (_SKTextureAtlasClass SKTextureAtlasClass) PreloadTextureAtlasesWithCompletionHandler(textureAtlases []SKTextureAtlas, completionHandler VoidHandler) {
 	_block1, _ := NewVoidBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_SKTextureAtlasClass.class), objc.Sel("preloadTextureAtlases:withCompletionHandler:"), textureAtlases, _block1)
+	objc.Send[struct{}](objc.ID(_SKTextureAtlasClass.class), objc.Sel("preloadTextureAtlases:withCompletionHandler:"), textureAtlases, _block1)
 }
 
 // Loads the textures of multiple atlases into memory, calling a completion
@@ -300,7 +300,7 @@ func (_SKTextureAtlasClass SKTextureAtlasClass) PreloadTextureAtlasesWithComplet
 // See: https://developer.apple.com/documentation/SpriteKit/SKTextureAtlas/preloadTextureAtlasesNamed(_:withCompletionHandler:)
 func (_SKTextureAtlasClass SKTextureAtlasClass) PreloadTextureAtlasesNamedWithCompletionHandler(atlasNames []string, completionHandler SKTextureAtlasArrayErrorHandler) {
 	_block1, _ := NewSKTextureAtlasArrayErrorBlock(completionHandler)
-	objc.Send[objc.ID](objc.ID(_SKTextureAtlasClass.class), objc.Sel("preloadTextureAtlasesNamed:withCompletionHandler:"), atlasNames, _block1)
+	objc.Send[struct{}](objc.ID(_SKTextureAtlasClass.class), objc.Sel("preloadTextureAtlasesNamed:withCompletionHandler:"), atlasNames, _block1)
 }
 
 // The names of the texture images stored in the atlas.

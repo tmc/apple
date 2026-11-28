@@ -126,9 +126,9 @@ type IIOGPUMetalResidencySet interface {
 
 	// Topic: Methods
 
-	_commitAddedAllocationsCountRemovedAllocationsCount(allocations []objectivec.IObject, count uint64, allocations2 []objectivec.IObject, count2 uint64) bool
-	_commitAddedHeapsCountRemovedHeapsCount(heaps []objectivec.IObject, count uint64, heaps2 []objectivec.IObject, count2 uint64) bool
-	_commitAddedResourcesCountRemovedResourcesCount(resources []objectivec.IObject, count uint64, resources2 []objectivec.IObject, count2 uint64) bool
+	_commitAddedAllocationsCountRemovedAllocationsCount(allocations []objectivec.IObject, count uint64, allocations2 *objc.ID, count2 uint64) bool
+	_commitAddedHeapsCountRemovedHeapsCount(heaps []objectivec.IObject, count uint64, heaps2 *objc.ID, count2 uint64) bool
+	_commitAddedResourcesCountRemovedResourcesCount(resources []objectivec.IObject, count uint64, resources2 *objc.ID, count2 uint64) bool
 	AddAllocation(allocation objectivec.IObject)
 	AddAllocationsCount(allocations []objectivec.IObject, count uint64)
 	AllAllocations() foundation.INSArray
@@ -182,13 +182,13 @@ func NewIOGPUMetalResidencySetWithDeviceDescriptorArgsArgsSize(device objectivec
 	return IOGPUMetalResidencySetFromID(rv)
 }
 
-func (i IOGPUMetalResidencySet) _commitAddedAllocationsCountRemovedAllocationsCount(allocations []objectivec.IObject, count uint64, allocations2 []objectivec.IObject, count2 uint64) bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("_commitAddedAllocations:count:removedAllocations:count:"), objc.CArray(allocations), count, objectivec.IObjectSliceToNSArray(allocations2), count2)
+func (i IOGPUMetalResidencySet) _commitAddedAllocationsCountRemovedAllocationsCount(allocations []objectivec.IObject, count uint64, allocations2 *objc.ID, count2 uint64) bool {
+	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("_commitAddedAllocations:count:removedAllocations:count:"), objc.CArray(allocations), count, unsafe.Pointer(allocations2), count2)
 	return rv
 }
 
 // CommitAddedAllocationsCountRemovedAllocationsCount is an exported wrapper for the private method _commitAddedAllocationsCountRemovedAllocationsCount.
-func (i IOGPUMetalResidencySet) CommitAddedAllocationsCountRemovedAllocationsCount(allocations []objectivec.IObject, count uint64, allocations2 []objectivec.IObject, count2 uint64) (bool, error) {
+func (i IOGPUMetalResidencySet) CommitAddedAllocationsCountRemovedAllocationsCount(allocations []objectivec.IObject, count uint64, allocations2 *objc.ID, count2 uint64) (bool, error) {
 	if !objc.RespondsToSelector(i.ID, objc.Sel("_commitAddedAllocations:count:removedAllocations:count:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_commitAddedAllocations:count:removedAllocations:count:"}
 		return false, err
@@ -200,13 +200,13 @@ func (i IOGPUMetalResidencySet) CommitAddedAllocationsCountRemovedAllocationsCou
 func (i IOGPUMetalResidencySet) CanCommitAddedAllocationsCountRemovedAllocationsCount() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_commitAddedAllocations:count:removedAllocations:count:"))
 }
-func (i IOGPUMetalResidencySet) _commitAddedHeapsCountRemovedHeapsCount(heaps []objectivec.IObject, count uint64, heaps2 []objectivec.IObject, count2 uint64) bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("_commitAddedHeaps:count:removedHeaps:count:"), objc.CArray(heaps), count, objectivec.IObjectSliceToNSArray(heaps2), count2)
+func (i IOGPUMetalResidencySet) _commitAddedHeapsCountRemovedHeapsCount(heaps []objectivec.IObject, count uint64, heaps2 *objc.ID, count2 uint64) bool {
+	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("_commitAddedHeaps:count:removedHeaps:count:"), objc.CArray(heaps), count, unsafe.Pointer(heaps2), count2)
 	return rv
 }
 
 // CommitAddedHeapsCountRemovedHeapsCount is an exported wrapper for the private method _commitAddedHeapsCountRemovedHeapsCount.
-func (i IOGPUMetalResidencySet) CommitAddedHeapsCountRemovedHeapsCount(heaps []objectivec.IObject, count uint64, heaps2 []objectivec.IObject, count2 uint64) (bool, error) {
+func (i IOGPUMetalResidencySet) CommitAddedHeapsCountRemovedHeapsCount(heaps []objectivec.IObject, count uint64, heaps2 *objc.ID, count2 uint64) (bool, error) {
 	if !objc.RespondsToSelector(i.ID, objc.Sel("_commitAddedHeaps:count:removedHeaps:count:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_commitAddedHeaps:count:removedHeaps:count:"}
 		return false, err
@@ -218,13 +218,13 @@ func (i IOGPUMetalResidencySet) CommitAddedHeapsCountRemovedHeapsCount(heaps []o
 func (i IOGPUMetalResidencySet) CanCommitAddedHeapsCountRemovedHeapsCount() bool {
 	return objc.RespondsToSelector(i.ID, objc.Sel("_commitAddedHeaps:count:removedHeaps:count:"))
 }
-func (i IOGPUMetalResidencySet) _commitAddedResourcesCountRemovedResourcesCount(resources []objectivec.IObject, count uint64, resources2 []objectivec.IObject, count2 uint64) bool {
-	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("_commitAddedResources:count:removedResources:count:"), objc.CArray(resources), count, objectivec.IObjectSliceToNSArray(resources2), count2)
+func (i IOGPUMetalResidencySet) _commitAddedResourcesCountRemovedResourcesCount(resources []objectivec.IObject, count uint64, resources2 *objc.ID, count2 uint64) bool {
+	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("_commitAddedResources:count:removedResources:count:"), objc.CArray(resources), count, unsafe.Pointer(resources2), count2)
 	return rv
 }
 
 // CommitAddedResourcesCountRemovedResourcesCount is an exported wrapper for the private method _commitAddedResourcesCountRemovedResourcesCount.
-func (i IOGPUMetalResidencySet) CommitAddedResourcesCountRemovedResourcesCount(resources []objectivec.IObject, count uint64, resources2 []objectivec.IObject, count2 uint64) (bool, error) {
+func (i IOGPUMetalResidencySet) CommitAddedResourcesCountRemovedResourcesCount(resources []objectivec.IObject, count uint64, resources2 *objc.ID, count2 uint64) (bool, error) {
 	if !objc.RespondsToSelector(i.ID, objc.Sel("_commitAddedResources:count:removedResources:count:")) {
 		err := &objc.UnrecognizedSelectorError{Selector: "_commitAddedResources:count:removedResources:count:"}
 		return false, err
@@ -237,13 +237,13 @@ func (i IOGPUMetalResidencySet) CanCommitAddedResourcesCountRemovedResourcesCoun
 	return objc.RespondsToSelector(i.ID, objc.Sel("_commitAddedResources:count:removedResources:count:"))
 }
 func (i IOGPUMetalResidencySet) AddAllocation(allocation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addAllocation:"), allocation)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addAllocation:"), allocation)
 }
 func (i IOGPUMetalResidencySet) AddAllocationsCount(allocations []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("addAllocations:count:"), objc.CArray(allocations), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("addAllocations:count:"), objc.CArray(allocations), count)
 }
 func (i IOGPUMetalResidencySet) Commit() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("commit"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("commit"))
 }
 func (i IOGPUMetalResidencySet) ContainsAllocation(allocation objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("containsAllocation:"), allocation)
@@ -254,23 +254,23 @@ func (i IOGPUMetalResidencySet) CountForAllocation(allocation objectivec.IObject
 	return rv
 }
 func (i IOGPUMetalResidencySet) EndResidency() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("endResidency"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("endResidency"))
 }
 func (i IOGPUMetalResidencySet) GenerationForAllocation(allocation objectivec.IObject) uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("generationForAllocation:"), allocation)
 	return rv
 }
 func (i IOGPUMetalResidencySet) RemoveAllAllocations() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeAllAllocations"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeAllAllocations"))
 }
 func (i IOGPUMetalResidencySet) RemoveAllocation(allocation objectivec.IObject) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeAllocation:"), allocation)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeAllocation:"), allocation)
 }
 func (i IOGPUMetalResidencySet) RemoveAllocationsCount(allocations []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("removeAllocations:count:"), objc.CArray(allocations), count)
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("removeAllocations:count:"), objc.CArray(allocations), count)
 }
 func (i IOGPUMetalResidencySet) RequestResidency() {
-	objc.SendIfResponds[objc.ID](i.ID, objc.Sel("requestResidency"))
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("requestResidency"))
 }
 func (i IOGPUMetalResidencySet) InitWithDeviceDescriptorArgsArgsSize(device objectivec.IObject, descriptor objectivec.IObject, args *IOGPUNewResourceArgs, size uint64) IOGPUMetalResidencySet {
 	rv := objc.SendIfResponds[IOGPUMetalResidencySet](i.ID, objc.Sel("initWithDevice:descriptor:args:argsSize:"), device, descriptor, unsafe.Pointer(args), size)
