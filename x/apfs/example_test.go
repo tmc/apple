@@ -96,3 +96,42 @@ func ExampleOpenMapped() {
 	// Output:
 	// 10 hello-mmap
 }
+
+func ExampleSharedExtentBytes() {
+	a := []apfs.Extent{{LogicalOffset: 0, PhysicalOffset: 4096, Length: 8192}}
+	b := []apfs.Extent{{LogicalOffset: 0, PhysicalOffset: 8192, Length: 8192}}
+	fmt.Println(apfs.SharedExtentBytes(a, b))
+	// Output:
+	// 4096
+}
+
+func ExamplePunchHole() {
+	dir, err := os.MkdirTemp("", "apfs-punch-*")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer os.RemoveAll(dir)
+
+	f, err := os.Create(filepath.Join(dir, "data.bin"))
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+
+	if _, err := f.Write(make([]byte, 64*1024)); err != nil {
+		log.Fatal(err)
+	}
+	if err := apfs.PunchHole(f, 0, 32*1024); err != nil {
+		log.Fatal(err)
+	}
+	if err := apfs.BarrierSync(f); err != nil {
+		log.Fatal(err)
+	}
+	info, err := f.Stat()
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println(info.Size())
+	// Output:
+	// 65536
+}

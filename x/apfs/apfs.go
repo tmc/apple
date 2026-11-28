@@ -30,9 +30,12 @@ const (
 
 // Darwin fcntl(2) commands from <sys/fcntl.h>.
 const (
-	fReadAhead uintptr = 45 // F_RDAHEAD
-	fNoCache   uintptr = 48 // F_NOCACHE
-	fFullFsync uintptr = 51 // F_FULLFSYNC
+	fReadAhead    uintptr = 45 // F_RDAHEAD
+	fNoCache      uintptr = 48 // F_NOCACHE
+	fFullFsync    uintptr = 51 // F_FULLFSYNC
+	fLog2PhysExt  uintptr = 65 // F_LOG2PHYS_EXT
+	fBarrierFsync uintptr = 85 // F_BARRIERFSYNC
+	fPunchHole    uintptr = 99 // F_PUNCHHOLE
 )
 
 // Advice is a Darwin madvise(2) memory-usage hint from <sys/mman.h>.
@@ -74,12 +77,15 @@ func (a Advice) String() string {
 }
 
 var (
-	libOnce      sync.Once
-	libErr       error
-	symClonefile uintptr
-	symFcntl     uintptr
-	symMadvise   uintptr
-	libcErrno    func() *int32
+	libOnce             sync.Once
+	libErr              error
+	symClonefile        uintptr
+	symFcntl            uintptr
+	symMadvise          uintptr
+	symFSSnapshotList   uintptr
+	symFSSnapshotCreate uintptr
+	symFSSnapshotDelete uintptr
+	libcErrno           func() *int32
 )
 
 func loadSymbols() error {
@@ -105,6 +111,18 @@ func loadSymbols() error {
 		}
 		if symMadvise, err = purego.Dlsym(lib, "madvise"); err != nil {
 			libErr = fmt.Errorf("apfs: dlsym madvise: %w", err)
+			return
+		}
+		if symFSSnapshotList, err = purego.Dlsym(lib, "fs_snapshot_list"); err != nil {
+			libErr = fmt.Errorf("apfs: dlsym fs_snapshot_list: %w", err)
+			return
+		}
+		if symFSSnapshotCreate, err = purego.Dlsym(lib, "fs_snapshot_create"); err != nil {
+			libErr = fmt.Errorf("apfs: dlsym fs_snapshot_create: %w", err)
+			return
+		}
+		if symFSSnapshotDelete, err = purego.Dlsym(lib, "fs_snapshot_delete"); err != nil {
+			libErr = fmt.Errorf("apfs: dlsym fs_snapshot_delete: %w", err)
 			return
 		}
 		symErrno, err := purego.Dlsym(lib, "__error")
@@ -166,6 +184,9 @@ func WithNoFollowAny() CloneOption {
 
 // CloneFile creates a copy-on-write clone of src at dst using Darwin's
 // clonefile(2) system call. dst must not already exist.
+//
+// When src is a directory, clonefile(2) natively clones the entire directory
+// tree atomically with copy-on-write sharing for every file beneath it.
 //
 // If the filesystem does not support cloning or src and dst reside on
 // different volumes, the returned error wraps [ErrUnsupported].
@@ -249,6 +270,75 @@ func FullSync(fd uintptr) error {
 	}
 	if ret, errno := callInt(symFcntl, fd, fFullFsync, 0); ret == -1 {
 		return fmt.Errorf("apfs: fcntl(F_FULLFSYNC): %w", errno)
+	}
+	return nil
+}
+
+// BarrierSync flushes buffered data for f and issues an ordering barrier to
+// the underlying storage device using Darwin's F_BARRIERFSYNC fcntl. It is
+// lighter-weight than [FullSync] while still guaranteeing write ordering.
+func BarrierSync(f *os.File) error {
+	if f == nil {
+		return errors.New("apfs: nil file")
+	}
+	if err := loadSymbols(); err != nil {
+		return err
+	}
+	ret, errno := callInt(symFcntl, f.Fd(), fBarrierFsync, 0)
+	runtime.KeepAlive(f)
+	if ret == -1 {
+		switch errno {
+		case syscall.ENOTSUP, syscall.EOPNOTSUPP, syscall.ENOSYS:
+			return fmt.Errorf("apfs: fcntl(F_BARRIERFSYNC): %w: %w", ErrUnsupported, errno)
+		default:
+			return fmt.Errorf("apfs: fcntl(F_BARRIERFSYNC): %w", errno)
+		}
+	}
+	return nil
+}
+
+// fpunchhole matches Darwin's struct fpunchhole from <sys/fcntl.h> (24 bytes).
+type fpunchhole struct {
+	flags    uint32
+	reserved uint32
+	offset   int64
+	length   int64
+}
+
+// PunchHole deallocates the byte range [offset, offset+length) within f using
+// Darwin's F_PUNCHHOLE fcntl, turning it into a sparse hole without changing
+// the file's logical size. On APFS, offset and length are typically aligned to
+// the filesystem block size.
+//
+// If the filesystem does not support hole punching, the returned error wraps
+// [ErrUnsupported].
+func PunchHole(f *os.File, offset, length int64) error {
+	if f == nil {
+		return errors.New("apfs: nil file")
+	}
+	if offset < 0 || length < 0 {
+		return fmt.Errorf("apfs: punch hole invalid range [%d, +%d): %w", offset, length, syscall.EINVAL)
+	}
+	if length == 0 {
+		return nil
+	}
+	if err := loadSymbols(); err != nil {
+		return err
+	}
+	fp := fpunchhole{
+		offset: offset,
+		length: length,
+	}
+	ret, errno := callInt(symFcntl, f.Fd(), fPunchHole, uintptr(unsafe.Pointer(&fp)))
+	runtime.KeepAlive(&fp)
+	runtime.KeepAlive(f)
+	if ret == -1 {
+		switch errno {
+		case syscall.ENOTSUP, syscall.EOPNOTSUPP, syscall.ENOSYS:
+			return fmt.Errorf("apfs: fcntl(F_PUNCHHOLE): %w: %w", ErrUnsupported, errno)
+		default:
+			return fmt.Errorf("apfs: fcntl(F_PUNCHHOLE): %w", errno)
+		}
 	}
 	return nil
 }
